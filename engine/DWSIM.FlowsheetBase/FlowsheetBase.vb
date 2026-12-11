@@ -6611,13 +6611,43 @@ Label_00CC:
 
         data = xdoc.Element("DWSIM_Simulation_Data").Element("SimulationObjects").Elements.ToList
 
+        ' The graphics got the pkey prefix in AddGraphicObjects, but the simulation objects still carry their
+        ' original names in the clipboard XML. LoadData would register them under those names, while the canvas,
+        ' the editors and DeleteSelectedObject look an object up by its graphic name, so the copy would be
+        ' unreachable ("object not found", KeyNotFoundException on delete). Rename the copies in the XML to the
+        ' names their graphics got, and move the references to other objects of the same paste along with them,
+        ' so a copied Adjust keeps controlling the copy rather than the original.
+        Dim copiedNames As New HashSet(Of String)(data.Select(Function(xel2) xel2.<Name>.Value))
+
+        For Each xel As XElement In data
+            Dim objectName As String = pkey & xel.<Name>.Value
+            xel.<Name>.Value = objectName
+            Dim componentName = xel.Element("ComponentName")
+            If componentName IsNot Nothing Then componentName.Value = objectName
+            For Each reference In xel.Descendants()
+                If reference.Name.LocalName.EndsWith("ObjectData") Then
+                    Dim referencedId = reference.Attribute("ID")
+                    If referencedId IsNot Nothing AndAlso copiedNames.Contains(referencedId.Value) Then
+                        referencedId.Value = pkey & referencedId.Value
+                    End If
+                End If
+            Next
+            For Each referenceName In {"SelectedObjectID", "ReferenceObjectID", "ObjectID", "SimulationObjectID",
+                                       "AttachedAdjustId", "AttachedSpecId", "AttachedInfoCarrierId"}
+                Dim reference = xel.Element(referenceName)
+                If reference IsNot Nothing AndAlso copiedNames.Contains(reference.Value) Then
+                    reference.Value = pkey & reference.Value
+                End If
+            Next
+        Next
+
         FlowsheetSurface.SelectedObject = Nothing
         FlowsheetSurface.SelectedObjects.Clear()
 
         Dim objlist As New Concurrent.ConcurrentBag(Of ISimulationObject)
 
         For Each xel As XElement In data
-            Dim id As String = pkey & xel.<Name>.Value
+            Dim id As String = xel.<Name>.Value
             Dim obj As SharedClasses.UnitOperations.BaseClass = Nothing
             If xel.Element("Type").Value.Contains("MaterialStream") Then
                 obj = pp.ReturnInstance(xel.Element("Type").Value)
