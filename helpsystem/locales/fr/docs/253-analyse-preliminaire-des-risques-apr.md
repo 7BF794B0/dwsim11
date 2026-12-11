@@ -367,7 +367,7 @@ Une carte des risques est un dessin de l’installation avec un cercle à chaque
 
 
 
-**Afficher sur le plan d’implantation** (*Show on the plot plan*) trace les cercles sous chaque endroit, et **Afficher en 3D** (*Show in 3D*) trace un anneau sur le sol pour chaque risque dans la couleur de son groupe (figure [15](#fig:pha_3d_riskmap)). **Enregistrer l’affiche...** (*Save the poster...*) écrit la carte sur des pages A3 au format paysage, en PDF ou en PNG, avec le plan et le tableau des risques (figure [16](#fig:pha_poster)).
+**Afficher sur le plan d’implantation** (*Show on the plot plan*) trace les cercles sous chaque endroit, et **Afficher en 3D** (*Show in 3D*) trace un anneau sur le sol pour chaque risque dans la couleur de son groupe (figure [15](#fig:pha_3d_riskmap)). **Enregistrer l’affiche...** (*Save the poster...*) écrit la carte sur des pages A3 au format paysage, en PDF ou en PNG, avec le plan et le tableau des risques (figure [16](#fig:pha_poster)). **Cartouche du document...** (*Document form...*), à côté de **Exporter vers Excel...**, choisit le cartouche du classeur et de l’affiche, Petrobras N-381 ou ISO 7200, et en remplit les champs (section [Cartouches des documents](247-plans-avec-cadcraft.md#sec:document_forms)).
 
 
 

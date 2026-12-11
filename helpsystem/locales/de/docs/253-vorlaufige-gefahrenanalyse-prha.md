@@ -367,7 +367,7 @@ Eine Risikokarte ist eine Zeichnung der Anlage mit einem Kreis an jedem Ort, an 
 
 
 
-**Im Aufstellungsplan zeigen** (*Show on the plot plan*) zeichnet die Kreise unter jedem Ort, und **In 3D anzeigen** (*Show in 3D*) zeichnet für jedes Risiko einen Ring auf den Boden in der Farbe seiner Gruppe (Abbildung [15](#fig:pha_3d_riskmap)). **Plakat speichern...** (*Save the poster...*) schreibt die Karte auf A3-Seiten im Querformat, als PDF oder PNG, mit dem Plan und der Tabelle der Risiken (Abbildung [16](#fig:pha_poster)).
+**Im Aufstellungsplan zeigen** (*Show on the plot plan*) zeichnet die Kreise unter jedem Ort, und **In 3D anzeigen** (*Show in 3D*) zeichnet für jedes Risiko einen Ring auf den Boden in der Farbe seiner Gruppe (Abbildung [15](#fig:pha_3d_riskmap)). **Plakat speichern...** (*Save the poster...*) schreibt die Karte auf A3-Seiten im Querformat, als PDF oder PNG, mit dem Plan und der Tabelle der Risiken (Abbildung [16](#fig:pha_poster)). **Dokumentformular...** (*Document form...*) neben **Nach Excel exportieren...** wählt das Formular der Arbeitsmappe und des Plakats, Petrobras N-381 oder ISO 7200, und füllt seine Felder aus (Abschnitt [Dokumentformulare](247-zeichnungen-mit-cadcraft.md#sec:document_forms)).
 
 
 

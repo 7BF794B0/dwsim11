@@ -367,7 +367,7 @@ DWSIM 无法知道每项建议能使频率或严重程度降低多少， 因此�
 
 
 
-**在总平面布置图上显示**（*Show on the plot plan*）会在每个地点下方绘制圆圈， **在 3D 中显示**（*Show in 3D*）会为每项风险在地面上绘制一个圆环，颜色为 其所属组的颜色（图 [15](#fig:pha_3d_riskmap)）。**保存海报...**（*Save the poster...*）会将 风险图写到 A3 横向页面上，格式为 PDF 或 PNG，其中包含平面图和 风险表（图 [16](#fig:pha_poster)）。
+**在总平面布置图上显示**（*Show on the plot plan*）会在每个地点下方绘制圆圈， **在 3D 中显示**（*Show in 3D*）会为每项风险在地面上绘制一个圆环，颜色为 其所属组的颜色（图 [15](#fig:pha_3d_riskmap)）。**保存海报...**（*Save the poster...*）会将 风险图写到 A3 横向页面上，格式为 PDF 或 PNG，其中包含平面图和 风险表（图 [16](#fig:pha_poster)）。**文档格式...** (*Document form...*) 位于 **导出到 Excel...** 旁边，用于选择工作簿和海报的格式（Petrobras N-381 或 ISO 7200），并填写其字段（第 [文档格式](247-cadcraft.md#sec:document_forms) 节）。
 
 
 

@@ -46,6 +46,8 @@ var positions_sent := 0
 var _last_sent_at := Vector3.INF
 var _position_clock := 0.0
 var active := false
+## Whether the operator is drawn realistic whatever the style of the window (inside a control room).
+var person_real := false
 var body: CharacterBody3D
 var person: Node3D
 var cam: Camera3D
@@ -106,10 +108,15 @@ func build_hint(parent: Node) -> void:
 	ppe.build_ui(parent)
 
 
-func enter() -> void:
+## Starts walking; kit says whether the protective equipment opens at the door the first time (not
+## for someone who goes straight into the control room to sit at a desk).
+func enter(kit := true) -> void:
 	if active:
 		return
 	active = true
+	if _hint != null and main.link != null and main.link.is_console():
+		# a trainee at a console walks the room; the valves, the radio and the protective equipment are the field's
+		_hint.text = "W A S D walk, Shift runs, E: sit at your desk, right mouse looks, wheel zooms, Esc leaves"
 	build_colliders()
 	ops.rebuild()
 	ppe.rebuild()
@@ -117,7 +124,8 @@ func enter() -> void:
 		_make_body()
 		_place_at_door()
 		# the first time out: the protective equipment at the door
-		ppe.open_kit()
+		if kit:
+			ppe.open_kit()
 	cam.make_current()
 	_follow()
 	if _hint != null:
@@ -127,6 +135,8 @@ func enter() -> void:
 func leave() -> void:
 	if not active:
 		return
+	if main.room != null:
+		main.room.stand_up()
 	ops.leave()
 	radio.close()
 	if ppe.is_open():
@@ -158,10 +168,13 @@ func _make_body() -> void:
 
 ## The person in the body, in the style of the window (a capsule when the model is missing).
 func _make_person() -> void:
-	person = PlantPeople.make("character-worker", RandomNumberGenerator.new(), "operator")
+	person = PlantPeople.make("character-worker", RandomNumberGenerator.new(), "operator", person_real)
 	if person != null:
 		body.add_child(person)
 		PlantPeople.dress(person, "operator")
+		# the operator shows inside the control room as well, where the camera sees only the inside
+		for m in person.find_children("*", "VisualInstance3D", true, false):
+			(m as VisualInstance3D).layers |= ControlRoomModel.INTERIOR_LAYER
 	else:
 		var mi := MeshInstance3D.new()
 		var cm := CapsuleMesh.new()
@@ -278,6 +291,9 @@ func build_colliders() -> void:
 			continue
 		if kind == "gate":
 			# a gate stands open for the people of the plant
+			continue
+		if kind == "controlroom":
+			# the building has its own walls and furniture to bump into (control_room.gd), and a door
 			continue
 		var box := _bounds(node)
 		if box.size == Vector3.ZERO:
@@ -418,10 +434,15 @@ func _signature() -> String:
 func handle(event: InputEvent) -> bool:
 	if not active:
 		return false
+	# a desk of the control room first: a monitor looked at closely takes the keys and the mouse
+	if main.room != null and main.room.handle(event):
+		return true
 	if event is InputEventKey:
 		var k := event as InputEventKey
 		if k.keycode == KEY_ESCAPE and k.pressed:
-			if ppe.is_open():
+			if main.room != null and main.room.seated():
+				main.room.stand_up()
+			elif ppe.is_open():
 				ppe.go()
 			elif ops.busy():
 				ops.cancel()
@@ -430,7 +451,9 @@ func handle(event: InputEvent) -> bool:
 			return true
 		if k.keycode == KEY_E:
 			if k.pressed and not k.echo:
-				ops.use()
+				# a desk of the control room first, then a valve or a dial
+				if main.room == null or ops.busy() or not main.room.use():
+					ops.use()
 			return true
 		if k.keycode == KEY_P:
 			if k.pressed and not k.echo and not ops.busy() and not radio.is_open() and not ppe.is_open():
@@ -483,6 +506,11 @@ func _physics_process(delta: float) -> void:
 	var f := (1.0 if _down([KEY_W, KEY_UP]) else 0.0) - (1.0 if _down([KEY_S, KEY_DOWN]) else 0.0)
 	var s := (1.0 if _down([KEY_D, KEY_RIGHT]) else 0.0) - (1.0 if _down([KEY_A, KEY_LEFT]) else 0.0)
 	var move := forward * f + right * s
+	if main.room != null and main.room.seated():
+		# sitting at a desk: the feet stay under it, the eyes on the monitors
+		body.velocity = Vector3.ZERO
+		_follow()
+		return
 	if ops.busy() or radio.is_open() or ppe.is_open() or main.assistant_chat != null and main.assistant_chat.typing():
 		# the hands are on a valve, the eyes on a dial, the radio or the chat: the feet stay
 		move = Vector3.ZERO
@@ -498,7 +526,7 @@ func _physics_process(delta: float) -> void:
 	body.move_and_slide()
 	_report_touches(delta)
 	var p := body.global_position
-	p.y = SiteObjects.ground_at(p.x, p.z)
+	p.y = main.room.floor_at(p) if main.room != null else SiteObjects.ground_at(p.x, p.z)
 	body.global_position = p
 	_count_walk(p)
 	_follow()
@@ -542,8 +570,14 @@ func _report_touches(delta: float) -> void:
 			continue
 		_touched[id] = _clock + TOUCH_AGAIN
 		touches.append(id)
-		if main.link != null:
+		if _tells_dwsim():
 			main.link.send({"type": "field.touch", "id": id})
+
+
+## Whether DWSIM hears where the operator walks and what it touches: not from a console or a screen
+## of the control room, which aren't in the field.
+func _tells_dwsim() -> bool:
+	return main.link != null and not main.link.is_console() and not main.link.is_view()
 
 
 ## Tells DWSIM where the operator stands, once a second when the operator has moved half a metre
@@ -558,7 +592,7 @@ func _tell_position(delta: float) -> void:
 		return
 	_last_sent_at = p
 	positions_sent += 1
-	if main.link != null:
+	if _tells_dwsim():
 		main.link.send({"type": "field.position", "x": roundf(p.x * 1000.0), "y": roundf(-p.z * 1000.0), "z": roundf(p.y * 1000.0)})
 
 
@@ -582,6 +616,9 @@ func _process(_delta: float) -> void:
 ## The camera behind the operator's head, turned and tilted, at its distance.
 func _follow() -> void:
 	if body == null:
+		return
+	if main.room != null and main.room.seated():
+		main.room.place_camera(cam)
 		return
 	if ops != null and ops.inspect(cam):
 		if person != null:

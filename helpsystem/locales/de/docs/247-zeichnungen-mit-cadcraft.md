@@ -34,6 +34,30 @@ Jede Zeichnung wird als DXF-Datei gespeichert; die DWG-, die PDF- und die PNG-Da
 
 
 
+#### Dokumentformulare<span id="sec:document_forms" label="sec:document_forms"></span>
+
+Die Schaltfläche Dokumentformular... (*Document form...*) des Dialogs öffnet die Felder, die die Formulare der Dokumente gemeinsam haben. Dieselbe Schaltfläche ist in den Fenstern der HAZOP- und LOPA-Studien, des Änderungsmanagements und der vorläufigen Gefahrenanalyse, damit die Zeichnungen und die Berichte der Werkzeuge für Prozesssicherheit dieselben Daten verwenden. DWSIM speichert die Felder mit den Einstellungen der CAD-Werkzeuge.
+
+- **Projekt** (*Project*): die Firma, der das Dokument gehört, die Projektnummer, der Kunde, das Programm, der Bereich, die Abteilung, der Änderungsantrag, die Vertraulichkeit, ein freies Feld und das Logo. Die Liste der Vertraulichkeit hat die vier Stufen der N-381 (PÚBLICA, INTERNA, RESERVADA und CONFIDENCIAL), und Sie können eine andere eingeben.
+
+- **Revision und Beteiligte** (*Revision and people*): der Buchstabe oder die Nummer der aktuellen Revision, ihr Status und ihre Beschreibung, und wer sie erstellt, geprüft und genehmigt hat.
+
+- **Auftragnehmer:** die Firma, der Vertrag, der technisch Verantwortliche, die Registrierung und die Nummer des Dokuments beim Auftragnehmer, die das Feld 18 der N-381 füllen.
+
+- **Frühere Revisionen** (*Earlier revisions*): die Revisionen vor der aktuellen, die älteste zuerst. Das erste Blatt der N-381 listet sie in seinem Revisionsverzeichnis auf, und die Zeichnungen listen sie in der Revisionstabelle auf.
+
+- **Fußzeile der N-381** (*Footer of N-381*): der Text am Fuß des ersten Blatts und der Legende (Punkt 4.3.3 der Norm). Wenn Sie ihn leer lassen, verwenden die Formulare den Text der Norm.
+
+Formular der Berichte (*Form of the reports*) wählt das Formular der Word-, PDF- und Excel-Dateien, die die Werkzeuge für Prozesssicherheit schreiben:
+
+- **Keine** (*None*): das Layout von DWSIM, das die Berichte vorher hatten.
+
+- **Petrobras N-381:** Die Word- und PDF-Dateien beginnen mit dem ersten Blatt des Anhangs A (Bild A.1) mit dem Revisionsverzeichnis. Die folgenden Seiten tragen den Kopf von Bild A.2, wenn sie im Hochformat sind, und die Legende von Bild A.3, wenn sie im Querformat sind. Die Beschriftungen des Formulars sind auf Portugiesisch, wie die Norm sie schreibt, und der Text ist in Arial.
+
+- **ISO 7200:** Die erste Seite beginnt mit dem Dokumentkopf der ISO 7200, und die folgenden Seiten tragen einen Streifen mit dem Eigentümer, dem Titel, der Nummer, der Revision und der Seite. Die Beschriftungen sind auf Englisch.
+
+Wenn ein Formular gewählt ist, tragen die Excel-Arbeitsmappen den Eigentümer, den Titel, die Nummer und die Revision in der Kopfzeile und die Seitenzahl in der Fußzeile. Das Plakat der Gefahrenkarte nach NR-5 trägt die Legende der N-381 oder den Kopf der ISO 7200 in seiner rechten unteren Ecke. Die Revisionen einer Studie werden zu den Revisionen ihres Berichts: Die erste ist die Erstausgabe (0), und die folgenden sind A, B, C in der N-381 oder 1, 2, 3 in der ISO 7200. Das Logo kommt in das Feld 1 der N-381 und in das Feld neben dem Eigentümer in der ISO 7200. DWSIM zeichnet die Marke von Petrobras nicht, deshalb setzt die Firma dort ihr eigenes Logo ein, und DWSIM lässt das Feld 31 (den QR-Code) leer.
+
 #### Verfahrensfließbild
 
 Jede Grundoperation wird als ihr Ausrüstungssymbol dort gezeichnet, wo ihr Symbol im Fließbild liegt, und jeder Strom entlang einer Trasse aus waagerechten und senkrechten Abschnitten, die zu den Elementen und zu den anderen Leitungen einen Abstand hält (der Leitungsabstand des Dialogs, in mm auf dem Blatt). Die Ströme sind nummeriert, und eine Stromtabelle gibt die Bedingungen, Durchflüsse und Komponentenströme jedes Stroms in den Einheiten des Fließbildes an.

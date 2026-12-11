@@ -34,6 +34,30 @@ Each drawing is saved as a DXF file; the DWG, the PDF and the PNG next to it can
 
 
 
+#### Document forms<span id="sec:document_forms" label="sec:document_forms"></span>
+
+The Document form... button of the dialog opens the fields that the forms of the documents share. The same button is on the windows of the HAZOP and LOPA studies, of the Management of Change and of the Preliminary Hazard Analysis, so that the drawings and the reports of the Process Safety tools take the same data. DWSIM keeps the fields with the settings of the CAD tools.
+
+- **Project:** the company that owns the document, the project number, the client, the program, the area, the department, the change request, the confidentiality, a free field and the logo. The confidentiality list has the four levels of N-381 (PÚBLICA, INTERNA, RESERVADA and CONFIDENCIAL), and you can type another one.
+
+- **Revision and people:** the letter or number of the current revision, its status and its description, and who prepared, checked and approved it.
+
+- **Contractor:** the company, the contract, the technical responsible, the registration and the number of the document at the contractor, which fill field 18 of N-381.
+
+- **Earlier revisions:** the revisions before the current one, oldest first. The first sheet of N-381 lists them in its revision index, and the drawings list them in the revision table.
+
+- **Footer of N-381:** the text at the foot of the first sheet and of the legend (item 4.3.3 of the standard). When you leave it empty, the forms use the text of the standard.
+
+Form of the reports chooses the form of the Word, PDF and Excel files that the Process Safety tools write:
+
+- **None:** the layout of DWSIM, which the reports had before.
+
+- **Petrobras N-381:** the Word and PDF files start with the first sheet of Annex A (Figure A.1), with the revision index. The next pages carry the header of Figure A.2 when they are in portrait and the legend of Figure A.3 when they are in landscape. The labels of the form are in Portuguese, as the standard writes them, and the text is in Arial.
+
+- **ISO 7200:** the first page starts with the document header of ISO 7200, and the next pages carry a strip with the owner, the title, the number, the revision and the page. The labels are in English.
+
+When a form is chosen, the Excel workbooks carry the owner, the title, the number and the revision in the page header, and the page number in the footer. The poster of the NR-5 risk map takes the legend of N-381 or the header of ISO 7200 in its bottom right corner. The revisions of a study become the revisions of its report: the first one is the original issue (0), and the next ones are A, B, C in N-381 or 1, 2, 3 in ISO 7200. The logo goes into field 1 of N-381 and into the field beside the owner in ISO 7200. DWSIM doesn’t draw the brand of Petrobras, so the company puts its own logo there, and it leaves field 31 (the QR code) blank.
+
 #### Process flow diagram
 
 Each unit operation is drawn as its equipment symbol where its icon is on the flowsheet, and each stream along a route of horizontal and vertical segments that keeps a clearance from the items and from the other lines (the line clearance of the dialog, in mm on the sheet). The streams are numbered, and a stream table gives the conditions, flows and compound flows of every stream in the units of the flowsheet.

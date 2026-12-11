@@ -192,7 +192,7 @@ PSV 的安裝孔口面積必須覆蓋 HAZOP 研究穩態模型 為該原因計�
 
 #### 報告
 
-**匯出報告**（*Export report*）將以下內容寫入一個資料夾：Word 和 PDF 格式的報告、 包含 Study、Scenarios、Layers、Events、SIF 和 Catalog 工作表的 Excel 工作簿，以及 CADCraft 繪製的、標出每個 SIF 的感測器和最終元件的 P&ID （目前其儀表圓圈仍為黑色）。報告包括 研究和小組成員、準則、按事件列出的結果、每個場景 及其因子、保護層、DWSIM 的檢查和用於檢查的 HAZOP 動態執行趨勢圖、SIF 及其 SRS 草稿、 建議、尚待完成的場景、AI 輔助的條目，以及研究所用的目錄條目及其出處。
+**匯出報告**（*Export report*）將以下內容寫入一個文件夾：Word 和 PDF 格式的報告、 包含 Study、Scenarios、Layers、Events、SIF 和 Catalog 工作表的 Excel 工作簿，以及 CADCraft 繪製的、標出每個 SIF 的感測器和最終元件的 P&ID （目前其儀表圓圈仍為黑色）。報告包括 研究和小組成員、準則、按事件列出的結果、每個場景 及其因子、保護層、DWSIM 的檢查和用於檢查的 HAZOP 動態執行趨勢圖、SIF 及其 SRS 草稿、 建議、尚待完成的場景、AI 輔助的條目，以及研究所用的目錄條目及其出處。 **文件格式...** (*Document form...*) 選擇報告的格式（Petrobras N-381 或 ISO 7200），並填寫其欄位（第 [文件格式](247-cadcraft.md#sec:document_forms) 節）。
 
 LOPA 研究也會寫入模擬報告。當流程圖帶有 LOPA 研究且 訂閱為 Premium 時，「結果」選單中的「報告」視窗會提供 **LOPA 研究**（*LOPA Study*）部分，在其中勾選報告要包含的研究。該 部分與報告的其他部分一起寫出，格式為 PDF、Word、Excel 或 HTML。
 

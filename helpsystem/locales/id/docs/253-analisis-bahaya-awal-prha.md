@@ -367,7 +367,7 @@ Peta risiko adalah gambar pabrik dengan lingkaran di setiap tempat orang menghad
 
 
 
-**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar lingkaran di bawah setiap tempat, dan **Tampilkan dalam 3D** (*Show in 3D*) menggambar cincin di permukaan tanah untuk setiap risiko dengan warna kelompoknya (Gambar [15](#fig:pha_3d_riskmap)). **Simpan poster...** (*Save the poster...*) menuliskan peta pada halaman A3 lanskap, sebagai PDF atau PNG, dengan denah dan tabel risiko (Gambar [16](#fig:pha_poster)).
+**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar lingkaran di bawah setiap tempat, dan **Tampilkan dalam 3D** (*Show in 3D*) menggambar cincin di permukaan tanah untuk setiap risiko dengan warna kelompoknya (Gambar [15](#fig:pha_3d_riskmap)). **Simpan poster...** (*Save the poster...*) menuliskan peta pada halaman A3 lanskap, sebagai PDF atau PNG, dengan denah dan tabel risiko (Gambar [16](#fig:pha_poster)). **Formulir dokumen...** (*Document form...*), di samping **Ekspor ke Excel...**, memilih formulir buku kerja dan poster, Petrobras N-381 atau ISO 7200, dan mengisi kolom-kolomnya (bagian [Formulir dokumen](247-gambar-dengan-cadcraft.md#sec:document_forms)).
 
 
 

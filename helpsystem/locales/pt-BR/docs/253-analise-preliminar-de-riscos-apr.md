@@ -367,7 +367,7 @@ Um mapa de riscos é um desenho da planta com um círculo em cada local onde as 
 
 
 
-**Mostrar na planta de locação** (*Show on the plot plan*) desenha os círculos embaixo de cada local, e **Mostrar em 3D** (*Show in 3D*) desenha um anel no solo para cada risco, na cor do seu grupo (figura [15](#fig:pha_3d_riskmap)). **Salvar o cartaz...** (*Save the poster...*) grava o mapa em páginas A3 em paisagem, como PDF ou PNG, com a planta e a tabela dos riscos (figura [16](#fig:pha_poster)).
+**Mostrar na planta de locação** (*Show on the plot plan*) desenha os círculos embaixo de cada local, e **Mostrar em 3D** (*Show in 3D*) desenha um anel no solo para cada risco, na cor do seu grupo (figura [15](#fig:pha_3d_riskmap)). **Salvar o cartaz...** (*Save the poster...*) grava o mapa em páginas A3 em paisagem, como PDF ou PNG, com a planta e a tabela dos riscos (figura [16](#fig:pha_poster)). **Formulário do documento...** (*Document form...*), ao lado de **Exportar para o Excel...**, escolhe o formulário da pasta de trabalho e do cartaz, Petrobras N-381 ou ISO 7200, e preenche os seus campos (seção [Formulários dos documentos](247-desenhos-com-o-cadcraft.md#sec:document_forms)).
 
 
 

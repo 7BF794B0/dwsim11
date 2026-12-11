@@ -34,6 +34,30 @@ Cada desenho é salvo como um arquivo DXF; o DWG, o PDF e o PNG ao lado dele pod
 
 
 
+#### Formulários dos documentos<span id="sec:document_forms" label="sec:document_forms"></span>
+
+O botão Formulário do documento... (*Document form...*) do diálogo abre os campos que os formulários dos documentos compartilham. O mesmo botão está nas janelas dos estudos de HAZOP e LOPA, da Gestão de Mudanças e da Análise Preliminar de Riscos, para que os desenhos e os relatórios das ferramentas de Segurança de Processo usem os mesmos dados. O DWSIM guarda os campos com as configurações das ferramentas CAD.
+
+- **Projeto** (*Project*): a empresa dona do documento, o número do projeto, o cliente, o programa, a área, o departamento, a solicitação de mudança, a confidencialidade, um campo livre e o logotipo. A lista de confidencialidade tem os quatro níveis da N-381 (PÚBLICA, INTERNA, RESERVADA e CONFIDENCIAL), e você pode digitar outro.
+
+- **Revisão e responsáveis** (*Revision and people*): a letra ou o número da revisão atual, a sua situação e a sua descrição, e quem a elaborou, verificou e aprovou.
+
+- **Contratada:** a empresa, o contrato, o responsável técnico, o registro e o número do documento na contratada, que preenchem o campo 18 da N-381.
+
+- **Revisões anteriores** (*Earlier revisions*): as revisões anteriores à atual, da mais antiga para a mais recente. A primeira folha da N-381 as lista no seu índice de revisões, e os desenhos as listam na tabela de revisões.
+
+- **Rodapé da N-381** (*Footer of N-381*): o texto ao pé da primeira folha e da legenda (item 4.3.3 da norma). Quando você o deixa vazio, os formulários usam o texto da norma.
+
+Formulário dos relatórios (*Form of the reports*) escolhe o formulário dos arquivos Word, PDF e Excel que as ferramentas de Segurança de Processo escrevem:
+
+- **Nenhum** (*None*): o leiaute do DWSIM, que os relatórios tinham antes.
+
+- **Petrobras N-381:** os arquivos Word e PDF começam com a primeira folha do Anexo A (Figura A.1), com o índice de revisões. As páginas seguintes levam o cabeçalho da Figura A.2 quando estão em retrato e a legenda da Figura A.3 quando estão em paisagem. Os rótulos do formulário estão em português, como a norma os escreve, e o texto está em Arial.
+
+- **ISO 7200:** a primeira página começa com o cabeçalho de documento da ISO 7200, e as páginas seguintes levam uma faixa com o proprietário, o título, o número, a revisão e a página. Os rótulos estão em inglês.
+
+Quando um formulário é escolhido, as pastas de trabalho do Excel levam o proprietário, o título, o número e a revisão no cabeçalho da página, e o número da página no rodapé. O cartaz do mapa de riscos da NR-5 leva a legenda da N-381 ou o cabeçalho da ISO 7200 no seu canto inferior direito. As revisões de um estudo se tornam as revisões do seu relatório: a primeira é a emissão original (0), e as seguintes são A, B, C na N-381 ou 1, 2, 3 na ISO 7200. O logotipo vai para o campo 1 da N-381 e para o campo ao lado do proprietário na ISO 7200. O DWSIM não desenha a marca da Petrobras, então a empresa coloca ali o seu próprio logotipo, e o DWSIM deixa o campo 31 (o código QR) em branco.
+
 #### Diagrama de fluxo de processo
 
 Cada operação unitária é desenhada como o seu símbolo de equipamento onde o seu ícone está no fluxograma, e cada corrente é desenhada ao longo de uma rota de segmentos horizontais e verticais que mantém um afastamento dos itens e das outras linhas (a Folga das linhas (*Line clearance*) do diálogo, em mm na folha). As correntes são numeradas, e uma tabela de correntes dá as condições, as vazões e as vazões por componente de cada corrente nas unidades do fluxograma.

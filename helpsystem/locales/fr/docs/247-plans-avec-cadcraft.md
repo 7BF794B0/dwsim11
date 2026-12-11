@@ -34,6 +34,30 @@ Chaque plan est enregistré comme un fichier DXF ; le DWG, le PDF et le PNG à c
 
 
 
+#### Cartouches des documents<span id="sec:document_forms" label="sec:document_forms"></span>
+
+Le bouton Cartouche du document... (*Document form...*) de la boîte de dialogue ouvre les champs que les cartouches des documents ont en commun. Le même bouton se trouve dans les fenêtres des études HAZOP et LOPA, de la Gestion des modifications et de l’Analyse préliminaire des risques, afin que les dessins et les rapports des outils de Sécurité des procédés reprennent les mêmes données. DWSIM garde les champs avec les paramètres des outils de CAO.
+
+- **Projet** (*Project*) : la société propriétaire du document, le numéro de projet, le client, le programme, la zone, le service, la demande de modification, la confidentialité, un champ libre et le logo. La liste de confidentialité contient les quatre niveaux de la N-381 (PÚBLICA, INTERNA, RESERVADA et CONFIDENCIAL), et vous pouvez en saisir un autre.
+
+- **Révision et intervenants** (*Revision and people*) : la lettre ou le numéro de la révision actuelle, son statut et sa description, et qui l’a établie, vérifiée et approuvée.
+
+- **Prestataire :** la société, le contrat, le responsable technique, l’immatriculation et le numéro du document chez le prestataire, qui remplissent le champ 18 de la N-381.
+
+- **Révisions antérieures** (*Earlier revisions*) : les révisions antérieures à la révision actuelle, de la plus ancienne à la plus récente. La première feuille de la N-381 les liste dans son index des révisions, et les dessins les listent dans le tableau des révisions.
+
+- **Pied de page de la N-381** (*Footer of N-381*) : le texte au bas de la première feuille et de la légende (point 4.3.3 de la norme). Si vous le laissez vide, les cartouches reprennent le texte de la norme.
+
+Cartouche des rapports (*Form of the reports*) choisit le cartouche des fichiers Word, PDF et Excel que les outils de Sécurité des procédés écrivent :
+
+- **Aucune** (*None*) : la mise en page de DWSIM, que les rapports avaient auparavant.
+
+- **Petrobras N-381 :** les fichiers Word et PDF commencent par la première feuille de l’Annexe A (Figure A.1), avec l’index des révisions. Les pages suivantes portent l’en-tête de la Figure A.2 lorsqu’elles sont en portrait et la légende de la Figure A.3 lorsqu’elles sont en paysage. Les libellés du formulaire sont en portugais, comme la norme les écrit, et le texte est en Arial.
+
+- **ISO 7200 :** la première page commence par l’en-tête de document de l’ISO 7200, et les pages suivantes portent une bande avec le propriétaire, le titre, le numéro, la révision et la page. Les libellés sont en anglais.
+
+Lorsqu’un cartouche est choisi, les classeurs Excel portent le propriétaire, le titre, le numéro et la révision dans l’en-tête de page, et le numéro de page dans le pied de page. L’affiche de la carte des risques de la NR-5 porte la légende de la N-381 ou l’en-tête de l’ISO 7200 dans son coin inférieur droit. Les révisions d’une étude deviennent les révisions de son rapport : la première est l’émission originale (0), et les suivantes sont A, B, C dans la N-381 ou 1, 2, 3 dans l’ISO 7200. Le logo va dans le champ 1 de la N-381 et dans le champ à côté du propriétaire dans l’ISO 7200. DWSIM ne dessine pas la marque de Petrobras, donc la société y met son propre logo, et DWSIM laisse le champ 31 (le code QR) vide.
+
 #### Schéma de procédé
 
 Chaque opération unitaire est dessinée comme son symbole d’équipement là où se trouve son icône sur le schéma de procédé, et chaque courant le long d’un tracé de segments horizontaux et verticaux qui garde un dégagement par rapport aux éléments et aux autres lignes (le dégagement des lignes de la boîte de dialogue, en mm sur la feuille). Les courants sont numérotés, et un tableau des courants donne les conditions, les débits et les débits des composés de chaque courant dans les unités du schéma de procédé.

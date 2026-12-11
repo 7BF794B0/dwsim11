@@ -367,7 +367,7 @@ A risk map is a drawing of the plant with a circle at each place where people me
 
 
 
-**Show on the plot plan** draws the circles under each place, and **Show in 3D** draws a ring on the ground for each risk in the colour of its group (figure [15](#fig:pha_3d_riskmap)). **Save the poster...** writes the map on A3 landscape pages, as PDF or PNG, with the plan and the table of the risks (figure [16](#fig:pha_poster)).
+**Show on the plot plan** draws the circles under each place, and **Show in 3D** draws a ring on the ground for each risk in the colour of its group (figure [15](#fig:pha_3d_riskmap)). **Save the poster...** writes the map on A3 landscape pages, as PDF or PNG, with the plan and the table of the risks (figure [16](#fig:pha_poster)). **Document form...**, next to **Export to Excel...**, chooses the form of the workbook and of the poster, Petrobras N-381 or ISO 7200, and fills in its fields (section [Document forms](247-drawings-with-cadcraft.md#sec:document_forms)).
 
 
 

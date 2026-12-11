@@ -34,6 +34,30 @@ Cada plano se guarda como un archivo DXF; el DWG, el PDF y el PNG que lo acompa�
 
 
 
+#### Formatos de los documentos<span id="sec:document_forms" label="sec:document_forms"></span>
+
+El botón Formato del documento... (*Document form...*) del diálogo abre los campos que comparten los formatos de los documentos. El mismo botón está en las ventanas de los estudios HAZOP y LOPA, de la Gestión del cambio y del Análisis preliminar de peligros, para que los dibujos y los informes de las herramientas de Seguridad de procesos usen los mismos datos. DWSIM guarda los campos con la configuración de las herramientas CAD.
+
+- **Proyecto** (*Project*): la empresa propietaria del documento, el número de proyecto, el cliente, el programa, el área, el departamento, la solicitud de cambio, la confidencialidad, un campo libre y el logotipo. La lista de confidencialidad tiene los cuatro niveles de la N-381 (PÚBLICA, INTERNA, RESERVADA y CONFIDENCIAL), y puede escribir otro.
+
+- **Revisión y responsables** (*Revision and people*): la letra o el número de la revisión actual, su estado y su descripción, y quién la elaboró, revisó y aprobó.
+
+- **Contratista:** la empresa, el contrato, el responsable técnico, el registro y el número del documento en el contratista, que llenan el campo 18 de la N-381.
+
+- **Revisiones anteriores** (*Earlier revisions*): las revisiones anteriores a la actual, de la más antigua a la más reciente. La primera hoja de la N-381 las lista en su índice de revisiones, y los dibujos las listan en la tabla de revisiones.
+
+- **Pie de página de la N-381** (*Footer of N-381*): el texto al pie de la primera hoja y de la leyenda (ítem 4.3.3 de la norma). Cuando lo deja vacío, los formatos usan el texto de la norma.
+
+Formato de los informes (*Form of the reports*) elige el formato de los archivos Word, PDF y Excel que escriben las herramientas de Seguridad de procesos:
+
+- **Ninguno** (*None*): el diseño de DWSIM, que los informes tenían antes.
+
+- **Petrobras N-381:** los archivos Word y PDF empiezan con la primera hoja del Anexo A (Figura A.1), con el índice de revisiones. Las páginas siguientes llevan el encabezado de la Figura A.2 cuando están en vertical y la leyenda de la Figura A.3 cuando están en horizontal. Las etiquetas del formato están en portugués, como las escribe la norma, y el texto está en Arial.
+
+- **ISO 7200:** la primera página empieza con el encabezado de documento de la ISO 7200, y las páginas siguientes llevan una franja con el propietario, el título, el número, la revisión y la página. Las etiquetas están en inglés.
+
+Cuando se elige un formato, los libros de Excel llevan el propietario, el título, el número y la revisión en el encabezado de página, y el número de página en el pie. El cartel del mapa de riesgos de la NR-5 lleva la leyenda de la N-381 o el encabezado de la ISO 7200 en su esquina inferior derecha. Las revisiones de un estudio se vuelven las revisiones de su informe: la primera es la emisión original (0), y las siguientes son A, B, C en la N-381 o 1, 2, 3 en la ISO 7200. El logotipo va al campo 1 de la N-381 y al campo junto al propietario en la ISO 7200. DWSIM no dibuja la marca de Petrobras, así que la empresa pone allí su propio logotipo, y DWSIM deja en blanco el campo 31 (el código QR).
+
 #### Diagrama de flujo de proceso
 
 Cada operación unitaria se dibuja como su símbolo de equipo donde está su icono en el diagrama de flujo, y cada corriente a lo largo de un trazado de segmentos horizontales y verticales que mantiene una separación respecto de los elementos y de las demás líneas (la separación de líneas del diálogo, en mm sobre la hoja). Las corrientes están numeradas, y una tabla de corrientes da las condiciones, los caudales y los caudales por compuesto de cada corriente en las unidades del diagrama de flujo.

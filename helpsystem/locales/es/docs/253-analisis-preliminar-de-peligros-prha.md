@@ -367,7 +367,7 @@ Un mapa de riesgos es un dibujo de la planta con un círculo en cada lugar donde
 
 
 
-**Mostrar en el plano de implantación** (*Show on the plot plan*) dibuja los círculos debajo de cada lugar, y **Mostrar en 3D** (*Show in 3D*) dibuja un anillo sobre el suelo para cada riesgo en el color de su grupo (figura [15](#fig:pha_3d_riskmap)). **Guardar el cartel...** (*Save the poster...*) escribe el mapa en páginas A3 apaisadas, en PDF o PNG, con el plano y la tabla de los riesgos (figura [16](#fig:pha_poster)).
+**Mostrar en el plano de implantación** (*Show on the plot plan*) dibuja los círculos debajo de cada lugar, y **Mostrar en 3D** (*Show in 3D*) dibuja un anillo sobre el suelo para cada riesgo en el color de su grupo (figura [15](#fig:pha_3d_riskmap)). **Guardar el cartel...** (*Save the poster...*) escribe el mapa en páginas A3 apaisadas, en PDF o PNG, con el plano y la tabla de los riesgos (figura [16](#fig:pha_poster)). **Formato del documento...** (*Document form...*), junto a **Exportar a Excel...**, elige el formato del libro y del cartel, Petrobras N-381 o ISO 7200, y llena sus campos (sección [Formatos de los documentos](247-planos-con-cadcraft.md#sec:document_forms)).
 
 
 

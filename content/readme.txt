@@ -1,6 +1,6 @@
 ==================================================
 DWSIM - Open Source Process Simulator
-Version 11.0.0
+Version 11.0.1
 Copyright (c) 2017-2026 Daniel Wagner and contributors
 Copyright (c) 2008-2016 Daniel Wagner, Gregor Reichert, Gustavo Leon
 ==================================================
@@ -39,10 +39,28 @@ VERSION HISTORY / CHANGELOG
 
 The full changelog including souce code changes can be viewed at https://github.com/DanWBR/dwsim11/commits/windows
 
+Version 11.0.1
+
+- [NEW] DWSIM 3D with OpenGL: the "Use OpenGL in DWSIM 3D" setting in the Options window (classic) and in the Preferences (cross-platform), and DWSIM switches to OpenGL by itself when the 3D window closes in its first 90 s
+- [NEW] What's New window: opens the release notes in the interface language, with 11.0.1 and 11.0.0 translated into the eight languages
+- [CHG] Cross-Platform interface: the drop-down lists of the editors widen to fit their longest option, up to 320 px
+- [FIX] DWSIM 3D crashed as soon as it opened on some Intel UHD Graphics drivers: DWSIM reopens the window with OpenGL and keeps that choice, so the override file isn't needed any more
+- [FIX] Flowsheets with the Wind Turbine, Solar Panel, PEM Fuel Cell, Water Electrolyzer, Reaktoro Gibbs Reactor and the other engine unit operations failed to load when the interface was in another language
+- [FIX] Classic interface: translated labels covered their fields in about 50 editors and panels
+- [FIX] Classic interface: the extensions tab of the Options window didn't scroll, so the bottom of the SolidCraft group was cut off at 200 %
+- [FIX] Cross-Platform interface: drop-down lists showed translated options in the box and in the open list
+- [FIX] Cross-Platform interface: the editors showed the compound Water and other names that match an interface text translated
+- [FIX] Cross-Platform interface: the status line of the editors wasn't translated and cut off the date of the last calculation
+- [FIX] Plus process blocks (pulp and paper, wastewater, alumina, cement, fertilizers and the others): parameter names, sections, results, ports and help showed in English in every language, and a long help pushed the classic editor's tabs out of view
+- [FIX] Classic interface: some message boxes showed in English, such as the offer to open the DWSIM Assistant settings and the database installation messages
+- [FIX] Classic interface: the taskbar showed the generic Windows icon while DWSIM started and loaded a simulation
+- [FIX] Classic interface: a long translation of the Patreon notice ran under the buttons on its right
+- [FIX] Case Library: DWSIM showed an internal temporary file name while a case loaded and in the window title
+
 Version 11.0.0
 
 - [NEW] DWSIM 3D (CAD Tools > 3D Designer/Viewer): the flowsheet as a 3D plant that stays in step with the simulation, in both interfaces and on Windows, Linux and macOS, sized from the equipment results, with day and night, weather, operators on rounds, maintenance crews, flyby videos and a person who walks the plant, turns hand valves and reads local gauges
-- [NEW] DWSIM 3D site builder: buildings, roads, fences, trees, vehicles, safety items and utilities around the plant, whose costs and materials can feed the Techno-Economic Analysis and the Life Cycle Assessment
+- [NEW] DWSIM 3D site builder: buildings, roads, fences, trees, vehicles, safety items and utilities around the plant, whose costs and materials can feed the Techno-Economic Analysis and the Life Cycle Assessment, and which the plot plan, the SolidCraft model and the clash check of the CAD tools take in
 - [NEW] DWSIM 3D plant model import: a 3D model of the plant from a plant design program (3D DWF or DWFX), IFC, glTF, OBJ, STL, PLY or FBX, or STEP, IGES, Rhino and FreeCAD through SolidCraft, shown in the place of the equipment
 - [NEW] DWSIM 3D in dynamic mode: liquid levels, valve openings, running machines and burner glow on the equipment, and with a digital twin the plant and model values of each object with their residuals
 - [NEW] Plant View, Plant Designer and Flare in 3D (Plus): the pipe network shown and drawn on the plant in 3D, and the flare stack at its real size in the DWSIM 3D window with its flame and the radiation over the plant
@@ -114,6 +132,7 @@ Version 11.0.0
 - [NEW] New Simulation wizard (both interfaces): starting point (blank, process of the catalog, ready-made example or AI assistant), process, compounds, suggested reactions, recommended property packages, and units and options; Cancel leaves the simulation as it was
 - [NEW] Dynamics Wizard (both interfaces): sizes separators, tanks and valves from the steady state, adds the pressure, level and interface loops, sets the pressure or flow specification of feeds and products, and runs a short test after applying the changes
 - [NEW] Pipe Network Report (Plus, Tools menu of the network designer): summary, diagram, one data table for each kind of block, streams on the connections, profiles of each pipe segment and continuous profiles along paths of several pipe segments, in the report window, with export to PDF, Word, Excel, HTML, CSV and text
+- [NEW] PID controller: ratio, split-range and on-off modes, set on a Modes page of the Cross-Platform editor and through the Fluent API (contributed by Spogis)
 - [CHG] Recycle, Global Broyden: the tear vector now carries each compound's flow and is scaled, so the flowsheet's flow and composition converge too; flowsheets saved on Global Broyden converge in a different number of passes than before; Broyden starts its matrix over when a step is more than 100 times longer than the residual
 - [CHG] Equilibrium Reactor: a new reactor starts with an internal loop tolerance of 1e-7 (it was 1e-3, which left the outlet up to a few 1e-3 mole fraction away from equilibrium at the same cost); files saved before keep their tolerances and their results
 - [CHG] Update check at startup: reads the latest published release of the running edition on GitHub (open edition or Patreon Edition), skips release candidates and shows its list of changes; opens the release page when download and install is off
@@ -141,6 +160,7 @@ Version 11.0.0
 - [CHG] AI-Assisted Convergence Enhancer: the extension was removed, and flashes and reactors converge with their own methods
 - [CHG] Naphtali-Sandholm columns and Gibbs reactor: the Newton solver reuses the evaluation at the accepted point and keeps the matrix for a few steps (Shamanskii steps)
 - [CHG] Fluent API guide: all sixteen examples run as printed in Python, C# and VB.NET
+- [CHG] AI assistant: it checks the supporter key that DWSIM passes to it when it starts, so it offers the Azure model without the key being entered in its settings
 - [FIX] SRK and the Peng-Robinson family: a fugacity coefficient that overflowed came back as infinity and failed the flash or the Gibbs reactor
 - [FIX] PT flash: a two-phase split that didn't add up to the feed was returned with a mass balance error; it is now solved again with three phases
 - [FIX] Conversion reactor: parallel reactions that asked for more of a compound than the feed had gave it a negative outlet flow
@@ -176,6 +196,9 @@ Version 11.0.0
 - [FIX] Valve in dynamic mode with a flow specification: the other pressure comes from the full valve equation, choked flow included, so it matches the steady state (new valve option, off for valves of older files)
 - [FIX] Valve in a Kv or Cv mode at the choked-flow limit: the outlet pressure is the pressure at which the flow chokes, with a warning, where the calculation could stop with a capacity error
 - [FIX] Pipe Network profile plots: the distance ran one increment too far for each section of a pipe, so a path of 8900 m ended at 9120 m
+- [FIX] PID controller under a cascade master: a run wrote the computed setpoint over the setpoint entered for the slave, which kept it after the run and in the saved file
+- [FIX] Cross-Platform interface: an extension built on a property package failed to load, as the asphaltene tools did
+- [FIX] AI assistant: DWSIM reported that the server didn't start when its first start took longer than 20 s
 
 Version 10.3.0
 
