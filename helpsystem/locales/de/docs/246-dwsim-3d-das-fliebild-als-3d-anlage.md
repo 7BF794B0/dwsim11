@@ -319,6 +319,8 @@ Beide Optionen sind standardmäßig aus, und sie sind nur verfügbar, wenn die S
 
 DWSIM zeichnet den Zugang, den die Bediener benutzen, um die Anlage zu erreichen. Ein stehender Behälter, der höher als 8 m ist, erhält alle 6 m einen Bühnenring mit Handlauf, Knieleiste und Fußleiste sowie eine Leiter mit Rückenschutz vom Boden aus. Wenn das Handrad eines handbetätigten Ventils höher als 1.83 m über dem Boden liegt und keine Bühne es erreicht, fügt DWSIM unter dem Handrad eine Bühne hinzu, wobei das Handrad 300 mm innerhalb ihrer Kante liegt. Der Weg nach oben ist eine Treppe, wenn das Ventil drosselt (ein Durchgangsventil oder ein Eckventil), weil es oft bedient wird, und eine Leiter für die übrigen Ventile, mit Rückenschutz ab 3 m (ISO 14122).
 
+Wenn das Handrad oder der Hebel über dem Kopf eines Behälters mit Ringen liegt, liegt die Bühne auf dem Behälter auf und reicht über seinen obersten Ring hinaus, wo eine kurze Leiter beginnt. Der Bediener steigt die Leiter mit Rückenschutz des Behälters bis zu diesem Ring hinauf und dann die kurze Leiter, sodass ein einzelner Abschnitt nicht mehr als 10 m steigt (ISO 14122-4).
+
 
 
 

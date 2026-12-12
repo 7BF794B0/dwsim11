@@ -4228,8 +4228,10 @@ func _run_screens() -> void:
 
 ## The platforms and ladders of the plant ("--selftest-item=climb", with a scene that has a tall column
 ## and a deck with a stairway): the operator takes the ladder of the column, climbs to its first
-## ring, steps off, walks round the ring against its handrail, climbs down and steps off at the foot;
-## then walks up the stairway to its deck and tries to walk off the deck. The checks go to
+## ring, steps off, walks round the ring against its handrail, climbs down and steps off at the foot.
+## When a ladder starts on a ring (to a deck on top of a vessel), the operator takes it on the ring, steps
+## off on the deck, and climbs back down onto the ring. Then the operator walks up the stairway to its deck
+## and tries to walk off the deck. The checks go to
 ## selftest_climb.json, with pictures.
 func _run_climb() -> void:
 	OS.low_processor_usage_mode = false
@@ -4299,6 +4301,46 @@ func _run_climb() -> void:
 		await _wait(0.4)
 		res["back_on_ground"] = fm.climbing.is_empty() and absf(fm.feet_y - (l["foot"] as Vector3).y) < 0.05
 		res["climbed_m"] = snappedf(fm.climbed_m, 0.1)
+	# a ladder that starts on a ring, up to a deck on top of a vessel: on at the ring, off on the deck, and back
+	var top_l: Dictionary = {}
+	for x in acc.ladders:
+		if (x["foot"] as Vector3).y > 0.3:
+			top_l = x
+			break
+	if not top_l.is_empty():
+		var f: Vector3 = top_l["foot"]
+		var land := float((top_l["landings"] as Array).back())
+		fm.body.global_position = acc.climber_at(top_l, f.y)
+		fm.feet_y = f.y
+		fm.yaw = atan2((top_l["out"] as Vector3).x, (top_l["out"] as Vector3).z)
+		await _wait(0.5)
+		res["ring_ladder_near"] = not acc.ladder_near(fm.position_now(), fm.feet_y).is_empty()
+		_key(KEY_E)
+		await _wait(0.3)
+		_key_hold(KEY_W, true)
+		await _wait((land - f.y) / acc.CLIMB + 1.5)
+		_key_hold(KEY_W, false)
+		res["ring_ladder_stop"] = snappedf(fm.climb_y, 0.01)
+		res["ring_ladder_deck"] = snappedf(land, 0.01)
+		_key(KEY_E)
+		await _wait(0.4)
+		res["on_top_deck"] = fm.climbing.is_empty() and absf(fm.feet_y - land) < 0.02 and not acc.deck_under(fm.position_now(), fm.feet_y).is_empty()
+		await _grab("climb_6_top_deck")
+		# back to the edge of the deck where the ladder arrives, and down
+		fm.body.global_position = Vector3(f.x, land, f.z) - (top_l["out"] as Vector3) * 0.25
+		fm.feet_y = land
+		await _wait(0.3)
+		res["top_deck_ladder_near"] = not acc.ladder_near(fm.position_now(), fm.feet_y).is_empty()
+		_key(KEY_E)
+		await _wait(0.3)
+		res["down_climbing"] = not fm.climbing.is_empty()
+		_key_hold(KEY_S, true)
+		await _wait((land - f.y) / acc.CLIMB + 1.5)
+		_key_hold(KEY_S, false)
+		_key(KEY_E)
+		await _wait(0.4)
+		res["feet_after_down"] = snappedf(fm.feet_y, 0.01)
+		res["off_on_ring_below"] = fm.climbing.is_empty() and absf(fm.feet_y - f.y) < 0.05 and not acc.deck_under(fm.position_now(), fm.feet_y).is_empty()
 	# the stairway: from its foot up to its deck, and not off the deck
 	if not acc.stairs.is_empty():
 		var st: Dictionary = acc.stairs[0]
@@ -4325,6 +4367,13 @@ func _run_climb() -> void:
 		main.rig.glide_to((st["head"] as Vector3), 14.0, 0.3)
 		await _wait(1.5)
 		await _grab("climb_5_decks")
+	if not top_l.is_empty():
+		if fm.active:
+			fm.leave()
+			await _wait(0.5)
+		main.rig.glide_to((top_l["foot"] as Vector3) + Vector3(0, 1.0, 0), 12.0, 0.3)
+		await _wait(1.5)
+		await _grab("climb_7_top_deck_outside")
 	_save_json("selftest_climb.json", res)
 	get_tree().quit()
 

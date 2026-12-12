@@ -1099,6 +1099,18 @@ msgstr "重置 3D 裝置佈局..."
 msgid "CADCraft: drawing {0} of {1}, line {2}"
 msgstr "CADCraft：圖紙 {0}/{1}，管線 {2}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform on top of a vessel, with a ladder from its ring"
+msgstr "容器頂部的閥門操作平臺，帶從其環形平臺起的直梯"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a stairway"
+msgstr "帶斜梯的閥門操作平臺"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a ladder"
+msgstr "帶直梯的閥門操作平臺"
+
 #: extensions/DWSIM.Extensions.SolidCraft/PlotPlan.cs
 msgid "CADCraft: drawing the plot plan"
 msgstr "CADCraft：正在繪製總平面佈置圖"

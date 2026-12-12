@@ -319,6 +319,8 @@ Ambas opciones están desactivadas de forma predeterminada, y solo están dispon
 
 DWSIM dibuja el acceso que los operadores usan para llegar a los equipos de la planta. Un recipiente vertical de más de 8 m de altura recibe un anillo de plataforma cada 6 m, con pasamanos, barandilla intermedia y rodapié, y una escalera marinera con jaula desde el nivel del suelo. Cuando el volante de una válvula manual está a más de 1.83 m sobre el nivel del suelo y ninguna plataforma lo alcanza, DWSIM agrega una plataforma debajo del volante, con el volante a 300 mm dentro de su borde. El acceso es una escalera cuando la válvula regula el flujo (una válvula de globo o una válvula angular), porque se maniobra con frecuencia, y una escalera marinera para las demás válvulas, con jaula a partir de 3 m (ISO 14122).
 
+Cuando el volante o la palanca está sobre el cabezal de un recipiente que tiene anillos, la plataforma se apoya en el recipiente y se extiende sobre su anillo más alto, donde comienza una escalera marinera corta. El operador sube por la escalera marinera con jaula del recipiente hasta ese anillo y luego por la escalera corta, de modo que un solo tramo no sube más de 10 m (ISO 14122-4).
+
 
 
 

@@ -319,6 +319,8 @@ Les deux options sont désactivées par défaut, et elles ne sont disponibles qu
 
 DWSIM dessine les accès que les opérateurs utilisent pour atteindre l’unité. Un récipient vertical de plus de 8 m de haut reçoit un anneau de plateforme tous les 6 m, avec un garde-corps, une lisse intermédiaire et une plinthe, ainsi qu’une échelle à crinoline depuis le niveau du sol. Lorsque le volant d’une vanne manuelle se trouve à plus de 1.83 m au-dessus du niveau du sol et qu’aucune plateforme ne l’atteint, DWSIM ajoute une plateforme sous le volant, le volant étant à 300 mm à l’intérieur de son bord. Le chemin d’accès est un escalier lorsque la vanne sert à réguler (une vanne à globe ou une vanne d’angle), parce qu’elle est manœuvrée souvent, et une échelle pour les autres vannes, avec une crinoline au-dessus de 3 m (ISO 14122).
 
+Lorsque le volant ou le levier se trouve au-dessus du fond d’un réservoir qui a des plateformes annulaires, la plateforme repose sur le réservoir et s’avance au-dessus de son anneau le plus haut, où commence une échelle courte. L’opérateur monte l’échelle à crinoline du réservoir jusqu’à cet anneau, puis l’échelle courte, de sorte qu’une seule volée ne monte pas à plus de 10 m (ISO 14122-4).
+
 
 
 

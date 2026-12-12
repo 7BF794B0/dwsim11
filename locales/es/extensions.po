@@ -1102,6 +1102,18 @@ msgstr "Restablecer disposición 3D de la planta..."
 msgid "CADCraft: drawing {0} of {1}, line {2}"
 msgstr "CADCraft: plano {0} de {1}, línea {2}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform on top of a vessel, with a ladder from its ring"
+msgstr "Plataforma de acceso a válvula sobre un recipiente, con una escalera marinera desde su anillo"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a stairway"
+msgstr "Plataforma de acceso a válvula con escalera"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a ladder"
+msgstr "Plataforma de acceso a válvula con escalera marinera"
+
 #: extensions/DWSIM.Extensions.SolidCraft/PlotPlan.cs
 msgid "CADCraft: drawing the plot plan"
 msgstr "CADCraft: dibujando el plano de implantación"

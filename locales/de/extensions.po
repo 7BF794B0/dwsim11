@@ -1102,6 +1102,18 @@ msgstr "3D-Anlagenanordnung zurücksetzen..."
 msgid "CADCraft: drawing {0} of {1}, line {2}"
 msgstr "CADCraft: Zeichnung {0} von {1}, Leitung {2}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform on top of a vessel, with a ladder from its ring"
+msgstr "Ventilbühne oben auf einem Behälter, mit einer Leiter von seinem Ring"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a stairway"
+msgstr "Ventilbühne mit Treppe"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a ladder"
+msgstr "Ventilbühne mit Leiter"
+
 #: extensions/DWSIM.Extensions.SolidCraft/PlotPlan.cs
 msgid "CADCraft: drawing the plot plan"
 msgstr "CADCraft: Aufstellungsplan wird gezeichnet"

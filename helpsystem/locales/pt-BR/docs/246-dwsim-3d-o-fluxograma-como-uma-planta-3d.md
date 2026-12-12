@@ -319,6 +319,8 @@ As duas opções vêm desligadas por padrão, e elas só ficam disponíveis quan
 
 O DWSIM desenha o acesso que os operadores usam para chegar aos equipamentos da planta. Um vaso vertical com mais de 8 m de altura recebe um anel de plataforma a cada 6 m, com guarda-corpo, travessão intermediário e rodapé, e uma escada de marinheiro com gaiola a partir do piso. Quando o volante de uma válvula manual fica a mais de 1.83 m acima do piso e nenhuma plataforma o alcança, o DWSIM adiciona uma plataforma sob o volante, com o volante a 300 mm da borda. O acesso é uma escadaria quando a válvula é de controle de vazão por estrangulamento (uma válvula globo ou angular), porque ela é manobrada com frequência, e uma escada de marinheiro para as outras válvulas, com gaiola acima de 3 m (ISO 14122).
 
+Quando o volante ou a alavanca fica sobre o tampo de um vaso que tem anéis, a plataforma se apoia no vaso e avança sobre o seu anel mais alto, onde começa uma escada de marinheiro curta. O operador sobe a escada com gaiola do vaso até esse anel e depois a escada curta, de modo que um único lance não sobe mais de 10 m (ISO 14122-4).
+
 
 
 

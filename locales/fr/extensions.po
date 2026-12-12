@@ -1102,6 +1102,18 @@ msgstr "Réinitialiser l'implantation 3D de l'installation..."
 msgid "CADCraft: drawing {0} of {1}, line {2}"
 msgstr "CADCraft: plan {0} sur {1}, ligne {2}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform on top of a vessel, with a ladder from its ring"
+msgstr "Plateforme d'accès à vanne au sommet d'un récipient, avec une échelle depuis son anneau"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a stairway"
+msgstr "Plateforme d'accès à vanne avec escalier"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a ladder"
+msgstr "Plateforme d'accès à vanne avec échelle"
+
 #: extensions/DWSIM.Extensions.SolidCraft/PlotPlan.cs
 msgid "CADCraft: drawing the plot plan"
 msgstr "CADCraft: dessin du plan d'implantation"

@@ -1099,6 +1099,18 @@ msgstr "Atur Ulang Tata Letak 3D Pabrik..."
 msgid "CADCraft: drawing {0} of {1}, line {2}"
 msgstr "CADCraft: gambar {0} dari {1}, jalur {2}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform on top of a vessel, with a ladder from its ring"
+msgstr "Platform akses katup di atas bejana, dengan tangga vertikal dari cincinnya"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a stairway"
+msgstr "Platform akses katup dengan tangga miring"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a ladder"
+msgstr "Platform akses katup dengan tangga vertikal"
+
 #: extensions/DWSIM.Extensions.SolidCraft/PlotPlan.cs
 msgid "CADCraft: drawing the plot plan"
 msgstr "CADCraft: menggambar denah tata letak"

@@ -1105,6 +1105,18 @@ msgstr "Сбросить 3D-компоновку установки..."
 msgid "CADCraft: drawing {0} of {1}, line {2}"
 msgstr "CADCraft: чертеж {0} из {1}, линия {2}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform on top of a vessel, with a ladder from its ring"
+msgstr "Площадка обслуживания клапана на верху аппарата, с вертикальной лестницей от его кольцевой площадки"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a stairway"
+msgstr "Площадка обслуживания клапана с маршевой лестницей"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a ladder"
+msgstr "Площадка обслуживания клапана с вертикальной лестницей"
+
 #: extensions/DWSIM.Extensions.SolidCraft/PlotPlan.cs
 msgid "CADCraft: drawing the plot plan"
 msgstr "CADCraft: построение плана расположения"

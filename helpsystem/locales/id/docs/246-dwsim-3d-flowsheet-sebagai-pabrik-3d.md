@@ -319,6 +319,8 @@ Kedua opsi nonaktif secara bawaan, dan hanya tersedia jika simulasi memiliki lok
 
 DWSIM menggambar akses yang digunakan operator untuk mencapai bagian-bagian pabrik. Bejana vertikal yang lebih tinggi dari 8 m mendapat cincin platform setiap 6 m, lengkap dengan pegangan tangan, rel tengah, dan papan kaki, serta tangga vertikal bersangkar dari permukaan tanah. Jika roda tangan katup manual berada lebih tinggi dari 1.83 m di atas permukaan tanah dan tidak terjangkau oleh platform, DWSIM menambahkan platform di bawah roda tangan itu, dengan roda tangan berjarak 300 mm di dalam tepinya. Jalur naiknya berupa tangga jika katup itu mengatur aliran (katup globe atau katup sudut) karena sering dioperasikan, dan berupa tangga vertikal untuk katup lainnya, dengan sangkar pengaman di atas 3 m (ISO 14122).
 
+Ketika roda tangan atau tuas berada di atas kepala bejana yang memiliki cincin, platform bertumpu pada bejana dan menjorok di atas cincin tertingginya, tempat sebuah tangga vertikal pendek dimulai. Operator menaiki tangga vertikal bersangkar milik bejana sampai cincin itu lalu tangga pendek tersebut, sehingga satu bagian tangga tidak naik lebih dari 10 m (ISO 14122-4).
+
 
 
 

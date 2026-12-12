@@ -319,6 +319,8 @@ Both options are off by default, and they are available only when the simulation
 
 DWSIM draws the access that the operators use to reach the plant. A vertical vessel taller than 8 m gets a ring of platform every 6 m, with a handrail, a knee rail and a toe board, and a caged ladder from grade. When the handwheel of a manual valve stands higher than 1.83 m above grade and a platform doesn’t reach it, DWSIM adds a platform under the handwheel, with the handwheel 300 mm inside its edge. The way up is a stairway when the valve throttles (a globe or an angle valve), because it is worked often, and a ladder for the other valves, with a cage above 3 m (ISO 14122).
 
+When the handwheel or the lever stands over the head of a vessel that has rings, the platform rests on the vessel and reaches out over its highest ring, where a short ladder starts. The operator climbs the caged ladder of the vessel to that ring and then the short ladder, so a single flight doesn’t climb more than 10 m (ISO 14122-4).
+
 
 
 
