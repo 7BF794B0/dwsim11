@@ -916,7 +916,7 @@ msgstr "O CADCraft não conseguiu gravar as folhas de dados: {0}"
 msgid "Data sheets: {0} sheets saved to {1} ({2})."
 msgstr "Folhas de dados: {0} folhas salvas em {1} ({2})."
 
-#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
+#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Plot plan: {0}"
 msgstr "Planta de locação: {0}"
@@ -1279,6 +1279,11 @@ msgstr "Folhas de dados: {0}"
 #, csharp-format
 msgid "Equipment drawings: {0}"
 msgstr "Desenhos dos equipamentos: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Lists: {0}"
+msgstr "Listas: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format

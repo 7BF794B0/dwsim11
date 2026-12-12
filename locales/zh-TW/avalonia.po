@@ -9417,6 +9417,10 @@ msgid "Report"
 msgstr "報告"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
+msgid "Whole plant"
+msgstr "整個工廠"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
 msgid "Logo set"
 msgstr "已設定徽標"
 

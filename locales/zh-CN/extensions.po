@@ -916,7 +916,7 @@ msgstr "CADCraft 无法编写数据表：{0}"
 msgid "Data sheets: {0} sheets saved to {1} ({2})."
 msgstr "数据表：{0} 张表已保存到 {1}（{2}）。"
 
-#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
+#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Plot plan: {0}"
 msgstr "总平面布置图：{0}"
@@ -1277,6 +1277,11 @@ msgstr "数据表:{0}"
 #, csharp-format
 msgid "Equipment drawings: {0}"
 msgstr "设备图:{0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Lists: {0}"
+msgstr "清单:{0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format

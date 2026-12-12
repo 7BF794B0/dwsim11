@@ -140,7 +140,7 @@ namespace DWSIM.Extensions.SolidCraft
                     Background(fs, r, L10n.T("Plot plan"), L10n.T("Drawing the plot plan with CADCraft..."), () =>
                     {
                         ReadMovesFirst(fs, r);
-                        var res = PlotPlanExtender.Export(fs, folder, open, null, r.OutputBase);
+                        var res = PlotPlanExtender.Export(fs, folder, open, null, r.SystemPlotPlanBase(), r.SystemId);
                         return res.Drawing != null ? null : "CADCraft could not draw the plot plan: " + res.Error;
                     });
                     break;
@@ -845,8 +845,25 @@ namespace DWSIM.Extensions.SolidCraft
 
         /// <summary>Draws and saves the plot plan; returns the result. Public for tests and scripts.</summary>
         public static PlotPlan.Result Export(IFlowsheet fs, string cadcraftFolder, bool openInApp, string outputFolder = null, string outputBase = null)
+            => Export(fs, cadcraftFolder, openInApp, outputFolder, outputBase, null);
+
+        /// <summary>
+        /// Draws and saves the plot plan with the equipment of one plant system in heavier outlines of the system's
+        /// colour; the number carries the system's code (PP-CWS-001). Without a system id, the plain plot plan.
+        /// </summary>
+        public static PlotPlan.Result Export(IFlowsheet fs, string cadcraftFolder, bool openInApp, string outputFolder, string outputBase, string systemId)
         {
             var name = PlantModelExtender.ModelName(fs);
+            ProcessFlowDiagram.Highlight highlight = null;
+            DWSIM.SharedClasses.PlantSystems.PlantSystem system = null;
+            if (!string.IsNullOrEmpty(systemId))
+            {
+                var systems = DWSIM.SharedClasses.PlantSystems.PlantSystemSet.Load(fs);
+                system = systems.Find(systemId) ?? throw new ArgumentException(L10n.T("The plant doesn't have a system with the id {0}.", systemId));
+                var c = System.Drawing.ColorTranslator.FromHtml(system.DisplayColour);
+                highlight = new ProcessFlowDiagram.Highlight { Layer = "SYSTEM-" + system.DisplayCode, Color = c.R + "," + c.G + "," + c.B, Label = system.DisplayCode + " " + system.DisplayName };
+                foreach (var o in systems.Members(fs, system.Id)) highlight.Objects.Add(o.Name);
+            }
             if (outputBase != null) outputFolder = Path.GetDirectoryName(outputBase);
             if (outputFolder == null) outputFolder = ProcessFlowDiagramExtender.DrawingsFolder(fs);
             Directory.CreateDirectory(outputFolder);
@@ -859,12 +876,12 @@ namespace DWSIM.Extensions.SolidCraft
                 // L10n: the title block of the drawing, which stays in English like the rest of the drawing
                 Title = "PLOT PLAN",
                 Subtitle = string.IsNullOrWhiteSpace(project) ? name : project,
-                Number = "PP-001",
+                Number = "PP-" + (system == null ? "" : system.DisplayCode + "-") + "001",
                 DocumentType = "PLOT PLAN",
                 Date = DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 PreparedBy = fs.FlowsheetOptions?.SimulationAuthor ?? ""
             };
-            var result = PlotPlan.Export(fs, cadcraftFolder, outputBase ?? Path.Combine(outputFolder, name + " - Plot Plan"), name, options.Style, title);
+            var result = PlotPlan.Export(fs, cadcraftFolder, outputBase ?? Path.Combine(outputFolder, name + (system == null ? "" : " - " + system.DisplayCode) + " - Plot Plan"), name, options.Style, title, highlight);
             foreach (var f in result.Failed.Take(5))
                 fs.ShowMessage(L10n.T("Plot plan: {0}", f), IFlowsheet.MessageType.Warning);
             if (result.Drawing == null)

@@ -915,7 +915,7 @@ msgstr ""
 msgid "Data sheets: {0} sheets saved to {1} ({2})."
 msgstr ""
 
-#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
+#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Plot plan: {0}"
 msgstr ""
@@ -1277,6 +1277,11 @@ msgstr ""
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Equipment drawings: {0}"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Lists: {0}"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs

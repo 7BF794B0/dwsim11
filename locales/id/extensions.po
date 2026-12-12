@@ -916,7 +916,7 @@ msgstr "CADCraft tidak dapat menulis lembar data: {0}"
 msgid "Data sheets: {0} sheets saved to {1} ({2})."
 msgstr "Lembar data: {0} lembar disimpan ke {1} ({2})."
 
-#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
+#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Plot plan: {0}"
 msgstr "Denah tata letak: {0}"
@@ -1277,6 +1277,11 @@ msgstr "Lembar data: {0}"
 #, csharp-format
 msgid "Equipment drawings: {0}"
 msgstr "Gambar peralatan: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Lists: {0}"
+msgstr "Daftar: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format

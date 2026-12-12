@@ -22,6 +22,7 @@ using DWSIM.Automation.FluentAPI;
 using DWSIM.Interfaces;
 using DWSIM.SharedClasses.PlantSystems;
 using DWSIM.Drawing.SkiaSharp;
+using DWSIM.Extensions.SolidCraft;
 using DWSIM.Extensions.SolidCraft.Viewer3D;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
@@ -267,6 +268,63 @@ namespace DWSIM.FluentAPI.Tests
                 finally { if (File.Exists(path)) File.Delete(path); }
             }
             Assert.Throws<System.ArgumentException>(() => PlantSystemExport.ToFile(fs.Inner, "missing", Path.GetTempFileName()));
+        }
+
+        [Test]
+        public void AReportOfOneSystemListsItsObjectsAndNamesIt()
+        {
+            var fs = Plant("SystemsReport");
+            var cw = fs.Systems.Add(PlantSystemKind.CoolingWater);
+            fs.Systems.Assign(cw.Id, "P-CW", "E-CW", "CW-1");
+            var definition = new DWSIM.Reports.ReportDefinition { PlantSystem = cw.Id };
+            var context = new DWSIM.Reports.ReportContext { Flowsheet = fs.Inner, Definition = definition };
+            var entry = new DWSIM.Reports.ReportSectionEntry();
+            var objects = DWSIM.Reports.Sections.SectionTools.Objects(context, entry, o => true).Select(o => o.GraphicObject.Tag).ToList();
+            Assert.That(objects, Is.EquivalentTo(new[] { "P-CW", "E-CW", "CW-1" }));
+            entry.Objects.Add("E-1");
+            Assert.That(DWSIM.Reports.Sections.SectionTools.Objects(context, entry, o => true).Single().GraphicObject.Tag, Is.EqualTo("E-1"), "objects the section names stay");
+            definition.PlantSystem = "";
+            Assert.That(DWSIM.Reports.Sections.SectionTools.Objects(context, new DWSIM.Reports.ReportSectionEntry(), o => true).Count, Is.EqualTo(fs.Inner.SimulationObjects.Count));
+            var before = ((IDictionary<string, object>)fs.Inner.ExtraProperties)[PlantSystemSet.Key];
+            var path = Path.Combine(Path.GetTempPath(), "dwsim_system_report_" + System.Guid.NewGuid().ToString("N") + ".html");
+            try
+            {
+                definition.PlantSystem = cw.Id;
+                definition.Sections.Add(new DWSIM.Reports.ReportSectionEntry { Section = DWSIM.Reports.Sections.FlowsheetDiagramSection.SectionId });
+                DWSIM.Reports.ReportGenerator.Generate(fs.Inner, definition, path);
+                Assert.That(File.ReadAllText(path), Does.Contain("CWS Cooling water"), "the subtitle names the system");
+                Assert.That(((IDictionary<string, object>)fs.Inner.ExtraProperties)[PlantSystemSet.Key], Is.EqualTo(before), "the flowsheet's own view is left as it was");
+            }
+            finally { if (File.Exists(path)) File.Delete(path); }
+        }
+
+        [Test]
+        public void TheDocumentsOfASystemAreMadeInAFolderOfTheirOwn()
+        {
+            var cadcraft = CadExport.CADCraftFolder;
+            Assume.That(cadcraft, Is.Not.Null, "CADCraft is not installed");
+            var fs = Plant("SystemsDocuments");
+            fs.Solve();
+            var cw = fs.Systems.Add(PlantSystemKind.CoolingWater);
+            fs.Systems.Assign(cw.Id, "P-CW", "E-CW", "CW-1");
+            var folder = Path.Combine(Path.GetTempPath(), "dwsim_system_docs_" + System.Guid.NewGuid().ToString("N"));
+            try
+            {
+                var r = CadExport.ExportSystemDocuments(fs.Inner, cw.Id, new SystemDocuments.Options { DataSheets = false, EquipmentDrawings = false }, folder);
+                Assert.That(r.Errors, Is.Empty, string.Join("; ", r.Errors));
+                var names = r.Files.Select(Path.GetFileName).ToList();
+                Assert.That(names, Has.Some.EndsWith("CWS - PFD.pdf"));
+                Assert.That(names, Has.Some.EndsWith("CWS - PID.pdf"));
+                Assert.That(names, Has.Some.EndsWith("CWS - Plot Plan.pdf"));
+                Assert.That(names, Has.Some.EndsWith("CWS.dwxmz"));
+                var list = File.ReadAllText(r.Files.Single(f => f.EndsWith("equipment list.csv")));
+                Assert.That(list, Does.Contain("P-CW").And.Contain("E-CW"));
+                Assert.That(list, Does.Not.Contain("E-1"), "the heater is in the main process");
+                // the off-page connectors name the other side
+                var dxf = File.ReadAllText(r.Files.Single(f => f.EndsWith("CWS - PFD.dxf")));
+                Assert.That(dxf, Does.Contain("PFD-CWS-001"));
+            }
+            finally { if (Directory.Exists(folder)) Directory.Delete(folder, true); }
         }
 }
 }

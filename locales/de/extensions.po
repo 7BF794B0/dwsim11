@@ -917,7 +917,7 @@ msgstr "CADCraft konnte die Datenblätter nicht schreiben: {0}"
 msgid "Data sheets: {0} sheets saved to {1} ({2})."
 msgstr "Datenblätter: {0} Blätter in {1} gespeichert ({2})."
 
-#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
+#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Plot plan: {0}"
 msgstr "Aufstellungsplan: {0}"
@@ -1280,6 +1280,11 @@ msgstr "Datenblätter: {0}"
 #, csharp-format
 msgid "Equipment drawings: {0}"
 msgstr "Apparatezeichnungen: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Lists: {0}"
+msgstr "Listen: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format

@@ -917,7 +917,7 @@ msgstr "CADCraft n'a pas pu rédiger les fiches techniques: {0}"
 msgid "Data sheets: {0} sheets saved to {1} ({2})."
 msgstr "Fiches techniques: {0} fiches enregistrées dans {1} ({2})."
 
-#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
+#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Plot plan: {0}"
 msgstr "Plan d'implantation: {0}"
@@ -1280,6 +1280,11 @@ msgstr "Fiches techniques : {0}"
 #, csharp-format
 msgid "Equipment drawings: {0}"
 msgstr "Plans des équipements : {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Lists: {0}"
+msgstr "Listes : {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format

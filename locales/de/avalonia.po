@@ -9422,6 +9422,10 @@ msgid "Report"
 msgstr "Bericht"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
+msgid "Whole plant"
+msgstr "Gesamte Anlage"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
 msgid "Logo set"
 msgstr "Logo festgelegt"
 

@@ -37,7 +37,7 @@ namespace DWSIM.Extensions.SolidCraft
         /// <summary>Which documents to make.</summary>
         public class Options
         {
-            public bool Pfd = true, Pid = true, DataSheets = true, EquipmentDrawings = true, Isometrics = false, SimulationFile = true;
+            public bool Lists = true, Pfd = true, Pid = true, PlotPlan = true, DataSheets = true, EquipmentDrawings = true, Isometrics = false, SimulationFile = true;
         }
 
         public class Result
@@ -109,6 +109,12 @@ namespace DWSIM.Extensions.SolidCraft
             }
             if (options.Pfd) Diagram(false);
             if (options.Pid) Diagram(true);
+            if (options.PlotPlan)
+            {
+                var r = PlotPlanExtender.Export(fs, cadcraftFolder, false, result.Folder, null, system.Id);
+                if (r.Drawing == null) result.Errors.Add(L10n.T("Plot plan: {0}", r.Error));
+                else result.Files.AddRange(new[] { r.Drawing, r.Pdf }.Where(f => f != null));
+            }
 
             var equipment = EquipmentTags(fs, system.Id);
             if (options.DataSheets && equipment.Count > 0)
@@ -124,6 +130,23 @@ namespace DWSIM.Extensions.SolidCraft
                 result.Files.AddRange(r.Pdfs.Count > 0 ? r.Pdfs : r.Drawings);
             }
             var lines = LineTags(fs, system.Id);
+            if (options.Lists)
+            {
+                // the equipment list from the simulation, and the line list of the 3D model's lines of the system
+                try
+                {
+                    var objects = set.Members(fs, system.Id).Where(o => o.GraphicObject.ObjectType != ObjectType.MaterialStream && o.GraphicObject.ObjectType != ObjectType.EnergyStream).ToList();
+                    var equipmentList = Path.Combine(result.Folder, name + " - " + system.DisplayCode + " - equipment list.csv");
+                    LineReports.WriteEquipmentList(fs, objects, equipmentList, System.Globalization.CultureInfo.CurrentCulture);
+                    result.Files.Add(equipmentList);
+                    var model = PlantModelBuilder.Build(fs, name, PlantLayout.Load(fs), ExportOptions.Load());
+                    var tags = new HashSet<string>(lines, StringComparer.OrdinalIgnoreCase);
+                    var lineList = Path.Combine(result.Folder, name + " - " + system.DisplayCode + " - line list.csv");
+                    LineReports.WriteLineList(model, lineList, System.Globalization.CultureInfo.CurrentCulture, r => r.Tag != null && tags.Contains(r.Tag));
+                    result.Files.Add(lineList);
+                }
+                catch (Exception ex) { result.Errors.Add(L10n.T("Lists: {0}", ex.Message)); }
+            }
             if (options.Isometrics && lines.Count > 0)
             {
                 var r = PipingIsometricsExtender.Export(fs, cadcraftFolder, false, result.Folder, lines);

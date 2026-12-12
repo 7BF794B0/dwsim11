@@ -918,7 +918,7 @@ msgstr "CADCraft не удалось составить листы данных:
 msgid "Data sheets: {0} sheets saved to {1} ({2})."
 msgstr "Листы данных: листов: {0}, сохранено в {1} ({2})."
 
-#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
+#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Plot plan: {0}"
 msgstr "План расположения: {0}"
@@ -1283,6 +1283,11 @@ msgstr "Опросные листы: {0}"
 #, csharp-format
 msgid "Equipment drawings: {0}"
 msgstr "Чертежи оборудования: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Lists: {0}"
+msgstr "Перечни: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format

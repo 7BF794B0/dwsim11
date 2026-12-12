@@ -151,6 +151,14 @@ namespace DWSIM.Extensions.SolidCraft
                 foreach (var i in Items) i.Checked = s.Id == null || (i.Object != null && s.Objects.Contains(i.Object));
         }
 
+        /// <summary>The output of a plot plan that marks the chosen system: the chosen file's folder, with the system's code in the name.</summary>
+        public string SystemPlotPlanBase()
+        {
+            var s = Systems?.FirstOrDefault(x => x.Id != null && x.Id == SystemId);
+            if (s == null) return OutputBase;
+            return Path.Combine(Path.GetDirectoryName(OutputBase), ModelName + " - " + s.Code + " - Plot Plan");
+        }
+
         /// <summary>The output of a PFD or a P&amp;ID of the chosen system: the chosen file's folder, with the system's code in the name.</summary>
         public string SystemOutputBase(bool pid)
         {
@@ -418,7 +426,7 @@ namespace DWSIM.Extensions.SolidCraft
             }
             if (tool == CadTool.EquipmentDrawings || tool == CadTool.PipingIsometrics || tool == CadTool.DataSheets) r.Items = Items(fs, tool, name);
             // the plant systems, when the plant has auxiliary ones: the drawings can show one of them
-            if (tool == CadTool.ProcessFlowDiagram || tool == CadTool.PipingAndInstrumentation || r.Items != null)
+            if (tool == CadTool.ProcessFlowDiagram || tool == CadTool.PipingAndInstrumentation || tool == CadTool.PlotPlan || r.Items != null)
             {
                 var systems = DWSIM.SharedClasses.PlantSystems.PlantSystemSet.Load(fs);
                 if (systems.Systems.Count > 1)
