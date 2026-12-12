@@ -166,6 +166,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 scene["model"] = PlantModelInfo(fs);
                 scene["clouds"] = PointCloud.CloudScene.Info(fs);
                 scene["field"] = FieldOperations.SceneInfo(fs);
+                scene["crew"] = CrewSettings.Load(fs).ToJson();
                 var room = ControlRoomLayout.Load(fs);
                 var roomJson = room.ToJson();
                 // the area of each desk: the units it answers for and where they are on the drawing

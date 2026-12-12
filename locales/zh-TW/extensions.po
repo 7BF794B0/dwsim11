@@ -2332,6 +2332,25 @@ msgstr "外徑 / 內徑 (in)"
 msgid "Console {0}"
 msgstr "操作台 {0}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+msgid "A member of the crew needs a name."
+msgstr "班組成員需要一個名字。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The role is one of {0}."
+msgstr "角色為以下之一：{0}。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The character is one of {0}, or empty."
+msgstr "人物為以下之一：{0}，或留空。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The colour of the coverall is one of {0}, or empty."
+msgstr "工作服顏色為以下之一：{0}，或留空。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
 msgstr "開度必須在 0 到 100 % 之間"
@@ -3197,6 +3216,16 @@ msgstr "矩形必須是四個數字：x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "不存在場地物件「{0}」"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The crew doesn't have {0}."
+msgstr "班組中沒有 {0}。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The crew doesn't have a change called {0}."
+msgstr "班組沒有名為 {0} 的修改。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "draw the relief system in the plant first"

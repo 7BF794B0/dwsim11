@@ -2332,6 +2332,25 @@ msgstr "OD / ID (in)"
 msgid "Console {0}"
 msgstr "Konsol {0}"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+msgid "A member of the crew needs a name."
+msgstr "Anggota tim memerlukan nama."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The role is one of {0}."
+msgstr "Perannya salah satu dari {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The character is one of {0}, or empty."
+msgstr "Karakternya salah satu dari {0}, atau kosong."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The colour of the coverall is one of {0}, or empty."
+msgstr "Warna coverall salah satu dari {0}, atau kosong."
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
 msgstr "bukaan harus berada antara 0 dan 100 %"
@@ -3197,6 +3216,16 @@ msgstr "persegi panjang harus berupa empat angka: x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "objek lokasi '{0}' tidak ada"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The crew doesn't have {0}."
+msgstr "Tim tidak memiliki {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The crew doesn't have a change called {0}."
+msgstr "Tim tidak memiliki perubahan bernama {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "draw the relief system in the plant first"

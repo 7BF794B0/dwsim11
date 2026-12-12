@@ -2331,6 +2331,25 @@ msgstr ""
 msgid "Console {0}"
 msgstr ""
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+msgid "A member of the crew needs a name."
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The role is one of {0}."
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The character is one of {0}, or empty."
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The colour of the coverall is one of {0}, or empty."
+msgstr ""
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
 msgstr ""
@@ -3195,6 +3214,16 @@ msgstr ""
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
 msgid "there is no object of the site '{0}'"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The crew doesn't have {0}."
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The crew doesn't have a change called {0}."
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs

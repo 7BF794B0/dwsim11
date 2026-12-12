@@ -335,7 +335,7 @@ msgstr ""
 msgid "Ask about the plant, then Enter (Esc leaves the box)"
 msgstr ""
 
-#: scripts/assistant_chat.gd scripts/room_field.gd scripts/twin3d.gd
+#: scripts/assistant_chat.gd scripts/crew.gd scripts/room_field.gd scripts/twin3d.gd
 msgid "Send"
 msgstr ""
 
@@ -1120,11 +1120,31 @@ msgid "WC"
 msgstr ""
 
 #: scripts/crew.gd
+msgid "Operator %d"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "The crew doesn't have %s."
+msgstr ""
+
+#: scripts/crew.gd
+msgid "%s is on an inspection already."
+msgstr ""
+
+#: scripts/crew.gd
+msgid "The plant doesn't have units to inspect or a door to go out of."
+msgstr ""
+
+#: scripts/crew.gd
 msgid "Engineer %d"
 msgstr ""
 
 #: scripts/crew.gd
-msgid "Operator %d"
+msgid "goes out on an inspection of %d units"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "back from the inspection: %d units in %d s"
 msgstr ""
 
 #: scripts/crew.gd
@@ -1144,7 +1164,107 @@ msgid "%s: %s, normal"
 msgstr ""
 
 #: scripts/crew.gd
+msgid "Select the units to inspect first."
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Open the 3D window from DWSIM to change the crew."
+msgstr ""
+
+#: scripts/crew.gd
+msgid "All units"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Selected units"
+msgstr ""
+
+#: scripts/crew.gd
 msgid "Rounds and maintenance"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Crew"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Add a person"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Inspection"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Sends the person on an inspection of the units; the report goes to DWSIM when the person is back in."
+msgstr ""
+
+#: scripts/crew.gd scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Operator"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Mechanic"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Engineer"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Any character"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Character A"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Character B"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Character C"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Character D"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Colours of the role"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Orange"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Red"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Royal blue"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Navy"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Grey"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Green"
+msgstr ""
+
+#: scripts/crew.gd
+msgid "Khaki"
 msgstr ""
 
 #: scripts/dock.gd scripts/relief_tools.gd
@@ -1689,10 +1809,6 @@ msgstr ""
 
 #: scripts/environment.gd
 msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
-msgstr ""
-
-#: scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
 msgstr ""
 
 #: scripts/environment.gd

@@ -57,6 +57,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         readonly object sendLock = new object();
         readonly AutoResetEvent wake = new AutoResetEvent(false);
         readonly Dictionary<string, TaskCompletionSource<byte[]>> captures = new Dictionary<string, TaskCompletionSource<byte[]>>();
+        readonly Dictionary<string, TaskCompletionSource<JObject>> inspections = new Dictionary<string, TaskCompletionSource<JObject>>();
 
         TcpListener listener;
         Thread acceptThread, pollThread;
@@ -2395,6 +2396,11 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 Captured(message);
                 return null;
             }
+            if (type == SceneProtocol.InspectReport)
+            {
+                if (Role == RoleWindow) InspectionReported(message);
+                return null;
+            }
             if (type == SceneProtocol.UiState)
             {
                 var state = (JObject)message.DeepClone();
@@ -2677,6 +2683,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case SceneProtocol.ReliefNetwork: return ReliefNetworkBuild();
                 case SceneProtocol.DrainageBasis: return DrainageInfo();
                 case SceneProtocol.DrainageEdit: return DrainageEdit(m);
+                case SceneProtocol.CrewEdit: return CrewEdit(m);
                 case SceneProtocol.SiteAdopt: return SiteAdopt(m);
                 case SceneProtocol.Terrain: return SetTerrain(m);
                 case SceneProtocol.SiteMascot: return SetMascot(m);
@@ -2859,6 +2866,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             public string Access;
             public string Relief;
             public string Drainage;
+            public string Crew;
             public System.Xml.Linq.XDocument Flowsheet;
         }
 
@@ -2873,7 +2881,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         Step Capture(bool flowsheet)
         {
-            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs), Drainage = DrainageSettings.Text(fs) };
+            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs), Drainage = DrainageSettings.Text(fs), Crew = CrewSettings.Text(fs) };
             if (flowsheet)
                 try { step.Flowsheet = fs.GetSnapshot(SnapshotType.ObjectAddedOrRemoved); }
                 catch (Exception) { step.Flowsheet = null; }
@@ -2907,6 +2915,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             AccessLayout.SetText(fs, step.Access);
             ReliefSettings.SetText(fs, step.Relief);
             DrainageSettings.SetText(fs, step.Drainage);
+            CrewSettings.SetText(fs, step.Crew);
             return null;
         }
 
@@ -3380,6 +3389,38 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             return SceneProtocol.Message(SceneProtocol.Ack);
         }
 
+        /// <summary>The user changed the crew in the window: a name, a role, a character, a colour, a new member or one taken away.</summary>
+        JObject CrewEdit(JObject m)
+        {
+            var s = CrewSettings.Load(fs);
+            var op = (string)m["op"] ?? "";
+            try
+            {
+                if (op == "add")
+                    s.Add((string)m["name"], (string)m["role"] ?? "operator", (string)m["model"] ?? "", (string)m["cloth"] ?? "");
+                else
+                {
+                    var member = s.Find((string)m["id"]);
+                    if (member == null) return Error(L10n.T("The crew doesn't have {0}.", (string)m["id"]), SceneProtocol.CrewEdit);
+                    var value = (string)m["value"] ?? "";
+                    switch (op)
+                    {
+                        case "rename": member.Name = value.Trim(); break;
+                        case "role": member.Role = value; break;
+                        case "model": member.Model = value; break;
+                        case "cloth": member.Cloth = value; break;
+                        case "remove": s.Members.Remove(member); break;
+                        default: return Error(L10n.T("The crew doesn't have a change called {0}.", op), SceneProtocol.CrewEdit);
+                    }
+                    if (op != "remove") CrewSettings.Check(member);
+                }
+            }
+            catch (ArgumentException ex) { return Error(ex.Message, SceneProtocol.CrewEdit); }
+            Remember();
+            CrewSettings.Save(fs, s);
+            return SceneProtocol.Message(SceneProtocol.Ack);
+        }
+
         /// <summary>The drainage of the plant for the window's panel: the basis of the model the window shows.</summary>
         JObject DrainageInfo()
         {
@@ -3642,6 +3683,46 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             Selection.Set(fs, ids);
             selection = string.Join("\n", Selection.Get(fs));
             return null;
+        }
+
+        /// <summary>
+        /// Asks the window to send a member of the crew on an inspection of units (ids; all of them when the list is empty) and
+        /// gives the window's report ({id, member, entries, seconds, distance}) when the person is back in.
+        /// </summary>
+        public Task<JObject> Inspect(string member, IEnumerable<string> units, string id, int timeoutMs)
+        {
+            var tcs = new TaskCompletionSource<JObject>();
+            lock (inspections) inspections[id] = tcs;
+            var m = SceneProtocol.Message(SceneProtocol.InspectStart);
+            m["id"] = id;
+            m["member"] = member;
+            m["units"] = new JArray((units ?? Enumerable.Empty<string>()).ToArray());
+            Send(m);
+            var cts = new CancellationTokenSource(timeoutMs);
+            cts.Token.Register(() =>
+            {
+                lock (inspections) inspections.Remove(id);
+                tcs.TrySetException(new TimeoutException("the 3D window sent no report of the inspection " + id));
+            });
+            return tcs.Task;
+        }
+
+        /// <summary>A report of the window: the waiting call takes it, else DWSIM saves it with the flowsheet.</summary>
+        void InspectionReported(JObject m)
+        {
+            var id = (string)m["id"] ?? "";
+            TaskCompletionSource<JObject> tcs;
+            lock (inspections)
+            {
+                if (inspections.TryGetValue(id, out tcs)) inspections.Remove(id);
+            }
+            if (tcs != null)
+            {
+                tcs.TrySetResult(m);
+                return;
+            }
+            try { OnUi(() => InspectionStore.Add(fs, Inspections.FromWindow(fs, Scene, m))); }
+            catch (Exception ex) { Report("the report of an inspection could not be saved: " + ex.Message); }
         }
 
         void Captured(JObject m)

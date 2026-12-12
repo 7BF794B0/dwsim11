@@ -336,7 +336,7 @@ msgstr "Jangan simpan"
 msgid "Ask about the plant, then Enter (Esc leaves the box)"
 msgstr "Tanyakan tentang pabrik, lalu tekan Enter (Esc keluar dari kotak)"
 
-#: scripts/assistant_chat.gd scripts/room_field.gd scripts/twin3d.gd
+#: scripts/assistant_chat.gd scripts/crew.gd scripts/room_field.gd scripts/twin3d.gd
 msgid "Send"
 msgstr "Kirim"
 
@@ -1121,12 +1121,32 @@ msgid "WC"
 msgstr "WC"
 
 #: scripts/crew.gd
+msgid "Operator %d"
+msgstr "Operator %d"
+
+#: scripts/crew.gd
+msgid "The crew doesn't have %s."
+msgstr "Tim tidak memiliki %s."
+
+#: scripts/crew.gd
+msgid "%s is on an inspection already."
+msgstr "%s sudah sedang inspeksi."
+
+#: scripts/crew.gd
+msgid "The plant doesn't have units to inspect or a door to go out of."
+msgstr "Pabrik tidak memiliki unit untuk diinspeksi atau pintu untuk keluar."
+
+#: scripts/crew.gd
 msgid "Engineer %d"
 msgstr "Insinyur %d"
 
 #: scripts/crew.gd
-msgid "Operator %d"
-msgstr "Operator %d"
+msgid "goes out on an inspection of %d units"
+msgstr "berangkat inspeksi %d unit"
+
+#: scripts/crew.gd
+msgid "back from the inspection: %d units in %d s"
+msgstr "kembali dari inspeksi: %d unit dalam %d s"
 
 #: scripts/crew.gd
 msgid "%s: alarm, reported to the control room"
@@ -1145,8 +1165,108 @@ msgid "%s: %s, normal"
 msgstr "%s: %s, normal"
 
 #: scripts/crew.gd
+msgid "Select the units to inspect first."
+msgstr "Pilih dulu unit yang akan diinspeksi."
+
+#: scripts/crew.gd
+msgid "Open the 3D window from DWSIM to change the crew."
+msgstr "Buka jendela 3D dari DWSIM untuk mengubah tim."
+
+#: scripts/crew.gd
+msgid "All units"
+msgstr "Semua unit"
+
+#: scripts/crew.gd
+msgid "Selected units"
+msgstr "Unit yang dipilih"
+
+#: scripts/crew.gd
 msgid "Rounds and maintenance"
 msgstr "Patroli dan pemeliharaan"
+
+#: scripts/crew.gd
+msgid "Crew"
+msgstr "Tim"
+
+#: scripts/crew.gd
+msgid "Add a person"
+msgstr "Tambah orang"
+
+#: scripts/crew.gd
+msgid "Inspection"
+msgstr "Inspeksi"
+
+#: scripts/crew.gd
+msgid "Sends the person on an inspection of the units; the report goes to DWSIM when the person is back in."
+msgstr "Mengirim orang itu untuk menginspeksi unit-unit; laporannya dikirim ke DWSIM saat orang itu kembali."
+
+#: scripts/crew.gd scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr "Hapus"
+
+#: scripts/crew.gd
+msgid "Operator"
+msgstr "Operator"
+
+#: scripts/crew.gd
+msgid "Mechanic"
+msgstr "Mekanik"
+
+#: scripts/crew.gd
+msgid "Engineer"
+msgstr "Insinyur"
+
+#: scripts/crew.gd
+msgid "Any character"
+msgstr "Karakter apa saja"
+
+#: scripts/crew.gd
+msgid "Character A"
+msgstr "Karakter A"
+
+#: scripts/crew.gd
+msgid "Character B"
+msgstr "Karakter B"
+
+#: scripts/crew.gd
+msgid "Character C"
+msgstr "Karakter C"
+
+#: scripts/crew.gd
+msgid "Character D"
+msgstr "Karakter D"
+
+#: scripts/crew.gd
+msgid "Colours of the role"
+msgstr "Warna peran"
+
+#: scripts/crew.gd
+msgid "Orange"
+msgstr "Oranye"
+
+#: scripts/crew.gd
+msgid "Red"
+msgstr "Merah"
+
+#: scripts/crew.gd
+msgid "Royal blue"
+msgstr "Biru royal"
+
+#: scripts/crew.gd
+msgid "Navy"
+msgstr "Biru dongker"
+
+#: scripts/crew.gd
+msgid "Grey"
+msgstr "Abu-abu"
+
+#: scripts/crew.gd
+msgid "Green"
+msgstr "Hijau"
+
+#: scripts/crew.gd
+msgid "Khaki"
+msgstr "Khaki"
 
 #: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
@@ -1691,10 +1811,6 @@ msgstr "Pilih..."
 #: scripts/environment.gd
 msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
 msgstr "Gambar (PNG, JPEG, atau WebP; PNG dengan latar transparan terlihat paling baik) untuk coverall dan tangki."
-
-#: scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
-msgstr "Hapus"
 
 #: scripts/environment.gd
 msgid "Coveralls"

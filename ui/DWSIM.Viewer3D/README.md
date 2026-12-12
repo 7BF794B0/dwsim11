@@ -1144,6 +1144,23 @@ repository holds each image once. For a `-hi` person, simplify the original Mesh
 remeshed one) to 60 000 triangles, pack it with `--front +z --length <its depth> --tex 2048 --embed`
 and rig that with `--tex 2048`.
 
+## Crew and inspections
+
+The people of the rounds are the crew of the plant (`CrewSettings` in SolidCraft, saved with the
+flowsheet as `Plant3DCrew`): a flowsheet starts with four named people, one for each realistic
+character, and the scene carries them as `crew`. The Rounds panel (K, `scripts/crew.gd`) lists them;
+a change of a name, a role, a character or a colour of coverall goes to DWSIM as `crew.edit`, and a
+round sends out a member who isn't out already. The Inspection row of the panel, or DWSIM with
+`inspect.start` {id, member, units}, sends a member to units (all of them when the list is empty),
+nearest first from the door; back in, the window sends `inspect.report` {id, member, entries: [{id,
+note}], seconds, distance}, and DWSIM keeps the report with the flowsheet (`Plant3DInspections`, the
+last 50). The FluentAPI (`Plant3D.Of(flowsheet).Crew`) lists and changes the crew, and `Inspect`
+walks the inspection in the open window and waits for the report, or works it out at once without the
+window (`Inspections.Simulate`: the way from the control room, nearest first, 30 % longer than the
+straight lines at 1.3 m/s, plus 6.5 s at each unit). The assistant's routes are `crew`, `crew_edit`,
+`crew_inspect` and `crew_inspections`. `--selftest-item=crew` checks the panel, the rounds of the
+crew and an inspection.
+
 ## Company logo
 
 The Company logo row of the Settings panel takes a picture (PNG, JPEG or WebP) as the logo of the

@@ -391,6 +391,12 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         /// <summary>{op, ...}: the user changed the drainage in the window (see <see cref="DrainageSettings.Apply"/>).</summary>
         public const string DrainageEdit = "drainage.edit";
+        /// <summary>{op: "rename" | "role" | "model" | "cloth" (id, value) | "add" (name, role?, model?, cloth?) | "remove" (id)}: the user changed the crew in the window (see <see cref="CrewSettings"/>).</summary>
+        public const string CrewEdit = "crew.edit";
+        /// <summary>{id, member, units: [ids]}: DWSIM asks the window to send a member of the crew on an inspection of the units (all of them when the list is empty).</summary>
+        public const string InspectStart = "inspect.start";
+        /// <summary>{id, member, entries: [{id, note}], seconds, distance}: the window tells DWSIM what a member of the crew noted on an inspection (see <see cref="Inspections"/>).</summary>
+        public const string InspectReport = "inspect.report";
 
         /// <summary>
         /// {items: [as in site.add]}: the site the window drew by itself round the plant becomes

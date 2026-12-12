@@ -874,6 +874,11 @@ func _on_message(m: Dictionary) -> void:
 			field_station.on_view_status(m)
 		"field.readings":
 			field_readings = m.get("field", {})
+		"inspect.start":
+			if crew != null:
+				var err: String = crew.inspect(str(m.get("member", "")), m.get("units", []) if m.get("units", []) is Array else [], str(m.get("id", "")))
+				if err != "":
+					_show_toast(err)
 		"field.radio":
 			if field_mode != null:
 				field_mode.radio.receive(m)
@@ -1214,6 +1219,8 @@ func _load_scene(scene: Dictionary) -> void:
 	plant_model.set_info(scene.get("model"))
 	point_cloud.set_info(scene.get("clouds"))
 	field_info = scene.get("field") if scene.get("field") is Dictionary else {}
+	if crew != null:
+		crew.set_crew(scene.get("crew"))
 	field_mode.access.set_access(scene.get("access"))
 	access_draw.set_access(scene.get("access"))
 	if access_tools != null:
@@ -1237,6 +1244,8 @@ func _load_scene(scene: Dictionary) -> void:
 func _apply_delta(m: Dictionary) -> void:
 	if m.has("room"):
 		room.set_layout(m["room"])
+	if m.has("crew") and crew != null:
+		crew.set_crew(m["crew"])
 	if m.has("access"):
 		field_mode.access.set_access(m["access"])
 		access_draw.set_access(m["access"])

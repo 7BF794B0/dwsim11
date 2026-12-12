@@ -124,6 +124,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             if (props != null && props.TryGetValue(ReliefSettings.Key, out relief) && relief != null) sb.Append("relief:").Append(relief);
             object drainage;
             if (props != null && props.TryGetValue(DrainageSettings.Key, out drainage) && drainage != null) sb.Append("drainage:").Append(drainage);
+            object crew;
+            if (props != null && props.TryGetValue(CrewSettings.Key, out crew) && crew != null) sb.Append("crew:").Append(crew);
             var model = ModelImport.ModelStore.Text(fs);
             if (model != null) sb.Append("model:").Append(model);
             var clouds = PointCloud.CloudStore.Text(fs);

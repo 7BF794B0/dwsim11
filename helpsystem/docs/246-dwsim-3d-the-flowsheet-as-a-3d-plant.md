@@ -175,6 +175,10 @@ You can build a control room from the Buildings category of the Site menu (see B
 
 The people are of every skin tone, and they wear the protective equipment that their job calls for: everyone wears a hard hat (white for engineers), safety glasses, gloves and a high-visibility vest, the welder adds a welding mask and a leather apron, whoever grinds adds a face shield, and whoever grinds or hammers adds ear muffs.
 
+The people of the rounds are the crew of the plant, which DWSIM saves with the flowsheet. A flowsheet starts with four people, Carlos Lima, Ana Ribeiro, Daniel Wagner and Nicolas Spogis, one for each realistic character, and the Rounds panel (K) lists them. There you can rename a person, change the role (operator, mechanic or engineer), the character and the colour of the coverall, add a person or take one away. A person who is out doesn’t go out again until the person is back.
+
+The Inspection row of the panel sends a person on an inspection of all the units or of the selected ones. The person visits them in the order of the way, writes a note at each one and, once back inside, sends DWSIM the report: the note, the state and the values of each unit, the time and the distance walked. DWSIM keeps the last 50 reports with the flowsheet. The FluentAPI does the same with Plant3D.Of(flowsheet).Crew: Inspect walks the inspection in the open window and waits for the report, or works it out at once when the window isn’t open, and Reports reads the reports. The DWSIM Assistant has the tools dwsim_3d_crew, dwsim_3d_crew_edit, dwsim_3d_crew_inspect and dwsim_3d_crew_inspections.
+
 #### Inside the control room
 
 The control room of the site has an inside that you can walk into and work from. Its building has the main room, an equipment room with the server racks and the PLC cabinets, a pantry, two restrooms and a corridor that joins them. The main room has the desks of the operators along three walls and keeps its centre free, as the control rooms of plants with several units do. The fourth wall holds the door, the clock and the screens of the security cameras, and a band of high windows looks out at the plant over the desks.

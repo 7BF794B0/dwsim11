@@ -336,7 +336,7 @@ msgstr "不保存"
 msgid "Ask about the plant, then Enter (Esc leaves the box)"
 msgstr "询问有关工厂的问题，然后按 Enter（Esc 离开输入框）"
 
-#: scripts/assistant_chat.gd scripts/room_field.gd scripts/twin3d.gd
+#: scripts/assistant_chat.gd scripts/crew.gd scripts/room_field.gd scripts/twin3d.gd
 msgid "Send"
 msgstr "发送"
 
@@ -1121,12 +1121,32 @@ msgid "WC"
 msgstr "洗手间"
 
 #: scripts/crew.gd
+msgid "Operator %d"
+msgstr "操作员 %d"
+
+#: scripts/crew.gd
+msgid "The crew doesn't have %s."
+msgstr "班组中没有 %s。"
+
+#: scripts/crew.gd
+msgid "%s is on an inspection already."
+msgstr "%s 已在检查中。"
+
+#: scripts/crew.gd
+msgid "The plant doesn't have units to inspect or a door to go out of."
+msgstr "装置中没有可检查的单元，或没有可出去的门。"
+
+#: scripts/crew.gd
 msgid "Engineer %d"
 msgstr "工程师 %d"
 
 #: scripts/crew.gd
-msgid "Operator %d"
-msgstr "操作员 %d"
+msgid "goes out on an inspection of %d units"
+msgstr "出发检查 %d 个单元"
+
+#: scripts/crew.gd
+msgid "back from the inspection: %d units in %d s"
+msgstr "检查归来：%d 个单元，用时 %d 秒"
 
 #: scripts/crew.gd
 msgid "%s: alarm, reported to the control room"
@@ -1145,8 +1165,108 @@ msgid "%s: %s, normal"
 msgstr "%s：%s，正常"
 
 #: scripts/crew.gd
+msgid "Select the units to inspect first."
+msgstr "请先选择要检查的单元。"
+
+#: scripts/crew.gd
+msgid "Open the 3D window from DWSIM to change the crew."
+msgstr "请从 DWSIM 打开 3D 窗口以修改班组。"
+
+#: scripts/crew.gd
+msgid "All units"
+msgstr "所有单元"
+
+#: scripts/crew.gd
+msgid "Selected units"
+msgstr "所选单元"
+
+#: scripts/crew.gd
 msgid "Rounds and maintenance"
 msgstr "巡检与维护"
+
+#: scripts/crew.gd
+msgid "Crew"
+msgstr "班组"
+
+#: scripts/crew.gd
+msgid "Add a person"
+msgstr "添加人员"
+
+#: scripts/crew.gd
+msgid "Inspection"
+msgstr "检查"
+
+#: scripts/crew.gd
+msgid "Sends the person on an inspection of the units; the report goes to DWSIM when the person is back in."
+msgstr "派此人去检查这些单元；此人返回后，报告会发送到 DWSIM。"
+
+#: scripts/crew.gd scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr "删除"
+
+#: scripts/crew.gd
+msgid "Operator"
+msgstr "操作员"
+
+#: scripts/crew.gd
+msgid "Mechanic"
+msgstr "机修工"
+
+#: scripts/crew.gd
+msgid "Engineer"
+msgstr "工程师"
+
+#: scripts/crew.gd
+msgid "Any character"
+msgstr "任意人物"
+
+#: scripts/crew.gd
+msgid "Character A"
+msgstr "人物 A"
+
+#: scripts/crew.gd
+msgid "Character B"
+msgstr "人物 B"
+
+#: scripts/crew.gd
+msgid "Character C"
+msgstr "人物 C"
+
+#: scripts/crew.gd
+msgid "Character D"
+msgstr "人物 D"
+
+#: scripts/crew.gd
+msgid "Colours of the role"
+msgstr "角色的颜色"
+
+#: scripts/crew.gd
+msgid "Orange"
+msgstr "橙色"
+
+#: scripts/crew.gd
+msgid "Red"
+msgstr "红色"
+
+#: scripts/crew.gd
+msgid "Royal blue"
+msgstr "宝蓝色"
+
+#: scripts/crew.gd
+msgid "Navy"
+msgstr "海军蓝"
+
+#: scripts/crew.gd
+msgid "Grey"
+msgstr "灰色"
+
+#: scripts/crew.gd
+msgid "Green"
+msgstr "绿色"
+
+#: scripts/crew.gd
+msgid "Khaki"
+msgstr "卡其色"
 
 #: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
@@ -1691,10 +1811,6 @@ msgstr "选择..."
 #: scripts/environment.gd
 msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
 msgstr "一张图片（PNG、JPEG 或 WebP；透明背景的 PNG 效果最好），用于工作服和储罐。"
-
-#: scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
-msgstr "删除"
 
 #: scripts/environment.gd
 msgid "Coveralls"

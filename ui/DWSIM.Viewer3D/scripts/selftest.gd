@@ -45,6 +45,8 @@ func _ready() -> void:
 		_run_climb()
 	elif item_id == "logo":
 		_run_logo()
+	elif item_id == "crew":
+		_run_crew()
 	elif item_id == "accesstools":
 		_run_accesstools()
 	elif item_id == "relief":
@@ -4225,6 +4227,79 @@ func _run_screens() -> void:
 		if shot != null:
 			shot.save_png(out_dir.path_join("screens_cctv_cam1.png"))
 	_save_json("selftest_screens.json", res)
+	get_tree().quit()
+
+
+## The crew ("--selftest-item=crew", with a scene that carries a crew): the rows of the Rounds panel,
+## a name changed and a colour picked (the window sends "crew.edit"), the centres of a row at 100 %
+## and 200 %, and four rounds sent out at once, each one a different member of the crew by name.
+## The checks go to selftest_crew.json, with pictures.
+func _run_crew() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.5)
+	var crew = main.crew
+	var res := {}
+	crew.panel.visible = true
+	await _wait(0.4)
+	var rows: Array = crew._rows.get_children()
+	res["rows"] = rows.size()
+	res["names"] = crew.members.map(func(m): return str(m.get("name", "")))
+	await _grab("crew_0_panel")
+	if not rows.is_empty():
+		var row: Control = rows[0]
+		var name_edit: LineEdit = row.get_node("name")
+		name_edit.text = "Teste Nome"
+		name_edit.text_submitted.emit(name_edit.text)
+		res["rename"] = main.link.last_sent.duplicate()
+		var cloth: OptionButton = row.get_node("cloth")
+		cloth.select(3)
+		cloth.item_selected.emit(3)
+		res["cloth"] = main.link.last_sent.duplicate()
+		var gaps := {}
+		for scale in [1.0, 2.0]:
+			get_window().content_scale_factor = scale
+			await _wait(0.5)
+			var g := []
+			for r in [row, crew.panel.find_child("inspect_row", true, false)]:
+				if r == null:
+					continue
+				var cy := (r.get_child(0) as Control).get_global_rect().get_center().y
+				g.append_array(r.get_children().map(func(c): return snappedf(absf((c as Control).get_global_rect().get_center().y - cy), 0.1)))
+			gaps[str(int(scale * 100))] = g
+			await _grab("crew_1_panel_%d" % int(scale * 100))
+		get_window().content_scale_factor = 1.0
+		res["row_centre_gaps"] = gaps
+	# four rounds at once: each a member who isn't out yet
+	crew.clear()
+	for k in 4:
+		crew._spawn()
+	res["out"] = crew._people.map(func(p): return str(p["name"]))
+	res["out_members"] = crew._people.map(func(p): return str(p.get("member", "")))
+	res["out_real"] = crew._people.map(func(p): return PlantPeople.is_real(p["node"]))
+	crew._spawn()
+	res["fifth_out"] = crew._people.size()
+	# an inspection DWSIM asks for, of every unit, eight times as fast
+	crew.clear()
+	main._on_message({"type": "inspect.start", "id": "insp-test", "member": "Nicolas Spogis", "units": []})
+	res["inspection_out"] = crew.busy("crew-4")
+	res["units"] = crew._units().size()
+	for k in 4:
+		crew._spawn()
+	res["round_members_during"] = crew._people.map(func(p): return str(p.get("member", "")))
+	Engine.time_scale = 8.0
+	for i in 400:
+		if not crew.last_report.is_empty():
+			break
+		await _wait(0.5)
+	Engine.time_scale = 1.0
+	res["report"] = crew.last_report
+	res["report_sent"] = str(main.link.last_sent.get("type", "")) == "inspect.report" or crew.last_report.is_empty() == false
+	res["busy_after"] = crew.busy("crew-4")
+	_save_json("selftest_crew.json", res)
 	get_tree().quit()
 
 

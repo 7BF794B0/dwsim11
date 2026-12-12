@@ -80,6 +80,22 @@ static func make(model: String, rng: RandomNumberGenerator, role := "operator", 
 	return _make_kenney(model, rng)
 
 
+## A member of the crew of the plant (the "crew" of the scene: name, role, model, cloth): the
+## realistic character and the colour of coverall the member has, when the style is realistic and the
+## member names them, else what the role gets. The person carries the member's id and name.
+static func make_member(member: Dictionary, kenney: String, rng: RandomNumberGenerator) -> Node3D:
+	var role := str(member.get("role", "operator"))
+	var n: Node3D = null
+	if realistic:
+		n = _make_real(role, rng, str(member.get("model", "")), str(member.get("cloth", "")))
+	if n == null:
+		n = _make_kenney(kenney, rng)
+	if n != null:
+		n.set_meta("member", str(member.get("id", "")))
+		n.set_meta("member_name", str(member.get("name", "")))
+	return n
+
+
 ## Whether the person is one of the realistic characters.
 static func is_real(person: Node3D) -> bool:
 	return person != null and bool(person.get_meta("real", false))
@@ -87,7 +103,7 @@ static func is_real(person: Node3D) -> bool:
 
 ## A realistic character for the role, scaled to HEIGHT, with the library's animations. The
 ## characters of the role (or all of them, when the role has none) are dealt from a shuffled bag.
-static func _make_real(role: String, rng: RandomNumberGenerator) -> Node3D:
+static func _make_real(role: String, rng: RandomNumberGenerator, want_model := "", want_cloth := "") -> Node3D:
 	var pool := REAL_PEOPLE.filter(func(p): return (p["roles"] as Array).has(role))
 	if pool.is_empty():
 		pool = REAL_PEOPLE.duplicate()
@@ -101,6 +117,10 @@ static func _make_real(role: String, rng: RandomNumberGenerator) -> Node3D:
 			bag[j] = t
 		_real_bag.append_array(bag)
 	var pick: Dictionary = bag[0]
+	# a member of the crew names the character
+	var named := REAL_PEOPLE.filter(func(p): return str(p["model"]) == want_model)
+	if not named.is_empty():
+		pick = named[0]
 	_real_bag.erase(pick)
 	var name := real_name(str(pick["model"]), high)
 	var path: String = REAL + name + ".glb"
@@ -121,7 +141,7 @@ static func _make_real(role: String, rng: RandomNumberGenerator) -> Node3D:
 	n.set_meta("nose", nose)
 	n.set_meta("head", m["head"])
 	var palette: Array = ROLE_CLOTH.get(role, ROLE_CLOTH["operator"])
-	var cloth: String = palette[rng.randi() % palette.size()]
+	var cloth: String = want_cloth if CLOTH.has(want_cloth) else palette[rng.randi() % palette.size()]
 	n.set_meta("cloth", cloth)
 	_recolour(n, name, m, CLOTH[cloth], REAL_TONES[_next_tone(rng)])
 	# white cotton gloves are part of everyone's protective equipment, over the hands of the model

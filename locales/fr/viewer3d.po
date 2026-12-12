@@ -336,7 +336,7 @@ msgstr "Ne pas enregistrer"
 msgid "Ask about the plant, then Enter (Esc leaves the box)"
 msgstr "Posez une question sur l'installation, puis Enter (Esc quitte la zone)"
 
-#: scripts/assistant_chat.gd scripts/room_field.gd scripts/twin3d.gd
+#: scripts/assistant_chat.gd scripts/crew.gd scripts/room_field.gd scripts/twin3d.gd
 msgid "Send"
 msgstr "Envoyer"
 
@@ -1121,12 +1121,32 @@ msgid "WC"
 msgstr "WC"
 
 #: scripts/crew.gd
+msgid "Operator %d"
+msgstr "Opérateur %d"
+
+#: scripts/crew.gd
+msgid "The crew doesn't have %s."
+msgstr "L'équipe n'a pas de membre %s."
+
+#: scripts/crew.gd
+msgid "%s is on an inspection already."
+msgstr "%s est déjà en inspection."
+
+#: scripts/crew.gd
+msgid "The plant doesn't have units to inspect or a door to go out of."
+msgstr "L'unité n'a pas d'équipements à inspecter ou de porte par où sortir."
+
+#: scripts/crew.gd
 msgid "Engineer %d"
 msgstr "Ingénieur %d"
 
 #: scripts/crew.gd
-msgid "Operator %d"
-msgstr "Opérateur %d"
+msgid "goes out on an inspection of %d units"
+msgstr "part en inspection de %d équipements"
+
+#: scripts/crew.gd
+msgid "back from the inspection: %d units in %d s"
+msgstr "de retour d'inspection : %d équipements en %d s"
 
 #: scripts/crew.gd
 msgid "%s: alarm, reported to the control room"
@@ -1145,8 +1165,108 @@ msgid "%s: %s, normal"
 msgstr "%s: %s, normal"
 
 #: scripts/crew.gd
+msgid "Select the units to inspect first."
+msgstr "Sélectionnez d'abord les équipements à inspecter."
+
+#: scripts/crew.gd
+msgid "Open the 3D window from DWSIM to change the crew."
+msgstr "Ouvrez la fenêtre 3D depuis DWSIM pour modifier l'équipe."
+
+#: scripts/crew.gd
+msgid "All units"
+msgstr "Tous les équipements"
+
+#: scripts/crew.gd
+msgid "Selected units"
+msgstr "Équipements sélectionnés"
+
+#: scripts/crew.gd
 msgid "Rounds and maintenance"
 msgstr "Rondes et maintenance"
+
+#: scripts/crew.gd
+msgid "Crew"
+msgstr "Équipe"
+
+#: scripts/crew.gd
+msgid "Add a person"
+msgstr "Ajouter une personne"
+
+#: scripts/crew.gd
+msgid "Inspection"
+msgstr "Inspection"
+
+#: scripts/crew.gd
+msgid "Sends the person on an inspection of the units; the report goes to DWSIM when the person is back in."
+msgstr "Envoie la personne en inspection des équipements ; le rapport part vers DWSIM quand la personne est de retour."
+
+#: scripts/crew.gd scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr "Supprimer"
+
+#: scripts/crew.gd
+msgid "Operator"
+msgstr "Opérateur"
+
+#: scripts/crew.gd
+msgid "Mechanic"
+msgstr "Mécanicien"
+
+#: scripts/crew.gd
+msgid "Engineer"
+msgstr "Ingénieur"
+
+#: scripts/crew.gd
+msgid "Any character"
+msgstr "Personnage quelconque"
+
+#: scripts/crew.gd
+msgid "Character A"
+msgstr "Personnage A"
+
+#: scripts/crew.gd
+msgid "Character B"
+msgstr "Personnage B"
+
+#: scripts/crew.gd
+msgid "Character C"
+msgstr "Personnage C"
+
+#: scripts/crew.gd
+msgid "Character D"
+msgstr "Personnage D"
+
+#: scripts/crew.gd
+msgid "Colours of the role"
+msgstr "Couleurs de la fonction"
+
+#: scripts/crew.gd
+msgid "Orange"
+msgstr "Orange"
+
+#: scripts/crew.gd
+msgid "Red"
+msgstr "Rouge"
+
+#: scripts/crew.gd
+msgid "Royal blue"
+msgstr "Bleu roi"
+
+#: scripts/crew.gd
+msgid "Navy"
+msgstr "Bleu marine"
+
+#: scripts/crew.gd
+msgid "Grey"
+msgstr "Gris"
+
+#: scripts/crew.gd
+msgid "Green"
+msgstr "Vert"
+
+#: scripts/crew.gd
+msgid "Khaki"
+msgstr "Kaki"
 
 #: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
@@ -1691,10 +1811,6 @@ msgstr "Choisir..."
 #: scripts/environment.gd
 msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
 msgstr "Une image (PNG, JPEG ou WebP ; un PNG à fond transparent rend le mieux) pour les combinaisons et les réservoirs."
-
-#: scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
-msgstr "Supprimer"
 
 #: scripts/environment.gd
 msgid "Coveralls"
