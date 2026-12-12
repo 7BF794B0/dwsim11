@@ -24,6 +24,17 @@ Namespace PlantSystems
         Other
     End Enum
 
+    ''' <summary>How the flowsheet and the 3D window show the systems.</summary>
+    <JsonConverter(GetType(StringEnumConverter))>
+    Public Enum PlantSystemView
+        ''' <summary>The systems aren't shown.</summary>
+        Off
+        ''' <summary>Each object of an auxiliary system has a halo in the colour of its system.</summary>
+        Colour
+        ''' <summary>One system is shown, and the objects of the other systems are faded.</summary>
+        Focus
+    End Enum
+
     ''' <summary>
     ''' A system of the plant: the main process or an auxiliary system (relief, drainage, effluent treatment,
     ''' utilities). An object belongs to a system through <see cref="IGraphicObject.PlantSystem"/>.
@@ -88,6 +99,12 @@ Namespace PlantSystems
 
         ''' <summary>The plant areas or units the user named, in the order the user gave them.</summary>
         <JsonProperty("areas")> Public Property Areas As New List(Of String)
+
+        ''' <summary>How the flowsheet and the 3D window show the systems.</summary>
+        <JsonProperty("view", DefaultValueHandling:=DefaultValueHandling.Ignore)> Public Property View As PlantSystemView = PlantSystemView.Off
+
+        ''' <summary>The system shown when <see cref="View"/> is Focus.</summary>
+        <JsonProperty("focus", DefaultValueHandling:=DefaultValueHandling.Ignore)> Public Property Focus As String = ""
 
         Public Sub New()
         End Sub
@@ -185,6 +202,29 @@ Namespace PlantSystems
                 p(Key) = JsonConvert.SerializeObject(systems)
             End If
         End Sub
+
+        ''' <summary>Loads the systems, applies a change and saves them back. Gives the systems as saved.</summary>
+        Public Shared Function Change(fs As IFlowsheet, action As Action(Of PlantSystemSet)) As PlantSystemSet
+            Dim s = Load(fs)
+            action(s)
+            Save(fs, s)
+            Return s
+        End Function
+
+        ''' <summary>The number of simulation objects of each system, by id.</summary>
+        Public Function CountMembers(fs As IFlowsheet) As Dictionary(Of String, Integer)
+            Dim result As New Dictionary(Of String, Integer)(StringComparer.OrdinalIgnoreCase)
+            For Each s In Systems
+                result(s.Id) = 0
+            Next
+            If fs Is Nothing Then Return result
+            For Each o In fs.SimulationObjects.Values
+                If o.GraphicObject Is Nothing Then Continue For
+                Dim id = SystemIdOf(o.GraphicObject)
+                result(id) = result(id) + 1
+            Next
+            Return result
+        End Function
 
         ''' <summary>Puts the main process first, drops empty and repeated ids, and fills missing lists.</summary>
         Public Sub Normalize()

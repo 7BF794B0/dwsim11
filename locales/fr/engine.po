@@ -15449,6 +15449,14 @@ msgstr "Cette connexion n'est pas autorisée."
 msgid "The requested connection between the given objects cannot be done."
 msgstr "La connexion demandée entre les objets indiqués est impossible."
 
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant system shown"
+msgstr "Système de l'usine affiché"
+
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant systems"
+msgstr "Systèmes de l'usine"
+
 #: engine/DWSIM.DrawingTools.SkiaSharp.Extended/GraphicObjects/Charts/OxyPlotGraphic.cs
 msgid "Chart not ready, please solve the flowsheet"
 msgstr "Graphique non prêt, veuillez calculer le schéma de procédé"

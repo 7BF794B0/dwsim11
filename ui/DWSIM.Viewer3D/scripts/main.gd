@@ -1437,6 +1437,8 @@ func _add_item(it: Dictionary) -> void:
 	entries[id] = {"node": node, "data": it, "kind": "item", "label": label}
 	label.visible = _label_shown(id)
 	_apply_model_item(id)
+	if it.has("sys") or it.has("fade"):
+		_tint(id, false)
 
 
 ## Whether the imported plant model stands in for the equipment it shows.
@@ -1620,7 +1622,40 @@ func _overlay_for(id: String, selected_on: bool) -> Material:
 		return _highlight_mat
 	if errors.has(id):
 		return _error_mat
-	return null
+	return _system_overlay(id)
+
+
+## The tint of the plant system of an object: its colour when the systems are coloured, a wash of
+## white when another system is shown. The colour comes with the item from DWSIM ("sys", "fade").
+func _system_overlay(id: String) -> Material:
+	if not entries.has(id):
+		return null
+	var data = entries[id].get("data", {})
+	if typeof(data) != TYPE_DICTIONARY:
+		return null
+	if data.get("fade", false):
+		return _system_mat("#ffffff", 0.62)
+	var sys := str(data.get("sys", ""))
+	if sys == "":
+		return null
+	return _system_mat(sys, 0.38)
+
+
+var _system_mats := {}
+
+
+func _system_mat(color: String, alpha: float) -> StandardMaterial3D:
+	var key := color + "/" + str(alpha)
+	if _system_mats.has(key):
+		return _system_mats[key]
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var c := Color.from_string(color, Color(0.5, 0.5, 0.5))
+	c.a = alpha
+	m.albedo_color = c
+	_system_mats[key] = m
+	return m
 
 
 ## Marks a set of objects in a colour of their own until the next highlight message (one with no

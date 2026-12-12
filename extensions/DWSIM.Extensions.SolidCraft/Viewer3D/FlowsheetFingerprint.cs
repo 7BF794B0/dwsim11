@@ -85,7 +85,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 sb.Append(go.Name).Append('|').Append(go.Tag).Append('|').Append((int)go.ObjectType).Append('|')
                   .Append(go.X.ToString("R", inv)).Append(',').Append(go.Y.ToString("R", inv)).Append(',')
                   .Append(go.Width).Append(',').Append(go.Height).Append(',').Append(go.Rotation).Append(',')
-                  .Append(go.FlippedH ? 'h' : '-').Append(go.FlippedV ? 'v' : '-');
+                  .Append(go.FlippedH ? 'h' : '-').Append(go.FlippedV ? 'v' : '-')
+                  .Append('|').Append(go.PlantSystem);
                 Ports(sb, "<", go.InputConnectors, true);
                 Ports(sb, ">", go.OutputConnectors, false);
                 if (go.EnergyConnector != null && go.EnergyConnector.IsAttached && go.EnergyConnector.AttachedConnector != null)
@@ -126,6 +127,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             if (props != null && props.TryGetValue(DrainageSettings.Key, out drainage) && drainage != null) sb.Append("drainage:").Append(drainage);
             object crew;
             if (props != null && props.TryGetValue(CrewSettings.Key, out crew) && crew != null) sb.Append("crew:").Append(crew);
+            object systems;
+            if (props != null && props.TryGetValue(DWSIM.SharedClasses.PlantSystems.PlantSystemSet.Key, out systems) && systems != null) sb.Append("systems:").Append(systems);
             var model = ModelImport.ModelStore.Text(fs);
             if (model != null) sb.Append("model:").Append(model);
             var clouds = PointCloud.CloudStore.Text(fs);

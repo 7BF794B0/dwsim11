@@ -67,6 +67,21 @@ namespace DWSIM.Automation.FluentAPI
             return this;
         }
 
+        /// <summary>How the flowsheet and the 3D window show the systems: off, coloured, or one system (by id) with the others faded.</summary>
+        public FlowsheetSystems SetView(PlantSystemView view, string focus = "")
+        {
+            var set = Load();
+            if (view == PlantSystemView.Focus && set.Find(focus) == null)
+                throw new System.ArgumentException("The plant doesn't have a system with the id " + focus + ".");
+            set.View = view;
+            set.Focus = view == PlantSystemView.Focus ? focus : "";
+            Save(set);
+            return this;
+        }
+
+        /// <summary>How the flowsheet and the 3D window show the systems.</summary>
+        public PlantSystemView View => Load().View;
+
         /// <summary>Removes a system; its objects go back to the main process.</summary>
         public bool Remove(string id)
         {

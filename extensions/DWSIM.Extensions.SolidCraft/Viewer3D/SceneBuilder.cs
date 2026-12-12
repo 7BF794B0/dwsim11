@@ -87,6 +87,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             if (fs != null)
             {
                 MarkModelled(items, fs);
+                MarkSystems(items, fs);
                 AddBadges(items, ids, model, fs);
                 AddSite(items, ids, fs);
                 AddEnergyStreams(items, ids, model, fs);
@@ -199,6 +200,35 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// ("model": {group, min, max}, mm, Z up): the window shows the model there instead of the
         /// equipment DWSIM draws. Only when the model's view is ready; otherwise the items stay.
         /// </summary>
+        /// <summary>
+        /// The plant system of each item, when the flowsheet shows its systems: "sys" holds the colour of the system
+        /// (only the auxiliary systems when they are coloured, only the system shown when one is), and "fade" marks
+        /// the items of the other systems when one system is shown.
+        /// </summary>
+        static void MarkSystems(JArray items, IFlowsheet fs)
+        {
+            var set = DWSIM.SharedClasses.PlantSystems.PlantSystemSet.Load(fs);
+            if (set.View == DWSIM.SharedClasses.PlantSystems.PlantSystemView.Off) return;
+            var focus = set.View == DWSIM.SharedClasses.PlantSystems.PlantSystemView.Focus ? set.Find(set.Focus) : null;
+            if (set.View == DWSIM.SharedClasses.PlantSystems.PlantSystemView.Focus && focus == null) return;
+            foreach (var it in items.OfType<JObject>())
+            {
+                var id = (string)it["id"];
+                ISimulationObject obj;
+                if (id == null || !fs.SimulationObjects.TryGetValue(id, out obj) || obj?.GraphicObject == null) continue;
+                var sys = set.SystemOf(obj.GraphicObject);
+                if (focus != null)
+                {
+                    if (string.Equals(sys.Id, focus.Id, StringComparison.OrdinalIgnoreCase)) it["sys"] = sys.DisplayColour;
+                    else it["fade"] = true;
+                }
+                else if (sys.Id != DWSIM.SharedClasses.PlantSystems.PlantSystemSet.ProcessId)
+                {
+                    it["sys"] = sys.DisplayColour;
+                }
+            }
+        }
+
         static void MarkModelled(JArray items, IFlowsheet fs)
         {
             var m = ModelImport.ModelStore.Load(fs);

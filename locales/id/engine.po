@@ -15433,6 +15433,14 @@ msgstr "Koneksi ini tidak diizinkan."
 msgid "The requested connection between the given objects cannot be done."
 msgstr "Koneksi yang diminta antara objek yang diberikan tidak dapat dibuat."
 
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant system shown"
+msgstr "Sistem pabrik yang ditampilkan"
+
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant systems"
+msgstr "Sistem pabrik"
+
 #: engine/DWSIM.DrawingTools.SkiaSharp.Extended/GraphicObjects/Charts/OxyPlotGraphic.cs
 msgid "Chart not ready, please solve the flowsheet"
 msgstr "Grafik belum siap, silakan hitung diagram alir"

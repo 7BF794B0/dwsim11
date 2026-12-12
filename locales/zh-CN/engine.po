@@ -15433,6 +15433,14 @@ msgstr "不允许此连接。"
 msgid "The requested connection between the given objects cannot be done."
 msgstr "无法在指定对象之间建立所请求的连接。"
 
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant system shown"
+msgstr "显示的装置系统"
+
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant systems"
+msgstr "装置系统"
+
 #: engine/DWSIM.DrawingTools.SkiaSharp.Extended/GraphicObjects/Charts/OxyPlotGraphic.cs
 msgid "Chart not ready, please solve the flowsheet"
 msgstr "图表未就绪，请求解流程图"
