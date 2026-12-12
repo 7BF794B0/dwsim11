@@ -102,7 +102,7 @@ msgstr "для маршевой лестницы нужны нижняя и ве
 msgid "the width of a stairway must be from 0.4 to 3 m"
 msgstr "ширина маршевой лестницы должна быть от 0,4 до 3 m"
 
-#: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs
+#: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "{0} was not found: download and install it from {1}, or choose its folder in a CAD Tools dialog."
 msgstr "{0} не найден: скачайте и установите его с {1} или укажите его папку в окне меню CAD."
@@ -1268,6 +1268,26 @@ msgstr "SolidCraft: настройка вида"
 #, csharp-format
 msgid "SolidCraft: rendering the preview ({0} x {1})"
 msgstr "SolidCraft: рендеринг предварительного просмотра ({0} x {1})"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Simulation file: {0}"
+msgstr "Файл модели: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Data sheets: {0}"
+msgstr "Опросные листы: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Equipment drawings: {0}"
+msgstr "Чертежи оборудования: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Isometrics: {0}"
+msgstr "Изометрии: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolProgressWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolProgress.cs
 #, csharp-format

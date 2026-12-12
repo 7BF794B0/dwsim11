@@ -7937,6 +7937,14 @@ msgid "Removes the selected system. Its objects go back to the main process."
 msgstr "刪除所選系統。其物件回到主製程。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Saves the selected system as a simulation of its own: its objects and the streams that cross its boundary, with their conditions."
+msgstr "將所選系統另存為獨立的模擬:其物件以及跨越其邊界的物流及其條件。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Makes the PFD, the P&ID, the data sheets and the equipment drawings of the selected system with CADCraft, and saves the system as a simulation, in a folder of its own beside the other drawings."
+msgstr "使用 CADCraft 產生所選系統的 PFD、P&ID、資料表和設備圖,並將系統另存為模擬,放在其他圖紙旁邊的單獨資料夾中。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Lists the objects that DWSIM recognises as parts of an auxiliary system. Nothing changes until you apply them."
 msgstr "列出 DWSIM 辨識為輔助系統組成部分的物件。在您套用之前不會有任何變更。"
 
@@ -7949,8 +7957,47 @@ msgid "All systems"
 msgstr "所有系統"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Select a system in the list first."
+msgstr "請先在清單中選擇一個系統。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Save the system as a simulation"
+msgstr "將系統另存為模擬"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "The system couldn't be saved: {0}"
+msgstr "無法儲存系統:{0}"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "Making the documents of {0}..."
+msgstr "正在產生 {0} 的文件..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "The CAD tools aren't loaded."
+msgstr "CAD 工具未載入。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "The documents couldn't be made: {0}"
+msgstr "無法產生文件:{0}"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "DWSIM didn't find any object to propose: the objects it recognises are already in a system."
 msgstr "DWSIM 沒有找到可建議的物件:它辨識的物件已在某個系統中。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "{0} object saved to {1}."
+msgid_plural "{0} objects saved to {1}."
+msgstr[0] "{0} 個物件已儲存到 {1}。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "{0} file in {1}."
+msgid_plural "{0} files in {1}."
+msgstr[0] "{1} 中有 {0} 個檔案。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 #, csharp-format
@@ -7985,6 +8032,14 @@ msgstr "新增系統"
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Remove System"
 msgstr "刪除系統"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Save as Simulation..."
+msgstr "另存為模擬..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Make the Documents"
+msgstr "產生文件"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Area or unit"

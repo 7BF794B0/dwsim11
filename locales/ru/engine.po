@@ -16143,6 +16143,11 @@ msgstr "Для пересчета легких фракций в мольные 
 msgid "The {0} of {1} {2} is missing, and it is needed to convert the light ends to mole fractions."
 msgstr "Отсутствует значение {0} для {1} {2}, а оно требуется для пересчета легких фракций в мольные доли."
 
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystemExport.vb engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+#, csharp-format
+msgid "The plant doesn't have a system with the id {0}."
+msgstr "На установке нет системы с идентификатором {0}."
+
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Main process"
 msgstr "Основной процесс"
@@ -16194,11 +16199,6 @@ msgstr "Противопожарная вода"
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Other system"
 msgstr "Другая система"
-
-#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
-#, csharp-format
-msgid "The plant doesn't have a system with the id {0}."
-msgstr "На установке нет системы с идентификатором {0}."
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "It is the relief and flare network."

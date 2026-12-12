@@ -16122,6 +16122,11 @@ msgstr "La valeur {0} de chaque {1} est nécessaire pour convertir les fractions
 msgid "The {0} of {1} {2} is missing, and it is needed to convert the light ends to mole fractions."
 msgstr "La valeur {0} de {1} {2} manque, et elle est nécessaire pour convertir les fractions légères en fractions molaires."
 
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystemExport.vb engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+#, csharp-format
+msgid "The plant doesn't have a system with the id {0}."
+msgstr "L'usine n'a pas de système avec l'id {0}."
+
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Main process"
 msgstr "Procédé principal"
@@ -16173,11 +16178,6 @@ msgstr "Eau d'incendie"
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Other system"
 msgstr "Autre système"
-
-#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
-#, csharp-format
-msgid "The plant doesn't have a system with the id {0}."
-msgstr "L'usine n'a pas de système avec l'id {0}."
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "It is the relief and flare network."

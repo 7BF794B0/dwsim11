@@ -7937,6 +7937,14 @@ msgid "Removes the selected system. Its objects go back to the main process."
 msgstr "Menghapus sistem yang dipilih. Objek-objeknya kembali ke proses utama."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Saves the selected system as a simulation of its own: its objects and the streams that cross its boundary, with their conditions."
+msgstr "Menyimpan sistem yang dipilih sebagai simulasi tersendiri: objek-objeknya dan aliran yang melintasi batasnya, beserta kondisinya."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Makes the PFD, the P&ID, the data sheets and the equipment drawings of the selected system with CADCraft, and saves the system as a simulation, in a folder of its own beside the other drawings."
+msgstr "Membuat PFD, P&ID, lembar data, dan gambar peralatan dari sistem yang dipilih dengan CADCraft, dan menyimpan sistem sebagai simulasi, dalam folder tersendiri di samping gambar lainnya."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Lists the objects that DWSIM recognises as parts of an auxiliary system. Nothing changes until you apply them."
 msgstr "Menampilkan objek yang dikenali DWSIM sebagai bagian dari sistem pendukung. Tidak ada yang berubah sampai Anda menerapkannya."
 
@@ -7949,8 +7957,47 @@ msgid "All systems"
 msgstr "Semua sistem"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Select a system in the list first."
+msgstr "Pilih sistem di daftar terlebih dahulu."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Save the system as a simulation"
+msgstr "Simpan sistem sebagai simulasi"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "The system couldn't be saved: {0}"
+msgstr "Sistem tidak dapat disimpan: {0}"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "Making the documents of {0}..."
+msgstr "Membuat dokumen {0}..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "The CAD tools aren't loaded."
+msgstr "Alat CAD tidak dimuat."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "The documents couldn't be made: {0}"
+msgstr "Dokumen tidak dapat dibuat: {0}"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "DWSIM didn't find any object to propose: the objects it recognises are already in a system."
 msgstr "DWSIM tidak menemukan objek untuk diusulkan: objek yang dikenalinya sudah berada dalam suatu sistem."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "{0} object saved to {1}."
+msgid_plural "{0} objects saved to {1}."
+msgstr[0] "{0} objek disimpan ke {1}."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "{0} file in {1}."
+msgid_plural "{0} files in {1}."
+msgstr[0] "{0} berkas di {1}."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 #, csharp-format
@@ -7985,6 +8032,14 @@ msgstr "Tambah Sistem"
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Remove System"
 msgstr "Hapus Sistem"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Save as Simulation..."
+msgstr "Simpan sebagai Simulasi..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Make the Documents"
+msgstr "Buat Dokumen"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Area or unit"

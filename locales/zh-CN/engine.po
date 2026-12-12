@@ -16101,6 +16101,11 @@ msgstr "需要每个{1}的{0}才能将轻组分转换为摩尔分数。"
 msgid "The {0} of {1} {2} is missing, and it is needed to convert the light ends to mole fractions."
 msgstr "缺少{1} {2}的{0}，而将轻组分转换为摩尔分数需要该值。"
 
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystemExport.vb engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+#, csharp-format
+msgid "The plant doesn't have a system with the id {0}."
+msgstr "装置中没有 ID 为 {0} 的系统。"
+
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Main process"
 msgstr "主工艺"
@@ -16152,11 +16157,6 @@ msgstr "消防水"
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Other system"
 msgstr "其他系统"
-
-#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
-#, csharp-format
-msgid "The plant doesn't have a system with the id {0}."
-msgstr "装置中没有 ID 为 {0} 的系统。"
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "It is the relief and flare network."

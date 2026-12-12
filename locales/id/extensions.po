@@ -102,7 +102,7 @@ msgstr "tangga memerlukan titik bawah dan titik atasnya, dengan titik atas palin
 msgid "the width of a stairway must be from 0.4 to 3 m"
 msgstr "lebar tangga harus antara 0,4 dan 3 m"
 
-#: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs
+#: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "{0} was not found: download and install it from {1}, or choose its folder in a CAD Tools dialog."
 msgstr "{0} tidak ditemukan: unduh dan pasang dari {1}, atau pilih foldernya di dialog menu CAD."
@@ -1262,6 +1262,26 @@ msgstr "SolidCraft: mengatur tampilan"
 #, csharp-format
 msgid "SolidCraft: rendering the preview ({0} x {1})"
 msgstr "SolidCraft: me-render pratinjau ({0} x {1})"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Simulation file: {0}"
+msgstr "Berkas simulasi: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Data sheets: {0}"
+msgstr "Lembar data: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Equipment drawings: {0}"
+msgstr "Gambar peralatan: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Isometrics: {0}"
+msgstr "Isometrik: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolProgressWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolProgress.cs
 #, csharp-format

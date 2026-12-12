@@ -239,5 +239,34 @@ namespace DWSIM.FluentAPI.Tests
             fs.Systems.Assign(PlantSystemSet.ProcessId, "P-CW");
             Assert.That(FlowsheetFingerprint.Compute(fs.Inner), Is.Not.EqualTo(moved), "moving an object to another system rebuilds the scene");
         }
+
+        [Test]
+        public void ASystemExportedToItsOwnFileOpensWithItsBoundaryStreams()
+        {
+            var fs = Plant("SystemsExport");
+            fs.Solve();
+            var cw = fs.Systems.Add(PlantSystemKind.CoolingWater);
+            fs.Systems.Assign(cw.Id, "P-CW", "E-CW", "CW-1");
+            var keep = PlantSystemExport.ObjectsOf(fs.Inner, cw.Id).Select(n => fs.Inner.SimulationObjects[n].GraphicObject.Tag).ToList();
+            Assert.That(keep, Is.EquivalentTo(new[] { "P-CW", "E-CW", "CW-1", "CW-SUP", "CW-RET" }), "the members and the streams at the boundary");
+
+            foreach (var ext in new[] { ".dwxmz", ".dwxml" })
+            {
+                var path = Path.Combine(Path.GetTempPath(), "dwsim_system_" + System.Guid.NewGuid().ToString("N") + ext);
+                try
+                {
+                    Assert.That(PlantSystemExport.ToFile(fs.Inner, cw.Id, path), Is.EqualTo(5));
+                    var back = Flowsheet.Load(path);
+                    Assert.That(back.Inner.SimulationObjects.Values.Select(o => o.GraphicObject.Tag), Is.EquivalentTo(keep));
+                    Assert.That(back.Systems.SystemOf("P-CW"), Is.EqualTo(cw.Id), "the objects keep their system");
+                    var feed = (IMaterialStream)Obj(back, "CW-SUP");
+                    Assert.That(feed.GetMassFlow(), Is.EqualTo(((IMaterialStream)Obj(fs, "CW-SUP")).GetMassFlow()).Within(1e-9));
+                    var pump = Obj(back, "P-CW").GraphicObject;
+                    Assert.That(pump.InputConnectors[0].IsAttached && pump.OutputConnectors[0].IsAttached, Is.True, "the pump keeps its streams");
+                }
+                finally { if (File.Exists(path)) File.Delete(path); }
+            }
+            Assert.Throws<System.ArgumentException>(() => PlantSystemExport.ToFile(fs.Inner, "missing", Path.GetTempFileName()));
+        }
 }
 }

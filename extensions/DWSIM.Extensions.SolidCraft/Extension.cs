@@ -103,14 +103,14 @@ namespace DWSIM.Extensions.SolidCraft
                 case CadTool.ProcessFlowDiagram:
                     Background(fs, r, L10n.T("Process flow diagram"), L10n.T("Drawing the process flow diagram with CADCraft..."), () =>
                     {
-                        var res = ProcessFlowDiagramExtender.Export(fs, folder, open, null, false, r.OutputBase);
+                        var res = ProcessFlowDiagramExtender.Export(fs, folder, open, null, false, r.SystemOutputBase(false), null, r.SystemId);
                         return res.Drawing != null ? null : "CADCraft could not draw the process flow diagram: " + res.Error;
                     });
                     break;
                 case CadTool.PipingAndInstrumentation:
                     Background(fs, r, L10n.T("P&ID"), L10n.T("Drawing the P&ID with CADCraft..."), () =>
                     {
-                        var res = ProcessFlowDiagramExtender.Export(fs, folder, open, null, true, r.OutputBase);
+                        var res = ProcessFlowDiagramExtender.Export(fs, folder, open, null, true, r.SystemOutputBase(true), null, r.SystemId);
                         return res.Drawing != null ? null : "CADCraft could not draw the P&ID: " + res.Error;
                     });
                     break;
@@ -554,8 +554,25 @@ namespace DWSIM.Extensions.SolidCraft
 
         /// <summary>Draws and saves the diagram with several sets of items in their own colours; returns the result.</summary>
         public static ProcessFlowDiagram.Result Export(IFlowsheet fs, string cadcraftFolder, bool openInApp, string outputFolder, bool pid, string outputBase, IList<ProcessFlowDiagram.Highlight> highlights)
+            => Export(fs, cadcraftFolder, openInApp, outputFolder, pid, outputBase, highlights, null);
+
+        /// <summary>
+        /// Draws and saves the diagram of one plant system: its items and lines, with off-page connectors where its
+        /// lines go to or come from another system. The title names the system and the number carries its code
+        /// (PFD-CWS-001). Without a system id, the whole flowsheet.
+        /// </summary>
+        public static ProcessFlowDiagram.Result Export(IFlowsheet fs, string cadcraftFolder, bool openInApp, string outputFolder, bool pid, string outputBase, IList<ProcessFlowDiagram.Highlight> highlights, string systemId)
         {
             var what = pid ? "P&ID" : "Process flow diagram";
+            ProcessFlowDiagram.Scope scope = null;
+            DWSIM.SharedClasses.PlantSystems.PlantSystem system = null;
+            if (!string.IsNullOrEmpty(systemId))
+            {
+                var systems = DWSIM.SharedClasses.PlantSystems.PlantSystemSet.Load(fs);
+                system = systems.Find(systemId) ?? throw new ArgumentException(L10n.T("The plant doesn't have a system with the id {0}.", systemId));
+                scope = new ProcessFlowDiagram.Scope { CodeOf = g => systems.SystemOf(g)?.DisplayCode ?? "" };
+                foreach (var o in systems.Members(fs, system.Id)) scope.Objects.Add(o.Name);
+            }
             var name = PlantModelExtender.ModelName(fs);
             if (outputBase != null) outputFolder = Path.GetDirectoryName(outputBase);
             if (outputFolder == null) outputFolder = DrawingsFolder(fs);
@@ -566,14 +583,15 @@ namespace DWSIM.Extensions.SolidCraft
             {
                 Owner = options.DrawingOwner ?? "",
                 Project = string.IsNullOrWhiteSpace(project) ? name : project,
-                Title = pid ? "PIPING AND INSTRUMENTATION DIAGRAM" : "PROCESS FLOW DIAGRAM",
+                Title = (pid ? "PIPING AND INSTRUMENTATION DIAGRAM" : "PROCESS FLOW DIAGRAM") + (system == null ? "" : " - " + system.DisplayName.ToUpperInvariant()),
                 Subtitle = name,
-                Number = pid ? "PID-001" : "PFD-001",
+                Number = (pid ? "PID-" : "PFD-") + (system == null ? "" : system.DisplayCode + "-") + "001",
                 DocumentType = pid ? "P&ID" : "PFD",
                 Date = DateTime.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
                 PreparedBy = fs.FlowsheetOptions?.SimulationAuthor ?? ""
             };
-            var result = ProcessFlowDiagram.Export(fs, cadcraftFolder, outputBase ?? Path.Combine(outputFolder, name + (pid ? " - PID" : " - PFD")), options.Style, title, pid, highlights);
+            var fileName = name + (system == null ? "" : " - " + system.DisplayCode) + (pid ? " - PID" : " - PFD");
+            var result = ProcessFlowDiagram.Export(fs, cadcraftFolder, outputBase ?? Path.Combine(outputFolder, fileName), options.Style, title, pid, highlights, scope);
 
             foreach (var f in result.Failed.Take(5))
                 fs.ShowMessage(L10n.T("{0}: left out {1}", what, f), IFlowsheet.MessageType.Warning);

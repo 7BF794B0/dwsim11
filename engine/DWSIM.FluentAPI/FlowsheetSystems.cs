@@ -120,6 +120,12 @@ namespace DWSIM.Automation.FluentAPI
         public IReadOnlyList<string> Members(string id) =>
             Load().Members(owner.Inner, id).Select(o => o.GraphicObject.Tag).ToList();
 
+        /// <summary>
+        /// Saves a system as a simulation of its own (.dwxmz, or plain XML for another extension): its objects and the
+        /// streams that cross its boundary, with their conditions. Gives the number of objects saved.
+        /// </summary>
+        public int SaveSystem(string id, string path) => PlantSystemExport.ToFile(owner.Inner, id, path);
+
         /// <summary>What DWSIM proposes for the objects it recognises that are still in the main process. Nothing changes until <see cref="ApplyProposals"/>.</summary>
         public IReadOnlyList<PlantSystemProposal> Propose() => Load().Propose(owner.Inner);
 

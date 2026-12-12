@@ -60,6 +60,7 @@ public sealed class PlantSystemsWindow : Window
     private readonly ComboBox _focus = new() { MinWidth = 220 };
     private readonly Border _proposalPanel = new() { IsVisible = false };
     private readonly TextBlock _proposalNote = new() { TextWrapping = TextWrapping.Wrap, Opacity = 0.8 };
+    private readonly TextBlock _documentsNote = new() { TextWrapping = TextWrapping.Wrap, Opacity = 0.8, IsVisible = false };
     private List<SysRow> _sysRows = new();
     private bool _loading;
 
@@ -116,7 +117,15 @@ public sealed class PlantSystemsWindow : Window
         {
             if (_systems.SelectedItem is SysRow r && r.Id != PlantSystemSet.ProcessId) Change(s => s.Remove(_fs, r.Id));
         };
-        var systemsButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { add, remove } };
+        var saveSystem = new Button { Content = "Save as Simulation..." };
+        saveSystem.Classes.Add("panel");
+        ToolTip.SetTip(saveSystem, L10n.T("Saves the selected system as a simulation of its own: its objects and the streams that cross its boundary, with their conditions."));
+        saveSystem.Click += async (_, _) => await SaveSystemAsync();
+        var documents = new Button { Content = "Make the Documents", IsEnabled = PlantSystemDocuments.Available };
+        documents.Classes.Add("panel");
+        ToolTip.SetTip(documents, L10n.T("Makes the PFD, the P&ID, the data sheets and the equipment drawings of the selected system with CADCraft, and saves the system as a simulation, in a folder of its own beside the other drawings."));
+        documents.Click += async (_, _) => await MakeDocumentsAsync(documents);
+        var systemsButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { add, remove, saveSystem, documents } };
 
         // view
         _viewOff.IsCheckedChanged += (_, _) => { if (_viewOff.IsChecked == true) SetView(PlantSystemView.Off); };
@@ -230,6 +239,7 @@ public sealed class PlantSystemsWindow : Window
         });
         top.Children.Add(_systems);
         top.Children.Add(systemsButtons);
+        top.Children.Add(_documentsNote);
         top.Children.Add(Heading("View on the flowsheet and in 3D"));
         top.Children.Add(viewRow);
         top.Children.Add(Heading("Objects"));
@@ -380,6 +390,74 @@ public sealed class PlantSystemsWindow : Window
             Change(s => { var sys = s.Find(row.Id); if (sys != null) sys.Colour = ""; });
         };
         flyout.ShowAt(anchor);
+    }
+
+    private SysRow? SelectedSystem()
+    {
+        if (_systems.SelectedItem is SysRow r) return r;
+        Note(L10n.T("Select a system in the list first."));
+        return null;
+    }
+
+    private void Note(string text)
+    {
+        _documentsNote.Text = text;
+        _documentsNote.IsVisible = !string.IsNullOrEmpty(text);
+    }
+
+    private async System.Threading.Tasks.Task SaveSystemAsync()
+    {
+        var r = SelectedSystem();
+        if (r == null) return;
+        var file = await StorageProvider.SaveFilePickerAsync(new global::Avalonia.Platform.Storage.FilePickerSaveOptions
+        {
+            Title = L10n.T("Save the system as a simulation"),
+            SuggestedFileName = r.Code + " - " + r.Name + ".dwxmz",
+            DefaultExtension = "dwxmz",
+            FileTypeChoices = new[] { new global::Avalonia.Platform.Storage.FilePickerFileType("DWSIM") { Patterns = new[] { "*.dwxmz", "*.dwxml" } } }
+        });
+        var path = file?.Path?.LocalPath;
+        if (string.IsNullOrEmpty(path)) return;
+        try
+        {
+            var n = PlantSystemExport.ToFile(_fs, r.Id, path);
+            Note(L10n.N("{0} object saved to {1}.", "{0} objects saved to {1}.", n, n, path));
+        }
+        catch (Exception ex) { Note(L10n.T("The system couldn't be saved: {0}", ex.Message)); }
+    }
+
+    private async System.Threading.Tasks.Task MakeDocumentsAsync(Button button)
+    {
+        var r = SelectedSystem();
+        if (r == null) return;
+        button.IsEnabled = false;
+        Note(L10n.T("Making the documents of {0}...", r.Name));
+        try
+        {
+            var id = r.Id;
+            var result = await System.Threading.Tasks.Task.Run(() => PlantSystemDocuments.Make(_fs, id));
+            if (result == null) { Note(L10n.T("The CAD tools aren't loaded.")); return; }
+            var text = L10n.N("{0} file in {1}.", "{0} files in {1}.", result.Files.Count, result.Files.Count, result.Folder);
+            if (result.Errors.Count > 0) text += " " + string.Join(" ", result.Errors);
+            Note(text);
+            if (result.Files.Count > 0 && System.IO.Directory.Exists(result.Folder)) OpenFolder(result.Folder);
+        }
+        catch (Exception ex) { Note(L10n.T("The documents couldn't be made: {0}", ex.Message)); }
+        finally { button.IsEnabled = true; }
+    }
+
+    private static void OpenFolder(string folder)
+    {
+        try
+        {
+            if (OperatingSystem.IsWindows())
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "\"" + folder + "\"") { UseShellExecute = false });
+            else if (OperatingSystem.IsMacOS())
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("open", "\"" + folder + "\"") { UseShellExecute = false });
+            else
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("xdg-open", folder) { UseShellExecute = false });
+        }
+        catch { }
     }
 
     private void ShowProposals()
