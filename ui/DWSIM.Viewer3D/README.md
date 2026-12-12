@@ -1083,6 +1083,14 @@ lists the characters with their roles, the protective equipment they wear and th
 For the normal file, use the remeshed character of about 10 000 triangles. The original of a
 million triangles goes through `tools/simplify.gd` first (see the `-hi` files below).
 
+Meshy's "animate" download of a character comes rigged already, with a skeleton of its own. When such
+a character stands with its hands close to its hips, the nearest parts of the mannequin give its
+hands the weights of the thighs, and the hands twist as it walks. In that case, rig it with
+`--regions-from-skin`: each vertex then takes weights only from the mannequin's vertices of the same
+region (an arm, a leg or the rest of the body), as the character's own skin tells. operator-c was
+rigged this way; when only the remeshed character exists, its `-hi` file is the same mesh with
+textures of 2048 x 2048 (`--tex 2048`), as for operator-b.
+
 The realistic vehicles come from Meshy with 2 to 4 million triangles. `tools/simplify.gd` brings a
 model down with the LOD generator of Godot, which halves the triangles at each level, and
 `tools/pack_model.py` turns it to face +z, puts it on the ground and scales it to its real length,

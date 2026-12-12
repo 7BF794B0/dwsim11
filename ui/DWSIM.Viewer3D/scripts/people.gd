@@ -26,6 +26,8 @@ const REAL := "res://assets/models/realistic/people/"
 const REAL_PEOPLE := [
 	{"model": "operator-a", "roles": ["operator", "mechanic", "engineer"], "wears": ["hard hat", "glasses", "coverall"], "height": 1.78},
 	{"model": "operator-b", "roles": ["operator", "mechanic", "engineer"], "wears": ["hard hat", "glasses", "gloves", "coverall"], "height": 1.66},
+	{"model": "operator-c", "roles": ["operator", "mechanic", "engineer"], "wears": ["hard hat", "gloves", "coverall"], "height": 1.82},
+	{"model": "operator-d", "roles": ["operator", "mechanic", "engineer"], "wears": ["hard hat", "glasses", "gloves", "coverall"], "height": 1.72},
 ]
 ## The crown of the head is this far above the tip of the nose, in the character's units.
 const NOSE_TO_CROWN := 0.11
