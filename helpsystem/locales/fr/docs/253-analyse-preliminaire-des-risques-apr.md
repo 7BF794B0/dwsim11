@@ -343,6 +343,8 @@ L’onglet **Vannes manuelles** (*Manual valves*) vérifie les vannes manuelles 
 
 Lorsque le drainage de l’unité est dessiné dans la fenêtre 3D, ses vannes de purge sont des vannes manuelles comme les autres. Une purge est ouverte rarement, pour la maintenance, si bien que ses vannes sont de catégorie 3. La première vanne de chaque purge indique aussi ce que la purge reçoit et où elle va. Un fluide qui brûle ou qui empoisonne envoyé à un entonnoir ouvert, et une purge dangereuse au-dessus de la pression du double bloc avec une seule vanne, nécessitent une modification, parce que la purge fermée et deux vannes en série sont la pratique habituelle. Une purge plus chaude que 60 °C doit être améliorée, parce que le fluide brûle la peau qu’il éclabousse (ISO 13732-1 \[32\]): l’opérateur a besoin de gants et d’un écran facial, ou la purge a besoin d’un refroidisseur.
 
+Une purge plus froide que 0 °C devrait être améliorée, car la vanne et sa ligne givrent et le froid brûle la peau (ISO 13732-3 \[33\]) : l’opérateur a besoin de gants isolants et d’un écran facial. Une purge plus froide que $-29$ °C a besoin d’une modification, car l’acier au carbone d’un réseau de purge ordinaire devient fragile sous la limite que l’ASME B31.3 \[34\] fixe pour lui sans essais de résilience. Une telle purge a besoin d’un ballon de purge froide ou d’un vaporiseur, ou de réchauffer le récipient avant de le purger.
+
 ##### Travail en hauteur
 
 L’onglet **Travail en hauteur** (*Work at height*) liste les plateformes, les échelles et les escaliers du modèle 3D de l’unité: les anneaux des grands récipients, les plateformes que DWSIM ajoute aux vannes situées à plus de 1.83 m, et les accès que l’utilisateur dessine, accepte à partir d’une proposition, ou trouve dans un modèle importé ou dans un nuage de points. La colonne Source indique d’où vient chaque endroit. Une plateforme où une chute dépasse 0.5 m a besoin d’un garde-corps à 1.1 m, d’une lisse intermédiaire et d’une plinthe (ISO 14122-3 \[29\]). Une échelle qui monte à plus de 3 m a besoin d’une crinoline ou d’un système antichute, et au-delà de 10 m elle monte en volées décalées de 6 m au plus (ISO 14122-4). Un escalier a une pente de 20 à 45 degrés et une largeur d’au moins 600 mm. Une vanne qui sert à réguler est manœuvrée souvent, si bien qu’elle est mieux atteinte par un escalier que par une échelle (ISO 14122-1). Le travail à un endroit situé à plus de 2 m est du travail en hauteur selon la NR-35 \[30\]. Le temps pour atteindre un endroit, et chaque vanne manuelle, est une valeur de dimensionnement préliminaire: une marche depuis la salle de contrôle le long d’un parcours plus long de 30 % que la ligne droite, 5 s pour prendre une échelle, et une montée de 0.25 m/s sur une échelle ou de 0.35 m/s sur un escalier.
@@ -539,4 +541,8 @@ Ministério do Trabalho e Emprego, NR-35, Trabalho em Altura.
 API Standard 521, Pressure-relieving and Depressuring Systems, 7th ed., American Petroleum Institute, Washington, 2020.
 
 ISO 13732-1:2006, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 1: Hot surfaces, International Organization for Standardization, Geneva, 2006.
+
+ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 3: Cold surfaces, International Organization for Standardization, Geneva, 2005.
+
+ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 

@@ -343,6 +343,8 @@ A aba **Válvulas manuais** (*Manual valves*) verifica as válvulas manuais do m
 
 Quando a drenagem da planta é desenhada na janela 3D, suas válvulas de dreno são válvulas manuais como as outras. Um dreno é aberto raramente, para manutenção, de modo que suas válvulas são da categoria 3. A primeira válvula de cada dreno também indica o que o dreno recebe e para onde ele vai. Um fluido que queima ou envenena enviado a um funil aberto, e um dreno perigoso acima da pressão do bloqueio duplo com uma única válvula, precisam de uma mudança, porque o dreno fechado e duas válvulas em série são a prática usual. Um dreno mais quente que 60 °C deve ser melhorado, porque o fluido queima a pele que ele respinga (ISO 13732-1 \[32\]): o operador precisa de luvas e de protetor facial, ou o dreno precisa de um resfriador.
 
+Um dreno mais frio que 0 °C deve ser melhorado, porque a válvula e a sua linha congelam e o frio queima a pele (ISO 13732-3 \[33\]): o operador precisa de luvas isolantes e de um protetor facial. Um dreno mais frio que $-29$ °C precisa de mudança, porque o aço-carbono de um sistema de drenagem comum fica frágil abaixo do limite que a ASME B31.3 \[34\] fixa para ele sem ensaios de impacto. Esse dreno precisa de um vaso de drenagem fria ou de um vaporizador, ou o vaso deve se aquecer antes de ser drenado.
+
 ##### Trabalho em altura
 
 A aba **Trabalho em altura** lista as plataformas, as escadas e as escadarias do modelo 3D da planta: os anéis dos vasos altos, as plataformas que o DWSIM adiciona nas válvulas acima de 1.83 m, e o acesso que o usuário desenha, aceita de uma proposta, ou encontra em um modelo importado ou em uma nuvem de pontos. A coluna Fonte diz de onde vem cada lugar. Uma plataforma onde uma queda é maior que 0.5 m precisa de um guarda-corpo a 1.1 m, um travessão intermediário e um rodapé (ISO 14122-3 \[29\]). Uma escada de marinheiro que sobe mais de 3 m precisa de uma gaiola ou de um sistema de proteção contra quedas, e acima de 10 m ela sobe em lances defasados de no máximo 6 m (ISO 14122-4). Uma escadaria tem inclinação de 20 a 45 graus e largura de pelo menos 600 mm. Uma válvula que trabalha estrangulando é manobrada com frequência, de modo que é melhor alcançá-la por uma escadaria do que por uma escada (ISO 14122-1). O trabalho em um lugar acima de 2 m é trabalho em altura conforme a NR-35 \[30\]. O tempo para chegar a um lugar, e a cada válvula manual, é um valor de triagem: uma caminhada da sala de controle por uma rota 30 % mais longa que a linha reta, 5 s para pegar uma escada, e uma subida de 0.25 m/s em uma escada ou de 0.35 m/s em uma escadaria.
@@ -539,4 +541,8 @@ Ministério do Trabalho e Emprego, NR-35, Trabalho em Altura.
 Norma API 521, Pressure-relieving and Depressuring Systems, 7th ed., American Petroleum Institute, Washington, 2020.
 
 ISO 13732-1:2006, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 1: Hot surfaces, International Organization for Standardization, Geneva, 2006.
+
+ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 3: Cold surfaces, International Organization for Standardization, Geneva, 2005.
+
+ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 

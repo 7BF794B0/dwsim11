@@ -343,6 +343,8 @@ The **Manual valves** tab checks the hand valves of the 3D plant model by the AB
 
 When the drainage of the plant is drawn in the 3D window, its drain valves are manual valves like the others. A drain is opened seldom, for maintenance, so its valves are of category 3. The first valve of each drain also tells what the drain takes and where it goes. A fluid that burns or poisons sent to an open funnel, and a hazardous drain above the pressure of the double block with a single valve, need a change, because the closed drain and two valves in series are the usual practice. A drain hotter than 60 °C should be improved, because the fluid burns the skin it splashes (ISO 13732-1 \[32\]): the operator needs gloves and a face shield, or the drain needs a cooler.
 
+A drain colder than 0 °C should be improved, because the valve and its line ice up and the cold burns the skin (ISO 13732-3 \[33\]): the operator needs insulated gloves and a face shield. A drain colder than $-29$ °C needs a change, because the carbon steel of an ordinary drain system turns brittle below the limit that ASME B31.3 \[34\] sets for it without impact tests. Such a drain needs a cold drain drum or a vaporizer, or the vessel warms up before it is drained.
+
 ##### Work at height
 
 The **Work at height** tab lists the platforms, the ladders and the stairways of the 3D plant model: the rings of the tall vessels, the platforms DWSIM adds at the valves higher than 1.83 m, and the access that the user draws, accepts from a proposal, or finds in an imported model or a point cloud. The Source column says where each place comes from. A platform where a fall is higher than 0.5 m needs a handrail at 1.1 m, a knee rail and a toe board (ISO 14122-3 \[29\]). A ladder that climbs higher than 3 m needs a cage or a fall arrest system, and above 10 m it climbs in staggered flights of 6 m at most (ISO 14122-4). A stairway has a slope from 20 to 45 degrees and is at least 600 mm wide. A valve that throttles is worked often, so it is better reached by a stairway than by a ladder (ISO 14122-1). Work at a place higher than 2 m is work at height by NR-35 \[30\]. The time to reach a place, and each manual valve, is a screening figure: a walk from the control room along a route 30 % longer than the straight line, 5 s to take a ladder, and a climb of 0.25 m/s on a ladder or 0.35 m/s on a stairway.
@@ -539,4 +541,8 @@ Ministério do Trabalho e Emprego, NR-35, Trabalho em Altura.
 API Standard 521, Pressure-relieving and Depressuring Systems, 7th ed., American Petroleum Institute, Washington, 2020.
 
 ISO 13732-1:2006, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 1: Hot surfaces, International Organization for Standardization, Geneva, 2006.
+
+ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 3: Cold surfaces, International Organization for Standardization, Geneva, 2005.
+
+ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 

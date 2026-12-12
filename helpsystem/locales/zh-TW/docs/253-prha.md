@@ -343,6 +343,8 @@ DWSIM 無法知道每項建議能使頻率或嚴重程度降低多少， 因此�
 
 當裝置的排液系統繪製在 3D 視窗中時，其排液閥與其他閥門一樣是手動閥門。排液很少開啟，只用於維護， 因此其閥門屬於 3 類。每個排液點的第一個閥門還說明 排液點排放什麼以及去向何處。如果會燃燒或有毒的流體被送到 開口漏斗，或者高於雙截斷壓力的危險排液只設一個閥門， 就需要整改，因為通常的做法是採用密閉排液和兩個 串聯的閥門。熱於 60 °C 的排液應予改進， 因為流體會灼傷濺到的皮膚（ISO 13732-1 \[32\]）： 操作員需要手套和麵罩，或者排液點需要冷卻器。
 
+低於 0 °C 的排放應予改進，因為閥門及其 管線會結冰，低溫會凍傷皮膚（ISO 13732-3 \[33\]）：操作員 需要隔熱手套和麵罩。低於 $-29$ °C 的排放需要更改，因為普通排放系統的碳鋼 在低於 ASME B31.3 \[34\] 對未做衝擊試驗的碳鋼所規定的限值時會變脆。 這樣的排放需要低溫排放罐或汽化器，或者 在排放前先讓容器升溫。
+
 ##### 高處作業
 
 **高處作業**（*Work at height*）選項卡列出了 3D 裝置模型的平臺、直梯和 斜梯：高大容器的各圈平臺、 DWSIM 在高於 1.83 m 的閥門處增設的平臺，以及使用者 繪製、從建議中接受，或在匯入的模型或點雲中 找到的登高設施。「來源」列說明每個位置的出處。墜落高度大於 0.5 m 的 平臺需要 1.1 m 高的扶手、中間欄杆和踢腳板 （ISO 14122-3 \[29\]）。攀爬高度大於 3 m 的直梯需要護籠或 防墜落系統；高於 10 m 時，直梯分為錯開的梯段，每段不超過 6 m（ISO 14122-4）。斜梯的坡度為 20 到 45 度， 寬度至少為 600 mm。節流閥門的操作很頻繁， 因此用斜梯到達比用直梯更好（ISO 14122-1）。根據 NR-35 \[30\]，高於 2 m 的位置屬於高處 作業。到達某個位置以及每個手動閥門所需的時間是篩選數值： 從控制室出發，沿比直線長 30 % 的路線步行，上梯需要 5 s， 直梯的攀爬速度為 0.25 m/s，斜梯為 0.35 m/s。
@@ -539,4 +541,8 @@ Ministério do Trabalho e Emprego, NR-35, Trabalho em Altura.
 API Standard 521, Pressure-relieving and Depressuring Systems, 7th ed., American Petroleum Institute, Washington, 2020.
 
 ISO 13732-1:2006, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 1: Hot surfaces, International Organization for Standardization, Geneva, 2006.
+
+ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 3: Cold surfaces, International Organization for Standardization, Geneva, 2005.
+
+ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 

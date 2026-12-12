@@ -489,6 +489,11 @@ msgstr ""
 msgid "It drains a fluid that burns or poisons to an open funnel."
 msgstr ""
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+#, csharp-format
+msgid "It drains a fluid at {0} °C; below -29 °C the carbon steel of the drain system turns brittle (ASME B31.3), so it needs a cold drain drum or a vaporizer, or the vessel warms up before it is drained."
+msgstr ""
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
 msgid "Closed drain header to the closed drain drum"
 msgstr ""

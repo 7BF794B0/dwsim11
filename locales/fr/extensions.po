@@ -491,6 +491,11 @@ msgstr "Exclu par l'utilisateur."
 msgid "It drains a fluid that burns or poisons to an open funnel."
 msgstr "Il purge un fluide inflammable ou toxique dans un entonnoir ouvert."
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+#, csharp-format
+msgid "It drains a fluid at {0} °C; below -29 °C the carbon steel of the drain system turns brittle (ASME B31.3), so it needs a cold drain drum or a vaporizer, or the vessel warms up before it is drained."
+msgstr "Elle purge un fluide à {0} °C ; en dessous de -29 °C, l'acier au carbone du réseau de purge devient fragile (ASME B31.3), il faut donc un ballon de purge froide ou un vaporiseur, ou réchauffer le récipient avant de le purger."
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
 msgid "Closed drain header to the closed drain drum"
 msgstr "Collecteur des purges fermées vers le ballon de purges fermées"

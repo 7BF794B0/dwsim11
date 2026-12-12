@@ -490,6 +490,11 @@ msgstr "已由使用者排除。"
 msgid "It drains a fluid that burns or poisons to an open funnel."
 msgstr "它把可燃或有毒流體排入開放式漏斗。"
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+#, csharp-format
+msgid "It drains a fluid at {0} °C; below -29 °C the carbon steel of the drain system turns brittle (ASME B31.3), so it needs a cold drain drum or a vaporizer, or the vessel warms up before it is drained."
+msgstr "它排放 {0} °C 的流體；低於 -29 °C 時排放系統的碳鋼會變脆（ASME B31.3），因此需要低溫排放罐或汽化器，或者在排放前先讓容器升溫。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
 msgid "Closed drain header to the closed drain drum"
 msgstr "密閉排液總管至密閉排液槽"

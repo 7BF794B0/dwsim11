@@ -396,23 +396,28 @@ namespace DWSIM.Extensions.SolidCraft
             p.DoubleBlock = p.Hazardous && p.PressureBarg > s.DoubleBlockBarg;
         }
 
-        /// <summary>What the user changed in a point.</summary>
+        /// <summary>What the user changed in a point, and the warnings of where it goes and how cold it is.</summary>
         static void User(DrainPoint p, DrainageSettings s)
         {
             var it = s.ItemOf(p.Id, false);
-            if (it == null) return;
-            if (it.Off)
+            if (it != null && it.Off)
             {
                 p.Off = true;
                 p.Reason = L10n.T("Left out by the user.");
             }
-            if (it.Route != null && it.Route != p.Route)
+            if (it?.Route != null && it.Route != p.Route)
             {
                 p.Route = it.Route;
                 p.TypedRoute = true;
             }
             if (p.Hazardous && p.Route == "open")
                 p.Warnings.Add(L10n.T("It drains a fluid that burns or poisons to an open funnel."));
+            if (p.TemperatureC < BrittleC)
+                p.Warnings.Add(L10n.T("It drains a fluid at {0} °C; below -29 °C the carbon steel of the drain system turns brittle (ASME B31.3), so it needs a cold drain drum or a vaporizer, or the vessel warms up before it is drained.",
+                    p.TemperatureC.ToString("0", System.Globalization.CultureInfo.InvariantCulture)));
         }
+
+        /// <summary>Below this the carbon steel of an ordinary drain system turns brittle, °C (the limit of ASME B31.3 for carbon steel without impact tests).</summary>
+        public const double BrittleC = -29;
     }
 }

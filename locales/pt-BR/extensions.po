@@ -490,6 +490,11 @@ msgstr "Excluído pelo usuário."
 msgid "It drains a fluid that burns or poisons to an open funnel."
 msgstr "Ele drena um fluido que queima ou envenena para um funil aberto."
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+#, csharp-format
+msgid "It drains a fluid at {0} °C; below -29 °C the carbon steel of the drain system turns brittle (ASME B31.3), so it needs a cold drain drum or a vaporizer, or the vessel warms up before it is drained."
+msgstr "Ele drena um fluido a {0} °C; abaixo de -29 °C o aço-carbono do sistema de drenagem fica frágil (ASME B31.3), por isso ele precisa de um vaso de drenagem fria ou de um vaporizador, ou o vaso deve se aquecer antes de ser drenado."
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
 msgid "Closed drain header to the closed drain drum"
 msgstr "Coletor do dreno fechado até o vaso de dreno fechado"

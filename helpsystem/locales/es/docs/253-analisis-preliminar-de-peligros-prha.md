@@ -343,6 +343,8 @@ La pestaña **Válvulas manuales** (*Manual valves*) verifica las válvulas manu
 
 Cuando el drenaje de la planta se dibuja en la ventana 3D, sus válvulas de drenaje son válvulas manuales como las demás. Un drenaje se abre pocas veces, para mantenimiento, por lo que sus válvulas son de categoría 3. La primera válvula de cada drenaje también indica qué recibe el drenaje y adónde va. Un fluido que arde o envenena enviado a un embudo abierto, y un drenaje peligroso por encima de la presión del doble bloqueo con una sola válvula, necesitan un cambio, porque el drenaje cerrado y dos válvulas en serie son la práctica habitual. Un drenaje más caliente que 60 °C debe mejorarse, porque el fluido quema la piel que salpica (ISO 13732-1 \[32\]): el operador necesita guantes y una careta, o el drenaje necesita un enfriador.
 
+Un drenaje más frío que 0 °C debería mejorarse, porque la válvula y su línea se congelan y el frío quema la piel (ISO 13732-3 \[33\]): el operador necesita guantes aislantes y una careta. Un drenaje más frío que $-29$ °C necesita un cambio, porque el acero al carbono de un sistema de drenaje común se vuelve frágil por debajo del límite que ASME B31.3 \[34\] fija para él sin ensayos de impacto. Ese drenaje necesita un tambor de drenaje frío o un vaporizador, o que el recipiente se caliente antes de drenarlo.
+
 ##### Trabajo en altura
 
 La pestaña **Trabajo en altura** (*Work at height*) enumera las plataformas, las escaleras marineras y las escaleras del modelo 3D de la planta: los anillos de los recipientes altos, las plataformas que DWSIM agrega en las válvulas a más de 1.83 m, y el acceso que el usuario dibuja, acepta de una propuesta, o encuentra en un modelo importado o en una nube de puntos. La columna Fuente indica de dónde viene cada lugar. Una plataforma donde una caída es mayor que 0.5 m necesita un pasamanos a 1.1 m, una barandilla intermedia y un rodapié (ISO 14122-3 \[29\]). Una escalera marinera que sube más de 3 m necesita una jaula o un sistema anticaídas, y por encima de 10 m sube en tramos desplazados de 6 m como máximo (ISO 14122-4). Una escalera tiene una pendiente de 20 a 45 grados y un ancho de al menos 600 mm. Una válvula que regula el flujo se maniobra con frecuencia, por lo que se alcanza mejor por una escalera que por una escalera marinera (ISO 14122-1). El trabajo en un lugar a más de 2 m es trabajo en altura según la NR-35 \[30\]. El tiempo para llegar a un lugar, y a cada válvula manual, es una cifra de tamizado: una caminata desde la sala de control por una ruta 30 % más larga que la línea recta, 5 s para tomar una escalera marina, y un ascenso de 0.25 m/s en una escalera marinera o de 0.35 m/s en una escalera.
@@ -539,4 +541,8 @@ Ministério do Trabalho e Emprego, NR-35, Trabalho em Altura.
 API Standard 521, Pressure-relieving and Depressuring Systems, 7th ed., American Petroleum Institute, Washington, 2020.
 
 ISO 13732-1:2006, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 1: Hot surfaces, International Organization for Standardization, Geneva, 2006.
+
+ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 3: Cold surfaces, International Organization for Standardization, Geneva, 2005.
+
+ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 

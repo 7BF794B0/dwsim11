@@ -343,6 +343,8 @@ Tab **Katup manual** (*Manual valves*) memeriksa katup tangan pada model pabrik 
 
 Jika drainase pabrik digambar di jendela 3D, katup drainnya adalah katup manual seperti yang lain. Drain jarang dibuka, hanya untuk pemeliharaan, sehingga katupnya termasuk kategori 3. Katup pertama setiap drain juga menunjukkan apa yang diterima drain itu dan ke mana drain itu mengalir. Fluida yang terbakar atau beracun yang dikirim ke corong terbuka, dan drain berbahaya di atas tekanan blok ganda dengan satu katup, memerlukan perubahan, karena drain tertutup dan dua katup yang dipasang seri adalah praktik yang lazim. Drain yang lebih panas dari 60 °C sebaiknya diperbaiki, karena fluida itu membakar kulit yang terpercik (ISO 13732-1 \[32\]): operator memerlukan sarung tangan dan pelindung wajah, atau drain itu memerlukan pendingin.
 
+Drain yang lebih dingin dari 0 °C sebaiknya diperbaiki, karena katup dan salurannya membeku dan dingin membakar kulit (ISO 13732-3 \[33\]): operator memerlukan sarung tangan berinsulasi dan pelindung wajah. Drain yang lebih dingin dari $-29$ °C memerlukan perubahan, karena baja karbon sistem drainase biasa menjadi getas di bawah batas yang ditetapkan ASME B31.3 \[34\] untuknya tanpa uji impak. Drain seperti itu memerlukan drum drain dingin atau vaporizer, atau bejana dihangatkan dulu sebelum dikuras.
+
 ##### Bekerja di Ketinggian
 
 Tab **Bekerja di ketinggian** (*Work at height*) mendaftar platform, tangga vertikal, dan tangga pada model pabrik 3D: cincin pada bejana tinggi, platform yang ditambahkan DWSIM pada katup yang lebih tinggi dari 1.83 m, dan akses yang digambar pengguna, diterima dari usulan, atau ditemukan di model yang diimpor atau awan titik. Kolom Sumber menyatakan dari mana setiap tempat berasal. Platform dengan tinggi jatuh lebih dari 0.5 m memerlukan pegangan tangan setinggi 1.1 m, rel tengah, dan papan kaki (ISO 14122-3 \[29\]). Tangga vertikal yang naik lebih dari 3 m memerlukan sangkar atau sistem penahan jatuh, dan di atas 10 m tangga itu naik dalam bagian-bagian yang digeser dengan tinggi paling banyak 6 m (ISO 14122-4). Tangga memiliki kemiringan 20 hingga 45 derajat dan lebar paling sedikit 600 mm. Katup yang mengatur aliran sering dioperasikan, sehingga lebih baik dicapai dengan tangga daripada dengan tangga vertikal (ISO 14122-1). Pekerjaan di tempat yang lebih tinggi dari 2 m adalah pekerjaan di ketinggian menurut NR-35 \[30\]. Waktu untuk mencapai suatu tempat, dan setiap katup manual, adalah angka penapisan: berjalan dari ruang kendali melalui rute yang 30 % lebih panjang daripada garis lurus, 5 s untuk menaiki tangga vertikal, dan pemanjatan 0.25 m/s pada tangga vertikal atau 0.35 m/s pada tangga.
@@ -539,4 +541,8 @@ Ministério do Trabalho e Emprego, NR-35, Trabalho em Altura.
 Standar API 521, Pressure-relieving and Depressuring Systems, 7th ed., American Petroleum Institute, Washington, 2020.
 
 ISO 13732-1:2006, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 1: Hot surfaces, International Organization for Standardization, Geneva, 2006.
+
+ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 3: Cold surfaces, International Organization for Standardization, Geneva, 2005.
+
+ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 
