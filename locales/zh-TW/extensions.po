@@ -576,10 +576,6 @@ msgstr "污油槽"
 msgid "Oil-water separator (API 421): {0} m³/h"
 msgstr "油水分離器（API 421）：{0} m³/h"
 
-#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
-msgid "Effluent treatment"
-msgstr "污水處理"
-
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
 msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
@@ -4019,6 +4015,9 @@ msgstr "錄製 3D 飛越影片 (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D 在使用 Vulkan 或 Direct3D 時意外關閉，某些顯示卡驅動程式會出現這種情況。它將使用 OpenGL 重新開啟，從現在起 DWSIM 將為 DWSIM 3D 使用 OpenGL。您可以在設定中變更此項。"
+
+#~ msgid "Effluent treatment"
+#~ msgstr "污水處理"
 
 #~ msgid "the flowsheet does not have an imported plant model"
 #~ msgstr "流程圖中沒有匯入的裝置模型"

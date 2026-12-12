@@ -577,10 +577,6 @@ msgstr "Sloptank"
 msgid "Oil-water separator (API 421): {0} m³/h"
 msgstr "Öl-Wasser-Abscheider (API 421): {0} m³/h"
 
-#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
-msgid "Effluent treatment"
-msgstr "Abwasserbehandlung"
-
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
 msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
@@ -4045,6 +4041,9 @@ msgstr "3D-Überflugvideo aufnehmen (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D wurde mit Vulkan oder Direct3D unerwartet geschlossen, was bei einigen Grafiktreibern vorkommt. Es wird mit OpenGL erneut geöffnet, und DWSIM verwendet ab jetzt OpenGL für DWSIM 3D. Sie können das in den Einstellungen ändern."
+
+#~ msgid "Effluent treatment"
+#~ msgstr "Abwasserbehandlung"
 
 #~ msgid "the flowsheet does not have an imported plant model"
 #~ msgstr "das Fließbild hat kein importiertes Anlagenmodell"

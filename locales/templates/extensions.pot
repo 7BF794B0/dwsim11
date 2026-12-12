@@ -575,10 +575,6 @@ msgstr ""
 msgid "Oil-water separator (API 421): {0} m³/h"
 msgstr ""
 
-#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
-msgid "Effluent treatment"
-msgstr ""
-
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
 msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
