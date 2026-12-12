@@ -1,6 +1,9 @@
 // A realistic person with its clothing and its skin recoloured: the mask of the character (red on
 // the clothing, green on the bare skin, made by tools/rig_person.py) says where, and each texel
 // keeps its light and shade (its luminance against the mean colour of its kind in the original).
+// The light is its own (light()): cloth and skin let the light wrap past the line where they turn
+// away from the sun, the shadows the person casts on itself take away only part of the sunlight,
+// and the cloth and the skin are matt, so the person doesn't look like plastic.
 shader_type spatial;
 
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap, repeat_disable;
@@ -21,6 +24,11 @@ uniform vec3 skin_to : source_color = vec3(0.72, 0.56, 0.5);
 // whatever the model has there (bare skin, or gloves of another colour)
 uniform bool gloves = false;
 uniform vec3 glove_color : source_color = vec3(0.9, 0.9, 0.87);
+
+// how far the light wraps past the terminator (0: none, as the plain Lambert shading), and how much
+// of the sunlight a shadow on the person takes away (1: all of it)
+uniform float wrap : hint_range(0.0, 1.0) = 0.5;
+uniform float sun_shadow : hint_range(0.0, 1.0) = 0.7;
 
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 
@@ -44,15 +52,31 @@ void fragment() {
 	// painted as cloth on some models)
 	c = mix(c, glove, smoothstep(0.06, 0.2, hand));
 	ALBEDO = c;
+	// cloth, skin and gloves are matt and not metal; the buckles and the hard hat keep the model's own
+	float soft = max(max(m.r, m.g), smoothstep(0.06, 0.2, hand));
 	if (has_mr) {
 		vec4 mr = texture(mr_tex, UV);
-		ROUGHNESS = mr.g * roughness_factor;
-		METALLIC = mr.b * metallic_factor;
+		ROUGHNESS = mix(mr.g * roughness_factor, max(mr.g * roughness_factor, 0.85), soft);
+		METALLIC = mr.b * metallic_factor * (1.0 - soft);
 	} else {
-		ROUGHNESS = 0.8;
+		ROUGHNESS = 0.85;
 		METALLIC = 0.0;
 	}
 	if (has_normal) {
 		NORMAL_MAP = texture(normal_tex, UV).rgb;
+		NORMAL_MAP_DEPTH = 0.7;
 	}
+}
+
+void light() {
+	float ndl = dot(NORMAL, LIGHT);
+	float d = clamp((ndl + wrap) / (1.0 + wrap), 0.0, 1.0);
+	// a lamp's attenuation is its reach as well, so only the sun's shadow is softened
+	float shade = LIGHT_IS_DIRECTIONAL ? mix(1.0 - sun_shadow, 1.0, ATTENUATION) : ATTENUATION;
+	DIFFUSE_LIGHT += d * shade * LIGHT_COLOR / PI;
+	// a faint highlight, wide on the matt parts and narrower on the glossy ones (the hard hat)
+	float gloss = 1.0 - ROUGHNESS;
+	vec3 h = normalize(LIGHT + VIEW);
+	SPECULAR_LIGHT += pow(max(dot(NORMAL, h), 0.0), 8.0 + 120.0 * gloss) * (0.04 + 0.5 * gloss * gloss)
+		* clamp(ndl, 0.0, 1.0) * shade * LIGHT_COLOR / PI;
 }

@@ -1077,7 +1077,10 @@ a swing, a torch held up). The tool needs Python with numpy and Pillow:
 It turns the mannequin's arms and legs to the character's pose and gives every vertex the bone
 weights of the nearest parts of the mannequin. It also writes `<name>_mask.png` (red on the
 coverall, green on the bare skin), which the shader `shaders/person.gdshader` uses to recolour the
-coverall and the skin. It writes the measures the window reads to `<name>.json`: the mean colours of the coverall and of
+coverall and the skin. The shader also lights the person itself: the light wraps past the line
+where the cloth and the skin turn away from the sun, the shadows a person casts on itself take
+away only 70 % of the sunlight, and the cloth, the skin and the gloves are matt and not metal, so the
+people don't look like plastic. It writes the measures the window reads to `<name>.json`: the mean colours of the coverall and of
 the skin, the tip of the nose and the half width of the head. `REAL_PEOPLE` in `scripts/people.gd`
 lists the characters with their roles, the protective equipment they wear and their height.
 For the normal file, use the remeshed character of about 10 000 triangles. The original of a
