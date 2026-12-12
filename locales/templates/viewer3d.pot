@@ -1099,6 +1099,10 @@ msgstr ""
 msgid "Search commands, equipment and tags"
 msgstr ""
 
+#: scripts/company_logo.gd
+msgid "The 3D window could not read that picture."
+msgstr ""
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr ""
@@ -1552,6 +1556,10 @@ msgid "s per unit"
 msgstr ""
 
 #: scripts/environment.gd
+msgid "Choose the company logo"
+msgstr ""
+
+#: scripts/environment.gd
 msgid "Hour"
 msgstr ""
 
@@ -1601,6 +1609,10 @@ msgstr ""
 
 #: scripts/environment.gd
 msgid "Flyby stop"
+msgstr ""
+
+#: scripts/environment.gd
+msgid "Company logo"
 msgstr ""
 
 #: scripts/environment.gd
@@ -1669,6 +1681,34 @@ msgstr ""
 
 #: scripts/environment.gd
 msgid "How fast the fastest flow of the plant moves on the screen. The other phases move in proportion to their velocities."
+msgstr ""
+
+#: scripts/environment.gd
+msgid "Choose..."
+msgstr ""
+
+#: scripts/environment.gd
+msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
+msgstr ""
+
+#: scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr ""
+
+#: scripts/environment.gd
+msgid "Coveralls"
+msgstr ""
+
+#: scripts/environment.gd
+msgid "On the back and on the chest pocket of the realistic people."
+msgstr ""
+
+#: scripts/environment.gd
+msgid "Tanks"
+msgstr ""
+
+#: scripts/environment.gd
+msgid "On the shell of the tanks, on the side that faces out of the plant."
 msgstr ""
 
 #: scripts/environment.gd
@@ -2815,10 +2855,6 @@ msgstr ""
 
 #: scripts/plant_model.gd
 msgid "Imports a 3D model of the plant (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, and STEP, IGES, Rhino and FreeCAD through SolidCraft) and shows it round the equipment. The model stays in its own file; the flowsheet keeps a reference to it."
-msgstr ""
-
-#: scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
 msgstr ""
 
 #: scripts/plant_model.gd

@@ -146,6 +146,8 @@ Le panneau Paramètres règle l’heure de la journée (ou laisse passer un jour
 
 - **Halo lumineux et HDR :** les lampes, les fenêtres éclairées, les flammes, l’arc de soudage et les alarmes sont plus brillants que le sol éclairé par le soleil, si bien qu’ils rayonnent. Si l’écran et le système ont le HDR activé, l’option d’affichage HDR envoie l’image en grande plage dynamique, de sorte que ces lumières peuvent être plus brillantes que le blanc ; sinon l’option est grisée.
 
+- **Logo de l’entreprise :** Choisir, dans la ligne Logo de l’entreprise, prend une image du logo de votre entreprise (PNG, JPEG ou WebP, de préférence à fond transparent). Les personnes réalistes le portent alors dans le dos et sur la poche de poitrine de leur combinaison, et chaque réservoir le montre sur le côté de sa robe qui donne vers l’extérieur de l’unité. Les cases Combinaisons et Réservoirs désactivent chaque emplacement, Supprimer retire le logo, et la fenêtre garde une copie de l’image d’une session à l’autre.
+
 
 
 

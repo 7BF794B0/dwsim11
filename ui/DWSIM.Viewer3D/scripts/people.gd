@@ -180,7 +180,9 @@ static var _gloved := {}
 
 ## Puts white cotton gloves on a realistic character: its mesh again with the hands marked in
 ## the vertex colour (the share of each vertex that the hand and finger bones move), made once per
-## model, and the shader paints the skin there in the colour of the glove.
+## model, and the shader paints the skin there in the colour of the glove. The same mesh carries
+## where each vertex is at rest (UV2) and how much it faces forward (the green of the vertex colour),
+## for the company logo on the coverall (scripts/company_logo.gd).
 static func _glove(n: Node3D) -> void:
 	for node in n.find_children("*", "MeshInstance3D", true, false):
 		var mi := node as MeshInstance3D
@@ -212,6 +214,8 @@ static func _hands_marked(mi: MeshInstance3D) -> Mesh:
 	for s in src.get_surface_count():
 		var arrays := src.surface_get_arrays(s)
 		var bones: PackedInt32Array = arrays[Mesh.ARRAY_BONES]
+		var verts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var normals: PackedVector3Array = arrays[Mesh.ARRAY_NORMAL]
 		var weights: PackedFloat32Array = arrays[Mesh.ARRAY_WEIGHTS]
 		var count: int = (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
 		if bones.is_empty() or count == 0:
@@ -219,13 +223,18 @@ static func _hands_marked(mi: MeshInstance3D) -> Mesh:
 		var per := bones.size() / count
 		var colors := PackedColorArray()
 		colors.resize(count)
+		var rest := PackedVector2Array()
+		rest.resize(count)
 		for v in count:
 			var w := 0.0
 			for k in per:
 				if hand_bind.has(bones[v * per + k]):
 					w += weights[v * per + k]
-			colors[v] = Color(w, 0.0, 0.0)
+			var nz := normals[v].z if normals.size() == count else 0.0
+			colors[v] = Color(w, 0.5 + 0.5 * nz, 0.0)
+			rest[v] = Vector2(verts[v].x, verts[v].y)
 		arrays[Mesh.ARRAY_COLOR] = colors
+		arrays[Mesh.ARRAY_TEX_UV2] = rest
 		var flags := Mesh.ARRAY_FLAG_USE_8_BONE_WEIGHTS if per == 8 else 0
 		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, flags)
 		out.surface_set_material(s, src.surface_get_material(s))
@@ -259,6 +268,7 @@ static func _recolour(n: Node3D, name: String, m: Dictionary, cloth: Color, tone
 		sm.set_shader_parameter("cloth_to", m["cloth"] if cloth.a == 0.0 else cloth)
 		sm.set_shader_parameter("skin_base", m["skin"])
 		sm.set_shader_parameter("skin_to", tone)
+		sm.set_shader_parameter("logo_height", float((m["nose"] as Vector3).y) + NOSE_TO_CROWN)
 		mi.material_override = sm
 
 

@@ -1144,6 +1144,20 @@ repository holds each image once. For a `-hi` person, simplify the original Mesh
 remeshed one) to 60 000 triangles, pack it with `--front +z --length <its depth> --tex 2048 --embed`
 and rig that with `--tex 2048`.
 
+## Company logo
+
+The Company logo row of the Settings panel takes a picture (PNG, JPEG or WebP) as the logo of the
+user's company (`scripts/company_logo.gd`). The window keeps a copy of it, at 1024 px at most, in
+`user://company_logo.png`, and keeps where it goes in its settings. The realistic people wear it on
+the back, between the shoulder blades, and on the left chest pocket of the coverall: the mesh that
+the gloves are marked on (`people.gd`) also carries where each vertex is at rest (UV2) and how much it
+faces forward (the green of the vertex colour), and `shaders/person.gdshader` projects the logo from
+behind and from the front onto the cloth, through the global uniforms `company_logo`,
+`company_logo_on` and `company_logo_aspect` (project settings, `shader_globals`). Each tank shows it
+on a thin band of the curve of its shell, 12 mm out from it, on the side that faces out of the plant.
+`--selftest-item=logo --logo-file=<picture>` takes a picture as the logo in a plant with a tank and
+saves pictures of the tank and of the four realistic characters from the front and from behind.
+
 `tools/ual_animations.py` keeps the animations the window uses in
 `assets/models/realistic/people/animations.glb`, which all the characters share.
 

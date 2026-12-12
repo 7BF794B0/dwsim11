@@ -1100,6 +1100,10 @@ msgstr "Mode simulasi: tata letak terkunci. Tekan F3 untuk mengeditnya."
 msgid "Search commands, equipment and tags"
 msgstr "Cari perintah, peralatan, dan tag"
 
+#: scripts/company_logo.gd
+msgid "The 3D window could not read that picture."
+msgstr "Jendela 3D tidak dapat membaca gambar itu."
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "Konsol %d"
@@ -1553,6 +1557,10 @@ msgid "s per unit"
 msgstr "s per satuan"
 
 #: scripts/environment.gd
+msgid "Choose the company logo"
+msgstr "Pilih logo perusahaan"
+
+#: scripts/environment.gd
 msgid "Hour"
 msgstr "Jam"
 
@@ -1603,6 +1611,10 @@ msgstr "Kecepatan aliran"
 #: scripts/environment.gd
 msgid "Flyby stop"
 msgstr "Perhentian terbang lintas"
+
+#: scripts/environment.gd
+msgid "Company logo"
+msgstr "Logo perusahaan"
 
 #: scripts/environment.gd
 msgid "Makes the whole picture brighter or darker, by day and by night."
@@ -1671,6 +1683,34 @@ msgstr "Seberapa kuat aliran tampak di atas pipa."
 #: scripts/environment.gd
 msgid "How fast the fastest flow of the plant moves on the screen. The other phases move in proportion to their velocities."
 msgstr "Seberapa cepat aliran tercepat di pabrik bergerak di layar. Fasa lain bergerak sebanding dengan kecepatannya."
+
+#: scripts/environment.gd
+msgid "Choose..."
+msgstr "Pilih..."
+
+#: scripts/environment.gd
+msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
+msgstr "Gambar (PNG, JPEG, atau WebP; PNG dengan latar transparan terlihat paling baik) untuk coverall dan tangki."
+
+#: scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr "Hapus"
+
+#: scripts/environment.gd
+msgid "Coveralls"
+msgstr "Coverall"
+
+#: scripts/environment.gd
+msgid "On the back and on the chest pocket of the realistic people."
+msgstr "Di punggung dan di saku dada orang-orang realistis."
+
+#: scripts/environment.gd
+msgid "Tanks"
+msgstr "Tangki"
+
+#: scripts/environment.gd
+msgid "On the shell of the tanks, on the side that faces out of the plant."
+msgstr "Di dinding tangki, pada sisi yang menghadap ke luar pabrik."
 
 #: scripts/environment.gd
 msgctxt "weather"
@@ -2817,10 +2857,6 @@ msgstr "Impor..."
 #: scripts/plant_model.gd
 msgid "Imports a 3D model of the plant (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, and STEP, IGES, Rhino and FreeCAD through SolidCraft) and shows it round the equipment. The model stays in its own file; the flowsheet keeps a reference to it."
 msgstr "Mengimpor model 3D pabrik (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, serta STEP, IGES, Rhino, dan FreeCAD melalui SolidCraft) dan menampilkannya di sekitar peralatan. Model tetap berada di berkasnya sendiri; diagram alir menyimpan referensi ke model tersebut."
-
-#: scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
-msgstr "Hapus"
 
 #: scripts/plant_model.gd
 msgid "The flowsheet stops using the plant model (Ctrl+Z brings it back)."

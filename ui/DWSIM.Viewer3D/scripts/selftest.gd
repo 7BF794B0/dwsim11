@@ -43,6 +43,8 @@ func _ready() -> void:
 		_run_budget()
 	elif item_id == "climb":
 		_run_climb()
+	elif item_id == "logo":
+		_run_logo()
 	elif item_id == "accesstools":
 		_run_accesstools()
 	elif item_id == "relief":
@@ -4223,6 +4225,118 @@ func _run_screens() -> void:
 		if shot != null:
 			shot.save_png(out_dir.path_join("screens_cctv_cam1.png"))
 	_save_json("selftest_screens.json", res)
+	get_tree().quit()
+
+
+## The company logo ("--selftest-item=logo --logo-file=<picture>", with a scene that has a tank and
+## "--style=realistic"): takes the picture as the logo, counts the bands on the tanks, puts the four
+## realistic characters by the first tank, two facing the camera and two turned away, and saves
+## pictures of their fronts, their backs and the tank. Then it takes the logo away and checks that the
+## bands are gone. The checks go to selftest_logo.json.
+func _run_logo() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.5)
+	var file := ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--logo-file="):
+			file = arg.substr(12)
+	var res := {}
+	main.surroundings.set_logo(file)
+	await _wait(0.5)
+	res["has_logo"] = CompanyLogo.has_logo()
+	res["aspect"] = snappedf(CompanyLogo.aspect, 0.01)
+	res["bands"] = main.get_tree().get_nodes_in_group(CompanyLogo.GROUP).size()
+	var tank: Node3D = null
+	for id in main.entries:
+		var e: Dictionary = main.entries[id]
+		if str(e.get("kind", "")) == "item" and str((e["data"] as Dictionary).get("type", "")) == "Tank":
+			tank = e["node"]
+			break
+	res["tank"] = tank != null
+	if tank != null:
+		var band: Node3D = tank.get_node_or_null("company_logo")
+		var at := tank.global_position
+		var out := Vector3(0, 0, 1)
+		if band != null:
+			var bb := (band as MeshInstance3D).get_aabb()
+			var mid := band.global_transform * bb.get_center()
+			out = Vector3(mid.x - at.x, 0, mid.z - at.z).normalized()
+			res["band_height"] = snappedf(bb.size.y, 0.01)
+		# the tank's band from outside, close up with a camera of the test's own (the view of the window
+		# stands far back, behind the trees of the site)
+		var cam := Camera3D.new()
+		cam.fov = 45.0
+		main.add_child(cam)
+		var mid_y := 1.2
+		if band != null:
+			mid_y = (band.global_transform * (band as MeshInstance3D).get_aabb().get_center()).y
+		cam.global_position = at + out * 6.0 + Vector3(0, mid_y, 0)
+		cam.look_at(at + Vector3(0, mid_y, 0), Vector3.UP)
+		cam.make_current()
+		await _wait(1.0)
+		await _grab("logo_1_tank")
+		# four people beside the tank on its logo side, two facing the camera, two turned away
+		var side := Vector3(out.z, 0, -out.x)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 11
+		var people := []
+		for k in 4:
+			var p := PlantPeople.make("character-male-a", rng, "operator", true)
+			main.add_child(p)
+			var base := at + out * 3.0 + side * (-1.5 + k * 1.0)
+			base.y = 0.0
+			p.global_position = base
+			p.rotation.y = atan2(out.x, out.z) + (0.0 if k < 2 else PI)
+			PlantPeople.play(p, "idle")
+			people.append(p)
+		res["people"] = people.map(func(p): return str(p.scene_file_path.get_file()))
+		cam.global_position = at + out * 7.2 + Vector3(0, 1.45, 0)
+		cam.look_at(at + out * 3.0 + Vector3(0, 1.1, 0), Vector3.UP)
+		await _wait(1.0)
+		await _grab("logo_2_people")
+		for p in people:
+			p.rotation.y += PI
+		await _wait(0.6)
+		await _grab("logo_3_people_turned")
+		for p in people:
+			p.queue_free()
+		cam.queue_free()
+	# the rows of the logo in the settings panel: the label, the buttons and the boxes share their
+	# vertical centre, at 100 % and at 200 %
+	var env: Node = main.hud.find_child("environment_panel", true, false)
+	for f in main._folds:
+		if f["panel"] == env:
+			main._set_fold(f, true)
+	var gaps := {}
+	for scale in [1.0, 2.0]:
+		get_window().content_scale_factor = scale
+		await _wait(0.6)
+		var lab: Control = env.find_child("logo_label", true, false)
+		var row: Control = env.find_child("logo_row", true, false)
+		var where: Control = env.find_child("logo_where", true, false)
+		var g := []
+		if lab != null and row != null:
+			var cy := lab.get_global_rect().get_center().y
+			for c in row.get_children():
+				g.append(snappedf(absf((c as Control).get_global_rect().get_center().y - cy), 0.1))
+		if where != null:
+			var cy2 := (where.get_child(0) as Control).get_global_rect().get_center().y
+			for c in where.get_children():
+				g.append(snappedf(absf((c as Control).get_global_rect().get_center().y - cy2), 0.1))
+		gaps[str(int(scale * 100))] = g
+		await _grab("logo_4_panel_%d" % int(scale * 100))
+	get_window().content_scale_factor = 1.0
+	res["row_centre_gaps"] = gaps
+	main.surroundings.set_logo("")
+	CompanyLogo.clear()
+	CompanyLogo.refresh_tanks(main)
+	await _wait(0.3)
+	res["bands_after_remove"] = main.get_tree().get_nodes_in_group(CompanyLogo.GROUP).filter(func(n): return not n.is_queued_for_deletion()).size()
+	_save_json("selftest_logo.json", res)
 	get_tree().quit()
 
 

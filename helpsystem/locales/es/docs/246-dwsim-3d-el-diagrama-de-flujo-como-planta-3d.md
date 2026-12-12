@@ -146,6 +146,8 @@ El panel Configuración (*Settings*) define la hora del día (o deja pasar un d�
 
 - **Bloom y HDR:** las lámparas, las ventanas iluminadas, las llamas, el arco de soldadura y las alarmas son más brillantes que el suelo iluminado por el sol, por lo que resplandecen. Si la pantalla y el sistema tienen HDR activado, la opción Pantalla HDR (*HDR display*) envía la imagen en alto rango dinámico, de modo que estas luces pueden ser más brillantes que el blanco; si no, la opción aparece atenuada.
 
+- **Logotipo de la empresa:** Elegir, en la fila Logotipo de la empresa, toma una imagen del logotipo de su empresa (PNG, JPEG o WebP, mejor con fondo transparente). Las personas realistas lo llevan entonces en la espalda y en el bolsillo del pecho de sus overoles, y cada tanque lo muestra en el lado de su envolvente que mira hacia fuera de la planta. Las casillas Overoles y Tanques desactivan cada lugar, Quitar retira el logotipo, y la ventana guarda una copia de la imagen entre sesiones.
+
 
 
 

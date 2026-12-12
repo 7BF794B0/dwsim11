@@ -1372,6 +1372,7 @@ func set_equipment_visible(on: bool) -> void:
 
 func _after_change() -> void:
 	apply_model_replacement()
+	CompanyLogo.refresh_tanks(self)
 	# the items were built again: the hover marks a node that may be gone
 	_hover_id = ""
 	_hover_box.visible = false

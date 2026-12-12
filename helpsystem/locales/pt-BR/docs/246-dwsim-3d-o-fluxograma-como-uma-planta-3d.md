@@ -146,6 +146,8 @@ O painel Configurações (*Settings*) define a hora do dia (ou deixa um dia pass
 
 - **Bloom e HDR:** lâmpadas, janelas iluminadas, chamas, o arco de solda e os alarmes são mais brilhantes que o solo iluminado pelo sol, então eles brilham. Se a tela e o sistema tiverem o HDR ligado, a opção Tela HDR (*HDR display*) envia a imagem em alta faixa dinâmica, para que essas luzes possam ser mais brilhantes que o branco; caso contrário, a opção fica desabilitada.
 
+- **Logotipo da empresa:** Escolher, na linha Logotipo da empresa, pega uma imagem do logotipo da sua empresa (PNG, JPEG ou WebP, de preferência com fundo transparente). As pessoas realistas passam a usá-lo nas costas e no bolso do peito do macacão, e cada tanque o mostra no lado do costado que dá para fora da planta. As caixas Macacões e Tanques desligam cada lugar, Remover tira o logotipo, e a janela guarda uma cópia da imagem entre as sessões.
+
 
 
 

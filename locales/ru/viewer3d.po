@@ -1100,6 +1100,10 @@ msgstr "Режим моделирования: компоновка заблок
 msgid "Search commands, equipment and tags"
 msgstr "Поиск команд, оборудования и тегов"
 
+#: scripts/company_logo.gd
+msgid "The 3D window could not read that picture."
+msgstr "3D-окно не смогло прочитать это изображение."
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "Пульт %d"
@@ -1553,6 +1557,10 @@ msgid "s per unit"
 msgstr "s на единицу"
 
 #: scripts/environment.gd
+msgid "Choose the company logo"
+msgstr "Выбрать логотип компании"
+
+#: scripts/environment.gd
 msgid "Hour"
 msgstr "Час"
 
@@ -1603,6 +1611,10 @@ msgstr "Скорость течения"
 #: scripts/environment.gd
 msgid "Flyby stop"
 msgstr "Остановка облета"
+
+#: scripts/environment.gd
+msgid "Company logo"
+msgstr "Логотип компании"
 
 #: scripts/environment.gd
 msgid "Makes the whole picture brighter or darker, by day and by night."
@@ -1671,6 +1683,34 @@ msgstr "Насколько заметно поток отображается п
 #: scripts/environment.gd
 msgid "How fast the fastest flow of the plant moves on the screen. The other phases move in proportion to their velocities."
 msgstr "Насколько быстро самый быстрый поток установки движется на экране. Остальные фазы движутся пропорционально своим скоростям."
+
+#: scripts/environment.gd
+msgid "Choose..."
+msgstr "Выбрать..."
+
+#: scripts/environment.gd
+msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
+msgstr "Изображение (PNG, JPEG или WebP; лучше всего выглядит PNG с прозрачным фоном) для комбинезонов и резервуаров."
+
+#: scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr "Удалить"
+
+#: scripts/environment.gd
+msgid "Coveralls"
+msgstr "Комбинезоны"
+
+#: scripts/environment.gd
+msgid "On the back and on the chest pocket of the realistic people."
+msgstr "На спине и на нагрудном кармане реалистичных людей."
+
+#: scripts/environment.gd
+msgid "Tanks"
+msgstr "Резервуары"
+
+#: scripts/environment.gd
+msgid "On the shell of the tanks, on the side that faces out of the plant."
+msgstr "На стенке резервуаров, со стороны, обращённой наружу от установки."
 
 #: scripts/environment.gd
 msgctxt "weather"
@@ -2817,10 +2857,6 @@ msgstr "Импорт..."
 #: scripts/plant_model.gd
 msgid "Imports a 3D model of the plant (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, and STEP, IGES, Rhino and FreeCAD through SolidCraft) and shows it round the equipment. The model stays in its own file; the flowsheet keeps a reference to it."
 msgstr "Импортирует 3D-модель установки (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, а также STEP, IGES, Rhino и FreeCAD через SolidCraft) и показывает ее вокруг оборудования. Модель хранится в собственном файле; схема хранит ссылку на нее."
-
-#: scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
-msgstr "Удалить"
 
 #: scripts/plant_model.gd
 msgid "The flowsheet stops using the plant model (Ctrl+Z brings it back)."

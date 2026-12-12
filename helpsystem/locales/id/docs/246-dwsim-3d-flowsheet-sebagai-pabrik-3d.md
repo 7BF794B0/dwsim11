@@ -146,6 +146,8 @@ Panel Pengaturan mengatur jam dalam sehari (atau membiarkan satu hari berlalu da
 
 - **Bloom dan HDR:** lampu, jendela yang menyala, nyala api, busur las, dan alarm lebih terang daripada tanah yang terkena sinar matahari, sehingga tampak berpendar. Jika layar dan sistem mengaktifkan HDR, opsi tampilan HDR mengirim gambar dalam rentang dinamis tinggi, sehingga cahaya ini bisa lebih terang daripada putih; jika tidak, opsi itu berwarna abu-abu.
 
+- **Logo perusahaan:** Pilih pada baris Logo perusahaan mengambil gambar logo perusahaan Anda (PNG, JPEG, atau WebP, paling baik dengan latar transparan). Orang-orang realistis lalu memakainya di punggung dan di saku dada coverall mereka, dan setiap tangki menampilkannya di sisi dindingnya yang menghadap ke luar pabrik. Kotak Coverall dan Tangki mematikan masing-masing tempat, Hapus menghilangkan logo, dan jendela menyimpan salinan gambar itu di antara sesi.
+
 
 
 

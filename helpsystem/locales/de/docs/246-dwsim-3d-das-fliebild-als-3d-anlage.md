@@ -146,6 +146,8 @@ Das Feld Einstellungen legt die Uhrzeit fest (oder lässt einen Tag in 4 Minuten
 
 - **Bloom und HDR:** Lampen, beleuchtete Fenster, Flammen, der Schweißlichtbogen und Alarme sind heller als der sonnenbeschienene Boden, sodass sie leuchten. Wenn die Anzeige und das System HDR eingeschaltet haben, sendet die Option HDR-Anzeige das Bild in hohem Dynamikumfang, sodass diese Lichter heller als Weiß sein können; andernfalls ist die Option ausgegraut.
 
+- **Firmenlogo:** Wählen in der Zeile Firmenlogo übernimmt ein Bild des Logos Ihrer Firma (PNG, JPEG oder WebP, am besten mit transparentem Hintergrund). Die realistischen Personen tragen es dann auf dem Rücken und auf der Brusttasche ihrer Overalls, und jeder Tank zeigt es auf der Seite seines Mantels, die aus der Anlage hinausweist. Die Kästchen Overalls und Tanks schalten jeden Ort ab, Entfernen nimmt das Logo weg, und das Fenster behält eine Kopie des Bildes zwischen den Sitzungen.
+
 
 
 

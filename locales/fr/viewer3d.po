@@ -1100,6 +1100,10 @@ msgstr "Mode simulation: l'implantation est verrouillée. Appuyez sur F3 pour la
 msgid "Search commands, equipment and tags"
 msgstr "Rechercher des commandes, des équipements et des repères"
 
+#: scripts/company_logo.gd
+msgid "The 3D window could not read that picture."
+msgstr "La fenêtre 3D n'a pas pu lire cette image."
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "Console %d"
@@ -1553,6 +1557,10 @@ msgid "s per unit"
 msgstr "s par unité"
 
 #: scripts/environment.gd
+msgid "Choose the company logo"
+msgstr "Choisir le logo de l'entreprise"
+
+#: scripts/environment.gd
 msgid "Hour"
 msgstr "Heure"
 
@@ -1603,6 +1611,10 @@ msgstr "Vitesse d'écoulement"
 #: scripts/environment.gd
 msgid "Flyby stop"
 msgstr "Arrêt du survol"
+
+#: scripts/environment.gd
+msgid "Company logo"
+msgstr "Logo de l'entreprise"
 
 #: scripts/environment.gd
 msgid "Makes the whole picture brighter or darker, by day and by night."
@@ -1671,6 +1683,34 @@ msgstr "Intensité de l'écoulement affiché sur les tubes."
 #: scripts/environment.gd
 msgid "How fast the fastest flow of the plant moves on the screen. The other phases move in proportion to their velocities."
 msgstr "Vitesse à laquelle l'écoulement le plus rapide de l'installation se déplace à l'écran. Les autres phases se déplacent proportionnellement à leur vitesse."
+
+#: scripts/environment.gd
+msgid "Choose..."
+msgstr "Choisir..."
+
+#: scripts/environment.gd
+msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
+msgstr "Une image (PNG, JPEG ou WebP ; un PNG à fond transparent rend le mieux) pour les combinaisons et les réservoirs."
+
+#: scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr "Supprimer"
+
+#: scripts/environment.gd
+msgid "Coveralls"
+msgstr "Combinaisons"
+
+#: scripts/environment.gd
+msgid "On the back and on the chest pocket of the realistic people."
+msgstr "Dans le dos et sur la poche de poitrine des personnes réalistes."
+
+#: scripts/environment.gd
+msgid "Tanks"
+msgstr "Réservoirs"
+
+#: scripts/environment.gd
+msgid "On the shell of the tanks, on the side that faces out of the plant."
+msgstr "Sur la robe des réservoirs, du côté qui donne vers l'extérieur de l'unité."
 
 #: scripts/environment.gd
 msgctxt "weather"
@@ -2817,10 +2857,6 @@ msgstr "Importer..."
 #: scripts/plant_model.gd
 msgid "Imports a 3D model of the plant (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, and STEP, IGES, Rhino and FreeCAD through SolidCraft) and shows it round the equipment. The model stays in its own file; the flowsheet keeps a reference to it."
 msgstr "Importe un modèle 3D de l'installation (DWF 3D, IFC, glTF, FBX, OBJ, STL, PLY, ainsi que STEP, IGES, Rhino et FreeCAD via SolidCraft) et l'affiche autour des équipements. Le modèle reste dans son propre fichier; le schéma de procédé en garde une référence."
-
-#: scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
-msgstr "Supprimer"
 
 #: scripts/plant_model.gd
 msgid "The flowsheet stops using the plant model (Ctrl+Z brings it back)."

@@ -146,6 +146,8 @@ The Settings panel sets the hour of the day (or lets a day pass in 4 minutes), t
 
 - **Bloom and HDR:** lamps, lit windows, flames, the welding arc and alarms are brighter than the sunlit ground, so they glow. If the display and the system have HDR turned on, the HDR display option sends the picture in high dynamic range, so these lights can be brighter than white; otherwise the option is greyed out.
 
+- **Company logo:** Choose in the Company logo row takes a picture of your company’s logo (PNG, JPEG or WebP, best with a transparent background). The realistic people then wear it on the back and on the chest pocket of their coveralls, and each tank shows it on the side of its shell that faces out of the plant. The Coveralls and Tanks boxes turn each place off, Remove takes the logo away, and the window keeps a copy of the picture between runs.
+
 
 
 

@@ -1100,6 +1100,10 @@ msgstr "模擬模式：佈局已鎖定。按 F3 進行編輯。"
 msgid "Search commands, equipment and tags"
 msgstr "搜尋命令、設備和位號"
 
+#: scripts/company_logo.gd
+msgid "The 3D window could not read that picture."
+msgstr "3D 視窗無法讀取該圖片。"
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "控制台 %d"
@@ -1553,6 +1557,10 @@ msgid "s per unit"
 msgstr "秒/單位"
 
 #: scripts/environment.gd
+msgid "Choose the company logo"
+msgstr "選擇公司標誌"
+
+#: scripts/environment.gd
 msgid "Hour"
 msgstr "小時"
 
@@ -1603,6 +1611,10 @@ msgstr "流動速度"
 #: scripts/environment.gd
 msgid "Flyby stop"
 msgstr "飛越停留"
+
+#: scripts/environment.gd
+msgid "Company logo"
+msgstr "公司標誌"
 
 #: scripts/environment.gd
 msgid "Makes the whole picture brighter or darker, by day and by night."
@@ -1671,6 +1683,34 @@ msgstr "流動在管道上顯示的強度。"
 #: scripts/environment.gd
 msgid "How fast the fastest flow of the plant moves on the screen. The other phases move in proportion to their velocities."
 msgstr "工廠中最快流動在螢幕上的移動速度。其他相態按各自速度的比例移動。"
+
+#: scripts/environment.gd
+msgid "Choose..."
+msgstr "選擇..."
+
+#: scripts/environment.gd
+msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
+msgstr "一張圖片（PNG、JPEG 或 WebP；透明背景的 PNG 效果最好），用於工作服和儲罐。"
+
+#: scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr "刪除"
+
+#: scripts/environment.gd
+msgid "Coveralls"
+msgstr "工作服"
+
+#: scripts/environment.gd
+msgid "On the back and on the chest pocket of the realistic people."
+msgstr "在寫實人物的背部和胸前口袋上。"
+
+#: scripts/environment.gd
+msgid "Tanks"
+msgstr "儲罐"
+
+#: scripts/environment.gd
+msgid "On the shell of the tanks, on the side that faces out of the plant."
+msgstr "在儲罐的罐壁上，位於朝向裝置外側的一面。"
 
 #: scripts/environment.gd
 msgctxt "weather"
@@ -2817,10 +2857,6 @@ msgstr "匯入..."
 #: scripts/plant_model.gd
 msgid "Imports a 3D model of the plant (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, and STEP, IGES, Rhino and FreeCAD through SolidCraft) and shows it round the equipment. The model stays in its own file; the flowsheet keeps a reference to it."
 msgstr "匯入裝置的 3D 模型（3D DWF、IFC、glTF、FBX、OBJ、STL、PLY，以及通過 SolidCraft 匯入的 STEP、IGES、Rhino 和 FreeCAD），並顯示在設備周圍。模型保留在其自己的檔案中；流程圖儲存對它的引用。"
-
-#: scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
-msgstr "刪除"
 
 #: scripts/plant_model.gd
 msgid "The flowsheet stops using the plant model (Ctrl+Z brings it back)."

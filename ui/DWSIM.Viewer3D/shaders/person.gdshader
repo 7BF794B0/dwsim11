@@ -27,15 +27,44 @@ uniform vec3 glove_color : source_color = vec3(0.9, 0.9, 0.87);
 
 // how far the light wraps past the terminator (0: none, as the plain Lambert shading), and how much
 // of the sunlight a shadow on the person takes away (1: all of it)
+// the logo of the user's company (CompanyLogo, scripts/company_logo.gd), on the back and on the chest
+// pocket of the coverall. The mesh of the person carries where each vertex is when the person stands
+// at rest (UV2: across and up, in the character's units; COLOR.g: how much it faces forward), so the
+// logo is projected from the front and from behind whatever the pieces of the texture atlas.
+// logo_height is the height of the character at rest (the crown of the head), in its units.
+global uniform sampler2D company_logo;
+global uniform bool company_logo_on;
+global uniform float company_logo_aspect;
+uniform float logo_height = 1.87;
+
 uniform float wrap : hint_range(0.0, 1.0) = 0.5;
 uniform float sun_shadow : hint_range(0.0, 1.0) = 0.7;
 
 const vec3 LUMA = vec3(0.2126, 0.7152, 0.0722);
 
 varying float hand;
+varying vec2 rest;
+varying float facing;
 
 void vertex() {
 	hand = gloves ? COLOR.r : 0.0;
+	rest = UV2;
+	facing = gloves ? COLOR.g * 2.0 - 1.0 : 0.0;
+}
+
+// the logo over the colour, in a box centred at (cx, cy) of width w (in heights of the person), seen
+// from the front (side 1) or from behind (side -1)
+vec4 logo_at(float cx, float cy, float w, float side) {
+	float H = logo_height;
+	vec2 uv = vec2(0.5 + side * (rest.x - cx * H) / (w * H), 0.5 - (rest.y - cy * H) / (w * H * company_logo_aspect));
+	if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
+		return vec4(0.0);
+	}
+	vec4 c = texture(company_logo, uv);
+	// the picture comes in display (sRGB) values
+	c.rgb = pow(c.rgb, vec3(2.2));
+	c.a *= smoothstep(0.25, 0.55, side * facing);
+	return c;
 }
 
 void fragment() {
@@ -51,6 +80,13 @@ void fragment() {
 	// the whole hand, whatever the mask calls each texel there (the back of the hand is partly
 	// painted as cloth on some models)
 	c = mix(c, glove, smoothstep(0.06, 0.2, hand));
+	if (company_logo_on) {
+		// on the cloth only: the back, between the shoulder blades, and the left chest pocket
+		vec4 back = logo_at(0.0, 0.775, 0.16, -1.0);
+		vec4 pocket = logo_at(0.058, 0.745, 0.055, 1.0);
+		c = mix(c, back.rgb, back.a * m.r);
+		c = mix(c, pocket.rgb, pocket.a * m.r);
+	}
 	ALBEDO = c;
 	// cloth, skin and gloves are matt and not metal; the buckles and the hard hat keep the model's own
 	float soft = max(max(m.r, m.g), smoothstep(0.06, 0.2, hand));
