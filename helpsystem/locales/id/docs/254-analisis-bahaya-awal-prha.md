@@ -160,6 +160,40 @@ Tabel di tengah memberikan air pemadam setiap kebakaran yang memiliki frekuensi:
 
 PrHA dan jaringan air pemadam pabrik, yang merupakan jaringan pipa DWSIM, berbagi hasilnya melalui diagram alir. **Send to the fire network** menuliskan kebakaran PrHA, outlet yang dibuka setiap kebakaran beserta aliran-alirannya, dan saran ke dalam diagram alir. Pada jendela **Fire Protection** jaringan pipa, **Plant from the 3D Model** menggambar area pabrik model 3D pada denah jaringan, **Add PrHA Suggestions** menambahkan setiap outlet yang disarankan dengan cabang baru dari node terdekat, dan **Import PrHA Fires** mengubah setiap kebakaran PrHA menjadi skenario jaringan, dengan outlet kebakaran tersebut terbuka pada aliran yang diperlukannya. Ketika Anda menyusun inventaris PrHA lagi setelah ini, cakupan menghitung outlet jaringan dan aliran terselesaikannya.
 
+#### Pemetaan api dan gas
+
+Tab **Api dan gas** (*Fire and gas*) memetakan detektor gas dan detektor nyala pabrik terhadap pelepasannya, mengikuti ISA TR84.00.07 \[35\]. **Mulai pemetaan** (*Start the mapping*) memberikan zona bertingkat untuk setiap area inventaris yang berisi fluida mudah terbakar atau beracun: garis tepi di sekeliling peralatannya, 3 m di luarnya, pada ketinggian pelepasan. Sebuah zona diberi tingkat A jika salah satu hasilnya katastrofik, B jika salah satunya kritis, dan C untuk selebihnya, dan zona tingkat A atau B memerlukan dua detektor untuk beraksi (2ooN). Ketika Anda mengubah tingkat, pemungutan suara, atau ketinggian sebuah zona, zona tersebut tetap seperti yang Anda atur, dan **Kembali ke zona DWSIM** (*Go back to DWSIM’s zones*) mengusulkannya kembali dari pelepasan.
+
+Detektor yang tersedia adalah detektor gas titik untuk gas mudah terbakar atau beracun, detektor gas jalur terbuka, dan detektor nyala. Detektor titik memiliki alarm rendah dan alarm tinggi, dalam % LFL atau dalam ppm senyawanya; detektor jalur terbuka memilikinya dalam LFL$\cdot$m; dan detektor nyala memiliki arah bidik, kerucut pandang, dan jarak tempat ia melihat api acuan. Anda menambahkannya satu per satu, atau **Usulkan detektor** (*Propose detectors*) menata tempat kandidat di setiap zona (grid pada ketinggian pelepasan dan di sisi tujuan gas, cincin di sekeliling setiap peralatan, dan detektor nyala di sudut dan sisi zona) lalu menambahkan, satu per satu, detektor yang paling menaikkan cakupan di tempat zona masih kurang. Usulan menunggu dengan warna ungu di tab **Detektor** (*Detectors*) sampai Anda menerima atau membuangnya.
+
+DWSIM memberikan dua cakupan untuk setiap zona dan bahaya, dengan pemungutan suara zona:
+
+- **Cakupan geografis:** bagian bidang zona tempat awan gas berdiameter acuan (5 m) atau api berukuran rancangan untuk tingkat zona akan terlihat. Detektor titik melihat awan yang bolanya menjangkaunya, detektor jalur terbuka melihat awan yang dilalui berkasnya, dan detektor nyala melihat api di dalam kerucut dan jangkauannya, dengan garis pandang yang bebas dari peralatan model pabrik 3D. Jangkauan bertambah sesuai akar kuadrat pelepasan kalor api.
+
+- **Cakupan skenario:** bagian frekuensi pelepasan zona yang terlihat oleh detektor. DWSIM mengambil setiap pelepasan inventaris dengan setiap kasus cuaca dan setiap arah mawar angin. Detektor gas melihat pelepasan ketika konsentrasi awannya di detektor mencapai alarm rendah, dan detektor jalur terbuka ketika integral di sepanjang berkasnya mencapainya. Detektor nyala melihat api semburan atau api kolam ketika titik mana pun pada nyalanya terlihat.
+
+
+
+<a id="fig:pha_firegas"></a>
+![Tab Api dan gas pada contoh setelah usulan diterima: cakupan geografis dan cakupan skenario setiap zona.](images/screens_pha/pha_firegas_tab.png)
+
+*Gambar 7: Tab Api dan gas pada contoh setelah usulan diterima: cakupan geografis dan cakupan skenario setiap zona.*
+
+
+
+Tab **Pelepasan yang tidak terlihat** (*Releases not seen*) mencantumkan pelepasan paling sering yang tidak terlihat oleh detektor, beserta cuaca dan angin. **Tampilkan dalam 3D** (*Show in 3D*) menggambar zona, peta bidang menurut jumlah detektor yang melihat awan gas di sana, dan setiap detektor dengan apa yang dilihatnya: bola awan acuan, berkas detektor jalur terbuka, atau kerucut detektor nyala. Dalam mode edit (F3) Anda menyeret detektor di jendela 3D, dan PrHA memindahkannya lalu menghitung ulang cakupan. Target, api rancangan, dan pengaturan pemetaan ada di tab **Target dan pengaturan** (*Targets and settings*). Nilai bawaannya adalah praktik umum, yang oleh ISA TR84.00.07 diserahkan kepada pemilik pabrik, sehingga atur nilai milik perusahaan Anda. Jendela Laporan memiliki bagian **Pemetaan api dan gas** (*Fire and gas mapping*).
+
+
+
+<a id="fig:pha_3d_firegas"></a>
+![Pemetaan api dan gas di jendela 3D: zona diwarnai menurut cakupan gas, detektor gas dengan bolanya, dan detektor nyala dengan kerucutnya.](images/screens_pha/pha_3d_firegas.jpg)
+
+*Gambar 8: Pemetaan api dan gas di jendela 3D: zona diwarnai menurut cakupan gas, detektor gas dengan bolanya, dan detektor nyala dengan kerucutnya.*
+
+
+
+Ketika kepulan dari kebocoran kecil sempit, beberapa detektor mungkin memenuhi target geografis namun hanya melihat sebagian kecil kebocoran tersebut, karena awan Gauss lebarnya kurang dari 1 m pada jarak beberapa meter dari pelepasan. Usulan berhenti ketika satu detektor tambahan menambah kurang dari 2 % pada cakupan zona, dan pesan mencantumkan zona yang tetap berada di bawah targetnya.
+
 #### Jalur Evakuasi
 
 Tab **Jalur evakuasi** (*Escape routes*) menggerakkan orang dari setiap bangunan yang ditempati dan setiap area proses ke titik kumpul pada situs 3D. Jalur mengitari peralatan, bangunan, dan pagar, dan keluar dari situs melalui gerbang. DWSIM menghitung jalur tanpa bahaya apa pun, lalu pada setiap zona bahaya yang menyentuh pos atau jalurnya: panas kebakaran di atas 4.73 kW/m$^{2}$ (batas Standar API 521 \[11\] bagi orang yang menyelamatkan diri), fireball, atau awan mudah terbakar atau toksik yang digambar dengan angin berembus menuju pos. Orang berjalan dengan 1.2 m/s setelah 60 s untuk merespons. Setiap jalur berakhir dengan sebuah status (tabel [3](#tab:pha_escape)).
@@ -183,14 +217,14 @@ Tabel 3: Status jalur evakuasi.
 
 
 
-**Tampilkan jalur dalam 3D** (*Show the routes in 3D*) menggambar jalur di atas situs: hijau untuk jalur tanpa bahaya, oranye untuk jalur memutar, dan merah untuk jalur yang melintasi zona atau keluar terlalu terlambat. Tombol **Jalur evakuasi** pada denah tata letak menggambar jalur yang sama dari atas (gambar [7](#fig:pha_escape)).
+**Tampilkan jalur dalam 3D** (*Show the routes in 3D*) menggambar jalur di atas situs: hijau untuk jalur tanpa bahaya, oranye untuk jalur memutar, dan merah untuk jalur yang melintasi zona atau keluar terlalu terlambat. Tombol **Jalur evakuasi** pada denah tata letak menggambar jalur yang sama dari atas (gambar [9](#fig:pha_escape)).
 
 
 
 <a id="fig:pha_escape"></a>
 ![Jalur evakuasi pada contoh di denah tata letak.](images/screens_pha/pha_06_plot_escape.png)
 
-*Gambar 7: Jalur evakuasi pada contoh di denah tata letak.*
+*Gambar 9: Jalur evakuasi pada contoh di denah tata letak.*
 
 
 
@@ -223,7 +257,7 @@ Tabel 4: Kolom lembar kerja PrHA.
 <a id="fig:pha_worksheet"></a>
 ![Lembar kerja PrHA pada contoh.](images/screens_pha/pha_11_worksheet.png)
 
-*Gambar 8: Lembar kerja PrHA pada contoh.*
+*Gambar 10: Lembar kerja PrHA pada contoh.*
 
 
 
@@ -262,18 +296,18 @@ Tabel di sebelah kiri tab memberikan risiko di pagar dan di setiap bangunan: ris
 <a id="fig:pha_risk"></a>
 ![Tab Kontur risiko pada contoh: risiko di pagar dan di bangunan, orang-orang di sekitar pabrik, dan kurva F-N.](images/screens_pha/pha_15_risk.png)
 
-*Gambar 9: Tab Kontur risiko pada contoh: risiko di pagar dan di bangunan, orang-orang di sekitar pabrik, dan kurva F-N.*
+*Gambar 11: Tab Kontur risiko pada contoh: risiko di pagar dan di bangunan, orang-orang di sekitar pabrik, dan kurva F-N.*
 
 
 
-**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar pita setiap dekade dengan garis kontur, pagar, dan tempat-tempat, dan **Tampilkan kontur dalam 3D** (*Show the contours in 3D*) menggambar pita yang sama di permukaan tanah jendela 3D (Gambar [10](#fig:pha_3d_risk)). Pengaturan risiko adalah mawar angin (porsi waktu angin bertiup dari masing-masing dari 8 arah), utara lokasi 3D, sel grid, risiko individu bagi publik ($10^{-5}$ tidak dapat ditoleransi dan $10^{-6}$ dapat diabaikan per tahun secara bawaan), dan garis F-N ($F = 10^{-3}/N^{2}$ dan $F = 10^{-5}/N^{2}$ secara bawaan). Nilai bawaan kriteria adalah nilai dari CETESB P4.261 \[12\] sebagaimana dikutip oleh sumber sekunder, jadi periksa nilai tersebut terhadap edisi yang berlaku untuk pabrik.
+**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar pita setiap dekade dengan garis kontur, pagar, dan tempat-tempat, dan **Tampilkan kontur dalam 3D** (*Show the contours in 3D*) menggambar pita yang sama di permukaan tanah jendela 3D (Gambar [12](#fig:pha_3d_risk)). Pengaturan risiko adalah mawar angin (porsi waktu angin bertiup dari masing-masing dari 8 arah), utara lokasi 3D, sel grid, risiko individu bagi publik ($10^{-5}$ tidak dapat ditoleransi dan $10^{-6}$ dapat diabaikan per tahun secara bawaan), dan garis F-N ($F = 10^{-3}/N^{2}$ dan $F = 10^{-5}/N^{2}$ secara bawaan). Nilai bawaan kriteria adalah nilai dari CETESB P4.261 \[12\] sebagaimana dikutip oleh sumber sekunder, jadi periksa nilai tersebut terhadap edisi yang berlaku untuk pabrik.
 
 
 
 <a id="fig:pha_3d_risk"></a>
 ![Kontur risiko individu pada contoh di jendela 3D.](images/screens_pha/pha_3d_risk.jpg)
 
-*Gambar 10: Kontur risiko individu pada contoh di jendela 3D.*
+*Gambar 12: Kontur risiko individu pada contoh di jendela 3D.*
 
 
 
@@ -316,7 +350,7 @@ Tab **Kebisingan** (*Noise*) menghitung daya bunyi katup kendali pada flowsheet 
 <a id="fig:pha_noise"></a>
 ![Tab Kebisingan pada contoh: sumber, dosis harian kelompok, dan level di titik kerja.](images/screens_pha/pha_17_noise.png)
 
-*Gambar 11: Tab Kebisingan pada contoh: sumber, dosis harian kelompok, dan level di titik kerja.*
+*Gambar 13: Tab Kebisingan pada contoh: sumber, dosis harian kelompok, dan level di titik kerja.*
 
 
 
@@ -333,7 +367,7 @@ Tab **Panas** (*Heat*) menemukan permukaan panas pada model pabrik 3D, yang lebi
 <a id="fig:pha_heat"></a>
 ![Tab Panas pada contoh: permukaan panas, jam terpanas setiap kelompok, dan lingkungan termal di titik kerja.](images/screens_pha/pha_19_heat.png)
 
-*Gambar 12: Tab Panas pada contoh: permukaan panas, jam terpanas setiap kelompok, dan lingkungan termal di titik kerja.*
+*Gambar 14: Tab Panas pada contoh: permukaan panas, jam terpanas setiap kelompok, dan lingkungan termal di titik kerja.*
 
 
 
@@ -360,7 +394,7 @@ Tab **Inventaris risiko** (*Risk inventory*; **Inventaris PGR** pada kerangka Br
 <a id="fig:pha_pgr"></a>
 ![Inventaris risiko pada contoh, dengan matriks probabilitas dan keparahannya.](images/screens_pha/pha_21_pgr.png)
 
-*Gambar 13: Inventaris risiko pada contoh, dengan matriks probabilitas dan keparahannya.*
+*Gambar 15: Inventaris risiko pada contoh, dengan matriks probabilitas dan keparahannya.*
 
 
 
@@ -373,18 +407,18 @@ Peta risiko adalah gambar pabrik dengan lingkaran di setiap tempat orang menghad
 <a id="fig:pha_riskmap"></a>
 ![Tab Peta risiko pada contoh: 10 risiko yang diusulkan DWSIM di 6 tempat.](images/screens_pha/pha_22_risk_map.png)
 
-*Gambar 14: Tab Peta risiko pada contoh: 10 risiko yang diusulkan DWSIM di 6 tempat.*
+*Gambar 16: Tab Peta risiko pada contoh: 10 risiko yang diusulkan DWSIM di 6 tempat.*
 
 
 
-**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar lingkaran di bawah setiap tempat, dan **Tampilkan dalam 3D** (*Show in 3D*) menggambar cincin di permukaan tanah untuk setiap risiko dengan warna kelompoknya (Gambar [15](#fig:pha_3d_riskmap)). **Simpan poster...** (*Save the poster...*) menuliskan peta pada halaman A3 lanskap, sebagai PDF atau PNG, dengan denah dan tabel risiko (Gambar [16](#fig:pha_poster)). **Formulir dokumen...** (*Document form...*), di samping **Ekspor ke Excel...**, memilih formulir buku kerja dan poster, Petrobras N-381 atau ISO 7200, dan mengisi kolom-kolomnya (bagian [Formulir dokumen](247-gambar-dengan-cadcraft.md#sec:document_forms)).
+**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar lingkaran di bawah setiap tempat, dan **Tampilkan dalam 3D** (*Show in 3D*) menggambar cincin di permukaan tanah untuk setiap risiko dengan warna kelompoknya (Gambar [17](#fig:pha_3d_riskmap)). **Simpan poster...** (*Save the poster...*) menuliskan peta pada halaman A3 lanskap, sebagai PDF atau PNG, dengan denah dan tabel risiko (Gambar [18](#fig:pha_poster)). **Formulir dokumen...** (*Document form...*), di samping **Ekspor ke Excel...**, memilih formulir buku kerja dan poster, Petrobras N-381 atau ISO 7200, dan mengisi kolom-kolomnya (bagian [Formulir dokumen](247-gambar-dengan-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![Peta risiko pada contoh di jendela 3D.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Gambar 15: Peta risiko pada contoh di jendela 3D.*
+*Gambar 17: Peta risiko pada contoh di jendela 3D.*
 
 
 
@@ -393,7 +427,7 @@ Peta risiko adalah gambar pabrik dengan lingkaran di setiap tempat orang menghad
 <a id="fig:pha_poster"></a>
 ![Poster peta risiko pada contoh, pada halaman A3.](images/screens_pha/pha_22b_poster.png)
 
-*Gambar 16: Poster peta risiko pada contoh, pada halaman A3.*
+*Gambar 18: Poster peta risiko pada contoh, pada halaman A3.*
 
 
 
@@ -418,7 +452,7 @@ Tombol di bawah panel mengirim permintaan ke asisten AI DWSIM tentang apa yang d
 <a id="fig:pha_hints"></a>
 ![Petunjuk hipotesis 3 pada contoh: baris dengan keparahan IV tanpa rekomendasi yang mengisolasi inventaris.](images/screens_pha/pha_14_hints.png)
 
-*Gambar 17: Petunjuk hipotesis 3 pada contoh: baris dengan keparahan IV tanpa rekomendasi yang mengisolasi inventaris.*
+*Gambar 19: Petunjuk hipotesis 3 pada contoh: baris dengan keparahan IV tanpa rekomendasi yang mengisolasi inventaris.*
 
 
 
@@ -450,31 +484,33 @@ Klasifikasi area berbahaya menemukan 35 sumber pelepasan: 22 di antaranya memben
 
 Kedua hidran mencapai V-100 dan V-200, tetapi pool fire V-100 memberikan 139.1 kW/m$^{2}$ pada V-100 dan jet fire V-200 memberikan 149.5 kW/m$^{2}$ pada V-200, sehingga kedua bejana memerlukan pendinginan tetap, dan DWSIM menyarankan sistem semprot pada masing-masing. Kebakaran rancangan adalah fireball dari rupture ruang gas V-100, yang meminta 223 L/menit pendinginan dan 1900 L/menit aliran selang, atau 255 m$^{3}$ air untuk 120 menit kebakaran (gambar [6](#fig:pha_coverage)). Jalur evakuasi memiliki 5 pos, 1 titik kumpul, dan 24 zona bahaya. Flash fire dari rupture lini 8 mencakup satu-satunya titik kumpul pada cuaca F, sehingga titik kumpul kedua di sisi lain pabrik menjadi rekomendasinya.
 
-Lembar kerja memiliki 28 hipotesis kecelakaan (gambar [8](#fig:pha_worksheet)): 7 dapat ditoleransi dan 21 sedang, dan matriks tidak memiliki risiko yang tidak dapat ditoleransi. Untuk rupture ruang gas V-100, dengan frekuensi A dan keparahan IV, DWSIM merekomendasikan detektor gas mudah terbakar dengan alarm, katup penutup yang dioperasikan jarak jauh untuk mengisolasi inventaris V-100, proteksi kebakaran pasif dan pendinginan peralatan di dekatnya, peninjauan penempatan ruang kendali, dan analisis risiko kuantitatif atas risiko bagi publik di luar batas situs. Pemeriksaan pada panel petunjuk menemukan bahwa kantor pabrik harus dipindahkan, bahwa flash fire lini 8 mencakup satu-satunya titik kumpul, dan bahwa empat baris dengan keparahan IV tidak memiliki katup penutup yang dioperasikan jarak jauh di antara rekomendasinya.
+Lembar kerja memiliki 28 hipotesis kecelakaan (gambar [10](#fig:pha_worksheet)): 7 dapat ditoleransi dan 21 sedang, dan matriks tidak memiliki risiko yang tidak dapat ditoleransi. Untuk rupture ruang gas V-100, dengan frekuensi A dan keparahan IV, DWSIM merekomendasikan detektor gas mudah terbakar dengan alarm, katup penutup yang dioperasikan jarak jauh untuk mengisolasi inventaris V-100, proteksi kebakaran pasif dan pendinginan peralatan di dekatnya, peninjauan penempatan ruang kendali, dan analisis risiko kuantitatif atas risiko bagi publik di luar batas situs. Pemeriksaan pada panel petunjuk menemukan bahwa kantor pabrik harus dipindahkan, bahwa flash fire lini 8 mencakup satu-satunya titik kumpul, dan bahwa empat baris dengan keparahan IV tidak memiliki katup penutup yang dioperasikan jarak jauh di antara rekomendasinya.
 
-Kontur risiko menghitung 172 skenario yang memiliki frekuensi (Gambar [9](#fig:pha_risk)). Risiko individu tertinggi adalah $1.7\times10^{-4}$ per tahun, di item, dan di pagar risiko mencapai $6.9\times10^{-6}$ per tahun, yang berada dalam pita ALARP kriteria publik. Ruang kendali memiliki risiko lokasi $2.2\times10^{-5}$ dan risiko orang $5.1\times10^{-6}$ per tahun. Kurva F-N naik sampai 6 kematian, dari ledakan akibat pecahnya jalur pada cuaca F, dan tetap berada dalam pita ALARP, dan potensi kehilangan nyawa adalah $1.9\times10^{-4}$ per tahun.
+Kontur risiko menghitung 172 skenario yang memiliki frekuensi (Gambar [11](#fig:pha_risk)). Risiko individu tertinggi adalah $1.7\times10^{-4}$ per tahun, di item, dan di pagar risiko mencapai $6.9\times10^{-6}$ per tahun, yang berada dalam pita ALARP kriteria publik. Ruang kendali memiliki risiko lokasi $2.2\times10^{-5}$ dan risiko orang $5.1\times10^{-6}$ per tahun. Kurva F-N naik sampai 6 kematian, dari ledakan akibat pecahnya jalur pada cuaca F, dan tetap berada dalam pita ALARP, dan potensi kehilangan nyawa adalah $1.9\times10^{-4}$ per tahun.
 
-Ketika DWSIM mengusulkan titik kerja dan kelompok, DWSIM menambahkan 5 titik dan kedua kelompok. Kelima katup kendali adalah satu-satunya sumber kebisingan: PV-200 adalah yang paling bising, dengan daya bunyi 89.7 dB(A), dan level tertinggi pada peta adalah 80.1 dB(A) di dekatnya (Gambar [11](#fig:pha_noise)). Sebanyak 17 titik emisi bocor total 0.632 kg/h, dan kelompok-kelompok menghirup 0.076 dan 0.078 ppm n-heksana terhadap NIOSH REL 50 ppm. V-100 adalah satu-satunya permukaan panas, pada 31.5 °C, dan jam terpanas kedua kelompok memiliki WBGT 22.5 °C terhadap batas 30.8 dan 30.0 °C (Gambar [12](#fig:pha_heat)). Satu-satunya katup manual, FV-100, memiliki roda tangan 2020 mm di atas permukaan tanah, yang berada di luar jangkauan, sehingga katup itu memerlukan platform, roda rantai, atau batang perpanjangan. Inventaris risiko memiliki 17 risiko, dan semuanya rendah kecuali katup manual operator lapangan, yang tinggi (Gambar [13](#fig:pha_pgr)). Peta risiko memiliki 10 risiko di 6 tempat: 2 besar, 5 sedang, dan 3 kecil (Gambar [14](#fig:pha_riskmap)).
+Ketika DWSIM mengusulkan titik kerja dan kelompok, DWSIM menambahkan 5 titik dan kedua kelompok. Kelima katup kendali adalah satu-satunya sumber kebisingan: PV-200 adalah yang paling bising, dengan daya bunyi 89.7 dB(A), dan level tertinggi pada peta adalah 80.1 dB(A) di dekatnya (Gambar [13](#fig:pha_noise)). Sebanyak 17 titik emisi bocor total 0.632 kg/h, dan kelompok-kelompok menghirup 0.076 dan 0.078 ppm n-heksana terhadap NIOSH REL 50 ppm. V-100 adalah satu-satunya permukaan panas, pada 31.5 °C, dan jam terpanas kedua kelompok memiliki WBGT 22.5 °C terhadap batas 30.8 dan 30.0 °C (Gambar [14](#fig:pha_heat)). Satu-satunya katup manual, FV-100, memiliki roda tangan 2020 mm di atas permukaan tanah, yang berada di luar jangkauan, sehingga katup itu memerlukan platform, roda rantai, atau batang perpanjangan. Inventaris risiko memiliki 17 risiko, dan semuanya rendah kecuali katup manual operator lapangan, yang tinggi (Gambar [15](#fig:pha_pgr)). Peta risiko memiliki 10 risiko di 6 tempat: 2 besar, 5 sedang, dan 3 kecil (Gambar [16](#fig:pha_riskmap)).
 
 #### Keterbatasan
 
-- Frekuensinya adalah frekuensi generik dari Purple Book. Lubang sedang dan besar pada bejana tidak memiliki frekuensi di sana, sehingga lubang-lubang itu tidak menjadi baris lembar kerja.
+- Frekuensinya adalah frekuensi generik dari Purple Book. Lubang sedang dan besar pada bejana tidak memiliki frekuensi di sana, sehingga tidak menjadi baris lembar kerja.
 
-- Model efek adalah model penyaringan di atas tanah datar. Awan mengikuti plume Gauss, dan ledakan mengikuti metode multi-energi TNO dengan satu kekuatan ledakan untuk seluruh pabrik.
+- Model efeknya adalah model penapisan di atas tanah datar. Awan mengikuti kepulan Gauss, dan ledakan mengikuti metode multi-energi TNO dengan satu kekuatan ledakan untuk seluruh pabrik.
 
-- Posisi berasal dari model pabrik 3D dan dari lokasi pada jendela 3D. Jika DWSIM memperkirakan volume atau panjang dari tata letak, nilai itu diberi tanda bintang.
+- Posisi berasal dari model pabrik 3D dan dari lokasi jendela 3D. Volume atau panjang yang diperkirakan DWSIM dari tata letak diberi tanda bintang.
 
-- Klasifikasi area berbahaya adalah usulan awal, dan tim memeriksanya terhadap standar sebelum dimasukkan ke gambar.
+- Klasifikasi area berbahaya adalah usulan awal, dan tim memeriksanya terhadap standar sebelum masuk ke gambar.
 
-- DWSIM tidak mengetahui seberapa besar sebuah rekomendasi menurunkan frekuensi atau keparahan, sehingga tim menetapkan kategori setelah rekomendasi.
+- DWSIM tidak tahu seberapa besar sebuah rekomendasi menurunkan frekuensi atau keparahan, sehingga tim menetapkan kategori setelah rekomendasi.
 
-- Lembar kerja PrHA diekspor ke buku kerja Excel. Jendela Laporan memiliki bagian untuk risiko kuantitatif, studi kesehatan kerja, dan peta risiko, tetapi tidak memiliki bagian untuk lembar kerja.
+- Lembar kerja PrHA diekspor ke buku kerja Excel. Jendela Laporan memiliki bagian untuk risiko kuantitatif, studi kesehatan kerja, dan peta risiko, dan tidak memiliki bagian untuk lembar kerja.
 
-- Risiko individu dihitung untuk seseorang di luar ruangan yang tidak melarikan diri, dari model penyaringan di atas tanah datar, sehingga kontur merupakan perkiraan awal untuk penempatan dan perencanaan tata guna lahan.
+- Risiko individu dihitung untuk orang di luar ruangan yang tidak menyelamatkan diri, dari model penapisan di atas tanah datar, sehingga kontur merupakan perkiraan awal untuk penentuan lokasi dan perencanaan penggunaan lahan.
 
-- Pajanan kerja adalah perkiraan dari model untuk pabrik dalam operasi normal. Faktor emisi menggambarkan pabrik tanpa program deteksi dan perbaikan kebocoran, tab panas mengambil satu set kondisi cuaca, dan torsi katup adalah perkiraan penyaringan. Tim memeriksa risiko tinggi dan kritis dengan pengukuran sebelum bertindak atas risiko tersebut.
+- Paparan kerja adalah perkiraan dari model untuk pabrik dalam operasi normal. Faktor emisi menggambarkan pabrik tanpa program deteksi dan perbaikan kebocoran, tab panas memakai satu set kondisi cuaca, dan torsi sebuah katup adalah perkiraan penapisan. Tim memeriksa risiko tinggi dan kritis dengan pengukuran sebelum bertindak berdasarkan risiko tersebut.
 
-- Inventaris risiko dan peta risiko mencakup agen yang dapat ditemukan DWSIM dalam studi, model pabrik 3D, dan lokasi. Getaran, radiasi, ruang terbatas, kontak kulit, dan risiko dari tugas tidak termasuk di dalamnya, sehingga tim menambahkannya.
+- Inventaris risiko dan peta risiko mencakup agen yang dapat ditemukan DWSIM dalam studi, model pabrik 3D, dan lokasi. Getaran, radiasi, ruang terbatas, kontak kulit, dan risiko pekerjaan tidak termasuk di dalamnya, sehingga tim menambahkannya.
+
+- Pemetaan api dan gas mengambil awan dari model penapisan pada ketinggian pelepasan dalam pengaturan, tanpa penghalang atau pengurungan, dan jangkauan detektor nyala dari akar kuadrat pelepasan kalor. Target dan api rancangannya adalah nilai bawaan yang ditetapkan oleh tim.
 
 #### Referensi
 
@@ -545,4 +581,6 @@ ISO 13732-1:2006, Ergonomics of the thermal environment, Methods for the assessm
 ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 3: Cold surfaces, International Organization for Standardization, Geneva, 2005.
 
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
+
+ISA-TR84.00.07-2018, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2018.
 

@@ -160,6 +160,40 @@ Le tableau du milieu donne l’eau d’incendie de chaque incendie qui a une fr�
 
 L’APR et le réseau d’eau d’incendie de l’installation, qui est un réseau de conduites de DWSIM, partagent leurs résultats par le schéma de procédé. **Envoyer au réseau incendie** (*Send to the fire network*) écrit dans le schéma de procédé les incendies de l’APR, les points de sortie que chaque incendie ouvre avec leurs débits, et les suggestions. Dans la fenêtre **Protection incendie** (*Fire Protection*) du réseau de conduites, **Plant from the 3D Model** dessine les secteurs de l’installation du modèle 3D dans le plan du réseau, **Add PrHA Suggestions** ajoute chaque point de sortie suggéré avec une nouvelle branche depuis le nœud le plus proche, et **Import PrHA Fires** transforme chaque incendie de l’APR en un scénario du réseau, avec les points de sortie de cet incendie ouverts aux débits dont il a besoin. Lorsque vous établissez de nouveau l’inventaire de l’APR après cela, la couverture compte les points de sortie du réseau et leurs débits résolus.
 
+#### Cartographie feu et gaz
+
+L’onglet **Feu et gaz** (*Fire and gas*) cartographie les détecteurs de gaz et de flamme de l’installation par rapport à ses rejets, d’après ISA TR84.00.07 \[35\]. **Démarrer la cartographie** (*Start the mapping*) attribue une zone classée à chaque aire de l’inventaire qui contient un fluide inflammable ou toxique : le contour autour de ses équipements, 3 m au-delà, à la hauteur des rejets. Une zone est classée A lorsqu’un de ses résultats est catastrophique, B lorsqu’un est critique, et C dans les autres cas, et une zone de classe A ou B nécessite deux détecteurs pour agir (2ooN). Lorsque vous modifiez la classe, le vote ou la hauteur d’une zone, la zone reste telle que vous l’avez réglée, et **Revenir aux zones de DWSIM** (*Go back to DWSIM’s zones*) les propose de nouveau à partir des rejets.
+
+Les détecteurs sont des détecteurs de gaz ponctuels pour un gaz inflammable ou toxique, des détecteurs de gaz à trajet ouvert et des détecteurs de flamme. Un détecteur ponctuel a une alarme basse et une alarme haute, en % LFL ou en ppm de son composé ; un détecteur à trajet ouvert les a en LFL$\cdot$m ; et un détecteur de flamme a son orientation, son cône de vision et la portée à laquelle il voit le feu de référence. Vous les ajoutez un par un, ou bien **Proposer des détecteurs** (*Propose detectors*) dispose des emplacements candidats dans chaque zone (une grille à la hauteur des rejets et du côté où va le gaz, des anneaux autour de chaque équipement, et des détecteurs de flamme aux coins et sur les côtés de la zone) et ajoute, un à la fois, le détecteur qui augmente le plus la couverture là où la zone est insuffisante. Les propositions attendent en violet dans l’onglet **Détecteurs** (*Detectors*) jusqu’à ce que vous les acceptiez ou les rejetiez.
+
+DWSIM donne deux couvertures pour chaque zone et chaque danger, avec le vote de la zone :
+
+- **Couverture géographique :** la part du plan de la zone où un nuage de gaz du diamètre de référence (5 m) ou un feu de la taille de conception de la classe de la zone serait vu. Un détecteur ponctuel voit un nuage dont la sphère l’atteint, un détecteur à trajet ouvert un nuage que son faisceau traverse, et un détecteur de flamme un feu dans son cône et sa portée, la ligne de vue étant dégagée des équipements du modèle 3D de l’installation. La portée croît avec la racine carrée du dégagement de chaleur du feu.
+
+- **Couverture des scénarios :** la part de la fréquence des rejets de la zone que les détecteurs voient. DWSIM prend chaque rejet de l’inventaire avec chaque cas météorologique et chaque direction de la rose des vents. Un détecteur de gaz voit le rejet lorsque la concentration de son nuage au détecteur atteint l’alarme basse, et un détecteur à trajet ouvert lorsque l’intégrale le long de son faisceau l’atteint. Un détecteur de flamme voit un jet ou un feu de nappe lorsqu’un point quelconque de sa flamme est en vue.
+
+
+
+<a id="fig:pha_firegas"></a>
+![L’onglet Feu et gaz de l’exemple après l’acceptation des propositions : la couverture géographique et la couverture des scénarios de chaque zone.](images/screens_pha/pha_firegas_tab.png)
+
+*Figure 7: L’onglet Feu et gaz de l’exemple après l’acceptation des propositions : la couverture géographique et la couverture des scénarios de chaque zone.*
+
+
+
+L’onglet **Rejets non détectés** (*Releases not seen*) liste les rejets les plus fréquents que les détecteurs ne voient pas, avec la météo et le vent. **Afficher en 3D** (*Show in 3D*) dessine les zones, une carte du plan selon le nombre de détecteurs qui y voient un nuage de gaz, et chaque détecteur avec ce qu’il voit : la sphère du nuage de référence, le faisceau d’un détecteur à trajet ouvert ou le cône d’un détecteur de flamme. En mode édition (F3), vous faites glisser un détecteur dans la fenêtre 3D, et la PrHA le déplace et recalcule la couverture. Les objectifs, les feux de conception et les réglages de la cartographie se trouvent dans l’onglet **Objectifs et réglages** (*Targets and settings*). Leurs valeurs par défaut relèvent de la pratique courante, que l’ISA TR84.00.07 laisse à l’exploitant de l’installation ; définissez donc celles de votre entreprise. La fenêtre Rapport a une section **Cartographie feu et gaz** (*Fire and gas mapping*).
+
+
+
+<a id="fig:pha_3d_firegas"></a>
+![La cartographie feu et gaz dans la fenêtre 3D : les zones colorées selon la couverture gaz, les détecteurs de gaz avec leurs sphères et les détecteurs de flamme avec leurs cônes.](images/screens_pha/pha_3d_firegas.jpg)
+
+*Figure 8: La cartographie feu et gaz dans la fenêtre 3D : les zones colorées selon la couverture gaz, les détecteurs de gaz avec leurs sphères et les détecteurs de flamme avec leurs cônes.*
+
+
+
+Lorsque le panache d’une petite fuite est étroit, quelques détecteurs peuvent atteindre l’objectif géographique et ne voir qu’une petite part de ces fuites, parce que le nuage gaussien fait moins de 1 m de large à quelques mètres du rejet. La proposition s’arrête lorsqu’un détecteur de plus ajoute moins de 2 % à la couverture de la zone, et le message liste les zones qui restent sous leurs objectifs.
+
 #### Voies d’évacuation
 
 L’onglet **Voies d’évacuation** (*Escape routes*) fait marcher les personnes depuis chaque bâtiment occupé et chaque zone de procédé jusqu’aux points de rassemblement du site 3D. L’itinéraire contourne les équipements, les bâtiments et la clôture, et il quitte le site par les portails. DWSIM calcule l’itinéraire sans aucun danger, puis dans chaque zone de danger qui touche le poste ou son itinéraire : la chaleur d’un incendie supérieure à 4.73 kW/m$^{2}$ (la limite de la Norme API (*API Standard*) 521 \[11\] pour une personne qui évacue), une boule de feu, ou un nuage inflammable ou toxique dessiné avec le vent soufflant vers le poste. Les personnes marchent à 1.2 m/s après 60 s de temps de réaction. Chaque itinéraire se termine par un état (tableau [3](#tab:pha_escape)).
@@ -183,14 +217,14 @@ Tableau 3: L’état d’une voie d’évacuation.
 
 
 
-**Afficher les voies en 3D** (*Show the routes in 3D*) dessine les itinéraires sur le site : vert pour les itinéraires sans danger, orange pour les détours et rouge pour les itinéraires qui traversent une zone ou qui partent trop tard. Le bouton **Voies d’évacuation** (*Escape routes*) du plan d’implantation dessine les mêmes itinéraires vus de dessus (figure [7](#fig:pha_escape)).
+**Afficher les voies en 3D** (*Show the routes in 3D*) dessine les itinéraires sur le site : vert pour les itinéraires sans danger, orange pour les détours et rouge pour les itinéraires qui traversent une zone ou qui partent trop tard. Le bouton **Voies d’évacuation** (*Escape routes*) du plan d’implantation dessine les mêmes itinéraires vus de dessus (figure [9](#fig:pha_escape)).
 
 
 
 <a id="fig:pha_escape"></a>
 ![Les voies d’évacuation de l’exemple sur le plan d’implantation.](images/screens_pha/pha_06_plot_escape.png)
 
-*Figure 7: Les voies d’évacuation de l’exemple sur le plan d’implantation.*
+*Figure 9: Les voies d’évacuation de l’exemple sur le plan d’implantation.*
 
 
 
@@ -223,7 +257,7 @@ Tableau 4: Les colonnes du tableau de l’APR.
 <a id="fig:pha_worksheet"></a>
 ![Le tableau de l’APR de l’exemple.](images/screens_pha/pha_11_worksheet.png)
 
-*Figure 8: Le tableau de l’APR de l’exemple.*
+*Figure 10: Le tableau de l’APR de l’exemple.*
 
 
 
@@ -262,18 +296,18 @@ Le tableau à gauche de l’onglet donne le risque à la clôture et à chaque b
 <a id="fig:pha_risk"></a>
 ![L’onglet Contours de risque de l’exemple : le risque à la clôture et aux bâtiments, les personnes autour de l’installation et la courbe F-N.](images/screens_pha/pha_15_risk.png)
 
-*Figure 9: L’onglet Contours de risque de l’exemple : le risque à la clôture et aux bâtiments, les personnes autour de l’installation et la courbe F-N.*
+*Figure 11: L’onglet Contours de risque de l’exemple : le risque à la clôture et aux bâtiments, les personnes autour de l’installation et la courbe F-N.*
 
 
 
-**Afficher sur le plan d’implantation** (*Show on the plot plan*) trace les bandes de chaque décade avec les lignes de contour, la clôture et les lieux, et **Afficher les contours en 3D** (*Show the contours in 3D*) trace les mêmes bandes sur le sol de la fenêtre 3D (figure [10](#fig:pha_3d_risk)). Les paramètres du risque sont la rose des vents (la part du temps pendant laquelle le vent souffle de chacune des 8 directions), le nord du site 3D, la maille de la grille, le risque individuel pour le public ($10^{-5}$ non tolérable et $10^{-6}$ négligeable par an par défaut) et les droites F-N ($F = 10^{-3}/N^{2}$ et $F = 10^{-5}/N^{2}$ par défaut). Les valeurs par défaut des critères sont celles de la CETESB P4.261 \[12\] telles que les citent des sources secondaires, donc vérifiez-les par rapport à l’édition qui s’applique à l’installation.
+**Afficher sur le plan d’implantation** (*Show on the plot plan*) trace les bandes de chaque décade avec les lignes de contour, la clôture et les lieux, et **Afficher les contours en 3D** (*Show the contours in 3D*) trace les mêmes bandes sur le sol de la fenêtre 3D (figure [12](#fig:pha_3d_risk)). Les paramètres du risque sont la rose des vents (la part du temps pendant laquelle le vent souffle de chacune des 8 directions), le nord du site 3D, la maille de la grille, le risque individuel pour le public ($10^{-5}$ non tolérable et $10^{-6}$ négligeable par an par défaut) et les droites F-N ($F = 10^{-3}/N^{2}$ et $F = 10^{-5}/N^{2}$ par défaut). Les valeurs par défaut des critères sont celles de la CETESB P4.261 \[12\] telles que les citent des sources secondaires, donc vérifiez-les par rapport à l’édition qui s’applique à l’installation.
 
 
 
 <a id="fig:pha_3d_risk"></a>
 ![Les contours de risque individuel de l’exemple dans la fenêtre 3D.](images/screens_pha/pha_3d_risk.jpg)
 
-*Figure 10: Les contours de risque individuel de l’exemple dans la fenêtre 3D.*
+*Figure 12: Les contours de risque individuel de l’exemple dans la fenêtre 3D.*
 
 
 
@@ -316,7 +350,7 @@ L’onglet **Bruit** (*Noise*) calcule la puissance acoustique des vannes de ré
 <a id="fig:pha_noise"></a>
 ![L’onglet Bruit de l’exemple : les sources, la dose journalière des groupes et le niveau aux postes de travail.](images/screens_pha/pha_17_noise.png)
 
-*Figure 11: L’onglet Bruit de l’exemple : les sources, la dose journalière des groupes et le niveau aux postes de travail.*
+*Figure 13: L’onglet Bruit de l’exemple : les sources, la dose journalière des groupes et le niveau aux postes de travail.*
 
 
 
@@ -333,7 +367,7 @@ L’onglet **Chaleur** (*Heat*) trouve les surfaces chaudes du modèle 3D de l�
 <a id="fig:pha_heat"></a>
 ![L’onglet Chaleur de l’exemple : la surface chaude, l’heure la plus chaude de chaque groupe et l’ambiance thermique aux postes de travail.](images/screens_pha/pha_19_heat.png)
 
-*Figure 12: L’onglet Chaleur de l’exemple : la surface chaude, l’heure la plus chaude de chaque groupe et l’ambiance thermique aux postes de travail.*
+*Figure 14: L’onglet Chaleur de l’exemple : la surface chaude, l’heure la plus chaude de chaque groupe et l’ambiance thermique aux postes de travail.*
 
 
 
@@ -360,7 +394,7 @@ L’onglet **Inventaire des risques** (*Risk inventory*) (**Inventaire du PGR** 
 <a id="fig:pha_pgr"></a>
 ![L’inventaire des risques de l’exemple, avec sa matrice de probabilité et de gravité.](images/screens_pha/pha_21_pgr.png)
 
-*Figure 13: L’inventaire des risques de l’exemple, avec sa matrice de probabilité et de gravité.*
+*Figure 15: L’inventaire des risques de l’exemple, avec sa matrice de probabilité et de gravité.*
 
 
 
@@ -373,18 +407,18 @@ Une carte des risques est un dessin de l’installation avec un cercle à chaque
 <a id="fig:pha_riskmap"></a>
 ![L’onglet Carte des risques de l’exemple : les 10 risques que DWSIM propose à 6 endroits.](images/screens_pha/pha_22_risk_map.png)
 
-*Figure 14: L’onglet Carte des risques de l’exemple : les 10 risques que DWSIM propose à 6 endroits.*
+*Figure 16: L’onglet Carte des risques de l’exemple : les 10 risques que DWSIM propose à 6 endroits.*
 
 
 
-**Afficher sur le plan d’implantation** (*Show on the plot plan*) trace les cercles sous chaque endroit, et **Afficher en 3D** (*Show in 3D*) trace un anneau sur le sol pour chaque risque dans la couleur de son groupe (figure [15](#fig:pha_3d_riskmap)). **Enregistrer l’affiche...** (*Save the poster...*) écrit la carte sur des pages A3 au format paysage, en PDF ou en PNG, avec le plan et le tableau des risques (figure [16](#fig:pha_poster)). **Cartouche du document...** (*Document form...*), à côté de **Exporter vers Excel...**, choisit le cartouche du classeur et de l’affiche, Petrobras N-381 ou ISO 7200, et en remplit les champs (section [Cartouches des documents](247-plans-avec-cadcraft.md#sec:document_forms)).
+**Afficher sur le plan d’implantation** (*Show on the plot plan*) trace les cercles sous chaque endroit, et **Afficher en 3D** (*Show in 3D*) trace un anneau sur le sol pour chaque risque dans la couleur de son groupe (figure [17](#fig:pha_3d_riskmap)). **Enregistrer l’affiche...** (*Save the poster...*) écrit la carte sur des pages A3 au format paysage, en PDF ou en PNG, avec le plan et le tableau des risques (figure [18](#fig:pha_poster)). **Cartouche du document...** (*Document form...*), à côté de **Exporter vers Excel...**, choisit le cartouche du classeur et de l’affiche, Petrobras N-381 ou ISO 7200, et en remplit les champs (section [Cartouches des documents](247-plans-avec-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![La carte des risques de l’exemple dans la fenêtre 3D.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Figure 15: La carte des risques de l’exemple dans la fenêtre 3D.*
+*Figure 17: La carte des risques de l’exemple dans la fenêtre 3D.*
 
 
 
@@ -393,7 +427,7 @@ Une carte des risques est un dessin de l’installation avec un cercle à chaque
 <a id="fig:pha_poster"></a>
 ![L’affiche de la carte des risques de l’exemple, sur une page A3.](images/screens_pha/pha_22b_poster.png)
 
-*Figure 16: L’affiche de la carte des risques de l’exemple, sur une page A3.*
+*Figure 18: L’affiche de la carte des risques de l’exemple, sur une page A3.*
 
 
 
@@ -418,7 +452,7 @@ Les boutons sous le panneau envoient une demande à l’assistant IA de DWSIM su
 <a id="fig:pha_hints"></a>
 ![Le conseil de l’hypothèse 3 de l’exemple : une ligne de gravité IV sans recommandation qui isole l’inventaire.](images/screens_pha/pha_14_hints.png)
 
-*Figure 17: Le conseil de l’hypothèse 3 de l’exemple : une ligne de gravité IV sans recommandation qui isole l’inventaire.*
+*Figure 19: Le conseil de l’hypothèse 3 de l’exemple : une ligne de gravité IV sans recommandation qui isole l’inventaire.*
 
 
 
@@ -450,31 +484,33 @@ La classification des zones dangereuses trouve 35 sources de rejet : 22 d’entr
 
 Les deux poteaux d’incendie atteignent V-100 et V-200, mais le feu de nappe de V-100 apporte 139.1 kW/m$^{2}$ sur V-100 et le feu en jet de V-200 apporte 149.5 kW/m$^{2}$ sur V-200, de sorte que les deux capacités ont besoin d’un refroidissement fixe, et DWSIM suggère un système d’aspersion sur chacune. L’incendie de dimensionnement est la boule de feu de la rupture du ciel gazeux de V-100, qui demande 223 L/min de refroidissement et 1900 L/min de lances, soit 255 m$^{3}$ d’eau pour les 120 minutes de l’incendie (figure [6](#fig:pha_coverage)). Les voies d’évacuation comptent 5 postes, 1 point de rassemblement et 24 zones de danger. Le feu éclair d’une rupture de la ligne 8 couvre le seul point de rassemblement dans la météo F, de sorte qu’un second point de rassemblement de l’autre côté de l’installation est la recommandation.
 
-Le tableau compte 28 hypothèses d’accident (figure [8](#fig:pha_worksheet)) : 7 sont tolérables et 21 sont modérées, et la matrice n’a aucun risque non tolérable. Pour la rupture du ciel gazeux de V-100, de fréquence A et de gravité IV, DWSIM recommande des détecteurs de gaz inflammable avec alarme, une vanne d’arrêt télécommandée pour isoler l’inventaire de V-100, une protection passive contre l’incendie et le refroidissement des équipements voisins, une revue de l’implantation de la salle de contrôle, et une analyse quantitative du risque pour le public au-delà de la limite du site. Les vérifications du panneau de conseils trouvent que le bureau de l’installation doit être déplacé, que le feu éclair de la ligne 8 couvre le seul point de rassemblement, et que quatre lignes de gravité IV n’ont pas de vanne d’arrêt télécommandée parmi leurs recommandations.
+Le tableau compte 28 hypothèses d’accident (figure [10](#fig:pha_worksheet)) : 7 sont tolérables et 21 sont modérées, et la matrice n’a aucun risque non tolérable. Pour la rupture du ciel gazeux de V-100, de fréquence A et de gravité IV, DWSIM recommande des détecteurs de gaz inflammable avec alarme, une vanne d’arrêt télécommandée pour isoler l’inventaire de V-100, une protection passive contre l’incendie et le refroidissement des équipements voisins, une revue de l’implantation de la salle de contrôle, et une analyse quantitative du risque pour le public au-delà de la limite du site. Les vérifications du panneau de conseils trouvent que le bureau de l’installation doit être déplacé, que le feu éclair de la ligne 8 couvre le seul point de rassemblement, et que quatre lignes de gravité IV n’ont pas de vanne d’arrêt télécommandée parmi leurs recommandations.
 
-Les contours de risque comptent 172 scénarios qui ont une fréquence (figure [9](#fig:pha_risk)). Le risque individuel le plus élevé est de $1.7\times10^{-4}$ par an, aux équipements, et la clôture atteint $6.9\times10^{-6}$ par an, ce qui se situe dans la zone ALARP du critère du public. La salle de contrôle a un risque du lieu de $2.2\times10^{-5}$ et un risque de la personne de $5.1\times10^{-6}$ par an. La courbe F-N monte jusqu’à 6 décès, à cause des explosions des ruptures des conduites dans la météo F, et reste dans la zone ALARP, et la perte potentielle de vies est de $1.9\times10^{-4}$ par an.
+Les contours de risque comptent 172 scénarios qui ont une fréquence (figure [11](#fig:pha_risk)). Le risque individuel le plus élevé est de $1.7\times10^{-4}$ par an, aux équipements, et la clôture atteint $6.9\times10^{-6}$ par an, ce qui se situe dans la zone ALARP du critère du public. La salle de contrôle a un risque du lieu de $2.2\times10^{-5}$ et un risque de la personne de $5.1\times10^{-6}$ par an. La courbe F-N monte jusqu’à 6 décès, à cause des explosions des ruptures des conduites dans la météo F, et reste dans la zone ALARP, et la perte potentielle de vies est de $1.9\times10^{-4}$ par an.
 
-Lorsque DWSIM propose les postes de travail et les groupes, il ajoute 5 points et les deux groupes. Les cinq vannes de régulation sont les seules sources de bruit : PV-200 est la plus bruyante, avec 89.7 dB(A) de puissance acoustique, et le niveau le plus élevé de la carte est de 80.1 dB(A) près d’elle (figure [11](#fig:pha_noise)). Les 17 points d’émission fuient 0.632 kg/h au total, et les groupes respirent 0.076 et 0.078 ppm de n-hexane pour un REL du NIOSH de 50 ppm. V-100 est la seule surface chaude, à 31.5 °C, et l’heure la plus chaude des deux groupes a un WBGT de 22.5 °C pour des limites de 30.8 et 30.0 °C (figure [12](#fig:pha_heat)). La seule vanne manuelle, FV-100, a son volant à 2020 mm au-dessus du sol, ce qui est hors de portée, donc elle a besoin d’une plate-forme, d’une roue à chaîne ou d’une rallonge de tige. L’inventaire des risques contient 17 risques, tous faibles sauf les vannes manuelles des opérateurs extérieurs, dont le risque est élevé (figure [13](#fig:pha_pgr)). La carte des risques contient 10 risques à 6 endroits : 2 grands, 5 moyens et 3 petits (figure [14](#fig:pha_riskmap)).
+Lorsque DWSIM propose les postes de travail et les groupes, il ajoute 5 points et les deux groupes. Les cinq vannes de régulation sont les seules sources de bruit : PV-200 est la plus bruyante, avec 89.7 dB(A) de puissance acoustique, et le niveau le plus élevé de la carte est de 80.1 dB(A) près d’elle (figure [13](#fig:pha_noise)). Les 17 points d’émission fuient 0.632 kg/h au total, et les groupes respirent 0.076 et 0.078 ppm de n-hexane pour un REL du NIOSH de 50 ppm. V-100 est la seule surface chaude, à 31.5 °C, et l’heure la plus chaude des deux groupes a un WBGT de 22.5 °C pour des limites de 30.8 et 30.0 °C (figure [14](#fig:pha_heat)). La seule vanne manuelle, FV-100, a son volant à 2020 mm au-dessus du sol, ce qui est hors de portée, donc elle a besoin d’une plate-forme, d’une roue à chaîne ou d’une rallonge de tige. L’inventaire des risques contient 17 risques, tous faibles sauf les vannes manuelles des opérateurs extérieurs, dont le risque est élevé (figure [15](#fig:pha_pgr)). La carte des risques contient 10 risques à 6 endroits : 2 grands, 5 moyens et 3 petits (figure [16](#fig:pha_riskmap)).
 
 #### Limites
 
-- Les fréquences sont les fréquences génériques du Purple Book. Les brèches moyennes et grandes d’un ballon n’y ont pas de fréquence, donc elles ne deviennent pas des lignes de la feuille de travail.
+- Les fréquences sont les fréquences génériques du Purple Book. Les brèches moyennes et grandes d’un récipient n’y ont pas de fréquence, donc elles ne deviennent pas des lignes de la feuille de travail.
 
-- Les modèles d’effets sont des modèles de criblage sur un terrain plat. Les nuages suivent un panache gaussien, et les explosions suivent la méthode multi-énergie du TNO avec un seul indice de violence pour toute l’installation.
+- Les modèles d’effets sont des modèles de dépistage sur terrain plat. Les nuages suivent un panache gaussien, et les explosions suivent la méthode multi-énergie du TNO avec une seule intensité d’explosion pour toute l’installation.
 
-- Les positions viennent du modèle 3D de l’installation et du site de la fenêtre 3D. Lorsque DWSIM estime un volume ou une longueur à partir de l’implantation, la valeur porte un astérisque.
+- Les positions viennent du modèle 3D de l’installation et du site de la fenêtre 3D. Un volume ou une longueur que DWSIM estime à partir de l’implantation porte un astérisque.
 
-- La classification des zones ATEX est une première proposition, et l’équipe la vérifie par rapport à la norme avant qu’elle passe sur les plans.
+- Le classement des zones à risque d’explosion est une première proposition, et l’équipe le vérifie avec la norme avant qu’il passe aux plans.
 
-- DWSIM ne sait pas de combien une recommandation abaisse la fréquence ou la gravité, donc l’équipe fixe les catégories après les recommandations.
+- DWSIM ne sait pas de combien une recommandation réduit la fréquence ou la gravité, donc l’équipe définit les catégories après les recommandations.
 
-- La feuille de travail de l’APR s’exporte vers un classeur Excel. La fenêtre Rapport (*Report*) contient des sections pour le risque quantitatif, l’étude de santé au travail et la carte des risques, et elle n’en contient pas pour la feuille de travail.
+- La feuille de travail de la PrHA s’exporte vers un classeur Excel. La fenêtre Rapport a des sections pour le risque quantitatif, l’étude de santé au travail et la carte des risques, et elle n’en a pas pour la feuille de travail.
 
-- Le risque individuel est calculé pour une personne à l’extérieur qui ne s’échappe pas, à partir des modèles de criblage sur un terrain plat, donc les contours sont une première estimation pour l’implantation et l’aménagement du territoire.
+- Le risque individuel est calculé pour une personne à l’extérieur qui ne s’échappe pas, à partir des modèles de dépistage sur terrain plat, donc les contours sont une première estimation pour l’implantation et l’aménagement du territoire.
 
-- Les expositions professionnelles sont des estimations issues de modèles pour une installation en fonctionnement normal. Les facteurs d’émission décrivent une installation qui n’a pas de programme de détection et de réparation des fuites, l’onglet de la chaleur prend un seul jeu de conditions météorologiques, et le couple d’une vanne est une estimation de criblage. L’équipe vérifie les risques élevés et critiques par des mesurages avant d’agir sur eux.
+- Les expositions professionnelles sont des estimations issues de modèles pour une installation en fonctionnement normal. Les facteurs d’émission décrivent une installation sans programme de détection et de réparation des fuites, l’onglet de chaleur prend un seul jeu de conditions météorologiques, et le couple d’une vanne est une estimation de dépistage. L’équipe vérifie les risques élevés et critiques par des mesures avant d’agir.
 
-- L’inventaire des risques et la carte des risques couvrent les agents que DWSIM peut trouver dans l’étude, le modèle 3D de l’installation et le site. Les vibrations, les rayonnements, les espaces confinés, le contact cutané et les risques des tâches n’y figurent pas, donc l’équipe les ajoute.
+- L’inventaire des risques et la carte des risques couvrent les agents que DWSIM peut trouver dans l’étude, le modèle 3D de l’installation et le site. Les vibrations, le rayonnement, les espaces confinés, le contact avec la peau et les risques des tâches n’y figurent pas, donc l’équipe les ajoute.
+
+- La cartographie feu et gaz prend les nuages des modèles de dépistage à la hauteur de rejet des réglages, sans obstacles ni confinement, et la portée d’un détecteur de flamme à partir de la racine carrée du dégagement de chaleur. Ses objectifs et ses feux de conception sont des valeurs par défaut que l’équipe définit.
 
 #### Références
 
@@ -545,4 +581,6 @@ ISO 13732-1:2006, Ergonomics of the thermal environment, Methods for the assessm
 ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 3: Cold surfaces, International Organization for Standardization, Geneva, 2005.
 
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
+
+ISA-TR84.00.07-2018, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2018.
 

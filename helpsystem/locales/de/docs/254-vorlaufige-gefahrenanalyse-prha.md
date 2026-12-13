@@ -160,6 +160,40 @@ Die Tabelle in der Mitte gibt das Löschwasser jedes Brandes mit einer Häufigke
 
 Die PrHA und das Löschwassernetz der Anlage, das ein Rohrnetz von DWSIM ist, teilen ihre Ergebnisse über das Fließbild. **An das Brandschutznetz senden** (*Send to the fire network*) schreibt die Brände der PrHA, die Entnahmestellen, die jeder Brand öffnet, mit ihren Durchflüssen und die Vorschläge in das Fließbild. Im Fenster **Brandschutz** (*Fire Protection*) des Rohrnetzes zeichnet **Plant from the 3D Model** die Anlagenbereiche des 3D-Modells in den Plan des Netzes, **Add PrHA Suggestions** fügt jede vorgeschlagene Entnahmestelle mit einem neuen Zweig vom nächsten Knoten hinzu, und **Import PrHA Fires** macht aus jedem Brand der PrHA ein Szenario des Netzes, mit den Entnahmestellen dieses Brandes geöffnet bei den Durchflüssen, die er braucht. Wenn Sie danach das Inventar der PrHA erneut erstellen, zählt die Abdeckung die Entnahmestellen des Netzes und ihre berechneten Durchflüsse.
 
+#### Brand- und Gaserfassung
+
+Die Registerkarte **Brand und Gas** (*Fire and gas*) ordnet die Gas- und Flammenmelder der Anlage ihren Freisetzungen zu, nach ISA TR84.00.07 \[35\]. **Erfassung starten** (*Start the mapping*) weist jedem Bereich des Inventars, der ein brennbares oder toxisches Fluid enthält, eine abgestufte Zone zu: den Umriss um seine Ausrüstung, 3 m darüber hinaus, in der Höhe der Freisetzungen. Eine Zone wird mit A eingestuft, wenn eines ihrer Ergebnisse katastrophal ist, mit B, wenn eines kritisch ist, und sonst mit C; eine Zone der Klasse A oder B benötigt zwei Melder zum Ansprechen (2ooN). Wenn Sie die Klasse, die Abstimmung oder die Höhe einer Zone ändern, bleibt die Zone so, wie Sie sie eingestellt haben, und **Zurück zu den Zonen von DWSIM** (*Go back to DWSIM’s zones*) schlägt sie erneut aus den Freisetzungen vor.
+
+Die Melder sind punktförmige Gasmelder für ein brennbares oder ein toxisches Gas, Open-Path-Gasmelder und Flammenmelder. Ein Punktmelder hat einen Vor- und einen Hauptalarm, in % LFL oder in ppm seiner Komponente; ein Open-Path-Melder hat sie in LFL$\cdot$m; und ein Flammenmelder hat seine Ausrichtung, seinen Sichtkegel und die Reichweite, in der er das Referenzfeuer sieht. Sie fügen die Melder einzeln hinzu, oder **Melder vorschlagen** (*Propose detectors*) legt Kandidatenpositionen in jeder Zone fest (ein Raster in der Höhe der Freisetzungen und auf der Seite, zu der das Gas strömt, Ringe um jedes Equipment und Flammenmelder an den Ecken und Seiten der Zone) und fügt nacheinander den Melder hinzu, der die Abdeckung dort am stärksten erhöht, wo die Zone zu kurz kommt. Die Vorschläge warten in Violett in der Registerkarte **Melder** (*Detectors*), bis Sie sie annehmen oder verwerfen.
+
+DWSIM gibt für jede Zone und jede Gefahr zwei Abdeckungen an, mit der Abstimmung der Zone:
+
+- **Geografische Abdeckung:** der Anteil der Ebene der Zone, in dem eine Gaswolke des Referenzdurchmessers (5 m) oder ein Feuer der Bemessungsgröße der Klasse der Zone erkannt würde. Ein Punktmelder erkennt eine Wolke, deren Kugel ihn erreicht, ein Open-Path-Melder eine Wolke, die sein Strahl durchquert, und ein Flammenmelder ein Feuer innerhalb seines Kegels und seiner Reichweite, wenn die Sichtlinie frei von der Ausrüstung des 3D-Anlagenmodells ist. Die Reichweite wächst mit der Quadratwurzel der Wärmefreisetzung des Feuers.
+
+- **Szenario-Abdeckung:** der Anteil der Häufigkeit der Freisetzungen der Zone, den die Melder erkennen. DWSIM nimmt jede Freisetzung des Inventars mit jedem Wetterfall und jeder Richtung der Windrose. Ein Gasmelder erkennt die Freisetzung, wenn die Konzentration seiner Wolke am Melder den Voralarm erreicht, und ein Open-Path-Melder, wenn das Integral entlang seines Strahls ihn erreicht. Ein Flammenmelder erkennt einen Strahl- oder Lachenbrand, wenn irgendein Punkt seiner Flamme im Sichtfeld liegt.
+
+
+
+<a id="fig:pha_firegas"></a>
+![Die Registerkarte Brand und Gas des Beispiels nach der Annahme der Vorschläge: die geografische und die Szenario-Abdeckung jeder Zone.](images/screens_pha/pha_firegas_tab.png)
+
+*Abbildung 7: Die Registerkarte Brand und Gas des Beispiels nach der Annahme der Vorschläge: die geografische und die Szenario-Abdeckung jeder Zone.*
+
+
+
+Die Registerkarte **Nicht erkannte Freisetzungen** (*Releases not seen*) listet die häufigsten Freisetzungen auf, die die Melder nicht erkennen, mit dem Wetter und dem Wind. **In 3D anzeigen** (*Show in 3D*) zeichnet die Zonen, eine Karte der Ebene nach der Anzahl der Melder, die dort eine Gaswolke erkennen, und jeden Melder mit dem, was er erkennt: die Kugel der Referenzwolke, den Strahl eines Open-Path-Melders oder den Kegel eines Flammenmelders. Im Bearbeitungsmodus (F3) ziehen Sie einen Melder im 3D-Fenster, und die PrHA verschiebt ihn und berechnet die Abdeckung neu. Die Ziele, die Bemessungsbrände und die Einstellungen der Erfassung stehen in der Registerkarte **Ziele und Einstellungen** (*Targets and settings*). Ihre Standardwerte entsprechen der gängigen Praxis, die ISA TR84.00.07 dem Betreiber der Anlage überlässt; legen Sie daher die Werte Ihres Unternehmens fest. Das Fenster „Bericht“ hat einen Abschnitt **Brand- und Gaserfassung** (*Fire and gas mapping*).
+
+
+
+<a id="fig:pha_3d_firegas"></a>
+![Die Brand- und Gaserfassung im 3D-Fenster: die nach der Gasabdeckung gefärbten Zonen, die Gasmelder mit ihren Kugeln und die Flammenmelder mit ihren Kegeln.](images/screens_pha/pha_3d_firegas.jpg)
+
+*Abbildung 8: Die Brand- und Gaserfassung im 3D-Fenster: die nach der Gasabdeckung gefärbten Zonen, die Gasmelder mit ihren Kugeln und die Flammenmelder mit ihren Kegeln.*
+
+
+
+Wenn die Fahne eines kleinen Lecks schmal ist, können wenige Melder das geografische Ziel erfüllen und trotzdem nur einen kleinen Anteil dieser Lecks erkennen, weil die Gauß-Wolke wenige Meter von der Freisetzung entfernt weniger als 1 m breit ist. Der Vorschlag endet, wenn ein weiterer Melder weniger als 2 % zur Abdeckung der Zone beiträgt, und die Meldung listet die Zonen auf, die unter ihren Zielen bleiben.
+
 #### Fluchtwege
 
 Die Registerkarte **Fluchtwege** (*Escape routes*) führt die Menschen von jedem belegten Gebäude und jedem Prozessbereich zu den Sammelplätzen des 3D-Standorts. Der Weg führt um die Anlagen, die Gebäude und den Zaun herum und verlässt den Standort durch die Tore. DWSIM berechnet den Weg zunächst ohne Gefahr und dann in jeder Gefahrenzone, die den Posten oder seinen Weg berührt: die Wärme eines Brandes über 4.73 kW/m$^{2}$ (der Grenzwert der API-Norm 521 \[11\] für eine Person, die flieht), einen Feuerball oder eine brennbare oder giftige Wolke, die mit dem Wind in Richtung des Postens gezeichnet wird. Die Menschen gehen mit 1.2 m/s nach 60 s Reaktionszeit. Jeder Weg endet mit einem Status (Tabelle [3](#tab:pha_escape)).
@@ -183,14 +217,14 @@ Tabelle 3: Der Status eines Fluchtwegs.
 
 
 
-**Wege in 3D anzeigen** (*Show the routes in 3D*) zeichnet die Wege über den Standort: grün für die Wege ohne Gefahr, orange für die Umwege und rot für die Wege, die eine Zone queren oder zu spät aufbrechen. Die Schaltfläche **Fluchtwege** (*Escape routes*) des Aufstellungsplans zeichnet dieselben Wege von oben (Abbildung [7](#fig:pha_escape)).
+**Wege in 3D anzeigen** (*Show the routes in 3D*) zeichnet die Wege über den Standort: grün für die Wege ohne Gefahr, orange für die Umwege und rot für die Wege, die eine Zone queren oder zu spät aufbrechen. Die Schaltfläche **Fluchtwege** (*Escape routes*) des Aufstellungsplans zeichnet dieselben Wege von oben (Abbildung [9](#fig:pha_escape)).
 
 
 
 <a id="fig:pha_escape"></a>
 ![Die Fluchtwege des Beispiels im Aufstellungsplan.](images/screens_pha/pha_06_plot_escape.png)
 
-*Abbildung 7: Die Fluchtwege des Beispiels im Aufstellungsplan.*
+*Abbildung 9: Die Fluchtwege des Beispiels im Aufstellungsplan.*
 
 
 
@@ -223,7 +257,7 @@ Tabelle 4: Die Spalten des PrHA-Arbeitsblatts.
 <a id="fig:pha_worksheet"></a>
 ![Das PrHA-Arbeitsblatt des Beispiels.](images/screens_pha/pha_11_worksheet.png)
 
-*Abbildung 8: Das PrHA-Arbeitsblatt des Beispiels.*
+*Abbildung 10: Das PrHA-Arbeitsblatt des Beispiels.*
 
 
 
@@ -262,18 +296,18 @@ Die Tabelle links in der Registerkarte gibt das Risiko am Zaun und an jedem Geb�
 <a id="fig:pha_risk"></a>
 ![Die Registerkarte Risikokonturen (<em>Risk contours</em>) des Beispiels: das Risiko am Zaun und an den Gebäuden, die Menschen in der Umgebung der Anlage und die F-N-Kurve.](images/screens_pha/pha_15_risk.png)
 
-*Abbildung 9: Die Registerkarte Risikokonturen (<em>Risk contours</em>) des Beispiels: das Risiko am Zaun und an den Gebäuden, die Menschen in der Umgebung der Anlage und die F-N-Kurve.*
+*Abbildung 11: Die Registerkarte Risikokonturen (<em>Risk contours</em>) des Beispiels: das Risiko am Zaun und an den Gebäuden, die Menschen in der Umgebung der Anlage und die F-N-Kurve.*
 
 
 
-**Im Aufstellungsplan zeigen** (*Show on the plot plan*) zeichnet die Bänder jeder Dekade mit den Konturlinien, dem Zaun und den Orten, und **Konturen in 3D zeigen** (*Show the contours in 3D*) zeichnet dieselben Bänder auf den Boden des 3D-Fensters (Abbildung [10](#fig:pha_3d_risk)). Die Einstellungen des Risikos sind die Windrose (der Zeitanteil, in dem der Wind aus jeder der 8 Richtungen weht), der Norden des 3D-Geländes, die Zelle des Gitters, das Individualrisiko der Öffentlichkeit (standardmäßig $10^{-5}$ nicht tolerierbar und $10^{-6}$ vernachlässigbar pro Jahr) und die F-N-Linien (standardmäßig $F = 10^{-3}/N^{2}$ und $F = 10^{-5}/N^{2}$). Die Standardwerte der Kriterien sind die der CETESB P4.261 \[12\], wie Sekundärquellen sie zitieren, daher sollten Sie sie anhand der Ausgabe prüfen, die für die Anlage gilt.
+**Im Aufstellungsplan zeigen** (*Show on the plot plan*) zeichnet die Bänder jeder Dekade mit den Konturlinien, dem Zaun und den Orten, und **Konturen in 3D zeigen** (*Show the contours in 3D*) zeichnet dieselben Bänder auf den Boden des 3D-Fensters (Abbildung [12](#fig:pha_3d_risk)). Die Einstellungen des Risikos sind die Windrose (der Zeitanteil, in dem der Wind aus jeder der 8 Richtungen weht), der Norden des 3D-Geländes, die Zelle des Gitters, das Individualrisiko der Öffentlichkeit (standardmäßig $10^{-5}$ nicht tolerierbar und $10^{-6}$ vernachlässigbar pro Jahr) und die F-N-Linien (standardmäßig $F = 10^{-3}/N^{2}$ und $F = 10^{-5}/N^{2}$). Die Standardwerte der Kriterien sind die der CETESB P4.261 \[12\], wie Sekundärquellen sie zitieren, daher sollten Sie sie anhand der Ausgabe prüfen, die für die Anlage gilt.
 
 
 
 <a id="fig:pha_3d_risk"></a>
 ![Die Konturen des Individualrisikos des Beispiels im 3D-Fenster.](images/screens_pha/pha_3d_risk.jpg)
 
-*Abbildung 10: Die Konturen des Individualrisikos des Beispiels im 3D-Fenster.*
+*Abbildung 12: Die Konturen des Individualrisikos des Beispiels im 3D-Fenster.*
 
 
 
@@ -316,7 +350,7 @@ Die Registerkarte **Lärm** (*Noise*) berechnet die Schallleistung der Regelvent
 <a id="fig:pha_noise"></a>
 ![Die Registerkarte Lärm (<em>Noise</em>) des Beispiels: die Quellen, die Tagesdosis der Gruppen und der Pegel an den Arbeitsplätzen.](images/screens_pha/pha_17_noise.png)
 
-*Abbildung 11: Die Registerkarte Lärm (<em>Noise</em>) des Beispiels: die Quellen, die Tagesdosis der Gruppen und der Pegel an den Arbeitsplätzen.*
+*Abbildung 13: Die Registerkarte Lärm (<em>Noise</em>) des Beispiels: die Quellen, die Tagesdosis der Gruppen und der Pegel an den Arbeitsplätzen.*
 
 
 
@@ -333,7 +367,7 @@ Die Registerkarte **Wärme** (*Heat*) findet die heißen Oberflächen des 3D-Anl
 <a id="fig:pha_heat"></a>
 ![Die Registerkarte Wärme (<em>Heat</em>) des Beispiels: die heiße Oberfläche, die heißeste Stunde jeder Gruppe und das Klima an den Arbeitsplätzen.](images/screens_pha/pha_19_heat.png)
 
-*Abbildung 12: Die Registerkarte Wärme (<em>Heat</em>) des Beispiels: die heiße Oberfläche, die heißeste Stunde jeder Gruppe und das Klima an den Arbeitsplätzen.*
+*Abbildung 14: Die Registerkarte Wärme (<em>Heat</em>) des Beispiels: die heiße Oberfläche, die heißeste Stunde jeder Gruppe und das Klima an den Arbeitsplätzen.*
 
 
 
@@ -360,7 +394,7 @@ Die Registerkarte **Risikoinventar** (*Risk inventory*) (**PGR-Inventar** (*PGR 
 <a id="fig:pha_pgr"></a>
 ![Das Risikoinventar des Beispiels mit seiner Matrix aus Wahrscheinlichkeit und Schweregrad.](images/screens_pha/pha_21_pgr.png)
 
-*Abbildung 13: Das Risikoinventar des Beispiels mit seiner Matrix aus Wahrscheinlichkeit und Schweregrad.*
+*Abbildung 15: Das Risikoinventar des Beispiels mit seiner Matrix aus Wahrscheinlichkeit und Schweregrad.*
 
 
 
@@ -373,18 +407,18 @@ Eine Risikokarte ist eine Zeichnung der Anlage mit einem Kreis an jedem Ort, an 
 <a id="fig:pha_riskmap"></a>
 ![Die Registerkarte Risikokarte (<em>Risk map</em>) des Beispiels: die 10 Risiken, die DWSIM an 6 Orten vorschlägt.](images/screens_pha/pha_22_risk_map.png)
 
-*Abbildung 14: Die Registerkarte Risikokarte (<em>Risk map</em>) des Beispiels: die 10 Risiken, die DWSIM an 6 Orten vorschlägt.*
+*Abbildung 16: Die Registerkarte Risikokarte (<em>Risk map</em>) des Beispiels: die 10 Risiken, die DWSIM an 6 Orten vorschlägt.*
 
 
 
-**Im Aufstellungsplan zeigen** (*Show on the plot plan*) zeichnet die Kreise unter jedem Ort, und **In 3D anzeigen** (*Show in 3D*) zeichnet für jedes Risiko einen Ring auf den Boden in der Farbe seiner Gruppe (Abbildung [15](#fig:pha_3d_riskmap)). **Plakat speichern...** (*Save the poster...*) schreibt die Karte auf A3-Seiten im Querformat, als PDF oder PNG, mit dem Plan und der Tabelle der Risiken (Abbildung [16](#fig:pha_poster)). **Dokumentformular...** (*Document form...*) neben **Nach Excel exportieren...** wählt das Formular der Arbeitsmappe und des Plakats, Petrobras N-381 oder ISO 7200, und füllt seine Felder aus (Abschnitt [Dokumentformulare](247-zeichnungen-mit-cadcraft.md#sec:document_forms)).
+**Im Aufstellungsplan zeigen** (*Show on the plot plan*) zeichnet die Kreise unter jedem Ort, und **In 3D anzeigen** (*Show in 3D*) zeichnet für jedes Risiko einen Ring auf den Boden in der Farbe seiner Gruppe (Abbildung [17](#fig:pha_3d_riskmap)). **Plakat speichern...** (*Save the poster...*) schreibt die Karte auf A3-Seiten im Querformat, als PDF oder PNG, mit dem Plan und der Tabelle der Risiken (Abbildung [18](#fig:pha_poster)). **Dokumentformular...** (*Document form...*) neben **Nach Excel exportieren...** wählt das Formular der Arbeitsmappe und des Plakats, Petrobras N-381 oder ISO 7200, und füllt seine Felder aus (Abschnitt [Dokumentformulare](247-zeichnungen-mit-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![Die Risikokarte des Beispiels im 3D-Fenster.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Abbildung 15: Die Risikokarte des Beispiels im 3D-Fenster.*
+*Abbildung 17: Die Risikokarte des Beispiels im 3D-Fenster.*
 
 
 
@@ -393,7 +427,7 @@ Eine Risikokarte ist eine Zeichnung der Anlage mit einem Kreis an jedem Ort, an 
 <a id="fig:pha_poster"></a>
 ![Das Plakat der Risikokarte des Beispiels auf einer A3-Seite.](images/screens_pha/pha_22b_poster.png)
 
-*Abbildung 16: Das Plakat der Risikokarte des Beispiels auf einer A3-Seite.*
+*Abbildung 18: Das Plakat der Risikokarte des Beispiels auf einer A3-Seite.*
 
 
 
@@ -418,7 +452,7 @@ Die Schaltflächen unter dem Feld senden eine Anfrage an den KI-Assistenten von 
 <a id="fig:pha_hints"></a>
 ![Der Hinweis zu Hypothese 3 des Beispiels: eine Zeile mit Schweregrad IV ohne eine Empfehlung, die das Inventar isoliert.](images/screens_pha/pha_14_hints.png)
 
-*Abbildung 17: Der Hinweis zu Hypothese 3 des Beispiels: eine Zeile mit Schweregrad IV ohne eine Empfehlung, die das Inventar isoliert.*
+*Abbildung 19: Der Hinweis zu Hypothese 3 des Beispiels: eine Zeile mit Schweregrad IV ohne eine Empfehlung, die das Inventar isoliert.*
 
 
 
@@ -450,31 +484,33 @@ Die Klassifizierung der explosionsgefährdeten Bereiche findet 35 Freisetzungsqu
 
 Beide Hydranten erreichen V-100 und V-200, aber der Lachenbrand von V-100 bringt 139.1 kW/m$^{2}$ auf V-100 und der Strahlbrand von V-200 bringt 149.5 kW/m$^{2}$ auf V-200, sodass beide Behälter eine feste Kühlung brauchen und DWSIM an jedem eine Sprühanlage vorschlägt. Der Auslegungsbrand ist der Feuerball des Bruchs des Gasraums von V-100, der 223 L/min Kühlung und 1900 L/min Schlauchstrahlen verlangt, oder 255 m$^{3}$ Wasser für die 120 Minuten des Brandes (Abbildung [6](#fig:pha_coverage)). Die Fluchtwege haben 5 Posten, 1 Sammelplatz und 24 Gefahrenzonen. Das Flash-Fire eines Bruchs von Leitung 8 deckt den einzigen Sammelplatz bei Wetter F ab, deshalb ist ein zweiter Sammelplatz auf der anderen Seite der Anlage die Empfehlung.
 
-Das Arbeitsblatt hat 28 Unfallhypothesen (Abbildung [8](#fig:pha_worksheet)): 7 sind tolerierbar und 21 sind mittel, und die Matrix enthält kein Risiko, das nicht tolerierbar ist. Für den Bruch des Gasraums von V-100 mit Häufigkeit A und Schweregrad IV empfiehlt DWSIM brennbare Gasdetektoren mit Alarm, ein fernbetätigtes Absperrventil zur Isolierung des Inventars von V-100, passiven Brandschutz und die Kühlung der benachbarten Anlagen, eine Überprüfung der Platzierung des Kontrollraums und eine quantitative Risikoanalyse des Risikos für die Öffentlichkeit jenseits der Standortgrenze. Die Prüfungen des Hinweisfelds stellen fest, dass das Anlagenbüro verlegt werden muss, dass das Flash-Fire von Leitung 8 den einzigen Sammelplatz abdeckt und dass vier Leitungen mit Schweregrad IV kein fernbetätigtes Absperrventil unter ihren Empfehlungen haben.
+Das Arbeitsblatt hat 28 Unfallhypothesen (Abbildung [10](#fig:pha_worksheet)): 7 sind tolerierbar und 21 sind mittel, und die Matrix enthält kein Risiko, das nicht tolerierbar ist. Für den Bruch des Gasraums von V-100 mit Häufigkeit A und Schweregrad IV empfiehlt DWSIM brennbare Gasdetektoren mit Alarm, ein fernbetätigtes Absperrventil zur Isolierung des Inventars von V-100, passiven Brandschutz und die Kühlung der benachbarten Anlagen, eine Überprüfung der Platzierung des Kontrollraums und eine quantitative Risikoanalyse des Risikos für die Öffentlichkeit jenseits der Standortgrenze. Die Prüfungen des Hinweisfelds stellen fest, dass das Anlagenbüro verlegt werden muss, dass das Flash-Fire von Leitung 8 den einzigen Sammelplatz abdeckt und dass vier Leitungen mit Schweregrad IV kein fernbetätigtes Absperrventil unter ihren Empfehlungen haben.
 
-Die Risikokonturen zählen 172 Szenarien mit einer Häufigkeit (Abbildung [9](#fig:pha_risk)). Das höchste Individualrisiko beträgt $1.7\times10^{-4}$ pro Jahr, an den Elementen, und am Zaun erreicht es $6.9\times10^{-6}$ pro Jahr, was im ALARP-Bereich des Kriteriums für die Öffentlichkeit liegt. Der Kontrollraum hat ein Ortsrisiko von $2.2\times10^{-5}$ und ein Personenrisiko von $5.1\times10^{-6}$ pro Jahr. Die F-N-Kurve reicht bis 6 Todesopfer, durch die Explosionen der Leitungsbrüche im Wetter F, und bleibt im ALARP-Bereich, und der potenzielle Verlust an Menschenleben beträgt $1.9\times10^{-4}$ pro Jahr.
+Die Risikokonturen zählen 172 Szenarien mit einer Häufigkeit (Abbildung [11](#fig:pha_risk)). Das höchste Individualrisiko beträgt $1.7\times10^{-4}$ pro Jahr, an den Elementen, und am Zaun erreicht es $6.9\times10^{-6}$ pro Jahr, was im ALARP-Bereich des Kriteriums für die Öffentlichkeit liegt. Der Kontrollraum hat ein Ortsrisiko von $2.2\times10^{-5}$ und ein Personenrisiko von $5.1\times10^{-6}$ pro Jahr. Die F-N-Kurve reicht bis 6 Todesopfer, durch die Explosionen der Leitungsbrüche im Wetter F, und bleibt im ALARP-Bereich, und der potenzielle Verlust an Menschenleben beträgt $1.9\times10^{-4}$ pro Jahr.
 
-Wenn DWSIM die Arbeitsplätze und Gruppen vorschlägt, fügt es 5 Punkte und die beiden Gruppen hinzu. Die fünf Regelventile sind die einzigen Lärmquellen: PV-200 ist die lauteste mit 89.7 dB(A) Schallleistung, und der höchste Pegel der Karte beträgt 80.1 dB(A) daneben (Abbildung [11](#fig:pha_noise)). Die 17 Emissionsstellen geben insgesamt 0.632 kg/h ab, und die Gruppen atmen 0.076 und 0.078 ppm n-Hexan ein, bei einem NIOSH REL von 50 ppm. V-100 ist die einzige heiße Oberfläche, mit 31.5 °C, und die heißeste Stunde beider Gruppen hat einen WBGT von 22.5 °C bei Grenzwerten von 30.8 und 30.0 °C (Abbildung [12](#fig:pha_heat)). Das einzige Handventil, FV-100, hat sein Handrad 2020 mm über dem Boden, was außer Reichweite ist, daher braucht es eine Plattform, ein Kettenrad oder eine Spindelverlängerung. Das Risikoinventar hat 17 Risiken, die alle niedrig sind außer den Handventilen der Anlagenfahrer vor Ort, die hoch sind (Abbildung [13](#fig:pha_pgr)). Die Risikokarte hat 10 Risiken an 6 Orten: 2 große, 5 mittlere und 3 kleine (Abbildung [14](#fig:pha_riskmap)).
+Wenn DWSIM die Arbeitsplätze und Gruppen vorschlägt, fügt es 5 Punkte und die beiden Gruppen hinzu. Die fünf Regelventile sind die einzigen Lärmquellen: PV-200 ist die lauteste mit 89.7 dB(A) Schallleistung, und der höchste Pegel der Karte beträgt 80.1 dB(A) daneben (Abbildung [13](#fig:pha_noise)). Die 17 Emissionsstellen geben insgesamt 0.632 kg/h ab, und die Gruppen atmen 0.076 und 0.078 ppm n-Hexan ein, bei einem NIOSH REL von 50 ppm. V-100 ist die einzige heiße Oberfläche, mit 31.5 °C, und die heißeste Stunde beider Gruppen hat einen WBGT von 22.5 °C bei Grenzwerten von 30.8 und 30.0 °C (Abbildung [14](#fig:pha_heat)). Das einzige Handventil, FV-100, hat sein Handrad 2020 mm über dem Boden, was außer Reichweite ist, daher braucht es eine Plattform, ein Kettenrad oder eine Spindelverlängerung. Das Risikoinventar hat 17 Risiken, die alle niedrig sind außer den Handventilen der Anlagenfahrer vor Ort, die hoch sind (Abbildung [15](#fig:pha_pgr)). Die Risikokarte hat 10 Risiken an 6 Orten: 2 große, 5 mittlere und 3 kleine (Abbildung [16](#fig:pha_riskmap)).
 
 #### Einschränkungen
 
-- Die Häufigkeiten sind die generischen des Purple Book. Die mittleren und großen Löcher eines Behälters haben dort keine Häufigkeit, daher werden sie nicht zu Zeilen des Arbeitsblatts.
+- Die Häufigkeiten sind die generischen aus dem Purple Book. Die mittleren und großen Lecks eines Behälters haben dort keine Häufigkeit, deshalb werden sie nicht zu Zeilen des Arbeitsblatts.
 
-- Die Auswirkungsmodelle sind Screening-Modelle über ebenem Gelände. Die Wolken folgen einer Gaußschen Fahne, und die Explosionen folgen der TNO-Multi-Energy-Methode mit einer einzigen Explosionsstärke für die ganze Anlage.
+- Die Wirkungsmodelle sind Screening-Modelle über ebenem Gelände. Die Wolken folgen einer Gauß-Fahne, und die Explosionen folgen der TNO-Multi-Energy-Methode mit einer Explosionsstärke für die ganze Anlage.
 
-- Die Positionen stammen aus dem 3D-Anlagenmodell und aus dem Gelände des 3D-Fensters. Ein Volumen oder eine Länge, die DWSIM aus dem Layout schätzt, trägt ein Sternchen.
+- Die Positionen stammen aus dem 3D-Anlagenmodell und vom Standort des 3D-Fensters. Ein Volumen oder eine Länge, die DWSIM aus dem Layout schätzt, trägt ein Sternchen.
 
-- Die Einstufung der explosionsgefährdeten Bereiche ist ein erster Vorschlag, und das Team prüft sie anhand der Norm, bevor sie in die Zeichnungen eingeht.
+- Die Einteilung der explosionsgefährdeten Bereiche ist ein erster Vorschlag, und das Team prüft sie an der Norm, bevor sie in die Zeichnungen übernommen wird.
 
-- DWSIM weiß nicht, wie stark eine Empfehlung die Häufigkeit oder den Schweregrad senkt, daher legt das Team die Kategorien nach den Empfehlungen fest.
+- DWSIM weiß nicht, wie stark eine Empfehlung die Häufigkeit oder die Schwere senkt, deshalb legt das Team die Kategorien nach den Empfehlungen fest.
 
-- Das Arbeitsblatt der PrHA lässt sich in eine Excel-Arbeitsmappe exportieren. Das Fenster Bericht hat Abschnitte für das quantitative Risiko, die Arbeitsschutzstudie und die Risikokarte, aber keinen für das Arbeitsblatt.
+- Das Arbeitsblatt der PrHA wird in eine Excel-Arbeitsmappe exportiert. Das Fenster „Bericht“ hat Abschnitte für das quantitative Risiko, die arbeitsmedizinische Studie und die Risikokarte, aber keinen für das Arbeitsblatt.
 
-- Das Individualrisiko wird für eine Person im Freien berechnet, die nicht flieht, mit den Screening-Modellen über ebenem Gelände, daher sind die Konturen eine erste Abschätzung für die Platzierung und die Flächennutzungsplanung.
+- Das individuelle Risiko wird für eine Person im Freien berechnet, die nicht flieht, mit den Screening-Modellen über ebenem Gelände; die Konturen sind daher eine erste Schätzung für die Standortwahl und die Flächennutzungsplanung.
 
-- Die beruflichen Expositionen sind Abschätzungen aus Modellen für eine Anlage im Normalbetrieb. Die Emissionsfaktoren beschreiben eine Anlage ohne Programm zur Leckerkennung und -reparatur, die Registerkarte Wärme verwendet einen einzigen Satz Wetterbedingungen, und das Drehmoment eines Ventils ist eine Screening-Abschätzung. Das Team prüft die hohen und kritischen Risiken mit Messungen, bevor es danach handelt.
+- Die arbeitsplatzbezogenen Expositionen sind Schätzungen aus Modellen für eine Anlage im Normalbetrieb. Die Emissionsfaktoren beschreiben eine Anlage ohne Leckerkennungs- und Reparaturprogramm, die Registerkarte für Hitze nimmt einen Satz Wetterbedingungen, und das Drehmoment eines Ventils ist eine Screening-Schätzung. Das Team prüft die hohen und kritischen Risiken mit Messungen, bevor es danach handelt.
 
-- Das Risikoinventar und die Risikokarte umfassen die Einwirkungen, die DWSIM in der Studie, im 3D-Anlagenmodell und im Gelände finden kann. Vibration, Strahlung, enge Räume, Hautkontakt und die Risiken der Aufgaben sind nicht darin enthalten, daher ergänzt das Team sie.
+- Das Risikoinventar und die Risikokarte decken die Agenzien ab, die DWSIM in der Studie, im 3D-Anlagenmodell und am Standort finden kann. Vibration, Strahlung, enge Räume, Hautkontakt und die Risiken der Tätigkeiten sind darin nicht enthalten, deshalb ergänzt das Team sie.
+
+- Die Brand- und Gaserfassung nimmt die Wolken der Screening-Modelle in der Freisetzungshöhe der Einstellungen, ohne Hindernisse oder Einschluss, und die Reichweite eines Flammenmelders aus der Quadratwurzel der Wärmefreisetzung. Ihre Ziele und Bemessungsbrände sind Standardwerte, die das Team festlegt.
 
 #### Literatur
 
@@ -545,4 +581,6 @@ ISO 13732-1:2006, Ergonomics of the thermal environment, Methods for the assessm
 ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessment of human responses to contact with surfaces, Part 3: Cold surfaces, International Organization for Standardization, Geneva, 2005.
 
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
+
+ISA-TR84.00.07-2018, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2018.
 
