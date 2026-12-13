@@ -73,6 +73,8 @@ namespace DWSIM.Extensions.SolidCraft
         [JsonProperty("valveIn")] public double ValveInches = 8;
         /// <summary>How far beyond its own length a tube bundle comes out, m.</summary>
         [JsonProperty("bundleExtraM")] public double BundleExtraM = 1;
+        /// <summary>The laydown areas the user placed, by id: x0, y0, x1, y1, mm.</summary>
+        [JsonProperty("laydowns")] public Dictionary<string, double[]> Laydowns = new Dictionary<string, double[]>();
 
         public EnvelopeSetting Of(string id, bool create)
         {
@@ -92,6 +94,7 @@ namespace DWSIM.Extensions.SolidCraft
             {
                 var s = JsonConvert.DeserializeObject<MaintenanceSettings>(value.ToString()) ?? new MaintenanceSettings();
                 if (s.Items == null) s.Items = new Dictionary<string, EnvelopeSetting>();
+                if (s.Laydowns == null) s.Laydowns = new Dictionary<string, double[]>();
                 if (!(s.DropM > 0)) s.DropM = 3;
                 if (!(s.DropHeightM > 0)) s.DropHeightM = 4;
                 if (!(s.ValveInches > 0)) s.ValveInches = 8;

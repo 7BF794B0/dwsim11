@@ -39,6 +39,33 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
         /// <summary>The envelopes of the plant, with the things that block each one.</summary>
         public List<MaintenanceEnvelope> Envelopes() => MaintenanceLayout.Find(SceneBuilder.Model(plant.Flowsheet), plant.Flowsheet);
 
+        /// <summary>The laydown areas: the user's, and the ones DWSIM proposes beside each group of equipment.</summary>
+        public List<Laydown> Laydowns()
+        {
+            var model = SceneBuilder.Model(plant.Flowsheet);
+            var grid = GroundGrid.Build(model, plant.Flowsheet);
+            return MaintenanceAccess.Laydowns(model, plant.Flowsheet, MaintenanceLayout.Find(model, plant.Flowsheet), grid, Settings());
+        }
+
+        /// <summary>Whether a vehicle reaches each drop zone, bundle and laydown area from a road of the site, and the length of the way.</summary>
+        public List<Reach> Access()
+        {
+            var model = SceneBuilder.Model(plant.Flowsheet);
+            var grid = GroundGrid.Build(model, plant.Flowsheet);
+            var env = MaintenanceLayout.Find(model, plant.Flowsheet);
+            return MaintenanceAccess.Check(grid, env, MaintenanceAccess.Laydowns(model, plant.Flowsheet, env, grid, Settings()));
+        }
+
+        /// <summary>Puts a laydown area (its id from <see cref="Laydowns"/>) at a box on the plan, m; null gives it back to DWSIM.</summary>
+        public Plant3DMaintenance PlaceLaydown(string id, double[] boxM)
+        {
+            var s = Settings();
+            if (boxM == null) s.Laydowns.Remove(id);
+            else s.Laydowns[id] = new[] { boxM[0] * 1000, boxM[1] * 1000, boxM[2] * 1000, boxM[3] * 1000 };
+            Save(s);
+            return this;
+        }
+
         /// <summary>The id of an envelope of an item (its tag or name) and kind ("bundle", "rotor", "drop", ...).</summary>
         public string IdOf(string tag, string kind) => "mnt-" + kind + "-" + plant.IdOf(tag);
 

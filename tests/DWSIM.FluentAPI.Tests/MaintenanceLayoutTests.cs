@@ -87,5 +87,44 @@ namespace DWSIM.FluentAPI.Tests
             bundle = plant.Maintenance.Envelopes().First(e => e.Tag == "E-1" && e.Kind == "bundle");
             Assert.That(bundle.Box[4] - bundle.Box[1], Is.GreaterThan(bundle.Box[3] - bundle.Box[0]), "now along Y");
         }
+
+        [Test]
+        public void LaydownAreasAndTheWayInFromTheRoad()
+        {
+            var fs = Plant();
+            var plant = Plant3D.Of(fs.Inner);
+            plant.Place("P-1", 0, 0);
+            plant.Place("E-1", 40, 0);
+            plant.Place("V-1", 80, 0);
+            var laydowns = plant.Maintenance.Laydowns();
+            Assert.That(laydowns.Count, Is.EqualTo(3), "a laydown area for each group of equipment");
+            Assert.That(laydowns.All(l => l.Box[2] - l.Box[0] >= 5999 && l.Box[3] - l.Box[1] >= 5999), Is.True);
+            var hxLay = laydowns.First(l => l.Items.Contains("E-1"));
+            var bundle = plant.Maintenance.Envelopes().First(e => e.Kind == "bundle");
+            Assert.That(Math.Max(hxLay.Box[2] - hxLay.Box[0], hxLay.Box[3] - hxLay.Box[1]), Is.GreaterThanOrEqualTo(Math.Max(bundle.Box[3] - bundle.Box[0], bundle.Box[4] - bundle.Box[1]) + 1999), "long enough for the bundle");
+
+            // without roads the edge of the plant is the way in
+            Assert.That(plant.Maintenance.Access().All(r => r.Reachable), Is.True);
+
+            // a fence round the pump and a road outside it: the pump's drop zone can't be reached
+            plant.Site.AddLine("fence", -12, -12, 12, -12, 12, 12, -12, 12, -12, -12);
+            plant.Site.AddLine("road", -60, -30, 120, -30);
+            var access = plant.Maintenance.Access();
+            var drop = access.First(r => r.Tag == "P-1" && r.Kind == "drop");
+            Assert.That(drop.Reachable, Is.False, "fenced in");
+            Assert.That(access.First(r => r.Tag.Contains("E-1") && r.Kind == "laydown").Reachable, Is.True);
+            Assert.That(access.First(r => r.Tag.Contains("E-1") && r.Kind == "laydown").PathM, Is.GreaterThan(0));
+
+            // a road through the fence is the gate
+            plant.Site.AddLine("road", 0, -30, 0, -8);
+            drop = plant.Maintenance.Access().First(r => r.Tag == "P-1" && r.Kind == "drop");
+            Assert.That(drop.Reachable, Is.True, "in through the gate");
+
+            // the user's laydown area
+            plant.Maintenance.PlaceLaydown(hxLay.Id, new[] { 40.0, 20, 50, 30 });
+            var moved = plant.Maintenance.Laydowns().First(l => l.Id == hxLay.Id);
+            Assert.That(moved.User, Is.True);
+            Assert.That(moved.Box[0], Is.EqualTo(40000));
+        }
     }
 }
