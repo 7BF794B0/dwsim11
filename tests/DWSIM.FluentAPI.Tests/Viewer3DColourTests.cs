@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using DWSIM.Automation.FluentAPI;
 using DWSIM.Automation.FluentAPI.Builders;
@@ -137,6 +137,50 @@ namespace DWSIM.FluentAPI.Tests
                 Assert.That((string)u["unit"], Is.EqualTo(pair.Item2));
                 var shown = (double)u["a"] * pair.Item3 + (double)u["b"];
                 Assert.That(shown, Is.EqualTo(SharedClasses.SystemsOfUnits.Converter.ConvertFromSI(pair.Item2, pair.Item3)).Within(1e-6), pair.Item1);
+            }
+        }
+
+        /// <summary>
+        /// A plant whose lines span temperatures, pressures, phases and flows: the scene of the window's self-test
+        /// "colourby" (written to COLOUR_SCENE_OUT when it is set), with the fraction of ethanol on the lines.
+        /// </summary>
+        [Test]
+        public void ThePlantOfTheWindowSelfTestSpansTheScale()
+        {
+            var fs = Flowsheet.Create("colour plant").WithCompounds("Water", "Ethanol").WithPropertyPackage(PropertyPackages.NRTL);
+            var feed = fs.AddMaterialStream("1").At(300.Kelvin(), 150000.0.Pascal()).WithMassFlow(2.KgPerSecond());
+            feed.WithComposition(c => { c.Mole("Water", 0.7); c.Mole("Ethanol", 0.3); });
+            var s2 = fs.AddMaterialStream("2");
+            var s3 = fs.AddMaterialStream("3");
+            var s4 = fs.AddMaterialStream("4");
+            var vap = fs.AddMaterialStream("5");
+            var liq = fs.AddMaterialStream("6");
+            var cold = fs.AddMaterialStream("7");
+            fs.AddPump("P-1").WithOutletPressure(600000.0.Pascal()).ConnectFeed(feed, 0).ConnectProduct(s2, 0);
+            fs.AddHeater("E-1").WithOutletTemperature(395.Kelvin()).ConnectFeed(s2, 0).ConnectProduct(s3, 0);
+            fs.AddValve("FV-1").WithOutletPressure(120000.0.Pascal()).ConnectFeed(s3, 0).ConnectProduct(s4, 0);
+            fs.AddSeparator("V-1").ConnectFeed(s4, 0).ConnectProduct(vap, 0).ConnectProduct(liq, 1);
+            fs.AddCooler("E-2").WithOutletTemperature(290.Kelvin()).ConnectFeed(vap, 0).ConnectProduct(cold, 0);
+            fs.AutoLayout();
+            fs.Solve();
+
+            var link = new FlowsheetLink(fs.Inner);
+            link.Handle(Command(SceneProtocol.ColourEdit, new { op = "variable", value = "fraction" }));
+            link.Handle(Command(SceneProtocol.ColourEdit, new { op = "compound", value = "Ethanol" }));
+            link.Sync();
+            var scene = link.Scene;
+            var nums = scene["lines"].OfType<JObject>().Where(l => l["num"] != null && l["num"].Type == JTokenType.Object).Select(l => (JObject)l["num"]).ToList();
+            Assert.That(nums.Count, Is.GreaterThanOrEqualTo(7), "every stream is a line with its numbers");
+            Assert.That(nums.Max(n => (double)n["t"]) - nums.Min(n => (double)n["t"]), Is.GreaterThan(80), "a span of temperatures");
+            Assert.That(nums.Max(n => (double)n["vf"]), Is.GreaterThan(0.99), "a vapour line");
+            Assert.That(nums.Where(n => n["x"] != null).Select(n => (double)n["x"]).Distinct().Count(), Is.GreaterThan(1), "the vapour is richer in ethanol");
+
+            var dump = Environment.GetEnvironmentVariable("COLOUR_SCENE_OUT");
+            if (!string.IsNullOrEmpty(dump))
+            {
+                var full = SceneProtocol.Message(SceneProtocol.SceneFull);
+                full["scene"] = scene;
+                System.IO.File.WriteAllText(dump, full.ToString());
             }
         }
 
