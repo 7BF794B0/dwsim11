@@ -5181,6 +5181,23 @@ func _run_firegas() -> void:
 		await get_tree().process_frame
 		res["sent"] = hz.last_move
 		res["drag_ended"] = hz._drag_id == ""
+	# a detector placed with a click: the first add button of the legend, then a click on the ground
+	if hz.legend_panel != null:
+		var row = hz.legend_panel.find_child("hazard_add", true, false)
+		res["add_kinds"] = row.get_child_count() if row != null else 0
+		if row != null and row.get_child_count() > 0:
+			(row.get_child(0) as Button).button_pressed = true
+			await get_tree().process_frame
+			res["adding"] = hz.adding
+			await _grab("firegas_4_adding")
+			var spot: Vector2 = get_viewport().get_visible_rect().size / 2.0
+			_mouse_move(spot, 0)
+			_mouse_button(spot, true)
+			await get_tree().process_frame
+			_mouse_button(spot, false)
+			await get_tree().process_frame
+			res["added"] = hz.last_add
+			res["adding_after"] = hz.adding
 	_save_json("selftest_firegas.json", res)
 	get_tree().quit()
 

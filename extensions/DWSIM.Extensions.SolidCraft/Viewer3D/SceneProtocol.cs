@@ -230,7 +230,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// color, size}; detector {id, type: "gas" | "toxic" | "path" | "flame", at, r (the sphere of the cloud it
         /// sees), end (an open path), az, el, cone (degrees), range (m), color, text, movable} (a fixed detector of a
         /// fire and gas study; when movable, the user drags it in edit mode and the window sends "hazard.move"). A
-        /// "legend" {title, items: [{color, text}]} draws the colours in a corner.
+        /// "legend" {title, items: [{color, text}], add: {title, hint, kinds: [{key, text}]}} draws the colours in a
+        /// corner and, with "add", a button for each kind the user can place with a click on the ground ("hazard.add").
         /// </summary>
         public const string Hazard = "hazard";
 
@@ -240,6 +241,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// (<see cref="FlowsheetLink.HazardMoved"/>), which keeps the new place and sends the effect again.
         /// </summary>
         public const string HazardMove = "hazard.move";
+
+        /// <summary>
+        /// {kind, at: [x, y, z]} (window to DWSIM): the user placed a new item of a kind that the legend of the hazard
+        /// message offers (a detector of a fire and gas study), mm in the plant's frame. DWSIM hands it to whoever drew
+        /// the message (<see cref="FlowsheetLink.HazardAdded"/>), which adds the item and sends the message again.
+        /// </summary>
+        public const string HazardAdd = "hazard.add";
 
         /// <summary>{text, level}: a safety warning for the field operator (DWSIM to the window).</summary>
         public const string FieldSafety = "field.safety";

@@ -2589,6 +2589,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             {
                 case SceneProtocol.Place: return Place(m);
                 case SceneProtocol.HazardMove: return MoveHazard(m);
+                case SceneProtocol.HazardAdd: return AddHazard(m);
                 case SceneProtocol.LayoutReset: return ResetLayout(m);
                 case SceneProtocol.Size: return Size(m);
                 case SceneProtocol.Undo: return Undo(true);
@@ -3893,6 +3894,25 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// The study or the tool that drew the item keeps the place (with its undo) and sends the effect again.
         /// </summary>
         public static event Action<IFlowsheet, string, double, double> HazardMoved;
+
+        /// <summary>
+        /// Raised on the UI thread when the user places a new item of the hazard message in the window: the flowsheet,
+        /// the kind the legend offered and the place, m in the plant's frame (X east, Y north).
+        /// </summary>
+        public static event Action<IFlowsheet, string, double, double> HazardAdded;
+
+        JObject AddHazard(JObject m)
+        {
+            var kind = (string)m["kind"];
+            var at = m["at"] as JArray;
+            double x, y;
+            if (string.IsNullOrEmpty(kind) || at == null || at.Count < 2 || !Finite(at[0], out x) || !Finite(at[1], out y))
+                return Error(L10n.T("a hazard.add needs a kind and a place"), SceneProtocol.HazardAdd);
+            var handlers = HazardAdded;
+            if (handlers == null) return Error(L10n.T("nothing in DWSIM adds '{0}'", kind), SceneProtocol.HazardAdd);
+            handlers(fs, kind, x / 1000.0, y / 1000.0);
+            return null;
+        }
 
         JObject MoveHazard(JObject m)
         {

@@ -3447,6 +3447,15 @@ msgid "the DWSIM Assistant didn't give its address"
 msgstr "der DWSIM-Assistent hat seine Adresse nicht angegeben"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "a hazard.add needs a kind and a place"
+msgstr "ein hazard.add braucht eine Art und einen Ort"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "nothing in DWSIM adds '{0}'"
+msgstr "nichts in DWSIM fügt '{0}' hinzu"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "a hazard.move needs an id and a place"
 msgstr "ein hazard.move braucht eine ID und eine Position"
 
