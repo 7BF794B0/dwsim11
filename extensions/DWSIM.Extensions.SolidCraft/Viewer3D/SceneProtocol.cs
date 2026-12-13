@@ -391,6 +391,18 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         /// <summary>{op, ...}: the user changed the drainage in the window (see <see cref="DrainageSettings.Apply"/>).</summary>
         public const string DrainageEdit = "drainage.edit";
+
+        /// <summary>
+        /// (): the window asks for the colour mode (see <see cref="ColourSettings"/>); the answer is "colour.info"
+        /// {settings: {variable, compound, basis, min, max, log}, compounds: [names], units: {variable: {unit, a, b}}}, where the
+        /// value shown in the flowsheet's units is a · SI + b. Lines carry their values as "num" {t (K), p (Pa), m (kg/s), vf, v (m/s),
+        /// rho (kg/m³), x (the fraction of the mode's compound)} and items as "num" {t, p}, in the scene and in "values".
+        /// </summary>
+        public const string ColourBasis = "colour.basis";
+        public const string ColourInfo = "colour.info";
+
+        /// <summary>{op, ...}: the user changed the colour mode in the window (see <see cref="ColourSettings.Apply"/>); the answer is "colour.info".</summary>
+        public const string ColourEdit = "colour.edit";
         /// <summary>{op: "rename" | "role" | "model" | "cloth" (id, value) | "add" (name, role?, model?, cloth?) | "remove" (id)}: the user changed the crew in the window (see <see cref="CrewSettings"/>).</summary>
         public const string CrewEdit = "crew.edit";
         /// <summary>{id, member, units: [ids]}: DWSIM asks the window to send a member of the crew on an inspection of the units (all of them when the list is empty).</summary>
