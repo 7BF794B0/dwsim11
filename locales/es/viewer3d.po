@@ -1400,6 +1400,10 @@ msgstr "Valores en la planta"
 msgid "Colour the plant by a process variable"
 msgstr "Colorear la planta por una variable de proceso"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Spacing check between the equipment"
+msgstr "Verificación de distancias entre los equipos"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "Indicadores en vivo y etiquetas del gemelo"
@@ -3534,7 +3538,7 @@ msgstr "El campo todavía no ha llamado."
 msgid "Message to the field"
 msgstr "Mensaje al campo"
 
-#: scripts/room_screens.gd
+#: scripts/room_screens.gd scripts/spacing.gd
 msgid "Set"
 msgstr "Aplicar"
 
@@ -3828,6 +3832,58 @@ msgstr "COMEDOR"
 #: scripts/site_objects.gd
 msgid "GATE"
 msgstr "PORTERÍA"
+
+#: scripts/spacing.gd
+msgid "%s m of %s m"
+msgstr "%s m de %s m"
+
+#: scripts/spacing.gd
+msgid "Spacing: %d pairs too close"
+msgstr "Distancias: %d pares demasiado cerca"
+
+#: scripts/spacing.gd
+msgid "Spacing: every pair keeps its distance"
+msgstr "Distancias: todos los pares mantienen su distancia"
+
+#: scripts/spacing.gd
+msgid "%s and %s: %s m of %s m"
+msgstr "%s y %s: %s m de %s m"
+
+#: scripts/spacing.gd
+msgid "DWSIM's class"
+msgstr "Clase de DWSIM"
+
+#: scripts/spacing.gd
+msgid "Left out of the check"
+msgstr "Fuera de la verificación"
+
+#: scripts/spacing.gd
+msgid "The spacing table changes in DWSIM's own 3D window."
+msgstr "La tabla de distancias se cambia en la ventana 3D del propio DWSIM."
+
+#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Verificación"
+
+#: scripts/spacing.gd
+msgid "Turns the spacing check of the plant on or off."
+msgstr "Activa o desactiva la verificación de distancias de la planta."
+
+#: scripts/spacing.gd
+msgid "Minimum distance, m"
+msgstr "Distancia mínima, m"
+
+#: scripts/spacing.gd
+msgid "Default"
+msgstr "Predeterminado"
+
+#: scripts/spacing.gd
+msgid "Gives the pair back DWSIM's typical distance."
+msgstr "Devuelve al par la distancia típica de DWSIM."
+
+#: scripts/spacing.gd
+msgid "Class of the selection"
+msgstr "Clase de la selección"
 
 #: scripts/twin3d.gd
 msgid "Digital twin following %s"
@@ -4776,10 +4832,6 @@ msgstr "Codos"
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Pressure drop (bar)"
 msgstr "Caída de presión (bar)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Verificación"
 
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Service"

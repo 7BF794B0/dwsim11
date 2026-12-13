@@ -2686,6 +2686,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case SceneProtocol.ReliefNetwork: return ReliefNetworkBuild();
                 case SceneProtocol.DrainageBasis: return DrainageInfo();
                 case SceneProtocol.DrainageEdit: return DrainageEdit(m);
+                case SceneProtocol.SpacingEdit: return SpacingEdit(m);
                 case SceneProtocol.ColourBasis: return ColourInfo();
                 case SceneProtocol.ColourEdit: return ColourEdit(m);
                 case SceneProtocol.CrewEdit: return CrewEdit(m);
@@ -2871,6 +2872,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             public string Access;
             public string Relief;
             public string Drainage;
+            public string Spacing;
             public string Crew;
             public System.Xml.Linq.XDocument Flowsheet;
         }
@@ -2886,7 +2888,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         Step Capture(bool flowsheet)
         {
-            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs), Drainage = DrainageSettings.Text(fs), Crew = CrewSettings.Text(fs) };
+            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs), Drainage = DrainageSettings.Text(fs), Spacing = SpacingTable.Text(fs), Crew = CrewSettings.Text(fs) };
             if (flowsheet)
                 try { step.Flowsheet = fs.GetSnapshot(SnapshotType.ObjectAddedOrRemoved); }
                 catch (Exception) { step.Flowsheet = null; }
@@ -2920,6 +2922,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             AccessLayout.SetText(fs, step.Access);
             ReliefSettings.SetText(fs, step.Relief);
             DrainageSettings.SetText(fs, step.Drainage);
+            SpacingTable.SetText(fs, step.Spacing);
             CrewSettings.SetText(fs, step.Crew);
             return null;
         }
@@ -3381,6 +3384,51 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             if (wrong != null) return Error(wrong, SceneProtocol.ReliefEdit);
             Remember();
             ReliefSettings.Save(fs, s);
+            return SceneProtocol.Message(SceneProtocol.Ack);
+        }
+
+        /// <summary>
+        /// The user changed the spacing check in the window: {op: "distance", a, b, m (null for DWSIM's default)},
+        /// {op: "class", id, value (a class, "" to leave the item out, null for DWSIM's class)}, {op: "on", value}, or
+        /// {op: "csv", text} (a table to import). The scene comes back with the new check.
+        /// </summary>
+        JObject SpacingEdit(JObject m)
+        {
+            var t = SpacingTable.Load(fs);
+            var op = (string)m["op"] ?? "";
+            try
+            {
+                switch (op)
+                {
+                    case "distance":
+                        var v = m["m"];
+                        t.Set((string)m["a"], (string)m["b"], v == null || v.Type == JTokenType.Null ? (double?)null : (double)v);
+                        break;
+                    case "class":
+                        var id = (string)m["id"];
+                        var cls = m["value"]?.Type == JTokenType.Null ? null : (string)m["value"];
+                        if (string.IsNullOrEmpty(id)) return Error(L10n.T("The change of a class needs the id of the item."), SceneProtocol.SpacingEdit);
+                        if (cls == null) t.ItemClasses.Remove(id);
+                        else
+                        {
+                            if (cls != "" && !SpacingTable.Classes.Contains(cls)) return Error(L10n.T("The spacing table doesn't have the class {0}.", cls), SceneProtocol.SpacingEdit);
+                            t.ItemClasses[id] = cls;
+                        }
+                        break;
+                    case "on":
+                        t.On = (bool?)m["value"] ?? true;
+                        break;
+                    case "csv":
+                        var wrong = t.ImportCsv((string)m["text"]);
+                        if (wrong != null) return Error(wrong, SceneProtocol.SpacingEdit);
+                        break;
+                    default:
+                        return Error(L10n.T("The spacing check doesn't have a change called {0}.", op), SceneProtocol.SpacingEdit);
+                }
+            }
+            catch (ArgumentException ex) { return Error(ex.Message, SceneProtocol.SpacingEdit); }
+            Remember();
+            SpacingTable.Save(fs, t);
             return SceneProtocol.Message(SceneProtocol.Ack);
         }
 

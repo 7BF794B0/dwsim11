@@ -1326,7 +1326,7 @@ msgstr "Straße"
 msgid "Fence"
 msgstr "Zaun"
 
-#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
 msgid "The spacing table doesn't have the class {0}."
 msgstr "Die Abstandstabelle hat die Klasse {0} nicht."
@@ -1338,6 +1338,11 @@ msgstr "Ein Abstand braucht eine Zahl von 0 bis 1000 m."
 #: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
 msgid "The table needs a header with the classes and a row for each class."
 msgstr "Die Tabelle braucht eine Kopfzeile mit den Klassen und eine Zeile für jede Klasse."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#, csharp-format
+msgid "{0} ({1}) stands {2} m from {3} ({4}); the spacing table asks for {5} m."
+msgstr "{0} ({1}) steht {2} m von {3} ({4}) entfernt; die Abstandstabelle verlangt {5} m."
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
@@ -3337,6 +3342,15 @@ msgstr "das Rechteck muss aus vier Zahlen bestehen: x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "es gibt kein Geländeobjekt „{0}“"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "The change of a class needs the id of the item."
+msgstr "Die Änderung einer Klasse braucht die ID des Objekts."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The spacing check doesn't have a change called {0}."
+msgstr "Die Abstandsprüfung hat keine Änderung namens {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format

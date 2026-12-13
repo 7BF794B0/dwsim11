@@ -1400,6 +1400,10 @@ msgstr "Значения на установке"
 msgid "Colour the plant by a process variable"
 msgstr "Окрасить установку по технологическому параметру"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Spacing check between the equipment"
+msgstr "Проверка расстояний между оборудованием"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "Живые индикаторы и метки двойника"
@@ -3534,7 +3538,7 @@ msgstr "Поле ещё не выходило на связь."
 msgid "Message to the field"
 msgstr "Сообщение в поле"
 
-#: scripts/room_screens.gd
+#: scripts/room_screens.gd scripts/spacing.gd
 msgid "Set"
 msgstr "Задать"
 
@@ -3828,6 +3832,58 @@ msgstr "СТОЛОВАЯ"
 #: scripts/site_objects.gd
 msgid "GATE"
 msgstr "ПРОХОДНАЯ"
+
+#: scripts/spacing.gd
+msgid "%s m of %s m"
+msgstr "%s м из %s м"
+
+#: scripts/spacing.gd
+msgid "Spacing: %d pairs too close"
+msgstr "Расстояния: пар слишком близко: %d"
+
+#: scripts/spacing.gd
+msgid "Spacing: every pair keeps its distance"
+msgstr "Расстояния: все пары соблюдают расстояние"
+
+#: scripts/spacing.gd
+msgid "%s and %s: %s m of %s m"
+msgstr "%s и %s: %s м из %s м"
+
+#: scripts/spacing.gd
+msgid "DWSIM's class"
+msgstr "Класс DWSIM"
+
+#: scripts/spacing.gd
+msgid "Left out of the check"
+msgstr "Исключён из проверки"
+
+#: scripts/spacing.gd
+msgid "The spacing table changes in DWSIM's own 3D window."
+msgstr "Таблица расстояний меняется в собственном 3D-окне DWSIM."
+
+#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Проверка"
+
+#: scripts/spacing.gd
+msgid "Turns the spacing check of the plant on or off."
+msgstr "Включает или выключает проверку расстояний на установке."
+
+#: scripts/spacing.gd
+msgid "Minimum distance, m"
+msgstr "Минимальное расстояние, м"
+
+#: scripts/spacing.gd
+msgid "Default"
+msgstr "По умолчанию"
+
+#: scripts/spacing.gd
+msgid "Gives the pair back DWSIM's typical distance."
+msgstr "Возвращает паре типичное расстояние DWSIM."
+
+#: scripts/spacing.gd
+msgid "Class of the selection"
+msgstr "Класс выделенного"
 
 #: scripts/twin3d.gd
 msgid "Digital twin following %s"
@@ -4776,10 +4832,6 @@ msgstr "Отводы"
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Pressure drop (bar)"
 msgstr "Перепад давления (bar)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Проверка"
 
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Service"

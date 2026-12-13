@@ -1324,7 +1324,7 @@ msgstr ""
 msgid "Fence"
 msgstr ""
 
-#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
 msgid "The spacing table doesn't have the class {0}."
 msgstr ""
@@ -1335,6 +1335,11 @@ msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
 msgid "The table needs a header with the classes and a row for each class."
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#, csharp-format
+msgid "{0} ({1}) stands {2} m from {3} ({4}); the spacing table asks for {5} m."
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
@@ -3332,6 +3337,15 @@ msgstr ""
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
 msgid "there is no object of the site '{0}'"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "The change of a class needs the id of the item."
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The spacing check doesn't have a change called {0}."
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs

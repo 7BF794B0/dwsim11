@@ -1323,7 +1323,7 @@ msgstr "道路"
 msgid "Fence"
 msgstr "圍欄"
 
-#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
 msgid "The spacing table doesn't have the class {0}."
 msgstr "間距表中沒有類別 {0}。"
@@ -1335,6 +1335,11 @@ msgstr "距離需要 0 到 1000 m 之間的數字。"
 #: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
 msgid "The table needs a header with the classes and a row for each class."
 msgstr "表格需要一個包含各類別的標題行，併為每個類別提供一行。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#, csharp-format
+msgid "{0} ({1}) stands {2} m from {3} ({4}); the spacing table asks for {5} m."
+msgstr "{0}（{1}）與 {3}（{4}）相距 {2} m；間距表要求 {5} m。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
@@ -3334,6 +3339,15 @@ msgstr "矩形必須是四個數字：x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "不存在場地物件「{0}」"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "The change of a class needs the id of the item."
+msgstr "更改類別需要項目的 id。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The spacing check doesn't have a change called {0}."
+msgstr "間距檢查沒有名為 {0} 的更改。"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format

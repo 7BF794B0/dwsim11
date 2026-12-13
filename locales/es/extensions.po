@@ -1326,7 +1326,7 @@ msgstr "Vía"
 msgid "Fence"
 msgstr "Cerca"
 
-#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format
 msgid "The spacing table doesn't have the class {0}."
 msgstr "La tabla de distancias no tiene la clase {0}."
@@ -1338,6 +1338,11 @@ msgstr "Una distancia necesita un número de 0 a 1000 m."
 #: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
 msgid "The table needs a header with the classes and a row for each class."
 msgstr "La tabla necesita un encabezado con las clases y una fila para cada clase."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#, csharp-format
+msgid "{0} ({1}) stands {2} m from {3} ({4}); the spacing table asks for {5} m."
+msgstr "{0} ({1}) está a {2} m de {3} ({4}); la tabla de distancias pide {5} m."
 
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
@@ -3337,6 +3342,15 @@ msgstr "el rectángulo debe tener cuatro números: x0, y0, x1, y1"
 #, csharp-format
 msgid "there is no object of the site '{0}'"
 msgstr "no existe el objeto del sitio '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "The change of a class needs the id of the item."
+msgstr "El cambio de clase necesita el id del elemento."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The spacing check doesn't have a change called {0}."
+msgstr "La verificación de distancias no tiene un cambio llamado {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 #, csharp-format

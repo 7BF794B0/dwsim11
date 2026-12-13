@@ -1400,6 +1400,10 @@ msgstr "工厂中的数值"
 msgid "Colour the plant by a process variable"
 msgstr "按工艺变量为装置着色"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Spacing check between the equipment"
+msgstr "设备间距检查"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "实时仪表和孪生标签"
@@ -3534,7 +3538,7 @@ msgstr "现场还没有呼叫。"
 msgid "Message to the field"
 msgstr "发给现场的消息"
 
-#: scripts/room_screens.gd
+#: scripts/room_screens.gd scripts/spacing.gd
 msgid "Set"
 msgstr "设定"
 
@@ -3828,6 +3832,58 @@ msgstr "食堂"
 #: scripts/site_objects.gd
 msgid "GATE"
 msgstr "门卫室"
+
+#: scripts/spacing.gd
+msgid "%s m of %s m"
+msgstr "%s m / %s m"
+
+#: scripts/spacing.gd
+msgid "Spacing: %d pairs too close"
+msgstr "间距：%d 对过近"
+
+#: scripts/spacing.gd
+msgid "Spacing: every pair keeps its distance"
+msgstr "间距：所有组合均保持距离"
+
+#: scripts/spacing.gd
+msgid "%s and %s: %s m of %s m"
+msgstr "%s 与 %s：%s m / %s m"
+
+#: scripts/spacing.gd
+msgid "DWSIM's class"
+msgstr "DWSIM 的类别"
+
+#: scripts/spacing.gd
+msgid "Left out of the check"
+msgstr "不参与检查"
+
+#: scripts/spacing.gd
+msgid "The spacing table changes in DWSIM's own 3D window."
+msgstr "间距表在 DWSIM 自身的 3D 窗口中修改。"
+
+#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "检查"
+
+#: scripts/spacing.gd
+msgid "Turns the spacing check of the plant on or off."
+msgstr "打开或关闭装置的间距检查。"
+
+#: scripts/spacing.gd
+msgid "Minimum distance, m"
+msgstr "最小距离，m"
+
+#: scripts/spacing.gd
+msgid "Default"
+msgstr "默认"
+
+#: scripts/spacing.gd
+msgid "Gives the pair back DWSIM's typical distance."
+msgstr "将该组合恢复为 DWSIM 的典型距离。"
+
+#: scripts/spacing.gd
+msgid "Class of the selection"
+msgstr "所选项目的类别"
 
 #: scripts/twin3d.gd
 msgid "Digital twin following %s"
@@ -4776,10 +4832,6 @@ msgstr "弯头"
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Pressure drop (bar)"
 msgstr "压降（bar）"
-
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "检查"
 
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Service"

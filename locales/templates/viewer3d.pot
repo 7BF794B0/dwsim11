@@ -1399,6 +1399,10 @@ msgstr ""
 msgid "Colour the plant by a process variable"
 msgstr ""
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Spacing check between the equipment"
+msgstr ""
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr ""
@@ -3531,7 +3535,7 @@ msgstr ""
 msgid "Message to the field"
 msgstr ""
 
-#: scripts/room_screens.gd
+#: scripts/room_screens.gd scripts/spacing.gd
 msgid "Set"
 msgstr ""
 
@@ -3822,6 +3826,58 @@ msgstr ""
 
 #: scripts/site_objects.gd
 msgid "GATE"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "%s m of %s m"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "Spacing: %d pairs too close"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "Spacing: every pair keeps its distance"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "%s and %s: %s m of %s m"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "DWSIM's class"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "Left out of the check"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "The spacing table changes in DWSIM's own 3D window."
+msgstr ""
+
+#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "Turns the spacing check of the plant on or off."
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "Minimum distance, m"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "Default"
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "Gives the pair back DWSIM's typical distance."
+msgstr ""
+
+#: scripts/spacing.gd
+msgid "Class of the selection"
 msgstr ""
 
 #: scripts/twin3d.gd
@@ -4770,10 +4826,6 @@ msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Pressure drop (bar)"
-msgstr ""
-
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs

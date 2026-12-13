@@ -572,6 +572,20 @@ each line (Values); the window reports the variable in "ui.state" ("colour"), wh
 the scale, the typed range, the logarithmic scale, the fraction of a compound, the mode turned off and the
 centres of each row of the panel at 100 % and 200 %.
 
+## Spacing check
+
+X (or "Spacing check between the equipment" in the Layers menu) shows the pairs closer than the spacing table allows
+(spacing.gd): a red line on the ground between the closest points of the two outlines, with the distance there is and
+the one the table asks for, and a panel at the bottom left with a row for each pair (a click frames it), the distance
+of a pair of classes and the class of the selected item. The table is SpacingTable in SolidCraft (key
+Plant3DSpacing): 16 classes of equipment and of the site, typical minimum distances of public practice as defaults,
+the user's distances and classes, CSV import and export. The scene carries "spacing" (the classes, the distances of
+the classes there are, the violations); while the user drags equipment in edit mode, the window measures the dragged
+items against their neighbours on each frame and draws those pairs in amber, and DWSIM's check is the reference once
+they land. The panel's edits go as "spacing.edit" and are a step of the undo. The check also joins the Flowsheet
+Check (code SPACING_TOO_CLOSE) when the plant was arranged in the 3D window. `--selftest-item=spacing`, with the scene
+SpacingCheckTests writes to SPACING_SCENE_OUT, checks the pairs, a drag and the centres of the panel rows.
+
 ## Flyby videos
 
 B plays a flyby in the window (B or Esc stops it): a perspective camera opens on the whole plant,

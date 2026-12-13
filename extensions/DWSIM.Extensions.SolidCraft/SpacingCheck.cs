@@ -419,6 +419,42 @@ namespace DWSIM.Extensions.SolidCraft
             return result.OrderBy(v => v.Actual / v.Required).ToList();
         }
 
+        static bool _registered;
+
+        /// <summary>The code of the Flowsheet Check finding (FlowsheetCodes.SpacingTooClose).</summary>
+        public const string Code = "SPACING_TOO_CLOSE";
+
+        /// <summary>Adds the spacing check to the Flowsheet Check (once), found by name so that this assembly doesn't depend on it.</summary>
+        public static void Register()
+        {
+            if (_registered) return;
+            _registered = true;
+            try
+            {
+                var t = Type.GetType("DWSIM.Automation.FluentAPI.Diagnostics.FlowsheetDiagnostics, DWSIM.SharedClassesCSharp");
+                var list = t?.GetField("ExtraChecks")?.GetValue(null) as System.Collections.IList;
+                if (list == null) return;
+                Func<IFlowsheet, IEnumerable<string[]>> check = Findings;
+                lock (list) list.Add(check);
+            }
+            catch (Exception) { }
+        }
+
+        /// <summary>
+        /// The findings of the Flowsheet Check: one for each pair too close. The check runs only on a flowsheet whose plant
+        /// was arranged in the 3D window or that has a spacing table of its own, since an automatic layout isn't a plant.
+        /// </summary>
+        public static IEnumerable<string[]> Findings(IFlowsheet fs)
+        {
+            var props = fs?.ExtraProperties as IDictionary<string, object>;
+            if (props == null || !(props.ContainsKey("SolidCraftLayout") || props.ContainsKey(SpacingTable.Key))) return Enumerable.Empty<string[]>();
+            return Find(Viewer3D.SceneBuilder.Model(fs), fs).Select(v => new[] {
+                Code, "Warning", v.TagA,
+                L10n.T("{0} ({1}) stands {2} m from {3} ({4}); the spacing table asks for {5} m.", v.TagA, SpacingTable.ClassName(v.ClassA),
+                    v.Actual.ToString("0.#", CultureInfo.InvariantCulture), v.TagB, SpacingTable.ClassName(v.ClassB), v.Required.ToString("0.#", CultureInfo.InvariantCulture)),
+                L10n.T("Move one of the two in the 3D window, or change the distance of the pair in the spacing table when the company's standard allows less.") }).ToList();
+        }
+
         /// <summary>The shortest distance between two outlines on the plan, mm (0 when they overlap), and its two ends.</summary>
         public static double Distance(List<double[]> a, List<double[]> b, out double[] pa, out double[] pb)
         {

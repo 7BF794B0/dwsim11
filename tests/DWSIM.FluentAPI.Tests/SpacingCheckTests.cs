@@ -97,5 +97,54 @@ namespace DWSIM.FluentAPI.Tests
             var c = a.Select(p => new[] { p[0] + 500, p[1] + 500 }).ToList();
             Assert.That(SpacingCheck.Distance(a, c, out pa, out pb), Is.EqualTo(0), "overlapping outlines");
         }
+
+        /// <summary>The scene of the window's self-test "spacing" (written to SPACING_SCENE_OUT): a pump 22 m from a fired heater and a fence 6 m from the pump.</summary>
+        [Test]
+        public void ThePlantOfTheWindowSelfTest()
+        {
+            var fs = PumpAndFiredHeater();
+            var plant = Plant3D.Of(fs.Inner);
+            plant.Place("P-1", 0, 0);
+            plant.Place("H-1", 22, 0);
+            plant.Site.AddLine("fence", -15, 6, 15, 6);
+            var scene = DWSIM.Extensions.SolidCraft.Viewer3D.SceneBuilder.Build(fs.Inner);
+            var sp = (Newtonsoft.Json.Linq.JObject)scene["spacing"];
+            Assert.That(sp, Is.Not.Null);
+            Assert.That((string)sp["classes"][fs.Inner.GetFlowsheetSimulationObject("H-1").Name], Is.EqualTo("heater"));
+            Assert.That(sp["violations"].Count(), Is.GreaterThan(0), "the fence is too close to the pump");
+            Assert.That((double)sp["dist"]["heater|pump"], Is.EqualTo(15));
+            var dump = Environment.GetEnvironmentVariable("SPACING_SCENE_OUT");
+            if (!string.IsNullOrEmpty(dump))
+            {
+                var full = DWSIM.Extensions.SolidCraft.Viewer3D.SceneProtocol.Message(DWSIM.Extensions.SolidCraft.Viewer3D.SceneProtocol.SceneFull);
+                full["scene"] = scene;
+                System.IO.File.WriteAllText(dump, full.ToString());
+            }
+        }
+
+        [Test]
+        public void TheWindowEditsTheTableAndTheFlowsheetCheckSeesIt()
+        {
+            var fs = PumpAndFiredHeater();
+            var plant = Plant3D.Of(fs.Inner);
+            plant.Place("P-1", 0, 0);
+            plant.Place("H-1", 8, 0);
+            var link = new DWSIM.Extensions.SolidCraft.Viewer3D.FlowsheetLink(fs.Inner);
+            var cmd = new Newtonsoft.Json.Linq.JObject { ["type"] = "spacing.edit", ["op"] = "distance", ["a"] = "heater", ["b"] = "pump", ["m"] = 4 };
+            var answer = link.Handle(cmd);
+            Assert.That((string)answer["type"], Is.EqualTo("ack"), answer.ToString());
+            Assert.That(SpacingTable.Load(fs.Inner).Required("pump", "heater"), Is.EqualTo(4));
+            answer = link.Handle(new Newtonsoft.Json.Linq.JObject { ["type"] = "spacing.edit", ["op"] = "class", ["id"] = "nothing", ["value"] = "rocket" });
+            Assert.That((string)answer["type"], Is.EqualTo("error"));
+            link.Handle(new Newtonsoft.Json.Linq.JObject { ["type"] = "spacing.edit", ["op"] = "distance", ["a"] = "heater", ["b"] = "pump", ["m"] = null });
+
+            // the Flowsheet Check: the check registers itself, and a plant arranged in 3D gets a finding for the pair
+            SpacingCheck.Register();
+            var findings = DWSIM.Automation.FluentAPI.Diagnostics.FlowsheetDiagnostics.Check(fs.Inner);
+            var f = findings.FirstOrDefault(x => x.Code == "SPACING_TOO_CLOSE");
+            Assert.That(f, Is.Not.Null, string.Join("; ", findings.Select(x => x.Code)));
+            Assert.That(f.Message, Does.Contain("15"));
+            Assert.That(DWSIM.Automation.FluentAPI.Diagnostics.FindingExplanations.For(f).Title, Is.EqualTo("Equipment too close"));
+        }
     }
 }

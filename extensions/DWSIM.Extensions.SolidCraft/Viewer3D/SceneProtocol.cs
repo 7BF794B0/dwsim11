@@ -404,6 +404,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string ColourBasis = "colour.basis";
         public const string ColourInfo = "colour.info";
 
+        /// <summary>
+        /// {op: "distance" (a, b, m) | "class" (id, value) | "on" (value) | "csv" (text)}: the user changed the spacing check
+        /// in the window (see <see cref="SpacingTable"/>). The scene carries "spacing" {on, classes: {id: class}, dist:
+        /// {"a|b": m}, names: {class: name}, violations: [{a, b, ta, tb, ca, cb, req, act (m), from, to (mm)}]}.
+        /// </summary>
+        public const string SpacingEdit = "spacing.edit";
+
         /// <summary>{op, ...}: the user changed the colour mode in the window (see <see cref="ColourSettings.Apply"/>); the answer is "colour.info".</summary>
         public const string ColourEdit = "colour.edit";
         /// <summary>{op: "rename" | "role" | "model" | "cloth" (id, value) | "add" (name, role?, model?, cloth?) | "remove" (id)}: the user changed the crew in the window (see <see cref="CrewSettings"/>).</summary>

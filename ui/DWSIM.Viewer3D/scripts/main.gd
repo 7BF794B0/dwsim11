@@ -75,6 +75,7 @@ const SHORTCUTS := [
 		["L", "All labels (else the selected ones)"],
 		["V", "Values on the plant"],
 		["Shift+V", "Colour the plant by a process variable"],
+		["X", "Spacing check between the equipment"],
 		["H", "Live gauges, twin labels and trends"],
 		["I", "Insulation"],
 		["R", "Pipe rack"],
@@ -102,6 +103,8 @@ var access_tools: AccessTools
 var relief_tools: ReliefTools
 ## The colour mode: the lines and the equipment in the colour of a process variable (Shift+V).
 var colour_mode: ColourMode
+## The spacing check: the pairs closer than the spacing table allows, live while dragging (X).
+var spacing: SpacingView
 var drainage_tools: DrainageTools
 ## The look and sound of building and demolishing (effects.gd).
 var effects: SiteEffects
@@ -397,6 +400,8 @@ func _ready() -> void:
 	add_child(relief_tools)
 	colour_mode = ColourMode.new(self)
 	add_child(colour_mode)
+	spacing = SpacingView.new(self)
+	add_child(spacing)
 	drainage_tools = DrainageTools.new(self)
 	add_child(drainage_tools)
 	effects = SiteEffects.new(self)
@@ -1233,6 +1238,8 @@ func _load_scene(scene: Dictionary) -> void:
 		crew.set_crew(scene.get("crew"))
 	field_mode.access.set_access(scene.get("access"))
 	access_draw.set_access(scene.get("access"))
+	if spacing != null:
+		spacing.set_info(scene.get("spacing"))
 	if access_tools != null:
 		access_tools.refresh()
 	if relief_tools != null:
@@ -1256,6 +1263,8 @@ func _apply_delta(m: Dictionary) -> void:
 		room.set_layout(m["room"])
 	if m.has("crew") and crew != null:
 		crew.set_crew(m["crew"])
+	if m.has("spacing") and spacing != null:
+		spacing.set_info(m["spacing"])
 	if m.has("access"):
 		field_mode.access.set_access(m["access"])
 		access_draw.set_access(m["access"])
@@ -1591,6 +1600,8 @@ func _set_selection(ids: Array, tell_dwsim: bool) -> void:
 	_show_info()
 	refresh_labels()
 	_update_ask_button()
+	if spacing != null:
+		spacing.on_selection()
 	if tell_dwsim:
 		var real := selected.filter(func(id): return not str(id).begins_with("line#"))
 		link.send({"type": "select", "ids": real})
@@ -2013,6 +2024,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					surroundings.save_settings()
 				KEY_I: insulation_root.visible = not insulation_root.visible
 				KEY_R: rack_root.visible = not rack_root.visible
+				KEY_X:
+					if spacing != null:
+						spacing.toggle()
 				KEY_G: grid.visible = not grid.visible
 				KEY_F3: set_edit_mode(not edit_mode)
 				KEY_F2:
@@ -2302,6 +2316,7 @@ func dock_regions() -> Dictionary:
 			live.trend_panel if live != null else null],
 		"left": [tw.maint_panel if tw != null else null],
 		"left_bottom": [colour_mode.panel if colour_mode != null else null,
+			spacing.panel if spacing != null else null,
 			hazard.legend_panel if hazard != null else null,
 			hud.get_node_or_null("environment_panel")],
 	}

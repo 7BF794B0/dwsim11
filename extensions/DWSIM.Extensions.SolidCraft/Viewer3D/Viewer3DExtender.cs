@@ -30,6 +30,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         public Viewer3DExtender()
         {
+            // the spacing of the 3D plant joins the Flowsheet Check
+            SpacingCheck.Register();
             // the "View in 3D" button of the flowsheet views opens the window through these
             DWSIM.GlobalSettings.Settings.Open3DView = (fs, gui) =>
             {

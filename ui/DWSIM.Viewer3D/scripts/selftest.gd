@@ -55,6 +55,8 @@ func _ready() -> void:
 		_run_colourby()
 	elif item_id == "firegas":
 		_run_firegas()
+	elif item_id == "spacing":
+		_run_spacing()
 	elif item_id == "reliefpanel":
 		_run_reliefpanel()
 	elif item_id == "drainage":
@@ -4965,6 +4967,80 @@ func _run_relief() -> void:
 	await _wait(1.5)
 	await _grab("relief_3_site")
 	_save_json("selftest_relief.json", res)
+	get_tree().quit()
+
+
+## The spacing self-test ("--selftest-item=spacing", with the scene SpacingCheckTests writes to SPACING_SCENE_OUT: a
+## pump 22 m from a fired heater and a fence 6 m from the pump): X shows the pair of the fence in red with the panel;
+## a drag of the pump 10 m towards the heater shows the live pair in amber while the mouse moves, and the panel rows
+## keep their centres at 100 % and 200 %.
+func _run_spacing() -> void:
+	main.set_edit_mode(true)
+	OS.low_processor_usage_mode = false
+	var sp: SpacingView = main.spacing
+	for i in 300:
+		if not sp.info.is_empty() and not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	var res := {}
+	var pump := ""
+	var heater := ""
+	for id in sp.classes().keys():
+		if sp.classes()[id] == "pump":
+			pump = str(id)
+		if sp.classes()[id] == "heater":
+			heater = str(id)
+	res["pump"] = pump
+	res["heater"] = heater
+	res["violations"] = sp.info.get("violations", []).size()
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.0)
+	_key(KEY_X)
+	await _wait(0.8)
+	res["shown"] = sp.shown
+	res["panel"] = sp.panel.visible
+	res["lines"] = sp._lines.get_child_count()
+	res["title"] = sp._title.text
+	await _grab("spacing_1_fence")
+	if pump != "" and heater != "" and main.entries.has(pump):
+		var node: Node3D = main.entries[pump]["node"]
+		var hnode: Node3D = main.entries[heater]["node"]
+		var cam: Camera3D = main.rig.camera
+		var dir := (hnode.global_position - node.global_position)
+		dir.y = 0
+		dir = dir.normalized()
+		var from := cam.unproject_position(node.global_position + Vector3(0, 0.5, 0))
+		var to := cam.unproject_position(node.global_position + dir * 10.0 + Vector3(0, 0.5, 0))
+		_mouse_move(from, 0)
+		_mouse_button(from, true)
+		for k in range(1, 9):
+			_mouse_move(from.lerp(to, k / 8.0))
+			await get_tree().process_frame
+			await get_tree().process_frame
+		res["live"] = sp.live.map(func(v): return [str(v["a"]) == pump or str(v["b"]) == pump, snappedf(float(v["act"]), 0.1), float(v["req"])])
+		await _grab("spacing_2_dragging")
+		_mouse_button(to, false)
+		await _wait(1.0)
+		res["live_after"] = sp.live.size()
+	var win := get_window()
+	for scale in [1.0, 2.0]:
+		win.content_scale_factor = scale
+		await _wait(0.6)
+		var spread := 0.0
+		for row_name in ["spacing_head", "spacing_pair", "spacing_dist", "spacing_item"]:
+			var row := sp.panel.find_child(row_name, true, false) as HBoxContainer
+			if row == null or not row.is_visible_in_tree():
+				continue
+			var centres := []
+			for c in row.get_children():
+				if c is Control and (c as Control).visible:
+					var r := (c as Control).get_global_rect()
+					centres.append(r.position.y + r.size.y / 2.0)
+			if centres.size() > 1:
+				spread = maxf(spread, float(centres.max()) - float(centres.min()))
+		res["centre_spread_%d" % int(scale * 100)] = snappedf(spread, 0.01)
+	win.content_scale_factor = 1.0
+	_save_json("selftest_spacing.json", res)
 	get_tree().quit()
 
 

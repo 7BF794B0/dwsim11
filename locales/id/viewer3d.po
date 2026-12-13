@@ -1400,6 +1400,10 @@ msgstr "Nilai di pabrik"
 msgid "Colour the plant by a process variable"
 msgstr "Warnai pabrik menurut variabel proses"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Spacing check between the equipment"
+msgstr "Pemeriksaan jarak antarperalatan"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "Indikator langsung dan label kembaran"
@@ -3534,7 +3538,7 @@ msgstr "Lapangan belum memanggil."
 msgid "Message to the field"
 msgstr "Pesan ke lapangan"
 
-#: scripts/room_screens.gd
+#: scripts/room_screens.gd scripts/spacing.gd
 msgid "Set"
 msgstr "Terapkan"
 
@@ -3828,6 +3832,58 @@ msgstr "KANTIN"
 #: scripts/site_objects.gd
 msgid "GATE"
 msgstr "POS JAGA"
+
+#: scripts/spacing.gd
+msgid "%s m of %s m"
+msgstr "%s m dari %s m"
+
+#: scripts/spacing.gd
+msgid "Spacing: %d pairs too close"
+msgstr "Jarak: %d pasangan terlalu dekat"
+
+#: scripts/spacing.gd
+msgid "Spacing: every pair keeps its distance"
+msgstr "Jarak: setiap pasangan menjaga jaraknya"
+
+#: scripts/spacing.gd
+msgid "%s and %s: %s m of %s m"
+msgstr "%s dan %s: %s m dari %s m"
+
+#: scripts/spacing.gd
+msgid "DWSIM's class"
+msgstr "Kelas DWSIM"
+
+#: scripts/spacing.gd
+msgid "Left out of the check"
+msgstr "Dikeluarkan dari pemeriksaan"
+
+#: scripts/spacing.gd
+msgid "The spacing table changes in DWSIM's own 3D window."
+msgstr "Tabel jarak diubah di jendela 3D DWSIM sendiri."
+
+#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Pemeriksaan"
+
+#: scripts/spacing.gd
+msgid "Turns the spacing check of the plant on or off."
+msgstr "Menyalakan atau mematikan pemeriksaan jarak pabrik."
+
+#: scripts/spacing.gd
+msgid "Minimum distance, m"
+msgstr "Jarak minimum, m"
+
+#: scripts/spacing.gd
+msgid "Default"
+msgstr "Bawaan"
+
+#: scripts/spacing.gd
+msgid "Gives the pair back DWSIM's typical distance."
+msgstr "Mengembalikan jarak tipikal DWSIM ke pasangan itu."
+
+#: scripts/spacing.gd
+msgid "Class of the selection"
+msgstr "Kelas pilihan"
 
 #: scripts/twin3d.gd
 msgid "Digital twin following %s"
@@ -4776,10 +4832,6 @@ msgstr "Belokan"
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Pressure drop (bar)"
 msgstr "Penurunan tekanan (bar)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Pemeriksaan"
 
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Service"
