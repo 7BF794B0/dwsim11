@@ -5197,6 +5197,18 @@ func _run_measure_section() -> void:
 	res["swapped"] = sc._swapped.size()
 	res["copies"] = sc._copies.size()
 	await _grab("measure_2_section_whole")
+	# the box cut at 2.5 m: the vessels and the pipes show their inside in the flat colour
+	var cut := AABB(sc.box.position, Vector3(sc.box.size.x, 2.5 - sc.box.position.y, sc.box.size.z))
+	sc.set_box(cut)
+	var kept := mv.points.duplicate()
+	mv.set_active(false)
+	await _wait(0.8)
+	await _grab("measure_2b_section_cut")
+	sc.set_box(sc.bounds)
+	mv.set_active(true)
+	mv.points = kept
+	mv._redraw()
+	mv._fill()
 	if ids.size() >= 2:
 		main._set_selection([ids[0]], false)
 		sc.fit_selection()
