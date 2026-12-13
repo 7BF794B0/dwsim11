@@ -243,7 +243,52 @@ Tombol Shift+X, atau Amplop pemeliharaan dan landasan crane di menu Lapisan, men
 
 - **Skrip dan asisten:** Plant3D.Of(fs).Maintenance mencantumkan amplop, area penumpukan, akses, dan landasan crane, serta memutar, mengecualikan, dan menempatkannya. Asisten AI membaca dan mengubah hal yang sama melalui alat spacing, maintenance, dan maintenance_edit miliknya.
 
-- **Keterbatasan:** tapak yang digambar sendiri oleh jendela hingga Anda mengadopsinya (pagar, jalan, ruang kendali, dan kendaraan) tidak diperhitungkan, sehingga area penumpukan atau landasan dapat jatuh di atasnya. Setelah Anda mengadopsi tapak, DWSIM memperhitungkan bangunan dan jalannya.
+- **Lokasi milik jendela:** selama jendela menggambar lokasi miliknya sendiri (pagar, jalan, ruang kontrol, dan kendaraan) karena Anda belum mengadopsi lokasi, DWSIM memperhitungkan lokasi itu untuk area penumpukan, akses, dan landasan crane, sama seperti lokasi yang Anda adopsi.
+
+#### Mengukur dan kotak potong
+
+Tombol Shift+M, atau Ukur antara dua titik pabrik di menu Lapisan, melakukan pengukuran pada pabrik. Klik tempat pengukuran dimulai dan tempat pengukuran berakhir: setiap klik menempatkan sebuah titik pada permukaan di bawah penunjuk (sebuah item, jalur, struktur, atau bangunan tapak, atau tanah jika tidak ada benda lain di sana). Jendela menggambar jarak beserta kaki horizontal dan vertikalnya, dan panel di kiri bawah memberikan kedua titik dalam sistem koordinat pabrik, jaraknya, bagian horizontalnya beserta komponen timur dan utaranya, serta selisih ketinggiannya. Klik ketiga memulai pengukuran baru, dan Esc atau klik kanan mengakhiri pengukuran.
+
+
+
+
+![Pengukuran antara platform katup dan pengendali level: jarak, kaki horizontal dan vertikalnya, serta kedua titik di panel.](images/screens_3d/measure.jpg)
+
+*Pengukuran antara platform katup dan pengendali level: jarak, kaki horizontal dan vertikalnya, serta kedua titik di panel.*
+
+
+
+Tombol Shift+S, atau Kotak potong di menu Lapisan, memotong pabrik dengan sebuah kotak, sehingga Anda dapat melihat bagian dalam sebuah unit, satu tingkat struktur, atau pipa di balik bejana. Kotak itu mula-mula mengelilingi seluruh pabrik, dan panel menggeser masing-masing dari keenam sisinya. Sesuaikan dengan pilihan menempatkan kotak di sekeliling peralatan yang dipilih, 2 m di luarnya, dan Seluruh pabrik mengembalikannya ke sekeliling pabrik. Jendela memotong bagian-bagian itu di kartu grafis dan mewarnai bagian dalamnya dengan oranye, sehingga bejana atau pipa yang terpotong tampak pejal. Label dan bagian yang memiliki material sendiri, seperti kaca dan orang, hanya tampil selama berada di dalam kotak, dan awan titik dipotong dengan kotak yang sama. Selama kotak aktif, pengukuran hanya mengenai apa yang ditampilkan kotak, dan kotak mengikuti perubahan pabrik sampai Anda menonaktifkannya.
+
+
+
+
+![Pabrik yang dipotong pada 2.5 m oleh kotak potong: bejana dan pipa menampilkan bagian dalamnya dengan warna oranye.](images/screens_3d/section.jpg)
+
+*Pabrik yang dipotong pada 2.5 m oleh kotak potong: bejana dan pipa menampilkan bagian dalamnya dengan warna oranye.*
+
+
+
+#### Mengekspor pabrik
+
+Ekspor pabrik di bilah bawah menulis pabrik ke sebuah file untuk program lain, atau untuk orang yang tidak memiliki DWSIM. Secara bawaan, file disimpan di samping simulasi, dan Anda memilih salah satu dari tiga format:
+
+- **Model 3D (glTF, .glb):** pabrik sebagaimana digambar, dengan peralatan, jalur, pipe rack, insulasi, model pabrik, struktur, dan tapaknya. Setiap item dan jalur menjadi sebuah node yang dinamai menurut tag-nya, dan node itu membawa jenisnya serta nilai-nilai kartunya sebagai extras glTF. Blender, penampil web, mesin game, dan PowerPoint dapat membacanya.
+
+- **Model IFC 4 (.ifc):** setiap item dan jalur menjadi elemen IFC sesuai jenisnya (pompa, kompresor, penukar panas, tangki, katup, atau segmen pipa, dan jika bukan salah satunya, sebuah proxy), dengan segitiganya dalam meter pada sistem koordinat pabrik, warnanya, dan sebuah property set bernama DWSIM yang berisi tag, jenis, dan nilai-nilai kartunya. Pipe rack, struktur, dan bangunan tapak masuk sebagai proxy. Navisworks, Revit, BIMcollab, dan penampil IFC lainnya dapat membukanya.
+
+- **Halaman web untuk peramban apa pun (.html):** satu file yang berisi pabrik dan penampil kecilnya sendiri, yang terbuka di peramban apa pun tanpa DWSIM dan tanpa jaringan. Seret untuk memutar pabrik, seret dengan tombol kanan untuk menggesernya, dan gunakan roda tetikus untuk memperbesar atau memperkecil. Jika Anda mengklik sebuah item, halaman menampilkan kartunya.
+
+
+
+
+![Halaman web hasil ekspor di peramban: klik pada V-200 menampilkan kartunya.](images/screens_3d/web_page.jpg)
+
+*Halaman web hasil ekspor di peramban: klik pada V-200 menampilkan kartunya.*
+
+
+
+Dalam skrip, Plant3D.Of(fs).Export(path) menulis file yang sama tanpa membuka jendela, menurut ekstensi path, dan asisten AI melakukannya dengan alat dwsim_3d_export miliknya.
 
 #### Ruang kendali, putaran, dan pemeliharaan
 

@@ -243,7 +243,52 @@ Shift+X, or Maintenance envelopes and crane pads in the Layers menu, shows the r
 
 - **Scripts and the assistant:** Plant3D.Of(fs).Maintenance lists the envelopes, the laydown areas, the access and the crane pads, and turns, leaves out and places them. The AI assistant reads and changes the same through its spacing, maintenance and maintenance_edit tools.
 
-- **Limitations:** the site that the window draws on its own until you adopt it (the fence, the road, the control room and the vehicles) doesn’t count, so a laydown area or a pad can fall on it. When you adopt the site, DWSIM takes its buildings and roads into account.
+- **The window’s own site:** while the window draws a site of its own (the fence, the road, the control room and the vehicles) because you haven’t adopted one, DWSIM counts that site for the laydown areas, the access and the crane pads, as it counts a site that you adopted.
+
+#### Measuring and the section box
+
+Shift+M, or Measure between two points of the plant in the Layers menu, measures on the plant. Click where the measure starts and where it ends: each click puts a point on the surface under the pointer (an item, a line, a structure or a building of the site, or the ground where nothing else is). The window draws the distance with its horizontal and vertical legs, and the panel at the bottom left gives both points in the plant’s frame, the distance, its horizontal part with its east and north parts, and the difference in height. A third click starts a new measure, and Esc or a right click ends the measuring.
+
+
+
+
+![A measure between a valve platform and a level controller: the distance, its horizontal and vertical legs, and both points in the panel.](images/screens_3d/measure.jpg)
+
+*A measure between a valve platform and a level controller: the distance, its horizontal and vertical legs, and both points in the panel.*
+
+
+
+Shift+S, or Section box in the Layers menu, cuts the plant with a box, so that you can see the inside of a unit, one level of a structure or the pipes behind a vessel. The box starts round the whole plant, and the panel moves each of its six faces. Fit to the selection puts it round the selected equipment, 2 m beyond it, and Whole plant puts it back round the plant. The window cuts the parts on the video card and paints their inside in orange, so that a cut vessel or pipe reads as solid. The labels and the parts with materials of their own, such as glass and people, show only while they stand inside the box, and the point clouds take the same box as their cut. While the box is on, a measure lands only on what the box shows, and the box follows the changes of the plant until you turn it off.
+
+
+
+
+![The plant cut at 2.5 m by the section box: the vessels and the pipes show their inside in orange.](images/screens_3d/section.jpg)
+
+*The plant cut at 2.5 m by the section box: the vessels and the pipes show their inside in orange.*
+
+
+
+#### Exporting the plant
+
+Export the plant in the bottom bar writes the plant to a file for other programs, or for people who don’t have DWSIM. The file goes next to the simulation by default, and you choose one of three formats:
+
+- **3D model (glTF, .glb):** the plant as it is drawn, with its equipment, lines, pipe rack, insulation, plant model, structures and site. Each item and line is a node named by its tag, and it carries its kind and the values of its card as glTF extras. Blender, web viewers, game engines and PowerPoint read it.
+
+- **IFC 4 model (.ifc):** each item and line becomes an IFC element of its kind (a pump, a compressor, a heat exchanger, a tank, a valve or a pipe segment, else a proxy), with its triangles in metres in the plant’s frame, its colours, and a property set named DWSIM with its tag, its kind and the values of its card. The pipe rack, the structures and the buildings of the site come as proxies. Navisworks, Revit, BIMcollab and other IFC viewers open it.
+
+- **Web page for any browser (.html):** one file with the plant inside and a small viewer of its own, which opens in any browser without DWSIM and without the network. Drag to turn the plant, right-drag to move it and use the wheel to zoom. A click on an item shows its card.
+
+
+
+
+![The exported web page in a browser: a click on V-200 shows its card.](images/screens_3d/web_page.jpg)
+
+*The exported web page in a browser: a click on V-200 shows its card.*
+
+
+
+In a script, Plant3D.Of(fs).Export(path) writes the same files without opening the window, by the extension of the path, and the AI assistant does it with its dwsim_3d_export tool.
 
 #### Control room, rounds and maintenance
 

@@ -243,7 +243,52 @@ Shift+X, o Envolventes de mantenimiento y bases de grúa en el menú Capas, mues
 
 - **Scripts y el asistente:** Plant3D.Of(fs).Maintenance lista las envolventes, las áreas de acopio, el acceso y las bases de grúa, y permite girarlas, dejarlas fuera y ubicarlas. El asistente de IA lee y cambia lo mismo con sus herramientas spacing, maintenance y maintenance_edit.
 
-- **Limitaciones:** el área de la planta que la ventana dibuja por su cuenta hasta que usted la adopta (la cerca, la vía, la sala de control y los vehículos) no cuenta, de modo que un área de acopio o una base puede quedar sobre ella. Cuando usted adopta el área de la planta, DWSIM tiene en cuenta sus edificios y sus vías.
+- **El área de la planta propia de la ventana:** mientras la ventana dibuja un área de la planta propia (la cerca, la vía, la sala de control y los vehículos) porque usted no adoptó una, DWSIM la tiene en cuenta en las áreas de acopio, el acceso y las bases de grúa, como tiene en cuenta un área de la planta que usted adoptó.
+
+#### Medición y caja de corte
+
+Shift+M, o Medir entre dos puntos de la planta en el menú Capas, mide sobre la planta. Haga clic donde empieza la medida y donde termina: cada clic pone un punto sobre la superficie que está bajo el puntero (un equipo, una línea, una estructura o un edificio del área de la planta, o el suelo donde no hay nada más). La ventana dibuja la distancia con sus tramos horizontal y vertical, y el panel de la parte inferior izquierda da los dos puntos en el sistema de coordenadas de la planta, la distancia, su parte horizontal con sus partes este y norte, y la diferencia de altura. Un tercer clic inicia una nueva medida, y Esc o un clic derecho terminan la medición.
+
+
+
+
+![Una medida entre una plataforma de válvula y un controlador de nivel: la distancia, sus tramos horizontal y vertical, y los dos puntos en el panel.](images/screens_3d/measure.jpg)
+
+*Una medida entre una plataforma de válvula y un controlador de nivel: la distancia, sus tramos horizontal y vertical, y los dos puntos en el panel.*
+
+
+
+Shift+S, o Caja de corte en el menú Capas, corta la planta con una caja, para que usted pueda ver el interior de una unidad, un nivel de una estructura o las tuberías detrás de un recipiente. La caja empieza alrededor de toda la planta, y el panel mueve cada una de sus seis caras. Ajustar a la selección la coloca alrededor de los equipos seleccionados, 2 m más allá de ellos, y Planta entera la devuelve alrededor de la planta. La ventana corta las piezas en la tarjeta gráfica y pinta su interior en naranja, para que un recipiente o una tubería cortados se vean macizos. Las etiquetas y las piezas con materiales propios, como el vidrio y las personas, solo se muestran mientras están dentro de la caja, y las nubes de puntos usan la misma caja como corte. Mientras la caja está activa, una medida solo cae sobre lo que la caja muestra, y la caja sigue los cambios de la planta hasta que usted la desactiva.
+
+
+
+
+![La planta cortada a 2.5 m por la caja de corte: los recipientes y las tuberías muestran su interior en naranja.](images/screens_3d/section.jpg)
+
+*La planta cortada a 2.5 m por la caja de corte: los recipientes y las tuberías muestran su interior en naranja.*
+
+
+
+#### Exportación de la planta
+
+Exportar la planta, en la barra inferior, escribe la planta en un archivo para otros programas o para personas que no tienen DWSIM. Por defecto, el archivo se guarda junto a la simulación, y usted elige uno de tres formatos:
+
+- **Modelo 3D (glTF, .glb):** la planta tal como se dibuja, con sus equipos, líneas, rack de tuberías, aislamiento, modelo de la planta, estructuras y área de la planta. Cada equipo y cada línea es un nodo con el nombre de su tag, y lleva su tipo y los valores de su tarjeta como extras de glTF. Blender, los visores web, los motores de juegos y PowerPoint lo leen.
+
+- **Modelo IFC 4 (.ifc):** cada equipo y cada línea se convierte en un elemento IFC de su tipo (una bomba, un compresor, un intercambiador de calor, un tanque, una válvula o un segmento de tubería, y si no, un proxy), con sus triángulos en metros en el sistema de coordenadas de la planta, sus colores y un conjunto de propiedades llamado DWSIM con su tag, su tipo y los valores de su tarjeta. El rack de tuberías, las estructuras y los edificios del área de la planta se exportan como proxies. Navisworks, Revit, BIMcollab y otros visores IFC lo abren.
+
+- **Página web para cualquier navegador (.html):** un solo archivo con la planta dentro y un pequeño visor propio, que se abre en cualquier navegador sin DWSIM y sin red. Arrastre para girar la planta, arrastre con el botón derecho para moverla y use la rueda para el zoom. Un clic en un equipo muestra su tarjeta.
+
+
+
+
+![La página web exportada en un navegador: un clic en V-200 muestra su tarjeta.](images/screens_3d/web_page.jpg)
+
+*La página web exportada en un navegador: un clic en V-200 muestra su tarjeta.*
+
+
+
+En un script, Plant3D.Of(fs).Export(path) escribe los mismos archivos sin abrir la ventana, según la extensión de la ruta, y el asistente de IA lo hace con su herramienta dwsim_3d_export.
 
 #### Sala de control, rondas y mantenimiento
 

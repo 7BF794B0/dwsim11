@@ -243,7 +243,52 @@ Shift+X, ou Enveloppes de maintenance et aires de grue dans le menu Calques, mon
 
 - **Scripts et assistant:** Plant3D.Of(fs).Maintenance liste les enveloppes, les aires de dépose, l’accès et les aires de grue, et il permet de les tourner, de les laisser de côté et de les placer. L’assistant IA lit et modifie les mêmes éléments avec ses outils spacing, maintenance et maintenance_edit.
 
-- **Limites:** le site que la fenêtre dessine d’elle-même tant que vous ne l’avez pas adopté (la clôture, la route, la salle de contrôle et les véhicules) n’est pas pris en compte, si bien qu’une aire de dépose ou une aire de grue peut tomber dessus. Lorsque vous adoptez le site, DWSIM tient compte de ses bâtiments et de ses routes.
+- **Le site propre de la fenêtre :** tant que la fenêtre dessine un site à elle (la clôture, la route, la salle de contrôle et les véhicules) parce que vous n’en avez pas adopté, DWSIM tient compte de ce site pour les aires de dépose, l’accès et les aires de grue, comme d’un site que vous avez adopté.
+
+#### Mesures et boîte de coupe
+
+Shift+M, ou Mesurer entre deux points de l’installation dans le menu Calques, effectue des mesures sur l’installation. Cliquez à l’endroit où la mesure commence et à l’endroit où elle se termine : chaque clic place un point sur la surface située sous le pointeur (un équipement, une ligne, une structure ou un bâtiment du site, ou le sol lorsqu’il n’y a rien d’autre). La fenêtre trace la distance avec ses composantes horizontale et verticale, et le panneau en bas à gauche donne les deux points dans le repère de l’installation, la distance, sa partie horizontale avec ses composantes est et nord, et la différence de hauteur. Un troisième clic commence une nouvelle mesure, et Esc ou un clic droit termine les mesures.
+
+
+
+
+![Une mesure entre une plateforme de vanne et un régulateur de niveau : la distance, ses composantes horizontale et verticale, et les deux points dans le panneau.](images/screens_3d/measure.jpg)
+
+*Une mesure entre une plateforme de vanne et un régulateur de niveau : la distance, ses composantes horizontale et verticale, et les deux points dans le panneau.*
+
+
+
+Shift+S, ou Boîte de coupe dans le menu Calques, coupe l’installation avec une boîte, de sorte que vous pouvez voir l’intérieur d’une unité, un niveau d’une structure ou les tuyauteries derrière une capacité. La boîte entoure d’abord toute l’installation, et le panneau déplace chacune de ses six faces. Ajuster à la sélection la place autour des équipements sélectionnés, 2 m au-delà, et Installation entière la remet autour de l’installation. La fenêtre coupe les pièces sur la carte graphique et peint leur intérieur en orange, si bien qu’une capacité ou une tuyauterie coupée se lit comme un solide. Les étiquettes et les pièces qui ont leurs propres matériaux, comme le verre et les personnes, ne s’affichent que tant qu’elles se trouvent à l’intérieur de la boîte, et les nuages de points prennent la même boîte comme coupe. Tant que la boîte est active, une mesure ne se pose que sur ce que la boîte montre, et la boîte suit les modifications de l’installation jusqu’à ce que vous la désactiviez.
+
+
+
+
+![L’installation coupée à 2,5 m par la boîte de coupe : les capacités et les tuyauteries montrent leur intérieur en orange.](images/screens_3d/section.jpg)
+
+*L’installation coupée à 2,5 m par la boîte de coupe : les capacités et les tuyauteries montrent leur intérieur en orange.*
+
+
+
+#### Exporter l’installation
+
+Exporter l’installation, dans la barre du bas, écrit l’installation dans un fichier pour d’autres programmes, ou pour des personnes qui n’ont pas DWSIM. Par défaut, le fichier est enregistré à côté de la simulation, et vous choisissez l’un des trois formats suivants :
+
+- **Modèle 3D (glTF, .glb) :** l’installation telle qu’elle est dessinée, avec ses équipements, ses lignes, son rack de tuyauteries, son calorifuge, son modèle d’installation, ses structures et son site. Chaque équipement et chaque ligne est un nœud nommé d’après son repère, et il porte son type et les valeurs de sa fiche sous forme d’extras glTF. Blender, les visionneuses web, les moteurs de jeu et PowerPoint le lisent.
+
+- **Modèle IFC 4 (.ifc) :** chaque équipement et chaque ligne devient un élément IFC de son type (une pompe, un compresseur, un échangeur de chaleur, un réservoir, une vanne ou un segment de tuyauterie, sinon un proxy), avec ses triangles en mètres dans le repère de l’installation, ses couleurs, et un jeu de propriétés nommé DWSIM qui contient son repère, son type et les valeurs de sa fiche. Le rack de tuyauteries, les structures et les bâtiments du site sont exportés comme des proxys. Navisworks, Revit, BIMcollab et les autres visionneuses IFC l’ouvrent.
+
+- **Page web pour tout navigateur (.html) :** un seul fichier qui contient l’installation et sa propre petite visionneuse, et qui s’ouvre dans n’importe quel navigateur sans DWSIM et sans réseau. Faites glisser pour tourner l’installation, faites glisser avec le bouton droit pour la déplacer, et utilisez la molette pour zoomer. Un clic sur un équipement affiche sa fiche.
+
+
+
+
+![La page web exportée dans un navigateur : un clic sur V-200 affiche sa fiche.](images/screens_3d/web_page.jpg)
+
+*La page web exportée dans un navigateur : un clic sur V-200 affiche sa fiche.*
+
+
+
+Dans un script, Plant3D.Of(fs).Export(path) écrit les mêmes fichiers sans ouvrir la fenêtre, d’après l’extension du chemin, et l’assistant IA le fait avec son outil dwsim_3d_export.
 
 #### Salle de contrôle, tournées et maintenance
 

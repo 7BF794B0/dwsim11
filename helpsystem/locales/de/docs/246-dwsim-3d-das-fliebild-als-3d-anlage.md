@@ -243,7 +243,52 @@ Shift+X oder „Wartungsräume und Kranstellplätze“ (Maintenance envelopes an
 
 - **Skripte und der Assistent:** Plant3D.Of(fs).Maintenance listet die Wartungsräume, die Ablageflächen, den Zugang und die Kranstellplätze auf, und es dreht, lässt aus und platziert sie. Der KI-Assistent liest und ändert dieselben Angaben über seine Werkzeuge spacing, maintenance und maintenance_edit.
 
-- **Einschränkungen:** Das Gelände, das das Fenster von sich aus zeichnet, bis Sie es übernehmen (der Zaun, die Straße, der Leitstand und die Fahrzeuge), zählt nicht, sodass eine Ablagefläche oder ein Stellplatz darauf zu liegen kommen kann. Wenn Sie das Gelände übernehmen, berücksichtigt DWSIM seine Gebäude und Straßen.
+- **Das eigene Gelände des Fensters:** Solange das Fenster ein eigenes Gelände zeichnet (den Zaun, die Straße, die Leitwarte und die Fahrzeuge), weil Sie keines übernommen haben, berücksichtigt DWSIM dieses Gelände bei den Ablageflächen, der Zufahrt und den Kranstellplätzen, so wie ein übernommenes Gelände.
+
+#### Messen und die Schnittbox
+
+Shift+M oder „Zwischen zwei Punkten der Anlage messen“ (Measure between two points of the plant) im Menü Ebenen (Layers) misst an der Anlage. Klicken Sie dort, wo die Messung beginnt, und dort, wo sie endet: Jeder Klick setzt einen Punkt auf die Oberfläche unter dem Zeiger (ein Gerät, eine Leitung, ein Tragwerk oder ein Gebäude des Geländes, oder den Boden, wenn dort sonst nichts ist). Das Fenster zeichnet den Abstand mit seinem horizontalen und seinem vertikalen Schenkel, und das Feld unten links gibt beide Punkte im Koordinatensystem der Anlage an, dazu den Abstand, seinen horizontalen Anteil mit dem Ost- und dem Nordanteil und den Höhenunterschied. Ein dritter Klick beginnt eine neue Messung, und Esc oder ein Rechtsklick beendet das Messen.
+
+
+
+
+![Eine Messung zwischen einer Ventilbühne und einem Füllstandsregler: der Abstand, sein horizontaler und sein vertikaler Schenkel und beide Punkte im Feld.](images/screens_3d/measure.jpg)
+
+*Eine Messung zwischen einer Ventilbühne und einem Füllstandsregler: der Abstand, sein horizontaler und sein vertikaler Schenkel und beide Punkte im Feld.*
+
+
+
+Shift+S oder „Schnittbox“ (Section box) im Menü Ebenen (Layers) schneidet die Anlage mit einer Box, sodass Sie das Innere eines Apparats, ein Geschoss eines Tragwerks oder die Rohre hinter einem Behälter sehen können. Zu Beginn liegt die Box um die ganze Anlage, und das Feld verschiebt jede ihrer sechs Seiten. „An die Auswahl anpassen“ (Fit to the selection) legt sie um die ausgewählten Apparate, 2 m darüber hinaus, und „Ganze Anlage“ (Whole plant) legt sie wieder um die Anlage. Das Fenster schneidet die Teile auf der Grafikkarte und färbt ihr Inneres orange, sodass ein geschnittener Behälter oder ein geschnittenes Rohr massiv wirkt. Die Beschriftungen und die Teile mit eigenen Materialien, etwa Glas und Personen, werden nur angezeigt, solange sie innerhalb der Box stehen, und die Punktwolken verwenden dieselbe Box als Schnitt. Solange die Box eingeschaltet ist, landet eine Messung nur auf dem, was die Box zeigt, und die Box folgt den Änderungen der Anlage, bis Sie sie ausschalten.
+
+
+
+
+![Die Anlage, von der Schnittbox in 2,5 m Höhe geschnitten: Die Behälter und die Rohre zeigen ihr Inneres in Orange.](images/screens_3d/section.jpg)
+
+*Die Anlage, von der Schnittbox in 2,5 m Höhe geschnitten: Die Behälter und die Rohre zeigen ihr Inneres in Orange.*
+
+
+
+#### Die Anlage exportieren
+
+„Anlage exportieren“ (Export the plant) in der unteren Leiste schreibt die Anlage in eine Datei für andere Programme oder für Personen, die DWSIM nicht haben. Die Datei wird standardmäßig neben der Simulation gespeichert, und Sie wählen eines von drei Formaten:
+
+- **3D-Modell (glTF, .glb):** Die Anlage, wie sie gezeichnet ist, mit ihren Apparaten, Leitungen, der Rohrbrücke, der Isolierung, dem Anlagenmodell, den Tragwerken und dem Gelände. Jedes Gerät und jede Leitung ist ein Knoten, der nach dem Tag benannt ist und die Art und die Werte der Karte als glTF-Extras trägt. Blender, Web-Viewer, Game-Engines und PowerPoint können die Datei lesen.
+
+- **IFC-4-Modell (.ifc):** Jedes Gerät und jede Leitung wird zu einem IFC-Element der passenden Art (eine Pumpe, ein Verdichter, ein Wärmeübertrager, ein Tank, ein Ventil oder ein Rohrsegment, sonst ein Proxy), mit den Dreiecken in Metern im Koordinatensystem der Anlage, den Farben und einem Eigenschaftssatz namens DWSIM mit dem Tag, der Art und den Werten der Karte. Die Rohrbrücke, die Tragwerke und die Gebäude des Geländes werden als Proxys exportiert. Navisworks, Revit, BIMcollab und andere IFC-Viewer können die Datei öffnen.
+
+- **Webseite für jeden Browser (.html):** Eine einzige Datei enthält die Anlage und einen kleinen eigenen Viewer und öffnet sich in jedem Browser, ohne DWSIM und ohne Netzwerk. Ziehen Sie, um die Anlage zu drehen, ziehen Sie mit der rechten Maustaste, um sie zu verschieben, und zoomen Sie mit dem Mausrad. Ein Klick auf ein Gerät zeigt seine Karte.
+
+
+
+
+![Die exportierte Webseite in einem Browser: Ein Klick auf V-200 zeigt seine Karte.](images/screens_3d/web_page.jpg)
+
+*Die exportierte Webseite in einem Browser: Ein Klick auf V-200 zeigt seine Karte.*
+
+
+
+In einem Skript schreibt Plant3D.Of(fs).Export(path) dieselben Dateien, ohne das Fenster zu öffnen, wobei die Endung des Pfads das Format bestimmt, und der KI-Assistent erledigt das mit seinem Werkzeug dwsim_3d_export.
 
 #### Leitstand, Rundgänge und Instandhaltung
 
