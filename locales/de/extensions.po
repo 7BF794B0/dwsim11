@@ -2019,6 +2019,15 @@ msgstr "Hydraulisches Profil erstellen"
 msgid "Section | quantity | length (m) | rise (m) | OD / ID (in) | material"
 msgstr "Abschnitt | Menge | Länge (m) | Höhenunterschied (m) | AD / ID (Zoll) | Werkstoff"
 
+#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/Plant3DExportPrompt.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/Plant3DExportPrompt.cs
+msgid "Export the 3D plant"
+msgstr "3D-Anlage exportieren"
+
+#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/Plant3DExportPrompt.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+#, csharp-format
+msgid "The 3D plant could not be exported: {0}"
+msgstr "Die 3D-Anlage konnte nicht exportiert werden: {0}"
+
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/WorkIndicator.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/WorkIndicator.cs
 #, csharp-format
 msgid "The AI Assistant's model could not be read: {0}"
@@ -4243,12 +4252,46 @@ msgid "The trends start when the plant sends its values."
 msgstr "Die Trends beginnen, wenn die Anlage ihre Werte sendet."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "3D model (glTF), plant only"
+msgstr "3D-Modell (glTF), nur die Anlage"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "3D model (glTF), with the trees, vehicles and people around the plant"
+msgstr "3D-Modell (glTF), mit den Bäumen, Fahrzeugen und Personen rund um die Anlage"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "IFC 4 model"
+msgstr "IFC-4-Modell"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Web page for any browser, plant only"
+msgstr "Webseite für jeden Browser, nur die Anlage"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Web page for any browser, with the trees, vehicles and people around the plant"
+msgstr "Webseite für jeden Browser, mit den Bäumen, Fahrzeugen und Personen rund um die Anlage"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+#, csharp-format
+msgid "Exporting the 3D plant to {0}..."
+msgstr "Die 3D-Anlage wird nach {0} exportiert..."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+#, csharp-format
+msgid "The 3D plant was saved to {0}."
+msgstr "Die 3D-Anlage wurde in {0} gespeichert."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "3D Designer/Viewer"
 msgstr "3D-Designer/-Viewer"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "Record 3D Flyby Video (DWSIM 3D)"
 msgstr "3D-Überflugvideo aufnehmen (DWSIM 3D)"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Export 3D Plant (GLB, IFC, Web Page)..."
+msgstr "3D-Anlage exportieren (GLB, IFC, Webseite)..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."

@@ -2704,6 +2704,10 @@ msgid "%s (estimated)"
 msgstr "%s (estimado)"
 
 #: scripts/main.gd
+msgid "Include the trees, vehicles and people around the plant"
+msgstr "Incluir as árvores, os veículos e as pessoas em volta da planta"
+
+#: scripts/main.gd
 msgid "The plant was saved to %s."
 msgstr "A planta foi salva em %s."
 

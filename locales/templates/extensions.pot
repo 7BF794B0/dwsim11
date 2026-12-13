@@ -2015,6 +2015,15 @@ msgstr ""
 msgid "Section | quantity | length (m) | rise (m) | OD / ID (in) | material"
 msgstr ""
 
+#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/Plant3DExportPrompt.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/Plant3DExportPrompt.cs
+msgid "Export the 3D plant"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/Plant3DExportPrompt.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+#, csharp-format
+msgid "The 3D plant could not be exported: {0}"
+msgstr ""
+
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/WorkIndicator.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/WorkIndicator.cs
 #, csharp-format
 msgid "The AI Assistant's model could not be read: {0}"
@@ -4239,11 +4248,45 @@ msgid "The trends start when the plant sends its values."
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "3D model (glTF), plant only"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "3D model (glTF), with the trees, vehicles and people around the plant"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "IFC 4 model"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Web page for any browser, plant only"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Web page for any browser, with the trees, vehicles and people around the plant"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+#, csharp-format
+msgid "Exporting the 3D plant to {0}..."
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+#, csharp-format
+msgid "The 3D plant was saved to {0}."
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "3D Designer/Viewer"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "Record 3D Flyby Video (DWSIM 3D)"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Export 3D Plant (GLB, IFC, Web Page)..."
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs

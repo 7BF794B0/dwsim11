@@ -2963,8 +2963,12 @@ func ask_export(format: String) -> void:
 		dlg.current_dir = scene_file.get_base_dir()
 		base = scene_file.get_file().get_basename()
 	dlg.current_file = base + "." + format
+	var surroundings_option := tr("Include the trees, vehicles and people around the plant")
+	if format != "ifc":
+		dlg.add_option(surroundings_option, PackedStringArray(), 0)
 	dlg.file_selected.connect(func(path: String):
 		var file := path if path.get_extension().to_lower() == format else path + "." + format
+		exporter.with_surroundings = format != "ifc" and bool(dlg.get_selected_options().get(surroundings_option, 0))
 		var wrong := exporter.export_to(file)
 		_show_toast(wrong if wrong != "" else tr("The plant was saved to %s.") % file)
 		dlg.queue_free())
@@ -3267,7 +3271,11 @@ func _run_offline() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--rounds":
 			crew.panel.visible = true
-	# "--export=<file>": writes the plant as GLB, IFC or a web page (by the extension) and quits; exit code 3 on failure
+	# "--export=<file>": writes the plant as GLB, IFC or a web page (by the extension) and quits; exit code 3 on failure;
+	# "--export-surroundings" keeps the trees, vehicles and people in the GLB and the web page
+	for arg in OS.get_cmdline_user_args():
+		if arg == "--export-surroundings":
+			exporter.with_surroundings = true
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--export="):
 			await get_tree().process_frame

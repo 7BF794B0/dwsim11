@@ -1,9 +1,9 @@
 class_name PlantExport
 extends Node
 ## The plant out of the window, for other programs and for people without DWSIM ("Export the plant" in the bottom bar,
-## or "--export=file" with a saved scene). Three files:
+## or "--export=file" with a saved scene; "--export-surroundings" keeps the trees and vehicles). Three files:
 ## - GLB (glTF 2.0): the plant as it is drawn (the equipment, the lines, the rack, the insulation, the plant model, the
-##   structures, the site and its props), each item and line a node named by its tag that carries, as glTF "extras",
+##   structures and the site, and its props when with_surroundings is on), each item and line a node named by its tag that carries, as glTF "extras",
 ##   its tag, its kind and the values of its card.
 ## - IFC 4 (IFC4 ReferenceView, STEP text): each item and line an IFC element of its kind (IfcPump, IfcCompressor,
 ##   IfcHeatExchanger, IfcTank, IfcValve, IfcPipeSegment, else IfcBuildingElementProxy) with its triangles in metres in
@@ -17,6 +17,9 @@ const VIEWER := "res://web/viewer.html"
 var main: Node3D
 ## The text of the last export's problem, or "".
 var last_error := ""
+## Whether the GLB and the web page also carry the props round the plant (trees, vehicles, people); they make the
+## files several times larger, so they stay out unless asked for.
+var with_surroundings := false
 
 
 func _init(owner_main: Node3D) -> void:
@@ -57,7 +60,7 @@ func _objects() -> Array:
 
 
 ## The scenery that goes out with the items: the rack, the insulation, the plant model, the access structures and
-## the site (with its props for the GLB and the web page).
+## the site (with its props when they are asked for, in the GLB and the web page).
 func _scenery(with_props: bool) -> Array:
 	var list := []
 	var roots := [["Pipe rack", main.rack_root], ["Insulation", main.insulation_root], ["Plant model", main.plant_model],
@@ -101,7 +104,7 @@ func _export_tree() -> Node3D:
 		dup.name = name
 		dup.set_meta("dwsim", card)
 		root.add_child(dup)
-	for s in _scenery(true):
+	for s in _scenery(with_surroundings):
 		var src2: Node3D = s[1]
 		var dup2 := src2.duplicate(0) as Node3D
 		_strip(dup2)

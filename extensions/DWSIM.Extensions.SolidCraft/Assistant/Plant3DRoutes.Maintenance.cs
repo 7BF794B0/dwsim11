@@ -74,7 +74,7 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
         {
             var path = Str(p, "path", null);
             if (string.IsNullOrWhiteSpace(path)) return Fail("invalid_argument", "Give the path of the file to write (.glb, .ifc or .html).");
-            var full = plant.Export(path, 600);
+            var full = plant.Export(path, 600, p["surroundings"] != null && p["surroundings"].Type == JTokenType.Boolean && (bool)p["surroundings"]);
             return Json(new JObject { ["success"] = true, ["file"] = full, ["bytes"] = new System.IO.FileInfo(full).Length });
         }
 

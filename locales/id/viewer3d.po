@@ -2703,6 +2703,10 @@ msgid "%s (estimated)"
 msgstr "%s (estimasi)"
 
 #: scripts/main.gd
+msgid "Include the trees, vehicles and people around the plant"
+msgstr "Sertakan pohon, kendaraan, dan orang di sekitar pabrik"
+
+#: scripts/main.gd
 msgid "The plant was saved to %s."
 msgstr "Pabrik disimpan ke %s."
 

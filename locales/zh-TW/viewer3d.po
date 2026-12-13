@@ -2703,6 +2703,10 @@ msgid "%s (estimated)"
 msgstr "%s（估計值）"
 
 #: scripts/main.gd
+msgid "Include the trees, vehicles and people around the plant"
+msgstr "包括裝置周圍的樹木、車輛和人員"
+
+#: scripts/main.gd
 msgid "The plant was saved to %s."
 msgstr "裝置已儲存到 %s。"
 

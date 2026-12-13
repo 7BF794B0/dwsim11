@@ -49,6 +49,12 @@ namespace DWSIM.FluentAPI.Tests
                 var tagged = json["nodes"].Where(n => n["extras"] != null).ToList();
                 Assert.That(tagged.Select(n => (string)n["extras"]["tag"]), Does.Contain("P-1").And.Contain("V-1"));
                 Assert.That(tagged.First(n => (string)n["extras"]["tag"] == "P-1")["extras"]["kind"].ToString(), Is.Not.Empty);
+                Assert.That(json["nodes"].Any(n => (string)n["name"] == "Props"), Is.False, "the trees and vehicles stay out unless asked for");
+
+                var full = File.ReadAllBytes(plant.Export(Path.Combine(dir, "with-surroundings.glb"), 300, true));
+                var fullJson = Newtonsoft.Json.Linq.JObject.Parse(Encoding.UTF8.GetString(full, 20, BitConverter.ToInt32(full, 12)));
+                Assert.That(fullJson["nodes"].Any(n => (string)n["name"] == "Props"), Is.True, "the trees and vehicles go out when asked for");
+                Assert.That(full.Length, Is.GreaterThan(bytes.Length));
 
                 var ifc = File.ReadAllText(plant.Export(Path.Combine(dir, "plant.ifc")));
                 Assert.That(ifc, Does.StartWith("ISO-10303-21;"));
