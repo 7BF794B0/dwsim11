@@ -1380,7 +1380,7 @@ msgstr "卡其色"
 msgid "Equipment"
 msgstr "設備"
 
-#: scripts/dock.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/dock.gd scripts/plant_export.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Site"
 msgstr "場地"
 
@@ -1567,6 +1567,22 @@ msgstr "控制室配置"
 #: scripts/dock.gd
 msgid "Flyby of the plant"
 msgstr "工廠飛越"
+
+#: scripts/dock.gd
+msgid "Export the plant"
+msgstr "匯出裝置"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "3D model (glTF, .glb)"
+msgstr "3D 模型（glTF，.glb）"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "IFC 4 model (.ifc)"
+msgstr "IFC 4 模型（.ifc）"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Web page for any browser (.html)"
+msgstr "適用於任何瀏覽器的網頁（.html）"
 
 #: scripts/dock.gd
 msgid "Follow a person"
@@ -2687,6 +2703,10 @@ msgid "%s (estimated)"
 msgstr "%s（估計值）"
 
 #: scripts/main.gd
+msgid "The plant was saved to %s."
+msgstr "裝置已儲存到 %s。"
+
+#: scripts/main.gd
 msgid "The DWSIM Assistant opened in the DWSIM window with your question."
 msgstr "DWSIM 助手已在 DWSIM 視窗中開啟，並帶有您的問題。"
 
@@ -3189,6 +3209,34 @@ msgstr "反應器"
 #: scripts/model_review.gd
 msgid "other equipment"
 msgstr "其他設備"
+
+#: scripts/plant_export.gd
+msgid "The plant exports to .glb, .ifc or .html files."
+msgstr "裝置可匯出為 .glb、.ifc 或 .html 檔案。"
+
+#: scripts/plant_export.gd
+msgid "The plant couldn't be written as glTF."
+msgstr "無法將裝置寫為 glTF。"
+
+#: scripts/plant_export.gd
+msgid "The file %s can't be written."
+msgstr "無法寫入檔案 %s。"
+
+#: scripts/plant_export.gd
+msgid "The viewer of the web page is missing from the window."
+msgstr "視窗中缺少網頁檢視器。"
+
+#: scripts/plant_export.gd
+msgid "Drag to turn, right-drag to move, wheel to zoom. Click an item for its values."
+msgstr "拖動以旋轉，右鍵拖動以平移，滾輪縮放。單擊項目檢視其數值。"
+
+#: scripts/plant_export.gd
+msgid "Made with DWSIM"
+msgstr "使用 DWSIM 製作"
+
+#: scripts/plant_export.gd
+msgid "The plant doesn't have anything drawn to export."
+msgstr "裝置沒有可匯出的已繪製內容。"
 
 #: scripts/plant_model.gd
 msgid "The 3D window could not read the plant model's view file."

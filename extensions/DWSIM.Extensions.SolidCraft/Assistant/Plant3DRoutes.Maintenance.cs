@@ -32,7 +32,7 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
     /// </summary>
     public static partial class Plant3DRoutes
     {
-        static readonly string[] MaintenanceRouteNames = { "spacing", "maintenance", "maintenance_edit" };
+        static readonly string[] MaintenanceRouteNames = { "spacing", "maintenance", "maintenance_edit", "export" };
 
         static string MaintenanceRoute(Plant3D plant, string route, JObject p)
         {
@@ -41,6 +41,7 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
                 case "spacing": return Spacing(plant, p);
                 case "maintenance": return Maintenance(plant);
                 case "maintenance_edit": return MaintenanceEditRoute(plant, p);
+                case "export": return Export(plant, p);
                 default: return null;
             }
         }
@@ -66,6 +67,15 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
                 })),
                 ["message"] = found.Count == 0 ? "Every pair keeps the distance of the spacing table." : found.Count + " pairs are closer than the spacing table allows."
             });
+        }
+
+        /// <summary>{path}: writes the plant to a .glb, .ifc or .html file (see <see cref="Plant3D.Export"/>).</summary>
+        static string Export(Plant3D plant, JObject p)
+        {
+            var path = Str(p, "path", null);
+            if (string.IsNullOrWhiteSpace(path)) return Fail("invalid_argument", "Give the path of the file to write (.glb, .ifc or .html).");
+            var full = plant.Export(path, 600);
+            return Json(new JObject { ["success"] = true, ["file"] = full, ["bytes"] = new System.IO.FileInfo(full).Length });
         }
 
         static string Maintenance(Plant3D plant)

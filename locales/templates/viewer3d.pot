@@ -1379,7 +1379,7 @@ msgstr ""
 msgid "Equipment"
 msgstr ""
 
-#: scripts/dock.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/dock.gd scripts/plant_export.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Site"
 msgstr ""
 
@@ -1565,6 +1565,22 @@ msgstr ""
 
 #: scripts/dock.gd
 msgid "Flyby of the plant"
+msgstr ""
+
+#: scripts/dock.gd
+msgid "Export the plant"
+msgstr ""
+
+#: scripts/dock.gd scripts/main.gd
+msgid "3D model (glTF, .glb)"
+msgstr ""
+
+#: scripts/dock.gd scripts/main.gd
+msgid "IFC 4 model (.ifc)"
+msgstr ""
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Web page for any browser (.html)"
 msgstr ""
 
 #: scripts/dock.gd
@@ -2686,6 +2702,10 @@ msgid "%s (estimated)"
 msgstr ""
 
 #: scripts/main.gd
+msgid "The plant was saved to %s."
+msgstr ""
+
+#: scripts/main.gd
 msgid "The DWSIM Assistant opened in the DWSIM window with your question."
 msgstr ""
 
@@ -3187,6 +3207,34 @@ msgstr ""
 
 #: scripts/model_review.gd
 msgid "other equipment"
+msgstr ""
+
+#: scripts/plant_export.gd
+msgid "The plant exports to .glb, .ifc or .html files."
+msgstr ""
+
+#: scripts/plant_export.gd
+msgid "The plant couldn't be written as glTF."
+msgstr ""
+
+#: scripts/plant_export.gd
+msgid "The file %s can't be written."
+msgstr ""
+
+#: scripts/plant_export.gd
+msgid "The viewer of the web page is missing from the window."
+msgstr ""
+
+#: scripts/plant_export.gd
+msgid "Drag to turn, right-drag to move, wheel to zoom. Click an item for its values."
+msgstr ""
+
+#: scripts/plant_export.gd
+msgid "Made with DWSIM"
+msgstr ""
+
+#: scripts/plant_export.gd
+msgid "The plant doesn't have anything drawn to export."
 msgstr ""
 
 #: scripts/plant_model.gd

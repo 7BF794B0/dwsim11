@@ -136,6 +136,11 @@ func _groups() -> Array:
 				"show": func(): return not m.link.is_field() and not m.link.is_console()},
 		]},
 		{"id": "flyby", "bar": "bottom", "icon": "drone", "title": "Flyby of the plant", "key": [KEY_B], "hint": "B"},
+		{"id": "export", "bar": "bottom", "icon": "device-floppy", "title": "Export the plant", "rows": [
+			{"icon": "cube", "text": "3D model (glTF, .glb)", "action": func(): m.ask_export("glb")},
+			{"icon": "building-factory-2", "text": "IFC 4 model (.ifc)", "action": func(): m.ask_export("ifc")},
+			{"icon": "external-link", "text": "Web page for any browser (.html)", "action": func(): m.ask_export("html")},
+		]},
 		{"id": "follow", "bar": "bottom", "icon": "users", "title": "Follow a person", "key": [KEY_J], "hint": "J",
 			"on": func(): return m.follow != null and m.follow.active},
 		{"id": "chat", "bar": "bottom", "icon": "message-chatbot", "title": "Chat with the DWSIM Assistant", "key": [KEY_F12], "hint": "F12",

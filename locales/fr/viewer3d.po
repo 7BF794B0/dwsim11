@@ -1380,7 +1380,7 @@ msgstr "Kaki"
 msgid "Equipment"
 msgstr "Équipement"
 
-#: scripts/dock.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/dock.gd scripts/plant_export.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Site"
 msgstr "Site"
 
@@ -1567,6 +1567,22 @@ msgstr "Disposition de la salle de contrôle"
 #: scripts/dock.gd
 msgid "Flyby of the plant"
 msgstr "Survol de l'installation"
+
+#: scripts/dock.gd
+msgid "Export the plant"
+msgstr "Exporter l'installation"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "3D model (glTF, .glb)"
+msgstr "Modèle 3D (glTF, .glb)"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "IFC 4 model (.ifc)"
+msgstr "Modèle IFC 4 (.ifc)"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Web page for any browser (.html)"
+msgstr "Page web pour tout navigateur (.html)"
 
 #: scripts/dock.gd
 msgid "Follow a person"
@@ -2687,6 +2703,10 @@ msgid "%s (estimated)"
 msgstr "%s (estimé)"
 
 #: scripts/main.gd
+msgid "The plant was saved to %s."
+msgstr "L'installation a été enregistrée dans %s."
+
+#: scripts/main.gd
 msgid "The DWSIM Assistant opened in the DWSIM window with your question."
 msgstr "L'Assistant DWSIM s'est ouvert dans la fenêtre de DWSIM avec votre question."
 
@@ -3189,6 +3209,34 @@ msgstr "réacteur"
 #: scripts/model_review.gd
 msgid "other equipment"
 msgstr "autre équipement"
+
+#: scripts/plant_export.gd
+msgid "The plant exports to .glb, .ifc or .html files."
+msgstr "L'installation s'exporte en fichiers .glb, .ifc ou .html."
+
+#: scripts/plant_export.gd
+msgid "The plant couldn't be written as glTF."
+msgstr "L'installation n'a pas pu être écrite en glTF."
+
+#: scripts/plant_export.gd
+msgid "The file %s can't be written."
+msgstr "Le fichier %s ne peut pas être écrit."
+
+#: scripts/plant_export.gd
+msgid "The viewer of the web page is missing from the window."
+msgstr "Le visualiseur de la page web manque dans la fenêtre."
+
+#: scripts/plant_export.gd
+msgid "Drag to turn, right-drag to move, wheel to zoom. Click an item for its values."
+msgstr "Faites glisser pour tourner, glisser avec le bouton droit pour déplacer, la molette pour zoomer. Cliquez sur un élément pour voir ses valeurs."
+
+#: scripts/plant_export.gd
+msgid "Made with DWSIM"
+msgstr "Réalisé avec DWSIM"
+
+#: scripts/plant_export.gd
+msgid "The plant doesn't have anything drawn to export."
+msgstr "L'installation n'a rien de dessiné à exporter."
 
 #: scripts/plant_model.gd
 msgid "The 3D window could not read the plant model's view file."

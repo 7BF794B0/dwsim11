@@ -623,6 +623,24 @@ turning the box off gives the materials back. A point of the measure lands only 
 `--selftest-item=measure`, with any scene, measures between two items, cuts the plant round one of them and checks the
 centres of the panel rows.
 
+
+## Export
+
+"Export the plant" in the bottom bar writes the plant to a file (plant_export.gd), and `--export=<file>` does the same
+for a saved scene and quits (exit code 3 when it fails); the FluentAPI's Plant3D.Export and the assistant's route
+`plant3d/export` run the window that way with `--headless`. The extension picks the format:
+- **.glb:** glTF 2.0 from GLTFDocument, of a copy of the drawn plant without labels, lights, particles, sounds and
+  transparent overlays; each item and line is a node named by its tag, with {tag, kind, values} as glTF extras (a
+  GLTFDocumentExtension writes them from the node's "dwsim" meta).
+- **.ifc:** IFC 4 (ReferenceView) STEP text written by the window: each item and line an element of its kind (IfcPump,
+  IfcCompressor, IfcHeatExchanger, IfcTank, IfcValve, IfcPipeSegment, else IfcBuildingElementProxy) placed on the site,
+  its triangles as IfcTriangulatedFaceSet in metres in the plant's frame, one face set per colour with its surface style,
+  and a property set "DWSIM" with the tag, the kind and the values of the card; the rack, the insulation, the plant
+  model, the access structures and the site come as proxies.
+- **.html:** web/viewer.html with the GLB inside as base 64: a WebGL viewer of its own (no libraries) that turns, pans
+  and zooms the plant, frames the items and lines, and shows the card of the clicked object from its extras. The web
+  folder is in the include filter of the export presets.
+
 ## Flyby videos
 
 B plays a flyby in the window (B or Esc stops it): a perspective camera opens on the whole plant,

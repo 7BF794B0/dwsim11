@@ -113,6 +113,8 @@ var envelopes: MaintenanceEnvelopes
 ## Measuring between two points of the plant (Shift+M) and the section box that cuts it (Shift+S).
 var measure: PlantMeasure
 var section: PlantSection
+## The plant out of the window: GLB, IFC 4 and a web page.
+var exporter: PlantExport
 var drainage_tools: DrainageTools
 ## The look and sound of building and demolishing (effects.gd).
 var effects: SiteEffects
@@ -416,6 +418,8 @@ func _ready() -> void:
 	add_child(measure)
 	section = PlantSection.new(self)
 	add_child(section)
+	exporter = PlantExport.new(self)
+	add_child(exporter)
 	drainage_tools = DrainageTools.new(self)
 	add_child(drainage_tools)
 	effects = SiteEffects.new(self)
@@ -2946,6 +2950,29 @@ func prop_value(value: String) -> String:
 	return tr(value)
 
 
+## Asks where to save the plant in a format ("glb", "ifc" or "html"), next to the simulation by default, and writes it.
+func ask_export(format: String) -> void:
+	var dlg := FileDialog.new()
+	dlg.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	dlg.access = FileDialog.ACCESS_FILESYSTEM
+	dlg.use_native_dialog = true
+	var filters := {"glb": tr("3D model (glTF, .glb)"), "ifc": tr("IFC 4 model (.ifc)"), "html": tr("Web page for any browser (.html)")}
+	dlg.filters = PackedStringArray(["*.%s ; %s" % [format, filters.get(format, format)]])
+	var base := scene_name if scene_name != "" else "plant"
+	if scene_file != "":
+		dlg.current_dir = scene_file.get_base_dir()
+		base = scene_file.get_file().get_basename()
+	dlg.current_file = base + "." + format
+	dlg.file_selected.connect(func(path: String):
+		var file := path if path.get_extension().to_lower() == format else path + "." + format
+		var wrong := exporter.export_to(file)
+		_show_toast(wrong if wrong != "" else tr("The plant was saved to %s.") % file)
+		dlg.queue_free())
+	dlg.canceled.connect(func(): dlg.queue_free())
+	add_child(dlg)
+	dlg.popup_centered()
+
+
 func _show_toast(text: String) -> void:
 	toast.text = text
 	toast.size = Vector2.ZERO  # down to the new text
@@ -3240,6 +3267,16 @@ func _run_offline() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--rounds":
 			crew.panel.visible = true
+	# "--export=<file>": writes the plant as GLB, IFC or a web page (by the extension) and quits; exit code 3 on failure
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--export="):
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var wrong := exporter.export_to(arg.substr(9))
+			if wrong != "":
+				printerr(wrong)
+			get_tree().quit(3 if wrong != "" else 0)
+			return
 	# "--measure=<s>": draws without vsync for that long, prints the frame rate, the draw calls,
 	# the triangles and the video memory, and quits (a check of how heavy a scene is); with a
 	# point cloud it also prints the points drawn

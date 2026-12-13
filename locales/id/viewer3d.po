@@ -1380,7 +1380,7 @@ msgstr "Khaki"
 msgid "Equipment"
 msgstr "Peralatan"
 
-#: scripts/dock.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/dock.gd scripts/plant_export.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Site"
 msgstr "Lokasi"
 
@@ -1567,6 +1567,22 @@ msgstr "Tata letak ruang kendali"
 #: scripts/dock.gd
 msgid "Flyby of the plant"
 msgstr "Terbang lintas pabrik"
+
+#: scripts/dock.gd
+msgid "Export the plant"
+msgstr "Ekspor pabrik"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "3D model (glTF, .glb)"
+msgstr "Model 3D (glTF, .glb)"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "IFC 4 model (.ifc)"
+msgstr "Model IFC 4 (.ifc)"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Web page for any browser (.html)"
+msgstr "Halaman web untuk peramban apa pun (.html)"
 
 #: scripts/dock.gd
 msgid "Follow a person"
@@ -2687,6 +2703,10 @@ msgid "%s (estimated)"
 msgstr "%s (estimasi)"
 
 #: scripts/main.gd
+msgid "The plant was saved to %s."
+msgstr "Pabrik disimpan ke %s."
+
+#: scripts/main.gd
 msgid "The DWSIM Assistant opened in the DWSIM window with your question."
 msgstr "Asisten DWSIM terbuka di jendela DWSIM dengan pertanyaan Anda."
 
@@ -3189,6 +3209,34 @@ msgstr "reaktor"
 #: scripts/model_review.gd
 msgid "other equipment"
 msgstr "peralatan lain"
+
+#: scripts/plant_export.gd
+msgid "The plant exports to .glb, .ifc or .html files."
+msgstr "Pabrik diekspor ke berkas .glb, .ifc, atau .html."
+
+#: scripts/plant_export.gd
+msgid "The plant couldn't be written as glTF."
+msgstr "Pabrik tidak dapat ditulis sebagai glTF."
+
+#: scripts/plant_export.gd
+msgid "The file %s can't be written."
+msgstr "Berkas %s tidak dapat ditulis."
+
+#: scripts/plant_export.gd
+msgid "The viewer of the web page is missing from the window."
+msgstr "Penampil halaman web tidak ada di jendela."
+
+#: scripts/plant_export.gd
+msgid "Drag to turn, right-drag to move, wheel to zoom. Click an item for its values."
+msgstr "Seret untuk memutar, seret dengan tombol kanan untuk menggeser, roda untuk memperbesar. Klik sebuah item untuk melihat nilainya."
+
+#: scripts/plant_export.gd
+msgid "Made with DWSIM"
+msgstr "Dibuat dengan DWSIM"
+
+#: scripts/plant_export.gd
+msgid "The plant doesn't have anything drawn to export."
+msgstr "Pabrik tidak memiliki gambar apa pun untuk diekspor."
 
 #: scripts/plant_model.gd
 msgid "The 3D window could not read the plant model's view file."

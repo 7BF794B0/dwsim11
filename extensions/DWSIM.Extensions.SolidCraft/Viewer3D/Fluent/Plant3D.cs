@@ -534,6 +534,47 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
         {
             return new Plant3DRender(this);
         }
+
+        /// <summary>
+        /// Writes the plant to a file, in the format of its extension: .glb (glTF 2.0, each item and line a node named by
+        /// its tag with its kind and the values of its card as "extras"), .ifc (IFC 4, each item and line an element of
+        /// its kind with its triangles and a property set "DWSIM") or .html (a web page with the plant inside and a viewer
+        /// of its own, for any browser). The DWSIM 3D window does it on its own, without a window on the screen. Returns
+        /// the full path of the file.
+        /// </summary>
+        public string Export(string path, int timeoutSeconds = 300)
+        {
+            var ext = (Path.GetExtension(path) ?? "").ToLowerInvariant();
+            if (ext != ".glb" && ext != ".ifc" && ext != ".html" && ext != ".htm") throw new Plant3DException("the plant exports to .glb, .ifc or .html files");
+            var full = Path.GetFullPath(path);
+            var folder = Path.GetDirectoryName(full);
+            if (!string.IsNullOrEmpty(folder)) Directory.CreateDirectory(folder);
+            var work = Path.Combine(Path.GetTempPath(), "dwsim3d-export-" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(work);
+            try
+            {
+                var scene = Path.Combine(work, "scene.json");
+                SaveScene(scene);
+                string exe, prefix;
+                if (!ViewerLauncher.Resolve(out exe, out prefix)) throw new Plant3DException("the DWSIM 3D window was not found next to DWSIM (folder " + ViewerLauncher.FolderName + ")");
+                if (File.Exists(full)) File.Delete(full);
+                var args = "--headless " + prefix + "--audio-driver Dummy -- --mute \"--dwsim-scene=" + scene + "\" \"--export=" + full + "\"";
+                using (var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe, args) { UseShellExecute = false, CreateNoWindow = true }))
+                {
+                    if (!p.WaitForExit(timeoutSeconds * 1000))
+                    {
+                        try { p.Kill(); } catch (Exception) { }
+                        throw new Plant3DException("the DWSIM 3D window did not finish the export within " + timeoutSeconds + " s");
+                    }
+                }
+                if (!File.Exists(full)) throw new Plant3DException("the DWSIM 3D window did not write " + full);
+                return full;
+            }
+            finally
+            {
+                try { Directory.Delete(work, true); } catch (Exception) { }
+            }
+        }
     }
 
     /// <summary>
