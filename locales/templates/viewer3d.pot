@@ -1403,6 +1403,10 @@ msgstr ""
 msgid "Spacing check between the equipment"
 msgstr ""
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr ""
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr ""
@@ -1785,6 +1789,90 @@ msgstr ""
 
 #: scripts/drainage_tools.gd
 msgid "Puts the slop tank where you click on the ground"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr ""
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr ""
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr ""
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
 msgstr ""
 
 #: scripts/environment.gd
@@ -3535,10 +3623,6 @@ msgstr ""
 msgid "Message to the field"
 msgstr ""
 
-#: scripts/room_screens.gd scripts/spacing.gd
-msgid "Set"
-msgstr ""
-
 #: scripts/site_builder.gd
 msgid "Site: %s"
 msgstr ""
@@ -3854,10 +3938,6 @@ msgstr ""
 
 #: scripts/spacing.gd
 msgid "The spacing table changes in DWSIM's own 3D window."
-msgstr ""
-
-#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
 msgstr ""
 
 #: scripts/spacing.gd

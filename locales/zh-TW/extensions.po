@@ -3551,6 +3551,33 @@ msgid "{0} tee"
 msgid_plural "{0} tees"
 msgstr[0] "{0} 個三通"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+msgid "The change of an envelope needs its id."
+msgstr "更改檢修空間需要其 id。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+msgid "The change of a crane pad needs its id."
+msgstr "更改吊車站位需要其 id。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+msgid "The change of a laydown area needs its id."
+msgstr "更改堆放區需要其 id。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+#, csharp-format
+msgid "The maintenance setting {0} needs a number."
+msgstr "檢修設定 {0} 需要一個數字。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+#, csharp-format
+msgid "The maintenance doesn't have a setting called {0}."
+msgstr "檢修沒有名為 {0} 的設定。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+#, csharp-format
+msgid "The maintenance doesn't have a change called {0}."
+msgstr "檢修沒有名為 {0} 的更改。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/DwfReader.cs
 msgid "The DWF file is not a package DWSIM can read (DWF 6 or later, or DWFx)."
 msgstr "該 DWF 檔案不是 DWSIM 可以讀取的包（DWF 6 或更高版本，或 DWFx）。"

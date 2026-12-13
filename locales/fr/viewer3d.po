@@ -1404,6 +1404,10 @@ msgstr "Colorer l'installation selon une variable de procédé"
 msgid "Spacing check between the equipment"
 msgstr "Vérification des distances entre les équipements"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr "Enveloppes de maintenance et aires de grue"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "Indicateurs en direct et étiquettes du jumeau"
@@ -1787,6 +1791,90 @@ msgstr "Place le séparateur eau-huile là où vous cliquez sur le sol"
 #: scripts/drainage_tools.gd
 msgid "Puts the slop tank where you click on the ground"
 msgstr "Place le bac à slops là où vous cliquez sur le sol"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr "%s : %s, bloquée par %s"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr "%s : %s, hors de portée d'un véhicule"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr "Aire de dépose pour %s"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr "Aire de dépose pour %s, hors de portée d'un véhicule"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr "Aire de grue pour %s : à %s m, crochet à %s m"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr "Aire de grue pour %s : %s"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr "Aire de grue pour %s, hors de portée d'un véhicule"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr "Maintenance : DWSIM est consulté"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr "Maintenance : %d endroits ont besoin de place ou d'accès"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr "Maintenance : %d enveloppes dégagées"
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr "%s : une grue ne trouve pas de place à portée"
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr "Rétablir une enveloppe laissée de côté"
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr "La maintenance se modifie dans la fenêtre 3D de DWSIM."
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr "Autre côté"
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr "Tourne l'enveloppe choisie de l'autre côté de son équipement."
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr "Laisser de côté"
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr "Laisse l'enveloppe choisie hors de l'unité, quand l'équipe fait ce travail autrement."
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr "Appliquer"
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr "Garde avec l'unité le rayon de travail et le crochet le plus haut de la grue."
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Vérification"
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
+msgstr "Active ou désactive la vérification de maintenance de l'unité."
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -3538,10 +3626,6 @@ msgstr "Le terrain n'a pas encore appelé."
 msgid "Message to the field"
 msgstr "Message au terrain"
 
-#: scripts/room_screens.gd scripts/spacing.gd
-msgid "Set"
-msgstr "Appliquer"
-
 #: scripts/site_builder.gd
 msgid "Site: %s"
 msgstr "Site: %s"
@@ -3860,10 +3944,6 @@ msgstr "Exclu de la vérification"
 #: scripts/spacing.gd
 msgid "The spacing table changes in DWSIM's own 3D window."
 msgstr "La table des distances se modifie dans la fenêtre 3D de DWSIM."
-
-#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Vérification"
 
 #: scripts/spacing.gd
 msgid "Turns the spacing check of the plant on or off."

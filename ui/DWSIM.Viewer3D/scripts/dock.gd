@@ -72,6 +72,8 @@ func _groups() -> Array:
 				"on": func(): return m.colour_mode != null and m.colour_mode.is_on()},
 			{"icon": "ruler-measure", "text": "Spacing check between the equipment", "key": [KEY_X], "hint": "X",
 				"on": func(): return m.spacing != null and m.spacing.shown},
+			{"icon": "bulldozer", "text": "Maintenance envelopes and crane pads", "key": [KEY_X, true], "hint": "Shift+X",
+				"on": func(): return m.envelopes != null and m.envelopes.shown},
 			{"icon": "gauge", "text": "Live gauges and twin labels", "key": [KEY_H], "hint": "H",
 				"on": func(): return m.live != null and m.live.shown, "show": func(): return m.live != null},
 			{"icon": "wall", "text": "Insulation", "key": [KEY_I], "hint": "I",

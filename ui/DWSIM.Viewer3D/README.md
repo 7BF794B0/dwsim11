@@ -586,6 +586,24 @@ they land. The panel's edits go as "spacing.edit" and are a step of the undo. Th
 Check (code SPACING_TOO_CLOSE) when the plant was arranged in the 3D window. `--selftest-item=spacing`, with the scene
 SpacingCheckTests writes to SPACING_SCENE_OUT, checks the pairs, a drag and the centres of the panel rows.
 
+## Maintenance envelopes and crane pads
+
+Shift+X (or "Maintenance envelopes and crane pads" in the Layers menu) shows the maintenance of the plant
+(envelopes.gd): the spaces kept free to pull out tube bundles, take out pump and compressor rotors, lower column
+internals and reactor catalyst, withdraw filter elements and lift valves from 8 in, as boxes that are green when they
+are clear and red when something stands in them; the laydown area DWSIM proposes beside each group of equipment, in
+amber; and a crane pad for each heavy lift, in blue, with the hook's way up from the pad, over at the swing height and
+down to the lift. DWSIM works these out in MaintenanceLayout, MaintenanceAccess and CraneLift (SolidCraft, key
+Plant3DMaintenance), and a vehicle 3 m wide has to reach each drop zone, bundle, laydown area and pad from a road of
+the site (or from the edge of the plant when the site doesn't have roads). The data isn't in the scene: while the layer
+is shown, the window asks for it ("maintenance.basis") after each change of the plant, and the answer is
+"maintenance.info". In edit mode the user drags a crane pad or a laydown area to a new place; the panel at the bottom
+left lists the places that need room or access first, turns the picked envelope to the other side, leaves it out or
+brings it back, and sets the crane's working radius and highest hook. The edits go as "maintenance.edit" and are a step
+of the undo. The site the window draws on its own until the user adopts it (fence, road, control room, vehicles) isn't
+counted. `--selftest-item=maintenance`, with the scene MaintenanceLayoutTests writes to MAINTENANCE_SCENE_OUT, checks
+the layer, a drag of a pad and the centres of the panel rows.
+
 ## Flyby videos
 
 B plays a flyby in the window (B or Esc stops it): a perspective camera opens on the whole plant,

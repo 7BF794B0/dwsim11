@@ -1404,6 +1404,10 @@ msgstr "Colorear la planta por una variable de proceso"
 msgid "Spacing check between the equipment"
 msgstr "Verificación de distancias entre los equipos"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr "Envolventes de mantenimiento y bases de grúa"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "Indicadores en vivo y etiquetas del gemelo"
@@ -1787,6 +1791,90 @@ msgstr "Pone el separador agua-aceite donde haga clic en el suelo"
 #: scripts/drainage_tools.gd
 msgid "Puts the slop tank where you click on the ground"
 msgstr "Pone el tanque de slop donde haga clic en el suelo"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr "%s: %s, bloqueada por %s"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr "%s: %s, fuera del alcance de un vehículo"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr "Área de acopio para %s"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr "Área de acopio para %s, fuera del alcance de un vehículo"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr "Base de grúa para %s: a %s m, gancho a %s m"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr "Base de grúa para %s: %s"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr "Base de grúa para %s, fuera del alcance de un vehículo"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr "Mantenimiento: consultando a DWSIM"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr "Mantenimiento: %d lugares necesitan espacio o acceso"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr "Mantenimiento: %d envolventes libres"
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr "%s: una grúa no encuentra lugar a su alcance"
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr "Recuperar una envolvente dejada fuera"
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr "El mantenimiento se cambia en la propia ventana 3D de DWSIM."
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr "Otro lado"
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr "Gira la envolvente elegida al otro lado de su equipo."
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr "Dejar fuera"
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr "Deja la envolvente elegida fuera de la planta, cuando el equipo hace ese trabajo de otra forma."
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr "Aplicar"
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr "Guarda con la planta el radio de trabajo y el gancho más alto de la grúa."
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Verificación"
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
+msgstr "Activa o desactiva la comprobación de mantenimiento de la planta."
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -3538,10 +3626,6 @@ msgstr "El campo todavía no ha llamado."
 msgid "Message to the field"
 msgstr "Mensaje al campo"
 
-#: scripts/room_screens.gd scripts/spacing.gd
-msgid "Set"
-msgstr "Aplicar"
-
 #: scripts/site_builder.gd
 msgid "Site: %s"
 msgstr "Área de la planta: %s"
@@ -3860,10 +3944,6 @@ msgstr "Fuera de la verificación"
 #: scripts/spacing.gd
 msgid "The spacing table changes in DWSIM's own 3D window."
 msgstr "La tabla de distancias se cambia en la ventana 3D del propio DWSIM."
-
-#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Verificación"
 
 #: scripts/spacing.gd
 msgid "Turns the spacing check of the plant on or off."

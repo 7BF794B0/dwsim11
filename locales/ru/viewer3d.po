@@ -1404,6 +1404,10 @@ msgstr "Окрасить установку по технологическом�
 msgid "Spacing check between the equipment"
 msgstr "Проверка расстояний между оборудованием"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr "Зоны обслуживания и площадки кранов"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "Живые индикаторы и метки двойника"
@@ -1787,6 +1791,90 @@ msgstr "Ставит нефтеловушку туда, где вы щёлкне
 #: scripts/drainage_tools.gd
 msgid "Puts the slop tank where you click on the ground"
 msgstr "Ставит ёмкость некондиции туда, где вы щёлкнете по земле"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr "%s: %s, мешает %s"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr "%s: %s, вне досягаемости транспорта"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr "Площадка складирования для %s"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr "Площадка складирования для %s, вне досягаемости транспорта"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr "Площадка крана для %s: в %s м, крюк на %s м"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr "Площадка крана для %s: %s"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr "Площадка крана для %s, вне досягаемости транспорта"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr "Обслуживание: запрос к DWSIM"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr "Обслуживание: %d мест требуют места или подъезда"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr "Обслуживание: %d зон свободны"
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr "%s: кран не находит места в пределах досягаемости"
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr "Вернуть исключённую зону обслуживания"
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr "Обслуживание меняется в собственном 3D-окне DWSIM."
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr "Другая сторона"
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr "Поворачивает выбранную зону на другую сторону оборудования."
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr "Исключить"
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr "Исключает выбранную зону из установки, если бригада выполняет эту работу иначе."
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr "Задать"
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr "Сохраняет с установкой рабочий вылет и наибольшую высоту крюка крана."
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Проверка"
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
+msgstr "Включает или выключает проверку обслуживания установки."
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -3538,10 +3626,6 @@ msgstr "Поле ещё не выходило на связь."
 msgid "Message to the field"
 msgstr "Сообщение в поле"
 
-#: scripts/room_screens.gd scripts/spacing.gd
-msgid "Set"
-msgstr "Задать"
-
 #: scripts/site_builder.gd
 msgid "Site: %s"
 msgstr "Площадка: %s"
@@ -3860,10 +3944,6 @@ msgstr "Исключён из проверки"
 #: scripts/spacing.gd
 msgid "The spacing table changes in DWSIM's own 3D window."
 msgstr "Таблица расстояний меняется в собственном 3D-окне DWSIM."
-
-#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Проверка"
 
 #: scripts/spacing.gd
 msgid "Turns the spacing check of the plant on or off."

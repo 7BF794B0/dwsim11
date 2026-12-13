@@ -1404,6 +1404,10 @@ msgstr "按工藝變數為裝置著色"
 msgid "Spacing check between the equipment"
 msgstr "設備間距檢查"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr "檢修空間和吊車站位"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "即時儀表和孿生標籤"
@@ -1787,6 +1791,90 @@ msgstr "把油水分離器放到您在地面上點擊的位置"
 #: scripts/drainage_tools.gd
 msgid "Puts the slop tank where you click on the ground"
 msgstr "把污油槽放到您在地面上點擊的位置"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr "%s：%s，被 %s 阻擋"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr "%s：%s，車輛無法到達"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr "%s 的堆放區"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr "%s 的堆放區，車輛無法到達"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr "%s 的吊車站位：距離 %s m，吊鉤高度 %s m"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr "%s 的吊車站位：%s"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr "%s 的吊車站位，車輛無法到達"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr "檢修：正在詢問 DWSIM"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr "檢修：%d 處需要空間或通道"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr "檢修：%d 個檢修空間暢通"
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr "%s：吊車在作業範圍內找不到位置"
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr "恢復一個已排除的檢修空間"
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr "檢修在 DWSIM 自己的 3D 視窗中更改。"
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr "另一側"
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr "將所選檢修空間轉到其設備的另一側。"
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr "排除"
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr "當團隊以其他方式完成該作業時，將所選檢修空間排除在裝置之外。"
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr "設定"
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr "將吊車的工作半徑和最高吊鉤高度與裝置一起儲存。"
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "檢查"
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
+msgstr "開啟或關閉裝置的檢修檢查。"
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -3538,10 +3626,6 @@ msgstr "現場還沒有呼叫。"
 msgid "Message to the field"
 msgstr "發給現場的訊息"
 
-#: scripts/room_screens.gd scripts/spacing.gd
-msgid "Set"
-msgstr "設定"
-
 #: scripts/site_builder.gd
 msgid "Site: %s"
 msgstr "廠區：%s"
@@ -3860,10 +3944,6 @@ msgstr "不參與檢查"
 #: scripts/spacing.gd
 msgid "The spacing table changes in DWSIM's own 3D window."
 msgstr "間距表在 DWSIM 自身的 3D 視窗中修改。"
-
-#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "檢查"
 
 #: scripts/spacing.gd
 msgid "Turns the spacing check of the plant on or off."

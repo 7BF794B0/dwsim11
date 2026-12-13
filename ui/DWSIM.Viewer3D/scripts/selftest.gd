@@ -57,6 +57,8 @@ func _ready() -> void:
 		_run_firegas()
 	elif item_id == "spacing":
 		_run_spacing()
+	elif item_id == "maintenance":
+		_run_maintenance()
 	elif item_id == "reliefpanel":
 		_run_reliefpanel()
 	elif item_id == "drainage":
@@ -5041,6 +5043,89 @@ func _run_spacing() -> void:
 		res["centre_spread_%d" % int(scale * 100)] = snappedf(spread, 0.01)
 	win.content_scale_factor = 1.0
 	_save_json("selftest_spacing.json", res)
+	get_tree().quit()
+
+
+## The maintenance self-test ("--selftest-item=maintenance", with the scene MaintenanceLayoutTests writes to
+## MAINTENANCE_SCENE_OUT, which carries the maintenance of the plant): Shift+X draws the envelopes, the laydown areas
+## and the crane pads with the panel; in edit mode a drag of a crane pad sends "maintenance.edit" with its new centre,
+## and the panel rows keep their centres at 100 % and 200 %.
+func _run_maintenance() -> void:
+	main.set_edit_mode(true)
+	OS.low_processor_usage_mode = false
+	var mv: MaintenanceEnvelopes = main.envelopes
+	for i in 300:
+		if not mv.info.is_empty() and not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	var res := {}
+	res["envelopes"] = mv.info.get("envelopes", []).size()
+	res["laydowns"] = mv.info.get("laydowns", []).size()
+	res["pads"] = mv.info.get("pads", []).size()
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.0)
+	var e := InputEventKey.new()
+	e.keycode = KEY_X
+	e.physical_keycode = KEY_X
+	e.shift_pressed = true
+	e.pressed = true
+	Input.parse_input_event(e)
+	var up := e.duplicate()
+	up.pressed = false
+	Input.parse_input_event(up)
+	await _wait(0.8)
+	res["shown"] = mv.shown
+	res["panel"] = mv.panel.visible
+	res["nodes"] = mv._root.get_child_count()
+	res["movable"] = mv._movable.size()
+	res["title"] = mv._title.text
+	res["rows"] = mv._list.get_child_count()
+	await _grab("maintenance_1_plant")
+	var pad := ""
+	for id in mv._movable.keys():
+		if mv._movable[id]["kind"] == "pad":
+			pad = str(id)
+			break
+	res["pad"] = pad
+	if pad != "":
+		var r: AABB = mv._movable[pad]["rect"]
+		var c := r.get_center()
+		main.rig.glide_to(c, 40.0, 0.3)
+		await _wait(1.5)
+		await _grab("maintenance_2_pad")
+		var cam: Camera3D = main.rig.camera
+		var from := cam.unproject_position(Vector3(c.x, 0.0, c.z))
+		var to := cam.unproject_position(Vector3(c.x + 4.0, 0.0, c.z))
+		_mouse_move(from, 0)
+		_mouse_button(from, true)
+		for k in range(1, 9):
+			_mouse_move(from.lerp(to, k / 8.0))
+			await get_tree().process_frame
+			await get_tree().process_frame
+		_mouse_button(to, false)
+		await _wait(0.5)
+		res["edit"] = mv.last_edit
+	var win := get_window()
+	for scale in [1.0, 2.0]:
+		win.content_scale_factor = scale
+		await _wait(0.6)
+		var spread := 0.0
+		for row_name in ["maintenance_head", "maintenance_envelope", "maintenance_crane"]:
+			var row := mv.panel.find_child(row_name, true, false) as HBoxContainer
+			if row == null or not row.is_visible_in_tree():
+				continue
+			var centres := []
+			for ch in row.get_children():
+				if ch is Control and (ch as Control).visible:
+					var rr := (ch as Control).get_global_rect()
+					centres.append(rr.position.y + rr.size.y / 2.0)
+			if centres.size() > 1:
+				spread = maxf(spread, float(centres.max()) - float(centres.min()))
+		res["centre_spread_%d" % int(scale * 100)] = snappedf(spread, 0.01)
+		if scale == 2.0:
+			await _grab("maintenance_3_panel_200")
+	win.content_scale_factor = 1.0
+	_save_json("selftest_maintenance.json", res)
 	get_tree().quit()
 
 

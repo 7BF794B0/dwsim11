@@ -1405,6 +1405,10 @@ msgstr "Colorir a planta por uma variável de processo"
 msgid "Spacing check between the equipment"
 msgstr "Verificação de espaçamento entre os equipamentos"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr "Envelopes de manutenção e bases de guindaste"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "Indicadores ao vivo e rótulos do gêmeo"
@@ -1788,6 +1792,90 @@ msgstr "Põe o separador água-óleo onde você clicar no chão"
 #: scripts/drainage_tools.gd
 msgid "Puts the slop tank where you click on the ground"
 msgstr "Põe o tanque de slop onde você clicar no chão"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr "%s: %s, bloqueado por %s"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr "%s: %s, fora do alcance de um veículo"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr "Área de apoio para %s"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr "Área de apoio para %s, fora do alcance de um veículo"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr "Base de guindaste para %s: a %s m, gancho a %s m"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr "Base de guindaste para %s: %s"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr "Base de guindaste para %s, fora do alcance de um veículo"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr "Manutenção: consultando o DWSIM"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr "Manutenção: %d locais precisam de espaço ou acesso"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr "Manutenção: %d envelopes livres"
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr "%s: um guindaste não encontra lugar ao alcance"
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr "Trazer de volta um envelope deixado de fora"
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr "A manutenção é alterada na própria janela 3D do DWSIM."
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr "Outro lado"
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr "Vira o envelope escolhido para o outro lado do seu item."
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr "Deixar de fora"
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr "Deixa o envelope escolhido fora da planta, quando a equipe faz esse serviço de outra forma."
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr "Aplicar"
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr "Guarda com a planta o raio de trabalho e o gancho mais alto do guindaste."
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Verificação"
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
+msgstr "Liga ou desliga a verificação de manutenção da planta."
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -3539,10 +3627,6 @@ msgstr "O campo ainda não chamou."
 msgid "Message to the field"
 msgstr "Mensagem para o campo"
 
-#: scripts/room_screens.gd scripts/spacing.gd
-msgid "Set"
-msgstr "Aplicar"
-
 #: scripts/site_builder.gd
 msgid "Site: %s"
 msgstr "Área da planta: %s"
@@ -3861,10 +3945,6 @@ msgstr "Fora da verificação"
 #: scripts/spacing.gd
 msgid "The spacing table changes in DWSIM's own 3D window."
 msgstr "A tabela de espaçamento é alterada na janela 3D do próprio DWSIM."
-
-#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Verificação"
 
 #: scripts/spacing.gd
 msgid "Turns the spacing check of the plant on or off."

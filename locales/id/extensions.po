@@ -3551,6 +3551,33 @@ msgid "{0} tee"
 msgid_plural "{0} tees"
 msgstr[0] "{0} tee"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+msgid "The change of an envelope needs its id."
+msgstr "Perubahan amplop membutuhkan id-nya."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+msgid "The change of a crane pad needs its id."
+msgstr "Perubahan landasan crane membutuhkan id-nya."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+msgid "The change of a laydown area needs its id."
+msgstr "Perubahan area penumpukan membutuhkan id-nya."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+#, csharp-format
+msgid "The maintenance setting {0} needs a number."
+msgstr "Pengaturan pemeliharaan {0} membutuhkan angka."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+#, csharp-format
+msgid "The maintenance doesn't have a setting called {0}."
+msgstr "Pemeliharaan tidak memiliki pengaturan bernama {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+#, csharp-format
+msgid "The maintenance doesn't have a change called {0}."
+msgstr "Pemeliharaan tidak memiliki perubahan bernama {0}."
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/DwfReader.cs
 msgid "The DWF file is not a package DWSIM can read (DWF 6 or later, or DWFx)."
 msgstr "File DWF bukan paket yang dapat dibaca DWSIM (DWF 6 atau lebih baru, atau DWFx)."

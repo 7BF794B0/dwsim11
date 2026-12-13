@@ -411,6 +411,18 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// </summary>
         public const string SpacingEdit = "spacing.edit";
 
+        /// <summary>
+        /// (): the window asks for the maintenance of the plant while its layer is shown; the answer is "maintenance.info"
+        /// {envelopes: [{id, item, tag, kind, name, box (mm, x0 y0 z0 x1 y1 z1), blockers, flip, heavy, road (the access is
+        /// checked), reach (m from the road, null when a vehicle doesn't get there)}], laydowns: [{id, box (mm, x0 y0 x1 y1),
+        /// items, user, reach}], pads: [{id, lift, tag, kind, name, found, user, reach, radius, hook (m), blockers, centre,
+        /// box (mm)}], off: [ids], settings, roads} (see <see cref="MaintenanceScene"/>).
+        /// </summary>
+        public const string MaintenanceBasis = "maintenance.basis";
+        public const string MaintenanceInfo = "maintenance.info";
+        /// <summary>{op: "off" | "flip" (id, value) | "pad" (id, x, y m) | "laydown" (id, box m) | "set" (name, value) | "on" (value)}: the user changed the maintenance in the window; the answer is "maintenance.info".</summary>
+        public const string MaintenanceEdit = "maintenance.edit";
+
         /// <summary>{op, ...}: the user changed the colour mode in the window (see <see cref="ColourSettings.Apply"/>); the answer is "colour.info".</summary>
         public const string ColourEdit = "colour.edit";
         /// <summary>{op: "rename" | "role" | "model" | "cloth" (id, value) | "add" (name, role?, model?, cloth?) | "remove" (id)}: the user changed the crew in the window (see <see cref="CrewSettings"/>).</summary>

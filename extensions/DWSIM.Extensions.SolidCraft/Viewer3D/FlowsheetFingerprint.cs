@@ -123,6 +123,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             if (props != null && props.TryGetValue(AccessLayout.Key, out access) && access != null) sb.Append("access:").Append(access);
             object spacing;
             if (props != null && props.TryGetValue(SpacingTable.Key, out spacing) && spacing != null) sb.Append("spacing:").Append(spacing);
+            object maintenance;
+            if (props != null && props.TryGetValue(MaintenanceSettings.Key, out maintenance) && maintenance != null) sb.Append("maintenance:").Append(maintenance);
             object relief;
             if (props != null && props.TryGetValue(ReliefSettings.Key, out relief) && relief != null) sb.Append("relief:").Append(relief);
             object drainage;

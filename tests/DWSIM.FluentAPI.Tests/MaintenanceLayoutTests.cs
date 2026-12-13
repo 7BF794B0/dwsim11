@@ -167,5 +167,82 @@ namespace DWSIM.FluentAPI.Tests
             plant.Maintenance.PlacePad(pad.Id, null, null);
             Assert.That(plant.Maintenance.CranePads().First(p => p.Id == pad.Id).User, Is.False);
         }
+
+        [Test]
+        public void TheWindowsMaintenanceInfoAndEdits()
+        {
+            var fs = Plant();
+            var plant = Plant3D.Of(fs.Inner);
+            plant.Place("P-1", -40, 0);
+            plant.Place("V-1", 40, 0);
+            plant.Place("E-1", 0, 0);
+            var info = DWSIM.Extensions.SolidCraft.Viewer3D.MaintenanceScene.Info(fs.Inner);
+            var envelopes = (Newtonsoft.Json.Linq.JArray)info["envelopes"];
+            Assert.That(envelopes.Count, Is.GreaterThanOrEqualTo(3));
+            Assert.That(envelopes.Any(e => (string)e["kind"] == "bundle" && (string)e["name"] == "Tube bundle pull-out"), Is.True);
+            Assert.That(((Newtonsoft.Json.Linq.JArray)info["laydowns"]).Count, Is.EqualTo(3));
+            Assert.That(((Newtonsoft.Json.Linq.JArray)info["pads"]).Count, Is.GreaterThanOrEqualTo(1));
+            var rotor = (string)envelopes.First(e => (string)e["kind"] == "rotor")["id"];
+
+            var s = plant.Maintenance.Settings();
+            Assert.That(DWSIM.Extensions.SolidCraft.Viewer3D.MaintenanceScene.Apply(s, Newtonsoft.Json.Linq.JObject.FromObject(new { op = "off", id = rotor, value = true })), Is.Null);
+            Assert.That(DWSIM.Extensions.SolidCraft.Viewer3D.MaintenanceScene.Apply(s, Newtonsoft.Json.Linq.JObject.FromObject(new { op = "set", name = "radiusM", value = 25.0 })), Is.Null);
+            Assert.That(DWSIM.Extensions.SolidCraft.Viewer3D.MaintenanceScene.Apply(s, Newtonsoft.Json.Linq.JObject.FromObject(new { op = "set", name = "nothing", value = 1.0 })), Is.Not.Null);
+            Assert.That(DWSIM.Extensions.SolidCraft.Viewer3D.MaintenanceScene.Apply(s, Newtonsoft.Json.Linq.JObject.FromObject(new { op = "explode" })), Is.Not.Null);
+            plant.Maintenance.Save(s);
+            info = DWSIM.Extensions.SolidCraft.Viewer3D.MaintenanceScene.Info(fs.Inner);
+            Assert.That(((Newtonsoft.Json.Linq.JArray)info["off"]).Select(x => (string)x), Does.Contain(rotor));
+            Assert.That(((Newtonsoft.Json.Linq.JArray)info["envelopes"]).Any(e => (string)e["id"] == rotor), Is.False);
+            Assert.That((double)info["settings"]["radiusM"], Is.EqualTo(25));
+        }
+
+        /// <summary>The scene of the window's self-test "maintenance" (written to MAINTENANCE_SCENE_OUT): the plant with a site road, an office in a pump's way and the maintenance saved in the scene.</summary>
+        [Test]
+        public void ThePlantOfTheWindowSelfTest()
+        {
+            var fs = Plant();
+            var plant = Plant3D.Of(fs.Inner);
+            plant.Place("P-1", -20, 0);
+            plant.Place("E-1", 5, 0);
+            plant.Place("V-1", 30, 0);
+            plant.Site.AddLine("road", -60, -25, 70, -25);
+            var info = DWSIM.Extensions.SolidCraft.Viewer3D.MaintenanceScene.Info(fs.Inner);
+            Assert.That(((Newtonsoft.Json.Linq.JArray)info["pads"]).Count, Is.GreaterThanOrEqualTo(1));
+            var dump = Environment.GetEnvironmentVariable("MAINTENANCE_SCENE_OUT");
+            if (!string.IsNullOrEmpty(dump))
+            {
+                var scene = DWSIM.Extensions.SolidCraft.Viewer3D.SceneBuilder.Build(fs.Inner);
+                scene["maintenance"] = info;
+                var full = DWSIM.Extensions.SolidCraft.Viewer3D.SceneProtocol.Message(DWSIM.Extensions.SolidCraft.Viewer3D.SceneProtocol.SceneFull);
+                full["scene"] = scene;
+                System.IO.File.WriteAllText(dump, full.ToString());
+            }
+        }
+
+        [Test]
+        public void TheAssistantRoutes()
+        {
+            var fs = Plant();
+            var plant = Plant3D.Of(fs.Inner);
+            plant.Place("P-1", -40, 0);
+            plant.Place("V-1", 40, 0);
+            plant.Place("E-1", 0, 0);
+            Func<string, object, Newtonsoft.Json.Linq.JObject> call = (route, body) => Newtonsoft.Json.Linq.JObject.Parse(
+                DWSIM.Extensions.SolidCraft.Assistant.Plant3DRoutes.Handle(fs.Inner, "POST", route, Newtonsoft.Json.JsonConvert.SerializeObject(body ?? new { }), () => { }));
+            var sp = call("spacing", null);
+            Assert.That((bool)sp["success"], Is.True, sp.ToString());
+            Assert.That(sp["violations"].Count(), Is.EqualTo(0));
+            sp = call("spacing", new { a = "pump", b = "exchanger", m = 50.0 });
+            Assert.That(sp["violations"].Count(), Is.GreaterThan(0), "a 50 m rule between the pump and the exchanger 40 m away");
+            var mt = call("maintenance", null);
+            Assert.That((bool)mt["success"], Is.True, mt.ToString());
+            var rotor = (string)mt["envelopes"].First(e => (string)e["kind"] == "rotor")["id"];
+            mt = call("maintenance_edit", new { op = "off", id = rotor, value = true });
+            Assert.That(mt["off"].Select(x => (string)x), Does.Contain(rotor));
+            var bad = call("maintenance_edit", new { op = "explode" });
+            Assert.That((bool)bad["success"], Is.False);
+            var unknown = call("nothing_here", null);
+            Assert.That((string)unknown["message"], Does.Contain("maintenance_edit"));
+        }
     }
 }

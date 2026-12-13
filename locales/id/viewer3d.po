@@ -1404,6 +1404,10 @@ msgstr "Warnai pabrik menurut variabel proses"
 msgid "Spacing check between the equipment"
 msgstr "Pemeriksaan jarak antarperalatan"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr "Amplop pemeliharaan dan landasan crane"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "Indikator langsung dan label kembaran"
@@ -1787,6 +1791,90 @@ msgstr "Menempatkan separator minyak-air di tempat Anda mengklik tanah"
 #: scripts/drainage_tools.gd
 msgid "Puts the slop tank where you click on the ground"
 msgstr "Menempatkan tangki slop di tempat Anda mengklik tanah"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr "%s: %s, terhalang oleh %s"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr "%s: %s, di luar jangkauan kendaraan"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr "Area penumpukan untuk %s"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr "Area penumpukan untuk %s, di luar jangkauan kendaraan"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr "Landasan crane untuk %s: berjarak %s m, kait pada %s m"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr "Landasan crane untuk %s: %s"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr "Landasan crane untuk %s, di luar jangkauan kendaraan"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr "Pemeliharaan: menanyakan DWSIM"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr "Pemeliharaan: %d tempat membutuhkan ruang atau akses"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr "Pemeliharaan: %d amplop bebas"
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr "%s: crane tidak menemukan tempat dalam jangkauan"
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr "Kembalikan amplop yang dikecualikan"
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr "Pemeliharaan diubah di jendela 3D DWSIM sendiri."
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr "Sisi lain"
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr "Memutar amplop yang dipilih ke sisi lain itemnya."
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr "Kecualikan"
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr "Mengecualikan amplop yang dipilih dari pabrik, jika tim mengerjakan pekerjaan itu dengan cara lain."
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr "Terapkan"
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr "Menyimpan radius kerja dan kait tertinggi crane bersama pabrik."
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Pemeriksaan"
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
+msgstr "Menyalakan atau mematikan pemeriksaan pemeliharaan pabrik."
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -3538,10 +3626,6 @@ msgstr "Lapangan belum memanggil."
 msgid "Message to the field"
 msgstr "Pesan ke lapangan"
 
-#: scripts/room_screens.gd scripts/spacing.gd
-msgid "Set"
-msgstr "Terapkan"
-
 #: scripts/site_builder.gd
 msgid "Site: %s"
 msgstr "Lokasi: %s"
@@ -3860,10 +3944,6 @@ msgstr "Dikeluarkan dari pemeriksaan"
 #: scripts/spacing.gd
 msgid "The spacing table changes in DWSIM's own 3D window."
 msgstr "Tabel jarak diubah di jendela 3D DWSIM sendiri."
-
-#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Pemeriksaan"
 
 #: scripts/spacing.gd
 msgid "Turns the spacing check of the plant on or off."

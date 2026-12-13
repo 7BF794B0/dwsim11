@@ -2688,6 +2688,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case SceneProtocol.DrainageEdit: return DrainageEdit(m);
                 case SceneProtocol.SpacingEdit: return SpacingEdit(m);
                 case SceneProtocol.ColourBasis: return ColourInfo();
+                case SceneProtocol.MaintenanceBasis: return MaintenanceInfo();
+                case SceneProtocol.MaintenanceEdit: return MaintenanceEdit(m);
                 case SceneProtocol.ColourEdit: return ColourEdit(m);
                 case SceneProtocol.CrewEdit: return CrewEdit(m);
                 case SceneProtocol.SiteAdopt: return SiteAdopt(m);
@@ -2873,6 +2875,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             public string Relief;
             public string Drainage;
             public string Spacing;
+            public string Maintenance;
             public string Crew;
             public System.Xml.Linq.XDocument Flowsheet;
         }
@@ -2888,7 +2891,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         Step Capture(bool flowsheet)
         {
-            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs), Drainage = DrainageSettings.Text(fs), Spacing = SpacingTable.Text(fs), Crew = CrewSettings.Text(fs) };
+            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs), Drainage = DrainageSettings.Text(fs), Spacing = SpacingTable.Text(fs), Maintenance = MaintenanceSettings.Text(fs), Crew = CrewSettings.Text(fs) };
             if (flowsheet)
                 try { step.Flowsheet = fs.GetSnapshot(SnapshotType.ObjectAddedOrRemoved); }
                 catch (Exception) { step.Flowsheet = null; }
@@ -2923,6 +2926,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             ReliefSettings.SetText(fs, step.Relief);
             DrainageSettings.SetText(fs, step.Drainage);
             SpacingTable.SetText(fs, step.Spacing);
+            MaintenanceSettings.SetText(fs, step.Maintenance);
             CrewSettings.SetText(fs, step.Crew);
             return null;
         }
@@ -3475,6 +3479,30 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         }
 
         /// <summary>The colour mode for the window's panel: the settings, the compounds of the simulation and the flowsheet's units.</summary>
+        JObject MaintenanceInfo()
+        {
+            var answer = SceneProtocol.Message(SceneProtocol.MaintenanceInfo);
+            try
+            {
+                foreach (var kv in MaintenanceScene.Info(fs)) answer[kv.Key] = kv.Value;
+            }
+            catch (Exception ex) { return Error(ex.Message, SceneProtocol.MaintenanceBasis); }
+            return answer;
+        }
+
+        /// <summary>The user changed the maintenance in the window: a step of the undo; the answer is the maintenance again.</summary>
+        JObject MaintenanceEdit(JObject m)
+        {
+            var s = MaintenanceSettings.Load(fs);
+            string wrong;
+            try { wrong = MaintenanceScene.Apply(s, m); }
+            catch (Exception ex) { wrong = ex.Message; }
+            if (wrong != null) return Error(wrong, SceneProtocol.MaintenanceEdit);
+            Remember();
+            MaintenanceSettings.Save(fs, s);
+            return MaintenanceInfo();
+        }
+
         JObject ColourInfo()
         {
             var answer = SceneProtocol.Message(SceneProtocol.ColourInfo);

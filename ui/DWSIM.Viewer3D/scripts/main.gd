@@ -76,6 +76,7 @@ const SHORTCUTS := [
 		["V", "Values on the plant"],
 		["Shift+V", "Colour the plant by a process variable"],
 		["X", "Spacing check between the equipment"],
+		["Shift+X", "Maintenance envelopes and crane pads"],
 		["H", "Live gauges, twin labels and trends"],
 		["I", "Insulation"],
 		["R", "Pipe rack"],
@@ -105,6 +106,8 @@ var relief_tools: ReliefTools
 var colour_mode: ColourMode
 ## The spacing check: the pairs closer than the spacing table allows, live while dragging (X).
 var spacing: SpacingView
+## The maintenance: the envelopes, the laydown areas and the crane pads, asked from DWSIM while shown (Shift+X).
+var envelopes: MaintenanceEnvelopes
 var drainage_tools: DrainageTools
 ## The look and sound of building and demolishing (effects.gd).
 var effects: SiteEffects
@@ -402,6 +405,8 @@ func _ready() -> void:
 	add_child(colour_mode)
 	spacing = SpacingView.new(self)
 	add_child(spacing)
+	envelopes = MaintenanceEnvelopes.new(self)
+	add_child(envelopes)
 	drainage_tools = DrainageTools.new(self)
 	add_child(drainage_tools)
 	effects = SiteEffects.new(self)
@@ -817,6 +822,9 @@ func _on_message(m: Dictionary) -> void:
 		"colour.info":
 			if colour_mode != null:
 				colour_mode.on_info(m)
+		"maintenance.info":
+			if envelopes != null:
+				envelopes.on_info(m)
 		"drainage.info":
 			if drainage_tools != null:
 				drainage_tools.on_info(m)
@@ -865,6 +873,8 @@ func _on_message(m: Dictionary) -> void:
 			if about == "file.info" or about == "file.get":
 				files.on_error(m)
 				return
+			if about.begins_with("maintenance.") and envelopes != null:
+				envelopes.on_error()
 			if about == "hello" and field_connect != null:
 				field_connect.fail(str(m.get("message", "")))
 				return
@@ -1240,6 +1250,8 @@ func _load_scene(scene: Dictionary) -> void:
 	access_draw.set_access(scene.get("access"))
 	if spacing != null:
 		spacing.set_info(scene.get("spacing"))
+	if envelopes != null:
+		envelopes.ask()
 	if access_tools != null:
 		access_tools.refresh()
 	if relief_tools != null:
@@ -1259,6 +1271,8 @@ func _load_scene(scene: Dictionary) -> void:
 
 
 func _apply_delta(m: Dictionary) -> void:
+	if envelopes != null:
+		envelopes.ask()
 	if m.has("room"):
 		room.set_layout(m["room"])
 	if m.has("crew") and crew != null:
@@ -1602,6 +1616,8 @@ func _set_selection(ids: Array, tell_dwsim: bool) -> void:
 	_update_ask_button()
 	if spacing != null:
 		spacing.on_selection()
+	if envelopes != null:
+		envelopes.on_selection()
 	if tell_dwsim:
 		var real := selected.filter(func(id): return not str(id).begins_with("line#"))
 		link.send({"type": "select", "ids": real})
@@ -1913,6 +1929,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		# which would take the equipment behind the stack)
 		if hazard != null and hazard.handle(event):
 			return
+		# a crane pad or a laydown area of the maintenance layer
+		if envelopes != null and envelopes.handle(event):
+			return
 		if editor != null and editor.handle(event):
 			return
 	elif _locked_key(event):
@@ -2025,7 +2044,10 @@ func _unhandled_input(event: InputEvent) -> void:
 				KEY_I: insulation_root.visible = not insulation_root.visible
 				KEY_R: rack_root.visible = not rack_root.visible
 				KEY_X:
-					if spacing != null:
+					if (event as InputEventKey).shift_pressed:
+						if envelopes != null:
+							envelopes.toggle()
+					elif spacing != null:
 						spacing.toggle()
 				KEY_G: grid.visible = not grid.visible
 				KEY_F3: set_edit_mode(not edit_mode)
@@ -2317,6 +2339,7 @@ func dock_regions() -> Dictionary:
 		"left": [tw.maint_panel if tw != null else null],
 		"left_bottom": [colour_mode.panel if colour_mode != null else null,
 			spacing.panel if spacing != null else null,
+			envelopes.panel if envelopes != null else null,
 			hazard.legend_panel if hazard != null else null,
 			hud.get_node_or_null("environment_panel")],
 	}
@@ -3161,6 +3184,10 @@ func _run_offline() -> void:
 	var effect = scene.get("hazard")
 	if effect is Dictionary:
 		hazard.show_effect(effect)
+	# the maintenance of the plant, saved with the scene for the pictures and the self-test
+	var upkeep = scene.get("maintenance")
+	if upkeep is Dictionary and envelopes != null:
+		envelopes.on_info(upkeep)
 	if plant_model.loading:
 		await plant_model.loaded
 	for arg in OS.get_cmdline_user_args():

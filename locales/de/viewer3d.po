@@ -1404,6 +1404,10 @@ msgstr "Die Anlage nach einer Prozessgröße einfärben"
 msgid "Spacing check between the equipment"
 msgstr "Abstandsprüfung zwischen den Apparaten"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr "Wartungsräume und Kranstellplätze"
+
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
 msgstr "Live-Anzeigen und Twin-Beschriftungen"
@@ -1787,6 +1791,90 @@ msgstr "Setzt den Öl-Wasser-Abscheider dorthin, wo Sie auf den Boden klicken"
 #: scripts/drainage_tools.gd
 msgid "Puts the slop tank where you click on the ground"
 msgstr "Setzt den Sloptank dorthin, wo Sie auf den Boden klicken"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr "%s: %s, blockiert durch %s"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr "%s: %s, außer Reichweite eines Fahrzeugs"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr "Ablagefläche für %s"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr "Ablagefläche für %s, außer Reichweite eines Fahrzeugs"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr "Kranstellplatz für %s: %s m entfernt, Haken auf %s m"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr "Kranstellplatz für %s: %s"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr "Kranstellplatz für %s, außer Reichweite eines Fahrzeugs"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr "Wartung: DWSIM wird gefragt"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr "Wartung: %d Stellen brauchen Platz oder Zugang"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr "Wartung: %d Wartungsräume frei"
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr "%s: ein Kran findet keinen Platz in Reichweite"
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr "Einen ausgelassenen Wartungsraum zurückholen"
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr "Die Wartung wird im eigenen 3D-Fenster von DWSIM geändert."
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr "Andere Seite"
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr "Dreht den gewählten Wartungsraum auf die andere Seite seines Geräts."
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr "Auslassen"
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr "Lässt den gewählten Wartungsraum aus der Anlage, wenn das Team diese Arbeit anders erledigt."
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr "Setzen"
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr "Speichert den Arbeitsradius und die höchste Hakenhöhe des Krans mit der Anlage."
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Prüfung"
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
+msgstr "Schaltet die Wartungsprüfung der Anlage ein oder aus."
 
 #: scripts/environment.gd
 msgid "s per unit"
@@ -3538,10 +3626,6 @@ msgstr "Das Feld hat sich noch nicht gemeldet."
 msgid "Message to the field"
 msgstr "Nachricht an das Feld"
 
-#: scripts/room_screens.gd scripts/spacing.gd
-msgid "Set"
-msgstr "Setzen"
-
 #: scripts/site_builder.gd
 msgid "Site: %s"
 msgstr "Anlagengelände: %s"
@@ -3860,10 +3944,6 @@ msgstr "Von der Prüfung ausgenommen"
 #: scripts/spacing.gd
 msgid "The spacing table changes in DWSIM's own 3D window."
 msgstr "Die Abstandstabelle wird im 3D-Fenster von DWSIM selbst geändert."
-
-#: scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Prüfung"
 
 #: scripts/spacing.gd
 msgid "Turns the spacing check of the plant on or off."
