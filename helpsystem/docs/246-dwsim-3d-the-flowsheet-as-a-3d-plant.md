@@ -201,6 +201,50 @@ Shift+V, or Colour the plant by a process variable in the Layers menu, colours e
 
 
 
+#### Spacing between the equipment
+
+X, or Spacing check between the equipment in the Layers menu, checks the minimum distances between the equipment and between the equipment and the site. DWSIM gives each item a class from its unit operation and its size (fired heater, compressor, pump, reactor, column, vessel, heat exchanger, air cooler, tank, pressure storage, flare, cooling tower and pipe rack) and each site object a class too (occupied building, other building, road and fence). A table of typical distances between the classes, taken from public practice, says how far apart they have to stand, measured edge to edge on the plan. When two of them are closer than that, a red line joins their closest points, with the distance there is and the one the table asks for.
+
+
+
+
+![The spacing check while a pump is dragged: the amber lines show the pairs that would be too close, and the panel lists the pairs and edits the table.](images/screens_3d/spacing.jpg)
+
+*The spacing check while a pump is dragged: the amber lines show the pairs that would be too close, and the panel lists the pairs and edits the table.*
+
+
+
+- **While you drag:** in edit mode, the window measures the items you drag against their neighbours on each frame and draws the pairs that would be too close in amber. When you drop them, DWSIM checks the plant again, and its result is the one that counts.
+
+- **The table:** the panel at the bottom left lists the pairs (a click frames them), sets the distance of a pair of classes or gives it back the default, and changes the class of the selected item or leaves it out of the check. The typical distances are a starting point: replace them with the distances of your company or of the standard of the project. In a script, Plant3D.Of(fs).Spacing sets the distances and the classes, checks the plant, and exports and imports the table as CSV.
+
+- **Flowsheet Check:** once the plant was arranged in the 3D window, the Flowsheet Check lists the pairs that are too close as well.
+
+#### Maintenance envelopes, laydown areas and crane pads
+
+Shift+X, or Maintenance envelopes and crane pads in the Layers menu, shows the room that the maintenance of the plant needs. DWSIM reserves an envelope for each job from the template and the size of the item: the tube bundle of a shell and tube exchanger comes out on the channel side, the tubes of an air cooler along its length, the rotor and the motor of a pump or a compressor on the driver side, and the internals of a column and the catalyst of a reactor go down to a drop zone at grade. Filters get the room to withdraw their elements, and valves on lines from 8 in get the room to lift them out. An envelope is green when it is clear and red when an item, a line or a building of the site stands in it, and its label says what is in the way. The lines of the item itself don’t count, because they connect to its nozzles.
+
+
+
+
+![The maintenance layer: the envelopes of the pump and the exchanger, the laydown areas in amber, and the crane pad for the tube bundle with the hook’s way from the pad to the lift.](images/screens_3d/maintenance.jpg)
+
+*The maintenance layer: the envelopes of the pump and the exchanger, the laydown areas in amber, and the crane pad for the tube bundle with the hook’s way from the pad to the lift.*
+
+
+
+- **Laydown areas:** DWSIM proposes a laydown area beside each group of equipment, long enough for the largest piece of the group to come out, on the first side that is clear. In edit mode you can drag a laydown area to another place, and DWSIM keeps it there.
+
+- **Access:** a vehicle 3 m wide has to reach each drop zone, bundle and laydown area from a road of the site, without going through items, buildings, fences or walls. A road that crosses a fence is its gate. When the site doesn’t have roads, the vehicle comes from the edge of the plant. The places that a vehicle doesn’t reach turn red.
+
+- **Crane pads:** each heavy lift (a tube bundle, a compressor rotor, the internals of a column or the catalyst of a reactor) gets a crane pad of 8 by 8 m on free ground within the working radius of the crane, 20 m by default, and reachable from a road. The blue line shows the hook’s way: up from the pad, over at the height of the tallest thing between the pad and the lift plus 3 m of room, and down to the lift. A lift turns red when something stands over it, when that swing is higher than the crane’s highest hook (40 m by default), or when the pad is beyond the working radius. You can drag a pad to another place in edit mode. DWSIM doesn’t check the crane’s capacity, because it doesn’t know the weights of the equipment.
+
+- **The panel:** the panel at the bottom left lists the places that need room or access first. When you pick an envelope, Other side turns it to the other side of its item, and Leave out takes it out of the plant when the team does that job another way. The list next to them brings back an envelope that you left out, and the crane’s working radius and highest hook are set below.
+
+- **Scripts and the assistant:** Plant3D.Of(fs).Maintenance lists the envelopes, the laydown areas, the access and the crane pads, and turns, leaves out and places them. The AI assistant reads and changes the same through its spacing, maintenance and maintenance_edit tools.
+
+- **Limitations:** the site that the window draws on its own until you adopt it (the fence, the road, the control room and the vehicles) doesn’t count, so a laydown area or a pad can fall on it. When you adopt the site, DWSIM takes its buildings and roads into account.
+
 #### Control room, rounds and maintenance
 
 You can build a control room from the Buildings category of the Site menu (see Building the site, below). From time to time an operator or an engineer walks out of it, visits two to four units (the ones in alarm first), stops by each one to write a note about its alarm, its error or its main values, and walks back. Maintenance crews also come out, set cones and tape around a unit, and weld, grind, hammer or tighten bolts there for a while, with sparks and sounds, and a second person keeps fire watch while the welder works. K, or the last row of the Site menu, shows the panel with the latest notes and jobs.

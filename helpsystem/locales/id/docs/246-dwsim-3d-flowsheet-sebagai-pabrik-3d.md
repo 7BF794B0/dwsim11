@@ -201,6 +201,50 @@ Shift+V, atau Warnai pabrik menurut variabel proses (Colour the plant by a proce
 
 
 
+#### Jarak antarperalatan
+
+Tombol X, atau Pemeriksaan jarak antarperalatan di menu Lapisan, memeriksa jarak minimum antarperalatan dan antara peralatan dengan tapak. DWSIM memberi setiap item sebuah kelas berdasarkan operasi unit dan ukurannya (pemanas berapi, kompresor, pompa, reaktor, kolom, bejana, penukar panas, pendingin udara, tangki, penyimpanan bertekanan, flare, menara pendingin, dan pipe rack), dan setiap objek tapak juga mendapat kelas (bangunan berpenghuni, bangunan lain, jalan, dan pagar). Sebuah tabel jarak tipikal antarkelas, yang diambil dari praktik publik, menentukan seberapa jauh keduanya harus berjarak, diukur dari tepi ke tepi pada denah. Jika dua di antaranya lebih dekat dari jarak itu, sebuah garis merah menghubungkan titik-titik terdekatnya, dengan jarak yang ada dan jarak yang diminta tabel.
+
+
+
+
+![Pemeriksaan jarak saat sebuah pompa diseret: garis berwarna amber menunjukkan pasangan yang akan terlalu dekat, dan panel mencantumkan pasangan tersebut serta menyunting tabelnya.](images/screens_3d/spacing.jpg)
+
+*Pemeriksaan jarak saat sebuah pompa diseret: garis berwarna amber menunjukkan pasangan yang akan terlalu dekat, dan panel mencantumkan pasangan tersebut serta menyunting tabelnya.*
+
+
+
+- **Saat Anda menyeret:** dalam mode edit, jendela mengukur jarak item yang Anda seret terhadap item di sekitarnya pada setiap frame dan menggambar pasangan yang akan terlalu dekat dengan warna amber. Saat Anda melepaskannya, DWSIM memeriksa pabrik sekali lagi, dan hasil pemeriksaan itulah yang berlaku.
+
+- **Tabel:** panel di kiri bawah mencantumkan pasangan (klik pada pasangan akan membingkainya), mengatur jarak untuk sepasang kelas atau mengembalikannya ke nilai bawaan, dan mengubah kelas item yang dipilih atau mengecualikannya dari pemeriksaan. Jarak tipikal tersebut hanyalah titik awal, jadi gantilah dengan jarak dari perusahaan Anda atau dari standar proyek. Dalam skrip, Plant3D.Of(fs).Spacing mengatur jarak dan kelas, memeriksa pabrik, serta mengekspor dan mengimpor tabel sebagai CSV.
+
+- **Pemeriksaan Diagram Alir:** setelah pabrik ditata di jendela 3D, Pemeriksaan Diagram Alir juga mencantumkan pasangan yang terlalu dekat.
+
+#### Amplop pemeliharaan, area penumpukan, dan landasan crane
+
+Tombol Shift+X, atau Amplop pemeliharaan dan landasan crane di menu Lapisan, menampilkan ruang yang dibutuhkan untuk pemeliharaan pabrik. DWSIM menyediakan sebuah amplop untuk setiap pekerjaan berdasarkan templat dan ukuran item: bundel tabung penukar panas shell and tube dikeluarkan di sisi channel, tabung pendingin udara dikeluarkan sepanjang panjangnya, rotor dan motor pompa atau kompresor dikeluarkan di sisi penggerak, sedangkan internal kolom dan katalis reaktor diturunkan ke zona penurunan di permukaan tanah. Filter mendapat ruang untuk menarik keluar elemennya, dan katup pada jalur berukuran 8 in ke atas mendapat ruang untuk mengangkatnya keluar. Sebuah amplop berwarna hijau jika bebas dan merah jika ada item, jalur, atau bangunan tapak di dalamnya, dan labelnya menyebutkan apa yang menghalangi. Jalur milik item itu sendiri tidak dihitung, karena jalur tersebut terhubung ke nozelnya.
+
+
+
+
+![Lapisan pemeliharaan: amplop pompa dan penukar panas, area penumpukan berwarna amber, dan landasan crane untuk bundel tabung dengan lintasan kait dari landasan ke titik angkat.](images/screens_3d/maintenance.jpg)
+
+*Lapisan pemeliharaan: amplop pompa dan penukar panas, area penumpukan berwarna amber, dan landasan crane untuk bundel tabung dengan lintasan kait dari landasan ke titik angkat.*
+
+
+
+- **Area penumpukan:** DWSIM mengusulkan sebuah area penumpukan di samping setiap kelompok peralatan, yang cukup panjang agar bagian terbesar dari kelompok itu dapat dikeluarkan, pada sisi pertama yang bebas. Dalam mode edit, Anda dapat menyeret area penumpukan ke tempat lain, dan DWSIM akan mempertahankannya di sana.
+
+- **Akses:** kendaraan selebar 3 m harus dapat mencapai setiap zona penurunan, bundel, dan area penumpukan dari jalan di tapak, tanpa melewati item, bangunan, pagar, atau dinding. Jika sebuah jalan memotong pagar, titik potong itu menjadi gerbangnya. Jika tapak tidak memiliki jalan, kendaraan datang dari tepi pabrik. Tempat yang tidak dapat dicapai kendaraan berubah menjadi merah.
+
+- **Landasan crane:** setiap pengangkatan berat (bundel tabung, rotor kompresor, internal kolom, atau katalis reaktor) mendapat landasan crane berukuran 8 kali 8 m di lahan bebas yang berada dalam radius kerja crane, 20 m secara bawaan, dan dapat dicapai dari jalan. Garis biru menunjukkan lintasan kait: naik dari landasan, melintas pada ketinggian benda tertinggi di antara landasan dan titik angkat ditambah ruang bebas 3 m, lalu turun ke titik angkat. Sebuah pengangkatan berubah menjadi merah jika ada sesuatu di atasnya, jika ayunan itu lebih tinggi daripada kait tertinggi crane (40 m secara bawaan), atau jika landasan berada di luar radius kerja. Anda dapat menyeret landasan ke tempat lain dalam mode edit. DWSIM tidak memeriksa kapasitas crane, karena DWSIM tidak mengetahui berat peralatan.
+
+- **Panel:** panel di kiri bawah mencantumkan lebih dahulu tempat-tempat yang membutuhkan ruang atau akses. Jika Anda memilih sebuah amplop, Sisi lain memutarnya ke sisi lain itemnya, dan Kecualikan mengeluarkannya dari pabrik jika tim mengerjakan pekerjaan itu dengan cara lain. Daftar di sebelahnya mengembalikan amplop yang telah Anda kecualikan, dan radius kerja crane serta kait tertingginya diatur di bawahnya.
+
+- **Skrip dan asisten:** Plant3D.Of(fs).Maintenance mencantumkan amplop, area penumpukan, akses, dan landasan crane, serta memutar, mengecualikan, dan menempatkannya. Asisten AI membaca dan mengubah hal yang sama melalui alat spacing, maintenance, dan maintenance_edit miliknya.
+
+- **Keterbatasan:** tapak yang digambar sendiri oleh jendela hingga Anda mengadopsinya (pagar, jalan, ruang kendali, dan kendaraan) tidak diperhitungkan, sehingga area penumpukan atau landasan dapat jatuh di atasnya. Setelah Anda mengadopsi tapak, DWSIM memperhitungkan bangunan dan jalannya.
+
 #### Ruang kendali, putaran, dan pemeliharaan
 
 Anda dapat membangun ruang kendali dari kategori Bangunan (*Buildings*) pada menu Lokasi (lihat Membangun lokasi, di bawah). Dari waktu ke waktu seorang operator atau insinyur keluar dari ruang itu, mengunjungi dua sampai empat unit (yang beralarm lebih dahulu), berhenti di setiap unit untuk menulis catatan tentang alarm, kesalahan, atau nilai utamanya, lalu berjalan kembali. Kru pemeliharaan juga keluar, memasang kerucut dan pita di sekitar sebuah unit, dan mengelas, menggerinda, memalu, atau mengencangkan baut di sana untuk beberapa waktu, dengan percikan api dan suara, sementara orang kedua berjaga api selama tukang las bekerja. K, atau baris terakhir menu Lokasi, menampilkan panel berisi catatan dan pekerjaan terbaru.

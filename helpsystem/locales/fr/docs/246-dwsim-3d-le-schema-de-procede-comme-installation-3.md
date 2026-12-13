@@ -201,6 +201,50 @@ Shift+V, ou Colorer l’installation selon une variable de procédé (Colour the
 
 
 
+#### Distances entre les équipements
+
+X, ou Vérification des distances entre les équipements dans le menu Calques, vérifie les distances minimales entre les équipements, et entre les équipements et le site. DWSIM attribue à chaque équipement une classe d’après son opération unitaire et sa taille (four, compresseur, pompe, réacteur, colonne, capacité, échangeur de chaleur, aéroréfrigérant, réservoir, stockage sous pression, torche, tour de refroidissement et rack de tuyauteries), et il attribue aussi une classe à chaque objet du site (bâtiment occupé, autre bâtiment, route et clôture). Une table de distances typiques entre les classes, tirée des pratiques publiques, indique à quelle distance ils doivent se trouver les uns des autres, mesurée de bord à bord sur le plan. Lorsque deux d’entre eux sont plus proches que cela, une ligne rouge relie leurs points les plus proches et affiche la distance réelle et celle que demande la table.
+
+
+
+
+![La vérification des distances pendant qu’on déplace une pompe: les lignes ambrées montrent les paires qui seraient trop proches, et le panneau liste les paires et permet de modifier la table.](images/screens_3d/spacing.jpg)
+
+*La vérification des distances pendant qu’on déplace une pompe: les lignes ambrées montrent les paires qui seraient trop proches, et le panneau liste les paires et permet de modifier la table.*
+
+
+
+- **Pendant le déplacement:** en mode édition, la fenêtre mesure à chaque image la distance entre les équipements que vous déplacez et leurs voisins, et elle trace en ambre les paires qui seraient trop proches. Lorsque vous les déposez, DWSIM vérifie à nouveau l’installation, et c’est son résultat qui fait foi.
+
+- **La table:** le panneau en bas à gauche liste les paires (un clic les cadre), fixe la distance d’une paire de classes ou lui rend sa valeur par défaut, et change la classe de l’équipement sélectionné ou l’exclut de la vérification. Les distances typiques sont un point de départ: remplacez-les par les distances de votre entreprise ou de la norme du projet. Dans un script, Plant3D.Of(fs).Spacing fixe les distances et les classes, vérifie l’installation, et exporte et importe la table au format CSV.
+
+- **Vérification du schéma de procédé:** une fois que l’installation a été disposée dans la fenêtre 3D, la Vérification du schéma de procédé liste elle aussi les paires trop proches.
+
+#### Enveloppes de maintenance, aires de dépose et aires de grue
+
+Shift+X, ou Enveloppes de maintenance et aires de grue dans le menu Calques, montre l’espace dont la maintenance de l’installation a besoin. DWSIM réserve une enveloppe pour chaque intervention, d’après le modèle et la taille de l’équipement: le faisceau tubulaire d’un échangeur à tubes et calandre sort du côté de la boîte de distribution, les tubes d’un aéroréfrigérant sortent dans le sens de sa longueur, le rotor et le moteur d’une pompe ou d’un compresseur sortent du côté de l’entraînement, et les internes d’une colonne et le catalyseur d’un réacteur descendent jusqu’à une zone de dépose au sol. Les filtres reçoivent l’espace nécessaire pour retirer leurs éléments, et les vannes des lignes à partir de 8 in reçoivent l’espace nécessaire pour les lever. Une enveloppe est verte lorsqu’elle est dégagée, et elle est rouge lorsqu’un équipement, une ligne ou un bâtiment du site s’y trouve; son étiquette indique alors ce qui gêne. Les lignes de l’équipement lui-même ne comptent pas, parce qu’elles se raccordent à ses piquages.
+
+
+
+
+![Le calque de maintenance: les enveloppes de la pompe et de l’échangeur, les aires de dépose en ambre, et l’aire de grue pour le faisceau tubulaire, avec le trajet du crochet entre l’aire et le levage.](images/screens_3d/maintenance.jpg)
+
+*Le calque de maintenance: les enveloppes de la pompe et de l’échangeur, les aires de dépose en ambre, et l’aire de grue pour le faisceau tubulaire, avec le trajet du crochet entre l’aire et le levage.*
+
+
+
+- **Aires de dépose:** DWSIM propose une aire de dépose à côté de chaque groupe d’équipements, sur le premier côté dégagé, et elle est assez longue pour que la plus grande pièce du groupe puisse sortir. En mode édition, vous pouvez faire glisser une aire de dépose vers un autre endroit, et DWSIM la garde à cet endroit.
+
+- **Accès:** un véhicule de 3 m de large doit pouvoir atteindre chaque zone de dépose, chaque faisceau et chaque aire de dépose depuis une route du site, sans traverser d’équipements, de bâtiments, de clôtures ou de murs. Lorsqu’une route traverse une clôture, ce point est le portail de la clôture. Si le site n’a pas de routes, le véhicule arrive depuis le bord de l’installation. Les endroits qu’un véhicule n’atteint pas deviennent rouges.
+
+- **Aires de grue:** chaque levage lourd (un faisceau tubulaire, un rotor de compresseur, les internes d’une colonne ou le catalyseur d’un réacteur) reçoit une aire de grue de 8 m sur 8 m sur un terrain libre, dans le rayon de travail de la grue (20 m par défaut) et accessible depuis une route. La ligne bleue montre le trajet du crochet: il monte depuis l’aire, passe à la hauteur de l’élément le plus haut entre l’aire et le levage, plus une marge de 3 m, puis descend jusqu’au levage. Un levage devient rouge lorsque quelque chose se trouve au-dessus de lui, lorsque ce passage est plus haut que le crochet le plus haut de la grue (40 m par défaut), ou lorsque l’aire se trouve au-delà du rayon de travail. Vous pouvez faire glisser une aire vers un autre endroit en mode édition. DWSIM ne vérifie pas la capacité de la grue, parce qu’il ne connaît pas les poids des équipements.
+
+- **Le panneau:** le panneau en bas à gauche liste en premier les endroits qui ont besoin d’espace ou d’accès. Lorsque vous choisissez une enveloppe, Autre côté la tourne de l’autre côté de son équipement, et Laisser de côté la retire de l’installation lorsque l’équipe fait cette intervention autrement. La liste à côté de ces boutons rétablit une enveloppe que vous avez laissée de côté, et vous réglez en dessous le rayon de travail et le crochet le plus haut de la grue.
+
+- **Scripts et assistant:** Plant3D.Of(fs).Maintenance liste les enveloppes, les aires de dépose, l’accès et les aires de grue, et il permet de les tourner, de les laisser de côté et de les placer. L’assistant IA lit et modifie les mêmes éléments avec ses outils spacing, maintenance et maintenance_edit.
+
+- **Limites:** le site que la fenêtre dessine d’elle-même tant que vous ne l’avez pas adopté (la clôture, la route, la salle de contrôle et les véhicules) n’est pas pris en compte, si bien qu’une aire de dépose ou une aire de grue peut tomber dessus. Lorsque vous adoptez le site, DWSIM tient compte de ses bâtiments et de ses routes.
+
 #### Salle de contrôle, tournées et maintenance
 
 Vous pouvez construire une salle de contrôle à partir de la catégorie Bâtiments du menu Site (voir Construire le site, plus loin). De temps en temps, un opérateur ou un ingénieur en sort, visite de deux à quatre unités (celles en alarme d’abord), s’arrête devant chacune pour écrire une note sur son alarme, son erreur ou ses principales valeurs, puis revient. Des équipes de maintenance sortent aussi, posent des cônes et des rubans autour d’une unité, et y soudent, meulent, martèlent ou serrent des boulons pendant un moment, avec des étincelles et des sons, et une seconde personne assure la surveillance incendie pendant que le soudeur travaille. K, ou la dernière ligne du menu Site, affiche le panneau avec les dernières notes et les derniers travaux.

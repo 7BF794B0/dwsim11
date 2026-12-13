@@ -201,6 +201,50 @@ Shift+V oder „Die Anlage nach einer Prozessgröße einfärben“ (Colour the p
 
 
 
+#### Abstände zwischen den Apparaten
+
+X oder „Abstandsprüfung zwischen den Apparaten“ (Spacing check between the equipment) im Menü Ebenen (Layers) prüft die Mindestabstände zwischen den Apparaten sowie zwischen den Apparaten und dem Gelände. DWSIM ordnet jedem Gerät anhand seiner Grundoperation und seiner Größe eine Klasse zu (befeuerter Erhitzer, Verdichter, Pumpe, Reaktor, Kolonne, Behälter, Wärmeübertrager, Luftkühler, Tank, Drucklagerung, Fackel, Kühlturm und Rohrbrücke), und auch jedes Objekt des Geländes erhält eine Klasse (besetztes Gebäude, unbesetztes Gebäude, Straße und Zaun). Eine Tabelle typischer Abstände zwischen den Klassen, die aus der öffentlich zugänglichen Praxis stammt, gibt an, wie weit sie voneinander entfernt stehen müssen, gemessen von Kante zu Kante im Grundriss. Wenn zwei von ihnen näher beieinander stehen, verbindet eine rote Linie ihre nächstgelegenen Punkte und zeigt den vorhandenen Abstand und den Abstand, den die Tabelle verlangt.
+
+
+
+
+![Die Abstandsprüfung, während eine Pumpe gezogen wird: Die bernsteinfarbenen Linien zeigen die Paare, die zu dicht beieinander stünden, und das Feld listet die Paare auf und bearbeitet die Tabelle.](images/screens_3d/spacing.jpg)
+
+*Die Abstandsprüfung, während eine Pumpe gezogen wird: Die bernsteinfarbenen Linien zeigen die Paare, die zu dicht beieinander stünden, und das Feld listet die Paare auf und bearbeitet die Tabelle.*
+
+
+
+- **Während des Ziehens:** Im Bearbeitungsmodus misst das Fenster in jedem Bild die Geräte, die Sie ziehen, gegen ihre Nachbarn und zeichnet die Paare, die zu dicht beieinander stünden, in Bernstein. Wenn Sie sie ablegen, prüft DWSIM die Anlage erneut, und dieses Ergebnis ist maßgeblich.
+
+- **Die Tabelle:** Das Feld unten links listet die Paare auf (ein Klick rückt sie ins Bild), legt den Abstand eines Klassenpaars fest oder setzt ihn auf den Standardwert zurück und ändert die Klasse des ausgewählten Geräts oder nimmt es von der Prüfung aus. Die typischen Abstände sind ein Ausgangspunkt: Ersetzen Sie sie durch die Abstände Ihres Unternehmens oder der Norm des Projekts. In einem Skript legt Plant3D.Of(fs).Spacing die Abstände und die Klassen fest, prüft die Anlage und exportiert und importiert die Tabelle als CSV.
+
+- **Fließbildprüfung:** Sobald die Anlage im 3D-Fenster angeordnet wurde, listet auch die Fließbildprüfung (Flowsheet Check) die Paare auf, die zu dicht beieinander stehen.
+
+#### Wartungsräume, Ablageflächen und Kranstellplätze
+
+Shift+X oder „Wartungsräume und Kranstellplätze“ (Maintenance envelopes and crane pads) im Menü Ebenen (Layers) zeigt den Platz, den die Instandhaltung der Anlage braucht. DWSIM reserviert für jede Arbeit einen Wartungsraum anhand der Vorlage und der Größe des Geräts: Das Rohrbündel eines Rohrbündelwärmeübertragers wird auf der Seite der Vorkammer herausgezogen, die Rohre eines Luftkühlers entlang seiner Länge, Läufer und Motor einer Pumpe oder eines Verdichters auf der Antriebsseite, und die Einbauten einer Kolonne und der Katalysator eines Reaktors gehen hinunter zu einer Absetzfläche auf Bodenhöhe. Filter erhalten den Platz, um ihre Elemente herauszuziehen, und Armaturen in Leitungen ab 8 Zoll erhalten den Platz, um sie herauszuheben. Ein Wartungsraum ist grün, wenn er frei ist, und rot, wenn ein Gerät, eine Leitung oder ein Gebäude des Geländes darin steht, und seine Beschriftung gibt an, was im Weg ist. Die Leitungen des Geräts selbst zählen nicht, weil sie an seine Stutzen angeschlossen sind.
+
+
+
+
+![Die Wartungsebene: die Wartungsräume der Pumpe und des Wärmeübertragers, die Ablageflächen in Bernstein und der Kranstellplatz für das Rohrbündel mit dem Weg des Hakens vom Stellplatz zum Hub.](images/screens_3d/maintenance.jpg)
+
+*Die Wartungsebene: die Wartungsräume der Pumpe und des Wärmeübertragers, die Ablageflächen in Bernstein und der Kranstellplatz für das Rohrbündel mit dem Weg des Hakens vom Stellplatz zum Hub.*
+
+
+
+- **Ablageflächen:** DWSIM schlägt neben jeder Gruppe von Apparaten eine Ablagefläche vor, die lang genug ist, damit das größte Teil der Gruppe herausgenommen werden kann, und zwar auf der ersten Seite, die frei ist. Im Bearbeitungsmodus können Sie eine Ablagefläche an einen anderen Ort ziehen, und DWSIM behält sie dort.
+
+- **Zugang:** Ein 3 m breites Fahrzeug muss jede Absetzfläche, jedes Rohrbündel und jede Ablagefläche von einer Straße des Geländes aus erreichen, ohne durch Geräte, Gebäude, Zäune oder Mauern zu fahren. Eine Straße, die einen Zaun kreuzt, ist dessen Tor. Wenn das Gelände keine Straßen hat, kommt das Fahrzeug vom Rand der Anlage. Die Stellen, die ein Fahrzeug nicht erreicht, werden rot.
+
+- **Kranstellplätze:** Jeder schwere Hub (ein Rohrbündel, ein Verdichterläufer, die Einbauten einer Kolonne oder der Katalysator eines Reaktors) erhält einen Kranstellplatz von 8 mal 8 m auf freiem Boden, der innerhalb des Arbeitsradius des Krans liegt (standardmäßig 20 m) und von einer Straße aus erreichbar ist. Die blaue Linie zeigt den Weg des Hakens: vom Stellplatz nach oben, dann in der Höhe des höchsten Objekts zwischen Stellplatz und Hub zuzüglich 3 m Abstand hinüber und schließlich hinunter zum Hub. Ein Hub wird rot, wenn etwas über ihm steht, wenn dieser Schwenk höher liegt als die höchste Hakenhöhe des Krans (standardmäßig 40 m) oder wenn der Stellplatz außerhalb des Arbeitsradius liegt. Im Bearbeitungsmodus können Sie einen Stellplatz an einen anderen Ort ziehen. DWSIM prüft die Tragfähigkeit des Krans nicht, weil es die Gewichte der Apparate nicht kennt.
+
+- **Das Feld:** Das Feld unten links listet zuerst die Stellen auf, die Platz oder Zugang brauchen. Wenn Sie einen Wartungsraum auswählen, dreht „Andere Seite“ (Other side) ihn auf die andere Seite seines Geräts, und „Auslassen“ (Leave out) nimmt ihn aus der Anlage, wenn das Team diese Arbeit anders erledigt. Die Liste daneben holt einen ausgelassenen Wartungsraum zurück, und darunter werden der Arbeitsradius und die höchste Hakenhöhe des Krans eingestellt.
+
+- **Skripte und der Assistent:** Plant3D.Of(fs).Maintenance listet die Wartungsräume, die Ablageflächen, den Zugang und die Kranstellplätze auf, und es dreht, lässt aus und platziert sie. Der KI-Assistent liest und ändert dieselben Angaben über seine Werkzeuge spacing, maintenance und maintenance_edit.
+
+- **Einschränkungen:** Das Gelände, das das Fenster von sich aus zeichnet, bis Sie es übernehmen (der Zaun, die Straße, der Leitstand und die Fahrzeuge), zählt nicht, sodass eine Ablagefläche oder ein Stellplatz darauf zu liegen kommen kann. Wenn Sie das Gelände übernehmen, berücksichtigt DWSIM seine Gebäude und Straßen.
+
 #### Leitstand, Rundgänge und Instandhaltung
 
 Sie können einen Leitstand aus der Kategorie Gebäude (*Buildings*) des Menüs Gelände (*Site*) bauen (siehe Aufbau des Geländes, weiter unten). Von Zeit zu Zeit geht ein Bediener oder ein Ingenieur hinaus, besucht zwei bis vier Einheiten (zuerst die, die im Alarm sind), bleibt bei jeder stehen, um eine Notiz über ihren Alarm, ihren Fehler oder ihre wichtigsten Werte zu schreiben, und geht zurück. Auch Instandhaltungsmannschaften kommen heraus, stellen Leitkegel auf und spannen Absperrband um eine Einheit und schweißen, schleifen, hämmern oder ziehen dort eine Weile Schrauben an, mit Funken und Geräuschen, und eine zweite Person hält Brandwache, während der Schweißer arbeitet. K oder die letzte Zeile des Menüs Gelände zeigt das Feld mit den letzten Notizen und Aufträgen.

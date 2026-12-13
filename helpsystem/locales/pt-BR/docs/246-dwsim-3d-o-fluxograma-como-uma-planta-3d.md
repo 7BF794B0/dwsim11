@@ -201,6 +201,50 @@ Shift+V, ou Colorir a planta por uma variável de processo (Colour the plant by 
 
 
 
+#### Espaçamento entre os equipamentos
+
+X, ou Verificação de espaçamento entre os equipamentos (Spacing check between the equipment) no menu Camadas (Layers), verifica as distâncias mínimas entre os equipamentos e entre os equipamentos e a área da planta. O DWSIM atribui a cada item uma classe a partir da sua operação unitária e do seu tamanho (forno, compressor, bomba, reator, coluna, vaso, trocador de calor, resfriador a ar, tanque, armazenamento pressurizado, tocha, torre de resfriamento e pipe rack), e atribui também uma classe a cada objeto da área da planta (edificação ocupada, outra edificação, via e cerca). Uma tabela de distâncias típicas entre as classes, extraída de práticas públicas, diz a que distância eles precisam ficar uns dos outros, medida de borda a borda em planta. Quando dois deles estão mais próximos do que isso, uma linha vermelha liga os seus pontos mais próximos e mostra a distância que existe e a que a tabela exige.
+
+
+
+
+![A verificação de espaçamento enquanto uma bomba é arrastada: as linhas âmbar mostram os pares que ficariam próximos demais, e o painel lista os pares e edita a tabela.](images/screens_3d/spacing.jpg)
+
+*A verificação de espaçamento enquanto uma bomba é arrastada: as linhas âmbar mostram os pares que ficariam próximos demais, e o painel lista os pares e edita a tabela.*
+
+
+
+- **Enquanto você arrasta:** no modo de edição, a janela mede a cada quadro a distância entre os itens que você arrasta e os seus vizinhos, e desenha em âmbar os pares que ficariam próximos demais. Quando você os solta, o DWSIM verifica a planta de novo, e o resultado dessa verificação é o que vale.
+
+- **A tabela:** o painel no canto inferior esquerdo lista os pares (um clique os enquadra na vista), define a distância de um par de classes ou a devolve ao valor padrão, e muda a classe do item selecionado ou o deixa de fora da verificação. As distâncias típicas são um ponto de partida, por isso substitua-as pelas distâncias da sua empresa ou da norma do projeto. Num script, Plant3D.Of(fs).Spacing define as distâncias e as classes, verifica a planta, e exporta e importa a tabela como CSV.
+
+- **Verificação do Fluxograma:** depois que a planta é arranjada na janela 3D, a Verificação do Fluxograma (Flowsheet Check) também lista os pares que estão próximos demais.
+
+#### Envelopes de manutenção, áreas de apoio e bases de guindaste
+
+Shift+X, ou Envelopes de manutenção e bases de guindaste (Maintenance envelopes and crane pads) no menu Camadas (Layers), mostra o espaço de que a manutenção da planta precisa. O DWSIM reserva um envelope para cada serviço a partir do gabarito e do tamanho do item: o feixe tubular de um trocador casco e tubo sai pelo lado do carretel, os tubos de um resfriador a ar saem ao longo do seu comprimento, o rotor e o motor de uma bomba ou de um compressor saem pelo lado do acionador, e os internos de uma coluna e o catalisador de um reator descem até uma área de descida no nível do solo. Os filtros recebem o espaço para a retirada dos seus elementos, e as válvulas em linhas a partir de 8 in recebem o espaço para serem içadas. Um envelope fica verde quando está livre e vermelho quando um item, uma linha ou uma edificação da área da planta está dentro dele, e o seu rótulo diz o que está atrapalhando. As linhas do próprio item não contam, porque elas se conectam aos bocais dele.
+
+
+
+
+![A camada de manutenção: os envelopes da bomba e do trocador, as áreas de apoio em âmbar, e a base de guindaste do feixe tubular, com o caminho do gancho desde a base até o içamento.](images/screens_3d/maintenance.jpg)
+
+*A camada de manutenção: os envelopes da bomba e do trocador, as áreas de apoio em âmbar, e a base de guindaste do feixe tubular, com o caminho do gancho desde a base até o içamento.*
+
+
+
+- **Áreas de apoio:** o DWSIM propõe uma área de apoio ao lado de cada grupo de equipamentos, no primeiro lado que estiver livre, com comprimento suficiente para que a maior peça do grupo possa sair. No modo de edição, você pode arrastar uma área de apoio para outro lugar, e o DWSIM a mantém lá.
+
+- **Acesso:** um veículo de 3 m de largura precisa chegar a cada área de descida, feixe e área de apoio a partir de uma via da área da planta, sem passar por itens, edificações, cercas ou muros. Uma via que cruza uma cerca é o portão dessa cerca. Quando a área da planta não tem vias, o veículo vem da borda da planta. Os lugares que um veículo não alcança ficam vermelhos.
+
+- **Bases de guindaste:** cada içamento pesado (um feixe tubular, um rotor de compressor, os internos de uma coluna ou o catalisador de um reator) recebe uma base de guindaste de 8 por 8 m em terreno livre, dentro do raio de trabalho do guindaste, que é de 20 m por padrão, e com acesso a partir de uma via. A linha azul mostra o caminho do gancho: ele sobe a partir da base, passa por cima na altura da coisa mais alta entre a base e o içamento mais 3 m de folga, e desce até o içamento. Um içamento fica vermelho quando alguma coisa está acima dele, quando esse giro passa do gancho mais alto do guindaste (40 m por padrão) ou quando a base está além do raio de trabalho. No modo de edição, você pode arrastar uma base para outro lugar. O DWSIM não verifica a capacidade do guindaste, porque não conhece os pesos dos equipamentos.
+
+- **O painel:** o painel no canto inferior esquerdo lista primeiro os lugares que precisam de espaço ou de acesso. Quando você escolhe um envelope, Outro lado (Other side) o vira para o outro lado do seu item, e Deixar de fora (Leave out) o retira da planta quando a equipe faz esse serviço de outra maneira. A lista ao lado desses botões traz de volta um envelope que você deixou de fora, e o raio de trabalho e o gancho mais alto do guindaste são definidos logo abaixo.
+
+- **Scripts e o assistente:** Plant3D.Of(fs).Maintenance lista os envelopes, as áreas de apoio, o acesso e as bases de guindaste, e também os vira, os deixa de fora e os posiciona. O assistente de IA lê e altera as mesmas coisas com as suas ferramentas spacing, maintenance e maintenance_edit.
+
+- **Limitações:** a área da planta que a janela desenha por conta própria até você adotá-la (a cerca, a via, a sala de controle e os veículos) não conta, por isso uma área de apoio ou uma base pode cair sobre ela. Quando você adota a área da planta, o DWSIM leva em conta as edificações e as vias dela.
+
 #### Sala de controle, rondas e manutenção
 
 Você pode construir uma sala de controle a partir da categoria Edificações (*Buildings*) do menu Área da planta (*Site*) (veja Construção da área da planta, mais adiante). De tempos em tempos, um operador ou um engenheiro sai dela, visita de duas a quatro unidades (primeiro as que estão em alarme), para em cada uma para escrever uma nota sobre o alarme, o erro ou os principais valores dela, e volta. Equipes de manutenção também saem, colocam cones e fitas em volta de uma unidade e soldam, esmerilham, martelam ou apertam parafusos lá por um tempo, com faíscas e sons, e uma segunda pessoa faz a vigia de incêndio enquanto o soldador trabalha. K, ou a última linha do menu Área da planta, mostra o painel com as últimas notas e os últimos serviços.
