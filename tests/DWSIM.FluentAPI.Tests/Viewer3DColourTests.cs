@@ -185,6 +185,87 @@ namespace DWSIM.FluentAPI.Tests
         }
 
         [Test]
+        public void TheFluentApiSetsTheModeAndReadsTheValues()
+        {
+            var fs = Plant(out _);
+            var colour = DWSIM.Extensions.SolidCraft.Viewer3D.Fluent.Plant3D.Of(fs.Inner).Colour;
+            Assert.That(colour.Values(), Is.Empty, "the mode starts off");
+
+            var t = colour.By("temperature").Values();
+            Assert.That(t["1"], Is.EqualTo(300).Within(0.01), "the temperature of stream 1, K");
+            Assert.That(t.Keys, Does.Contain("3"));
+
+            colour.ByFraction("Ethanol", "mass").Range(0.1, 0.9);
+            var s = colour.Settings();
+            Assert.That(s.Variable, Is.EqualTo("fraction"));
+            Assert.That(s.Basis, Is.EqualTo("mass"));
+            Assert.That(s.Min, Is.EqualTo(0.1));
+            Assert.That(colour.Values()["1"], Is.EqualTo(46.068 / (46.068 + 18.015)).Within(2e-3));
+
+            Assert.Throws<DWSIM.Extensions.SolidCraft.Viewer3D.Fluent.Plant3DException>(() => colour.By("colour"));
+            colour.Off();
+            Assert.That(colour.Settings().On, Is.False);
+        }
+
+        static string Project()
+        {
+            var dir = new System.IO.DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory);
+            while (dir != null)
+            {
+                var p = System.IO.Path.Combine(dir.FullName, "ui", "DWSIM.Viewer3D");
+                if (System.IO.File.Exists(System.IO.Path.Combine(p, "project.godot"))) return p;
+                dir = dir.Parent;
+            }
+            return null;
+        }
+
+        static string WindowColour(DWSIM.Extensions.SolidCraft.Viewer3D.Fluent.Plant3D plant, string want)
+        {
+            string got = null;
+            for (var i = 0; i < 60; i++)
+            {
+                System.Threading.Thread.Sleep(250);
+                got = (string)plant.Link.UiState?["colour"];
+                if (got == want) break;
+            }
+            return got;
+        }
+
+        /// <summary>The real window: it follows the mode the FluentAPI sets, and takes the saved mode again when it opens.</summary>
+        [Test]
+        public void TheWindowFollowsTheModeAndTakesItBackWhenItOpens()
+        {
+            var godot = Environment.GetEnvironmentVariable(ViewerLauncher.GodotVariable);
+            var project = Project();
+            if (string.IsNullOrWhiteSpace(godot) || !System.IO.File.Exists(godot) || project == null)
+                Assert.Ignore("DWSIM_GODOT does not name a Godot console build, so the window cannot open here");
+            var oldPath = Environment.GetEnvironmentVariable(ViewerLauncher.PathVariable);
+            Environment.SetEnvironmentVariable(ViewerLauncher.PathVariable, project);
+            var fs = Plant(out _);
+            var plant = DWSIM.Extensions.SolidCraft.Viewer3D.Fluent.Plant3D.Of(fs.Inner);
+            try
+            {
+                plant.Open(mute: true);
+                Assert.That(WindowColour(plant, ""), Is.EqualTo(""), "the window opens without the mode");
+                plant.Colour.By("temperature");
+                Assert.That(WindowColour(plant, "temperature"), Is.EqualTo("temperature"), "the window takes the mode the API sets");
+                plant.Colour.By("pressure");
+                Assert.That(WindowColour(plant, "pressure"), Is.EqualTo("pressure"));
+                plant.Close();
+
+                plant.Open(mute: true);
+                Assert.That(WindowColour(plant, "pressure"), Is.EqualTo("pressure"), "a window that opens takes the saved mode");
+                plant.Colour.Off();
+                Assert.That(WindowColour(plant, ""), Is.EqualTo(""));
+            }
+            finally
+            {
+                try { plant.Close(); } catch (Exception) { }
+                Environment.SetEnvironmentVariable(ViewerLauncher.PathVariable, oldPath);
+            }
+        }
+
+        [Test]
         public void ANewFlowChangesTheVelocityInThePipeTheWindowShows()
         {
             var fs = Plant(out var feed);

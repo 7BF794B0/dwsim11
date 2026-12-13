@@ -768,6 +768,8 @@ func _on_message(m: Dictionary) -> void:
 			site_builder.set_catalog(m.get("site", []))
 			_update_title()
 		"scene.full":
+			if colour_mode != null:
+				colour_mode.reset_ask()
 			_load_scene(m.get("scene", {}))
 			_retint_highlight()
 			if _focus_arg != "":
@@ -2951,7 +2953,7 @@ var _ui_state_t := 0.0
 
 ## Sends "ui.state" when what the window shows changes, at most twice a second: whether it has the
 ## focus, the view, the mode (view, field, build, flyby), the selected ids, the hour, the weather,
-## the effect drawn over the plant and the tool of the build bar.
+## the effect drawn over the plant, the tool of the build bar and the variable of the colour mode.
 func _report_ui_state(delta: float) -> void:
 	_ui_state_t += delta
 	if _ui_state_t < 0.5:
@@ -2993,6 +2995,7 @@ func ui_state() -> Dictionary:
 		"effect": effect,
 		"builder_tool": tool,
 		"editing": edit_mode,
+		"colour": colour_mode.variable if colour_mode != null else "",
 	}
 
 

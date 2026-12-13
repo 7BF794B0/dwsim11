@@ -161,6 +161,11 @@ func _send(m: Dictionary) -> void:
 	main.link.send(m)
 
 
+## A new connection (a full scene): the window asks for the mode again.
+func reset_ask() -> void:
+	_asked = false
+
+
 ## Asks DWSIM for the mode kept with the flowsheet, once a connection: the answer turns the mode on as it was saved.
 func ask() -> void:
 	if _asked or not _can_send():
@@ -269,8 +274,8 @@ func _mat(c: Color, alpha: float) -> StandardMaterial3D:
 ## Works the range of the plant out again, draws the legend and tints every line and item again: after a new scene,
 ## new values and every change of the mode.
 func refresh() -> void:
+	ask()
 	if is_on():
-		ask()
 		_range()
 	_mats.clear()
 	_fill_panel()

@@ -564,7 +564,10 @@ The lines and items carry their values as numbers in SI ("num": t, p, m, vf, v, 
 for a compound), in the scene and in each "values" message; the velocity is the one in the pipe the window
 draws ("di"). DWSIM keeps the mode with the flowsheet (Plant3DColour): the window asks "colour.basis" once a
 connection, sends "colour.edit" for each change, and DWSIM answers "colour.info" with the settings, the
-compounds and the units. The mode is a way of looking at the plant, so it isn't a step of the undo.
+compounds and the units. The mode is a way of looking at the plant, so it isn't a step of the undo. A
+window that connects asks again and takes the saved mode, and so does the window that records a flyby.
+`Plant3D.Of(fs).Colour` sets the mode from a script (By, ByFraction, Range, Log, Off) and reads the value of
+each line (Values); the window reports the variable in "ui.state" ("colour"), which the Assistant sees.
 `--selftest-item=colourby`, with the scene Viewer3DColourTests writes to COLOUR_SCENE_OUT, checks the ends of
 the scale, the typed range, the logarithmic scale, the fraction of a compound, the mode turned off and the
 centres of each row of the panel at 100 % and 200 %.
