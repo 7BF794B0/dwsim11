@@ -60,6 +60,8 @@ namespace DWSIM.Extensions.SolidCraft
         public bool HasRoads;
         /// <summary>The boxes on the ground, mm {x0, y0, x1, y1}: items lower than 2.5 m off the ground and the buildings.</summary>
         public List<double[]> Boxes = new List<double[]>();
+        /// <summary>The site the grid counts: the flowsheet's, and the one the 3D window draws until the user adopts it.</summary>
+        public List<SiteObject> Site = new List<SiteObject>();
 
         public int Index(int i, int j) => j * Nx + i;
         public double Xc(int i) => X0 + (i + 0.5) * Cell;
@@ -67,13 +69,18 @@ namespace DWSIM.Extensions.SolidCraft
         public int I(double x) => Math.Max(0, Math.Min(Nx - 1, (int)Math.Floor((x - X0) / Cell)));
         public int J(double y) => Math.Max(0, Math.Min(Ny - 1, (int)Math.Floor((y - Y0) / Cell)));
 
-        /// <summary>The grid round the plant, 30 m beyond it, 1 m cells; a vehicle of the given width, m.</summary>
-        public static GroundGrid Build(PlantModel model, IFlowsheet fs, double vehicleWidthM = 3)
+        /// <summary>
+        /// The grid round the plant, 30 m beyond it, 1 m cells; a vehicle of the given width, m. The objects of
+        /// <paramref name="extra"/> count as part of the site: the site the 3D window draws until the user adopts it.
+        /// </summary>
+        public static GroundGrid Build(PlantModel model, IFlowsheet fs, double vehicleWidthM = 3, List<SiteObject> extra = null)
         {
             var g = new GroundGrid { Cell = 1000 };
             var ext = SitePlan.PlantExtents(model);
             double x0 = ext[0] - 30000, y0 = ext[1] - 30000, x1 = ext[2] + 30000, y1 = ext[3] + 30000;
             var site = fs != null ? SitePlan.Load(fs) : new List<SiteObject>();
+            if (extra != null) site.AddRange(extra);
+            g.Site = site;
             foreach (var o in site.Where(SitePlan.IsRoad))
             {
                 var b = o.Bounds();

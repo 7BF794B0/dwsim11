@@ -31,12 +31,13 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
     /// </summary>
     public static class MaintenanceScene
     {
-        public static JObject Info(IFlowsheet fs)
+        /// <param name="windowSite">The site that the 3D window draws until the user adopts it (fence, road, control room, vehicles), counted like the flowsheet's site; null without it.</param>
+        public static JObject Info(IFlowsheet fs, List<SiteObject> windowSite = null)
         {
             var s = MaintenanceSettings.Load(fs);
             var model = SceneBuilder.Model(fs);
-            var env = MaintenanceLayout.Find(model, fs, s);
-            var grid = GroundGrid.Build(model, fs);
+            var env = MaintenanceLayout.Find(model, fs, s, windowSite);
+            var grid = GroundGrid.Build(model, fs, 3, windowSite);
             var laydowns = MaintenanceAccess.Laydowns(model, fs, env, grid, s);
             var reach = MaintenanceAccess.Check(grid, env, laydowns).ToDictionary(r => r.Id);
             var pads = CraneLift.Pads(model, fs, env, grid, s);

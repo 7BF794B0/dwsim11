@@ -163,13 +163,13 @@ namespace DWSIM.Extensions.SolidCraft
         }
 
         /// <summary>The envelopes of the plant with their blockers.</summary>
-        public static List<MaintenanceEnvelope> Find(PlantModel model, IFlowsheet fs, MaintenanceSettings settings = null)
+        public static List<MaintenanceEnvelope> Find(PlantModel model, IFlowsheet fs, MaintenanceSettings settings = null, List<SiteObject> extraSite = null)
         {
             settings = settings ?? MaintenanceSettings.Load(fs);
             var result = new List<MaintenanceEnvelope>();
             if (model == null || !settings.On) return result;
             var solids = ClashCheck.Solids(model);
-            var obstacles = Obstacles(model, fs, solids);
+            var obstacles = Obstacles(model, fs, solids, extraSite);
             foreach (var kv in solids)
             {
                 var item = kv.Key;
@@ -200,7 +200,7 @@ namespace DWSIM.Extensions.SolidCraft
             public string From, To;
         }
 
-        static List<Obstacle> Obstacles(PlantModel model, IFlowsheet fs, Dictionary<EquipmentItem, List<Primitive>> solids)
+        static List<Obstacle> Obstacles(PlantModel model, IFlowsheet fs, Dictionary<EquipmentItem, List<Primitive>> solids, List<SiteObject> extraSite = null)
         {
             var list = new List<Obstacle>();
             foreach (var kv in solids)
@@ -226,8 +226,9 @@ namespace DWSIM.Extensions.SolidCraft
                     });
                 }
             }
-            if (fs != null)
-                foreach (var o in SitePlan.Load(fs).Where(SitePlan.IsBlock))
+            var site = fs != null ? SitePlan.Load(fs) : new List<SiteObject>();
+            if (extraSite != null) site.AddRange(extraSite);
+            foreach (var o in site.Where(SitePlan.IsBlock))
                 {
                     var b = o.Bounds();
                     list.Add(new Obstacle { Id = o.Id, Tag = Viewer3D.SiteCatalog.NameOf(o.Kind) + " " + o.Number, Box = new[] { b[0], b[1], 0, b[2], b[3], Math.Max(o.H, 3000) } });

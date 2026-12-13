@@ -2689,7 +2689,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case SceneProtocol.DrainageEdit: return DrainageEdit(m);
                 case SceneProtocol.SpacingEdit: return SpacingEdit(m);
                 case SceneProtocol.ColourBasis: return ColourInfo();
-                case SceneProtocol.MaintenanceBasis: return MaintenanceInfo();
+                case SceneProtocol.MaintenanceBasis: return MaintenanceInfo(m);
                 case SceneProtocol.MaintenanceEdit: return MaintenanceEdit(m);
                 case SceneProtocol.ColourEdit: return ColourEdit(m);
                 case SceneProtocol.CrewEdit: return CrewEdit(m);
@@ -3480,12 +3480,22 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         }
 
         /// <summary>The colour mode for the window's panel: the settings, the compounds of the simulation and the flowsheet's units.</summary>
-        JObject MaintenanceInfo()
+        /// <summary>The site the window draws until the user adopts it, from the question ("site", as site.adopt sends it), or null.</summary>
+        List<SiteObject> _windowSite;
+
+        JObject MaintenanceInfo(JObject m = null)
         {
             var answer = SceneProtocol.Message(SceneProtocol.MaintenanceInfo);
             try
             {
-                foreach (var kv in MaintenanceScene.Info(fs)) answer[kv.Key] = kv.Value;
+                if (m != null && m["site"] is JArray drawn)
+                {
+                    List<SiteLayout.Building> buildings;
+                    _windowSite = !SiteLayout.LoadSite(fs).Adopted && ReadSites(drawn, out buildings) == null
+                        ? SitePlan.From(buildings.Select((b, i) => { b.Id = "window-" + (i + 1); return b; })) : null;
+                }
+                if (SiteLayout.LoadSite(fs).Adopted) _windowSite = null;
+                foreach (var kv in MaintenanceScene.Info(fs, _windowSite)) answer[kv.Key] = kv.Value;
             }
             catch (Exception ex) { return Error(ex.Message, SceneProtocol.MaintenanceBasis); }
             return answer;
@@ -3501,7 +3511,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             if (wrong != null) return Error(wrong, SceneProtocol.MaintenanceEdit);
             Remember();
             MaintenanceSettings.Save(fs, s);
-            return MaintenanceInfo();
+            return MaintenanceInfo(m);
         }
 
         JObject ColourInfo()

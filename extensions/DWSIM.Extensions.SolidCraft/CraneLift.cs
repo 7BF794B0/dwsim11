@@ -57,7 +57,7 @@ namespace DWSIM.Extensions.SolidCraft
         {
             var list = new List<CranePad>();
             var dist = grid.DistanceFromRoad();
-            var tall = TallThings(model, fs);
+            var tall = TallThings(model, fs, grid.Site);
             var pad = s.PadM * 1000;
             var radius = s.RadiusM * 1000;
             foreach (var e in envelopes.Where(x => x.HeavyLift))
@@ -124,7 +124,7 @@ namespace DWSIM.Extensions.SolidCraft
         }
 
         /// <summary>The things the hook has to pass: parts of the items, the lines and the site buildings, with their boxes, mm.</summary>
-        static List<MaintenanceLayout.Obstacle> TallThings(PlantModel model, IFlowsheet fs)
+        static List<MaintenanceLayout.Obstacle> TallThings(PlantModel model, IFlowsheet fs, List<SiteObject> site)
         {
             var list = new List<MaintenanceLayout.Obstacle>();
             foreach (var kv in ClashCheck.Solids(model))
@@ -144,8 +144,7 @@ namespace DWSIM.Extensions.SolidCraft
                     list.Add(new MaintenanceLayout.Obstacle { Id = run.Name ?? run.Tag, Tag = run.Tag, From = run.From, To = run.To, Box = new[] { Math.Min(a.X, b.X) - r, Math.Min(a.Y, b.Y) - r, Math.Min(a.Z, b.Z) - r, Math.Max(a.X, b.X) + r, Math.Max(a.Y, b.Y) + r, Math.Max(a.Z, b.Z) + r } });
                 }
             }
-            if (fs != null)
-                foreach (var o in SitePlan.Load(fs).Where(SitePlan.IsBlock))
+            foreach (var o in (site ?? (fs != null ? SitePlan.Load(fs) : new List<SiteObject>())).Where(SitePlan.IsBlock))
                 {
                     var b = o.Bounds();
                     list.Add(new MaintenanceLayout.Obstacle { Id = o.Id, Tag = Viewer3D.SiteCatalog.NameOf(o.Kind) + " " + o.Number, Box = new[] { b[0], b[1], 0, b[2], b[3], Math.Max(o.H, 3000) } });

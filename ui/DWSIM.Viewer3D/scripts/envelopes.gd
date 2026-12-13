@@ -80,7 +80,11 @@ func ask() -> void:
 		_again = true
 		return
 	_asked = true
-	main.link.send({"type": "maintenance.basis"})
+	var m := {"type": "maintenance.basis"}
+	# the site the window draws until the user adopts it counts for the laydown areas, the access and the crane pads
+	if not main.site_adopted and main.props != null:
+		m["site"] = main.props.auto_items()
+	main.link.send(m)
 
 
 func on_info(m: Dictionary) -> void:
@@ -99,6 +103,8 @@ func on_error() -> void:
 
 func _send(m: Dictionary) -> void:
 	m["type"] = "maintenance.edit"
+	if not main.site_adopted and main.props != null:
+		m["site"] = main.props.auto_items()
 	last_edit = m
 	if not _can_send():
 		main._show_toast("The maintenance changes in DWSIM's own 3D window.")

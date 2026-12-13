@@ -600,8 +600,8 @@ is shown, the window asks for it ("maintenance.basis") after each change of the 
 "maintenance.info". In edit mode the user drags a crane pad or a laydown area to a new place; the panel at the bottom
 left lists the places that need room or access first, turns the picked envelope to the other side, leaves it out or
 brings it back, and sets the crane's working radius and highest hook. The edits go as "maintenance.edit" and are a step
-of the undo. The site the window draws on its own until the user adopts it (fence, road, control room, vehicles) isn't
-counted. `--selftest-item=maintenance`, with the scene MaintenanceLayoutTests writes to MAINTENANCE_SCENE_OUT, checks
+of the undo. While the user hasn't adopted a site, the question carries the site the window draws on its own (fence,
+road, control room, vehicles, as site.adopt would send it), and DWSIM counts it like the flowsheet's site. `--selftest-item=maintenance`, with the scene MaintenanceLayoutTests writes to MAINTENANCE_SCENE_OUT, checks
 the layer, a drag of a pad and the centres of the panel rows.
 
 ## Flyby videos

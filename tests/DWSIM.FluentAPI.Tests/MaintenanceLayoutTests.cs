@@ -244,5 +244,25 @@ namespace DWSIM.FluentAPI.Tests
             var unknown = call("nothing_here", null);
             Assert.That((string)unknown["message"], Does.Contain("maintenance_edit"));
         }
+
+        [Test]
+        public void TheSiteTheWindowDrawsCountsUntilItIsAdopted()
+        {
+            var fs = Plant();
+            var plant = Plant3D.Of(fs.Inner);
+            plant.Place("P-1", -40, 0);
+            plant.Place("V-1", 40, 0);
+            plant.Place("E-1", 0, 0);
+            var link = new DWSIM.Extensions.SolidCraft.Viewer3D.FlowsheetLink(fs.Inner);
+            var first = link.Handle(new Newtonsoft.Json.Linq.JObject { ["type"] = "maintenance.basis" });
+            var lay = first["laydowns"].First(l => l["items"].Any(t => (string)t == "E-1"));
+            double cx = ((double)lay["box"][0] + (double)lay["box"][2]) / 2, cy = ((double)lay["box"][1] + (double)lay["box"][3]) / 2;
+            // the window draws its control room right where that laydown area was
+            var drawn = new Newtonsoft.Json.Linq.JArray(new Newtonsoft.Json.Linq.JObject { ["kind"] = "controlroom", ["x"] = cx, ["y"] = cy, ["z"] = 0, ["rot"] = 0 });
+            var second = link.Handle(new Newtonsoft.Json.Linq.JObject { ["type"] = "maintenance.basis", ["site"] = drawn });
+            var moved = second["laydowns"].First(l => l["items"].Any(t => (string)t == "E-1"));
+            Assert.That(moved["box"].ToString(), Is.Not.EqualTo(lay["box"].ToString()), "the laydown area keeps off the drawn control room");
+            Assert.That(DWSIM.Extensions.SolidCraft.Viewer3D.SiteLayout.Load(fs.Inner).Count, Is.EqualTo(0), "the drawn site isn't saved with the flowsheet");
+        }
     }
 }

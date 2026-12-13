@@ -420,7 +420,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string SpacingEdit = "spacing.edit";
 
         /// <summary>
-        /// (): the window asks for the maintenance of the plant while its layer is shown; the answer is "maintenance.info"
+        /// (site?): the window asks for the maintenance of the plant while its layer is shown, with the site it draws
+        /// until the user adopts it (as site.adopt sends it), which DWSIM counts like the flowsheet's site; the answer is "maintenance.info"
         /// {envelopes: [{id, item, tag, kind, name, box (mm, x0 y0 z0 x1 y1 z1), blockers, flip, heavy, road (the access is
         /// checked), reach (m from the road, null when a vehicle doesn't get there)}], laydowns: [{id, box (mm, x0 y0 x1 y1),
         /// items, user, reach}], pads: [{id, lift, tag, kind, name, found, user, reach, radius, hook (m), blockers, centre,
