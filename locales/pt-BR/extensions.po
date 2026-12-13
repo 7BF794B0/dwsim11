@@ -1097,6 +1097,38 @@ msgstr "Configurar Equipamento a partir de uma Folha de Dados..."
 msgid "Reset 3D Plant Layout..."
 msgstr "Redefinir o Arranjo 3D da Planta..."
 
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Tube bundle pull-out"
+msgstr "Retirada do feixe tubular"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Tube removal"
+msgstr "Retirada dos tubos"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Rotor and motor removal"
+msgstr "Retirada do rotor e do motor"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Drop zone"
+msgstr "Área de descida"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Internals drop zone"
+msgstr "Área de descida dos internos"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Catalyst unloading"
+msgstr "Descarga de catalisador"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Element withdrawal"
+msgstr "Retirada dos elementos"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Valve lift-out"
+msgstr "Retirada da válvula"
+
 #: extensions/DWSIM.Extensions.SolidCraft/PipingIsometrics.cs
 #, csharp-format
 msgid "CADCraft: drawing {0} of {1}, line {2}"

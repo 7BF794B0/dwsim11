@@ -84,6 +84,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
             Crew = new Plant3DCrew(this);
             Colour = new Plant3DColour(this);
             Spacing = new Plant3DSpacing(this);
+            Maintenance = new Plant3DMaintenance(this);
         }
 
         public IFlowsheet Flowsheet => fs;
@@ -117,6 +118,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
 
         /// <summary>The spacing check: the minimum distances between the equipment and the site, and the pairs too close.</summary>
         public Plant3DSpacing Spacing { get; }
+
+        /// <summary>The maintenance envelopes: bundles, rotors, drop zones, valves, and what blocks them.</summary>
+        public Plant3DMaintenance Maintenance { get; }
 
         /// <summary>
         /// The link of the open 3D window, or a link of this object's own when no window is open. The
