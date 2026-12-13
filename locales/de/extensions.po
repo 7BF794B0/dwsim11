@@ -1266,6 +1266,79 @@ msgstr "SolidCraft: Ansicht wird eingerichtet"
 msgid "SolidCraft: rendering the preview ({0} x {1})"
 msgstr "SolidCraft: Vorschau wird gerendert ({0} x {1})"
 
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Fired heater"
+msgstr "Befeuerter Erhitzer"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Compressor"
+msgstr "Verdichter"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Pump"
+msgstr "Pumpe"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Reactor"
+msgstr "Reaktor"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Vessel or drum"
+msgstr "Behälter oder Trommel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Heat exchanger"
+msgstr "Wärmeübertrager"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Air cooler"
+msgstr "Luftkühler"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Atmospheric tank"
+msgstr "Atmosphärischer Tank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Pressure storage"
+msgstr "Drucklagerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Flare"
+msgstr "Fackel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Cooling tower"
+msgstr "Kühlturm"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Occupied building"
+msgstr "Besetztes Gebäude"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Unoccupied building"
+msgstr "Unbesetztes Gebäude"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Road"
+msgstr "Straße"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Fence"
+msgstr "Zaun"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#, csharp-format
+msgid "The spacing table doesn't have the class {0}."
+msgstr "Die Abstandstabelle hat die Klasse {0} nicht."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "A distance needs a number from 0 to 1000 m."
+msgstr "Ein Abstand braucht eine Zahl von 0 bis 1000 m."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "The table needs a header with the classes and a row for each class."
+msgstr "Die Tabelle braucht eine Kopfzeile mit den Klassen und eine Zeile für jede Klasse."
+
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Simulation file: {0}"

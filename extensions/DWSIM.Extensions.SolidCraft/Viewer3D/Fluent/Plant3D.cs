@@ -83,6 +83,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
             Drainage = new Plant3DDrainage(this);
             Crew = new Plant3DCrew(this);
             Colour = new Plant3DColour(this);
+            Spacing = new Plant3DSpacing(this);
         }
 
         public IFlowsheet Flowsheet => fs;
@@ -113,6 +114,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
 
         /// <summary>The colour mode of the window: the lines and the equipment in the colour of a process variable.</summary>
         public Plant3DColour Colour { get; }
+
+        /// <summary>The spacing check: the minimum distances between the equipment and the site, and the pairs too close.</summary>
+        public Plant3DSpacing Spacing { get; }
 
         /// <summary>
         /// The link of the open 3D window, or a link of this object's own when no window is open. The

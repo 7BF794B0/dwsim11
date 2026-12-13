@@ -1263,6 +1263,79 @@ msgstr "SolidCraft: mengatur tampilan"
 msgid "SolidCraft: rendering the preview ({0} x {1})"
 msgstr "SolidCraft: me-render pratinjau ({0} x {1})"
 
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Fired heater"
+msgstr "Pemanas berapi"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Compressor"
+msgstr "Kompresor"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Pump"
+msgstr "Pompa"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Reactor"
+msgstr "Reaktor"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Vessel or drum"
+msgstr "Bejana atau drum"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Heat exchanger"
+msgstr "Penukar panas"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Air cooler"
+msgstr "Pendingin udara"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Atmospheric tank"
+msgstr "Tangki atmosferik"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Pressure storage"
+msgstr "Penyimpanan bertekanan"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Flare"
+msgstr "Flare"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Cooling tower"
+msgstr "Menara pendingin"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Occupied building"
+msgstr "Bangunan berpenghuni"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Unoccupied building"
+msgstr "Bangunan tidak berpenghuni"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Road"
+msgstr "Jalan"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Fence"
+msgstr "Pagar"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#, csharp-format
+msgid "The spacing table doesn't have the class {0}."
+msgstr "Tabel jarak tidak memiliki kelas {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "A distance needs a number from 0 to 1000 m."
+msgstr "Jarak memerlukan angka dari 0 sampai 1000 m."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "The table needs a header with the classes and a row for each class."
+msgstr "Tabel memerlukan baris judul dengan kelas-kelas dan satu baris untuk setiap kelas."
+
 #: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Simulation file: {0}"
