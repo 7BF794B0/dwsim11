@@ -5472,6 +5472,10 @@ msgid "Plant Systems _Manager..."
 msgstr "_Gestionnaire des systèmes de l'usine..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
+msgid "_Add Auxiliary Systems..."
+msgstr "_Ajouter des systèmes auxiliaires..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "_Zoom In"
 msgstr "_Zoom avant"
 
@@ -5886,6 +5890,11 @@ msgstr "La comparaison de paquets de propriétés nécessite deux composés dans
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "The equation of state explorer needs a compound in the simulation."
 msgstr "L'explorateur d'équations d'état nécessite un composé dans la simulation."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "The Auxiliary Systems wizard failed: {0}"
+msgstr "L'assistant des systèmes auxiliaires a échoué : {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Stop requested."
@@ -7947,6 +7956,10 @@ msgid "Makes the PFD, the P&ID, the data sheets and the equipment drawings of th
 msgstr "Crée le PFD, le P&ID, les fiches techniques et les plans des équipements du système sélectionné avec CADCraft, et enregistre le système comme une simulation, dans un dossier à part à côté des autres plans."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Opens the wizard that adds relief, drainage, effluent treatment and utility systems to the plant."
+msgstr "Ouvre l'assistant qui ajoute à l'usine les systèmes de décharge, de drainage, de traitement des effluents et d'utilités."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Lists the objects that DWSIM recognises as parts of an auxiliary system. Nothing changes until you apply them."
 msgstr "Liste les objets que DWSIM reconnaît comme parties d'un système auxiliaire. Rien ne change tant que vous ne les appliquez pas."
 
@@ -8045,6 +8058,10 @@ msgstr "Enregistrer comme simulation..."
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Make the Documents"
 msgstr "Créer les documents"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Add Auxiliary Systems..."
+msgstr "Ajouter des systèmes auxiliaires..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Area or unit"

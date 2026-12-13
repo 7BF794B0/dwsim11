@@ -125,7 +125,18 @@ public sealed class PlantSystemsWindow : Window
         documents.Classes.Add("panel");
         ToolTip.SetTip(documents, L10n.T("Makes the PFD, the P&ID, the data sheets and the equipment drawings of the selected system with CADCraft, and saves the system as a simulation, in a folder of its own beside the other drawings."));
         documents.Click += async (_, _) => await MakeDocumentsAsync(documents);
-        var systemsButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { add, remove, saveSystem, documents } };
+        var wizard = new Button { Content = "Add Auxiliary Systems...", IsVisible = PlantSystemWizard.Available };
+        wizard.Classes.Add("panel");
+        ToolTip.SetTip(wizard, L10n.T("Opens the wizard that adds relief, drainage, effluent treatment and utility systems to the plant."));
+        wizard.Click += async (_, _) =>
+        {
+            try
+            {
+                if (await PlantSystemWizard.ShowAsync(this, _fs)) { _changed?.Invoke(); Reload(); }
+            }
+            catch (Exception ex) { Note(L10n.T("The Auxiliary Systems wizard failed: {0}", ex.Message)); }
+        };
+        var systemsButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Children = { add, remove, saveSystem, documents, wizard } };
 
         // view
         _viewOff.IsCheckedChanged += (_, _) => { if (_viewOff.IsChecked == true) SetView(PlantSystemView.Off); };

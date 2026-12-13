@@ -2436,6 +2436,7 @@ public partial class FlowsheetView : UserControl
         MenuSystemsColour.Click += (_, _) => SetPlantSystemView(DWSIM.SharedClasses.PlantSystems.PlantSystemView.Colour, null);
         MenuPlantSystems.SubmenuOpened += (_, _) =>
         {
+            MenuSystemsWizard.IsVisible = DWSIM.SharedClasses.PlantSystems.PlantSystemWizard.Available;
             var set = DWSIM.SharedClasses.PlantSystems.PlantSystemSet.Load(_flowsheet);
             MenuSystemsOff.IsChecked = set.View == DWSIM.SharedClasses.PlantSystems.PlantSystemView.Off;
             MenuSystemsColour.IsChecked = set.View == DWSIM.SharedClasses.PlantSystems.PlantSystemView.Colour;
@@ -2452,6 +2453,15 @@ public partial class FlowsheetView : UserControl
                 mi.Click += (_, _) => SetPlantSystemView(DWSIM.SharedClasses.PlantSystems.PlantSystemView.Focus, id);
                 MenuSystemsFocus.Items.Add(mi);
             }
+        };
+        MenuSystemsWizard.Click += async (_, _) =>
+        {
+            if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
+            try
+            {
+                if (await DWSIM.SharedClasses.PlantSystems.PlantSystemWizard.ShowAsync(HostWindow, _flowsheet)) Canvas.Refresh();
+            }
+            catch (Exception ex) { AppendLog(L10n.T("The Auxiliary Systems wizard failed: {0}", ex.Message)); }
         };
         MenuSystemsWindow.Click += (_, _) =>
         {

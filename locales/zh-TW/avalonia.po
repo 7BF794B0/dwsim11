@@ -5471,6 +5471,10 @@ msgid "Plant Systems _Manager..."
 msgstr "工廠系統管理員(_M)..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
+msgid "_Add Auxiliary Systems..."
+msgstr "新增輔助系統(_A)..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "_Zoom In"
 msgstr "放大(_Z)"
 
@@ -5885,6 +5889,11 @@ msgstr "物性包比較需要模擬中包含兩個組分。"
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "The equation of state explorer needs a compound in the simulation."
 msgstr "狀態方程瀏覽器需要模擬中包含一個組分。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+#, csharp-format
+msgid "The Auxiliary Systems wizard failed: {0}"
+msgstr "輔助系統精靈失敗:{0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Stop requested."
@@ -7945,6 +7954,10 @@ msgid "Makes the PFD, the P&ID, the data sheets and the equipment drawings of th
 msgstr "使用 CADCraft 產生所選系統的 PFD、P&ID、資料表和設備圖,並將系統另存為模擬,放在其他圖紙旁邊的單獨資料夾中。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Opens the wizard that adds relief, drainage, effluent treatment and utility systems to the plant."
+msgstr "開啟精靈,為工廠新增洩放、排放、污水處理和公用工程系統。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Lists the objects that DWSIM recognises as parts of an auxiliary system. Nothing changes until you apply them."
 msgstr "列出 DWSIM 辨識為輔助系統組成部分的物件。在您套用之前不會有任何變更。"
 
@@ -8040,6 +8053,10 @@ msgstr "另存為模擬..."
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
 msgid "Make the Documents"
 msgstr "產生文件"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs
+msgid "Add Auxiliary Systems..."
+msgstr "新增輔助系統..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Area or unit"

@@ -153,6 +153,7 @@
           <MenuItem Header="_Show One System"   Name="MenuSystemsFocus" />
           <Separator />
           <MenuItem Header="Plant Systems _Manager..." Name="MenuSystemsWindow" />
+          <MenuItem Header="_Add Auxiliary Systems..." Name="MenuSystemsWizard" />
         </MenuItem>
         <Separator />
         <MenuItem Header="_Zoom In"        Name="MenuZoomIn" />
