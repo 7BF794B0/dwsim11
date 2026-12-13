@@ -15433,6 +15433,14 @@ msgstr "不允许此连接。"
 msgid "The requested connection between the given objects cannot be done."
 msgstr "无法在指定对象之间建立所请求的连接。"
 
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant system shown"
+msgstr "显示的装置系统"
+
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant systems"
+msgstr "装置系统"
+
 #: engine/DWSIM.DrawingTools.SkiaSharp.Extended/GraphicObjects/Charts/OxyPlotGraphic.cs
 msgid "Chart not ready, please solve the flowsheet"
 msgstr "图表未就绪，请求解流程图"
@@ -16093,6 +16101,96 @@ msgstr "需要每个{1}的{0}才能将轻组分转换为摩尔分数。"
 msgid "The {0} of {1} {2} is missing, and it is needed to convert the light ends to mole fractions."
 msgstr "缺少{1} {2}的{0}，而将轻组分转换为摩尔分数需要该值。"
 
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystemExport.vb engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+#, csharp-format
+msgid "The plant doesn't have a system with the id {0}."
+msgstr "装置中没有 ID 为 {0} 的系统。"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Main process"
+msgstr "主工艺"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Relief and flare"
+msgstr "泄放与火炬"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Closed drain"
+msgstr "密闭排放"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Open drain"
+msgstr "开式排放"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Storm drain"
+msgstr "雨水排放"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Effluent treatment"
+msgstr "污水处理"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Cooling water"
+msgstr "冷却水"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Steam and condensate"
+msgstr "蒸汽与凝结水"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Fuel gas"
+msgstr "燃料气"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Nitrogen"
+msgstr "氮气"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Instrument air"
+msgstr "仪表风"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Fire water"
+msgstr "消防水"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Other system"
+msgstr "其他系统"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is the relief and flare network."
+msgstr "这是泄放与火炬管网。"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is the fire water network."
+msgstr "这是消防水管网。"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is a wastewater treatment block."
+msgstr "这是污水处理单元。"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is a flare."
+msgstr "这是火炬。"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+#, csharp-format
+msgid "It leaves the relief valve {0}."
+msgstr "它来自安全阀 {0}。"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is pure water vapour."
+msgstr "这是纯水蒸气。"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is pure nitrogen."
+msgstr "这是纯氮气。"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It connects objects of the same system."
+msgstr "它连接同一系统的对象。"
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"
@@ -16197,6 +16295,14 @@ msgstr "过程安全研究"
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Run a HAZOP, a preliminary hazard analysis, a LOPA or a management of change on a flowsheet."
 msgstr "在流程图上进行 HAZOP、预先危险性分析、LOPA 或变更管理。"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Auxiliary Systems"
+msgstr "辅助系统"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Add the relief, the drains, the effluent treatment and the utilities around a process, each in a plant system of its own."
+msgstr "在工艺周围添加泄放、排放、污水处理和公用工程,每项都放在其自己的装置系统中。"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Integrated Production"
@@ -17558,6 +17664,22 @@ msgstr "焓是相对于某个参考态计算的，而每个物性包都有自己
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
 msgid "Pick one property package for each fluid, for example one for the process gas and one for a cooling water loop, and assign it to every stream of that fluid and to the units it passes through. Then solve the flowsheet again."
 msgstr "请为每种流体选择一个物性包，例如工艺气体用一个，冷却水回路用另一个，并将其分配给该流体的所有物流以及该流体流经的所有单元。然后重新求解流程图。"
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Equipment too close"
+msgstr "设备间距过近"
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Two pieces of equipment of the 3D plant, or a piece and a building, road or fence of the site, stand closer than the spacing table allows."
+msgstr "3D 装置中的两台设备，或一台设备与场地的建筑、道路或围栏，间距小于间距表的允许值。"
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Spacing tables keep a fire or a release in one piece of equipment from reaching the next, keep sources of ignition away from what can leak, and leave room for people and vehicles. The distance is measured edge to edge on the plan. DWSIM's table holds typical values of public practice, and the company's own table usually replaces it."
+msgstr "间距表防止一台设备的火灾或泄漏波及相邻设备，使点火源远离可能泄漏之处，并为人员和车辆留出空间。距离在平面图上按边缘到边缘测量。DWSIM 的表格采用公开实践中的典型值，通常由公司自己的表格替代。"
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Move one of the two in the 3D window, or change the distance of the pair in the spacing table when the company's standard allows less."
+msgstr "在 3D 窗口中移动其中一台，或在公司标准允许更小间距时修改间距表中该组合的距离。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 msgid "The flowsheet doesn't have any objects."
@@ -20646,61 +20768,61 @@ msgstr "操纵变量量程"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Ratio to the Wild Variable"
-msgstr ""
+msgstr "相对主动量的比值"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Ratio Bias"
-msgstr ""
+msgstr "比值偏置"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Split Point"
-msgstr ""
+msgstr "分程点"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "First Manipulated Variable at Minimum Output"
-msgstr ""
+msgstr "第一操纵变量（输出下限时）"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "First Manipulated Variable at the Split Point"
-msgstr ""
+msgstr "第一操纵变量（分程点时）"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Second Manipulated Variable at the Split Point"
-msgstr ""
+msgstr "第二操纵变量（分程点时）"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Second Manipulated Variable at Maximum Output"
-msgstr ""
+msgstr "第二操纵变量（输出上限时）"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Control"
-msgstr ""
+msgstr "开关控制"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off High Switch Point"
-msgstr ""
+msgstr "开关控制高切换点"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Low Switch Point"
-msgstr ""
+msgstr "开关控制低切换点"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Output at the High Switch"
-msgstr ""
+msgstr "开关控制高切换点输出"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Output at the Low Switch"
-msgstr ""
+msgstr "开关控制低切换点输出"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the controller has both a cascade master and a ratio variable; the cascade master sets the setpoint and the ratio is not used."
-msgstr ""
+msgstr "{0}：控制器同时有串级主控和比值变量；由串级主控设定设定值，不使用比值。"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the ratio variable's object is no longer in the flowsheet; the setpoint stays at {1}."
-msgstr ""
+msgstr "{0}：比值变量的对象已不在流程图中；设定值保持为 {1}。"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
@@ -20710,12 +20832,12 @@ msgstr "{0}：前馈增益为{1}，但控制器没有测量扰动，因此前馈
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the on-off high switch point ({1}) is not above the low switch point ({2}); the output holds its value until they are corrected."
-msgstr ""
+msgstr "{0}：开关控制的高切换点（{1}）不高于低切换点（{2}）；在修正之前，输出保持原值。"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the split range is spread over the output limits {1} to {2}, with the split point at {3}; set the minimum and maximum output to the range the split is meant for (0 and 100 for valve openings)."
-msgstr ""
+msgstr "{0}：分程覆盖输出限值 {1} 至 {2}，分程点为 {3}；请将输出下限和上限设为分程所针对的范围（阀门开度为 0 和 100）。"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "SP/PV"

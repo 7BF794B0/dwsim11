@@ -41,6 +41,30 @@ func _ready() -> void:
 		_run_fieldroom()
 	elif item_id == "budget":
 		_run_budget()
+	elif item_id == "climb":
+		_run_climb()
+	elif item_id == "logo":
+		_run_logo()
+	elif item_id == "crew":
+		_run_crew()
+	elif item_id == "accesstools":
+		_run_accesstools()
+	elif item_id == "relief":
+		_run_relief()
+	elif item_id == "colourby":
+		_run_colourby()
+	elif item_id == "firegas":
+		_run_firegas()
+	elif item_id == "spacing":
+		_run_spacing()
+	elif item_id == "maintenance":
+		_run_maintenance()
+	elif item_id == "reliefpanel":
+		_run_reliefpanel()
+	elif item_id == "drainage":
+		_run_drainage()
+	elif item_id == "drainagepanel":
+		_run_drainagepanel()
 	elif item_id == "hazard":
 		_run_hazard()
 	elif item_id.begins_with("twin"):
@@ -4212,6 +4236,1059 @@ func _run_screens() -> void:
 			shot.save_png(out_dir.path_join("screens_cctv_cam1.png"))
 	_save_json("selftest_screens.json", res)
 	get_tree().quit()
+
+
+## The crew ("--selftest-item=crew", with a scene that carries a crew): the rows of the Rounds panel,
+## a name changed and a colour picked (the window sends "crew.edit"), the centres of a row at 100 %
+## and 200 %, and four rounds sent out at once, each one a different member of the crew by name.
+## The checks go to selftest_crew.json, with pictures.
+func _run_crew() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.5)
+	var crew = main.crew
+	var res := {}
+	crew.panel.visible = true
+	await _wait(0.4)
+	var rows: Array = crew._rows.get_children()
+	res["rows"] = rows.size()
+	res["names"] = crew.members.map(func(m): return str(m.get("name", "")))
+	await _grab("crew_0_panel")
+	if not rows.is_empty():
+		var row: Control = rows[0]
+		var name_edit: LineEdit = row.get_node("name")
+		name_edit.text = "Teste Nome"
+		name_edit.text_submitted.emit(name_edit.text)
+		res["rename"] = main.link.last_sent.duplicate()
+		var cloth: OptionButton = row.get_node("cloth")
+		cloth.select(3)
+		cloth.item_selected.emit(3)
+		res["cloth"] = main.link.last_sent.duplicate()
+		var gaps := {}
+		for scale in [1.0, 2.0]:
+			get_window().content_scale_factor = scale
+			await _wait(0.5)
+			var g := []
+			for r in [row, crew.panel.find_child("inspect_row", true, false)]:
+				if r == null:
+					continue
+				var cy := (r.get_child(0) as Control).get_global_rect().get_center().y
+				g.append_array(r.get_children().map(func(c): return snappedf(absf((c as Control).get_global_rect().get_center().y - cy), 0.1)))
+			gaps[str(int(scale * 100))] = g
+			await _grab("crew_1_panel_%d" % int(scale * 100))
+		get_window().content_scale_factor = 1.0
+		res["row_centre_gaps"] = gaps
+	# four rounds at once: each a member who isn't out yet
+	crew.clear()
+	for k in 4:
+		crew._spawn()
+	res["out"] = crew._people.map(func(p): return str(p["name"]))
+	res["out_members"] = crew._people.map(func(p): return str(p.get("member", "")))
+	res["out_real"] = crew._people.map(func(p): return PlantPeople.is_real(p["node"]))
+	crew._spawn()
+	res["fifth_out"] = crew._people.size()
+	# an inspection DWSIM asks for, of every unit, eight times as fast
+	crew.clear()
+	main._on_message({"type": "inspect.start", "id": "insp-test", "member": "Nicolas Spogis", "units": []})
+	res["inspection_out"] = crew.busy("crew-4")
+	res["units"] = crew._units().size()
+	for k in 4:
+		crew._spawn()
+	res["round_members_during"] = crew._people.map(func(p): return str(p.get("member", "")))
+	Engine.time_scale = 8.0
+	for i in 400:
+		if not crew.last_report.is_empty():
+			break
+		await _wait(0.5)
+	Engine.time_scale = 1.0
+	res["report"] = crew.last_report
+	res["report_sent"] = str(main.link.last_sent.get("type", "")) == "inspect.report" or crew.last_report.is_empty() == false
+	res["busy_after"] = crew.busy("crew-4")
+	_save_json("selftest_crew.json", res)
+	get_tree().quit()
+
+
+## The company logo ("--selftest-item=logo --logo-file=<picture>", with a scene that has a tank and
+## "--style=realistic"): takes the picture as the logo, counts the bands on the tanks, puts the four
+## realistic characters by the first tank, two facing the camera and two turned away, and saves
+## pictures of their fronts, their backs and the tank. Then it takes the logo away and checks that the
+## bands are gone. The checks go to selftest_logo.json.
+func _run_logo() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.5)
+	var file := ""
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--logo-file="):
+			file = arg.substr(12)
+	var res := {}
+	main.surroundings.set_logo(file)
+	await _wait(0.5)
+	res["has_logo"] = CompanyLogo.has_logo()
+	res["aspect"] = snappedf(CompanyLogo.aspect, 0.01)
+	res["bands"] = main.get_tree().get_nodes_in_group(CompanyLogo.GROUP).size()
+	var tank: Node3D = null
+	for id in main.entries:
+		var e: Dictionary = main.entries[id]
+		if str(e.get("kind", "")) == "item" and str((e["data"] as Dictionary).get("type", "")) == "Tank":
+			tank = e["node"]
+			break
+	res["tank"] = tank != null
+	if tank != null:
+		var band: Node3D = tank.get_node_or_null("company_logo")
+		var at := tank.global_position
+		var out := Vector3(0, 0, 1)
+		if band != null:
+			var bb := (band as MeshInstance3D).get_aabb()
+			var mid := band.global_transform * bb.get_center()
+			out = Vector3(mid.x - at.x, 0, mid.z - at.z).normalized()
+			res["band_height"] = snappedf(bb.size.y, 0.01)
+		# the tank's band from outside, close up with a camera of the test's own (the view of the window
+		# stands far back, behind the trees of the site)
+		var cam := Camera3D.new()
+		cam.fov = 45.0
+		main.add_child(cam)
+		var mid_y := 1.2
+		if band != null:
+			mid_y = (band.global_transform * (band as MeshInstance3D).get_aabb().get_center()).y
+		cam.global_position = at + out * 6.0 + Vector3(0, mid_y, 0)
+		cam.look_at(at + Vector3(0, mid_y, 0), Vector3.UP)
+		cam.make_current()
+		await _wait(1.0)
+		await _grab("logo_1_tank")
+		# four people beside the tank on its logo side, two facing the camera, two turned away
+		var side := Vector3(out.z, 0, -out.x)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 11
+		var people := []
+		for k in 4:
+			var p := PlantPeople.make("character-male-a", rng, "operator", true)
+			main.add_child(p)
+			var base := at + out * 3.0 + side * (-1.5 + k * 1.0)
+			base.y = 0.0
+			p.global_position = base
+			p.rotation.y = atan2(out.x, out.z) + (0.0 if k < 2 else PI)
+			PlantPeople.play(p, "idle")
+			people.append(p)
+		res["people"] = people.map(func(p): return str(p.scene_file_path.get_file()))
+		cam.global_position = at + out * 7.2 + Vector3(0, 1.45, 0)
+		cam.look_at(at + out * 3.0 + Vector3(0, 1.1, 0), Vector3.UP)
+		await _wait(1.0)
+		await _grab("logo_2_people")
+		for p in people:
+			p.rotation.y += PI
+		await _wait(0.6)
+		await _grab("logo_3_people_turned")
+		for p in people:
+			p.queue_free()
+		cam.queue_free()
+	# the rows of the logo in the settings panel: the label, the buttons and the boxes share their
+	# vertical centre, at 100 % and at 200 %
+	var env: Node = main.hud.find_child("environment_panel", true, false)
+	for f in main._folds:
+		if f["panel"] == env:
+			main._set_fold(f, true)
+	var gaps := {}
+	for scale in [1.0, 2.0]:
+		get_window().content_scale_factor = scale
+		await _wait(0.6)
+		var lab: Control = env.find_child("logo_label", true, false)
+		var row: Control = env.find_child("logo_row", true, false)
+		var where: Control = env.find_child("logo_where", true, false)
+		var g := []
+		if lab != null and row != null:
+			var cy := lab.get_global_rect().get_center().y
+			for c in row.get_children():
+				g.append(snappedf(absf((c as Control).get_global_rect().get_center().y - cy), 0.1))
+		if where != null:
+			var cy2 := (where.get_child(0) as Control).get_global_rect().get_center().y
+			for c in where.get_children():
+				g.append(snappedf(absf((c as Control).get_global_rect().get_center().y - cy2), 0.1))
+		gaps[str(int(scale * 100))] = g
+		await _grab("logo_4_panel_%d" % int(scale * 100))
+	get_window().content_scale_factor = 1.0
+	res["row_centre_gaps"] = gaps
+	main.surroundings.set_logo("")
+	CompanyLogo.clear()
+	CompanyLogo.refresh_tanks(main)
+	await _wait(0.3)
+	res["bands_after_remove"] = main.get_tree().get_nodes_in_group(CompanyLogo.GROUP).filter(func(n): return not n.is_queued_for_deletion()).size()
+	_save_json("selftest_logo.json", res)
+	get_tree().quit()
+
+
+## The platforms and ladders of the plant ("--selftest-item=climb", with a scene that has a tall column
+## and a deck with a stairway): the operator takes the ladder of the column, climbs to its first
+## ring, steps off, walks round the ring against its handrail, climbs down and steps off at the foot.
+## When a ladder starts on a ring (to a deck on top of a vessel), the operator takes it on the ring, steps
+## off on the deck, and climbs back down onto the ring. Then the operator walks up the stairway to its deck
+## and tries to walk off the deck. The checks go to
+## selftest_climb.json, with pictures.
+func _run_climb() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var fm = main.field_mode
+	var acc = fm.access
+	var res := {"decks": acc.decks.size(), "ladders": acc.ladders.size(), "stairs": acc.stairs.size()}
+	_key(KEY_F2)
+	await _wait(1.5)
+	if fm.ppe.is_open():
+		fm.ppe.go()
+	await _wait(0.5)
+	# the ladder of the first column with rings
+	var l: Dictionary = {}
+	for x in acc.ladders:
+		if (x["landings"] as Array).size() > 1:
+			l = x
+			break
+	if not l.is_empty():
+		var foot: Vector3 = l["foot"]
+		var out: Vector3 = l["out"]
+		fm.body.global_position = foot + out * 0.7
+		fm.yaw = atan2(out.x, out.z)
+		await _wait(1.0)
+		await _grab("climb_1_foot")
+		res["near_ladder"] = not acc.ladder_near(fm.position_now(), fm.feet_y).is_empty()
+		_key(KEY_E)
+		await _wait(0.3)
+		res["climbing"] = not fm.climbing.is_empty()
+		var first := float(l["landings"][0])
+		_key_hold(KEY_W, true)
+		await _wait(first / acc.CLIMB + 1.5)
+		_key_hold(KEY_W, false)
+		res["stopped_at_landing"] = snappedf(fm.climb_y, 0.01)
+		res["first_landing"] = snappedf(first, 0.01)
+		await _grab("climb_2_ladder")
+		_key(KEY_E)
+		await _wait(0.4)
+		res["off_on_ring"] = fm.climbing.is_empty() and absf(fm.feet_y - first) < 0.02
+		# round the ring: D sidesteps along it for a while, the feet stay on the ring
+		_key_hold(KEY_D, true)
+		await _wait(3.0)
+		_key_hold(KEY_D, false)
+		res["still_on_ring"] = absf(fm.feet_y - first) < 0.02
+		# out over the handrail: W walks away from the vessel; the handrail holds the person
+		var deck: Dictionary = acc.deck_under(fm.position_now(), fm.feet_y)
+		res["on_deck"] = str(deck.get("id", ""))
+		_key_hold(KEY_W, true)
+		await _wait(2.0)
+		_key_hold(KEY_W, false)
+		res["held_by_rail"] = absf(fm.feet_y - first) < 0.02
+		await _grab("climb_3_ring")
+		# back to the ladder and down
+		fm.body.global_position = acc.climber_at(l, first)
+		fm.feet_y = first
+		await _wait(0.3)
+		_key(KEY_E)
+		await _wait(0.3)
+		_key_hold(KEY_S, true)
+		await _wait(first / acc.CLIMB + 1.5)
+		_key_hold(KEY_S, false)
+		_key(KEY_E)
+		await _wait(0.4)
+		res["back_on_ground"] = fm.climbing.is_empty() and absf(fm.feet_y - (l["foot"] as Vector3).y) < 0.05
+		res["climbed_m"] = snappedf(fm.climbed_m, 0.1)
+	# a ladder that starts on a ring, up to a deck on top of a vessel: on at the ring, off on the deck, and back
+	var top_l: Dictionary = {}
+	for x in acc.ladders:
+		if (x["foot"] as Vector3).y > 0.3:
+			top_l = x
+			break
+	if not top_l.is_empty():
+		var f: Vector3 = top_l["foot"]
+		var land := float((top_l["landings"] as Array).back())
+		fm.body.global_position = acc.climber_at(top_l, f.y)
+		fm.feet_y = f.y
+		fm.yaw = atan2((top_l["out"] as Vector3).x, (top_l["out"] as Vector3).z)
+		await _wait(0.5)
+		res["ring_ladder_near"] = not acc.ladder_near(fm.position_now(), fm.feet_y).is_empty()
+		_key(KEY_E)
+		await _wait(0.3)
+		_key_hold(KEY_W, true)
+		await _wait((land - f.y) / acc.CLIMB + 1.5)
+		_key_hold(KEY_W, false)
+		res["ring_ladder_stop"] = snappedf(fm.climb_y, 0.01)
+		res["ring_ladder_deck"] = snappedf(land, 0.01)
+		_key(KEY_E)
+		await _wait(0.4)
+		res["on_top_deck"] = fm.climbing.is_empty() and absf(fm.feet_y - land) < 0.02 and not acc.deck_under(fm.position_now(), fm.feet_y).is_empty()
+		await _grab("climb_6_top_deck")
+		# back to the edge of the deck where the ladder arrives, and down
+		fm.body.global_position = Vector3(f.x, land, f.z) - (top_l["out"] as Vector3) * 0.25
+		fm.feet_y = land
+		await _wait(0.3)
+		res["top_deck_ladder_near"] = not acc.ladder_near(fm.position_now(), fm.feet_y).is_empty()
+		_key(KEY_E)
+		await _wait(0.3)
+		res["down_climbing"] = not fm.climbing.is_empty()
+		_key_hold(KEY_S, true)
+		await _wait((land - f.y) / acc.CLIMB + 1.5)
+		_key_hold(KEY_S, false)
+		_key(KEY_E)
+		await _wait(0.4)
+		res["feet_after_down"] = snappedf(fm.feet_y, 0.01)
+		res["off_on_ring_below"] = fm.climbing.is_empty() and absf(fm.feet_y - f.y) < 0.05 and not acc.deck_under(fm.position_now(), fm.feet_y).is_empty()
+	# the stairway: from its foot up to its deck, and not off the deck
+	if not acc.stairs.is_empty():
+		var st: Dictionary = acc.stairs[0]
+		var sfoot: Vector3 = st["foot"]
+		var dir: Vector3 = st["dir"]
+		fm.body.global_position = sfoot + dir * 0.4
+		fm.feet_y = sfoot.y
+		fm.yaw = atan2(dir.x, dir.z)
+		await _wait(0.5)
+		_key_hold(KEY_W, true)
+		var trace := []
+		for k in int((float(st["run"]) / 1.4 + 2.5) / 0.3):
+			await _wait(0.3)
+			var pp: Vector3 = fm.position_now()
+			trace.append([snappedf(pp.x, 0.01), snappedf(pp.z, 0.01), snappedf(fm.feet_y, 0.01), acc.stair_at(st, pp)])
+		_key_hold(KEY_W, false)
+		res["stair_trace"] = trace
+		res["stair_top"] = snappedf(fm.feet_y, 0.01)
+		res["deck_top"] = snappedf((st["head"] as Vector3).y, 0.01)
+		await _grab("climb_4_stair")
+		# the decks from outside, from the walking person's side
+		fm.leave()
+		await _wait(0.5)
+		main.rig.glide_to((st["head"] as Vector3), 14.0, 0.3)
+		await _wait(1.5)
+		await _grab("climb_5_decks")
+	if not top_l.is_empty():
+		if fm.active:
+			fm.leave()
+			await _wait(0.5)
+		main.rig.glide_to((top_l["foot"] as Vector3) + Vector3(0, 1.0, 0), 12.0, 0.3)
+		await _wait(1.5)
+		await _grab("climb_7_top_deck_outside")
+	_save_json("selftest_climb.json", res)
+	get_tree().quit()
+
+
+## The access tools of the Site menu ("--selftest-item=accesstools", with --dwsim-scene= of a plant with a platform
+## of the user's, "user-deck-1"): the Access tiles, a platform drawn at 5 m, a ladder and a stairway put on the
+## edge of the user's platform, its edit panel and a change of its guard, and the proposals of DWSIM with one
+## accepted. The window sends each edit as "access.edit"; the checks read what it sent (link.last_sent) and go to
+## selftest_accesstools.json, with pictures.
+func _run_accesstools() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var at = main.access_tools
+	var res := {}
+	main.dock.open("site")
+	main.site_builder.show_category("Access")
+	await _wait(0.5)
+	res["tiles"] = main.site_builder._grid.get_children().map(func(c): return str(c.name))
+	# a platform at 5 m by four corners
+	at.start("platform")
+	at.set_height(5.0)
+	for p in [Vector3(15, 5, -1), Vector3(18, 5, -1), Vector3(18, 5, 1.5)]:
+		at.add_point(p)
+	at._cursor = Vector3(15, 5, 1.5)
+	at._draw()
+	main.rig.glide_to(Vector3(16.5, 4, 0), 16.0, 0.3)
+	await _wait(1.5)
+	await _grab("accesstools_1_platform")
+	at.add_point(Vector3(15, 5, 1.5))
+	at._finish()
+	var sent: Dictionary = main.link.last_sent
+	res["platform_op"] = str(sent.get("op", ""))
+	res["platform_top"] = sent.get("deck", {}).get("top", 0)
+	res["platform_corners"] = (sent.get("deck", {}).get("poly", []) as Array).size()
+	# a ladder and a stairway on the west edge of the user's platform (x = 7.5 m, top 4 m)
+	main.rig.glide_to(Vector3(7.5, 3, 0.5), 14.0, 0.3)
+	await _wait(1.5)
+	var cam: Camera3D = main.rig.camera
+	at.start("ladder")
+	var e: Dictionary = at.edge_at(cam.unproject_position(Vector3(7.5, 4.0, 0.9)))
+	res["edge_deck"] = str(e.get("deck", ""))
+	res["edge_out"] = [snappedf((e.get("out", Vector3.ZERO) as Vector3).x, 0.01), snappedf((e.get("out", Vector3.ZERO) as Vector3).z, 0.01)]
+	if not e.is_empty():
+		at.add_ladder(e)
+	sent = main.link.last_sent
+	res["ladder_foot"] = sent.get("ladder", {}).get("foot", [])
+	res["ladder_cage"] = sent.get("ladder", {}).get("cage", false)
+	at.start("stair")
+	e = at.edge_at(cam.unproject_position(Vector3(7.5, 4.0, 0.0)))
+	at._edge = e
+	at._draw()
+	await _grab("accesstools_2_stair")
+	if not e.is_empty():
+		at.add_stair(e)
+	sent = main.link.last_sent
+	var st: Dictionary = sent.get("stair", {})
+	if st.has("foot"):
+		var run := Vector2(float(st["head"][0]) - float(st["foot"][0]), float(st["head"][1]) - float(st["foot"][1])).length()
+		res["stair_slope"] = snappedf(rad_to_deg(atan2(float(st["head"][2]) - float(st["foot"][2]), run)), 0.1)
+	# the edit panel of the user's platform, and its knee rail off
+	at.start("edit")
+	res["picked"] = at.item_at(cam.unproject_position(Vector3(9.0, 4.0, 0.5)))
+	at.select("user-deck-1")
+	await _wait(0.3)
+	res["panel"] = at.panel.visible
+	# the label and the field of a row share their vertical centre; the panel stays on the screen
+	var centres := []
+	for rn in ["name_row", "height_row"]:
+		var row = at.panel.find_child(rn, true, false)
+		if row != null and row.get_child_count() >= 2:
+			var r0: Rect2 = (row.get_child(0) as Control).get_global_rect()
+			var r1: Rect2 = (row.get_child(1) as Control).get_global_rect()
+			centres.append(snappedf(absf(r0.get_center().y - r1.get_center().y), 0.1))
+	res["row_centre_gaps"] = centres
+	var pr: Rect2 = at.panel.get_global_rect()
+	res["panel_on_screen"] = pr.end.x <= main.get_viewport().get_visible_rect().size.x + 0.5
+	await _grab("accesstools_3_edit")
+	at.set_field("user-deck-1", "knee", false)
+	sent = main.link.last_sent
+	res["set"] = [str(sent.get("op", "")), str(sent.get("id", "")), sent.get("knee", true)]
+	# the proposals of DWSIM, and one accepted
+	at.start("proposals")
+	await _wait(0.3)
+	var props: Array = at.data().get("proposals", [])
+	res["proposals"] = props.size()
+	if not props.is_empty():
+		at._show(props[0])
+		await _wait(1.5)
+		await _grab("accesstools_4_proposals")
+		at.accept(props[0])
+		sent = main.link.last_sent
+		res["accept"] = [str(sent.get("op", "")), str(sent.get("proposal", {}).get("deck", ""))]
+	# what DWSIM finds in an imported model (the answer of AccessRecognitionTests, 20 m east), kept and discarded
+	main.plant_model.info = {"file": "structure.obj"}
+	at.start("found")
+	res["recognize_sent"] = str(main.link.last_sent.get("type", ""))
+	var dx := 20000.0
+	at.on_found({"decks": [{"id": "model-deck-0", "source": "model", "drawn": false, "top": 4000.0,
+		"poly": [[dx, 0.0], [dx + 1500.0, 0.0], [dx + 1500.0, 1500.0], [dx, 1500.0]],
+		"more": [[[dx + 1500.0, 0.0], [dx + 3000.0, 0.0], [dx + 3000.0, 1500.0], [dx + 1500.0, 1500.0]]], "handrail": true, "knee": true, "toe": true}],
+		"ladders": [{"id": "model-ladder-12", "source": "model", "drawn": false, "foot": [dx - 150.0, 750.0, 0.0], "top": 4000.0, "out": [-1.0, 0.0], "cage": true}],
+		"stairs": [{"id": "model-stair-42", "source": "model", "drawn": false, "deck": "model-deck-0", "foot": [dx + 2200.0, -4442.0, 0.0], "head": [dx + 2200.0, 0.0, 4000.0], "width": 800.0}]})
+	main.rig.glide_to(Vector3(21.5, 2.0, 1.5), 16.0, 0.3)
+	await _wait(1.5)
+	res["found_ghosts"] = at._ghosts.get_child_count()
+	await _grab("accesstools_5_found")
+	at.keep_found({"decks": at.found["decks"]})
+	sent = main.link.last_sent
+	res["keep"] = [str(sent.get("op", "")), (sent.get("decks", []) as Array).size()]
+	at.discard_found("model-ladder-12")
+	sent = main.link.last_sent
+	res["discard"] = [str(sent.get("op", "")), str(sent.get("deck", ""))]
+	res["found_left"] = (at.found.get("stairs", []) as Array).size() + (at.found.get("ladders", []) as Array).size() + (at.found.get("decks", []) as Array).size()
+	main.plant_model.info = {}
+	at.stop()
+	res["hint_after_stop"] = main.site_builder._hint.text
+	_save_json("selftest_accesstools.json", res)
+	get_tree().quit()
+
+
+## The panel of the drainage ("--selftest-item=drainagepanel", with --dwsim-scene= and --drainage-info= the file of a
+## "drainage.info" answer): the tiles, the panel filled from the answer, the edits it sends, and the centres of the controls
+## of each row at 100 % and 200 %. The checks go to selftest_drainagepanel.json, with pictures.
+func _run_drainagepanel() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.5)
+	var dt = main.drainage_tools
+	var res := {}
+	var data := {}
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--drainage-info="):
+			data = JSON.parse_string(FileAccess.get_file_as_string(a.substr(16)))
+	main.dock.open("site")
+	main.site_builder.show_category("Drainage")
+	await _wait(0.5)
+	res["tiles"] = main.site_builder._grid.get_children().map(func(c): return str(c.name))
+	main.dock.close()
+	dt.start("drainage")
+	res["asked"] = str(main.link.last_sent.get("type", ""))
+	dt.on_info(data)
+	for scale in [1.0, 2.0]:
+		get_window().content_scale_factor = scale
+		dt._show()
+		await _wait(0.8)
+		var gaps := []
+		var grid: GridContainer = dt.panel.find_child("drainage_points", true, false)
+		var cells := grid.get_children()
+		for r in range(1, cells.size() / grid.columns):
+			var ys := []
+			for k in grid.columns:
+				var c: Control = cells[r * grid.columns + k]
+				if c is Label and (c as Label).text == "":
+					continue
+				ys.append(c.get_global_rect().get_center().y)
+			gaps.append(snappedf(ys.max() - ys.min(), 0.1))
+		var values: Control = dt.panel.find_child("drainage_values", true, false)
+		var ys2 := []
+		for c in values.get_children():
+			ys2.append((c as Control).get_global_rect().get_center().y)
+		gaps.append(snappedf(ys2.max() - ys2.min(), 0.1))
+		res["gaps_%d" % int(scale * 100)] = gaps
+		var pr: Rect2 = dt.panel.get_global_rect()
+		var vr: Rect2 = dt.panel.get_viewport_rect()
+		res["inside_%d" % int(scale * 100)] = pr.position.x >= 0.0 and pr.end.x <= vr.size.x + 0.5 and pr.end.y <= vr.size.y + 0.5
+		await _grab("drainagepanel_%d" % int(scale * 100))
+	get_window().content_scale_factor = 1.0
+	dt._show()
+	await _wait(0.3)
+	var first := ""
+	for p in data.get("points", []):
+		if not bool(p.get("off", false)):
+			first = str(p.get("id", ""))
+			break
+	var gen: CheckBox = dt.panel.find_child("drainage_generate", true, false)
+	gen.button_pressed = not gen.button_pressed
+	res["generate"] = main.link.last_sent.duplicate()
+	var route: OptionButton = dt.panel.find_child("drainage_route_" + first, true, false)
+	route.select(2)
+	route.item_selected.emit(2)
+	res["route"] = main.link.last_sent.duplicate()
+	(dt.panel.find_child("drainage_rain", true, false) as SpinBox).value = 135.0
+	res["rain"] = main.link.last_sent.duplicate()
+	(dt.panel.find_child("drainage_on_" + first, true, false) as CheckBox).button_pressed = false
+	res["off"] = main.link.last_sent.duplicate()
+	(dt.panel.find_child("drainage_move_separator", true, false) as Button).pressed.emit()
+	res["tool"] = dt.tool
+	var screen := get_viewport().get_visible_rect().size * 0.5
+	var mv := InputEventMouseMotion.new()
+	mv.position = screen
+	dt.handle(mv)
+	res["ghost"] = dt._ghost.visible
+	var click := InputEventMouseButton.new()
+	click.position = screen
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	dt.handle(click)
+	res["separator"] = main.link.last_sent.duplicate()
+	res["tool_after"] = dt.tool
+	_save_json("selftest_drainagepanel.json", res)
+	get_tree().quit()
+
+
+## The drainage of a plant ("--selftest-item=drainage", with --dwsim-scene= of a plant whose drainage the user generated):
+## the drainage items the scene carries, and pictures of a drain valve with its funnel, of the drum pit, the slop tank and the
+## separator, and of the whole plant. The checks go to selftest_drainage.json.
+func _run_drainage() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var res := {}
+	var lines := []
+	var bodies := []
+	var valve = null
+	var pit = null
+	var sep = null
+	for id in main.entries.keys():
+		var d: Dictionary = main.entries[id]["data"]
+		if not d.has("drainage"):
+			continue
+		(lines if str(d["drainage"]) == "line" else bodies).append(str(id))
+		var bb: AABB = main._node_bounds(main.entries[id]["node"])
+		if str(id).begins_with("drainage-valve-") and valve == null:
+			valve = bb
+		elif str(id) == "drainage-pit":
+			pit = bb
+		elif str(id) == "drainage-separator":
+			sep = bb
+	res["lines"] = lines.size()
+	res["bodies"] = bodies
+	if valve != null:
+		main.rig.glide_to((valve as AABB).get_center(), 5.0, 0.3)
+		await _wait(1.5)
+		await _grab("drainage_1_valve")
+	if pit != null and sep != null:
+		main.rig.glide_to(((pit as AABB).get_center() + (sep as AABB).get_center()) * 0.5, 30.0, 0.3)
+		await _wait(1.5)
+		await _grab("drainage_2_facilities")
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.5)
+	await _grab("drainage_3_site")
+	_save_json("selftest_drainage.json", res)
+	get_tree().quit()
+
+
+## The panel of the relief system ("--selftest-item=reliefpanel", with --dwsim-scene= and --relief-info= the file
+## of a "relief.info" answer): the tiles of the Relief category, the panel filled from the answer, the edits it sends
+## (generate, a design pressure, a valve left out, the bands, the flare moved), and the centres of the controls of
+## each row of the panel at 100 % and 200 %. The checks go to selftest_reliefpanel.json, with pictures.
+func _run_reliefpanel() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.5)
+	var rt = main.relief_tools
+	var res := {}
+	var data := {}
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--relief-info="):
+			data = JSON.parse_string(FileAccess.get_file_as_string(a.substr(14)))
+	main.dock.open("site")
+	main.site_builder.show_category("Relief")
+	await _wait(0.5)
+	res["tiles"] = main.site_builder._grid.get_children().map(func(c): return str(c.name))
+	main.dock.close()
+	rt.start("relief")
+	res["asked"] = str(main.link.last_sent.get("type", ""))
+	rt.on_info(data)
+	for scale in [1.0, 2.0]:
+		get_window().content_scale_factor = scale
+		rt._show()
+		await _wait(0.8)
+		var gaps := []
+		var grid: GridContainer = rt.panel.find_child("relief_valves", true, false)
+		var cells := grid.get_children()
+		for r in range(1, cells.size() / grid.columns):
+			var ys := []
+			for k in grid.columns:
+				var c: Control = cells[r * grid.columns + k]
+				if c is Label and (c as Label).text == "":
+					continue
+				ys.append(c.get_global_rect().get_center().y)
+			gaps.append(snappedf(ys.max() - ys.min(), 0.1))
+		var bands: Control = rt.panel.find_child("relief_ground", true, false).get_parent()
+		var ys2 := []
+		for c in bands.get_children():
+			ys2.append((c as Control).get_global_rect().get_center().y)
+		gaps.append(snappedf(ys2.max() - ys2.min(), 0.1))
+		res["gaps_%d" % int(scale * 100)] = gaps
+		var pr: Rect2 = rt.panel.get_global_rect()
+		var vr: Rect2 = rt.panel.get_viewport_rect()
+		res["inside_%d" % int(scale * 100)] = pr.position.x >= 0.0 and pr.end.x <= vr.size.x + 0.5 and pr.end.y <= vr.size.y + 0.5
+		res["rect_%d" % int(scale * 100)] = [snappedf(pr.position.x, 0.1), snappedf(pr.end.x, 0.1), snappedf(vr.size.x, 0.1), rt.panel.offset_left, rt.panel.offset_right, rt._scroll.custom_minimum_size.x, rt.panel.get_combined_minimum_size().x]
+		await _grab("reliefpanel_%d" % int(scale * 100))
+	get_window().content_scale_factor = 1.0
+	rt._show()
+	await _wait(0.3)
+	var first := ""
+	for c in data.get("cases", []):
+		if not bool(c.get("off", false)):
+			first = str(c.get("object", ""))
+			break
+	var gen: CheckBox = rt.panel.find_child("relief_generate", true, false)
+	gen.button_pressed = not gen.button_pressed
+	res["generate"] = main.link.last_sent.duplicate()
+	(rt.panel.find_child("relief_design_" + first, true, false) as SpinBox).value = 41.5
+	res["design"] = main.link.last_sent.duplicate()
+	(rt.panel.find_child("relief_on_" + first, true, false) as CheckBox).button_pressed = false
+	res["off"] = main.link.last_sent.duplicate()
+	(rt.panel.find_child("relief_elevated", true, false) as SpinBox).value = 300.0
+	res["bands"] = main.link.last_sent.duplicate()
+	# the network button, when the Pipe Network can build it
+	var licensed := data.duplicate(true)
+	licensed["network"] = {"available": true, "licensed": true, "network": null}
+	licensed["generated"] = true
+	rt.on_info(licensed)
+	var nb: Button = rt.panel.find_child("relief_network", true, false)
+	res["network_button"] = nb != null
+	if nb != null:
+		nb.pressed.emit()
+		res["network"] = str(main.link.last_sent.get("type", ""))
+	await _wait(0.3)
+	await _grab("reliefpanel_network")
+	rt.on_info(data)
+	(rt.panel.find_child("relief_move", true, false) as Button).pressed.emit()
+	res["tool"] = rt.tool
+	var screen := get_viewport().get_visible_rect().size * 0.5
+	var mv := InputEventMouseMotion.new()
+	mv.position = screen
+	rt.handle(mv)
+	res["ghost"] = rt._ghost.visible
+	await _wait(0.3)
+	await _grab("reliefpanel_flare")
+	var click := InputEventMouseButton.new()
+	click.position = screen
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	rt.handle(click)
+	res["flare"] = main.link.last_sent.duplicate()
+	res["tool_after"] = rt.tool
+	_save_json("selftest_reliefpanel.json", res)
+	get_tree().quit()
+
+
+## The relief system of a plant ("--selftest-item=relief", with --dwsim-scene= of a plant whose relief the user
+## generated): the relief items the scene carries, and pictures of the plant with its valves and lines, of the
+## knock-out drum and the flare, and of the whole site. The checks go to selftest_relief.json.
+func _run_relief() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(2.0)
+	var res := {}
+	var lines := []
+	var bodies := []
+	var flare = null
+	var psv = null
+	for id in main.entries.keys():
+		var d: Dictionary = main.entries[id]["data"]
+		if not d.has("relief"):
+			continue
+		if str(d["relief"]) == "line":
+			lines.append(str(id))
+		else:
+			bodies.append(str(id))
+		if str(id) == "relief-flare":
+			flare = main._node_bounds(main.entries[id]["node"])
+		if str(id).begins_with("relief-psv-") and psv == null:
+			psv = main._node_bounds(main.entries[id]["node"])
+	res["lines"] = lines
+	res["bodies"] = bodies
+	if psv != null:
+		main.rig.glide_to((psv as AABB).get_center(), 14.0, 0.3)
+		await _wait(1.5)
+		await _grab("relief_1_valve")
+	if flare != null:
+		main.rig.glide_to((flare as AABB).get_center(), 40.0, 0.3)
+		await _wait(1.5)
+		await _grab("relief_2_flare")
+		res["flare_height"] = snappedf((flare as AABB).size.y, 0.1)
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.5)
+	await _grab("relief_3_site")
+	_save_json("selftest_relief.json", res)
+	get_tree().quit()
+
+
+## The spacing self-test ("--selftest-item=spacing", with the scene SpacingCheckTests writes to SPACING_SCENE_OUT: a
+## pump 22 m from a fired heater and a fence 6 m from the pump): X shows the pair of the fence in red with the panel;
+## a drag of the pump 10 m towards the heater shows the live pair in amber while the mouse moves, and the panel rows
+## keep their centres at 100 % and 200 %.
+func _run_spacing() -> void:
+	main.set_edit_mode(true)
+	OS.low_processor_usage_mode = false
+	var sp: SpacingView = main.spacing
+	for i in 300:
+		if not sp.info.is_empty() and not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	var res := {}
+	var pump := ""
+	var heater := ""
+	for id in sp.classes().keys():
+		if sp.classes()[id] == "pump":
+			pump = str(id)
+		if sp.classes()[id] == "heater":
+			heater = str(id)
+	res["pump"] = pump
+	res["heater"] = heater
+	res["violations"] = sp.info.get("violations", []).size()
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.0)
+	_key(KEY_X)
+	await _wait(0.8)
+	res["shown"] = sp.shown
+	res["panel"] = sp.panel.visible
+	res["lines"] = sp._lines.get_child_count()
+	res["title"] = sp._title.text
+	await _grab("spacing_1_fence")
+	if pump != "" and heater != "" and main.entries.has(pump):
+		var node: Node3D = main.entries[pump]["node"]
+		var hnode: Node3D = main.entries[heater]["node"]
+		var cam: Camera3D = main.rig.camera
+		var dir := (hnode.global_position - node.global_position)
+		dir.y = 0
+		dir = dir.normalized()
+		var from := cam.unproject_position(node.global_position + Vector3(0, 0.5, 0))
+		var to := cam.unproject_position(node.global_position + dir * 10.0 + Vector3(0, 0.5, 0))
+		_mouse_move(from, 0)
+		_mouse_button(from, true)
+		for k in range(1, 9):
+			_mouse_move(from.lerp(to, k / 8.0))
+			await get_tree().process_frame
+			await get_tree().process_frame
+		res["live"] = sp.live.map(func(v): return [str(v["a"]) == pump or str(v["b"]) == pump, snappedf(float(v["act"]), 0.1), float(v["req"])])
+		await _grab("spacing_2_dragging")
+		_mouse_button(to, false)
+		await _wait(1.0)
+		res["live_after"] = sp.live.size()
+	var win := get_window()
+	for scale in [1.0, 2.0]:
+		win.content_scale_factor = scale
+		await _wait(0.6)
+		var spread := 0.0
+		for row_name in ["spacing_head", "spacing_pair", "spacing_dist", "spacing_item"]:
+			var row := sp.panel.find_child(row_name, true, false) as HBoxContainer
+			if row == null or not row.is_visible_in_tree():
+				continue
+			var centres := []
+			for c in row.get_children():
+				if c is Control and (c as Control).visible:
+					var r := (c as Control).get_global_rect()
+					centres.append(r.position.y + r.size.y / 2.0)
+			if centres.size() > 1:
+				spread = maxf(spread, float(centres.max()) - float(centres.min()))
+		res["centre_spread_%d" % int(scale * 100)] = snappedf(spread, 0.01)
+	win.content_scale_factor = 1.0
+	_save_json("selftest_spacing.json", res)
+	get_tree().quit()
+
+
+## The maintenance self-test ("--selftest-item=maintenance", with the scene MaintenanceLayoutTests writes to
+## MAINTENANCE_SCENE_OUT, which carries the maintenance of the plant): Shift+X draws the envelopes, the laydown areas
+## and the crane pads with the panel; in edit mode a drag of a crane pad sends "maintenance.edit" with its new centre,
+## and the panel rows keep their centres at 100 % and 200 %.
+func _run_maintenance() -> void:
+	main.set_edit_mode(true)
+	OS.low_processor_usage_mode = false
+	var mv: MaintenanceEnvelopes = main.envelopes
+	for i in 300:
+		if not mv.info.is_empty() and not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	var res := {}
+	res["envelopes"] = mv.info.get("envelopes", []).size()
+	res["laydowns"] = mv.info.get("laydowns", []).size()
+	res["pads"] = mv.info.get("pads", []).size()
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.0)
+	var e := InputEventKey.new()
+	e.keycode = KEY_X
+	e.physical_keycode = KEY_X
+	e.shift_pressed = true
+	e.pressed = true
+	Input.parse_input_event(e)
+	var up := e.duplicate()
+	up.pressed = false
+	Input.parse_input_event(up)
+	await _wait(0.8)
+	res["shown"] = mv.shown
+	res["panel"] = mv.panel.visible
+	res["nodes"] = mv._root.get_child_count()
+	res["movable"] = mv._movable.size()
+	res["title"] = mv._title.text
+	res["rows"] = mv._list.get_child_count()
+	await _grab("maintenance_1_plant")
+	var pad := ""
+	for id in mv._movable.keys():
+		if mv._movable[id]["kind"] == "pad":
+			pad = str(id)
+			break
+	res["pad"] = pad
+	if pad != "":
+		var r: AABB = mv._movable[pad]["rect"]
+		var c := r.get_center()
+		main.rig.glide_to(c, 40.0, 0.3)
+		await _wait(1.5)
+		await _grab("maintenance_2_pad")
+		var cam: Camera3D = main.rig.camera
+		var from := cam.unproject_position(Vector3(c.x, 0.0, c.z))
+		var to := cam.unproject_position(Vector3(c.x + 4.0, 0.0, c.z))
+		_mouse_move(from, 0)
+		_mouse_button(from, true)
+		for k in range(1, 9):
+			_mouse_move(from.lerp(to, k / 8.0))
+			await get_tree().process_frame
+			await get_tree().process_frame
+		_mouse_button(to, false)
+		await _wait(0.5)
+		res["edit"] = mv.last_edit
+	var win := get_window()
+	for scale in [1.0, 2.0]:
+		win.content_scale_factor = scale
+		await _wait(0.6)
+		var spread := 0.0
+		for row_name in ["maintenance_head", "maintenance_envelope", "maintenance_crane"]:
+			var row := mv.panel.find_child(row_name, true, false) as HBoxContainer
+			if row == null or not row.is_visible_in_tree():
+				continue
+			var centres := []
+			for ch in row.get_children():
+				if ch is Control and (ch as Control).visible:
+					var rr := (ch as Control).get_global_rect()
+					centres.append(rr.position.y + rr.size.y / 2.0)
+			if centres.size() > 1:
+				spread = maxf(spread, float(centres.max()) - float(centres.min()))
+		res["centre_spread_%d" % int(scale * 100)] = snappedf(spread, 0.01)
+		if scale == 2.0:
+			await _grab("maintenance_3_panel_200")
+	win.content_scale_factor = 1.0
+	_save_json("selftest_maintenance.json", res)
+	get_tree().quit()
+
+
+## The fire and gas self-test ("--selftest-item=firegas", with the scene and the hazard message FireGasTests writes to
+## FIREGAS_3D_OUT): the detectors drawn as point detectors with their spheres, open paths with their beams and flame
+## detectors with their cones; in edit mode a press on a detector drags it on a 0.5 m grid, and the release sends
+## "hazard.move" with its id and its new foot.
+func _run_firegas() -> void:
+	main.set_edit_mode(true)
+	OS.low_processor_usage_mode = false
+	var hz = main.hazard
+	for i in 300:
+		if not hz._detectors.is_empty():
+			break
+		await _wait(0.1)
+	var res := {}
+	res["kinds"] = {}
+	for k in hz.kinds:
+		res["kinds"][k] = int(res["kinds"].get(k, 0)) + 1
+	res["detectors"] = hz._detectors.size()
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.5)
+	await _grab("firegas_1_plant")
+	if not hz._detectors.is_empty():
+		var id: String = hz._detectors.keys()[0]
+		var base: Vector3 = hz._detectors[id]["base"]
+		main.rig.glide_to(base, 14.0, 0.3)
+		await _wait(1.5)
+		await _grab("firegas_2_close")
+		# the head of the detector stands on its post: aim at the middle of the post
+		var node: Node3D = hz._detectors[id]["node"]
+		var box := AABB()
+		var first := true
+		for mi in node.find_children("*", "MeshInstance3D", true, false):
+			var mat = (mi as MeshInstance3D).material_override
+			if mat is StandardMaterial3D and (mat as StandardMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				continue
+			var b: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+			box = b if first else box.merge(b)
+			first = false
+		var at: Vector2 = main.rig.camera.unproject_position(box.get_center())
+		res["picked"] = hz._detector_at(at)
+		_mouse_move(at, 0)
+		_mouse_button(at, true)
+		await get_tree().process_frame
+		res["dragging"] = hz._drag_id
+		for k in range(1, 7):
+			_mouse_move(at + Vector2(15.0 * k, 0))
+			await get_tree().process_frame
+		res["offset"] = [hz._drag_offset.x, hz._drag_offset.z]
+		await _grab("firegas_3_dragging")
+		_mouse_button(at + Vector2(90, 0), false)
+		await get_tree().process_frame
+		res["sent"] = hz.last_move
+		res["drag_ended"] = hz._drag_id == ""
+	_save_json("selftest_firegas.json", res)
+	get_tree().quit()
+
+
+## The colour mode ("--selftest-item=colourby", with the scene of Viewer3DColourTests): the lines by temperature, mass
+## flow (logarithmic) and the fraction of ethanol, a range typed by the user, the hover value and the mode turned off.
+func _run_colourby() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 600:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.5)
+	var cm: ColourMode = main.colour_mode
+	var res := {}
+	var lines := []
+	for id in main.entries.keys():
+		if main.entries[id]["kind"] == "line" and main.entries[id]["data"].get("num") is Dictionary:
+			lines.append(str(id))
+	res["lines"] = lines.size()
+	var ins_before: bool = main.insulation_root.visible
+	main.rig.fit_points(main._corners(), main._aspect())
+	# Shift+V, as the user presses it
+	for pressed in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = KEY_V
+		e.physical_keycode = KEY_V
+		e.shift_pressed = true
+		e.pressed = pressed
+		Input.parse_input_event(e)
+	await _wait(1.0)
+	res["on"] = cm.is_on()
+	res["variable"] = cm.variable
+	res["panel"] = cm.panel.visible
+	res["title"] = cm._title.text
+	res["insulation_hidden"] = not main.insulation_root.visible
+	# the hottest and the coldest line take the two ends of the scale
+	var hot := ""
+	var cold := ""
+	for id in lines:
+		var v = cm.value_of(id)
+		if hot == "" or float(v) > float(cm.value_of(hot)):
+			hot = id
+		if cold == "" or float(v) < float(cm.value_of(cold)):
+			cold = id
+	res["hot"] = _overlay_hex(hot)
+	res["cold"] = _overlay_hex(cold)
+	res["range"] = [snappedf(cm.lo, 0.01), snappedf(cm.hi, 0.01)]
+	res["hover"] = cm.hover_text(hot)
+	var item_ids := []
+	for id in main.entries.keys():
+		if main.entries[id]["kind"] == "item" and main.entries[id]["data"].get("num") is Dictionary:
+			item_ids.append(str(id))
+	res["items_coloured"] = item_ids.filter(func(i): return cm.value_of(i) != null).size()
+	await _grab("colour_1_temperature")
+	cm.set_range(cm.from_shown(20.0), cm.from_shown(80.0))
+	await _wait(0.5)
+	res["typed_range"] = [snappedf(cm.shown(cm.lo), 0.01), snappedf(cm.shown(cm.hi), 0.01)]
+	res["hot_typed"] = _overlay_hex(hot)
+	cm.set_variable("massFlow")
+	await _wait(0.8)
+	res["log"] = cm.log_scale
+	res["items_faded"] = item_ids.all(func(i): return main._overlay_for(i, false) == main._system_mat("#ffffff", 0.55))
+	await _grab("colour_2_massflow")
+	cm.compounds = ["Water", "Ethanol"]
+	cm.compound = "Ethanol"
+	cm.set_variable("fraction")
+	await _wait(0.8)
+	res["fraction_title"] = cm._title.text
+	res["fraction_values"] = lines.filter(func(i): return cm.value_of(i) != null).size()
+	await _grab("colour_3_ethanol")
+	# the controls on each row of the panel share their vertical centre, at 100 % and at 200 %
+	var win := get_window()
+	for scale in [1.0, 2.0]:
+		win.content_scale_factor = scale
+		await _wait(0.6)
+		var spread := 0.0
+		for row_name in ["colour_head", "colour_compound_row", "colour_range"]:
+			var row := cm.panel.find_child(row_name, true, false) as HBoxContainer
+			if row == null or not row.visible:
+				continue
+			var centres := []
+			for c in row.get_children():
+				if c is Control and (c as Control).visible:
+					var r := (c as Control).get_global_rect()
+					centres.append(r.position.y + r.size.y / 2.0)
+			if centres.size() > 1:
+				spread = maxf(spread, float(centres.max()) - float(centres.min()))
+		res["centre_spread_%d" % int(scale * 100)] = snappedf(spread, 0.01)
+		if scale == 2.0:
+			await _grab("colour_4_scaled")
+	win.content_scale_factor = 1.0
+	await _wait(0.3)
+	cm.toggle()
+	await _wait(0.5)
+	res["off"] = not cm.is_on()
+	res["overlay_off"] = lines.all(func(i): return main._overlay_for(i, false) == null)
+	res["insulation_back"] = main.insulation_root.visible == ins_before
+	res["panel_off"] = not cm.panel.visible
+	_save_json("selftest_colourby.json", res)
+	get_tree().quit()
+
+
+func _overlay_hex(id: String) -> String:
+	var m = main._overlay_for(id, false)
+	if m is StandardMaterial3D:
+		return (m as StandardMaterial3D).albedo_color.to_html(false)
+	return ""
 
 
 ## The frame budget of the control room ("--selftest-item=budget", with DWSIM on the other side):

@@ -15449,6 +15449,14 @@ msgstr "Diese Verbindung ist nicht zulässig."
 msgid "The requested connection between the given objects cannot be done."
 msgstr "Die angeforderte Verbindung zwischen den angegebenen Objekten kann nicht hergestellt werden."
 
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant system shown"
+msgstr "Angezeigtes Anlagensystem"
+
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant systems"
+msgstr "Anlagensysteme"
+
 #: engine/DWSIM.DrawingTools.SkiaSharp.Extended/GraphicObjects/Charts/OxyPlotGraphic.cs
 msgid "Chart not ready, please solve the flowsheet"
 msgstr "Diagramm nicht bereit, bitte berechnen Sie das Fließbild"
@@ -16114,6 +16122,96 @@ msgstr "Der Wert {0} von jedem {1} wird benötigt, um die Leichtsieder in Stoffm
 msgid "The {0} of {1} {2} is missing, and it is needed to convert the light ends to mole fractions."
 msgstr "Der Wert {0} von {1} {2} fehlt, wird aber benötigt, um die Leichtsieder in Stoffmengenanteile umzurechnen."
 
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystemExport.vb engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+#, csharp-format
+msgid "The plant doesn't have a system with the id {0}."
+msgstr "Die Anlage hat kein System mit der ID {0}."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Main process"
+msgstr "Hauptprozess"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Relief and flare"
+msgstr "Entlastung und Fackel"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Closed drain"
+msgstr "Geschlossene Entwässerung"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Open drain"
+msgstr "Offene Entwässerung"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Storm drain"
+msgstr "Regenwasserentwässerung"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Effluent treatment"
+msgstr "Abwasserbehandlung"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Cooling water"
+msgstr "Kühlwasser"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Steam and condensate"
+msgstr "Dampf und Kondensat"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Fuel gas"
+msgstr "Brenngas"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Nitrogen"
+msgstr "Stickstoff"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Instrument air"
+msgstr "Instrumentenluft"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Fire water"
+msgstr "Löschwasser"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Other system"
+msgstr "Anderes System"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is the relief and flare network."
+msgstr "Es ist das Entlastungs- und Fackelnetz."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is the fire water network."
+msgstr "Es ist das Löschwassernetz."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is a wastewater treatment block."
+msgstr "Es ist ein Block der Abwasserbehandlung."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is a flare."
+msgstr "Es ist eine Fackel."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+#, csharp-format
+msgid "It leaves the relief valve {0}."
+msgstr "Es kommt aus dem Sicherheitsventil {0}."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is pure water vapour."
+msgstr "Es ist reiner Wasserdampf."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is pure nitrogen."
+msgstr "Es ist reiner Stickstoff."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It connects objects of the same system."
+msgstr "Es verbindet Objekte desselben Systems."
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"
@@ -16218,6 +16316,14 @@ msgstr "Prozesssicherheitsstudie"
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Run a HAZOP, a preliminary hazard analysis, a LOPA or a management of change on a flowsheet."
 msgstr "Führen Sie an einem Fließbild ein HAZOP, eine vorläufige Gefährdungsanalyse, eine LOPA oder ein Änderungsmanagement durch."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Auxiliary Systems"
+msgstr "Hilfssysteme"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Add the relief, the drains, the effluent treatment and the utilities around a process, each in a plant system of its own."
+msgstr "Fügen Sie Entlastung, Entwässerung, Abwasserbehandlung und Betriebsmittel um einen Prozess hinzu, jeweils in einem eigenen Anlagensystem."
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Integrated Production"
@@ -17579,6 +17685,22 @@ msgstr "Die Enthalpie wird von einem Referenzzustand aus gemessen, und jedes Pak
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
 msgid "Pick one property package for each fluid, for example one for the process gas and one for a cooling water loop, and assign it to every stream of that fluid and to the units it passes through. Then solve the flowsheet again."
 msgstr "Wählen Sie für jedes Fluid ein Stoffdatenpaket, zum Beispiel eines für das Prozessgas und eines für einen Kühlwasserkreislauf, und weisen Sie es jedem Strom dieses Fluids und den Einheiten zu, die es durchströmt. Lösen Sie dann das Fließbild erneut."
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Equipment too close"
+msgstr "Apparate zu dicht beieinander"
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Two pieces of equipment of the 3D plant, or a piece and a building, road or fence of the site, stand closer than the spacing table allows."
+msgstr "Zwei Apparate der 3D-Anlage, oder ein Apparat und ein Gebäude, eine Straße oder ein Zaun des Geländes, stehen dichter beieinander, als die Abstandstabelle erlaubt."
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Spacing tables keep a fire or a release in one piece of equipment from reaching the next, keep sources of ignition away from what can leak, and leave room for people and vehicles. The distance is measured edge to edge on the plan. DWSIM's table holds typical values of public practice, and the company's own table usually replaces it."
+msgstr "Abstandstabellen verhindern, dass ein Brand oder eine Freisetzung an einem Apparat den nächsten erreicht, halten Zündquellen von dem fern, was austreten kann, und lassen Platz für Menschen und Fahrzeuge. Der Abstand wird im Grundriss von Kante zu Kante gemessen. DWSIMs Tabelle enthält typische Werte öffentlicher Praxis, und meist ersetzt die Tabelle des Unternehmens sie."
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Move one of the two in the 3D window, or change the distance of the pair in the spacing table when the company's standard allows less."
+msgstr "Verschieben Sie einen der beiden im 3D-Fenster, oder ändern Sie den Abstand des Paares in der Abstandstabelle, wenn die Norm des Unternehmens weniger erlaubt."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 msgid "The flowsheet doesn't have any objects."
@@ -20667,61 +20789,61 @@ msgstr "Bereich der Stellgröße"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Ratio to the Wild Variable"
-msgstr ""
+msgstr "Verhältnis zur Führungsgröße"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Ratio Bias"
-msgstr ""
+msgstr "Verhältnis-Bias"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Split Point"
-msgstr ""
+msgstr "Split-Punkt"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "First Manipulated Variable at Minimum Output"
-msgstr ""
+msgstr "Erste Stellgröße bei minimaler Ausgabe"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "First Manipulated Variable at the Split Point"
-msgstr ""
+msgstr "Erste Stellgröße am Split-Punkt"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Second Manipulated Variable at the Split Point"
-msgstr ""
+msgstr "Zweite Stellgröße am Split-Punkt"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Second Manipulated Variable at Maximum Output"
-msgstr ""
+msgstr "Zweite Stellgröße bei maximaler Ausgabe"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Control"
-msgstr ""
+msgstr "Zweipunktregelung"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off High Switch Point"
-msgstr ""
+msgstr "Oberer Schaltpunkt der Zweipunktregelung"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Low Switch Point"
-msgstr ""
+msgstr "Unterer Schaltpunkt der Zweipunktregelung"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Output at the High Switch"
-msgstr ""
+msgstr "Ausgabe der Zweipunktregelung am oberen Schaltpunkt"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Output at the Low Switch"
-msgstr ""
+msgstr "Ausgabe der Zweipunktregelung am unteren Schaltpunkt"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the controller has both a cascade master and a ratio variable; the cascade master sets the setpoint and the ratio is not used."
-msgstr ""
+msgstr "{0}: Der Regler hat einen Kaskaden-Master und eine Verhältnisgröße; der Kaskaden-Master gibt den Sollwert vor und das Verhältnis wird nicht verwendet."
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the ratio variable's object is no longer in the flowsheet; the setpoint stays at {1}."
-msgstr ""
+msgstr "{0}: Das Objekt der Verhältnisgröße ist nicht mehr im Fließbild; der Sollwert bleibt bei {1}."
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
@@ -20731,12 +20853,12 @@ msgstr "{0}: Die Störgrößenaufschaltung hat die Verstärkung {1}, aber der Re
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the on-off high switch point ({1}) is not above the low switch point ({2}); the output holds its value until they are corrected."
-msgstr ""
+msgstr "{0}: Der obere Schaltpunkt der Zweipunktregelung ({1}) liegt nicht über dem unteren Schaltpunkt ({2}); die Ausgabe behält ihren Wert, bis sie korrigiert sind."
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the split range is spread over the output limits {1} to {2}, with the split point at {3}; set the minimum and maximum output to the range the split is meant for (0 and 100 for valve openings)."
-msgstr ""
+msgstr "{0}: Der Split-Range erstreckt sich über die Ausgabegrenzen {1} bis {2}, mit dem Split-Punkt bei {3}; setzen Sie die minimale und maximale Ausgabe auf den Bereich, für den die Teilung gedacht ist (0 und 100 für Ventilöffnungen)."
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "SP/PV"

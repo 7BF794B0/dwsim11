@@ -15433,6 +15433,14 @@ msgstr "Koneksi ini tidak diizinkan."
 msgid "The requested connection between the given objects cannot be done."
 msgstr "Koneksi yang diminta antara objek yang diberikan tidak dapat dibuat."
 
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant system shown"
+msgstr "Sistem pabrik yang ditampilkan"
+
+#: engine/DWSIM.Drawing.SkiaSharp/GraphicsSurface/PlantSystemOverlay.vb
+msgid "Plant systems"
+msgstr "Sistem pabrik"
+
 #: engine/DWSIM.DrawingTools.SkiaSharp.Extended/GraphicObjects/Charts/OxyPlotGraphic.cs
 msgid "Chart not ready, please solve the flowsheet"
 msgstr "Grafik belum siap, silakan hitung diagram alir"
@@ -16093,6 +16101,96 @@ msgstr "Nilai {0} dari setiap {1} diperlukan untuk mengonversi fraksi ringan men
 msgid "The {0} of {1} {2} is missing, and it is needed to convert the light ends to mole fractions."
 msgstr "Nilai {0} dari {1} {2} tidak ada, padahal nilai ini diperlukan untuk mengonversi fraksi ringan menjadi fraksi mol."
 
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystemExport.vb engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+#, csharp-format
+msgid "The plant doesn't have a system with the id {0}."
+msgstr "Pabrik tidak memiliki sistem dengan id {0}."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Main process"
+msgstr "Proses utama"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Relief and flare"
+msgstr "Pelepasan tekanan dan flare"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Closed drain"
+msgstr "Drainase tertutup"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Open drain"
+msgstr "Drainase terbuka"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Storm drain"
+msgstr "Drainase air hujan"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Effluent treatment"
+msgstr "Pengolahan limbah cair"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Cooling water"
+msgstr "Air pendingin"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Steam and condensate"
+msgstr "Steam dan kondensat"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Fuel gas"
+msgstr "Gas bahan bakar"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Nitrogen"
+msgstr "Nitrogen"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Instrument air"
+msgstr "Udara instrumen"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Fire water"
+msgstr "Air pemadam kebakaran"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Other system"
+msgstr "Sistem lain"
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is the relief and flare network."
+msgstr "Ini adalah jaringan pelepasan tekanan dan flare."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is the fire water network."
+msgstr "Ini adalah jaringan air pemadam kebakaran."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is a wastewater treatment block."
+msgstr "Ini adalah blok pengolahan air limbah."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is a flare."
+msgstr "Ini adalah flare."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+#, csharp-format
+msgid "It leaves the relief valve {0}."
+msgstr "Aliran ini keluar dari katup pelepas {0}."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is pure water vapour."
+msgstr "Ini adalah uap air murni."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It is pure nitrogen."
+msgstr "Ini adalah nitrogen murni."
+
+#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "It connects objects of the same system."
+msgstr "Aliran ini menghubungkan objek-objek dari sistem yang sama."
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"
@@ -16197,6 +16295,14 @@ msgstr "Studi Keselamatan Proses"
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Run a HAZOP, a preliminary hazard analysis, a LOPA or a management of change on a flowsheet."
 msgstr "Lakukan HAZOP, analisis bahaya awal, LOPA, atau manajemen perubahan pada sebuah flowsheet."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Auxiliary Systems"
+msgstr "Sistem Penunjang"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Add the relief, the drains, the effluent treatment and the utilities around a process, each in a plant system of its own."
+msgstr "Tambahkan sistem pelepas tekanan, drain, pengolahan limbah cair dan utilitas di sekitar proses, masing-masing dalam sistem pabriknya sendiri."
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Integrated Production"
@@ -17558,6 +17664,22 @@ msgstr "Entalpi diukur dari suatu keadaan acuan, dan setiap paket memiliki acuan
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
 msgid "Pick one property package for each fluid, for example one for the process gas and one for a cooling water loop, and assign it to every stream of that fluid and to the units it passes through. Then solve the flowsheet again."
 msgstr "Pilih satu paket properti untuk setiap fluida, misalnya satu untuk gas proses dan satu untuk loop air pendingin, lalu tetapkan paket tersebut ke setiap aliran fluida itu dan ke unit yang dilaluinya. Kemudian selesaikan diagram alir kembali."
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Equipment too close"
+msgstr "Peralatan terlalu dekat"
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Two pieces of equipment of the 3D plant, or a piece and a building, road or fence of the site, stand closer than the spacing table allows."
+msgstr "Dua peralatan pabrik 3D, atau satu peralatan dan sebuah bangunan, jalan, atau pagar lokasi, berdiri lebih dekat daripada yang diizinkan tabel jarak."
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Spacing tables keep a fire or a release in one piece of equipment from reaching the next, keep sources of ignition away from what can leak, and leave room for people and vehicles. The distance is measured edge to edge on the plan. DWSIM's table holds typical values of public practice, and the company's own table usually replaces it."
+msgstr "Tabel jarak mencegah kebakaran atau pelepasan pada satu peralatan mencapai peralatan berikutnya, menjauhkan sumber penyalaan dari yang dapat bocor, dan menyisakan ruang bagi orang dan kendaraan. Jarak diukur dari tepi ke tepi pada denah. Tabel DWSIM berisi nilai tipikal praktik publik, dan tabel perusahaan biasanya menggantikannya."
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+msgid "Move one of the two in the 3D window, or change the distance of the pair in the spacing table when the company's standard allows less."
+msgstr "Pindahkan salah satunya di jendela 3D, atau ubah jarak pasangan itu di tabel jarak bila standar perusahaan mengizinkan lebih kecil."
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 msgid "The flowsheet doesn't have any objects."
@@ -20646,61 +20768,61 @@ msgstr "Rentang Variabel Termanipulasi"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Ratio to the Wild Variable"
-msgstr ""
+msgstr "Rasio terhadap Variabel Bebas"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Ratio Bias"
-msgstr ""
+msgstr "Bias Rasio"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Split Point"
-msgstr ""
+msgstr "Titik Pembagian"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "First Manipulated Variable at Minimum Output"
-msgstr ""
+msgstr "Variabel Pertama yang Dimanipulasi pada Keluaran Minimum"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "First Manipulated Variable at the Split Point"
-msgstr ""
+msgstr "Variabel Pertama yang Dimanipulasi pada Titik Pembagian"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Second Manipulated Variable at the Split Point"
-msgstr ""
+msgstr "Variabel Kedua yang Dimanipulasi pada Titik Pembagian"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "Second Manipulated Variable at Maximum Output"
-msgstr ""
+msgstr "Variabel Kedua yang Dimanipulasi pada Keluaran Maksimum"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Control"
-msgstr ""
+msgstr "Kendali On-Off"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off High Switch Point"
-msgstr ""
+msgstr "Titik Sakelar Tinggi On-Off"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Low Switch Point"
-msgstr ""
+msgstr "Titik Sakelar Rendah On-Off"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Output at the High Switch"
-msgstr ""
+msgstr "Keluaran On-Off pada Sakelar Tinggi"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 msgid "On-Off Output at the Low Switch"
-msgstr ""
+msgstr "Keluaran On-Off pada Sakelar Rendah"
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the controller has both a cascade master and a ratio variable; the cascade master sets the setpoint and the ratio is not used."
-msgstr ""
+msgstr "{0}: pengendali memiliki master kaskade dan variabel rasio sekaligus; master kaskade menetapkan set point dan rasio tidak digunakan."
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the ratio variable's object is no longer in the flowsheet; the setpoint stays at {1}."
-msgstr ""
+msgstr "{0}: objek variabel rasio tidak lagi ada di diagram alir; set point tetap pada {1}."
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
@@ -20710,12 +20832,12 @@ msgstr "{0}: penguatan feedforward bernilai {1}, tetapi pengendali tidak memilik
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the on-off high switch point ({1}) is not above the low switch point ({2}); the output holds its value until they are corrected."
-msgstr ""
+msgstr "{0}: titik sakelar tinggi on-off ({1}) tidak berada di atas titik sakelar rendah ({2}); keluaran mempertahankan nilainya sampai keduanya diperbaiki."
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb
 #, csharp-format
 msgid "{0}: the split range is spread over the output limits {1} to {2}, with the split point at {3}; set the minimum and maximum output to the range the split is meant for (0 and 100 for valve openings)."
-msgstr ""
+msgstr "{0}: rentang terbagi tersebar pada batas keluaran {1} sampai {2}, dengan titik pembagian pada {3}; atur keluaran minimum dan maksimum ke rentang yang dimaksud untuk pembagian (0 dan 100 untuk bukaan katup)."
 
 #: engine/DWSIM.UnitOperations/Controllers/PIDController.vb engine/DWSIM.UnitOperations/Controllers/PythonController.vb
 msgid "SP/PV"

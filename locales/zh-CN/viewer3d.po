@@ -8,6 +8,214 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: scripts/access_tools.gd
+msgid "Proposals (%d)"
+msgstr "建议（%d）"
+
+#: scripts/access_tools.gd
+msgid "Platform at %.1f m, drawn by DWSIM: click the corners, double click or Enter to finish. PgUp/PgDn change the height, Ctrl+click takes it from a surface, Alt+click puts it 1 m under a handwheel, D makes it only data, Esc stops."
+msgstr "平台高度 %.1f m，由 DWSIM 绘制：点击各个角点，双击或按 Enter 完成。PgUp/PgDn 调整高度，Ctrl+单击从表面获取高度，Alt+单击将其置于手轮下方 1 m 处，D 将其改为仅作数据，按 Esc 停止。"
+
+#: scripts/access_tools.gd
+msgid "Platform at %.1f m, only data over the model: click the corners, double click or Enter to finish. PgUp/PgDn change the height, Ctrl+click takes it from a surface, Alt+click puts it 1 m under a handwheel, D makes DWSIM draw it, Esc stops."
+msgstr "平台高度 %.1f m，仅作为模型上的数据：点击各个角点，双击或按 Enter 完成。PgUp/PgDn 调整高度，Ctrl+单击从表面获取高度，Alt+单击将其置于手轮下方 1 m 处，D 改为由 DWSIM 绘制，按 Esc 停止。"
+
+#: scripts/access_tools.gd
+msgid "Ladder: click on the edge of a platform; it goes down to the floor below. Esc stops."
+msgstr "直梯：点击平台的边缘；直梯会向下延伸到下方的地面或楼层。按 Esc 停止。"
+
+#: scripts/access_tools.gd
+msgid "Stairway at %d°: click on the edge of a platform; [ and ] change the slope. Esc stops."
+msgstr "斜梯，倾角 %d°：点击平台的边缘；[ 和 ] 调整倾角。按 Esc 停止。"
+
+#: scripts/access_tools.gd
+msgid "Edit: click a platform, a ladder or a stairway. Delete takes it away, Esc stops."
+msgstr "编辑：点击平台、直梯或斜梯。按 Delete 删除，按 Esc 停止。"
+
+#: scripts/access_tools.gd
+msgid "Proposals: accept or discard the decks DWSIM proposes. Esc stops."
+msgstr "建议：接受或放弃 DWSIM 建议的平台。按 Esc 停止。"
+
+#: scripts/access_tools.gd
+msgid "Find in the model: keep or discard what DWSIM found in the imported model. Esc stops."
+msgstr "在模型中查找：保留或放弃 DWSIM 在导入的模型中找到的内容。按 Esc 停止。"
+
+#: scripts/access_tools.gd
+msgid "The plant doesn't have an imported model or a point cloud: import one in the environment panel first."
+msgstr "装置既没有导入的模型，也没有点云：请先在环境面板中导入其中之一。"
+
+#: scripts/access_tools.gd
+msgid "Drawn by the user"
+msgstr "由用户绘制"
+
+#: scripts/access_tools.gd
+msgid "Recognised in the imported model"
+msgstr "在导入的模型中识别"
+
+#: scripts/access_tools.gd
+msgid "Recognised in the point cloud"
+msgstr "在点云中识别"
+
+#: scripts/access_tools.gd
+msgid "Accepted from DWSIM's proposal"
+msgstr "采纳自 DWSIM 的建议"
+
+#: scripts/access_tools.gd
+msgid "DWSIM's own"
+msgstr "DWSIM 自带"
+
+#: scripts/access_tools.gd
+msgid "Platform"
+msgstr "平台"
+
+#: scripts/access_tools.gd
+msgid "Ladder"
+msgstr "直梯"
+
+#: scripts/access_tools.gd
+msgid "Stairway"
+msgstr "斜梯"
+
+#: scripts/access_tools.gd
+msgid "DWSIM draws it (else it is only data over the model)"
+msgstr "由 DWSIM 绘制（否则仅作为模型上的数据）"
+
+#: scripts/access_tools.gd
+msgid "Handrail at 1.1 m"
+msgstr "1.1 m 高的扶手"
+
+#: scripts/access_tools.gd
+msgid "Knee rail"
+msgstr "中间栏杆"
+
+#: scripts/access_tools.gd
+msgid "Toe board"
+msgstr "挡脚板"
+
+#: scripts/access_tools.gd
+msgid "Name:"
+msgstr "名称："
+
+#: scripts/access_tools.gd
+msgid "Height, m:"
+msgstr "高度，m："
+
+#: scripts/access_tools.gd
+msgid "Cage"
+msgstr "护笼"
+
+#: scripts/access_tools.gd
+msgid "Take it away"
+msgstr "删除"
+
+#: scripts/access_tools.gd
+msgid "It belongs to its vessel: DWSIM draws it with the vessel."
+msgstr "它属于所在的容器：DWSIM 会随容器一起绘制它。"
+
+#: scripts/access_tools.gd
+msgid "Proposed decks"
+msgstr "建议的平台"
+
+#: scripts/access_tools.gd
+msgid "Every valve higher than 1.83 m is within reach of a platform."
+msgstr "所有高于 1.83 m 的阀门都能从平台上够到。"
+
+#: scripts/access_tools.gd
+msgid "%s at %.1f m, with a stairway: %s"
+msgstr "%s，位于 %.1f m，配斜梯：%s"
+
+#: scripts/access_tools.gd
+msgid "%s at %.1f m, with a ladder: %s"
+msgstr "%s，位于 %.1f m，配直梯：%s"
+
+#: scripts/access_tools.gd scripts/plant_model.gd
+msgid "Show"
+msgstr "显示"
+
+#: scripts/access_tools.gd scripts/model_review.gd
+msgid "Accept"
+msgstr "接受"
+
+#: scripts/access_tools.gd
+msgid "Discard"
+msgstr "放弃"
+
+#: scripts/access_tools.gd
+msgid "Found in the model"
+msgstr "在模型中找到"
+
+#: scripts/access_tools.gd
+msgid "DWSIM is reading the structures of the model."
+msgstr "DWSIM 正在读取模型的结构。"
+
+#: scripts/access_tools.gd
+msgid "DWSIM didn't find any platform, ladder or stairway that you haven't kept or discarded."
+msgstr "DWSIM 没有找到您尚未保留或放弃的平台、直梯或斜梯。"
+
+#: scripts/access_tools.gd
+msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data over the steel of the model."
+msgstr "平台：%d。直梯：%d。斜梯：%d。您保留的内容只是模型钢结构上的数据。"
+
+#: scripts/access_tools.gd
+msgid "A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."
+msgstr "点云不显示平台的护栏：保留平台后，请在“编辑”中勾选护栏。"
+
+#: scripts/access_tools.gd
+msgid "Keep all"
+msgstr "全部保留"
+
+#: scripts/access_tools.gd
+msgid "Platform at %.1f m"
+msgstr "平台高度 %.1f m"
+
+#: scripts/access_tools.gd
+msgid "Ladder up to %.1f m"
+msgstr "直梯，通至 %.1f m"
+
+#: scripts/access_tools.gd
+msgid "Stairway up to %.1f m"
+msgstr "斜梯，通至 %.1f m"
+
+#: scripts/access_tools.gd
+msgid "Keep"
+msgstr "保留"
+
+#: scripts/access_tools.gd
+msgid "Draws a platform as an outline at a height"
+msgstr "在某一高度以轮廓线绘制平台"
+
+#: scripts/access_tools.gd
+msgid "Puts a ladder on the edge of a platform"
+msgstr "在平台边缘放置直梯"
+
+#: scripts/access_tools.gd
+msgid "Puts a stairway on the edge of a platform"
+msgstr "在平台边缘放置斜梯"
+
+#: scripts/access_tools.gd
+msgid "Edit"
+msgstr "编辑"
+
+#: scripts/access_tools.gd
+msgid "Changes or takes away a platform, a ladder or a stairway"
+msgstr "修改或删除平台、直梯或斜梯"
+
+#: scripts/access_tools.gd
+msgid "Proposals"
+msgstr "建议"
+
+#: scripts/access_tools.gd
+msgid "The decks DWSIM proposes at the valves no access reaches"
+msgstr "DWSIM 在任何登高设施都够不到的阀门处建议的平台"
+
+#: scripts/access_tools.gd
+msgid "Find in the model"
+msgstr "在模型中查找"
+
+#: scripts/access_tools.gd
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud"
+msgstr "DWSIM 在导入的装置模型中找到的平台、直梯和斜梯，以及点云中的平台"
+
 #: scripts/assistant_chat.gd
 msgid "The assistant can't be reached: %s. \"Open in DWSIM\" asks it in the DWSIM window."
 msgstr "无法连接到助手：%s。“在 DWSIM 中打开”会在 DWSIM 窗口中提出该问题。"
@@ -128,7 +336,7 @@ msgstr "不保存"
 msgid "Ask about the plant, then Enter (Esc leaves the box)"
 msgstr "询问有关工厂的问题，然后按 Enter（Esc 离开输入框）"
 
-#: scripts/assistant_chat.gd scripts/room_field.gd scripts/twin3d.gd
+#: scripts/assistant_chat.gd scripts/crew.gd scripts/room_field.gd scripts/twin3d.gd
 msgid "Send"
 msgstr "发送"
 
@@ -840,7 +1048,7 @@ msgstr "点击球罐或封头以查看直径。"
 msgid "Separator vessel"
 msgstr "分离罐"
 
-#: scripts/cloud_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/cloud_tools.gd scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Tank"
 msgstr "储罐"
 
@@ -851,6 +1059,114 @@ msgstr "精馏塔"
 #: scripts/cloud_tools.gd
 msgid "Absorption column"
 msgstr "吸收塔"
+
+#: scripts/colour_mode.gd
+msgid "Temperature (%s)"
+msgstr "温度 (%s)"
+
+#: scripts/colour_mode.gd
+msgid "Pressure (%s)"
+msgstr "压力 (%s)"
+
+#: scripts/colour_mode.gd
+msgid "Mass flow (%s)"
+msgstr "质量流量 (%s)"
+
+#: scripts/colour_mode.gd
+msgid "Velocity (%s)"
+msgstr "流速 (%s)"
+
+#: scripts/colour_mode.gd
+msgid "Density (%s)"
+msgstr "密度 (%s)"
+
+#: scripts/colour_mode.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Vapor fraction"
+msgstr "气相分率"
+
+#: scripts/colour_mode.gd
+msgid "Mass fraction of %s"
+msgstr "%s 的质量分数"
+
+#: scripts/colour_mode.gd
+msgid "Mole fraction of %s"
+msgstr "%s 的摩尔分数"
+
+#: scripts/colour_mode.gd
+msgid "Off"
+msgstr "关闭"
+
+#: scripts/colour_mode.gd
+msgid "Mole"
+msgstr "摩尔"
+
+#: scripts/colour_mode.gd
+msgid "Mass"
+msgstr "质量"
+
+#: scripts/colour_mode.gd
+msgid "Bottom of the scale; empty for the lowest value of the plant"
+msgstr "色标下限；留空则取装置的最低值"
+
+#: scripts/colour_mode.gd
+msgid "Top of the scale; empty for the highest value of the plant"
+msgstr "色标上限；留空则取装置的最高值"
+
+#: scripts/colour_mode.gd
+msgid "The top of the scale must be above its bottom."
+msgstr "色标的上限必须高于下限。"
+
+#: scripts/colour_mode.gd
+msgid "Colour by"
+msgstr "着色依据"
+
+#: scripts/colour_mode.gd
+msgid "From"
+msgstr "从"
+
+#: scripts/colour_mode.gd
+msgid "to"
+msgstr "到"
+
+#: scripts/colour_mode.gd
+msgid "Auto"
+msgstr "自动"
+
+#: scripts/colour_mode.gd
+msgid "The scale goes from the lowest to the highest value of the plant."
+msgstr "色标从装置的最低值到最高值。"
+
+#: scripts/colour_mode.gd
+msgid "Log"
+msgstr "对数"
+
+#: scripts/colour_mode.gd
+msgid "A logarithmic scale, for flows that span several decades."
+msgstr "对数色标，适用于跨越多个数量级的流量。"
+
+#: scripts/colour_mode.gd
+msgid "Temperature"
+msgstr "温度"
+
+#: scripts/colour_mode.gd
+msgid "Pressure"
+msgstr "压力"
+
+#: scripts/colour_mode.gd
+msgid "Mass flow"
+msgstr "质量流量"
+
+#: scripts/colour_mode.gd
+msgid "Velocity"
+msgstr "流速"
+
+#: scripts/colour_mode.gd
+msgid "Density"
+msgstr "密度"
+
+#: scripts/colour_mode.gd
+msgid "Fraction of a compound"
+msgstr "组分分数"
 
 #: scripts/command_search.gd
 msgid "Left bar"
@@ -892,6 +1208,10 @@ msgstr "模拟模式：布局已锁定。按 F3 进行编辑。"
 msgid "Search commands, equipment and tags"
 msgstr "搜索命令、设备和位号"
 
+#: scripts/company_logo.gd
+msgid "The 3D window could not read that picture."
+msgstr "3D 窗口无法读取该图片。"
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "控制台 %d"
@@ -909,12 +1229,32 @@ msgid "WC"
 msgstr "洗手间"
 
 #: scripts/crew.gd
+msgid "Operator %d"
+msgstr "操作员 %d"
+
+#: scripts/crew.gd
+msgid "The crew doesn't have %s."
+msgstr "班组中没有 %s。"
+
+#: scripts/crew.gd
+msgid "%s is on an inspection already."
+msgstr "%s 已在检查中。"
+
+#: scripts/crew.gd
+msgid "The plant doesn't have units to inspect or a door to go out of."
+msgstr "装置中没有可检查的单元，或没有可出去的门。"
+
+#: scripts/crew.gd
 msgid "Engineer %d"
 msgstr "工程师 %d"
 
 #: scripts/crew.gd
-msgid "Operator %d"
-msgstr "操作员 %d"
+msgid "goes out on an inspection of %d units"
+msgstr "出发检查 %d 个单元"
+
+#: scripts/crew.gd
+msgid "back from the inspection: %d units in %d s"
+msgstr "检查归来：%d 个单元，用时 %d 秒"
 
 #: scripts/crew.gd
 msgid "%s: alarm, reported to the control room"
@@ -933,10 +1273,110 @@ msgid "%s: %s, normal"
 msgstr "%s：%s，正常"
 
 #: scripts/crew.gd
+msgid "Select the units to inspect first."
+msgstr "请先选择要检查的单元。"
+
+#: scripts/crew.gd
+msgid "Open the 3D window from DWSIM to change the crew."
+msgstr "请从 DWSIM 打开 3D 窗口以修改班组。"
+
+#: scripts/crew.gd
+msgid "All units"
+msgstr "所有单元"
+
+#: scripts/crew.gd
+msgid "Selected units"
+msgstr "所选单元"
+
+#: scripts/crew.gd
 msgid "Rounds and maintenance"
 msgstr "巡检与维护"
 
-#: scripts/dock.gd
+#: scripts/crew.gd
+msgid "Crew"
+msgstr "班组"
+
+#: scripts/crew.gd
+msgid "Add a person"
+msgstr "添加人员"
+
+#: scripts/crew.gd
+msgid "Inspection"
+msgstr "检查"
+
+#: scripts/crew.gd
+msgid "Sends the person on an inspection of the units; the report goes to DWSIM when the person is back in."
+msgstr "派此人去检查这些单元；此人返回后，报告会发送到 DWSIM。"
+
+#: scripts/crew.gd scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr "删除"
+
+#: scripts/crew.gd
+msgid "Operator"
+msgstr "操作员"
+
+#: scripts/crew.gd
+msgid "Mechanic"
+msgstr "机修工"
+
+#: scripts/crew.gd
+msgid "Engineer"
+msgstr "工程师"
+
+#: scripts/crew.gd
+msgid "Any character"
+msgstr "任意人物"
+
+#: scripts/crew.gd
+msgid "Character A"
+msgstr "人物 A"
+
+#: scripts/crew.gd
+msgid "Character B"
+msgstr "人物 B"
+
+#: scripts/crew.gd
+msgid "Character C"
+msgstr "人物 C"
+
+#: scripts/crew.gd
+msgid "Character D"
+msgstr "人物 D"
+
+#: scripts/crew.gd
+msgid "Colours of the role"
+msgstr "角色的颜色"
+
+#: scripts/crew.gd
+msgid "Orange"
+msgstr "橙色"
+
+#: scripts/crew.gd
+msgid "Red"
+msgstr "红色"
+
+#: scripts/crew.gd
+msgid "Royal blue"
+msgstr "宝蓝色"
+
+#: scripts/crew.gd
+msgid "Navy"
+msgstr "海军蓝"
+
+#: scripts/crew.gd
+msgid "Grey"
+msgstr "灰色"
+
+#: scripts/crew.gd
+msgid "Green"
+msgstr "绿色"
+
+#: scripts/crew.gd
+msgid "Khaki"
+msgstr "卡其色"
+
+#: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
 msgstr "设备"
 
@@ -955,6 +1395,18 @@ msgstr "全部标签"
 #: scripts/dock.gd scripts/main.gd
 msgid "Values on the plant"
 msgstr "工厂中的数值"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Colour the plant by a process variable"
+msgstr "按工艺变量为装置着色"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Spacing check between the equipment"
+msgstr "设备间距检查"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr "检修空间和吊车站位"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -1184,9 +1636,253 @@ msgstr "仅限编辑模式：按 F3（或底部的锁）可解锁布局。"
 msgid "Search equipment (name or function)"
 msgstr "搜索设备（名称或功能）"
 
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the oil-water separator goes. Esc puts the tool down."
+msgstr "在地面上点击油水分离器要放的位置。按 Esc 放下工具。"
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the slop tank goes. Esc puts the tool down."
+msgstr "在地面上点击污油罐要放的位置。按 Esc 放下工具。"
+
+#: scripts/drainage_tools.gd
+msgid "Column"
+msgstr "塔"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Pump"
+msgstr "泵"
+
+#: scripts/drainage_tools.gd
+msgid "Low point of a line"
+msgstr "管线低点"
+
+#: scripts/drainage_tools.gd
+msgid "Vessel"
+msgstr "容器"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drainage"
+msgstr "排液系统"
+
+#: scripts/drainage_tools.gd
+msgid "Asking DWSIM for the drainage of the plant..."
+msgstr "正在向 DWSIM 请求装置的排液系统..."
+
+#: scripts/drainage_tools.gd
+msgid "Draw the drainage in the plant"
+msgstr "在装置中绘制排液系统"
+
+#: scripts/drainage_tools.gd
+msgid "The closed drain drum holds %s m³ (%s x %s m), and its pump sends %s m³/h to the slop tank."
+msgstr "密闭排液罐容积 %s m³（%s x %s m），其泵以 %s m³/h 送往污油罐。"
+
+#: scripts/drainage_tools.gd
+msgid "The paved process area of %s m² gives %s m³/h of rain to %s catch basins and a pipe of DN %s."
+msgstr "%s m² 的铺砌工艺区产生 %s m³/h 雨水，流入 %s 个雨水口和一根 DN %s 的管道。"
+
+#: scripts/drainage_tools.gd
+msgid "The oil-water separator takes %s m³/h in a basin of %s x %s m (API 421)."
+msgstr "油水分离器在 %s m³/h 下工作，池子尺寸 %s x %s m（API 421）。"
+
+#: scripts/drainage_tools.gd
+msgid "Rain, mm/h"
+msgstr "降雨，mm/h"
+
+#: scripts/drainage_tools.gd
+msgid "Runoff"
+msgstr "径流系数"
+
+#: scripts/drainage_tools.gd
+msgid "Double block above, barg"
+msgstr "双阀隔断高于，barg"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drain"
+msgstr "排水"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
+msgid "Kind"
+msgstr "类型"
+
+#: scripts/drainage_tools.gd
+msgid "Fluid"
+msgstr "流体"
+
+#: scripts/drainage_tools.gd
+msgid "barg"
+msgstr "barg"
+
+#: scripts/drainage_tools.gd
+msgid "Drains to"
+msgstr "排往"
+
+#: scripts/drainage_tools.gd
+msgid "Valves"
+msgstr "阀门"
+
+#: scripts/drainage_tools.gd
+msgid "%s doesn't get a drain valve. %s"
+msgstr "%s 不设排液阀。%s"
+
+#: scripts/drainage_tools.gd
+msgid "Some drains have a warning: hover over their name to read it."
+msgstr "部分排液点有警告：将鼠标悬停在名称上即可查看。"
+
+#: scripts/drainage_tools.gd
+msgid "Move the separator"
+msgstr "移动分离器"
+
+#: scripts/drainage_tools.gd
+msgid "Move the slop tank"
+msgstr "移动污油罐"
+
+#: scripts/drainage_tools.gd
+msgid "Put them back in DWSIM's places"
+msgstr "放回 DWSIM 的位置"
+
+#: scripts/drainage_tools.gd
+msgid "This is a screening: the rational method for the rain, API 421 for the separator, and a closed drain drum that holds the largest hold-up drained to it."
+msgstr "这是初步筛选：降雨采用推理公式法，分离器采用 API 421，密闭排液罐容纳排入其中的最大存液量。"
+
+#: scripts/drainage_tools.gd scripts/relief_tools.gd
+msgid "Left out"
+msgstr "已排除"
+
+#: scripts/drainage_tools.gd
+msgid "Burns or poisons"
+msgstr "可燃或有毒"
+
+#: scripts/drainage_tools.gd
+msgid "Water or inert"
+msgstr "水或惰性"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: closed drain"
+msgstr "按流体：密闭排液"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: oily water drain"
+msgstr "按流体：含油污水排液"
+
+#: scripts/drainage_tools.gd
+msgid "Closed drain"
+msgstr "密闭排液"
+
+#: scripts/drainage_tools.gd
+msgid "Oily water drain"
+msgstr "含油污水排液"
+
+#: scripts/drainage_tools.gd
+msgid "2 x %s in"
+msgstr "2 x %s 英寸"
+
+#: scripts/drainage_tools.gd
+msgid "1 x %s in"
+msgstr "1 x %s 英寸"
+
+#: scripts/drainage_tools.gd
+msgid "The drain points of the plant with the drain they go to, the storm water of the process area, the oil-water separator, and the switch that draws them in the plant"
+msgstr "装置的排液点及其去向、工艺区雨水、油水分离器，以及在装置中绘制它们的开关"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the oil-water separator where you click on the ground"
+msgstr "把油水分离器放到您在地面上点击的位置"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the slop tank where you click on the ground"
+msgstr "把污油罐放到您在地面上点击的位置"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr "%s：%s，被 %s 阻挡"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr "%s：%s，车辆无法到达"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr "%s 的堆放区"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr "%s 的堆放区，车辆无法到达"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr "%s 的吊车站位：距离 %s m，吊钩高度 %s m"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr "%s 的吊车站位：%s"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr "%s 的吊车站位，车辆无法到达"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr "检修：正在询问 DWSIM"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr "检修：%d 处需要空间或通道"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr "检修：%d 个检修空间畅通"
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr "%s：吊车在作业范围内找不到位置"
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr "恢复一个已排除的检修空间"
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr "检修在 DWSIM 自己的 3D 窗口中更改。"
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr "另一侧"
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr "将所选检修空间转到其设备的另一侧。"
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr "排除"
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr "当团队以其他方式完成该作业时，将所选检修空间排除在装置之外。"
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr "设定"
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr "将吊车的工作半径和最高吊钩高度与装置一起保存。"
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "检查"
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
+msgstr "打开或关闭装置的检修检查。"
+
 #: scripts/environment.gd
 msgid "s per unit"
 msgstr "秒/单位"
+
+#: scripts/environment.gd
+msgid "Choose the company logo"
+msgstr "选择公司标志"
 
 #: scripts/environment.gd
 msgid "Hour"
@@ -1239,6 +1935,10 @@ msgstr "流动速度"
 #: scripts/environment.gd
 msgid "Flyby stop"
 msgstr "飞越停留"
+
+#: scripts/environment.gd
+msgid "Company logo"
+msgstr "公司标志"
 
 #: scripts/environment.gd
 msgid "Makes the whole picture brighter or darker, by day and by night."
@@ -1307,6 +2007,30 @@ msgstr "流动在管道上显示的强度。"
 #: scripts/environment.gd
 msgid "How fast the fastest flow of the plant moves on the screen. The other phases move in proportion to their velocities."
 msgstr "工厂中最快流动在屏幕上的移动速度。其他相态按各自速度的比例移动。"
+
+#: scripts/environment.gd
+msgid "Choose..."
+msgstr "选择..."
+
+#: scripts/environment.gd
+msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
+msgstr "一张图片（PNG、JPEG 或 WebP；透明背景的 PNG 效果最好），用于工作服和储罐。"
+
+#: scripts/environment.gd
+msgid "Coveralls"
+msgstr "工作服"
+
+#: scripts/environment.gd
+msgid "On the back and on the chest pocket of the realistic people."
+msgstr "在写实人物的背部和胸前口袋上。"
+
+#: scripts/environment.gd
+msgid "Tanks"
+msgstr "储罐"
+
+#: scripts/environment.gd
+msgid "On the shell of the tanks, on the side that faces out of the plant."
+msgstr "在储罐的罐壁上，位于朝向装置外侧的一面。"
 
 #: scripts/environment.gd
 msgctxt "weather"
@@ -1421,6 +2145,14 @@ msgstr "请输入计算机、您的姓名和密码。"
 #: scripts/field_connect.gd
 msgid "Connecting..."
 msgstr "正在连接..."
+
+#: scripts/field_mode.gd
+msgid "W: climb up, S: climb down; E: step off at a platform or at the foot of the ladder"
+msgstr "W：向上爬，S：向下爬；E：在平台或梯子底部离开梯子"
+
+#: scripts/field_mode.gd
+msgid "E: take the ladder"
+msgstr "E：上梯子"
 
 #: scripts/field_mode.gd
 msgid "W A S D walk, Shift runs, E: valve or dial, T: radio, P: PPE at the door, right mouse looks, wheel zooms, Esc leaves"
@@ -2235,10 +2967,6 @@ msgid "Select the islands or the group to cut."
 msgstr "请选择要切割的孤岛或组。"
 
 #: scripts/model_review.gd
-msgid "Accept"
-msgstr "接受"
-
-#: scripts/model_review.gd
 msgid "The group stands for the object the matching proposes."
 msgstr "该组将代表匹配所建议的对象。"
 
@@ -2435,10 +3163,6 @@ msgid "Open the 3D window from DWSIM to import a plant model."
 msgstr "请从 DWSIM 打开 3D 窗口以导入装置模型。"
 
 #: scripts/plant_model.gd
-msgid "Show"
-msgstr "显示"
-
-#: scripts/plant_model.gd
 msgid "Shows the imported plant model. The equipment it stands for shows as the model; without it, as DWSIM draws it."
 msgstr "显示导入的装置模型。它所代表的设备显示为该模型；没有模型时，按 DWSIM 的绘制方式显示。"
 
@@ -2453,10 +3177,6 @@ msgstr "导入..."
 #: scripts/plant_model.gd
 msgid "Imports a 3D model of the plant (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, and STEP, IGES, Rhino and FreeCAD through SolidCraft) and shows it round the equipment. The model stays in its own file; the flowsheet keeps a reference to it."
 msgstr "导入装置的 3D 模型（3D DWF、IFC、glTF、FBX、OBJ、STL、PLY，以及通过 SolidCraft 导入的 STEP、IGES、Rhino 和 FreeCAD），并显示在设备周围。模型保留在其自己的文件中；流程图保存对它的引用。"
-
-#: scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
-msgstr "删除"
 
 #: scripts/plant_model.gd
 msgid "The flowsheet stops using the plant model (Ctrl+Z brings it back)."
@@ -2666,6 +3386,150 @@ msgstr "分类"
 msgid "Deviation"
 msgstr "偏差"
 
+#: scripts/relief_tools.gd
+msgid "Click on the ground where the flare goes. Esc puts the tool down."
+msgstr "在地面上点击火炬要放的位置。按 Esc 放下工具。"
+
+#: scripts/relief_tools.gd
+msgid "The valves don't relieve to the flare."
+msgstr "安全阀不向火炬泄放。"
+
+#: scripts/relief_tools.gd
+msgid "An enclosed ground flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "封闭式地面火炬接收 %s kg/h 的峰值泄放量，总管为 %s 英寸。"
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare with a larger knock-out drum and a seal drum takes the peak relief of %s kg/h through a header of %s in."
+msgstr "带较大分液罐和水封罐的高架火炬接收 %s kg/h 的峰值泄放量，总管为 %s 英寸。"
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "高架火炬接收 %s kg/h 的峰值泄放量，总管为 %s 英寸。"
+
+#: scripts/relief_tools.gd
+msgid "Relief system"
+msgstr "泄放系统"
+
+#: scripts/relief_tools.gd
+msgid "Asking DWSIM for the relief of the plant..."
+msgstr "正在向 DWSIM 请求装置的泄放..."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant"
+msgstr "在装置中绘制泄放系统"
+
+#: scripts/relief_tools.gd
+msgid "Ground flare up to, t/h"
+msgstr "地面火炬上限，t/h"
+
+#: scripts/relief_tools.gd
+msgid "Elevated flare up to, t/h"
+msgstr "高架火炬上限，t/h"
+
+#: scripts/relief_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Valve"
+msgstr "阀门"
+
+#: scripts/relief_tools.gd
+msgid "Set, barg"
+msgstr "整定压力，barg"
+
+#: scripts/relief_tools.gd
+msgid "Load, kg/h"
+msgstr "负荷，kg/h"
+
+#: scripts/relief_tools.gd
+msgid "Case"
+msgstr "工况"
+
+#: scripts/relief_tools.gd
+msgid "Orifice"
+msgstr "喷嘴"
+
+#: scripts/relief_tools.gd
+msgid "Relieves to"
+msgstr "泄放至"
+
+#: scripts/relief_tools.gd
+msgid "%s doesn't get a relief valve. %s"
+msgstr "%s 不设安全阀。%s"
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet doesn't have a vessel, a column or a pressurized tank."
+msgstr "流程图中没有容器、塔或压力储罐。"
+
+#: scripts/relief_tools.gd
+msgid "Move the flare"
+msgstr "移动火炬"
+
+#: scripts/relief_tools.gd
+msgid "Put the flare back in DWSIM's place"
+msgstr "将火炬放回 DWSIM 的位置"
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521."
+msgstr "这是按 API 520 和 API 521 的初步筛选。"
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet has the flare network %s, and the Pipe Network calculates its back pressures."
+msgstr "流程图中已有火炬管网 %s，Pipe Network 会计算其背压。"
+
+#: scripts/relief_tools.gd
+msgid "Build the flare network in the flowsheet"
+msgstr "在流程图中构建火炬管网"
+
+#: scripts/relief_tools.gd
+msgid "The Pipe Network gets the valves, the laterals and the header with the lengths and rises of the plant, the knock-out drum and the flare, and calculates their back pressures."
+msgstr "Pipe Network 接收安全阀、支管和总管（带装置中的长度和高差）、分液罐和火炬，并计算它们的背压。"
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant to build its flare network in the flowsheet."
+msgstr "请在装置中绘制泄放系统，以便在流程图中构建其火炬管网。"
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
+msgstr "这是按 API 520 和 API 521 的初步筛选。DWSIM Premium+ 的 Pipe Network 会计算火炬管网及其背压。"
+
+#: scripts/relief_tools.gd
+msgid "Not needed"
+msgstr "不需要"
+
+#: scripts/relief_tools.gd
+msgid "Typed by the user"
+msgstr "用户输入"
+
+#: scripts/relief_tools.gd
+msgid "DWSIM's: the larger of the operating pressure plus 10 % and plus 1.7 bar"
+msgstr "DWSIM 的值：操作压力加 10 % 与加 1.7 bar 中的较大者"
+
+#: scripts/relief_tools.gd
+msgid "Fire"
+msgstr "火灾"
+
+#: scripts/relief_tools.gd
+msgid "Blocked outlet"
+msgstr "出口堵塞"
+
+#: scripts/relief_tools.gd
+msgid "%s (%s x %s in)"
+msgstr "%s（%s x %s 英寸）"
+
+#: scripts/relief_tools.gd
+msgid "Flare"
+msgstr "火炬"
+
+#: scripts/relief_tools.gd
+msgid "Atmosphere"
+msgstr "大气"
+
+#: scripts/relief_tools.gd
+msgid "The relief valves of the plant with their loads and orifices, the flare, and the switch that draws them in the plant"
+msgstr "装置的安全阀及其负荷和喷嘴、火炬，以及在装置中绘制它们的开关"
+
+#: scripts/relief_tools.gd
+msgid "Puts the flare and its knock-out drum where you click on the ground"
+msgstr "把火炬及其分液罐放到您在地面上点击的位置"
+
 #: scripts/room.gd
 msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
 msgstr "单击打开面板或其他画面，拖动平移，滚轮缩放；Esc：回到操作台"
@@ -2761,10 +3625,6 @@ msgstr "现场还没有呼叫。"
 #: scripts/room_field.gd
 msgid "Message to the field"
 msgstr "发给现场的消息"
-
-#: scripts/room_screens.gd
-msgid "Set"
-msgstr "设定"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"
@@ -2951,6 +3811,14 @@ msgid "Terrain"
 msgstr "地形"
 
 #: scripts/site_builder.gd
+msgid "Access"
+msgstr "登高设施"
+
+#: scripts/site_builder.gd
+msgid "Relief"
+msgstr "泄放"
+
+#: scripts/site_builder.gd
 msgid "Roads"
 msgstr "道路"
 
@@ -3007,10 +3875,6 @@ msgid "Digs a bowl and fills it with water up to the height where you press"
 msgstr "挖出一个盆地，并注水至您按下位置的高度"
 
 #: scripts/site_builder.gd
-msgid "Drain"
-msgstr "排水"
-
-#: scripts/site_builder.gd
 msgid "Takes the water away"
 msgstr "排掉水"
 
@@ -3052,6 +3916,54 @@ msgstr "食堂"
 #: scripts/site_objects.gd
 msgid "GATE"
 msgstr "门卫室"
+
+#: scripts/spacing.gd
+msgid "%s m of %s m"
+msgstr "%s m / %s m"
+
+#: scripts/spacing.gd
+msgid "Spacing: %d pairs too close"
+msgstr "间距：%d 对过近"
+
+#: scripts/spacing.gd
+msgid "Spacing: every pair keeps its distance"
+msgstr "间距：所有组合均保持距离"
+
+#: scripts/spacing.gd
+msgid "%s and %s: %s m of %s m"
+msgstr "%s 与 %s：%s m / %s m"
+
+#: scripts/spacing.gd
+msgid "DWSIM's class"
+msgstr "DWSIM 的类别"
+
+#: scripts/spacing.gd
+msgid "Left out of the check"
+msgstr "不参与检查"
+
+#: scripts/spacing.gd
+msgid "The spacing table changes in DWSIM's own 3D window."
+msgstr "间距表在 DWSIM 自身的 3D 窗口中修改。"
+
+#: scripts/spacing.gd
+msgid "Turns the spacing check of the plant on or off."
+msgstr "打开或关闭装置的间距检查。"
+
+#: scripts/spacing.gd
+msgid "Minimum distance, m"
+msgstr "最小距离，m"
+
+#: scripts/spacing.gd
+msgid "Default"
+msgstr "默认"
+
+#: scripts/spacing.gd
+msgid "Gives the pair back DWSIM's typical distance."
+msgstr "将该组合恢复为 DWSIM 的典型距离。"
+
+#: scripts/spacing.gd
+msgid "Class of the selection"
+msgstr "所选项目的类别"
 
 #: scripts/twin3d.gd
 msgid "Digital twin following %s"
@@ -3446,20 +4358,12 @@ msgid "Other"
 msgstr "其他"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Pump"
-msgstr "泵"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Compressor"
 msgstr "压缩机"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Expander (Turbine)"
 msgstr "膨胀机（透平）"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Valve"
-msgstr "阀门"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Orifice Plate"
@@ -4010,10 +4914,6 @@ msgid "Pressure drop (bar)"
 msgstr "压降（bar）"
 
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "检查"
-
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Service"
 msgstr "服务"
 
@@ -4069,11 +4969,7 @@ msgstr "质量流量（kg/h）"
 msgid "Volumetric flow (m3/h)"
 msgstr "体积流量（m3/h）"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Vapor fraction"
-msgstr "气相分率"
-
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Velocity (m/s)"
 msgstr "流速（m/s）"
 
@@ -4081,27 +4977,27 @@ msgstr "流速（m/s）"
 msgid "Phases"
 msgstr "相"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Gas holdup"
 msgstr "持气率"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Gas velocity (m/s)"
 msgstr "气相流速（m/s）"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Liquid holdup"
 msgstr "持液率"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Liquid velocity (m/s)"
 msgstr "液相流速（m/s）"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Solid holdup"
 msgstr "持固率"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Solid velocity (m/s)"
 msgstr "固相流速（m/s）"
 
@@ -4148,10 +5044,6 @@ msgstr "两相"
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Measures"
 msgstr "测量变量"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
-msgid "Kind"
-msgstr "类型"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Moves"
@@ -4204,6 +5096,12 @@ msgstr "已关闭"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "宽度"
+
+#~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
+#~ msgstr "装置没有导入的模型：请先在环境面板中导入一个模型。"
+
+#~ msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
+#~ msgstr "DWSIM 在导入的装置模型中找到的平台、直梯和斜梯"
 
 #~ msgid "Control room screen"
 #~ msgstr "控制室屏幕"

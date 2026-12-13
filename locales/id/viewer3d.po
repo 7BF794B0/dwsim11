@@ -8,6 +8,214 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: scripts/access_tools.gd
+msgid "Proposals (%d)"
+msgstr "Usulan (%d)"
+
+#: scripts/access_tools.gd
+msgid "Platform at %.1f m, drawn by DWSIM: click the corners, double click or Enter to finish. PgUp/PgDn change the height, Ctrl+click takes it from a surface, Alt+click puts it 1 m under a handwheel, D makes it only data, Esc stops."
+msgstr "Platform pada %.1f m, digambar oleh DWSIM: klik sudut-sudutnya, lalu klik ganda atau tekan Enter untuk selesai. PgUp/PgDn mengubah ketinggian, Ctrl+klik mengambil ketinggian dari suatu permukaan, Alt+klik menempatkannya 1 m di bawah roda tangan, D menjadikannya hanya data, Esc menghentikan."
+
+#: scripts/access_tools.gd
+msgid "Platform at %.1f m, only data over the model: click the corners, double click or Enter to finish. PgUp/PgDn change the height, Ctrl+click takes it from a surface, Alt+click puts it 1 m under a handwheel, D makes DWSIM draw it, Esc stops."
+msgstr "Platform pada %.1f m, hanya data di atas model: klik sudut-sudutnya, lalu klik ganda atau tekan Enter untuk selesai. PgUp/PgDn mengubah ketinggian, Ctrl+klik mengambil ketinggian dari suatu permukaan, Alt+klik menempatkannya 1 m di bawah roda tangan, D membuat DWSIM menggambarnya, Esc menghentikan."
+
+#: scripts/access_tools.gd
+msgid "Ladder: click on the edge of a platform; it goes down to the floor below. Esc stops."
+msgstr "Tangga vertikal: klik tepi sebuah platform; tangga turun sampai ke lantai di bawahnya. Esc menghentikan."
+
+#: scripts/access_tools.gd
+msgid "Stairway at %d°: click on the edge of a platform; [ and ] change the slope. Esc stops."
+msgstr "Tangga dengan kemiringan %d°: klik tepi sebuah platform; [ dan ] mengubah kemiringan. Esc menghentikan."
+
+#: scripts/access_tools.gd
+msgid "Edit: click a platform, a ladder or a stairway. Delete takes it away, Esc stops."
+msgstr "Sunting: klik platform, tangga vertikal, atau tangga. Delete menghapusnya, Esc menghentikan."
+
+#: scripts/access_tools.gd
+msgid "Proposals: accept or discard the decks DWSIM proposes. Esc stops."
+msgstr "Usulan: terima atau buang platform yang diusulkan DWSIM. Esc menghentikan."
+
+#: scripts/access_tools.gd
+msgid "Find in the model: keep or discard what DWSIM found in the imported model. Esc stops."
+msgstr "Cari di model: pertahankan atau buang apa yang ditemukan DWSIM di model yang diimpor. Esc menghentikan."
+
+#: scripts/access_tools.gd
+msgid "The plant doesn't have an imported model or a point cloud: import one in the environment panel first."
+msgstr "Pabrik tidak memiliki model yang diimpor maupun awan titik: impor salah satunya terlebih dahulu di panel lingkungan."
+
+#: scripts/access_tools.gd
+msgid "Drawn by the user"
+msgstr "Digambar oleh pengguna"
+
+#: scripts/access_tools.gd
+msgid "Recognised in the imported model"
+msgstr "Dikenali di model yang diimpor"
+
+#: scripts/access_tools.gd
+msgid "Recognised in the point cloud"
+msgstr "Dikenali di awan titik"
+
+#: scripts/access_tools.gd
+msgid "Accepted from DWSIM's proposal"
+msgstr "Diterima dari usulan DWSIM"
+
+#: scripts/access_tools.gd
+msgid "DWSIM's own"
+msgstr "Dibuat oleh DWSIM"
+
+#: scripts/access_tools.gd
+msgid "Platform"
+msgstr "Platform"
+
+#: scripts/access_tools.gd
+msgid "Ladder"
+msgstr "Tangga vertikal"
+
+#: scripts/access_tools.gd
+msgid "Stairway"
+msgstr "Tangga"
+
+#: scripts/access_tools.gd
+msgid "DWSIM draws it (else it is only data over the model)"
+msgstr "DWSIM menggambarnya (jika tidak, hanya berupa data di atas model)"
+
+#: scripts/access_tools.gd
+msgid "Handrail at 1.1 m"
+msgstr "Pegangan tangan setinggi 1,1 m"
+
+#: scripts/access_tools.gd
+msgid "Knee rail"
+msgstr "Rel tengah"
+
+#: scripts/access_tools.gd
+msgid "Toe board"
+msgstr "Papan kaki"
+
+#: scripts/access_tools.gd
+msgid "Name:"
+msgstr "Nama:"
+
+#: scripts/access_tools.gd
+msgid "Height, m:"
+msgstr "Tinggi, m:"
+
+#: scripts/access_tools.gd
+msgid "Cage"
+msgstr "Sangkar pengaman"
+
+#: scripts/access_tools.gd
+msgid "Take it away"
+msgstr "Hapus"
+
+#: scripts/access_tools.gd
+msgid "It belongs to its vessel: DWSIM draws it with the vessel."
+msgstr "Ini bagian dari bejananya: DWSIM menggambarnya bersama bejana tersebut."
+
+#: scripts/access_tools.gd
+msgid "Proposed decks"
+msgstr "Platform yang diusulkan"
+
+#: scripts/access_tools.gd
+msgid "Every valve higher than 1.83 m is within reach of a platform."
+msgstr "Setiap katup yang lebih tinggi dari 1,83 m dapat dijangkau dari sebuah platform."
+
+#: scripts/access_tools.gd
+msgid "%s at %.1f m, with a stairway: %s"
+msgstr "%s pada %.1f m, dengan tangga: %s"
+
+#: scripts/access_tools.gd
+msgid "%s at %.1f m, with a ladder: %s"
+msgstr "%s pada %.1f m, dengan tangga vertikal: %s"
+
+#: scripts/access_tools.gd scripts/plant_model.gd
+msgid "Show"
+msgstr "Tampilkan"
+
+#: scripts/access_tools.gd scripts/model_review.gd
+msgid "Accept"
+msgstr "Terima"
+
+#: scripts/access_tools.gd
+msgid "Discard"
+msgstr "Buang"
+
+#: scripts/access_tools.gd
+msgid "Found in the model"
+msgstr "Ditemukan di model"
+
+#: scripts/access_tools.gd
+msgid "DWSIM is reading the structures of the model."
+msgstr "DWSIM sedang membaca struktur model."
+
+#: scripts/access_tools.gd
+msgid "DWSIM didn't find any platform, ladder or stairway that you haven't kept or discarded."
+msgstr "DWSIM tidak menemukan platform, tangga vertikal, atau tangga yang belum Anda pertahankan atau buang."
+
+#: scripts/access_tools.gd
+msgid "Platforms: %d. Ladders: %d. Stairways: %d. What you keep is only data over the steel of the model."
+msgstr "Platform: %d. Tangga vertikal: %d. Tangga: %d. Apa yang Anda pertahankan hanya berupa data di atas baja model."
+
+#: scripts/access_tools.gd
+msgid "A point cloud doesn't show the guard of a platform: tick it in Edit after you keep the platform."
+msgstr "Awan titik tidak menunjukkan pagar pengaman platform: centang di Sunting setelah Anda menyimpan platform tersebut."
+
+#: scripts/access_tools.gd
+msgid "Keep all"
+msgstr "Pertahankan semua"
+
+#: scripts/access_tools.gd
+msgid "Platform at %.1f m"
+msgstr "Platform pada %.1f m"
+
+#: scripts/access_tools.gd
+msgid "Ladder up to %.1f m"
+msgstr "Tangga vertikal hingga %.1f m"
+
+#: scripts/access_tools.gd
+msgid "Stairway up to %.1f m"
+msgstr "Tangga hingga %.1f m"
+
+#: scripts/access_tools.gd
+msgid "Keep"
+msgstr "Pertahankan"
+
+#: scripts/access_tools.gd
+msgid "Draws a platform as an outline at a height"
+msgstr "Menggambar platform sebagai garis tepi pada suatu ketinggian"
+
+#: scripts/access_tools.gd
+msgid "Puts a ladder on the edge of a platform"
+msgstr "Menempatkan tangga vertikal di tepi platform"
+
+#: scripts/access_tools.gd
+msgid "Puts a stairway on the edge of a platform"
+msgstr "Menempatkan tangga di tepi platform"
+
+#: scripts/access_tools.gd
+msgid "Edit"
+msgstr "Sunting"
+
+#: scripts/access_tools.gd
+msgid "Changes or takes away a platform, a ladder or a stairway"
+msgstr "Mengubah atau menghapus platform, tangga vertikal, atau tangga"
+
+#: scripts/access_tools.gd
+msgid "Proposals"
+msgstr "Usulan"
+
+#: scripts/access_tools.gd
+msgid "The decks DWSIM proposes at the valves no access reaches"
+msgstr "Platform yang diusulkan DWSIM di katup yang tidak terjangkau oleh akses apa pun"
+
+#: scripts/access_tools.gd
+msgid "Find in the model"
+msgstr "Cari di model"
+
+#: scripts/access_tools.gd
+msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model, and the platforms of a point cloud"
+msgstr "Platform, tangga vertikal, dan tangga yang ditemukan DWSIM di model pabrik yang diimpor, serta platform dari awan titik"
+
 #: scripts/assistant_chat.gd
 msgid "The assistant can't be reached: %s. \"Open in DWSIM\" asks it in the DWSIM window."
 msgstr "Asisten tidak dapat dijangkau: %s. \"Buka di DWSIM\" mengajukan pertanyaan di jendela DWSIM."
@@ -128,7 +336,7 @@ msgstr "Jangan simpan"
 msgid "Ask about the plant, then Enter (Esc leaves the box)"
 msgstr "Tanyakan tentang pabrik, lalu tekan Enter (Esc keluar dari kotak)"
 
-#: scripts/assistant_chat.gd scripts/room_field.gd scripts/twin3d.gd
+#: scripts/assistant_chat.gd scripts/crew.gd scripts/room_field.gd scripts/twin3d.gd
 msgid "Send"
 msgstr "Kirim"
 
@@ -840,7 +1048,7 @@ msgstr "Klik tangki bola atau head untuk melihat diameternya."
 msgid "Separator vessel"
 msgstr "Bejana pemisah"
 
-#: scripts/cloud_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+#: scripts/cloud_tools.gd scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Tank"
 msgstr "Tangki"
 
@@ -851,6 +1059,114 @@ msgstr "Kolom distilasi"
 #: scripts/cloud_tools.gd
 msgid "Absorption column"
 msgstr "Kolom absorpsi"
+
+#: scripts/colour_mode.gd
+msgid "Temperature (%s)"
+msgstr "Suhu (%s)"
+
+#: scripts/colour_mode.gd
+msgid "Pressure (%s)"
+msgstr "Tekanan (%s)"
+
+#: scripts/colour_mode.gd
+msgid "Mass flow (%s)"
+msgstr "Laju alir massa (%s)"
+
+#: scripts/colour_mode.gd
+msgid "Velocity (%s)"
+msgstr "Kecepatan (%s)"
+
+#: scripts/colour_mode.gd
+msgid "Density (%s)"
+msgstr "Densitas (%s)"
+
+#: scripts/colour_mode.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Vapor fraction"
+msgstr "Fraksi uap"
+
+#: scripts/colour_mode.gd
+msgid "Mass fraction of %s"
+msgstr "Fraksi massa %s"
+
+#: scripts/colour_mode.gd
+msgid "Mole fraction of %s"
+msgstr "Fraksi mol %s"
+
+#: scripts/colour_mode.gd
+msgid "Off"
+msgstr "Mati"
+
+#: scripts/colour_mode.gd
+msgid "Mole"
+msgstr "Mol"
+
+#: scripts/colour_mode.gd
+msgid "Mass"
+msgstr "Massa"
+
+#: scripts/colour_mode.gd
+msgid "Bottom of the scale; empty for the lowest value of the plant"
+msgstr "Batas bawah skala; kosongkan untuk nilai terendah di pabrik"
+
+#: scripts/colour_mode.gd
+msgid "Top of the scale; empty for the highest value of the plant"
+msgstr "Batas atas skala; kosongkan untuk nilai tertinggi di pabrik"
+
+#: scripts/colour_mode.gd
+msgid "The top of the scale must be above its bottom."
+msgstr "Batas atas skala harus berada di atas batas bawahnya."
+
+#: scripts/colour_mode.gd
+msgid "Colour by"
+msgstr "Warnai menurut"
+
+#: scripts/colour_mode.gd
+msgid "From"
+msgstr "Dari"
+
+#: scripts/colour_mode.gd
+msgid "to"
+msgstr "sampai"
+
+#: scripts/colour_mode.gd
+msgid "Auto"
+msgstr "Otomatis"
+
+#: scripts/colour_mode.gd
+msgid "The scale goes from the lowest to the highest value of the plant."
+msgstr "Skala berjalan dari nilai terendah sampai tertinggi di pabrik."
+
+#: scripts/colour_mode.gd
+msgid "Log"
+msgstr "Log"
+
+#: scripts/colour_mode.gd
+msgid "A logarithmic scale, for flows that span several decades."
+msgstr "Skala logaritmik, untuk laju alir yang mencakup beberapa orde besaran."
+
+#: scripts/colour_mode.gd
+msgid "Temperature"
+msgstr "Suhu"
+
+#: scripts/colour_mode.gd
+msgid "Pressure"
+msgstr "Tekanan"
+
+#: scripts/colour_mode.gd
+msgid "Mass flow"
+msgstr "Laju alir massa"
+
+#: scripts/colour_mode.gd
+msgid "Velocity"
+msgstr "Kecepatan"
+
+#: scripts/colour_mode.gd
+msgid "Density"
+msgstr "Densitas"
+
+#: scripts/colour_mode.gd
+msgid "Fraction of a compound"
+msgstr "Fraksi suatu senyawa"
 
 #: scripts/command_search.gd
 msgid "Left bar"
@@ -892,6 +1208,10 @@ msgstr "Mode simulasi: tata letak terkunci. Tekan F3 untuk mengeditnya."
 msgid "Search commands, equipment and tags"
 msgstr "Cari perintah, peralatan, dan tag"
 
+#: scripts/company_logo.gd
+msgid "The 3D window could not read that picture."
+msgstr "Jendela 3D tidak dapat membaca gambar itu."
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "Konsol %d"
@@ -909,12 +1229,32 @@ msgid "WC"
 msgstr "WC"
 
 #: scripts/crew.gd
+msgid "Operator %d"
+msgstr "Operator %d"
+
+#: scripts/crew.gd
+msgid "The crew doesn't have %s."
+msgstr "Tim tidak memiliki %s."
+
+#: scripts/crew.gd
+msgid "%s is on an inspection already."
+msgstr "%s sudah sedang inspeksi."
+
+#: scripts/crew.gd
+msgid "The plant doesn't have units to inspect or a door to go out of."
+msgstr "Pabrik tidak memiliki unit untuk diinspeksi atau pintu untuk keluar."
+
+#: scripts/crew.gd
 msgid "Engineer %d"
 msgstr "Insinyur %d"
 
 #: scripts/crew.gd
-msgid "Operator %d"
-msgstr "Operator %d"
+msgid "goes out on an inspection of %d units"
+msgstr "berangkat inspeksi %d unit"
+
+#: scripts/crew.gd
+msgid "back from the inspection: %d units in %d s"
+msgstr "kembali dari inspeksi: %d unit dalam %d s"
 
 #: scripts/crew.gd
 msgid "%s: alarm, reported to the control room"
@@ -933,10 +1273,110 @@ msgid "%s: %s, normal"
 msgstr "%s: %s, normal"
 
 #: scripts/crew.gd
+msgid "Select the units to inspect first."
+msgstr "Pilih dulu unit yang akan diinspeksi."
+
+#: scripts/crew.gd
+msgid "Open the 3D window from DWSIM to change the crew."
+msgstr "Buka jendela 3D dari DWSIM untuk mengubah tim."
+
+#: scripts/crew.gd
+msgid "All units"
+msgstr "Semua unit"
+
+#: scripts/crew.gd
+msgid "Selected units"
+msgstr "Unit yang dipilih"
+
+#: scripts/crew.gd
 msgid "Rounds and maintenance"
 msgstr "Patroli dan pemeliharaan"
 
-#: scripts/dock.gd
+#: scripts/crew.gd
+msgid "Crew"
+msgstr "Tim"
+
+#: scripts/crew.gd
+msgid "Add a person"
+msgstr "Tambah orang"
+
+#: scripts/crew.gd
+msgid "Inspection"
+msgstr "Inspeksi"
+
+#: scripts/crew.gd
+msgid "Sends the person on an inspection of the units; the report goes to DWSIM when the person is back in."
+msgstr "Mengirim orang itu untuk menginspeksi unit-unit; laporannya dikirim ke DWSIM saat orang itu kembali."
+
+#: scripts/crew.gd scripts/environment.gd scripts/plant_model.gd scripts/point_cloud.gd
+msgid "Remove"
+msgstr "Hapus"
+
+#: scripts/crew.gd
+msgid "Operator"
+msgstr "Operator"
+
+#: scripts/crew.gd
+msgid "Mechanic"
+msgstr "Mekanik"
+
+#: scripts/crew.gd
+msgid "Engineer"
+msgstr "Insinyur"
+
+#: scripts/crew.gd
+msgid "Any character"
+msgstr "Karakter apa saja"
+
+#: scripts/crew.gd
+msgid "Character A"
+msgstr "Karakter A"
+
+#: scripts/crew.gd
+msgid "Character B"
+msgstr "Karakter B"
+
+#: scripts/crew.gd
+msgid "Character C"
+msgstr "Karakter C"
+
+#: scripts/crew.gd
+msgid "Character D"
+msgstr "Karakter D"
+
+#: scripts/crew.gd
+msgid "Colours of the role"
+msgstr "Warna peran"
+
+#: scripts/crew.gd
+msgid "Orange"
+msgstr "Oranye"
+
+#: scripts/crew.gd
+msgid "Red"
+msgstr "Merah"
+
+#: scripts/crew.gd
+msgid "Royal blue"
+msgstr "Biru royal"
+
+#: scripts/crew.gd
+msgid "Navy"
+msgstr "Biru dongker"
+
+#: scripts/crew.gd
+msgid "Grey"
+msgstr "Abu-abu"
+
+#: scripts/crew.gd
+msgid "Green"
+msgstr "Hijau"
+
+#: scripts/crew.gd
+msgid "Khaki"
+msgstr "Khaki"
+
+#: scripts/dock.gd scripts/relief_tools.gd
 msgid "Equipment"
 msgstr "Peralatan"
 
@@ -955,6 +1395,18 @@ msgstr "Semua label"
 #: scripts/dock.gd scripts/main.gd
 msgid "Values on the plant"
 msgstr "Nilai di pabrik"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Colour the plant by a process variable"
+msgstr "Warnai pabrik menurut variabel proses"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Spacing check between the equipment"
+msgstr "Pemeriksaan jarak antarperalatan"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Maintenance envelopes and crane pads"
+msgstr "Amplop pemeliharaan dan landasan crane"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -1184,9 +1636,253 @@ msgstr "Hanya mode edit: F3 (atau gembok di bawah) membuka kunci tata letak."
 msgid "Search equipment (name or function)"
 msgstr "Cari peralatan (nama atau fungsi)"
 
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the oil-water separator goes. Esc puts the tool down."
+msgstr "Klik di tanah tempat separator minyak-air akan berdiri. Esc meletakkan alat."
+
+#: scripts/drainage_tools.gd
+msgid "Click on the ground where the slop tank goes. Esc puts the tool down."
+msgstr "Klik di tanah tempat tangki slop akan berdiri. Esc meletakkan alat."
+
+#: scripts/drainage_tools.gd
+msgid "Column"
+msgstr "Kolom"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Pump"
+msgstr "Pompa"
+
+#: scripts/drainage_tools.gd
+msgid "Low point of a line"
+msgstr "Titik rendah jalur"
+
+#: scripts/drainage_tools.gd
+msgid "Vessel"
+msgstr "Bejana"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drainage"
+msgstr "Drainase"
+
+#: scripts/drainage_tools.gd
+msgid "Asking DWSIM for the drainage of the plant..."
+msgstr "Meminta drainase pabrik kepada DWSIM..."
+
+#: scripts/drainage_tools.gd
+msgid "Draw the drainage in the plant"
+msgstr "Gambar drainase di pabrik"
+
+#: scripts/drainage_tools.gd
+msgid "The closed drain drum holds %s m³ (%s x %s m), and its pump sends %s m³/h to the slop tank."
+msgstr "Drum drain tertutup menampung %s m³ (%s x %s m), dan pompanya mengirim %s m³/jam ke tangki slop."
+
+#: scripts/drainage_tools.gd
+msgid "The paved process area of %s m² gives %s m³/h of rain to %s catch basins and a pipe of DN %s."
+msgstr "Area proses yang diperkeras seluas %s m² memberikan %s m³/jam hujan ke %s bak penampung dan pipa DN %s."
+
+#: scripts/drainage_tools.gd
+msgid "The oil-water separator takes %s m³/h in a basin of %s x %s m (API 421)."
+msgstr "Separator minyak-air menerima %s m³/jam dalam bak %s x %s m (API 421)."
+
+#: scripts/drainage_tools.gd
+msgid "Rain, mm/h"
+msgstr "Hujan, mm/jam"
+
+#: scripts/drainage_tools.gd
+msgid "Runoff"
+msgstr "Limpasan"
+
+#: scripts/drainage_tools.gd
+msgid "Double block above, barg"
+msgstr "Blok ganda di atas, barg"
+
+#: scripts/drainage_tools.gd scripts/site_builder.gd
+msgid "Drain"
+msgstr "Keringkan"
+
+#: scripts/drainage_tools.gd extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
+msgid "Kind"
+msgstr "Jenis"
+
+#: scripts/drainage_tools.gd
+msgid "Fluid"
+msgstr "Fluida"
+
+#: scripts/drainage_tools.gd
+msgid "barg"
+msgstr "barg"
+
+#: scripts/drainage_tools.gd
+msgid "Drains to"
+msgstr "Mengalir ke"
+
+#: scripts/drainage_tools.gd
+msgid "Valves"
+msgstr "Katup"
+
+#: scripts/drainage_tools.gd
+msgid "%s doesn't get a drain valve. %s"
+msgstr "%s tidak mendapat katup drain. %s"
+
+#: scripts/drainage_tools.gd
+msgid "Some drains have a warning: hover over their name to read it."
+msgstr "Beberapa drain memiliki peringatan: arahkan kursor ke namanya untuk membacanya."
+
+#: scripts/drainage_tools.gd
+msgid "Move the separator"
+msgstr "Pindahkan separator"
+
+#: scripts/drainage_tools.gd
+msgid "Move the slop tank"
+msgstr "Pindahkan tangki slop"
+
+#: scripts/drainage_tools.gd
+msgid "Put them back in DWSIM's places"
+msgstr "Kembalikan ke tempat DWSIM"
+
+#: scripts/drainage_tools.gd
+msgid "This is a screening: the rational method for the rain, API 421 for the separator, and a closed drain drum that holds the largest hold-up drained to it."
+msgstr "Ini adalah penyaringan: metode rasional untuk hujan, API 421 untuk separator, dan drum drain tertutup yang menampung volume terbesar yang dikuras ke sana."
+
+#: scripts/drainage_tools.gd scripts/relief_tools.gd
+msgid "Left out"
+msgstr "Dikeluarkan"
+
+#: scripts/drainage_tools.gd
+msgid "Burns or poisons"
+msgstr "Mudah terbakar atau beracun"
+
+#: scripts/drainage_tools.gd
+msgid "Water or inert"
+msgstr "Air atau inert"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: closed drain"
+msgstr "Menurut fluida: drain tertutup"
+
+#: scripts/drainage_tools.gd
+msgid "By the fluid: oily water drain"
+msgstr "Menurut fluida: drain air berminyak"
+
+#: scripts/drainage_tools.gd
+msgid "Closed drain"
+msgstr "Drain tertutup"
+
+#: scripts/drainage_tools.gd
+msgid "Oily water drain"
+msgstr "Drain air berminyak"
+
+#: scripts/drainage_tools.gd
+msgid "2 x %s in"
+msgstr "2 x %s in"
+
+#: scripts/drainage_tools.gd
+msgid "1 x %s in"
+msgstr "1 x %s in"
+
+#: scripts/drainage_tools.gd
+msgid "The drain points of the plant with the drain they go to, the storm water of the process area, the oil-water separator, and the switch that draws them in the plant"
+msgstr "Titik drain pabrik dengan tujuan drainnya, air hujan area proses, separator minyak-air, dan sakelar yang menggambarnya di pabrik"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the oil-water separator where you click on the ground"
+msgstr "Menempatkan separator minyak-air di tempat Anda mengklik tanah"
+
+#: scripts/drainage_tools.gd
+msgid "Puts the slop tank where you click on the ground"
+msgstr "Menempatkan tangki slop di tempat Anda mengklik tanah"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, blocked by %s"
+msgstr "%s: %s, terhalang oleh %s"
+
+#: scripts/envelopes.gd
+msgid "%s: %s, out of a vehicle's reach"
+msgstr "%s: %s, di luar jangkauan kendaraan"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s"
+msgstr "Area penumpukan untuk %s"
+
+#: scripts/envelopes.gd
+msgid "Laydown area for %s, out of a vehicle's reach"
+msgstr "Area penumpukan untuk %s, di luar jangkauan kendaraan"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s m away, hook at %s m"
+msgstr "Landasan crane untuk %s: berjarak %s m, kait pada %s m"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s: %s"
+msgstr "Landasan crane untuk %s: %s"
+
+#: scripts/envelopes.gd
+msgid "Crane pad for %s, out of a vehicle's reach"
+msgstr "Landasan crane untuk %s, di luar jangkauan kendaraan"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: asking DWSIM"
+msgstr "Pemeliharaan: menanyakan DWSIM"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d places need room or access"
+msgstr "Pemeliharaan: %d tempat membutuhkan ruang atau akses"
+
+#: scripts/envelopes.gd
+msgid "Maintenance: %d envelopes clear"
+msgstr "Pemeliharaan: %d amplop bebas"
+
+#: scripts/envelopes.gd
+msgid "%s: a crane doesn't find a place within reach"
+msgstr "%s: crane tidak menemukan tempat dalam jangkauan"
+
+#: scripts/envelopes.gd
+msgid "Bring back a left-out envelope"
+msgstr "Kembalikan amplop yang dikecualikan"
+
+#: scripts/envelopes.gd
+msgid "The maintenance changes in DWSIM's own 3D window."
+msgstr "Pemeliharaan diubah di jendela 3D DWSIM sendiri."
+
+#: scripts/envelopes.gd
+msgid "Other side"
+msgstr "Sisi lain"
+
+#: scripts/envelopes.gd
+msgid "Turns the picked envelope to the other side of its item."
+msgstr "Memutar amplop yang dipilih ke sisi lain itemnya."
+
+#: scripts/envelopes.gd
+msgid "Leave out"
+msgstr "Kecualikan"
+
+#: scripts/envelopes.gd
+msgid "Leaves the picked envelope out of the plant, when the team does that job another way."
+msgstr "Mengecualikan amplop yang dipilih dari pabrik, jika tim mengerjakan pekerjaan itu dengan cara lain."
+
+#: scripts/envelopes.gd scripts/room_screens.gd scripts/spacing.gd
+msgid "Set"
+msgstr "Terapkan"
+
+#: scripts/envelopes.gd
+msgid "Keeps the crane's working radius and highest hook with the plant."
+msgstr "Menyimpan radius kerja dan kait tertinggi crane bersama pabrik."
+
+#: scripts/envelopes.gd scripts/spacing.gd extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+msgid "Check"
+msgstr "Pemeriksaan"
+
+#: scripts/envelopes.gd
+msgid "Turns the maintenance check of the plant on or off."
+msgstr "Menyalakan atau mematikan pemeriksaan pemeliharaan pabrik."
+
 #: scripts/environment.gd
 msgid "s per unit"
 msgstr "s per satuan"
+
+#: scripts/environment.gd
+msgid "Choose the company logo"
+msgstr "Pilih logo perusahaan"
 
 #: scripts/environment.gd
 msgid "Hour"
@@ -1239,6 +1935,10 @@ msgstr "Kecepatan aliran"
 #: scripts/environment.gd
 msgid "Flyby stop"
 msgstr "Perhentian terbang lintas"
+
+#: scripts/environment.gd
+msgid "Company logo"
+msgstr "Logo perusahaan"
 
 #: scripts/environment.gd
 msgid "Makes the whole picture brighter or darker, by day and by night."
@@ -1307,6 +2007,30 @@ msgstr "Seberapa kuat aliran tampak di atas pipa."
 #: scripts/environment.gd
 msgid "How fast the fastest flow of the plant moves on the screen. The other phases move in proportion to their velocities."
 msgstr "Seberapa cepat aliran tercepat di pabrik bergerak di layar. Fasa lain bergerak sebanding dengan kecepatannya."
+
+#: scripts/environment.gd
+msgid "Choose..."
+msgstr "Pilih..."
+
+#: scripts/environment.gd
+msgid "A picture (PNG, JPEG or WebP; a PNG with a transparent background looks best) for the coveralls and the tanks."
+msgstr "Gambar (PNG, JPEG, atau WebP; PNG dengan latar transparan terlihat paling baik) untuk coverall dan tangki."
+
+#: scripts/environment.gd
+msgid "Coveralls"
+msgstr "Coverall"
+
+#: scripts/environment.gd
+msgid "On the back and on the chest pocket of the realistic people."
+msgstr "Di punggung dan di saku dada orang-orang realistis."
+
+#: scripts/environment.gd
+msgid "Tanks"
+msgstr "Tangki"
+
+#: scripts/environment.gd
+msgid "On the shell of the tanks, on the side that faces out of the plant."
+msgstr "Di dinding tangki, pada sisi yang menghadap ke luar pabrik."
 
 #: scripts/environment.gd
 msgctxt "weather"
@@ -1421,6 +2145,14 @@ msgstr "Ketik komputer, nama Anda, dan kata sandi."
 #: scripts/field_connect.gd
 msgid "Connecting..."
 msgstr "Menghubungkan..."
+
+#: scripts/field_mode.gd
+msgid "W: climb up, S: climb down; E: step off at a platform or at the foot of the ladder"
+msgstr "W: naik, S: turun; E: turun di platform atau di kaki tangga"
+
+#: scripts/field_mode.gd
+msgid "E: take the ladder"
+msgstr "E: naik tangga"
 
 #: scripts/field_mode.gd
 msgid "W A S D walk, Shift runs, E: valve or dial, T: radio, P: PPE at the door, right mouse looks, wheel zooms, Esc leaves"
@@ -2235,10 +2967,6 @@ msgid "Select the islands or the group to cut."
 msgstr "Pilih pulau atau kelompok yang akan dipotong."
 
 #: scripts/model_review.gd
-msgid "Accept"
-msgstr "Terima"
-
-#: scripts/model_review.gd
 msgid "The group stands for the object the matching proposes."
 msgstr "Kelompok mewakili objek yang diusulkan oleh pencocokan."
 
@@ -2435,10 +3163,6 @@ msgid "Open the 3D window from DWSIM to import a plant model."
 msgstr "Buka jendela 3D dari DWSIM untuk mengimpor model pabrik."
 
 #: scripts/plant_model.gd
-msgid "Show"
-msgstr "Tampilkan"
-
-#: scripts/plant_model.gd
 msgid "Shows the imported plant model. The equipment it stands for shows as the model; without it, as DWSIM draws it."
 msgstr "Menampilkan model pabrik yang diimpor. Peralatan yang diwakilinya tampil sebagai model; tanpa model, peralatan tampil seperti yang digambar DWSIM."
 
@@ -2453,10 +3177,6 @@ msgstr "Impor..."
 #: scripts/plant_model.gd
 msgid "Imports a 3D model of the plant (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, and STEP, IGES, Rhino and FreeCAD through SolidCraft) and shows it round the equipment. The model stays in its own file; the flowsheet keeps a reference to it."
 msgstr "Mengimpor model 3D pabrik (3D DWF, IFC, glTF, FBX, OBJ, STL, PLY, serta STEP, IGES, Rhino, dan FreeCAD melalui SolidCraft) dan menampilkannya di sekitar peralatan. Model tetap berada di berkasnya sendiri; diagram alir menyimpan referensi ke model tersebut."
-
-#: scripts/plant_model.gd scripts/point_cloud.gd
-msgid "Remove"
-msgstr "Hapus"
 
 #: scripts/plant_model.gd
 msgid "The flowsheet stops using the plant model (Ctrl+Z brings it back)."
@@ -2666,6 +3386,150 @@ msgstr "Kelas"
 msgid "Deviation"
 msgstr "Deviasi"
 
+#: scripts/relief_tools.gd
+msgid "Click on the ground where the flare goes. Esc puts the tool down."
+msgstr "Klik di tanah tempat flare akan berdiri. Esc meletakkan alat."
+
+#: scripts/relief_tools.gd
+msgid "The valves don't relieve to the flare."
+msgstr "Katup-katup tidak melepas ke flare."
+
+#: scripts/relief_tools.gd
+msgid "An enclosed ground flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Flare darat tertutup menerima pelepasan puncak %s kg/jam melalui header %s in."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare with a larger knock-out drum and a seal drum takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Flare elevasi dengan drum knock-out yang lebih besar dan drum segel menerima pelepasan puncak %s kg/jam melalui header %s in."
+
+#: scripts/relief_tools.gd
+msgid "An elevated flare takes the peak relief of %s kg/h through a header of %s in."
+msgstr "Flare elevasi menerima pelepasan puncak %s kg/jam melalui header %s in."
+
+#: scripts/relief_tools.gd
+msgid "Relief system"
+msgstr "Sistem pelepasan"
+
+#: scripts/relief_tools.gd
+msgid "Asking DWSIM for the relief of the plant..."
+msgstr "Meminta pelepasan pabrik kepada DWSIM..."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant"
+msgstr "Gambar sistem pelepasan di pabrik"
+
+#: scripts/relief_tools.gd
+msgid "Ground flare up to, t/h"
+msgstr "Flare darat hingga, t/jam"
+
+#: scripts/relief_tools.gd
+msgid "Elevated flare up to, t/h"
+msgstr "Flare elevasi hingga, t/jam"
+
+#: scripts/relief_tools.gd extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
+msgid "Valve"
+msgstr "Katup"
+
+#: scripts/relief_tools.gd
+msgid "Set, barg"
+msgstr "Setelan, barg"
+
+#: scripts/relief_tools.gd
+msgid "Load, kg/h"
+msgstr "Beban, kg/jam"
+
+#: scripts/relief_tools.gd
+msgid "Case"
+msgstr "Kasus"
+
+#: scripts/relief_tools.gd
+msgid "Orifice"
+msgstr "Orifis"
+
+#: scripts/relief_tools.gd
+msgid "Relieves to"
+msgstr "Melepas ke"
+
+#: scripts/relief_tools.gd
+msgid "%s doesn't get a relief valve. %s"
+msgstr "%s tidak mendapat katup pelepas tekanan. %s"
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet doesn't have a vessel, a column or a pressurized tank."
+msgstr "Flowsheet tidak memiliki bejana, kolom, atau tangki bertekanan."
+
+#: scripts/relief_tools.gd
+msgid "Move the flare"
+msgstr "Pindahkan flare"
+
+#: scripts/relief_tools.gd
+msgid "Put the flare back in DWSIM's place"
+msgstr "Kembalikan flare ke tempat DWSIM"
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521."
+msgstr "Ini adalah penyaringan menurut API 520 dan API 521."
+
+#: scripts/relief_tools.gd
+msgid "The flowsheet has the flare network %s, and the Pipe Network calculates its back pressures."
+msgstr "Flowsheet memiliki jaringan flare %s, dan Pipe Network menghitung tekanan baliknya."
+
+#: scripts/relief_tools.gd
+msgid "Build the flare network in the flowsheet"
+msgstr "Bangun jaringan flare di flowsheet"
+
+#: scripts/relief_tools.gd
+msgid "The Pipe Network gets the valves, the laterals and the header with the lengths and rises of the plant, the knock-out drum and the flare, and calculates their back pressures."
+msgstr "Pipe Network menerima katup, lateral, dan header dengan panjang dan beda tinggi pabrik, drum knock-out, dan flare, lalu menghitung tekanan baliknya."
+
+#: scripts/relief_tools.gd
+msgid "Draw the relief system in the plant to build its flare network in the flowsheet."
+msgstr "Gambar sistem pelepasan di pabrik untuk membangun jaringan flare-nya di flowsheet."
+
+#: scripts/relief_tools.gd
+msgid "This is a screening by API 520 and API 521. The Pipe Network of DWSIM Premium+ calculates the flare network with its back pressures."
+msgstr "Ini adalah penyaringan menurut API 520 dan API 521. Pipe Network DWSIM Premium+ menghitung jaringan flare dengan tekanan baliknya."
+
+#: scripts/relief_tools.gd
+msgid "Not needed"
+msgstr "Tidak perlu"
+
+#: scripts/relief_tools.gd
+msgid "Typed by the user"
+msgstr "Diketik oleh pengguna"
+
+#: scripts/relief_tools.gd
+msgid "DWSIM's: the larger of the operating pressure plus 10 % and plus 1.7 bar"
+msgstr "Dari DWSIM: yang lebih besar antara tekanan operasi ditambah 10 % dan ditambah 1,7 bar"
+
+#: scripts/relief_tools.gd
+msgid "Fire"
+msgstr "Kebakaran"
+
+#: scripts/relief_tools.gd
+msgid "Blocked outlet"
+msgstr "Keluaran tersumbat"
+
+#: scripts/relief_tools.gd
+msgid "%s (%s x %s in)"
+msgstr "%s (%s x %s in)"
+
+#: scripts/relief_tools.gd
+msgid "Flare"
+msgstr "Flare"
+
+#: scripts/relief_tools.gd
+msgid "Atmosphere"
+msgstr "Atmosfer"
+
+#: scripts/relief_tools.gd
+msgid "The relief valves of the plant with their loads and orifices, the flare, and the switch that draws them in the plant"
+msgstr "Katup pelepas tekanan pabrik dengan beban dan orifisnya, flare, dan sakelar yang menggambarnya di pabrik"
+
+#: scripts/relief_tools.gd
+msgid "Puts the flare and its knock-out drum where you click on the ground"
+msgstr "Menempatkan flare dan drum knock-out-nya di tempat Anda mengklik tanah"
+
 #: scripts/room.gd
 msgid "Click opens a faceplate or another screen, drag pans, wheel zooms; Esc: back to the desk"
 msgstr "Klik membuka faceplate atau layar lain, seret menggeser, roda memperbesar; Esc: kembali ke meja"
@@ -2761,10 +3625,6 @@ msgstr "Lapangan belum memanggil."
 #: scripts/room_field.gd
 msgid "Message to the field"
 msgstr "Pesan ke lapangan"
-
-#: scripts/room_screens.gd
-msgid "Set"
-msgstr "Terapkan"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"
@@ -2951,6 +3811,14 @@ msgid "Terrain"
 msgstr "Medan"
 
 #: scripts/site_builder.gd
+msgid "Access"
+msgstr "Akses"
+
+#: scripts/site_builder.gd
+msgid "Relief"
+msgstr "Pelepasan"
+
+#: scripts/site_builder.gd
 msgid "Roads"
 msgstr "Jalan"
 
@@ -3007,10 +3875,6 @@ msgid "Digs a bowl and fills it with water up to the height where you press"
 msgstr "Menggali cekungan dan mengisinya dengan air hingga ketinggian titik yang Anda tekan"
 
 #: scripts/site_builder.gd
-msgid "Drain"
-msgstr "Keringkan"
-
-#: scripts/site_builder.gd
 msgid "Takes the water away"
 msgstr "Membuang air"
 
@@ -3052,6 +3916,54 @@ msgstr "KANTIN"
 #: scripts/site_objects.gd
 msgid "GATE"
 msgstr "POS JAGA"
+
+#: scripts/spacing.gd
+msgid "%s m of %s m"
+msgstr "%s m dari %s m"
+
+#: scripts/spacing.gd
+msgid "Spacing: %d pairs too close"
+msgstr "Jarak: %d pasangan terlalu dekat"
+
+#: scripts/spacing.gd
+msgid "Spacing: every pair keeps its distance"
+msgstr "Jarak: setiap pasangan menjaga jaraknya"
+
+#: scripts/spacing.gd
+msgid "%s and %s: %s m of %s m"
+msgstr "%s dan %s: %s m dari %s m"
+
+#: scripts/spacing.gd
+msgid "DWSIM's class"
+msgstr "Kelas DWSIM"
+
+#: scripts/spacing.gd
+msgid "Left out of the check"
+msgstr "Dikeluarkan dari pemeriksaan"
+
+#: scripts/spacing.gd
+msgid "The spacing table changes in DWSIM's own 3D window."
+msgstr "Tabel jarak diubah di jendela 3D DWSIM sendiri."
+
+#: scripts/spacing.gd
+msgid "Turns the spacing check of the plant on or off."
+msgstr "Menyalakan atau mematikan pemeriksaan jarak pabrik."
+
+#: scripts/spacing.gd
+msgid "Minimum distance, m"
+msgstr "Jarak minimum, m"
+
+#: scripts/spacing.gd
+msgid "Default"
+msgstr "Bawaan"
+
+#: scripts/spacing.gd
+msgid "Gives the pair back DWSIM's typical distance."
+msgstr "Mengembalikan jarak tipikal DWSIM ke pasangan itu."
+
+#: scripts/spacing.gd
+msgid "Class of the selection"
+msgstr "Kelas pilihan"
 
 #: scripts/twin3d.gd
 msgid "Digital twin following %s"
@@ -3446,20 +4358,12 @@ msgid "Other"
 msgstr "Lainnya"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Pump"
-msgstr "Pompa"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Compressor"
 msgstr "Kompresor"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Expander (Turbine)"
 msgstr "Ekspander (Turbin)"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
-msgid "Valve"
-msgstr "Katup"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Orifice Plate"
@@ -4010,10 +4914,6 @@ msgid "Pressure drop (bar)"
 msgstr "Penurunan tekanan (bar)"
 
 #: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Check"
-msgstr "Pemeriksaan"
-
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
 msgid "Service"
 msgstr "Layanan"
 
@@ -4069,11 +4969,7 @@ msgstr "Laju alir massa (kg/h)"
 msgid "Volumetric flow (m3/h)"
 msgstr "Laju alir volumetrik (m3/h)"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
-msgid "Vapor fraction"
-msgstr "Fraksi uap"
-
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Velocity (m/s)"
 msgstr "Kecepatan (m/s)"
 
@@ -4081,27 +4977,27 @@ msgstr "Kecepatan (m/s)"
 msgid "Phases"
 msgstr "Fasa"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Gas holdup"
 msgstr "Holdup gas"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Gas velocity (m/s)"
 msgstr "Kecepatan gas (m/s)"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Liquid holdup"
 msgstr "Holdup cair"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Liquid velocity (m/s)"
 msgstr "Kecepatan cairan (m/s)"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Solid holdup"
 msgstr "Holdup padat"
 
-#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs
+#: extensions/DWSIM.Extensions.SolidCraft/PlantModelBuilder.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/SceneBuilder.cs
 msgid "Solid velocity (m/s)"
 msgstr "Kecepatan padatan (m/s)"
 
@@ -4148,10 +5044,6 @@ msgstr "Dua fasa"
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Measures"
 msgstr "Mengukur"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
-msgid "Kind"
-msgstr "Jenis"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Instruments.cs
 msgid "Moves"
@@ -4204,6 +5096,12 @@ msgstr "ditutup"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Lebar"
+
+#~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
+#~ msgstr "Pabrik tidak memiliki model yang diimpor: impor model terlebih dahulu di panel lingkungan."
+
+#~ msgid "The platforms, ladders and stairways DWSIM finds in the imported plant model"
+#~ msgstr "Platform, tangga vertikal, dan tangga yang ditemukan DWSIM di model pabrik yang diimpor"
 
 #~ msgid "Control room screen"
 #~ msgstr "Layar ruang kendali"

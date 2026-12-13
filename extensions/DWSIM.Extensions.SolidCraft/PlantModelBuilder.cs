@@ -1,4 +1,4 @@
-//    Copyright 2026 Daniel Wagner O. de Medeiros
+﻿//    Copyright 2026 Daniel Wagner O. de Medeiros
 //
 //    This file is part of DWSIM.
 //
@@ -163,6 +163,26 @@ namespace DWSIM.Extensions.SolidCraft
             if (model.Options.Instruments)
                 try { Instruments.Add(model, fs); }
             catch (Exception ex) { model.Warnings.Add("instruments left out (" + ex.Message + ")."); }
+
+            // the relief system the user generated: its valves get the access of the plant too
+            if (fs != null)
+                try { model.Relief = ReliefLayout.Add(model, fs); }
+                catch (Exception ex) { model.Warnings.Add("relief system left out (" + ex.Message + ")."); }
+            // the drainage the user generated: its drain valves get the access and the ergonomics of the plant too
+            if (fs != null)
+                try { model.Drainage = DrainageLayout.Add(model, fs); }
+                catch (Exception ex) { model.Warnings.Add("drainage left out (" + ex.Message + ")."); }
+
+            // platforms and their ladders or stairways for the valves worked above the reach from grade
+            if (model.Options.Platforms)
+                try
+                {
+                    // the user's own access joins DWSIM's; with an imported model or access of the user's, the
+                    // generator only proposes decks where none reaches a valve
+                    var saved = AccessLayout.Load(fs);
+                    model.Access = PlantAccess.Build(model, saved, AccessLayout.Modelled(fs), saved.HasOwn || AccessLayout.HasModel(fs));
+                }
+                catch (Exception ex) { model.Warnings.Add("access platforms left out (" + ex.Message + ")."); }
 
             return model;
         }
@@ -770,10 +790,7 @@ namespace DWSIM.Extensions.SolidCraft
         internal static void AddOperatingData(EquipmentItem item, ISimulationObject obj)
         {
             item.Label = item.Tag;
-            var go = obj.GraphicObject;
-            IMaterialStream ms = null;
-            for (var i = 0; i < go.OutputConnectors.Count && ms == null; i++) ms = OutletStream(go, i);
-            if (ms == null) ms = InletStreams(obj).FirstOrDefault();
+            var ms = OperatingStream(obj);
             if (ms == null) return;
 
             var t = Finite(ms.GetTemperature()) - 273.15;
@@ -782,6 +799,16 @@ namespace DWSIM.Extensions.SolidCraft
             item.Properties["Operating temperature (C)"] = Fmt(t, "0.0");
             item.Properties["Operating pressure (bar)"] = Fmt(p, "0.###");
             item.Label = item.Tag + "\n" + Fmt(t, "0.#") + " °C  " + Fmt(p, "0.##") + " bar";
+        }
+
+        /// <summary>The stream that gives an item its operating conditions: its first outlet, else its first inlet.</summary>
+        internal static IMaterialStream OperatingStream(ISimulationObject obj)
+        {
+            var go = obj?.GraphicObject;
+            if (go == null) return null;
+            IMaterialStream ms = null;
+            for (var i = 0; i < go.OutputConnectors.Count && ms == null; i++) ms = OutletStream(go, i);
+            return ms ?? InletStreams(obj).FirstOrDefault();
         }
 
         static string Fmt(double x, string format) => x.ToString(format, CultureInfo.InvariantCulture);

@@ -138,7 +138,7 @@ func _foundations_and_ladders() -> void:
 	for id in main.entries.keys():
 		var e: Dictionary = main.entries[id]
 		var d: Dictionary = e["data"]
-		if e["kind"] != "item" or bool(d.get("badge", false)) or bool(d.get("inst", false)) or d.has("site"):
+		if e["kind"] != "item" or bool(d.get("badge", false)) or bool(d.get("inst", false)) or d.has("site") or bool(d.get("access", false)) or d.has("relief") or d.has("drainage"):
 			continue
 		# the imported plant model has the item's own base and ladders
 		if d.get("model") is Dictionary and main.model_replaces():
@@ -150,7 +150,9 @@ func _foundations_and_ladders() -> void:
 		var h := maxf(0.25, b.position.y - main._bounds().position.y + 0.2)
 		_box(Vector3(b.size.x + 0.5, h, b.size.z + 0.5), Vector3(b.get_center().x, main._bounds().position.y + h / 2.0 - 0.05, b.get_center().z), _concrete)
 		var round_item := absf(b.size.x - b.size.z) < 0.35 * maxf(b.size.x, b.size.z)
-		if b.size.y > 6.0 and round_item:
+		# an item with platforms has its own ladder, caged, that people climb
+		var climbs: bool = main.field_mode != null and main.field_mode.access.shells.has(id)
+		if b.size.y > 6.0 and round_item and not climbs and not bool(d.get("access", false)):
 			_ladder(b)
 
 

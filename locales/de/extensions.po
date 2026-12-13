@@ -45,7 +45,64 @@ msgstr "Einstellungen des DWSIM-Assistenten"
 msgid "The flowsheet bridge is listening at http://localhost:5002/."
 msgstr "Die Fließbild-Brücke lauscht auf http://localhost:5002/."
 
-#: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit must add a deck, a ladder or a stairway"
+msgstr "die Bearbeitung muss eine Bühne, eine Leiter oder eine Treppe hinzufügen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+#, csharp-format
+msgid "there is no platform, ladder or stairway '{0}' of the user's"
+msgstr "es gibt keine vom Benutzer angelegte Bühne, Leiter oder Treppe '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit must name what it takes away"
+msgstr "die Bearbeitung muss angeben, was sie entfernt"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the proposal must have the centre and the size of its deck"
+msgstr "der Vorschlag muss die Mitte und die Größe seiner Bühne enthalten"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "there is nothing new to keep of the access found"
+msgstr "es gibt nichts Neues, das von den gefundenen Zugängen behalten werden kann"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit must name the proposal it discards"
+msgstr "die Bearbeitung muss den Vorschlag angeben, den sie verwirft"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the edit of the access must be add, set, remove, accept, adopt or discard"
+msgstr "die Bearbeitung des Zugangs muss add, set, remove, accept, adopt oder discard sein"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a platform needs an outline of three corners or more"
+msgstr "eine Bühne braucht einen Umriss aus drei oder mehr Ecken"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the height of a platform must be from 0.2 to 150 m"
+msgstr "die Höhe einer Bühne muss zwischen 0,2 und 150 m liegen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a ladder needs the place of its foot"
+msgstr "eine Leiter braucht die Position ihres Fußes"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a ladder must climb at least 0.3 m"
+msgstr "eine Leiter muss mindestens 0,3 m Höhe überwinden"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a ladder needs the side its climber stands on"
+msgstr "eine Leiter braucht die Seite, auf der die steigende Person steht"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "a stairway needs its foot and its head, the head at least 0.2 m higher"
+msgstr "eine Treppe braucht ihren Fuß und ihren Kopf, wobei der Kopf mindestens 0,2 m höher liegt"
+
+#: extensions/DWSIM.Extensions.SolidCraft/AccessLayout.cs
+msgid "the width of a stairway must be from 0.4 to 3 m"
+msgstr "die Breite einer Treppe muss zwischen 0,4 und 3 m liegen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/CadExport.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "{0} was not found: download and install it from {1}, or choose its folder in a CAD Tools dialog."
 msgstr "{0} wurde nicht gefunden: Laden Sie es von {1} herunter und installieren Sie es, oder wählen Sie seinen Ordner in einem Dialog des Menüs CAD."
@@ -375,10 +432,158 @@ msgid_plural "{0} files from an earlier export will be replaced: {1}. Changes ma
 msgstr[0] "{0} Datei eines früheren Exports wird ersetzt: {1}. Änderungen, die in CADCraft oder einem anderen CAD-Programm daran vorgenommen wurden, gehen verloren, sofern die alte Datei nicht aufbewahrt wird."
 msgstr[1] "{0} Dateien eines früheren Exports werden ersetzt: {1}. Änderungen, die in CADCraft oder einem anderen CAD-Programm daran vorgenommen wurden, gehen verloren, sofern die alten Dateien nicht aufbewahrt werden."
 
+#: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
+msgid "a swing higher than the crane's hook"
+msgstr "ein Schwenk höher als der Haken des Krans"
+
+#: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
+msgid "beyond the working radius"
+msgstr "außerhalb des Arbeitsradius"
+
 #: extensions/DWSIM.Extensions.SolidCraft/DataSheets.cs
 #, csharp-format
 msgid "CADCraft: data sheet {0} of {1}, {2}"
 msgstr "CADCraft: Datenblatt {0} von {1}, {2}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the drain point needs an id"
+msgstr "der Entleerungspunkt braucht eine ID"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "a drain goes to the \"closed\" or to the \"open\" drain"
+msgstr "eine Entleerung geht zur „closed“ (geschlossenen) oder zur „open“ (offenen) Entwässerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the design rain must be between 0 and 500 mm/h"
+msgstr "der Bemessungsregen muss zwischen 0 und 500 mm/h liegen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the runoff coefficient must be between 0 and 1"
+msgstr "der Abflussbeiwert muss zwischen 0 und 1 liegen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "the pressure of the double block must be between 0 and 1000 barg"
+msgstr "der Druck der Doppelabsperrung muss zwischen 0 und 1000 barg liegen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "a place must be two numbers: x, y"
+msgstr "ein Ort muss aus zwei Zahlen bestehen: x, y"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+#, csharp-format
+msgid "the drainage doesn't have an edit '{0}'"
+msgstr "die Entwässerung kennt keine Änderung '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The 3D plant model failed to build: {0}"
+msgstr "Das 3D-Anlagenmodell konnte nicht erstellt werden: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "The flowsheet doesn't have a vessel, a column, a tank or a pump to drain."
+msgstr "Das Fließbild hat keinen Behälter, keine Kolonne, keinen Tank und keine Pumpe zum Entleeren."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "The 3D plant model doesn't place it, so its drain doesn't have a place."
+msgstr "Das 3D-Anlagenmodell platziert es nicht, daher hat seine Entleerung keinen Ort."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "It doesn't have a stream with a pressure: solve the flowsheet first."
+msgstr "Der Apparat hat keinen Strom mit einem Druck: Lösen Sie zuerst das Fließbild."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "Left out by the user."
+msgstr "Vom Benutzer ausgelassen."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+msgid "It drains a fluid that burns or poisons to an open funnel."
+msgstr "Es entleert ein brennbares oder giftiges Fluid in einen offenen Trichter."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageBasis.cs
+#, csharp-format
+msgid "It drains a fluid at {0} °C; below -29 °C the carbon steel of the drain system turns brittle (ASME B31.3), so it needs a cold drain drum or a vaporizer, or the vessel warms up before it is drained."
+msgstr "Sie entleert ein Fluid mit {0} °C; unter -29 °C wird der Kohlenstoffstahl der Entwässerung spröde (ASME B31.3), daher braucht sie eine Kaltentwässerungstrommel oder einen Verdampfer, oder der Behälter erwärmt sich, bevor er entleert wird."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Closed drain header to the closed drain drum"
+msgstr "Sammler der geschlossenen Entwässerung zum geschlossenen Entwässerungsbehälter"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Closed drain branch"
+msgstr "Abzweig der geschlossenen Entwässerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Oily water sewer to the oil-water separator"
+msgstr "Ölhaltiges Abwassernetz zum Öl-Wasser-Abscheider"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Oily water drain branch"
+msgstr "Abzweig der ölhaltigen Entwässerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Line from the closed drain pump to the slop tank"
+msgstr "Leitung von der Pumpe der geschlossenen Entwässerung zum Sloptank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Oil from the oil-water separator to the slop tank"
+msgstr "Öl vom Öl-Wasser-Abscheider zum Sloptank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Water from the oil-water separator to the effluent treatment"
+msgstr "Wasser vom Öl-Wasser-Abscheider zur Abwasserbehandlung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Treated water to the outfall"
+msgstr "Behandeltes Wasser zur Einleitstelle"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Outfall of the treated water"
+msgstr "Einleitstelle des behandelten Wassers"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Manhole of the oily water sewer"
+msgstr "Schacht des ölhaltigen Abwassernetzes"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Drain of {0} to the closed drain"
+msgstr "Entleerung von {0} zur geschlossenen Entwässerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Drain of {0} to the oily water drain"
+msgstr "Entleerung von {0} zur ölhaltigen Entwässerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Curb of the paved process area"
+msgstr "Bordstein der befestigten Prozessfläche"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Catch basin of the process area"
+msgstr "Straßenablauf der Prozessfläche"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Pit of the closed drain drum"
+msgstr "Grube des geschlossenen Entwässerungsbehälters"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Closed drain drum: {0} m³"
+msgstr "Geschlossener Entwässerungsbehälter: {0} m³"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Closed drain pump: {0} m³/h to the slop tank"
+msgstr "Pumpe der geschlossenen Entwässerung: {0} m³/h zum Sloptank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+msgid "Slop tank"
+msgstr "Sloptank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrainageLayout.cs
+#, csharp-format
+msgid "Oil-water separator (API 421): {0} m³/h"
+msgstr "Öl-Wasser-Abscheider (API 421): {0} m³/h"
 
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
@@ -720,7 +925,7 @@ msgstr "CADCraft konnte die Datenblätter nicht schreiben: {0}"
 msgid "Data sheets: {0} sheets saved to {1} ({2})."
 msgstr "Datenblätter: {0} Blätter in {1} gespeichert ({2})."
 
-#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs
+#: extensions/DWSIM.Extensions.SolidCraft/Extension.cs extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
 #, csharp-format
 msgid "Plot plan: {0}"
 msgstr "Aufstellungsplan: {0}"
@@ -901,10 +1106,54 @@ msgstr "Gerät aus Datenblatt einrichten..."
 msgid "Reset 3D Plant Layout..."
 msgstr "3D-Anlagenanordnung zurücksetzen..."
 
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Tube bundle pull-out"
+msgstr "Rohrbündelausbau"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Tube removal"
+msgstr "Rohrausbau"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Rotor and motor removal"
+msgstr "Ausbau von Läufer und Motor"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Drop zone"
+msgstr "Absetzfläche"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Internals drop zone"
+msgstr "Absetzfläche der Einbauten"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Catalyst unloading"
+msgstr "Katalysatorentleerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Element withdrawal"
+msgstr "Ausbau der Elemente"
+
+#: extensions/DWSIM.Extensions.SolidCraft/MaintenanceLayout.cs
+msgid "Valve lift-out"
+msgstr "Ausheben der Armatur"
+
 #: extensions/DWSIM.Extensions.SolidCraft/PipingIsometrics.cs
 #, csharp-format
 msgid "CADCraft: drawing {0} of {1}, line {2}"
 msgstr "CADCraft: Zeichnung {0} von {1}, Leitung {2}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform on top of a vessel, with a ladder from its ring"
+msgstr "Ventilbühne oben auf einem Behälter, mit einer Leiter von seinem Ring"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a stairway"
+msgstr "Ventilbühne mit Treppe"
+
+#: extensions/DWSIM.Extensions.SolidCraft/PlantAccess.cs
+msgid "Valve access platform with a ladder"
+msgstr "Ventilbühne mit Leiter"
 
 #: extensions/DWSIM.Extensions.SolidCraft/PlotPlan.cs
 msgid "CADCraft: drawing the plot plan"
@@ -921,6 +1170,106 @@ msgstr "CADCraft: Verfahrensfließbild wird gezeichnet"
 #: extensions/DWSIM.Extensions.SolidCraft/ProcessFlowDiagram.cs
 msgid "CADCraft: drawing the legend sheet"
 msgstr "CADCraft: Legendenblatt wird gezeichnet"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "there is no object '{0}' in the flowsheet"
+msgstr "im Fließbild gibt es kein Objekt '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "the design pressure must be between 0 and 1000 barg"
+msgstr "der Auslegungsdruck muss zwischen 0 und 1000 barg liegen"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "the band of the elevated flare must end above the band of the ground flare"
+msgstr "der Bereich der Hochfackel muss über dem Bereich der Bodenfackel enden"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "the place of the flare must be two numbers: x, y"
+msgstr "der Ort der Fackel muss aus zwei Zahlen bestehen: x, y"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "the relief doesn't have an edit '{0}'"
+msgstr "die Entlastung kennt keine Änderung '{0}'"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The relief of it failed: {0}"
+msgstr "Die Abblaseberechnung dieses Apparats ist fehlgeschlagen: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "An atmospheric tank breathes through pressure and vacuum valves (API 2000), not a relief valve."
+msgstr "Ein atmosphärischer Tank atmet über Über- und Unterdruckventile (API 2000), nicht über ein Sicherheitsventil."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The heat of vaporization of its liquid at the relieving pressure comes out below {0} kJ/kg (near its critical point, or not at all): the fire case takes {0} kJ/kg, as API 521 suggests."
+msgstr "Die Verdampfungswärme seiner Flüssigkeit beim Abblasedruck liegt unter {0} kJ/kg (nahe am kritischen Punkt, oder sie lässt sich nicht berechnen): Der Brandfall verwendet {0} kJ/kg, wie API 521 empfiehlt."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "The fire and a blocked outlet don't give it a load."
+msgstr "Der Brandfall und ein blockierter Austritt ergeben für diesen Apparat keine Abblaselast."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "It needs more than a T orifice: split the relief over several valves."
+msgstr "Der Apparat braucht mehr als eine Blende T: Teilen Sie das Abblasen auf mehrere Ventile auf."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+#, csharp-format
+msgid "The relieved vapour is far from an ideal gas (Z = {0}, Cp/Cv = {1}): check the orifice by the direct integration of API 520 Annex B."
+msgstr "Der abgeblasene Dampf ist weit von einem idealen Gas entfernt (Z = {0}, Cp/Cv = {1}): Prüfen Sie die Blende mit der direkten Integration nach API 520 Anhang B."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "The plant model doesn't give its shape: the fire case is left out."
+msgstr "Das Anlagenmodell liefert seine Form nicht, deshalb wird der Brandfall ausgelassen."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "Its fluid doesn't flash at the relieving pressure; the orifice is a rough estimate from its present state."
+msgstr "Sein Fluid verdampft beim Abblasedruck nicht, deshalb ist die Blende eine grobe Schätzung aus seinem aktuellen Zustand."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefBasis.cs
+msgid "A two-phase relief: the orifice adds the areas of its vapour and its liquid, a screening; check it by the omega method of API 520 Annex C."
+msgstr "Ein zweiphasiges Abblasen: Die Blende addiert die Flächen für den Dampf und die Flüssigkeit, was nur eine Abschätzung ist; prüfen Sie sie mit der Omega-Methode nach API 520 Anhang C."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Atmospheric vent of the relief valve of {0}"
+msgstr "Atmosphärische Abblaseleitung des Sicherheitsventils von {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Pressure relief valve of {0}: orifice {1}, {2} x {3} in, set at {4} barg"
+msgstr "Sicherheitsventil von {0}: Düse {1}, {2} x {3} Zoll, eingestellt auf {4} barg"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare knock-out drum"
+msgstr "Fackel-Abscheidebehälter"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Enclosed ground flare"
+msgstr "Geschlossene Bodenfackel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Elevated flare"
+msgstr "Hochfackel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Line from the knock-out drum to the flare"
+msgstr "Leitung vom Abscheidebehälter zur Fackel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+#, csharp-format
+msgid "Relief line from the valve of {0} to the flare header"
+msgstr "Abblaseleitung vom Ventil von {0} zum Fackelsammler"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefLayout.cs
+msgid "Flare header"
+msgstr "Fackelsammelleitung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ReliefNetwork.cs
+msgid "The flare network that the flowsheet calculates comes with the Pipe Network of DWSIM Premium+."
+msgstr "Das Fackelnetz, das das Fließbild berechnet, gehört zum Pipe Network von DWSIM Premium+."
 
 #: extensions/DWSIM.Extensions.SolidCraft/SolidCraftRunner.cs
 msgid "SolidCraft: building the design and the STEP file"
@@ -956,6 +1305,109 @@ msgstr "SolidCraft: Ansicht wird eingerichtet"
 #, csharp-format
 msgid "SolidCraft: rendering the preview ({0} x {1})"
 msgstr "SolidCraft: Vorschau wird gerendert ({0} x {1})"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Fired heater"
+msgstr "Befeuerter Erhitzer"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Compressor"
+msgstr "Verdichter"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Pump"
+msgstr "Pumpe"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Reactor"
+msgstr "Reaktor"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Vessel or drum"
+msgstr "Behälter oder Trommel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Heat exchanger"
+msgstr "Wärmeübertrager"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Air cooler"
+msgstr "Luftkühler"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Atmospheric tank"
+msgstr "Atmosphärischer Tank"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Pressure storage"
+msgstr "Drucklagerung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Flare"
+msgstr "Fackel"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Cooling tower"
+msgstr "Kühlturm"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Occupied building"
+msgstr "Besetztes Gebäude"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Unoccupied building"
+msgstr "Unbesetztes Gebäude"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Road"
+msgstr "Straße"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "Fence"
+msgstr "Zaun"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The spacing table doesn't have the class {0}."
+msgstr "Die Abstandstabelle hat die Klasse {0} nicht."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "A distance needs a number from 0 to 1000 m."
+msgstr "Ein Abstand braucht eine Zahl von 0 bis 1000 m."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+msgid "The table needs a header with the classes and a row for each class."
+msgstr "Die Tabelle braucht eine Kopfzeile mit den Klassen und eine Zeile für jede Klasse."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
+#, csharp-format
+msgid "{0} ({1}) stands {2} m from {3} ({4}); the spacing table asks for {5} m."
+msgstr "{0} ({1}) steht {2} m von {3} ({4}) entfernt; die Abstandstabelle verlangt {5} m."
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Simulation file: {0}"
+msgstr "Simulationsdatei: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Data sheets: {0}"
+msgstr "Datenblätter: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Equipment drawings: {0}"
+msgstr "Apparatezeichnungen: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Lists: {0}"
+msgstr "Listen: {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/SystemDocuments.cs
+#, csharp-format
+msgid "Isometrics: {0}"
+msgstr "Isometrien: {0}"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolProgressWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolProgress.cs
 #, csharp-format
@@ -2017,10 +2469,53 @@ msgstr "Höhenunterschied (m)"
 msgid "OD / ID (in)"
 msgstr "AD / ID (in)"
 
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
+#, csharp-format
+msgid "The lines can't be coloured by {0}."
+msgstr "Die Leitungen können nicht nach {0} eingefärbt werden."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
+#, csharp-format
+msgid "The simulation doesn't have the compound {0}."
+msgstr "Die Simulation enthält die Komponente {0} nicht."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
+#, csharp-format
+msgid "The basis of a fraction is mole or mass, not {0}."
+msgstr "Die Basis eines Anteils ist Mol oder Masse, nicht {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
+msgid "The top of the scale must be above its bottom."
+msgstr "Das obere Ende der Skala muss über dem unteren liegen."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ColourSettings.cs
+#, csharp-format
+msgid "The colour mode doesn't have a change called {0}."
+msgstr "Der Farbmodus hat keine Änderung namens {0}."
+
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ControlRoomHooks.cs
 #, csharp-format
 msgid "Console {0}"
 msgstr "Konsole {0}"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+msgid "A member of the crew needs a name."
+msgstr "Ein Mitglied des Teams braucht einen Namen."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The role is one of {0}."
+msgstr "Die Funktion ist eine von {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The character is one of {0}, or empty."
+msgstr "Die Figur ist eine von {0} oder leer."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/CrewSettings.cs
+#, csharp-format
+msgid "The colour of the coverall is one of {0}, or empty."
+msgstr "Die Farbe des Overalls ist eine von {0} oder leer."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FieldOperations.cs
 msgid "an opening must lie between 0 and 100 %"
@@ -2889,6 +3384,41 @@ msgid "there is no object of the site '{0}'"
 msgstr "es gibt kein Geländeobjekt „{0}“"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "The change of a class needs the id of the item."
+msgstr "Die Änderung einer Klasse braucht die ID des Objekts."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The spacing check doesn't have a change called {0}."
+msgstr "Die Abstandsprüfung hat keine Änderung namens {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The crew doesn't have {0}."
+msgstr "Das Team hat kein Mitglied {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+#, csharp-format
+msgid "The crew doesn't have a change called {0}."
+msgstr "Das Team kennt keine Änderung namens {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "draw the relief system in the plant first"
+msgstr "zeichnen Sie zuerst das Entlastungssystem in der Anlage"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flare network failed to build"
+msgstr "das Fackelnetz konnte nicht aufgebaut werden"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the plant model is not read yet: open it in the window first"
+msgstr "das Anlagenmodell ist noch nicht gelesen: öffnen Sie es zuerst im Fenster"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
+msgid "the flowsheet does not have an imported plant model, nor a point cloud whose plant was looked for"
+msgstr "das Fließbild hat weder ein importiertes Anlagenmodell noch eine Punktwolke, in der die Anlage gesucht wurde"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/FlowsheetLink.cs
 msgid "the site is already made of objects"
 msgstr "das Gelände besteht bereits aus Objekten"
 
@@ -3029,6 +3559,33 @@ msgid "{0} tee"
 msgid_plural "{0} tees"
 msgstr[0] "{0} T-Stück"
 msgstr[1] "{0} T-Stücke"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+msgid "The change of an envelope needs its id."
+msgstr "Die Änderung einer Hüllfläche braucht ihre ID."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+msgid "The change of a crane pad needs its id."
+msgstr "Die Änderung eines Kranstellplatzes braucht seine ID."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+msgid "The change of a laydown area needs its id."
+msgstr "Die Änderung einer Ablagefläche braucht ihre ID."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+#, csharp-format
+msgid "The maintenance setting {0} needs a number."
+msgstr "Die Wartungseinstellung {0} braucht eine Zahl."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+#, csharp-format
+msgid "The maintenance doesn't have a setting called {0}."
+msgstr "Die Wartung hat keine Einstellung namens {0}."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/MaintenanceScene.cs
+#, csharp-format
+msgid "The maintenance doesn't have a change called {0}."
+msgstr "Die Wartung hat keine Änderung namens {0}."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/ModelImport/DwfReader.cs
 msgid "The DWF file is not a package DWSIM can read (DWF 6 or later, or DWFx)."
@@ -3687,6 +4244,15 @@ msgstr "3D-Überflugvideo aufnehmen (DWSIM 3D)"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D wurde mit Vulkan oder Direct3D unerwartet geschlossen, was bei einigen Grafiktreibern vorkommt. Es wird mit OpenGL erneut geöffnet, und DWSIM verwendet ab jetzt OpenGL für DWSIM 3D. Sie können das in den Einstellungen ändern."
+
+#~ msgid "Effluent treatment"
+#~ msgstr "Abwasserbehandlung"
+
+#~ msgid "the flowsheet does not have an imported plant model"
+#~ msgstr "das Fließbild hat kein importiertes Anlagenmodell"
+
+#~ msgid "the edit of the access must be add, set, remove, accept or discard"
+#~ msgstr "die Bearbeitung des Zugangs muss add, set, remove, accept oder discard sein"
 
 #~ msgid "Draws the plot plan of the 3D plant model with the equipment coordinates, the pipe rack, the road and the battery limit, saved as DXF, DWG, PDF and PNG."
 #~ msgstr "Zeichnet den Aufstellungsplan des 3D-Anlagenmodells mit den Gerätekoordinaten, dem Rohrleitungsträger, der Straße und der Anlagengrenze und speichert ihn als DXF, DWG, PDF und PNG."

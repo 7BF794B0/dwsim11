@@ -227,7 +227,10 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// to the end of its axis); heatmap {x0, y0, dx, dy, nx, ny, z, values, levels, colors, alpha} and
         /// section {at, dir, s0, ds, ns, z0, dz, nz, values, levels, colors, alpha} (a field in bands on the
         /// ground and on a vertical plane); polyline {points, closed, normal, color, text}; label {at, text,
-        /// color, size}. A "legend" {title, items: [{color, text}]} draws the colours in a corner.
+        /// color, size}; detector {id, type: "gas" | "toxic" | "path" | "flame", at, r (the sphere of the cloud it
+        /// sees), end (an open path), az, el, cone (degrees), range (m), color, text, movable} (a fixed detector of a
+        /// fire and gas study; when movable, the user drags it in edit mode and the window sends "hazard.move"). A
+        /// "legend" {title, items: [{color, text}]} draws the colours in a corner.
         /// </summary>
         public const string Hazard = "hazard";
 
@@ -343,6 +346,93 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public const string SiteRemove = "site.remove";
 
         /// <summary>
+        /// {op, ...}: the user's platforms, ladders and stairways changed in the window (see <see cref="AccessLayout.Apply"/>):
+        /// add, set, remove, accept a proposal of the generator or discard it. DWSIM keeps them with the flowsheet and the
+        /// scene carries them back in "access"; the answer gives the "id" added or changed.
+        /// </summary>
+        public const string AccessEdit = "access.edit";
+
+        /// <summary>
+        /// (): the window asks for the platforms, ladders and stairways of the imported plant model (see
+        /// <see cref="ModelImport.AccessRecognition"/>); the answer is "access.found" {access: decks, ladders and stairs, mm},
+        /// without what the user kept or discarded already.
+        /// </summary>
+        public const string AccessRecognize = "access.recognize";
+        public const string AccessFound = "access.found";
+
+        /// <summary>
+        /// (): the window asks for the relief of the plant (see <see cref="ReliefCalc"/>); the answer is "relief.info"
+        /// {generated, peak (kg/h), flareType, header (NPS), ground and elevated (the bands, kg/h), flare ([x, y] mm, where
+        /// it stands), dragged, cases: [{object, tag, kind, off, reason, operating and design (barg), typed, fire, blocked
+        /// and rate (kg/h), governing, phase, orifice, inlet, outlet, destination, lateral, warnings}], warnings}.
+        /// </summary>
+        public const string ReliefBasis = "relief.basis";
+        public const string ReliefInfo = "relief.info";
+
+        /// <summary>
+        /// {op, ...}: the user changed the relief in the window (see <see cref="ReliefSettings.Apply"/>): generates it or
+        /// takes it away, a design pressure, a piece of equipment left out, the bands of the flare type, the place of the
+        /// flare. DWSIM keeps it with the flowsheet and sends the scene and "relief.info" again.
+        /// </summary>
+        public const string ReliefEdit = "relief.edit";
+
+        /// <summary>
+        /// (): the window asks DWSIM to build the relief system the user generated as a flare network of the Pipe Network
+        /// (DWSIM Premium+, see <see cref="SolidCraft.ReliefNetwork"/>); the answer is an ack with its "tag", or an error.
+        /// </summary>
+        public const string ReliefNetwork = "relief.network";
+
+        /// <summary>
+        /// (): the window asks for the drainage of the plant (see <see cref="DrainageCalc"/>); the answer is "drainage.info"
+        /// {generated, rain (mm/h), runoff, doubleBlock (barg), points: [{id, object, tag, kind, off, reason, hazardous,
+        /// temperature (°C), pressure (barg), route, typed, doubleBlock, valve (NPS), liquid (m³), warnings}], drum (m³), drumDiameter
+        /// and drumLength (mm), pump (m³/h), area (m²), storm (m³/h), basins, stormPipe (DN), separator (m³/h), separatorWidth and
+        /// separatorLength (mm), movedSeparator, movedSlop, warnings}.
+        /// </summary>
+        public const string DrainageBasis = "drainage.basis";
+        public const string DrainageInfo = "drainage.info";
+
+        /// <summary>{op, ...}: the user changed the drainage in the window (see <see cref="DrainageSettings.Apply"/>).</summary>
+        public const string DrainageEdit = "drainage.edit";
+
+        /// <summary>
+        /// (): the window asks for the colour mode (see <see cref="ColourSettings"/>); the answer is "colour.info"
+        /// {settings: {variable, compound, basis, min, max, log}, compounds: [names], units: {variable: {unit, a, b}}}, where the
+        /// value shown in the flowsheet's units is a · SI + b. Lines carry their values as "num" {t (K), p (Pa), m (kg/s), vf, v (m/s),
+        /// rho (kg/m³), x (the fraction of the mode's compound)} and items as "num" {t, p}, in the scene and in "values".
+        /// </summary>
+        public const string ColourBasis = "colour.basis";
+        public const string ColourInfo = "colour.info";
+
+        /// <summary>
+        /// {op: "distance" (a, b, m) | "class" (id, value) | "on" (value) | "csv" (text)}: the user changed the spacing check
+        /// in the window (see <see cref="SpacingTable"/>). The scene carries "spacing" {on, classes: {id: class}, dist:
+        /// {"a|b": m}, names: {class: name}, violations: [{a, b, ta, tb, ca, cb, req, act (m), from, to (mm)}]}.
+        /// </summary>
+        public const string SpacingEdit = "spacing.edit";
+
+        /// <summary>
+        /// (): the window asks for the maintenance of the plant while its layer is shown; the answer is "maintenance.info"
+        /// {envelopes: [{id, item, tag, kind, name, box (mm, x0 y0 z0 x1 y1 z1), blockers, flip, heavy, road (the access is
+        /// checked), reach (m from the road, null when a vehicle doesn't get there)}], laydowns: [{id, box (mm, x0 y0 x1 y1),
+        /// items, user, reach}], pads: [{id, lift, tag, kind, name, found, user, reach, radius, hook (m), blockers, centre,
+        /// box (mm)}], off: [ids], settings, roads} (see <see cref="MaintenanceScene"/>).
+        /// </summary>
+        public const string MaintenanceBasis = "maintenance.basis";
+        public const string MaintenanceInfo = "maintenance.info";
+        /// <summary>{op: "off" | "flip" (id, value) | "pad" (id, x, y m) | "laydown" (id, box m) | "set" (name, value) | "on" (value)}: the user changed the maintenance in the window; the answer is "maintenance.info".</summary>
+        public const string MaintenanceEdit = "maintenance.edit";
+
+        /// <summary>{op, ...}: the user changed the colour mode in the window (see <see cref="ColourSettings.Apply"/>); the answer is "colour.info".</summary>
+        public const string ColourEdit = "colour.edit";
+        /// <summary>{op: "rename" | "role" | "model" | "cloth" (id, value) | "add" (name, role?, model?, cloth?) | "remove" (id)}: the user changed the crew in the window (see <see cref="CrewSettings"/>).</summary>
+        public const string CrewEdit = "crew.edit";
+        /// <summary>{id, member, units: [ids]}: DWSIM asks the window to send a member of the crew on an inspection of the units (all of them when the list is empty).</summary>
+        public const string InspectStart = "inspect.start";
+        /// <summary>{id, member, entries: [{id, note}], seconds, distance}: the window tells DWSIM what a member of the crew noted on an inspection (see <see cref="Inspections"/>).</summary>
+        public const string InspectReport = "inspect.report";
+
+        /// <summary>
         /// {items: [as in site.add]}: the site the window drew by itself round the plant becomes
         /// objects of the site, once; from then on the window draws the site from its objects.
         /// </summary>
@@ -357,7 +447,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// <summary>
         /// The window to DWSIM, no answer: what the user does in it, sent when it changes
         /// {focused, view, mode (view, field, build, flyby), selected (ids), hour, weather, effect, builder_tool,
-        /// editing (true in edit mode; the window opens in simulation mode, with the layout locked)}.
+        /// editing (true in edit mode; the window opens in simulation mode, with the layout locked), colour (the variable of
+        /// the colour mode, "" when it is off)}.
         /// </summary>
         public const string UiState = "ui.state";
 

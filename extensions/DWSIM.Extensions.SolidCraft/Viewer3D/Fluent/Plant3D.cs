@@ -79,6 +79,12 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
             Model = new Plant3DModel(this);
             Field = new Plant3DField(this);
             Clouds = new Plant3DCloud(this);
+            Relief = new Plant3DRelief(this);
+            Drainage = new Plant3DDrainage(this);
+            Crew = new Plant3DCrew(this);
+            Colour = new Plant3DColour(this);
+            Spacing = new Plant3DSpacing(this);
+            Maintenance = new Plant3DMaintenance(this);
         }
 
         public IFlowsheet Flowsheet => fs;
@@ -97,6 +103,24 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
 
         /// <summary>The point clouds (laser scans): import, measuring, the plant found in them, clashes and the deviation map.</summary>
         public Plant3DCloud Clouds { get; }
+
+        /// <summary>The relief of the plant: relief valves, their loads and orifices, their lines and the flare.</summary>
+        public Plant3DRelief Relief { get; }
+
+        /// <summary>The drainage of the plant: drain points, closed and oily water drains, storm water.</summary>
+        public Plant3DDrainage Drainage { get; }
+
+        /// <summary>The crew of the plant: the people, by name, that the rounds and the inspections send out.</summary>
+        public Plant3DCrew Crew { get; }
+
+        /// <summary>The colour mode of the window: the lines and the equipment in the colour of a process variable.</summary>
+        public Plant3DColour Colour { get; }
+
+        /// <summary>The spacing check: the minimum distances between the equipment and the site, and the pairs too close.</summary>
+        public Plant3DSpacing Spacing { get; }
+
+        /// <summary>The maintenance envelopes: bundles, rotors, drop zones, valves, and what blocks them.</summary>
+        public Plant3DMaintenance Maintenance { get; }
 
         /// <summary>
         /// The link of the open 3D window, or a link of this object's own when no window is open. The

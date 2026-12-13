@@ -549,6 +549,61 @@ an extraction or a deviation map that takes longer than 40 s goes on in the back
 would send them (values, a selection), and `--audio-driver Dummy` (a Godot option) runs it without
 any sound reaching the speakers.
 
+## Colour by a process variable
+
+Shift+V (or "Colour the plant by a process variable" in the Layers menu) colours each line by a value of its
+stream: temperature, pressure, vapor fraction, mass flow, velocity, density or the mole or mass fraction of a
+compound (colour_mode.gd). With temperature or pressure the equipment takes the colour of its operating
+conditions; with the other variables it fades behind the lines, and a line without a stream turns grey.
+Temperature and pressure use a red and blue scale with grey at 25 °C and 1 atm; the other variables use one
+blue from light to dark, and mass flow starts on a logarithmic scale. The scale runs from the lowest to the
+highest value of the plant, or between the ends the user types in the panel at the bottom left, in the
+flowsheet's units; the hover adds the value of the object. The insulation hides while the mode is on.
+
+The lines and items carry their values as numbers in SI ("num": t, p, m, vf, v, rho, and x when the mode asks
+for a compound), in the scene and in each "values" message; the velocity is the one in the pipe the window
+draws ("di"). DWSIM keeps the mode with the flowsheet (Plant3DColour): the window asks "colour.basis" once a
+connection, sends "colour.edit" for each change, and DWSIM answers "colour.info" with the settings, the
+compounds and the units. The mode is a way of looking at the plant, so it isn't a step of the undo. A
+window that connects asks again and takes the saved mode, and so does the window that records a flyby.
+`Plant3D.Of(fs).Colour` sets the mode from a script (By, ByFraction, Range, Log, Off) and reads the value of
+each line (Values); the window reports the variable in "ui.state" ("colour"), which the Assistant sees.
+`--selftest-item=colourby`, with the scene Viewer3DColourTests writes to COLOUR_SCENE_OUT, checks the ends of
+the scale, the typed range, the logarithmic scale, the fraction of a compound, the mode turned off and the
+centres of each row of the panel at 100 % and 200 %.
+
+## Spacing check
+
+X (or "Spacing check between the equipment" in the Layers menu) shows the pairs closer than the spacing table allows
+(spacing.gd): a red line on the ground between the closest points of the two outlines, with the distance there is and
+the one the table asks for, and a panel at the bottom left with a row for each pair (a click frames it), the distance
+of a pair of classes and the class of the selected item. The table is SpacingTable in SolidCraft (key
+Plant3DSpacing): 16 classes of equipment and of the site, typical minimum distances of public practice as defaults,
+the user's distances and classes, CSV import and export. The scene carries "spacing" (the classes, the distances of
+the classes there are, the violations); while the user drags equipment in edit mode, the window measures the dragged
+items against their neighbours on each frame and draws those pairs in amber, and DWSIM's check is the reference once
+they land. The panel's edits go as "spacing.edit" and are a step of the undo. The check also joins the Flowsheet
+Check (code SPACING_TOO_CLOSE) when the plant was arranged in the 3D window. `--selftest-item=spacing`, with the scene
+SpacingCheckTests writes to SPACING_SCENE_OUT, checks the pairs, a drag and the centres of the panel rows.
+
+## Maintenance envelopes and crane pads
+
+Shift+X (or "Maintenance envelopes and crane pads" in the Layers menu) shows the maintenance of the plant
+(envelopes.gd): the spaces kept free to pull out tube bundles, take out pump and compressor rotors, lower column
+internals and reactor catalyst, withdraw filter elements and lift valves from 8 in, as boxes that are green when they
+are clear and red when something stands in them; the laydown area DWSIM proposes beside each group of equipment, in
+amber; and a crane pad for each heavy lift, in blue, with the hook's way up from the pad, over at the swing height and
+down to the lift. DWSIM works these out in MaintenanceLayout, MaintenanceAccess and CraneLift (SolidCraft, key
+Plant3DMaintenance), and a vehicle 3 m wide has to reach each drop zone, bundle, laydown area and pad from a road of
+the site (or from the edge of the plant when the site doesn't have roads). The data isn't in the scene: while the layer
+is shown, the window asks for it ("maintenance.basis") after each change of the plant, and the answer is
+"maintenance.info". In edit mode the user drags a crane pad or a laydown area to a new place; the panel at the bottom
+left lists the places that need room or access first, turns the picked envelope to the other side, leaves it out or
+brings it back, and sets the crane's working radius and highest hook. The edits go as "maintenance.edit" and are a step
+of the undo. The site the window draws on its own until the user adopts it (fence, road, control room, vehicles) isn't
+counted. `--selftest-item=maintenance`, with the scene MaintenanceLayoutTests writes to MAINTENANCE_SCENE_OUT, checks
+the layer, a drag of a pad and the centres of the panel rows.
+
 ## Flyby videos
 
 B plays a flyby in the window (B or Esc stops it): a perspective camera opens on the whole plant,
@@ -570,7 +625,7 @@ to the simulation, as MP4 (H.264, about 6 Mbit/s) when ffmpeg is on the PATH, el
 
 The equipment keeps the sizes and colours the simulation gives it, with surface detail on top
 (scratched paint, bare metal grain, ribbed cladding on insulation; off at Low quality), concrete
-foundations under it and caged ladders up tall columns and vessels. Around the plant stand a
+foundations under it and the platforms and caged ladders of tall columns and vessels (see below). Around the plant stand a
 chain-link fence with a gate and an access road, parked vehicles and a fire truck, a front loader,
 a storage corner, fire hydrants round the pad, extinguishers by pumps and compressors, lamp posts,
 and woods on the grass outside. O shows or hides the site. `--capture-zoom=<k>` takes k times more
@@ -674,6 +729,164 @@ with lamp posts and rows of trees along the road, safety showers and a windsock 
 the woods kept clear of the buildings. When DWSIM sends the adopted site back, the window saves
 IsoSE.png in the folder, writes bake.txt (ok, or what went wrong) and quits. A flowsheet whose site
 was already adopted keeps it.
+
+## Platforms, ladders and stairways
+
+The plant model (PlantAccess.cs in SolidCraft) gives the access people climb to, and the scene carries
+it in "access" (decks, ladders, stairs and the points worked by hand, mm, Z up):
+
+- **Rings:** a tall vertical vessel has a ring platform every 6 m and near its top, with a handrail,
+  and a ladder from grade with rungs every 300 mm and a cage from 2.2 m up when it climbs higher than
+  3 m (ISO 14122-4).
+- **Decks at valves:** a manual valve whose handwheel stands higher than 1.83 m above grade (ABS
+  Guide for Ergonomic Notations 4/10) and that no deck reaches gets a deck of 1.5 x 1.5 m beside its
+  line, on the side its solids clash least, at the height that puts the handwheel in ABS category 1
+  (1 m above the deck, or 1.35 m for a handwheel on a horizontal stem). Handwheels within a deck's
+  width and half a metre of height share a deck. The deck has toe boards and a handrail with a knee
+  rail, open where its way up arrives.
+- **Stairway or ladder:** a valve that throttles (a globe or an angle valve) is worked often and gets
+  a stairway at 42 degrees (ISO 14122-3); the others get a ladder, caged when it climbs higher than 3 m.
+
+- **The user's access:** the platforms, ladders and stairways that the user draws, accepts, or that DWSIM
+  recognises in an imported model or a point cloud are saved with the flowsheet in "Plant3DAccess"
+  (AccessLayout.cs: a platform is an outline in plan at a height, with its handrail, knee rail and toe
+  board), with the ids of DWSIM's rings, ladders and valve decks the user took away. A platform of the
+  user's reaches the valves as DWSIM's do, and a ladder of the user's lands on the platforms its line
+  passes. The window draws them (scripts/access_draw.gd), or only their outline when they stand for the
+  steel of an imported model. If the flowsheet has an imported model or access of the user's, the
+  generator doesn't add decks: it proposes one for each group of handwheels that no access reaches
+  ("proposals" in the scene). The rings of an item that an imported model stands for are left out,
+  since the model draws its own platforms.
+
+The category Access of the Site menu (scripts/access_tools.gd) draws and edits them, and every change goes
+to DWSIM in "access.edit"; Ctrl+Z takes it back like the other changes of the layout:
+
+- **Platform:** click the corners of its outline at the height in hand and finish with a double click or
+  Enter (Backspace takes a corner back, Shift holds a run to the axes). PgUp and PgDn change the height by
+  0.1 m, or 1 m with Shift; Ctrl+click takes the height of the surface under the mouse, and Alt+click near
+  a handwheel puts the deck 1 m under it (ABS category 1). On a plant with an imported model a new platform
+  is only data; D switches it.
+- **Ladder** and **Stairway:** click on the edge of a platform. A ladder goes down to the floor below and
+  has a cage when it climbs higher than 3 m; a stairway goes down and away from the edge at the slope in
+  hand ([ and ] change it from 30 to 45 degrees).
+- **Edit:** click a platform, a ladder or a stairway for its panel: drawn or only data, handrail, knee
+  rail, toe board, name and height of a platform, cage of a ladder, and Take it away (or Delete). DWSIM's
+  rings belong to their vessels; a valve deck of DWSIM's may be taken away, and it stays away.
+- **Proposals:** the decks DWSIM proposes at the valves no access reaches, shown in orange, with Show,
+  Accept and Discard. An accepted deck becomes the user's, with its stairway or ladder.
+
+- **Find in the model:** DWSIM reads the index of the imported plant model (ModelImport/AccessRecognition.cs,
+  "access.recognize") and shows in blue what it finds, with Keep, Keep all and Discard; what the user keeps
+  is only data over the model's steel, and what the user discards isn't found again. A platform is a set of
+  thin flat plates higher than 0.5 m that touch at one height, each outlined by the hull of its top face;
+  its guard comes from the bars along its edges at 0.9 to 1.25 m and 0.35 to 0.75 m and from the upright
+  plates at its edge. A ladder is two upright bars 0.3 to 0.65 m apart with rungs between them, caged when
+  pieces stand round the climber higher than 2 m. A stairway is two stringers at 20 to 50 degrees with
+  treads between them, rising 0.5 to 8 m. The classes of an IFC file (IfcStair, IfcStairFlight,
+  IfcRailing) and the names of a plant design program's tree (ESCADA, STAIR, MARINHEIRO, LADDER, GAIOLA,
+  CAGE, GCORPO, GUARDA, HANDRAIL, RODAPE, TOE) help where the shapes alone don't, and the groups of the
+  roles equipment and piping are left out. On real plant models from a plant design program the
+  recognition takes from 15 ms to 3 s.
+  A point cloud whose plant was looked for (Look for the plant) gives its level planes higher than 0.5 m
+  above its ground as platforms, put in the plant by the cloud's placement; a cloud doesn't show the
+  guard of a platform, nor its ladders and stairways, so the user ticks the guard in Edit and draws
+  the ways up.
+
+`--selftest-item=accesstools` (with `--dwsim-scene=` of a plant with a platform "user-deck-1") draws a
+platform, puts a ladder and a stairway on the edge of the user's platform, opens its panel, changes its
+guard and accepts a proposal, and checks what the window sends (selftest_accesstools.json).
+
+In the walking mode (scripts/field_access.gd), E at the foot of a ladder or at one of its platforms
+takes it: W climbs at 0.45 m/s, S climbs down, the climb stops at each platform it passes, and E
+steps off there or at the foot. People walk up and down a stairway, walk round a ring and across a
+deck, and the handrail keeps them on it except where a stairway leaves it. A vessel with rings stands
+in the way by its shell only, and people walk under a deck. A valve or a dial is within reach from
+0.6 m below the feet to 2.4 m above them, so a handwheel overhead takes the deck under it.
+
+`--selftest-item=climb` (with `--dwsim-scene=`) takes the ladder of the first column with rings,
+climbs to its first ring and steps off, walks round the ring and against its handrail, climbs down,
+and then walks up the first stairway to its deck; the checks go to selftest_climb.json.
+
+## The relief system
+
+ReliefBasis.cs (SolidCraft) screens the relief of the plant by API 520 and API 521: a relief valve on each
+vessel, drum, column and pressurized tank, set at its design pressure (the larger of the operating
+pressure plus 10 % and plus 1.7 bar, gauge, unless the user types one), sized for the larger of the
+fire (the wetted area up to 7.6 m above grade, 43 200 F A^0.82 W over the heat of vaporization at the
+bubble point, at least 115 kJ/kg) and the blocked vapour outlet, with its API 526 orifice, its line at
+Mach 0.5 and the header at Mach 0.3. A flammable or toxic fluid goes to the flare; water, nitrogen,
+oxygen, argon, carbon dioxide, helium and air go to the atmosphere. The flare type follows the bands
+of the settings ("Plant3DRelief": an enclosed ground flare up to 50 t/h, an elevated flare up to 500
+t/h, and one with a larger knock-out drum and a seal drum above).
+
+Once the user generates it (Plant3D.Relief.Generate), ReliefLayout.cs draws it in the plant model:
+each valve on an inlet riser on top of its equipment, its outlet above the header, with its lifting
+lever (the access of the plant reaches it); laterals that fall 1 in 100 to the header and drop into it;
+the header on top of the pipe rack, falling 1 in 500 to the knock-out drum 15 m before the flare; the
+flare on the side of the plant away from the control room, at the distance that keeps 1.58 kW/m² on
+the nearest equipment (at least 30 m for an elevated flare and 45 m for a ground flare), or where the
+user moved it; and a vent 3 m above the highest platform within 15 m for a fluid that goes to the
+atmosphere. The items are named "relief-..." and the scene marks them "relief": "line" or "body", so
+they stand without foundations and people walk under the lines. `--selftest-item=relief` takes
+pictures of a scene with the relief generated.
+
+The Relief category of the Site menu (relief_tools.gd) has the panel of the relief: the switch that draws
+the system ("relief.edit" generate), the sentence of the flare, the bands of the flare type, and a row for
+each valve with its equipment, its set pressure (typed there, or DWSIM's), its load, the case that governs,
+its orifice and where it relieves; a valve can be left out. "Move the flare" puts the flare where the user
+clicks on the ground, and the panel puts it back in DWSIM's place. The panel asks "relief.basis" when it
+opens and each time the scene comes back; DWSIM answers "relief.info". The edits go into the undo of the
+window. `--selftest-item=reliefpanel` (with --relief-info= the file of an answer) checks the tiles, the
+edits and the centres of each row of the panel at 100 % and 200 %.
+
+With the Pipe Network of DWSIM Premium+, the panel also builds the generated system as a flare network on
+the flowsheet ("relief.network"): ReliefNetwork.cs in SolidCraft finds the builder by name
+(DWSIM.UnitOperations.PipeNetwork.Relief.PlantReliefNetwork, with Status and Build) among the loaded
+assemblies, so DWSIM open doesn't depend on it. The network (tag RELIEF-NET) gets a relief device for
+each valve that goes to the flare (set pressure, governing load, relieving temperature, orifice and the
+vapour of its equipment), each lateral with the length and the rise of its route in the plant, the header
+as pipes between the tie-ins and on to the knock-out drum, the drum, the seal drum of the largest
+flares, the line to the flare, the stack and the tip. Every valve relieves its governing load at once.
+The flowsheet keeps one such network: the user deletes it to build it again.
+
+## Fire and gas detectors
+
+The fire and gas mapping of the PrHA (DWSIM Premium and Premium+) draws its detectors with "detector" items of the
+hazard message (hazard.gd): a point detector on its post with the sphere of the reference cloud it sees, an open
+path as its two heads and the beam between them, and a flame detector as its head with its cone of vision, faint
+and at most 12 m long. The graded zones come as contours and their coverage as heat maps. In edit mode (F3) the user
+drags a detector on a 0.5 m grid, and the window sends "hazard.move" with its id ("fg:" for a detector, "fgp:" for a
+proposal); the PrHA moves it, works the coverage out again and sends the drawing back. `--selftest-item=firegas`,
+with the scene and the message that FireGasTests writes to FIREGAS_3D_OUT, checks the drawing and a drag.
+
+## The drainage
+
+DrainageBasis.cs (SolidCraft) puts a manual drain valve at the bottom of each vessel, column and tank, on the
+casing of each pump and at the low points of the liquid lines. A fluid that burns or poisons goes to the
+closed drain, and water or an inert fluid to a funnel of the oily water drain; a hazardous drain above
+10 barg gets two valves in series. It sizes the closed drain drum (the largest hold-up with 20 % more, 5 m³
+at least) and its pump (an hour to empty it), the storm water of the paved process area (Q = C i A, 120 mm/h
+and C 0.9 by default), its catch basins (one for every 400 m²), the pipe to the separator (Manning, full)
+and the oil-water separator (API 421, droplets of 150 µm). The settings are saved under "Plant3DDrainage".
+
+Once the user generates it (Plant3D.Drainage.Generate), DrainageLayout.cs draws it: the drain valves with
+their handwheels (the access and the ergonomics find them), the funnels and the hubs, the buried closed
+drain header and oily water sewer with their manholes, the curb and the catch basins, and beside the plant
+the closed drain drum in its covered pit with its pump, the slop tank in its bund, the separator, the
+effluent treatment and the line to the outfall. The items are named "drainage-..." and the scene marks
+them "drainage": "line" or "body". The window keeps the ground at grade over what goes underground (the
+items marked "drainage" don't lower the box of the plant). `--selftest-item=drainage` takes pictures.
+
+The Drainage category of the Site menu (drainage_tools.gd) has the panel of the drainage: the switch that
+draws it ("drainage.edit" generate), three sentences with the closed drain drum and its pump, the storm water
+of the process area and the separator, the rain, the runoff and the pressure of the double block, and a row
+for each drain point with its kind, its fluid, its temperature and pressure, the drain it goes to (DWSIM's
+choice by the fluid, or the closed or the oily water drain) and its valves; a point can be left out. Two
+tools move the separator and the slop tank where the user clicks, and the panel puts them back in DWSIM's
+places. The panel asks "drainage.basis" when it opens and each time the scene comes back; DWSIM answers
+"drainage.info". The edits go into the undo of the window. `--selftest-item=drainagepanel` (with
+--drainage-info= the file of an answer) checks the tiles, the edits and the centres of the rows at 100 %
+and 200 %.
 
 ## The control room and the rounds
 
@@ -929,18 +1142,36 @@ a swing, a torch held up). The tool needs Python with numpy and Pillow:
 It turns the mannequin's arms and legs to the character's pose and gives every vertex the bone
 weights of the nearest parts of the mannequin. It also writes `<name>_mask.png` (red on the
 coverall, green on the bare skin), which the shader `shaders/person.gdshader` uses to recolour the
-coverall and the skin. It writes the measures the window reads to `<name>.json`: the mean colours of the coverall and of
+coverall and the skin. The shader also lights the person itself: the light wraps past the line
+where the cloth and the skin turn away from the sun, the shadows a person casts on itself take
+away only 70 % of the sunlight, and the cloth, the skin and the gloves are matt and not metal, so the
+people don't look like plastic. It writes the measures the window reads to `<name>.json`: the mean colours of the coverall and of
 the skin, the tip of the nose and the half width of the head. `REAL_PEOPLE` in `scripts/people.gd`
 lists the characters with their roles, the protective equipment they wear and their height.
 For the normal file, use the remeshed character of about 10 000 triangles. The original of a
 million triangles goes through `tools/simplify.gd` first (see the `-hi` files below).
 
-The realistic vehicles come from Meshy with 2 to 4 million triangles. `tools/simplify.gd` brings a
-model down to about 20 000 triangles with the LOD generator of Godot, and `tools/pack_model.py`
-turns it to face +z, puts it on the ground and scales it to its real length, width and height:
+Meshy's "animate" download of a character comes rigged already, with a skeleton of its own. When such
+a character stands with its hands close to its hips, the nearest parts of the mannequin give its
+hands the weights of the thighs, and the hands twist as it walks. In that case, rig it with
+`--regions-from-skin`: each vertex then takes weights only from the mannequin's vertices of the same
+region (an arm, a leg or the rest of the body), as the character's own skin tells. operator-c was
+rigged this way; when only the remeshed character exists, its `-hi` file is the same mesh with
+textures of 2048 x 2048 (`--tex 2048`), as for operator-b.
 
-    godot --headless --path . -s tools/simplify.gd -- model.glb model.bin 20000
-    python -I tools/pack_model.py model.glb model.bin assets/models/realistic/vehicles/<name>.glb --front -x --length 9 --width 2.9 --height 3.5
+The realistic vehicles come from Meshy with 2 to 4 million triangles. `tools/simplify.gd` brings a
+model down with the LOD generator of Godot, which halves the triangles at each level, and
+`tools/pack_model.py` turns it to face +z, puts it on the ground and scales it to its real length,
+width and height. The `-hi` file is the level of about 100 000 triangles, and the normal file the
+next one, about 50 000 (40 000 for the pickup). The levels below it tear the panels and the wheels
+of a vehicle, because the generator moves the vertices along the seams of the texture. The normal
+file keeps the textures of its folder, whose brand marks were painted out, since every level has the
+UVs of the original:
+
+    godot --headless --path . -s tools/simplify.gd -- model.glb model.bin 50000
+    python -I tools/pack_model.py model.glb model.bin <scratch folder>/<name>.glb --front=-x --length 9 --width 2.9 --height 3.5
+
+and only the new `<name>.glb` goes into assets/models/realistic/vehicles.
 
 `--selftest-item=vehicles` saves a picture close to each kind of vehicle of the site, one of the
 whole site from high up and one of the edge of the woods.
@@ -977,6 +1208,37 @@ the textures as JPEG files next to the model (`<name>_color.jpg`, `_mr.jpg`, `_n
 repository holds each image once. For a `-hi` person, simplify the original Meshy model (not the
 remeshed one) to 60 000 triangles, pack it with `--front +z --length <its depth> --tex 2048 --embed`
 and rig that with `--tex 2048`.
+
+## Crew and inspections
+
+The people of the rounds are the crew of the plant (`CrewSettings` in SolidCraft, saved with the
+flowsheet as `Plant3DCrew`): a flowsheet starts with four named people, one for each realistic
+character, and the scene carries them as `crew`. The Rounds panel (K, `scripts/crew.gd`) lists them;
+a change of a name, a role, a character or a colour of coverall goes to DWSIM as `crew.edit`, and a
+round sends out a member who isn't out already. The Inspection row of the panel, or DWSIM with
+`inspect.start` {id, member, units}, sends a member to units (all of them when the list is empty),
+nearest first from the door; back in, the window sends `inspect.report` {id, member, entries: [{id,
+note}], seconds, distance}, and DWSIM keeps the report with the flowsheet (`Plant3DInspections`, the
+last 50). The FluentAPI (`Plant3D.Of(flowsheet).Crew`) lists and changes the crew, and `Inspect`
+walks the inspection in the open window and waits for the report, or works it out at once without the
+window (`Inspections.Simulate`: the way from the control room, nearest first, 30 % longer than the
+straight lines at 1.3 m/s, plus 6.5 s at each unit). The assistant's routes are `crew`, `crew_edit`,
+`crew_inspect` and `crew_inspections`. `--selftest-item=crew` checks the panel, the rounds of the
+crew and an inspection.
+
+## Company logo
+
+The Company logo row of the Settings panel takes a picture (PNG, JPEG or WebP) as the logo of the
+user's company (`scripts/company_logo.gd`). The window keeps a copy of it, at 1024 px at most, in
+`user://company_logo.png`, and keeps where it goes in its settings. The realistic people wear it on
+the back, between the shoulder blades, and on the left chest pocket of the coverall: the mesh that
+the gloves are marked on (`people.gd`) also carries where each vertex is at rest (UV2) and how much it
+faces forward (the green of the vertex colour), and `shaders/person.gdshader` projects the logo from
+behind and from the front onto the cloth, through the global uniforms `company_logo`,
+`company_logo_on` and `company_logo_aspect` (project settings, `shader_globals`). Each tank shows it
+on a thin band of the curve of its shell, 12 mm out from it, on the side that faces out of the plant.
+`--selftest-item=logo --logo-file=<picture>` takes a picture as the logo in a plant with a tank and
+saves pictures of the tank and of the four realistic characters from the front and from behind.
 
 `tools/ual_animations.py` keeps the animations the window uses in
 `assets/models/realistic/people/animations.glb`, which all the characters share.

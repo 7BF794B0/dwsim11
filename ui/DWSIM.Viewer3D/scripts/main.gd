@@ -19,6 +19,7 @@ const _FieldStation = preload("res://scripts/field_station.gd")
 const _FieldConnect = preload("res://scripts/field_connect.gd")
 const _Hazard = preload("res://scripts/hazard.gd")
 const _FieldMode = preload("res://scripts/field_mode.gd")
+const _AccessDraw = preload("res://scripts/access_draw.gd")
 const _RoomKeeper = preload("res://scripts/room.gd")
 const _AssistantChat = preload("res://scripts/assistant_chat.gd")
 const _ModelReview = preload("res://scripts/model_review.gd")
@@ -73,6 +74,9 @@ const SHORTCUTS := [
 	["Layers", [
 		["L", "All labels (else the selected ones)"],
 		["V", "Values on the plant"],
+		["Shift+V", "Colour the plant by a process variable"],
+		["X", "Spacing check between the equipment"],
+		["Shift+X", "Maintenance envelopes and crane pads"],
 		["H", "Live gauges, twin labels and trends"],
 		["I", "Insulation"],
 		["R", "Pipe rack"],
@@ -95,6 +99,16 @@ var builder := SceneBuilder.new()
 var editor: LayoutEditor
 var tools: BuildTools
 var site_builder: SiteBuilder
+## The tools that draw and edit the platforms, ladders and stairways (category Access of the Site menu).
+var access_tools: AccessTools
+var relief_tools: ReliefTools
+## The colour mode: the lines and the equipment in the colour of a process variable (Shift+V).
+var colour_mode: ColourMode
+## The spacing check: the pairs closer than the spacing table allows, live while dragging (X).
+var spacing: SpacingView
+## The maintenance: the envelopes, the laydown areas and the crane pads, asked from DWSIM while shown (Shift+X).
+var envelopes: MaintenanceEnvelopes
+var drainage_tools: DrainageTools
 ## The look and sound of building and demolishing (effects.gd).
 var effects: SiteEffects
 ## Whether the site is made of objects the user can change (DWSIM's scene says it).
@@ -150,6 +164,8 @@ var world_env: Environment
 var world: Node3D
 ## The 3D model of the plant DWSIM imported, drawn under the equipment (plant_model.gd).
 var plant_model: Node3D
+## The platforms, ladders and stairways the user drew or recognised (access_draw.gd).
+var access_draw: Node3D
 var point_cloud: Node3D
 ## The measuring on the point clouds (cloud_tools.gd).
 var cloud_tools: Node3D
@@ -381,6 +397,18 @@ func _ready() -> void:
 	hud.add_child(tools.hint_panel)
 	site_builder = SiteBuilder.new(self)
 	add_child(site_builder)
+	access_tools = AccessTools.new(self)
+	add_child(access_tools)
+	relief_tools = ReliefTools.new(self)
+	add_child(relief_tools)
+	colour_mode = ColourMode.new(self)
+	add_child(colour_mode)
+	spacing = SpacingView.new(self)
+	add_child(spacing)
+	envelopes = MaintenanceEnvelopes.new(self)
+	add_child(envelopes)
+	drainage_tools = DrainageTools.new(self)
+	add_child(drainage_tools)
 	effects = SiteEffects.new(self)
 	add_child(effects)
 	var site_bar := site_builder.build_bar(_panel_style())
@@ -550,6 +578,9 @@ func _build_world() -> void:
 	plant_model = _PlantModel.new()
 	plant_model.name = "plant_model"
 	world.add_child(plant_model)
+	access_draw = _AccessDraw.new()
+	access_draw.name = "access_draw"
+	world.add_child(access_draw)
 	plant_model.loaded.connect(_on_model_loaded)
 	point_cloud = _PointCloud.new()
 	point_cloud.name = "point_cloud"
@@ -660,6 +691,11 @@ func _bounds() -> AABB:
 	for root in _drawn_roots():
 		for mi in root.find_children("*", "MeshInstance3D", true, false):
 			var b: AABB = mi.global_transform * mi.get_aabb()
+			if b.position.y < 0.0 and _below_grade(mi, root):
+				# only what stands above grade counts
+				if b.end.y <= 0.0:
+					continue
+				b = AABB(Vector3(b.position.x, 0.0, b.position.z), Vector3(b.size.x, b.end.y, b.size.z))
 			if first:
 				box = b
 				first = false
@@ -675,6 +711,16 @@ func _bounds() -> AABB:
 	if first:
 		box = AABB(Vector3(-10, 0, -10), Vector3(20, 5, 20))
 	return box
+
+
+## Whether a mesh belongs to an item that goes underground on purpose (the drainage).
+func _below_grade(n: Node, root: Node) -> bool:
+	var p := n
+	while p != null and p != root:
+		if p.has_meta("below_grade"):
+			return true
+		p = p.get_parent()
+	return false
 
 
 ## The box that cuts the point clouds on the ground: round the selected items with 2 m to spare,
@@ -732,6 +778,8 @@ func _on_message(m: Dictionary) -> void:
 			site_builder.set_catalog(m.get("site", []))
 			_update_title()
 		"scene.full":
+			if colour_mode != null:
+				colour_mode.reset_ask()
 			_load_scene(m.get("scene", {}))
 			_retint_highlight()
 			if _focus_arg != "":
@@ -765,6 +813,21 @@ func _on_message(m: Dictionary) -> void:
 			room.screens.on_faceplate(m)
 		"room.state":
 			room.on_room_state(m)
+		"access.found":
+			if access_tools != null:
+				access_tools.on_found(m.get("access", {}))
+		"relief.info":
+			if relief_tools != null:
+				relief_tools.on_info(m)
+		"colour.info":
+			if colour_mode != null:
+				colour_mode.on_info(m)
+		"maintenance.info":
+			if envelopes != null:
+				envelopes.on_info(m)
+		"drainage.info":
+			if drainage_tools != null:
+				drainage_tools.on_info(m)
 		"room.reply":
 			room.last_reply = m
 		"values":
@@ -810,6 +873,8 @@ func _on_message(m: Dictionary) -> void:
 			if about == "file.info" or about == "file.get":
 				files.on_error(m)
 				return
+			if about.begins_with("maintenance.") and envelopes != null:
+				envelopes.on_error()
 			if about == "hello" and field_connect != null:
 				field_connect.fail(str(m.get("message", "")))
 				return
@@ -834,6 +899,11 @@ func _on_message(m: Dictionary) -> void:
 			field_station.on_view_status(m)
 		"field.readings":
 			field_readings = m.get("field", {})
+		"inspect.start":
+			if crew != null:
+				var err: String = crew.inspect(str(m.get("member", "")), m.get("units", []) if m.get("units", []) is Array else [], str(m.get("id", "")))
+				if err != "":
+					_show_toast(err)
 		"field.radio":
 			if field_mode != null:
 				field_mode.radio.receive(m)
@@ -1174,6 +1244,20 @@ func _load_scene(scene: Dictionary) -> void:
 	plant_model.set_info(scene.get("model"))
 	point_cloud.set_info(scene.get("clouds"))
 	field_info = scene.get("field") if scene.get("field") is Dictionary else {}
+	if crew != null:
+		crew.set_crew(scene.get("crew"))
+	field_mode.access.set_access(scene.get("access"))
+	access_draw.set_access(scene.get("access"))
+	if spacing != null:
+		spacing.set_info(scene.get("spacing"))
+	if envelopes != null:
+		envelopes.ask()
+	if access_tools != null:
+		access_tools.refresh()
+	if relief_tools != null:
+		relief_tools.refresh()
+	if drainage_tools != null:
+		drainage_tools.refresh()
 	warnings = scene.get("warnings", [])
 	terrain.rebuild_all()
 	_after_change()
@@ -1187,8 +1271,19 @@ func _load_scene(scene: Dictionary) -> void:
 
 
 func _apply_delta(m: Dictionary) -> void:
+	if envelopes != null:
+		envelopes.ask()
 	if m.has("room"):
 		room.set_layout(m["room"])
+	if m.has("crew") and crew != null:
+		crew.set_crew(m["crew"])
+	if m.has("spacing") and spacing != null:
+		spacing.set_info(m["spacing"])
+	if m.has("access"):
+		field_mode.access.set_access(m["access"])
+		access_draw.set_access(m["access"])
+		if access_tools != null:
+			access_tools.refresh()
 	var removed: Array = m.get("remove", [])
 	var fresh := []
 	for it in m.get("upsert", []):
@@ -1319,6 +1414,7 @@ func set_equipment_visible(on: bool) -> void:
 
 func _after_change() -> void:
 	apply_model_replacement()
+	CompanyLogo.refresh_tanks(self)
 	# the items were built again: the hover marks a node that may be gone
 	_hover_id = ""
 	_hover_box.visible = false
@@ -1348,6 +1444,8 @@ func _after_change() -> void:
 		maintenance.clear()
 	if mascot != null:
 		mascot.rebuild()
+	if colour_mode != null:
+		colour_mode.refresh()
 	_value_tags()
 	_update_title()
 
@@ -1355,6 +1453,9 @@ func _after_change() -> void:
 func _add_item(it: Dictionary) -> void:
 	var id := str(it.get("id", ""))
 	var node := builder.item(it)
+	# the drainage goes underground: the ground of the site stays at grade over its buried lines and pits
+	if it.has("drainage"):
+		node.set_meta("below_grade", true)
 	var on_site := it.has("site")
 	(site_root if on_site else items_root).add_child(node)
 	if on_site and str(it.get("cat", "")) != "Buildings":
@@ -1371,6 +1472,8 @@ func _add_item(it: Dictionary) -> void:
 	entries[id] = {"node": node, "data": it, "kind": "item", "label": label}
 	label.visible = _label_shown(id)
 	_apply_model_item(id)
+	if it.has("sys") or it.has("fade"):
+		_tint(id, false)
 
 
 ## Whether the imported plant model stands in for the equipment it shows.
@@ -1511,6 +1614,10 @@ func _set_selection(ids: Array, tell_dwsim: bool) -> void:
 	_show_info()
 	refresh_labels()
 	_update_ask_button()
+	if spacing != null:
+		spacing.on_selection()
+	if envelopes != null:
+		envelopes.on_selection()
 	if tell_dwsim:
 		var real := selected.filter(func(id): return not str(id).begins_with("line#"))
 		link.send({"type": "select", "ids": real})
@@ -1554,7 +1661,44 @@ func _overlay_for(id: String, selected_on: bool) -> Material:
 		return _highlight_mat
 	if errors.has(id):
 		return _error_mat
-	return null
+	if colour_mode != null and colour_mode.is_on():
+		var cm := colour_mode.overlay(id)
+		if cm != null:
+			return cm
+	return _system_overlay(id)
+
+
+## The tint of the plant system of an object: its colour when the systems are coloured, a wash of
+## white when another system is shown. The colour comes with the item from DWSIM ("sys", "fade").
+func _system_overlay(id: String) -> Material:
+	if not entries.has(id):
+		return null
+	var data = entries[id].get("data", {})
+	if typeof(data) != TYPE_DICTIONARY:
+		return null
+	if data.get("fade", false):
+		return _system_mat("#ffffff", 0.62)
+	var sys := str(data.get("sys", ""))
+	if sys == "":
+		return null
+	return _system_mat(sys, 0.38)
+
+
+var _system_mats := {}
+
+
+func _system_mat(color: String, alpha: float) -> StandardMaterial3D:
+	var key := color + "/" + str(alpha)
+	if _system_mats.has(key):
+		return _system_mats[key]
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var c := Color.from_string(color, Color(0.5, 0.5, 0.5))
+	c.a = alpha
+	m.albedo_color = c
+	_system_mats[key] = m
+	return m
 
 
 ## Marks a set of objects in a colour of their own until the next highlight message (one with no
@@ -1683,6 +1827,9 @@ func _set_hover(id: String) -> void:
 	if d.has("site"):
 		# an object of the site: its estimated cost instead of its bounds
 		size = tr("about %s") % SiteBuilder.money(SiteObjects.cost_of(d))
+	var colour_line := colour_mode.hover_text(id) if colour_mode != null else ""
+	if colour_line != "":
+		size = colour_line if size == "" else size + "\n" + colour_line
 	_hover_tip.text = shown_tag(d) + ("
 " + size if size != "" else "")
 	_hover_tip.size = Vector2.ZERO
@@ -1782,6 +1929,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		# which would take the equipment behind the stack)
 		if hazard != null and hazard.handle(event):
 			return
+		# a crane pad or a laydown area of the maintenance layer
+		if envelopes != null and envelopes.handle(event):
+			return
 		if editor != null and editor.handle(event):
 			return
 	elif _locked_key(event):
@@ -1873,7 +2023,11 @@ func _unhandled_input(event: InputEvent) -> void:
 				KEY_A:
 					animate = not animate
 				KEY_V:
-					values_root.visible = not values_root.visible
+					if (event as InputEventKey).shift_pressed:
+						if colour_mode != null:
+							colour_mode.toggle()
+					else:
+						values_root.visible = not values_root.visible
 				KEY_H:
 					if live != null:
 						live.set_shown(not live.shown)
@@ -1889,6 +2043,12 @@ func _unhandled_input(event: InputEvent) -> void:
 					surroundings.save_settings()
 				KEY_I: insulation_root.visible = not insulation_root.visible
 				KEY_R: rack_root.visible = not rack_root.visible
+				KEY_X:
+					if (event as InputEventKey).shift_pressed:
+						if envelopes != null:
+							envelopes.toggle()
+					elif spacing != null:
+						spacing.toggle()
 				KEY_G: grid.visible = not grid.visible
 				KEY_F3: set_edit_mode(not edit_mode)
 				KEY_F2:
@@ -1921,6 +2081,8 @@ func _apply_values(m: Dictionary) -> void:
 				for k in fresh.keys():
 					props[k] = fresh[k]
 			e["data"]["props"] = props
+			if v.has("num"):
+				e["data"]["num"] = v["num"]
 			if v.has("v"):
 				for k in ["v", "phase", "pf", "pv"]:
 					if v.has(k):
@@ -1935,6 +2097,8 @@ func _apply_values(m: Dictionary) -> void:
 		errors[str(id)] = true
 	for id in before + alarms.keys() + errors.keys():
 		_tint(str(id), selected.has(str(id)))
+	if colour_mode != null and colour_mode.is_on():
+		colour_mode.refresh()
 	_show_info()
 	_value_tags()
 
@@ -2173,7 +2337,10 @@ func dock_regions() -> Dictionary:
 			crew.panel if crew != null else null,
 			live.trend_panel if live != null else null],
 		"left": [tw.maint_panel if tw != null else null],
-		"left_bottom": [hazard.legend_panel if hazard != null else null,
+		"left_bottom": [colour_mode.panel if colour_mode != null else null,
+			spacing.panel if spacing != null else null,
+			envelopes.panel if envelopes != null else null,
+			hazard.legend_panel if hazard != null else null,
 			hud.get_node_or_null("environment_panel")],
 	}
 
@@ -2824,7 +2991,7 @@ var _ui_state_t := 0.0
 
 ## Sends "ui.state" when what the window shows changes, at most twice a second: whether it has the
 ## focus, the view, the mode (view, field, build, flyby), the selected ids, the hour, the weather,
-## the effect drawn over the plant and the tool of the build bar.
+## the effect drawn over the plant, the tool of the build bar and the variable of the colour mode.
 func _report_ui_state(delta: float) -> void:
 	_ui_state_t += delta
 	if _ui_state_t < 0.5:
@@ -2866,6 +3033,7 @@ func ui_state() -> Dictionary:
 		"effect": effect,
 		"builder_tool": tool,
 		"editing": edit_mode,
+		"colour": colour_mode.variable if colour_mode != null else "",
 	}
 
 
@@ -3016,6 +3184,10 @@ func _run_offline() -> void:
 	var effect = scene.get("hazard")
 	if effect is Dictionary:
 		hazard.show_effect(effect)
+	# the maintenance of the plant, saved with the scene for the pictures and the self-test
+	var upkeep = scene.get("maintenance")
+	if upkeep is Dictionary and envelopes != null:
+		envelopes.on_info(upkeep)
 	if plant_model.loading:
 		await plant_model.loaded
 	for arg in OS.get_cmdline_user_args():

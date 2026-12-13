@@ -149,12 +149,20 @@ namespace DWSIM.Extensions.SolidCraft
                 k++;
                 item.Parts.Add(new Primitive { Kind = PrimitiveKind.Cylinder, Name = "platform " + k, Point = new Vec3(0, 0, z), Axis = "Z", Diameter = platform, Height = 50, Color = Grating, NoClash = true });
                 item.Parts.Add(Primitive.Torus("handrail " + k, new Vec3(0, 0, z + 1100), platform / 2 - 30, 25, SafetyYellow));
+                // the knee rail halfway up and the toe board at the edge of the grating (ISO 14122-3)
+                item.Parts.Add(Primitive.Torus("knee rail " + k, new Vec3(0, 0, z + 550), platform / 2 - 30, 20, SafetyYellow));
+                item.Parts.Add(Primitive.Torus("toe board " + k, new Vec3(0, 0, z + 100), platform / 2 - 15, 50, SafetyYellow));
             }
 
             var ladderTop = levels[levels.Count - 1] + 1100;
             var y = -(d / 2 + 250);
             foreach (var x in new[] { -225.0, 225.0 })
                 item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "ladder rail " + (x < 0 ? "A" : "B"), Point = new Vec3(x, y, ladderTop / 2), SizeX = 60, SizeY = 60, SizeZ = ladderTop, Color = SafetyYellow, NoClash = true });
+            // the rungs every 300 mm, and the cage of a ladder that climbs higher than 3 m (ISO 14122-4)
+            for (var z = 300.0; z < ladderTop - 100; z += 300)
+                item.Parts.Add(new Primitive { Kind = PrimitiveKind.Box, Name = "ladder rung", Point = new Vec3(0, y, z), SizeX = 450, SizeY = 25, SizeZ = 25, Color = SafetyYellow, NoClash = true });
+            if (ladderTop > PlantAccess.CageAboveMm)
+                PlantAccess.AddCageParts(item, new Vec3(0, y, 0), new Vec3(0, -1, 0), PlantAccess.CageFromMm, ladderTop);
 
             item.FootprintX = Math.Max(item.FootprintX, platform / 2);
             item.FootprintY = Math.Max(item.FootprintY, platform / 2);

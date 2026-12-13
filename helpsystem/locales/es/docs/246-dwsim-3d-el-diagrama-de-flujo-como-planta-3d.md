@@ -146,6 +146,8 @@ El panel Configuración (*Settings*) define la hora del día (o deja pasar un d�
 
 - **Bloom y HDR:** las lámparas, las ventanas iluminadas, las llamas, el arco de soldadura y las alarmas son más brillantes que el suelo iluminado por el sol, por lo que resplandecen. Si la pantalla y el sistema tienen HDR activado, la opción Pantalla HDR (*HDR display*) envía la imagen en alto rango dinámico, de modo que estas luces pueden ser más brillantes que el blanco; si no, la opción aparece atenuada.
 
+- **Logotipo de la empresa:** Elegir, en la fila Logotipo de la empresa, toma una imagen del logotipo de su empresa (PNG, JPEG o WebP, mejor con fondo transparente). Las personas realistas lo llevan entonces en la espalda y en el bolsillo del pecho de sus overoles, y cada tanque lo muestra en el lado de su envolvente que mira hacia fuera de la planta. Las casillas Overoles y Tanques desactivan cada lugar, Quitar retira el logotipo, y la ventana guarda una copia de la imagen entre sesiones.
+
 
 
 
@@ -167,11 +169,91 @@ El panel Configuración (*Settings*) define la hora del día (o deja pasar un d�
 
 - **Sonido (*Sound*):** las bombas zumban, los compresores y los expansores silban, y los quemadores y las antorchas rugen. Usted oye los equipos que están cerca del centro de la vista.
 
+#### Colorear la planta por una variable de proceso
+
+Shift+V, o Colorear la planta por una variable de proceso (Colour the plant by a process variable) en el menú Capas (Layers), colorea cada línea por un valor de la corriente que transporta: temperatura, presión, fracción de vapor, caudal másico, velocidad, densidad, o la fracción molar o másica de un compuesto que usted elija. Cuando la planta se colorea por temperatura o presión, los equipos toman el color de sus condiciones de operación, que DWSIM lee de su primera corriente de salida. Con las otras variables, los equipos se atenúan detrás de las líneas, y una línea que no transporta una corriente queda gris.
+
+
+
+
+![La planta coloreada por temperatura: las líneas y los equipos calientes son rojos, los fríos son azules, y el panel de la esquina inferior izquierda muestra la escala.](images/screens_3d/colour_temperature.jpg)
+
+*La planta coloreada por temperatura: las líneas y los equipos calientes son rojos, los fríos son azules, y el panel de la esquina inferior izquierda muestra la escala.*
+
+
+
+- **La escala:** la temperatura y la presión van del azul al rojo pasando por el gris, con el gris en 25 °C y 1 atm, para que distinga de un vistazo las líneas calientes de las frías y la presión del vacío. Las otras variables van de un azul claro a un azul oscuro. El caudal másico empieza en una escala logarítmica, porque los caudales de una planta a menudo abarcan varios órdenes de magnitud, y la casilla Log activa o desactiva esa escala para las otras variables que no pueden ser negativas.
+
+- **El rango:** la escala va del valor más bajo al más alto de la planta. Si escribe una base o un tope en el panel, en las unidades del diagrama de flujo, la escala los mantiene, y Auto la devuelve al rango de la planta.
+
+- **Leer un valor:** cuando pasa el ratón sobre una línea o un elemento, la tarjeta bajo el puntero añade su valor. El aislamiento se oculta mientras el modo está activo, para que vea el color de las líneas.
+
+- **Simulaciones dinámicas:** mientras corre una simulación dinámica, los colores siguen los nuevos valores, y la velocidad es la de la tubería que dibuja la ventana.
+
+- **Guardado y scripts:** DWSIM guarda el modo con la simulación, y la ventana lo vuelve a tomar al abrirse, también cuando graba un vuelo (flyby). En un script, Plant3D.Of(fs).Colour fija el modo (By, ByFraction, Range, Log y Off) y lee el valor que colorea cada línea (Values).
+
+
+
+
+![Las líneas coloreadas por la fracción molar de etanol, con los equipos atenuados detrás de ellas.](images/screens_3d/colour_fraction.jpg)
+
+*Las líneas coloreadas por la fracción molar de etanol, con los equipos atenuados detrás de ellas.*
+
+
+
+#### Distancias entre los equipos
+
+X, o Verificación de distancias entre los equipos en el menú Capas, verifica las distancias mínimas entre los equipos y entre los equipos y el área de la planta. DWSIM asigna a cada equipo una clase según su operación unitaria y su tamaño (horno, compresor, bomba, reactor, columna, recipiente, intercambiador de calor, aeroenfriador, tanque, almacenamiento a presión, antorcha, torre de enfriamiento y pipe rack), y también asigna una clase a cada objeto del área de la planta (edificio ocupado, otro edificio, vía y cerca). Una tabla de distancias típicas entre las clases, tomada de la práctica pública, indica a qué distancia deben estar unos de otros, medida de borde a borde en planta. Cuando dos de ellos están más cerca de lo que indica la tabla, una línea roja une sus puntos más próximos y muestra la distancia que hay y la que exige la tabla.
+
+
+
+
+![La verificación de distancias mientras se arrastra una bomba: las líneas ámbar muestran los pares que quedarían demasiado cerca, y el panel lista los pares y permite editar la tabla.](images/screens_3d/spacing.jpg)
+
+*La verificación de distancias mientras se arrastra una bomba: las líneas ámbar muestran los pares que quedarían demasiado cerca, y el panel lista los pares y permite editar la tabla.*
+
+
+
+- **Mientras arrastra:** en el modo de edición, la ventana mide en cada fotograma los equipos que usted arrastra respecto a sus vecinos y dibuja en ámbar los pares que quedarían demasiado cerca. Cuando usted los suelta, DWSIM verifica de nuevo la planta, y su resultado es el que cuenta.
+
+- **La tabla:** el panel de la parte inferior izquierda lista los pares (un clic los encuadra), define la distancia de un par de clases o le devuelve el valor predeterminado, y cambia la clase del equipo seleccionado o lo deja fuera de la verificación. Las distancias típicas son un punto de partida, y conviene reemplazarlas por las distancias de su empresa o de la norma del proyecto. En un script, Plant3D.Of(fs).Spacing define las distancias y las clases, verifica la planta, y exporta e importa la tabla como CSV.
+
+- **Verificación del diagrama de flujo:** una vez que la planta se ha dispuesto en la ventana 3D, la Verificación del diagrama de flujo también lista los pares que están demasiado cerca.
+
+#### Envolventes de mantenimiento, áreas de acopio y bases de grúa
+
+Shift+X, o Envolventes de mantenimiento y bases de grúa en el menú Capas, muestra el espacio que necesita el mantenimiento de la planta. DWSIM reserva una envolvente para cada trabajo a partir de la plantilla y del tamaño del equipo: el haz de tubos de un intercambiador de carcasa y tubos sale por el lado del cabezal, los tubos de un aeroenfriador salen a lo largo de su longitud, el rotor y el motor de una bomba o de un compresor salen por el lado del accionamiento, y los internos de una columna y el catalizador de un reactor bajan a una zona de descarga a nivel del suelo. Los filtros reciben el espacio para retirar sus elementos, y las válvulas en líneas de 8 in o más reciben el espacio para izarlas. Una envolvente aparece en verde cuando está libre y en rojo cuando un equipo, una línea o un edificio del área de la planta está dentro de ella, y su etiqueta indica qué la obstruye. Las líneas del propio equipo no cuentan, porque se conectan a sus boquillas.
+
+
+
+
+![La capa de mantenimiento: las envolventes de la bomba y del intercambiador, las áreas de acopio en ámbar y la base de grúa para el haz de tubos, con el recorrido del gancho desde la base hasta el izaje.](images/screens_3d/maintenance.jpg)
+
+*La capa de mantenimiento: las envolventes de la bomba y del intercambiador, las áreas de acopio en ámbar y la base de grúa para el haz de tubos, con el recorrido del gancho desde la base hasta el izaje.*
+
+
+
+- **Áreas de acopio:** DWSIM propone un área de acopio junto a cada grupo de equipos, lo bastante larga para que salga la pieza más grande del grupo, en el primer lado que esté libre. En el modo de edición, usted puede arrastrar un área de acopio a otro lugar, y DWSIM la mantiene allí.
+
+- **Acceso:** un vehículo de 3 m de ancho tiene que llegar a cada zona de descarga, haz de tubos y área de acopio desde una vía del área de la planta, sin atravesar equipos, edificios, cercas ni muros. Cuando una vía cruza una cerca, ese cruce es su portón. Si el área de la planta no tiene vías, el vehículo llega desde el borde de la planta. Los lugares a los que un vehículo no llega se vuelven rojos.
+
+- **Bases de grúa:** cada izaje pesado (un haz de tubos, el rotor de un compresor, los internos de una columna o el catalizador de un reactor) recibe una base de grúa de 8 por 8 m en terreno libre, dentro del radio de trabajo de la grúa (20 m por defecto) y con acceso desde una vía. La línea azul muestra el recorrido del gancho: sube desde la base, pasa a la altura del objeto más alto entre la base y el izaje más 3 m de holgura, y baja hasta el izaje. Un izaje se vuelve rojo cuando hay algo encima de él, cuando ese recorrido es más alto que el gancho más alto de la grúa (40 m por defecto) o cuando la base está fuera del radio de trabajo. En el modo de edición, usted puede arrastrar una base a otro lugar. DWSIM no verifica la capacidad de la grúa, porque no conoce los pesos de los equipos.
+
+- **El panel:** el panel de la parte inferior izquierda lista primero los lugares que necesitan espacio o acceso. Cuando usted elige una envolvente, Otro lado la gira al otro lado de su equipo, y Dejar fuera la quita de la planta cuando el equipo de trabajo hace esa tarea de otra forma. La lista que está junto a ellos recupera una envolvente que usted dejó fuera, y debajo se definen el radio de trabajo y el gancho más alto de la grúa.
+
+- **Scripts y el asistente:** Plant3D.Of(fs).Maintenance lista las envolventes, las áreas de acopio, el acceso y las bases de grúa, y permite girarlas, dejarlas fuera y ubicarlas. El asistente de IA lee y cambia lo mismo con sus herramientas spacing, maintenance y maintenance_edit.
+
+- **Limitaciones:** el área de la planta que la ventana dibuja por su cuenta hasta que usted la adopta (la cerca, la vía, la sala de control y los vehículos) no cuenta, de modo que un área de acopio o una base puede quedar sobre ella. Cuando usted adopta el área de la planta, DWSIM tiene en cuenta sus edificios y sus vías.
+
 #### Sala de control, rondas y mantenimiento
 
 Usted puede construir una sala de control a partir de la categoría Edificios (*Buildings*) del menú Área de la planta (*Site*) (consulte Construcción del área de la planta, más abajo). De vez en cuando, un operador o un ingeniero sale de ella, visita de dos a cuatro unidades (primero las que están en alarma), se detiene en cada una para escribir una nota sobre su alarma, su error o sus valores principales, y regresa. También salen cuadrillas de mantenimiento, ponen conos y cinta alrededor de una unidad, y sueldan, amolan, martillan o ajustan pernos allí durante un rato, con chispas y sonidos, y una segunda persona hace guardia de incendio mientras el soldador trabaja. K, o la última fila del menú Área de la planta, muestra el panel con las últimas notas y trabajos.
 
 Las personas tienen todos los tonos de piel y usan el equipo de protección que su trabajo requiere: todos usan casco (blanco para los ingenieros), gafas de seguridad, guantes y chaleco de alta visibilidad, el soldador agrega una máscara de soldar y un delantal de cuero, quien amola agrega un protector facial, y quien amola o martilla agrega protectores auditivos.
+
+Las personas de las rondas son el equipo de la planta, que DWSIM guarda con el diagrama de flujo. Un diagrama de flujo empieza con cuatro personas, Carlos Lima, Ana Ribeiro, Daniel Wagner y Nicolas Spogis, una por cada personaje realista, y el panel de rondas (K) las lista. Allí puede cambiar el nombre de una persona, su función (operador, mecánico o ingeniero), su personaje y el color de su overol, agregar una persona o quitarla. Una persona que está fuera no vuelve a salir hasta que regresa.
+
+La fila Inspección del panel envía a una persona a una inspección de todas las unidades o de las seleccionadas. La persona las visita en el orden del camino, escribe una nota en cada una y, al volver, envía a DWSIM el informe: la nota, el estado y los valores de cada unidad, el tiempo y la distancia recorrida. DWSIM guarda los últimos 50 informes con el diagrama de flujo. La FluentAPI hace lo mismo con Plant3D.Of(flowsheet).Crew: Inspect recorre la inspección en la ventana abierta y espera el informe, o la calcula de inmediato cuando la ventana no está abierta, y Reports lee los informes. El DWSIM Assistant tiene las herramientas dwsim_3d_crew, dwsim_3d_crew_edit, dwsim_3d_crew_inspect y dwsim_3d_crew_inspections.
 
 #### Dentro de la sala de control
 
@@ -314,6 +396,103 @@ Ambas opciones están desactivadas de forma predeterminada, y solo están dispon
 *La pestaña Costo de capital (<em>Capital cost</em>) del Análisis tecnoeconómico (<em>Techno-Economic Analysis</em>) con la opción activada: Site Preparation, Auxiliary Buildings y Site Facilities provienen del área construida en la ventana 3D.*
 
 
+
+#### Plataformas, escaleras marineras y escaleras
+
+DWSIM dibuja el acceso que los operadores usan para llegar a los equipos de la planta. Un recipiente vertical de más de 8 m de altura recibe un anillo de plataforma cada 6 m, con pasamanos, barandilla intermedia y rodapié, y una escalera marinera con jaula desde el nivel del suelo. Cuando el volante de una válvula manual está a más de 1.83 m sobre el nivel del suelo y ninguna plataforma lo alcanza, DWSIM agrega una plataforma debajo del volante, con el volante a 300 mm dentro de su borde. El acceso es una escalera cuando la válvula regula el flujo (una válvula de globo o una válvula angular), porque se maniobra con frecuencia, y una escalera marinera para las demás válvulas, con jaula a partir de 3 m (ISO 14122).
+
+Cuando el volante o la palanca está sobre el cabezal de un recipiente que tiene anillos, la plataforma se apoya en el recipiente y se extiende sobre su anillo más alto, donde comienza una escalera marinera corta. El operador sube por la escalera marinera con jaula del recipiente hasta ese anillo y luego por la escalera corta, de modo que un solo tramo no sube más de 10 m (ISO 14122-4).
+
+
+
+
+![El operador del modo de caminata subiendo la escalera marinera con jaula de una columna, con los anillos de plataforma encima.](images/screens_3d/access_climb.jpg)
+
+*El operador del modo de caminata subiendo la escalera marinera con jaula de una columna, con los anillos de plataforma encima.*
+
+
+
+**Ascenso:** en el modo de caminata, E al pie de una escalera marinera o sobre una plataforma toma la escalera. W sube a 0.45 m/s y S baja, el ascenso se detiene en cada plataforma, y E permite bajarse allí o al pie. El operador sube y baja por las escaleras y camina sobre los anillos y las plataformas, y la barandilla lo detiene excepto donde llega una escalera marinera o una escalera. Una válvula o un manómetro está al alcance entre 0.6 m por debajo de los pies y 2.4 m por encima de ellos.
+
+**Dibujo de su propio acceso:** cuando importa un modelo de planta o construye uno, la categoría Acceso (*Access*) del menú Área de la planta (*Site*) tiene las herramientas para sus plataformas. Plataforma (*Platform*) dibuja una plataforma como un contorno: haga clic en sus esquinas y termine con un doble clic o con Enter. PgUp y PgDn cambian su altura, un clic sobre el modelo toma la altura del punto en que hace clic, y un clic sobre un volante coloca la plataforma a la altura que lo alcanza. Escalera marinera (*Ladder*) coloca una escalera marinera en el borde de una plataforma, hasta el piso que está debajo, con jaula a partir de 3 m. Escalera (*Stairway*) coloca una escalera en un borde, y \[ y \] cambian su pendiente de 30 a 45 grados. Editar (*Edit*) cambia la protección, el nombre, la altura o la jaula de un elemento, o lo elimina. En un modelo importado, las plataformas son solo datos sobre su estructura de acero: dan el piso, el ascenso y el estudio, y un contorno las muestra mientras usted edita.
+
+
+
+
+![Una plataforma dibujada como un contorno con la herramienta Plataforma de la categoría Acceso.](images/screens_3d/access_platform.jpg)
+
+*Una plataforma dibujada como un contorno con la herramienta Plataforma de la categoría Acceso.*
+
+
+
+**Propuestas y reconocimiento:** cuando el diagrama de flujo tiene un modelo importado o un acceso del usuario, DWSIM no agrega plataformas por sí mismo. Propuestas (*Proposals*) enumera las válvulas que un acceso todavía no alcanza, con una plataforma para cada una, y usted acepta o descarta cada propuesta. Buscar en el modelo (*Find in the model*) lee el modelo importado y los planos de las nubes de puntos y encuentra las plataformas (placas planas a más de 0.5 m de altura con más de 1 m²), las escaleras marineras (pares de rieles con peldaños, y sus jaulas) y las escaleras (largueros con escalones). Usted conserva o descarta lo que encuentra. Las clases de un archivo IFC y los nombres de un árbol E3D ayudan cuando la forma sola no decide.
+
+
+
+
+![Las plataformas que DWSIM propone en las válvulas que un acceso no alcanza.](images/screens_3d/access_proposals.jpg)
+
+*Las plataformas que DWSIM propone en las válvulas que un acceso no alcanza.*
+
+
+
+**Guardado con el diagrama de flujo:** el acceso del usuario se guarda en el diagrama de flujo con el origen de cada elemento: dibujado por el usuario, aceptado de una propuesta, encontrado en el modelo importado o encontrado en una nube de puntos. El estudio de trabajo en altura del PrHA lee todo esto, junto con el acceso que DWSIM dibuja.
+
+#### El sistema de alivio
+
+La categoría Alivio (*Relief*) del menú Área de la planta dibuja el sistema de alivio que necesita la planta, a partir de un tamizado según API 520 y API 521. Cada recipiente, tambor, columna y tanque presurizado recibe una válvula de alivio de presión calibrada a su presión de diseño, que es la mayor entre la presión de operación más 10 % y más 1.7 bar (manométrica), a menos que usted escriba una. Su carga es la mayor entre el fuego, a partir del área mojada hasta 7.6 m sobre el nivel del suelo, y la salida bloqueada del vapor, y su orificio es la letra API 526 que pide API 520. Un fluido que arde o envenena va a la antorcha, y el agua, el nitrógeno, el oxígeno, el argón, el dióxido de carbono, el helio y el aire van a la atmósfera. Un tanque atmosférico respira a través de válvulas de presión y vacío (API 2000), por lo que no recibe una válvula de alivio.
+
+**El panel:** Sistema de alivio (*Relief system*) abre el panel. Tiene el interruptor que dibuja el sistema en la planta, una oración con la antorcha, los rangos del tipo de antorcha, y una fila para cada válvula con su equipo, su presión de calibración (escriba la suya allí), su carga, el caso que gobierna, su orificio y adónde alivia. Una válvula se puede dejar fuera.
+
+
+
+
+![El panel del sistema de alivio, con las válvulas de la planta y la antorcha que necesitan.](images/screens_3d/relief_panel.png)
+
+*El panel del sistema de alivio, con las válvulas de la planta y la antorcha que necesitan.*
+
+
+
+**En la planta:** cada válvula se apoya en un tubo ascendente sobre su equipo, con su palanca de levantamiento, para que el acceso de la planta la alcance. Los ramales descienden 1 en 100 hacia el colector, y el colector corre sobre el puente de tuberías y desciende 1 en 500 hacia el tambor separador, 15 m antes de la antorcha. Una antorcha de piso cerrada recibe hasta 50 t/h, una antorcha elevada hasta 500 t/h, y por encima de eso una antorcha elevada con un tambor separador mayor y un tambor de sello. Puede cambiar estos rangos en el panel. DWSIM coloca la antorcha en el lado de la planta opuesto a la sala de control, a la distancia que mantiene 1.58 kW/m² sobre el equipo más cercano, y Mover la antorcha (*Move the flare*) la coloca donde usted hace clic. Una válvula que alivia a la atmósfera recibe un venteo que termina 3 m por encima de las plataformas situadas a menos de 15 m de ella.
+
+
+
+
+![Las válvulas de alivio en los separadores, el colector hacia el tambor separador y la antorcha elevada.](images/screens_3d/relief_plant.jpg)
+
+*Las válvulas de alivio en los separadores, el colector hacia el tambor separador y la antorcha elevada.*
+
+
+
+**La red de antorcha:** con la Red de tuberías (*Pipe Network*) de DWSIM Premium+, Construir la red de antorcha en el diagrama de flujo (*Build the flare network in the flowsheet*) convierte el sistema en una red que el diagrama de flujo calcula (RELIEF-NET). La red tiene un dispositivo de alivio para cada válvula, los ramales y el colector con las longitudes y los desniveles de sus recorridos en la planta, el tambor separador, la línea hacia la antorcha, la chimenea y la punta. Cada válvula alivia su carga gobernante al mismo tiempo, por lo que la red verifica de forma conservadora las contrapresiones del colector, y sus Escenarios de alivio (*Relief Scenarios*) dividen las cargas por contingencia. Para construirla de nuevo, elimine primero la red. Sin Premium+, el panel muestra solo el tamizado.
+
+#### El drenaje
+
+La categoría Drenaje (*Drainage*) del menú Área de la planta dibuja el drenaje de la planta. Una válvula de drenaje manual se coloca en el fondo de cada recipiente, columna y tanque, en la carcasa de cada bomba y en los puntos bajos de las líneas de líquido. Cuando un drenaje recibe un fluido que arde o envenena, va al drenaje cerrado: un colector enterrado hasta el tambor del drenaje cerrado, cuya bomba envía el líquido al tanque de slop. Cuando recibe agua o un fluido inerte, va a un embudo del drenaje de agua aceitosa, que corre hasta el separador de agua y aceite. Un drenaje peligroso de más de 10 barg recibe dos válvulas en serie.
+
+**Aguas pluviales:** el área de proceso pavimentada, 3 m alrededor de los equipos, tiene un borde, y su lluvia corre a través de una caja colectora por cada 400 m² hasta el separador. El caudal sigue el método racional, Q = C i A, con 120 mm/h y C = 0.9 a menos que usted los cambie, y la tubería hacia el separador se dimensiona con Manning, a sección llena. El separador sigue API 421: las gotas de aceite de 150 µm suben a 1.8 mm/s, su área horizontal es 1.6 Q / Vt, y su longitud es cinco veces su ancho. Envía su aceite al tanque de slop y su agua al tratamiento de efluentes, que descarga en el punto de vertido.
+
+
+
+
+![El drenaje junto a la planta: el tambor del drenaje cerrado en su foso con su bomba, el separador de agua y aceite, el tanque de slop en su dique y el tratamiento de efluentes.](images/screens_3d/drainage_plant.jpg)
+
+*El drenaje junto a la planta: el tambor del drenaje cerrado en su foso con su bomba, el separador de agua y aceite, el tanque de slop en su dique y el tratamiento de efluentes.*
+
+
+
+**El panel:** Drenaje (*Drainage*) abre el panel. Tiene el interruptor, tres oraciones con el tambor y su bomba, las aguas pluviales y el separador, los campos de la lluvia, el escurrimiento y la presión del doble bloqueo, y una fila para cada punto de drenaje con su tipo, su fluido, su temperatura y presión, el drenaje al que va y sus válvulas. Usted puede enviar un drenaje al otro drenaje o dejarlo fuera, y dos herramientas mueven el separador y el tanque de slop. Las líneas enterradas permanecen bajo tierra, y la ventana mantiene el terreno a nivel del suelo sobre ellas.
+
+
+
+
+![El panel del drenaje, con los puntos de drenaje de la planta.](images/screens_3d/drainage_panel.png)
+
+*El panel del drenaje, con los puntos de drenaje de la planta.*
+
+
+
+**En el estudio:** las válvulas de drenaje son válvulas manuales de la planta, por lo que el acceso y la ergonomía del PrHA las encuentran. El PrHA también verifica qué recibe cada drenaje, adónde va y a través de cuántas válvulas.
 
 #### Importación de un modelo 3D de la planta
 

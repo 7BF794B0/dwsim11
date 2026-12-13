@@ -5386,7 +5386,9 @@ Label_00CC:
 
         xdoc.Add(New XElement("DWSIM_Simulation_Data"))
 
-        If IncludeObjectData Or IncludeObjectLayout Then
+        'a snapshot of the whole flowsheet (RestoreObjects) takes the full branch below, with the drawing, the
+        'compounds and the property packages; the first branch writes the data or the layout of the objects only
+        If (IncludeObjectData Or IncludeObjectLayout) AndAlso Not RestoreObjects Then
 
             If IncludeObjectData Then
 
@@ -5633,8 +5635,10 @@ Label_00CC:
                     data = xdoc.Element("DWSIM_Simulation_Data").Element("Settings").Elements.ToList
 
                     Try
+                        'the restored settings don't switch Undo on or off: the caller decides that
+                        Dim undoEnabled = Options.EnabledUndoRedo
                         Options.LoadData(data)
-                        Options.EnabledUndoRedo = False
+                        Options.EnabledUndoRedo = undoEnabled
                     Catch ex As Exception
                         excs.Add(New Exception(L10n.T("Error Loading Flowsheet Settings"), ex))
                     End Try
@@ -6627,6 +6631,8 @@ Label_00CC:
             gobj.Owner = obj
             obj.SetFlowsheet(Me)
             obj.LoadData(xel.Elements.ToList)
+            ' the data carries the name of the copied object: the copy goes by the name of its graphic object
+            obj.Name = id
             If TypeOf obj Is Streams.MaterialStream Then
                 For Each phase As BaseClasses.Phase In DirectCast(obj, Streams.MaterialStream).Phases.Values
                     For Each c As ConstantProperties In Options.SelectedComponents.Values

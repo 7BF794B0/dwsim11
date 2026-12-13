@@ -105,9 +105,13 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
                         if (field != null) return field;
                         var cloud = CloudRoute(plant, route, payload);
                         if (cloud != null) return cloud;
+                        var crew = CrewRoute(plant, route, payload);
+                        if (crew != null) return crew;
+                        var upkeep = MaintenanceRoute(plant, route, payload);
+                        if (upkeep != null) return upkeep;
                         return Fail("unknown_route", "No 3D route named '" + route + "'. Routes: inspect, open, close, look, view, env, select, highlight, pin, clear_pins, "
                             + "place, move, turn, reset_layout, undo, redo, palette, add, catalog, site_add, site_remove, site_place, site_list, budget, terrain, ui_context, "
-                            + string.Join(", ", FieldRouteNames) + ", " + string.Join(", ", CloudRouteNames) + ".");
+                            + string.Join(", ", FieldRouteNames) + ", " + string.Join(", ", CloudRouteNames) + ", " + string.Join(", ", CrewRouteNames) + ", " + string.Join(", ", MaintenanceRouteNames) + ".");
                 }
             }
             catch (Plant3DException ex) { return Fail("plant3d", ex.Message); }
@@ -253,7 +257,7 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
             var a = new JObject { ["success"] = true, ["open"] = true };
             var st = plant.Link.UiState;
             if (st == null) return a;
-            foreach (var key in new[] { "focused", "view", "mode", "hour", "weather", "effect", "builder_tool", "editing", "age_s" })
+            foreach (var key in new[] { "focused", "view", "mode", "hour", "weather", "effect", "builder_tool", "editing", "colour", "age_s" })
                 if (st[key] != null) a[key] = st[key];
             var selected = new JArray();
             foreach (var t in (st["selected"] as JArray ?? new JArray()).Take(12))
