@@ -433,6 +433,14 @@ msgstr[0] "{0} файл предыдущего экспорта будет за�
 msgstr[1] "{0} файла предыдущего экспорта будут заменены: {1}. Изменения, внесенные в них в CADCraft или другой CAD-программе, будут потеряны, если не сохранить старые файлы."
 msgstr[2] "{0} файлов предыдущего экспорта будут заменены: {1}. Изменения, внесенные в них в CADCraft или другой CAD-программе, будут потеряны, если не сохранить старые файлы."
 
+#: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
+msgid "a swing higher than the crane's hook"
+msgstr "поворот выше крюка крана"
+
+#: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
+msgid "beyond the working radius"
+msgstr "за пределами рабочего вылета"
+
 #: extensions/DWSIM.Extensions.SolidCraft/DataSheets.cs
 #, csharp-format
 msgid "CADCraft: data sheet {0} of {1}, {2}"

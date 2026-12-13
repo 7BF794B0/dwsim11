@@ -126,5 +126,46 @@ namespace DWSIM.FluentAPI.Tests
             Assert.That(moved.User, Is.True);
             Assert.That(moved.Box[0], Is.EqualTo(40000));
         }
+
+        [Test]
+        public void ACranePadForTheBundleAndABuildingInTheHooksWay()
+        {
+            var fs = Plant();
+            var plant = Plant3D.Of(fs.Inner);
+            plant.Place("P-1", -60, 0);
+            plant.Place("V-1", 60, 0);
+            plant.Place("E-1", 0, 0);
+            var pads = plant.Maintenance.CranePads();
+            var pad = pads.FirstOrDefault(p => p.Tag == "E-1" && p.Kind == "bundle");
+            Assert.That(pad, Is.Not.Null, "the bundle is a heavy lift");
+            Assert.That(pad.Found, Is.True);
+            Assert.That(pad.Reachable, Is.True);
+            Assert.That(pad.RadiusM, Is.LessThanOrEqualTo(20));
+            Assert.That(pad.Clear, Is.True, string.Join(", ", pad.PathBlockers));
+            Assert.That(pads.Any(p => p.Tag == "P-1"), Is.False, "a pump's rotor isn't a crane lift");
+
+            // the user puts the crane behind an office building 10 m tall: the load swings over it
+            var low = pad.HookM;
+            var lift = plant.Maintenance.Envelopes().First(e => e.Id == pad.Lift);
+            double lx = (lift.Box[0] + lift.Box[3]) / 2000, ly = (lift.Box[1] + lift.Box[4]) / 2000;
+            plant.Site.Add("office", lx, ly - 9);
+            plant.Maintenance.PlacePad(pad.Id, lx, ly - 18);
+            pad = plant.Maintenance.CranePads().First(p => p.Id == pad.Id);
+            Assert.That(pad.User, Is.True);
+            Assert.That(pad.HookM, Is.GreaterThanOrEqualTo(13 - 0.01), "over the 10 m office with 3 m of room");
+            Assert.That(pad.HookM, Is.GreaterThan(low));
+            Assert.That(pad.Clear, Is.True, "a 13 m swing is within a 40 m hook: " + string.Join(", ", pad.PathBlockers));
+            // a crane with a 12 m hook can't make that swing; a pad 40 m away is beyond the working radius
+            var st = plant.Maintenance.Settings();
+            st.MaxHookM = 12;
+            plant.Maintenance.Save(st);
+            Assert.That(plant.Maintenance.CranePads().First(p => p.Id == pad.Id).Clear, Is.False);
+            st.MaxHookM = 40;
+            plant.Maintenance.Save(st);
+            plant.Maintenance.PlacePad(pad.Id, lx, ly - 40);
+            Assert.That(plant.Maintenance.CranePads().First(p => p.Id == pad.Id).Clear, Is.False, "beyond 20 m");
+            plant.Maintenance.PlacePad(pad.Id, null, null);
+            Assert.That(plant.Maintenance.CranePads().First(p => p.Id == pad.Id).User, Is.False);
+        }
     }
 }

@@ -432,6 +432,14 @@ msgid_plural "{0} files from an earlier export will be replaced: {1}. Changes ma
 msgstr[0] "{0} fichier d'un export précédent sera remplacé: {1}. Les modifications qui y ont été apportées dans CADCraft ou un autre logiciel de CAO seront perdues, sauf si l'ancien fichier est conservé."
 msgstr[1] "{0} fichiers d'un export précédent seront remplacés: {1}. Les modifications qui y ont été apportées dans CADCraft ou un autre logiciel de CAO seront perdues, sauf si les anciens fichiers sont conservés."
 
+#: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
+msgid "a swing higher than the crane's hook"
+msgstr "une rotation plus haute que le crochet de la grue"
+
+#: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
+msgid "beyond the working radius"
+msgstr "au-delà du rayon de travail"
+
 #: extensions/DWSIM.Extensions.SolidCraft/DataSheets.cs
 #, csharp-format
 msgid "CADCraft: data sheet {0} of {1}, {2}"

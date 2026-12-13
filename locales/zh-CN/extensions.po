@@ -431,6 +431,14 @@ msgid "{0} file from an earlier export will be replaced: {1}. Changes made to it
 msgid_plural "{0} files from an earlier export will be replaced: {1}. Changes made to them in CADCraft or another CAD program are lost unless the old files are kept."
 msgstr[0] "将替换上次导出的 {0} 个文件：{1}。除非保留旧文件，否则在 CADCraft 或其他 CAD 程序中对它们所做的更改将会丢失。"
 
+#: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
+msgid "a swing higher than the crane's hook"
+msgstr "回转高度超过起重机吊钩高度"
+
+#: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
+msgid "beyond the working radius"
+msgstr "超出工作半径"
+
 #: extensions/DWSIM.Extensions.SolidCraft/DataSheets.cs
 #, csharp-format
 msgid "CADCraft: data sheet {0} of {1}, {2}"

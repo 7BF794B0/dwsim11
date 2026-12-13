@@ -56,6 +56,24 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
             return MaintenanceAccess.Check(grid, env, MaintenanceAccess.Laydowns(model, plant.Flowsheet, env, grid, Settings()));
         }
 
+        /// <summary>The crane pads of the heavy lifts, with their radius, their access and what blocks the hook's way.</summary>
+        public List<CranePad> CranePads()
+        {
+            var model = SceneBuilder.Model(plant.Flowsheet);
+            var grid = GroundGrid.Build(model, plant.Flowsheet);
+            return CraneLift.Pads(model, plant.Flowsheet, MaintenanceLayout.Find(model, plant.Flowsheet), grid, Settings());
+        }
+
+        /// <summary>Puts a crane pad (its id from <see cref="CranePads"/>) with its centre at (x, y), m; null gives it back to DWSIM.</summary>
+        public Plant3DMaintenance PlacePad(string id, double? x, double? y)
+        {
+            var s = Settings();
+            if (x == null || y == null) s.Pads.Remove(id);
+            else s.Pads[id] = new[] { x.Value * 1000, y.Value * 1000 };
+            Save(s);
+            return this;
+        }
+
         /// <summary>Puts a laydown area (its id from <see cref="Laydowns"/>) at a box on the plan, m; null gives it back to DWSIM.</summary>
         public Plant3DMaintenance PlaceLaydown(string id, double[] boxM)
         {

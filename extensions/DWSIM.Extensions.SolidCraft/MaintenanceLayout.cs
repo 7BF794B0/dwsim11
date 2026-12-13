@@ -73,6 +73,14 @@ namespace DWSIM.Extensions.SolidCraft
         [JsonProperty("valveIn")] public double ValveInches = 8;
         /// <summary>How far beyond its own length a tube bundle comes out, m.</summary>
         [JsonProperty("bundleExtraM")] public double BundleExtraM = 1;
+        /// <summary>The side of a crane pad (the outriggers spread), the most working radius, and the room over the hook, m.</summary>
+        [JsonProperty("padM")] public double PadM = 8;
+        [JsonProperty("radiusM")] public double RadiusM = 20;
+        [JsonProperty("hookM")] public double HookClearanceM = 3;
+        /// <summary>The highest hook of the crane the plant counts on, m.</summary>
+        [JsonProperty("maxHookM")] public double MaxHookM = 40;
+        /// <summary>The crane pads the user moved, by id: the centre, mm.</summary>
+        [JsonProperty("pads")] public Dictionary<string, double[]> Pads = new Dictionary<string, double[]>();
         /// <summary>The laydown areas the user placed, by id: x0, y0, x1, y1, mm.</summary>
         [JsonProperty("laydowns")] public Dictionary<string, double[]> Laydowns = new Dictionary<string, double[]>();
 
@@ -95,6 +103,11 @@ namespace DWSIM.Extensions.SolidCraft
                 var s = JsonConvert.DeserializeObject<MaintenanceSettings>(value.ToString()) ?? new MaintenanceSettings();
                 if (s.Items == null) s.Items = new Dictionary<string, EnvelopeSetting>();
                 if (s.Laydowns == null) s.Laydowns = new Dictionary<string, double[]>();
+                if (s.Pads == null) s.Pads = new Dictionary<string, double[]>();
+                if (!(s.PadM > 0)) s.PadM = 8;
+                if (!(s.RadiusM > 0)) s.RadiusM = 20;
+                if (!(s.HookClearanceM >= 0)) s.HookClearanceM = 3;
+                if (!(s.MaxHookM > 0)) s.MaxHookM = 40;
                 if (!(s.DropM > 0)) s.DropM = 3;
                 if (!(s.DropHeightM > 0)) s.DropHeightM = 4;
                 if (!(s.ValveInches > 0)) s.ValveInches = 8;
