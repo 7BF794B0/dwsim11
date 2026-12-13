@@ -163,6 +163,9 @@ Imports DWSIM.Localization
     ''' <summary>Function that retrieves cell formatting information from the spreadsheet by range address.</summary>
     Public RetrieveSpreadsheetFormat As Func(Of String, List(Of String()))
 
+    ''' <summary>Function that retrieves cell horizontal alignment from the spreadsheet by range address.</summary>
+    Public RetrieveSpreadsheetAlignment As Func(Of String, List(Of String()))
+
     ''' <summary>Gets or sets custom script keyword definitions for flowsheet-level scripts.</summary>
     Public Property ScriptKeywordsF As String = ""
 
@@ -4438,6 +4441,14 @@ Label_00CC:
     Public Function GetSpreadsheetFormat(range As String) As List(Of String()) Implements IFlowsheet.GetSpreadsheetFormat
 
         Return RetrieveSpreadsheetFormat.Invoke(range)
+
+    End Function
+
+    Public Function GetSpreadsheetAlignment(range As String) As List(Of String()) Implements IFlowsheet.GetSpreadsheetAlignment
+
+        If RetrieveSpreadsheetAlignment Is Nothing Then Return Nothing
+
+        Return RetrieveSpreadsheetAlignment.Invoke(range)
 
     End Function
 

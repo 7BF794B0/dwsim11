@@ -169,6 +169,8 @@ Public Interface IFlowsheet
 
     Function GetSpreadsheetFormat(range As String) As List(Of String())
 
+    Function GetSpreadsheetAlignment(range As String) As List(Of String())
+
     Property MobileCompatibilityMode As Boolean
 
     Property Message As String

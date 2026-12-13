@@ -1517,6 +1517,11 @@ public partial class FlowsheetView : UserControl
             try { return _spreadsheet.GetFormatFromRange(range); }
             catch { return new System.Collections.Generic.List<string[]>(); }
         };
+        fs.RetrieveSpreadsheetAlignment = range =>
+        {
+            try { return _spreadsheet.GetAlignmentFromRange(range); }
+            catch { return new System.Collections.Generic.List<string[]>(); }
+        };
 
         // LoadSpreadsheetData callback - invoked by engine during LoadFromXML/LoadZippedXML.
         // Runs on a background thread, so dispatch UI work to the Avalonia UI thread.

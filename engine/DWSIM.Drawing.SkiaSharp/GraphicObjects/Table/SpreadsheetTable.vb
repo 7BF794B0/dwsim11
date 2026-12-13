@@ -141,9 +141,11 @@ Namespace GraphicObjects.Tables
 
                     Dim formats = Flowsheet.GetSpreadsheetFormat(SpreadsheetCellRange)
 
+                    Dim alignments = Flowsheet.GetSpreadsheetAlignment(SpreadsheetCellRange)
+
                     'determinar comprimento das colunas e altura das linhas
 
-                    Dim i, j, k, itemheight, itemwidth, n, m, leftmargin As Integer
+                    Dim i, j, k, itemheight, n, m, leftmargin As Integer
                     Dim size As SKSize
 
                     k = 0
@@ -187,21 +189,44 @@ Namespace GraphicObjects.Tables
                         m = 0
                         For i = 0 To SpreadsheetData.Count - 1
 
-                            If formats IsNot Nothing Then
-                                If formats(i)(j) <> "" Then
-                                    If Double.TryParse(SpreadsheetData(i)(j), New Double) Then
-                                        Dim val = Convert.ToDouble(SpreadsheetData(i)(j)).ToString(formats(i)(j))
-                                        itemwidth = MeasureString(val, tpaint).Width + 2 * Padding
-                                        canvas.DrawText(val, X + Padding + leftmargin + maxW(n) - itemwidth, Y + Padding + m * itemheight + size.Height, tpaint)
-                                    Else
-                                        canvas.DrawText(SpreadsheetData(i)(j), X + Padding + leftmargin, Y + Padding + m * itemheight + size.Height, tpaint)
-                                    End If
-                                Else
-                                    canvas.DrawText(SpreadsheetData(i)(j), X + Padding + leftmargin, Y + Padding + m * itemheight + size.Height, tpaint)
-                                End If
-                            Else
-                                canvas.DrawText(SpreadsheetData(i)(j), X + Padding + leftmargin, Y + Padding + m * itemheight + size.Height, tpaint)
+                            Dim celltext As String = If(SpreadsheetData(i)(j), "")
+                            Dim cellformat As String = ""
+                            Dim cellalignment As String = ""
+                            Dim cellvalue As Double
+                            Dim isnumeric As Boolean = False
+
+                            If formats IsNot Nothing AndAlso i < formats.Count AndAlso j < formats(i).Length Then
+                                cellformat = formats(i)(j)
                             End If
+
+                            If alignments IsNot Nothing AndAlso i < alignments.Count AndAlso j < alignments(i).Length Then
+                                cellalignment = alignments(i)(j)
+                            End If
+
+                            If Double.TryParse(celltext, cellvalue) Then
+                                isnumeric = True
+                                If cellformat <> "" Then celltext = cellvalue.ToString(cellformat)
+                            End If
+
+                            Dim cellwidth As Integer = MeasureString(celltext, tpaint).Width
+                            Dim cellx As Integer = X + leftmargin
+                            Dim textx As Integer
+
+                            If cellalignment = "Left" Then
+                                textx = cellx + Padding
+                            ElseIf cellalignment = "Center" Then
+                                textx = cellx + CInt((maxW(n) - cellwidth) / 2)
+                            ElseIf cellalignment = "Right" Then
+                                textx = cellx + maxW(n) - cellwidth - Padding
+                            ElseIf isnumeric Then
+                                'General alignment is the cell's data type: numbers right, text left.
+                                textx = cellx + maxW(n) - cellwidth - Padding
+                            Else
+                                textx = cellx + Padding
+                            End If
+
+                            canvas.DrawText(celltext, textx, Y + Padding + m * itemheight + size.Height, tpaint)
+
                             ClipboardData += SpreadsheetData(i)(j) + vbTab
                             If i < SpreadsheetData.Count - 1 Then canvas.DrawLine(X + leftmargin, Y + (m + 1) * itemheight, X + leftmargin + maxW(n), Y + (m + 1) * itemheight, bpaint)
                             m += 1
@@ -246,5 +271,4 @@ Namespace GraphicObjects.Tables
     End Class
 
 End Namespace
-
 

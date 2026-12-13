@@ -105,6 +105,11 @@ namespace DWSIM.Automation
                 return GetSpreadsheetFormatFromRange(range);
             });
 
+            RetrieveSpreadsheetAlignment = new Func<string, List<string[]>>((range) =>
+            {
+                return GetSpreadsheetAlignmentFromRange(range);
+            });
+
             DynamicsManager.RunSchedule = (schname) =>
             {
                 DynamicsManager.CurrentSchedule = DynamicsManager.GetSchedule(schname).ID;
@@ -159,31 +164,13 @@ namespace DWSIM.Automation
         private List<string[]> GetSpreadsheetFormatFromRange(string range)
         {
 
-            var list = new List<string[]>();
-            var slist = new List<string>();
+            return SpreadsheetRange.GetNumberFormats(Spreadsheet.Worksheets[0], range);
+        }
 
-            var rdata = Spreadsheet.Worksheets[0].GetRangeData(new RangePosition(range));
+        private List<string[]> GetSpreadsheetAlignmentFromRange(string range)
+        {
 
-            for (var i = 0; i < rdata.GetLength(0); i++)
-            {
-                slist = new List<string>();
-                for (var j = 0; j < rdata.GetLength(1); j++)
-                {
-                    var format = Spreadsheet.Worksheets[0].Cells[i, j].DataFormat;
-                    if (format == CellDataFormatFlag.Number)
-                    {
-                        var args = (NumberDataFormatter.NumberFormatArgs)(Spreadsheet.Worksheets[0].Cells[i, j].DataFormatArgs);
-                        slist.Add("N" + args.DecimalPlaces);
-                    }
-                    else
-                    {
-                        slist.Add("");
-                    }
-                }
-                list.Add(slist.ToArray());
-            }
-
-            return list;
+            return SpreadsheetRange.GetHorizontalAlignments(Spreadsheet.Worksheets[0], range);
         }
 
         private void SetCustomSpreadsheetFunctions()
