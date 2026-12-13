@@ -604,6 +604,25 @@ of the undo. While the user hasn't adopted a site, the question carries the site
 road, control room, vehicles, as site.adopt would send it), and DWSIM counts it like the flowsheet's site. `--selftest-item=maintenance`, with the scene MaintenanceLayoutTests writes to MAINTENANCE_SCENE_OUT, checks
 the layer, a drag of a pad and the centres of the panel rows.
 
+
+## Measuring and the section box
+
+Shift+M (or "Measure between two points of the plant" in the Layers menu) measures on the plant (measure_tool.gd): a
+click puts a point on the surface under the pointer and a second click the other end, and the window draws the distance
+with its horizontal and vertical legs and lists both points in the plant's frame. The point is found by casting the ray
+against the triangles of the visible, opaque meshes (Mesh.generate_triangle_mesh and TriangleMesh.intersect_ray, after a
+test against their boxes), and it falls on the ground where nothing else is. Esc or a right click ends the measuring.
+
+Shift+S (or "Section box" in the Layers menu) cuts the plant with a box (section_box.gd). The box starts round the whole
+plant; the panel moves its six faces and fits it round the selection. While it is on, the plain materials of the plant
+(StandardMaterial3D, opaque) are swapped for copies with shaders/section.gdshader, which discards the fragments outside
+the box (the global shader parameters section_on, section_min and section_max) and paints the back faces that the cut
+shows in a flat colour; the parts with materials of their own and the labels show only while they stand inside the box,
+and the point clouds take the box as their cut. The parts that come with a new scene or a delta take the cut too, and
+turning the box off gives the materials back. A point of the measure lands only on what the box shows.
+`--selftest-item=measure`, with any scene, measures between two items, cuts the plant round one of them and checks the
+centres of the panel rows.
+
 ## Flyby videos
 
 B plays a flyby in the window (B or Esc stops it): a perspective camera opens on the whole plant,

@@ -660,7 +660,7 @@ msgstr "比较"
 msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then coloured by it (Cloud colour, Deviation). The simulation is not changed."
 msgstr "DWSIM 测量点云中每个点到参考的距离，并将其保存在点云缓存旁；之后点云按该距离着色（点云颜色，偏差）。模拟不会改变。"
 
-#: scripts/cloud_check.gd scripts/model_review.gd
+#: scripts/cloud_check.gd scripts/measure_tool.gd scripts/model_review.gd
 msgid "Clear"
 msgstr "清除"
 
@@ -1407,6 +1407,14 @@ msgstr "设备间距检查"
 #: scripts/dock.gd scripts/main.gd
 msgid "Maintenance envelopes and crane pads"
 msgstr "检修空间和吊车站位"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Measure between two points of the plant"
+msgstr "测量装置上两点之间的距离"
+
+#: scripts/dock.gd scripts/main.gd scripts/section_box.gd
+msgid "Section box"
+msgstr "剖切框"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -2914,6 +2922,42 @@ msgstr "柴犬"
 msgid "Cat (calico)"
 msgstr "猫（三花猫）"
 
+#: scripts/measure_tool.gd
+msgid "Click on the plant where the measure starts."
+msgstr "在装置上单击测量的起点。"
+
+#: scripts/measure_tool.gd
+msgid "A: x %s, y %s, elevation %s m"
+msgstr "A：x %s，y %s，标高 %s m"
+
+#: scripts/measure_tool.gd
+msgid "Click where the measure ends."
+msgstr "单击测量的终点。"
+
+#: scripts/measure_tool.gd
+msgid "B: x %s, y %s, elevation %s m"
+msgstr "B：x %s，y %s，标高 %s m"
+
+#: scripts/measure_tool.gd
+msgid "Distance: %s m"
+msgstr "距离：%s m"
+
+#: scripts/measure_tool.gd
+msgid "Horizontal: %s m (x %s, y %s)"
+msgstr "水平：%s m（x %s，y %s）"
+
+#: scripts/measure_tool.gd
+msgid "Vertical: %s m"
+msgstr "垂直：%s m"
+
+#: scripts/measure_tool.gd scripts/point_cloud.gd
+msgid "Measure"
+msgstr "测量"
+
+#: scripts/measure_tool.gd
+msgid "Done"
+msgstr "完成"
+
 #: scripts/model_review.gd
 msgid "%d equipment groups: %d chosen, %d proposed."
 msgstr "%d 个设备组：已选 %d 个，建议 %d 个。"
@@ -3303,10 +3347,6 @@ msgid "The flowsheet stops using the point cloud picked below (Ctrl+Z brings it 
 msgstr "流程图不再使用下方所选的点云（Ctrl+Z 可恢复）。其文件保留在原处。"
 
 #: scripts/point_cloud.gd
-msgid "Measure"
-msgstr "测量"
-
-#: scripts/point_cloud.gd
 msgid "Opens the measuring on the cloud: points, distances and angles, the diameter of a pipe or of a shell from a click, a line followed through its bends, and a unit operation made from what was measured."
 msgstr "打开点云上的测量功能：点、距离和角度，由一次单击得到的管道或壳体直径，沿弯头跟踪的管线，以及根据测量结果创建的单元操作。"
 
@@ -3625,6 +3665,30 @@ msgstr "现场还没有呼叫。"
 #: scripts/room_field.gd
 msgid "Message to the field"
 msgstr "发给现场的消息"
+
+#: scripts/section_box.gd
+msgid "Select the equipment to fit the box round."
+msgstr "请选择要用剖切框框住的设备。"
+
+#: scripts/section_box.gd
+msgid "Turn off"
+msgstr "关闭"
+
+#: scripts/section_box.gd
+msgid "Fit to the selection"
+msgstr "适应所选对象"
+
+#: scripts/section_box.gd
+msgid "Puts the box round the selected equipment, 2 m beyond it."
+msgstr "将剖切框放在所选设备周围，向外留出 2 m。"
+
+#: scripts/section_box.gd
+msgid "Whole plant"
+msgstr "整个装置"
+
+#: scripts/section_box.gd
+msgid "Puts the box round the whole plant again."
+msgstr "将剖切框重新放在整个装置周围。"
 
 #: scripts/site_builder.gd
 msgid "Site: %s"

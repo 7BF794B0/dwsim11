@@ -77,6 +77,8 @@ const SHORTCUTS := [
 		["Shift+V", "Colour the plant by a process variable"],
 		["X", "Spacing check between the equipment"],
 		["Shift+X", "Maintenance envelopes and crane pads"],
+		["Shift+M", "Measure between two points of the plant"],
+		["Shift+S", "Section box"],
 		["H", "Live gauges, twin labels and trends"],
 		["I", "Insulation"],
 		["R", "Pipe rack"],
@@ -108,6 +110,9 @@ var colour_mode: ColourMode
 var spacing: SpacingView
 ## The maintenance: the envelopes, the laydown areas and the crane pads, asked from DWSIM while shown (Shift+X).
 var envelopes: MaintenanceEnvelopes
+## Measuring between two points of the plant (Shift+M) and the section box that cuts it (Shift+S).
+var measure: PlantMeasure
+var section: PlantSection
 var drainage_tools: DrainageTools
 ## The look and sound of building and demolishing (effects.gd).
 var effects: SiteEffects
@@ -407,6 +412,10 @@ func _ready() -> void:
 	add_child(spacing)
 	envelopes = MaintenanceEnvelopes.new(self)
 	add_child(envelopes)
+	measure = PlantMeasure.new(self)
+	add_child(measure)
+	section = PlantSection.new(self)
+	add_child(section)
 	drainage_tools = DrainageTools.new(self)
 	add_child(drainage_tools)
 	effects = SiteEffects.new(self)
@@ -1414,6 +1423,9 @@ func set_equipment_visible(on: bool) -> void:
 
 func _after_change() -> void:
 	apply_model_replacement()
+	# the new parts of the plant take the cut of the section box
+	if section != null:
+		section.reapply()
 	CompanyLogo.refresh_tanks(self)
 	# the items were built again: the hover marks a node that may be gone
 	_hover_id = ""
@@ -1916,6 +1928,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		_mouse = (event as InputEventMouseMotion).position
 		_mouse_dirty = true
+	if measure != null and measure.handle(event):
+		return
 	if cloud_tools != null and cloud_tools.handle(event):
 		return
 	if model_review != null and model_review.handle(event):
@@ -2002,6 +2016,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			rig.zoom_at(1.0 / mg.factor, mg.position, _viewport_size())
 	elif event is InputEventKey and event.pressed and not event.echo:
 		var k := (event as InputEventKey).keycode
+		if (event as InputEventKey).shift_pressed and k == KEY_M and measure != null:
+			measure.toggle()
+			return
+		if (event as InputEventKey).shift_pressed and k == KEY_S and section != null:
+			section.toggle()
+			return
 		if surroundings != null and surroundings.handle_key(k):
 			return
 		if KEY_VIEWS.has(k):
@@ -2340,6 +2360,8 @@ func dock_regions() -> Dictionary:
 		"left_bottom": [colour_mode.panel if colour_mode != null else null,
 			spacing.panel if spacing != null else null,
 			envelopes.panel if envelopes != null else null,
+			measure.panel if measure != null else null,
+			section.panel if section != null else null,
 			hazard.legend_panel if hazard != null else null,
 			hud.get_node_or_null("environment_panel")],
 	}

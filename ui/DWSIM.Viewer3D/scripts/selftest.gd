@@ -59,6 +59,8 @@ func _ready() -> void:
 		_run_spacing()
 	elif item_id == "maintenance":
 		_run_maintenance()
+	elif item_id == "measure":
+		_run_measure_section()
 	elif item_id == "reliefpanel":
 		_run_reliefpanel()
 	elif item_id == "drainage":
@@ -5126,6 +5128,116 @@ func _run_maintenance() -> void:
 			await _grab("maintenance_3_panel_200")
 	win.content_scale_factor = 1.0
 	_save_json("selftest_maintenance.json", res)
+	get_tree().quit()
+
+
+## The measuring and section box self-test ("--selftest-item=measure", with any scene of a plant): Shift+M and two
+## clicks on two items give a distance between points on their surfaces; Shift+S cuts the plant with a box round it,
+## swaps the plain materials for the cut ones, and a box round one item hides the rest; a click outside the box lands on
+## the ground; turning the box off gives the materials back; the panel rows keep their centres at 100 % and 200 %.
+func _run_measure_section() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 300:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.0)
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.0)
+	var res := {}
+	var ids := []
+	for id in main.entries.keys():
+		var d: Dictionary = main.entries[id].get("data", {})
+		if not d.has("site") and not str(id).begins_with("line#") and main.entries[id].get("node") != null:
+			ids.append(id)
+	res["items"] = ids.size()
+	var mv: PlantMeasure = main.measure
+	var shift_key := func(code: Key):
+		for pressed in [true, false]:
+			var e := InputEventKey.new()
+			e.keycode = code
+			e.physical_keycode = code
+			e.shift_pressed = true
+			e.pressed = pressed
+			Input.parse_input_event(e)
+	shift_key.call(KEY_M)
+	await _wait(0.5)
+	res["measure_active"] = mv.active
+	var cam: Camera3D = main.rig.camera
+	var centre := func(id) -> Vector3:
+		var node: Node3D = main.entries[id]["node"]
+		var box := AABB()
+		var first := true
+		for mi in node.find_children("*", "MeshInstance3D", true, false):
+			var b: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+			box = b if first else box.merge(b)
+			first = false
+		return box.get_center()
+	if ids.size() >= 2:
+		var c0: Vector3 = centre.call(ids[0])
+		var c1: Vector3 = centre.call(ids[1])
+		for c in [c0, c1]:
+			var at := cam.unproject_position(c)
+			_mouse_move(at, 0)
+			_mouse_button(at, true)
+			await get_tree().process_frame
+			_mouse_button(at, false)
+			await get_tree().process_frame
+		var r := mv.result()
+		res["points"] = mv.points.size()
+		res["distance"] = snappedf(float(r.get("distance", 0.0)), 0.01)
+		res["centres_apart"] = snappedf(c0.distance_to(c1), 0.01)
+		res["above_ground"] = mv.points.size() == 2 and (mv.points[0] as Vector3).y > 0.05 and (mv.points[1] as Vector3).y > 0.05
+		await _wait(0.5)
+		await _grab("measure_1_distance")
+	var sc: PlantSection = main.section
+	shift_key.call(KEY_S)
+	await _wait(0.8)
+	res["section_on"] = sc.on
+	res["swapped"] = sc._swapped.size()
+	res["copies"] = sc._copies.size()
+	await _grab("measure_2_section_whole")
+	if ids.size() >= 2:
+		main._set_selection([ids[0]], false)
+		sc.fit_selection()
+		await _wait(0.8)
+		res["fit_box"] = [snappedf(sc.box.size.x, 0.1), snappedf(sc.box.size.y, 0.1), snappedf(sc.box.size.z, 0.1)]
+		await _grab("measure_3_section_one")
+		# a click on the second item, outside the box, lands on the ground or on what the box shows
+		var c1b: Vector3 = centre.call(ids[1])
+		var p = mv.surface_point(cam.unproject_position(c1b))
+		res["outside_hit_in_box"] = p == null or sc.box.grow(0.02).has_point(p) or absf((p as Vector3).y) < 0.01
+	var win := get_window()
+	for scale in [1.0, 2.0]:
+		win.content_scale_factor = scale
+		await _wait(0.6)
+		var spread := 0.0
+		for row_name in ["measure_head", "section_head", "section_buttons"]:
+			var row := main.hud.find_child(row_name, true, false) as HBoxContainer
+			if row == null or not row.is_visible_in_tree():
+				continue
+			var centres := []
+			for ch in row.get_children():
+				if ch is Control and (ch as Control).visible:
+					var rr := (ch as Control).get_global_rect()
+					centres.append(rr.position.y + rr.size.y / 2.0)
+			if centres.size() > 1:
+				spread = maxf(spread, float(centres.max()) - float(centres.min()))
+		res["centre_spread_%d" % int(scale * 100)] = snappedf(spread, 0.01)
+		if scale == 2.0:
+			await _grab("measure_4_panels_200")
+	win.content_scale_factor = 1.0
+	shift_key.call(KEY_S)
+	await _wait(0.5)
+	res["section_off"] = not sc.on
+	res["restored"] = sc._swapped.is_empty()
+	var e := InputEventKey.new()
+	e.keycode = KEY_ESCAPE
+	e.pressed = true
+	Input.parse_input_event(e)
+	await _wait(0.3)
+	res["measure_ended"] = not mv.active
+	_save_json("selftest_measure.json", res)
 	get_tree().quit()
 
 

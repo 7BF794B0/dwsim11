@@ -660,7 +660,7 @@ msgstr "Bandingkan"
 msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then coloured by it (Cloud colour, Deviation). The simulation is not changed."
 msgstr "DWSIM mengukur jarak setiap titik point cloud ke referensi dan menyimpannya di samping cache point cloud; lalu point cloud diwarnai berdasarkan jarak itu (Warna point cloud, Deviasi). Simulasi tidak diubah."
 
-#: scripts/cloud_check.gd scripts/model_review.gd
+#: scripts/cloud_check.gd scripts/measure_tool.gd scripts/model_review.gd
 msgid "Clear"
 msgstr "Bersihkan"
 
@@ -1407,6 +1407,14 @@ msgstr "Pemeriksaan jarak antarperalatan"
 #: scripts/dock.gd scripts/main.gd
 msgid "Maintenance envelopes and crane pads"
 msgstr "Amplop pemeliharaan dan landasan crane"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Measure between two points of the plant"
+msgstr "Ukur antara dua titik pabrik"
+
+#: scripts/dock.gd scripts/main.gd scripts/section_box.gd
+msgid "Section box"
+msgstr "Kotak potong"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -2914,6 +2922,42 @@ msgstr "Shiba Inu"
 msgid "Cat (calico)"
 msgstr "Kucing (belang tiga)"
 
+#: scripts/measure_tool.gd
+msgid "Click on the plant where the measure starts."
+msgstr "Klik pada pabrik di tempat pengukuran dimulai."
+
+#: scripts/measure_tool.gd
+msgid "A: x %s, y %s, elevation %s m"
+msgstr "A: x %s, y %s, elevasi %s m"
+
+#: scripts/measure_tool.gd
+msgid "Click where the measure ends."
+msgstr "Klik di tempat pengukuran berakhir."
+
+#: scripts/measure_tool.gd
+msgid "B: x %s, y %s, elevation %s m"
+msgstr "B: x %s, y %s, elevasi %s m"
+
+#: scripts/measure_tool.gd
+msgid "Distance: %s m"
+msgstr "Jarak: %s m"
+
+#: scripts/measure_tool.gd
+msgid "Horizontal: %s m (x %s, y %s)"
+msgstr "Horizontal: %s m (x %s, y %s)"
+
+#: scripts/measure_tool.gd
+msgid "Vertical: %s m"
+msgstr "Vertikal: %s m"
+
+#: scripts/measure_tool.gd scripts/point_cloud.gd
+msgid "Measure"
+msgstr "Ukur"
+
+#: scripts/measure_tool.gd
+msgid "Done"
+msgstr "Selesai"
+
 #: scripts/model_review.gd
 msgid "%d equipment groups: %d chosen, %d proposed."
 msgstr "%d kelompok peralatan: %d dipilih, %d diusulkan."
@@ -3303,10 +3347,6 @@ msgid "The flowsheet stops using the point cloud picked below (Ctrl+Z brings it 
 msgstr "Diagram alir berhenti menggunakan awan titik yang dipilih di bawah (Ctrl+Z mengembalikannya). Berkasnya tetap di tempatnya."
 
 #: scripts/point_cloud.gd
-msgid "Measure"
-msgstr "Ukur"
-
-#: scripts/point_cloud.gd
 msgid "Opens the measuring on the cloud: points, distances and angles, the diameter of a pipe or of a shell from a click, a line followed through its bends, and a unit operation made from what was measured."
 msgstr "Membuka pengukuran pada awan titik: titik, jarak dan sudut, diameter pipa atau shell dari satu klik, jalur yang diikuti melalui belokannya, dan operasi unit yang dibuat dari hasil pengukuran."
 
@@ -3625,6 +3665,30 @@ msgstr "Lapangan belum memanggil."
 #: scripts/room_field.gd
 msgid "Message to the field"
 msgstr "Pesan ke lapangan"
+
+#: scripts/section_box.gd
+msgid "Select the equipment to fit the box round."
+msgstr "Pilih peralatan yang akan dikelilingi kotak."
+
+#: scripts/section_box.gd
+msgid "Turn off"
+msgstr "Matikan"
+
+#: scripts/section_box.gd
+msgid "Fit to the selection"
+msgstr "Sesuaikan dengan pilihan"
+
+#: scripts/section_box.gd
+msgid "Puts the box round the selected equipment, 2 m beyond it."
+msgstr "Menempatkan kotak di sekeliling peralatan yang dipilih, 2 m di luarnya."
+
+#: scripts/section_box.gd
+msgid "Whole plant"
+msgstr "Seluruh pabrik"
+
+#: scripts/section_box.gd
+msgid "Puts the box round the whole plant again."
+msgstr "Menempatkan kotak di sekeliling seluruh pabrik lagi."
 
 #: scripts/site_builder.gd
 msgid "Site: %s"

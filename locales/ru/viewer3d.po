@@ -660,7 +660,7 @@ msgstr "Сравнить"
 msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then coloured by it (Cloud colour, Deviation). The simulation is not changed."
 msgstr "DWSIM измеряет расстояние от каждой точки облака до эталона и сохраняет его рядом с кэшем облака; затем облако окрашивается по этому расстоянию (Цвет облака, Отклонение). Моделирование не изменяется."
 
-#: scripts/cloud_check.gd scripts/model_review.gd
+#: scripts/cloud_check.gd scripts/measure_tool.gd scripts/model_review.gd
 msgid "Clear"
 msgstr "Очистить"
 
@@ -1407,6 +1407,14 @@ msgstr "Проверка расстояний между оборудовани�
 #: scripts/dock.gd scripts/main.gd
 msgid "Maintenance envelopes and crane pads"
 msgstr "Зоны обслуживания и площадки кранов"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Measure between two points of the plant"
+msgstr "Измерить расстояние между двумя точками установки"
+
+#: scripts/dock.gd scripts/main.gd scripts/section_box.gd
+msgid "Section box"
+msgstr "Секущий параллелепипед"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -2914,6 +2922,42 @@ msgstr "Shiba Inu"
 msgid "Cat (calico)"
 msgstr "Кошка (трехцветная)"
 
+#: scripts/measure_tool.gd
+msgid "Click on the plant where the measure starts."
+msgstr "Щёлкните по установке там, где начинается измерение."
+
+#: scripts/measure_tool.gd
+msgid "A: x %s, y %s, elevation %s m"
+msgstr "A: x %s, y %s, отметка %s м"
+
+#: scripts/measure_tool.gd
+msgid "Click where the measure ends."
+msgstr "Щёлкните там, где измерение заканчивается."
+
+#: scripts/measure_tool.gd
+msgid "B: x %s, y %s, elevation %s m"
+msgstr "B: x %s, y %s, отметка %s м"
+
+#: scripts/measure_tool.gd
+msgid "Distance: %s m"
+msgstr "Расстояние: %s м"
+
+#: scripts/measure_tool.gd
+msgid "Horizontal: %s m (x %s, y %s)"
+msgstr "По горизонтали: %s м (x %s, y %s)"
+
+#: scripts/measure_tool.gd
+msgid "Vertical: %s m"
+msgstr "По вертикали: %s м"
+
+#: scripts/measure_tool.gd scripts/point_cloud.gd
+msgid "Measure"
+msgstr "Измерить"
+
+#: scripts/measure_tool.gd
+msgid "Done"
+msgstr "Готово"
+
 #: scripts/model_review.gd
 msgid "%d equipment groups: %d chosen, %d proposed."
 msgstr "Групп оборудования: %d; выбрано: %d, предложено: %d."
@@ -3303,10 +3347,6 @@ msgid "The flowsheet stops using the point cloud picked below (Ctrl+Z brings it 
 msgstr "Схема перестает использовать облако точек, выбранное ниже (Ctrl+Z возвращает его). Его файл остается на месте."
 
 #: scripts/point_cloud.gd
-msgid "Measure"
-msgstr "Измерить"
-
-#: scripts/point_cloud.gd
 msgid "Opens the measuring on the cloud: points, distances and angles, the diameter of a pipe or of a shell from a click, a line followed through its bends, and a unit operation made from what was measured."
 msgstr "Открывает измерения по облаку: точки, расстояния и углы, диаметр трубы или корпуса по щелчку, линию, прослеженную через ее отводы, и аппарат, созданный по результатам измерений."
 
@@ -3625,6 +3665,30 @@ msgstr "Поле ещё не выходило на связь."
 #: scripts/room_field.gd
 msgid "Message to the field"
 msgstr "Сообщение в поле"
+
+#: scripts/section_box.gd
+msgid "Select the equipment to fit the box round."
+msgstr "Выберите оборудование, вокруг которого нужно поставить параллелепипед."
+
+#: scripts/section_box.gd
+msgid "Turn off"
+msgstr "Выключить"
+
+#: scripts/section_box.gd
+msgid "Fit to the selection"
+msgstr "По выделению"
+
+#: scripts/section_box.gd
+msgid "Puts the box round the selected equipment, 2 m beyond it."
+msgstr "Ставит параллелепипед вокруг выбранного оборудования с запасом 2 м."
+
+#: scripts/section_box.gd
+msgid "Whole plant"
+msgstr "Вся установка"
+
+#: scripts/section_box.gd
+msgid "Puts the box round the whole plant again."
+msgstr "Снова ставит параллелепипед вокруг всей установки."
 
 #: scripts/site_builder.gd
 msgid "Site: %s"

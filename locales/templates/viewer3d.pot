@@ -659,7 +659,7 @@ msgstr ""
 msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then coloured by it (Cloud colour, Deviation). The simulation is not changed."
 msgstr ""
 
-#: scripts/cloud_check.gd scripts/model_review.gd
+#: scripts/cloud_check.gd scripts/measure_tool.gd scripts/model_review.gd
 msgid "Clear"
 msgstr ""
 
@@ -1405,6 +1405,14 @@ msgstr ""
 
 #: scripts/dock.gd scripts/main.gd
 msgid "Maintenance envelopes and crane pads"
+msgstr ""
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Measure between two points of the plant"
+msgstr ""
+
+#: scripts/dock.gd scripts/main.gd scripts/section_box.gd
+msgid "Section box"
 msgstr ""
 
 #: scripts/dock.gd
@@ -2913,6 +2921,42 @@ msgstr ""
 msgid "Cat (calico)"
 msgstr ""
 
+#: scripts/measure_tool.gd
+msgid "Click on the plant where the measure starts."
+msgstr ""
+
+#: scripts/measure_tool.gd
+msgid "A: x %s, y %s, elevation %s m"
+msgstr ""
+
+#: scripts/measure_tool.gd
+msgid "Click where the measure ends."
+msgstr ""
+
+#: scripts/measure_tool.gd
+msgid "B: x %s, y %s, elevation %s m"
+msgstr ""
+
+#: scripts/measure_tool.gd
+msgid "Distance: %s m"
+msgstr ""
+
+#: scripts/measure_tool.gd
+msgid "Horizontal: %s m (x %s, y %s)"
+msgstr ""
+
+#: scripts/measure_tool.gd
+msgid "Vertical: %s m"
+msgstr ""
+
+#: scripts/measure_tool.gd scripts/point_cloud.gd
+msgid "Measure"
+msgstr ""
+
+#: scripts/measure_tool.gd
+msgid "Done"
+msgstr ""
+
 #: scripts/model_review.gd
 msgid "%d equipment groups: %d chosen, %d proposed."
 msgstr ""
@@ -3300,10 +3344,6 @@ msgid "The flowsheet stops using the point cloud picked below (Ctrl+Z brings it 
 msgstr ""
 
 #: scripts/point_cloud.gd
-msgid "Measure"
-msgstr ""
-
-#: scripts/point_cloud.gd
 msgid "Opens the measuring on the cloud: points, distances and angles, the diameter of a pipe or of a shell from a click, a line followed through its bends, and a unit operation made from what was measured."
 msgstr ""
 
@@ -3621,6 +3661,30 @@ msgstr ""
 
 #: scripts/room_field.gd
 msgid "Message to the field"
+msgstr ""
+
+#: scripts/section_box.gd
+msgid "Select the equipment to fit the box round."
+msgstr ""
+
+#: scripts/section_box.gd
+msgid "Turn off"
+msgstr ""
+
+#: scripts/section_box.gd
+msgid "Fit to the selection"
+msgstr ""
+
+#: scripts/section_box.gd
+msgid "Puts the box round the selected equipment, 2 m beyond it."
+msgstr ""
+
+#: scripts/section_box.gd
+msgid "Whole plant"
+msgstr ""
+
+#: scripts/section_box.gd
+msgid "Puts the box round the whole plant again."
 msgstr ""
 
 #: scripts/site_builder.gd

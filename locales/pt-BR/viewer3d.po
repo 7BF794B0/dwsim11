@@ -661,7 +661,7 @@ msgstr "Comparar"
 msgid "DWSIM measures the distance of every point of the cloud to the reference and keeps it beside the cache of the cloud; the cloud is then coloured by it (Cloud colour, Deviation). The simulation is not changed."
 msgstr "O DWSIM mede a distância de cada ponto da nuvem até a referência e a guarda junto ao cache da nuvem; depois a nuvem é colorida por essa distância (Cor da nuvem, Desvio). A simulação não é alterada."
 
-#: scripts/cloud_check.gd scripts/model_review.gd
+#: scripts/cloud_check.gd scripts/measure_tool.gd scripts/model_review.gd
 msgid "Clear"
 msgstr "Limpar"
 
@@ -1408,6 +1408,14 @@ msgstr "Verificação de espaçamento entre os equipamentos"
 #: scripts/dock.gd scripts/main.gd
 msgid "Maintenance envelopes and crane pads"
 msgstr "Envelopes de manutenção e bases de guindaste"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Measure between two points of the plant"
+msgstr "Medir entre dois pontos da planta"
+
+#: scripts/dock.gd scripts/main.gd scripts/section_box.gd
+msgid "Section box"
+msgstr "Caixa de corte"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -2915,6 +2923,42 @@ msgstr "Shiba Inu"
 msgid "Cat (calico)"
 msgstr "Gato (tricolor)"
 
+#: scripts/measure_tool.gd
+msgid "Click on the plant where the measure starts."
+msgstr "Clique na planta onde a medida começa."
+
+#: scripts/measure_tool.gd
+msgid "A: x %s, y %s, elevation %s m"
+msgstr "A: x %s, y %s, elevação %s m"
+
+#: scripts/measure_tool.gd
+msgid "Click where the measure ends."
+msgstr "Clique onde a medida termina."
+
+#: scripts/measure_tool.gd
+msgid "B: x %s, y %s, elevation %s m"
+msgstr "B: x %s, y %s, elevação %s m"
+
+#: scripts/measure_tool.gd
+msgid "Distance: %s m"
+msgstr "Distância: %s m"
+
+#: scripts/measure_tool.gd
+msgid "Horizontal: %s m (x %s, y %s)"
+msgstr "Horizontal: %s m (x %s, y %s)"
+
+#: scripts/measure_tool.gd
+msgid "Vertical: %s m"
+msgstr "Vertical: %s m"
+
+#: scripts/measure_tool.gd scripts/point_cloud.gd
+msgid "Measure"
+msgstr "Medir"
+
+#: scripts/measure_tool.gd
+msgid "Done"
+msgstr "Concluir"
+
 #: scripts/model_review.gd
 msgid "%d equipment groups: %d chosen, %d proposed."
 msgstr "%d grupos de equipamentos: %d escolhidos, %d propostos."
@@ -3304,10 +3348,6 @@ msgid "The flowsheet stops using the point cloud picked below (Ctrl+Z brings it 
 msgstr "O fluxograma deixa de usar a nuvem de pontos escolhida abaixo (Ctrl+Z a traz de volta). O arquivo dela fica onde está."
 
 #: scripts/point_cloud.gd
-msgid "Measure"
-msgstr "Medir"
-
-#: scripts/point_cloud.gd
 msgid "Opens the measuring on the cloud: points, distances and angles, the diameter of a pipe or of a shell from a click, a line followed through its bends, and a unit operation made from what was measured."
 msgstr "Abre as medições na nuvem: pontos, distâncias e ângulos, o diâmetro de um tubo ou de um casco a partir de um clique, uma linha seguida pelas curvas, e uma operação unitária criada a partir do que foi medido."
 
@@ -3626,6 +3666,30 @@ msgstr "O campo ainda não chamou."
 #: scripts/room_field.gd
 msgid "Message to the field"
 msgstr "Mensagem para o campo"
+
+#: scripts/section_box.gd
+msgid "Select the equipment to fit the box round."
+msgstr "Selecione os equipamentos em volta dos quais a caixa deve ficar."
+
+#: scripts/section_box.gd
+msgid "Turn off"
+msgstr "Desligar"
+
+#: scripts/section_box.gd
+msgid "Fit to the selection"
+msgstr "Ajustar à seleção"
+
+#: scripts/section_box.gd
+msgid "Puts the box round the selected equipment, 2 m beyond it."
+msgstr "Coloca a caixa em volta dos equipamentos selecionados, 2 m além deles."
+
+#: scripts/section_box.gd
+msgid "Whole plant"
+msgstr "Planta inteira"
+
+#: scripts/section_box.gd
+msgid "Puts the box round the whole plant again."
+msgstr "Coloca a caixa em volta da planta inteira de novo."
 
 #: scripts/site_builder.gd
 msgid "Site: %s"
