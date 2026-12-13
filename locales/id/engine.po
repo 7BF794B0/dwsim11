@@ -16297,6 +16297,14 @@ msgid "Run a HAZOP, a preliminary hazard analysis, a LOPA or a management of cha
 msgstr "Lakukan HAZOP, analisis bahaya awal, LOPA, atau manajemen perubahan pada sebuah flowsheet."
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Auxiliary Systems"
+msgstr "Sistem Penunjang"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Add the relief, the drains, the effluent treatment and the utilities around a process, each in a plant system of its own."
+msgstr "Tambahkan sistem pelepas tekanan, drain, pengolahan limbah cair dan utilitas di sekitar proses, masing-masing dalam sistem pabriknya sendiri."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Integrated Production"
 msgstr "Produksi Terintegrasi"
 

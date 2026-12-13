@@ -16318,6 +16318,14 @@ msgid "Run a HAZOP, a preliminary hazard analysis, a LOPA or a management of cha
 msgstr "Führen Sie an einem Fließbild ein HAZOP, eine vorläufige Gefährdungsanalyse, eine LOPA oder ein Änderungsmanagement durch."
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Auxiliary Systems"
+msgstr "Hilfssysteme"
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Add the relief, the drains, the effluent treatment and the utilities around a process, each in a plant system of its own."
+msgstr "Fügen Sie Entlastung, Entwässerung, Abwasserbehandlung und Betriebsmittel um einen Prozess hinzu, jeweils in einem eigenen Anlagensystem."
+
+#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Integrated Production"
 msgstr "Integrierte Förderung"
 
