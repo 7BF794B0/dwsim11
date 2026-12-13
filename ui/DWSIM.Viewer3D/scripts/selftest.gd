@@ -53,6 +53,8 @@ func _ready() -> void:
 		_run_relief()
 	elif item_id == "colourby":
 		_run_colourby()
+	elif item_id == "firegas":
+		_run_firegas()
 	elif item_id == "reliefpanel":
 		_run_reliefpanel()
 	elif item_id == "drainage":
@@ -4963,6 +4965,62 @@ func _run_relief() -> void:
 	await _wait(1.5)
 	await _grab("relief_3_site")
 	_save_json("selftest_relief.json", res)
+	get_tree().quit()
+
+
+## The fire and gas self-test ("--selftest-item=firegas", with the scene and the hazard message FireGasTests writes to
+## FIREGAS_3D_OUT): the detectors drawn as point detectors with their spheres, open paths with their beams and flame
+## detectors with their cones; in edit mode a press on a detector drags it on a 0.5 m grid, and the release sends
+## "hazard.move" with its id and its new foot.
+func _run_firegas() -> void:
+	main.set_edit_mode(true)
+	OS.low_processor_usage_mode = false
+	var hz = main.hazard
+	for i in 300:
+		if not hz._detectors.is_empty():
+			break
+		await _wait(0.1)
+	var res := {}
+	res["kinds"] = {}
+	for k in hz.kinds:
+		res["kinds"][k] = int(res["kinds"].get(k, 0)) + 1
+	res["detectors"] = hz._detectors.size()
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(1.5)
+	await _grab("firegas_1_plant")
+	if not hz._detectors.is_empty():
+		var id: String = hz._detectors.keys()[0]
+		var base: Vector3 = hz._detectors[id]["base"]
+		main.rig.glide_to(base, 14.0, 0.3)
+		await _wait(1.5)
+		await _grab("firegas_2_close")
+		# the head of the detector stands on its post: aim at the middle of the post
+		var node: Node3D = hz._detectors[id]["node"]
+		var box := AABB()
+		var first := true
+		for mi in node.find_children("*", "MeshInstance3D", true, false):
+			var mat = (mi as MeshInstance3D).material_override
+			if mat is StandardMaterial3D and (mat as StandardMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				continue
+			var b: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+			box = b if first else box.merge(b)
+			first = false
+		var at: Vector2 = main.rig.camera.unproject_position(box.get_center())
+		res["picked"] = hz._detector_at(at)
+		_mouse_move(at, 0)
+		_mouse_button(at, true)
+		await get_tree().process_frame
+		res["dragging"] = hz._drag_id
+		for k in range(1, 7):
+			_mouse_move(at + Vector2(15.0 * k, 0))
+			await get_tree().process_frame
+		res["offset"] = [hz._drag_offset.x, hz._drag_offset.z]
+		await _grab("firegas_3_dragging")
+		_mouse_button(at + Vector2(90, 0), false)
+		await get_tree().process_frame
+		res["sent"] = hz.last_move
+		res["drag_ended"] = hz._drag_id == ""
+	_save_json("selftest_firegas.json", res)
 	get_tree().quit()
 
 

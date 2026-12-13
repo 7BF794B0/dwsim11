@@ -817,6 +817,16 @@ as pipes between the tie-ins and on to the knock-out drum, the drum, the seal dr
 flares, the line to the flare, the stack and the tip. Every valve relieves its governing load at once.
 The flowsheet keeps one such network: the user deletes it to build it again.
 
+## Fire and gas detectors
+
+The fire and gas mapping of the PrHA (DWSIM Premium and Premium+) draws its detectors with "detector" items of the
+hazard message (hazard.gd): a point detector on its post with the sphere of the reference cloud it sees, an open
+path as its two heads and the beam between them, and a flame detector as its head with its cone of vision, faint
+and at most 12 m long. The graded zones come as contours and their coverage as heat maps. In edit mode (F3) the user
+drags a detector on a 0.5 m grid, and the window sends "hazard.move" with its id ("fg:" for a detector, "fgp:" for a
+proposal); the PrHA moves it, works the coverage out again and sends the drawing back. `--selftest-item=firegas`,
+with the scene and the message that FireGasTests writes to FIREGAS_3D_OUT, checks the drawing and a drag.
+
 ## The drainage
 
 DrainageBasis.cs (SolidCraft) puts a manual drain valve at the bottom of each vessel, column and tank, on the

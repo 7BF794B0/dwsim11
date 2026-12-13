@@ -227,7 +227,10 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// to the end of its axis); heatmap {x0, y0, dx, dy, nx, ny, z, values, levels, colors, alpha} and
         /// section {at, dir, s0, ds, ns, z0, dz, nz, values, levels, colors, alpha} (a field in bands on the
         /// ground and on a vertical plane); polyline {points, closed, normal, color, text}; label {at, text,
-        /// color, size}. A "legend" {title, items: [{color, text}]} draws the colours in a corner.
+        /// color, size}; detector {id, type: "gas" | "toxic" | "path" | "flame", at, r (the sphere of the cloud it
+        /// sees), end (an open path), az, el, cone (degrees), range (m), color, text, movable} (a fixed detector of a
+        /// fire and gas study; when movable, the user drags it in edit mode and the window sends "hazard.move"). A
+        /// "legend" {title, items: [{color, text}]} draws the colours in a corner.
         /// </summary>
         public const string Hazard = "hazard";
 
