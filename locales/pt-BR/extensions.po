@@ -4316,7 +4316,7 @@ msgstr "As tendências começam quando a planta envia os seus valores."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "DWSIM 3D opens in virtual reality: put the headset on. The left stick walks, the right stick turns and teleports, A uses a valve, a dial or a ladder, and the menu button opens the tablet."
-msgstr "O DWSIM 3D abre em realidade virtual: coloque o headset. A alavanca esquerda anda, a direita gira e teleporta, A usa uma válvula, um mostrador ou uma escada, e o botão de menu abre o tablet."
+msgstr "O DWSIM 3D abre em realidade virtual: coloque o headset. O analógico esquerdo anda, o direito gira e teleporta, A usa uma válvula, um mostrador ou uma escada, e o botão de menu abre o tablet."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "3D model (glTF), plant only"
