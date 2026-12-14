@@ -273,7 +273,19 @@ public sealed class XYPlot : Control
 
     public override void Render(DrawingContext ctx)
     {
-        var full = new Rect(Bounds.Size);
+        // the fonts, the margins and the markers are in pixels at 100 %: the whole chart follows the scale of the interface
+        var f = UiScale.Factor;
+        if (f > 0 && Math.Abs(f - 1) > 1e-6)
+        {
+            using (ctx.PushTransform(Matrix.CreateScale(f, f)))
+                RenderAt(ctx, new Rect(0, 0, Bounds.Width / f, Bounds.Height / f));
+            return;
+        }
+        RenderAt(ctx, new Rect(Bounds.Size));
+    }
+
+    private void RenderAt(DrawingContext ctx, Rect full)
+    {
         ctx.FillRectangle(PlotBackground, full);
 
         if (Series.Count == 0 || Series.All(s => s.Count == 0))

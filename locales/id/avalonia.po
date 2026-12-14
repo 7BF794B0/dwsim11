@@ -1205,11 +1205,11 @@ msgstr "Properti bulk"
 msgid "Distillation curves"
 msgstr "Kurva distilasi"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Yes"
 msgstr "Ya"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "No"
 msgstr "Tidak"
 
@@ -1411,7 +1411,7 @@ msgstr "Pilih dua senyawa, paket properti, dan tipe selubung, lalu tekan Buat Se
 msgid "Build Envelope"
 msgstr "Buat Selubung"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
 msgid "Chart"
 msgstr "Grafik"
 
@@ -2080,7 +2080,7 @@ msgstr "TAN"
 msgid "Bulk Add Pseudocompounds"
 msgstr "Tambah Pseudokomponen Massal"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 msgid "The clipboard doesn't have any text."
 msgstr "Papan klip tidak berisi teks."
 
@@ -2187,7 +2187,7 @@ msgstr "Versi CAPE-OPEN: {0}"
 msgid "Vendor: {0}"
 msgstr "Vendor: {0}"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Cancel"
 msgstr "Batal"
 
@@ -2287,7 +2287,7 @@ msgstr "Aliran tidak ditemukan."
 msgid "Calculating, please wait..."
 msgstr "Menghitung, harap tunggu..."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml.cs
 msgid "Done."
 msgstr "Selesai."
 
@@ -2817,7 +2817,7 @@ msgstr "Orifis venturi (berkontur)"
 msgid "Add"
 msgstr "Tambah"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Remove"
 msgstr "Hapus"
 
@@ -3598,280 +3598,22 @@ msgstr "Basis data kosong dibuat."
 msgid "Database removed from the list. The file on disk was left alone."
 msgstr "Basis data dihapus dari daftar. Berkas di disk tidak diubah."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Iteration #{0}, Exception: {1}\n"
-msgstr "Iterasi #{0}, Pengecualian: {1}\n"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Iteration #{0}, Function Value = {1:E} {2}\n"
-msgstr "Iterasi #{0}, Nilai Fungsi = {1:E} {2}\n"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid ""
-"The local phase-equilibrium database is not installed.\n"
-"\n"
-"Download the pre-built database (about 94 MB compressed, about 800 MB installed) now?\n"
-"\n"
-"Destination: {0}"
-msgstr ""
-"Basis data kesetimbangan fasa lokal belum terpasang.\n"
-"\n"
-"Unduh basis data siap pakai (sekitar 94 MB terkompresi, sekitar 800 MB setelah dipasang) sekarang?\n"
-"\n"
-"Tujuan: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "{0} data point(s) loaded."
-msgstr "{0} titik data dimuat."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Evaluating..."
-msgstr "Mengevaluasi..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Running regression..."
-msgstr "Menjalankan regresi..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Error: {0}\n"
-msgstr "Kesalahan: {0}\n"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Series {0}"
-msgstr "Seri {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Case loaded from {0}."
-msgstr "Kasus dimuat dari {0}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Could not load the case: {0}"
-msgstr "Tidak dapat memuat kasus: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Case saved to {0}."
-msgstr "Kasus disimpan ke {0}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Could not save the case: {0}"
-msgstr "Tidak dapat menyimpan kasus: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "{0} data point(s) pasted."
-msgstr "{0} titik data ditempel."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "The clipboard doesn't have numeric rows."
-msgstr "Papan klip tidak berisi baris numerik."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Parameters exported to {0}."
-msgstr "Parameter diekspor ke {0}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Could not export the parameters: {0}"
-msgstr "Tidak dapat mengekspor parameter: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Download phase-equilibrium database"
-msgstr "Unduh basis data kesetimbangan fasa"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Ideal Vapor Phase"
-msgstr "Fasa Uap Ideal"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "(a regression hasn't run yet)"
-msgstr "(regresi belum dijalankan)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Run Regression"
-msgstr "Jalankan Regresi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Calculate Once"
-msgstr "Hitung Sekali"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Export BIPs..."
-msgstr "Ekspor BIP..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Transfer to Property Package"
-msgstr "Transfer ke Paket Properti"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Search KDB..."
-msgstr "Cari di KDB..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Search Local DB..."
-msgstr "Cari di BD Lokal..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Data Regression"
-msgstr "Regresi Data"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Data Regression - Transfer to Property Package"
-msgstr "Regresi Data - Transfer ke Paket Properti"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Regress the parameters, then press Transfer to send them back to the property package."
-msgstr "Lakukan regresi parameter, lalu tekan Transfer untuk mengirimkannya kembali ke paket properti."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
-msgid "Case"
-msgstr "Kasus"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Regression"
-msgstr "Regresi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "T unit:"
-msgstr "Satuan T:"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "P unit:"
-msgstr "Satuan P:"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Tolerance:"
-msgstr "Toleransi:"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Max Iterations:"
-msgstr "Iterasi Maks.:"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Parameters"
-msgstr "Parameter"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
-msgid "Add Row"
-msgstr "Tambah Baris"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Paste (TSV/CSV)"
-msgstr "Tempel (TSV/CSV)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
-msgid "Clear"
-msgstr "Bersihkan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Experimental Data"
-msgstr "Data Eksperimen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs
-msgid "Log"
-msgstr "Log"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Statistics"
-msgstr "Statistik"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Parameters (BIPs)"
-msgstr "Parameter (BIP)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Load Case..."
-msgstr "Muat Kasus..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Save Case..."
-msgstr "Simpan Kasus..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Parameter"
-msgstr "Parameter"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Lower"
-msgstr "Batas Bawah"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Initial"
-msgstr "Awal"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Upper"
-msgstr "Batas Atas"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Fixed"
-msgstr "Tetap"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Use"
-msgstr "Gunakan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
-msgid "Cancelling..."
-msgstr "Membatalkan..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Pick both compounds first."
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+msgid "Pick the two compounds first."
 msgstr "Pilih kedua senyawa terlebih dahulu."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "The database was not installed."
-msgstr "Basis data belum terpasang."
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+#, csharp-format
+msgid "The local phase equilibrium database isn't installed. Download the database now (about 94 MB, 800 MB once installed)? It goes to {0}."
+msgstr "Basis data kesetimbangan fasa lokal belum terpasang. Unduh basis data sekarang (sekitar 94 MB, 800 MB setelah terpasang)? Basis data akan disimpan di {0}."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Parameters transferred."
-msgstr "Parameter ditransfer."
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+msgid "The database wasn't installed."
+msgstr "Basis data tidak terpasang."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "One of the compounds is not in the database."
-msgstr "Salah satu senyawa tidak ada dalam basis data."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Add experimental data points first."
-msgstr "Tambahkan titik data eksperimen terlebih dahulu."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Pick a model first."
-msgstr "Pilih model terlebih dahulu."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml.cs
-msgid "Failed."
-msgstr "Gagal."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "(there aren't any results yet)"
-msgstr "(belum ada hasil)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Load Regression Case"
-msgstr "Muat Kasus Regresi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "The file does not contain a regression case."
-msgstr "Berkas tidak berisi kasus regresi."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Save Regression Case"
-msgstr "Simpan Kasus Regresi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Export Interaction Parameters"
-msgstr "Ekspor Parameter Interaksi"
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+msgid "Data Regression"
+msgstr "Regresi Data"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "The study holds the values of the wizard. Click Run to start it."
@@ -4100,6 +3842,10 @@ msgstr "Jenis head"
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "Wall material"
 msgstr "Material dinding"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
+msgid "Case"
+msgstr "Kasus"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "Adiabatic (cold blowdown)"
@@ -4647,6 +4393,10 @@ msgstr "Integrator"
 msgid "Schedules"
 msgstr "Jadwal"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Parameters"
+msgstr "Parameter"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Monitored Variables"
 msgstr "Variabel yang Dipantau"
@@ -4985,6 +4735,10 @@ msgstr "Manajer Dinamika"
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Objects"
 msgstr "Objek"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs
+msgid "Log"
+msgstr "Log"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Integrator Controls"
@@ -7460,6 +7214,10 @@ msgstr "KESALAHAN: {0}"
 msgid "Aborted."
 msgstr "Dibatalkan."
 
+#: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml.cs
+msgid "Failed."
+msgstr "Gagal."
+
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs
 msgid "This flowsheet does not support stored optimization cases."
 msgstr "Diagram alir ini tidak mendukung kasus optimasi yang tersimpan."
@@ -7606,6 +7364,10 @@ msgstr "P-x-y pada suhu tetap"
 #: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs
 msgid "From the database..."
 msgstr "Dari basis data..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
+msgid "Clear"
+msgstr "Bersihkan"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs
 msgid "Property Package Comparison"
@@ -9405,6 +9167,10 @@ msgstr "Muat yang Dipilih"
 msgid "Downloading Phase-Equilibrium Database"
 msgstr "Mengunduh Basis Data Kesetimbangan Fasa"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
+msgid "Cancelling..."
+msgstr "Membatalkan..."
+
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
 msgid "Letter"
 msgstr "Letter"
@@ -10970,6 +10736,10 @@ msgstr "Selesai"
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "All Files"
 msgstr "Semua Berkas"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+msgid "Add Row"
+msgstr "Tambah Baris"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Remove Row"
@@ -15614,6 +15384,194 @@ msgstr "Salin sebagai [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "Langkah {0} dari {1} - {2}"
+
+#, csharp-format
+#~ msgid "Iteration #{0}, Exception: {1}\n"
+#~ msgstr "Iterasi #{0}, Pengecualian: {1}\n"
+
+#, csharp-format
+#~ msgid "Iteration #{0}, Function Value = {1:E} {2}\n"
+#~ msgstr "Iterasi #{0}, Nilai Fungsi = {1:E} {2}\n"
+
+#, csharp-format
+#~ msgid ""
+#~ "The local phase-equilibrium database is not installed.\n"
+#~ "\n"
+#~ "Download the pre-built database (about 94 MB compressed, about 800 MB installed) now?\n"
+#~ "\n"
+#~ "Destination: {0}"
+#~ msgstr ""
+#~ "Basis data kesetimbangan fasa lokal belum terpasang.\n"
+#~ "\n"
+#~ "Unduh basis data siap pakai (sekitar 94 MB terkompresi, sekitar 800 MB setelah dipasang) sekarang?\n"
+#~ "\n"
+#~ "Tujuan: {0}"
+
+#, csharp-format
+#~ msgid "{0} data point(s) loaded."
+#~ msgstr "{0} titik data dimuat."
+
+#~ msgid "Evaluating..."
+#~ msgstr "Mengevaluasi..."
+
+#~ msgid "Running regression..."
+#~ msgstr "Menjalankan regresi..."
+
+#, csharp-format
+#~ msgid "Error: {0}\n"
+#~ msgstr "Kesalahan: {0}\n"
+
+#, csharp-format
+#~ msgid "Series {0}"
+#~ msgstr "Seri {0}"
+
+#, csharp-format
+#~ msgid "Case loaded from {0}."
+#~ msgstr "Kasus dimuat dari {0}."
+
+#, csharp-format
+#~ msgid "Could not load the case: {0}"
+#~ msgstr "Tidak dapat memuat kasus: {0}"
+
+#, csharp-format
+#~ msgid "Case saved to {0}."
+#~ msgstr "Kasus disimpan ke {0}."
+
+#, csharp-format
+#~ msgid "Could not save the case: {0}"
+#~ msgstr "Tidak dapat menyimpan kasus: {0}"
+
+#, csharp-format
+#~ msgid "{0} data point(s) pasted."
+#~ msgstr "{0} titik data ditempel."
+
+#~ msgid "The clipboard doesn't have numeric rows."
+#~ msgstr "Papan klip tidak berisi baris numerik."
+
+#, csharp-format
+#~ msgid "Parameters exported to {0}."
+#~ msgstr "Parameter diekspor ke {0}."
+
+#, csharp-format
+#~ msgid "Could not export the parameters: {0}"
+#~ msgstr "Tidak dapat mengekspor parameter: {0}"
+
+#~ msgid "Download phase-equilibrium database"
+#~ msgstr "Unduh basis data kesetimbangan fasa"
+
+#~ msgid "Ideal Vapor Phase"
+#~ msgstr "Fasa Uap Ideal"
+
+#~ msgid "(a regression hasn't run yet)"
+#~ msgstr "(regresi belum dijalankan)"
+
+#~ msgid "Run Regression"
+#~ msgstr "Jalankan Regresi"
+
+#~ msgid "Calculate Once"
+#~ msgstr "Hitung Sekali"
+
+#~ msgid "Export BIPs..."
+#~ msgstr "Ekspor BIP..."
+
+#~ msgid "Transfer to Property Package"
+#~ msgstr "Transfer ke Paket Properti"
+
+#~ msgid "Search KDB..."
+#~ msgstr "Cari di KDB..."
+
+#~ msgid "Search Local DB..."
+#~ msgstr "Cari di BD Lokal..."
+
+#~ msgid "Data Regression - Transfer to Property Package"
+#~ msgstr "Regresi Data - Transfer ke Paket Properti"
+
+#~ msgid "Regress the parameters, then press Transfer to send them back to the property package."
+#~ msgstr "Lakukan regresi parameter, lalu tekan Transfer untuk mengirimkannya kembali ke paket properti."
+
+#~ msgid "Regression"
+#~ msgstr "Regresi"
+
+#~ msgid "T unit:"
+#~ msgstr "Satuan T:"
+
+#~ msgid "P unit:"
+#~ msgstr "Satuan P:"
+
+#~ msgid "Tolerance:"
+#~ msgstr "Toleransi:"
+
+#~ msgid "Max Iterations:"
+#~ msgstr "Iterasi Maks.:"
+
+#~ msgid "Paste (TSV/CSV)"
+#~ msgstr "Tempel (TSV/CSV)"
+
+#~ msgid "Experimental Data"
+#~ msgstr "Data Eksperimen"
+
+#~ msgid "Statistics"
+#~ msgstr "Statistik"
+
+#~ msgid "Parameters (BIPs)"
+#~ msgstr "Parameter (BIP)"
+
+#~ msgid "Load Case..."
+#~ msgstr "Muat Kasus..."
+
+#~ msgid "Save Case..."
+#~ msgstr "Simpan Kasus..."
+
+#~ msgid "Parameter"
+#~ msgstr "Parameter"
+
+#~ msgid "Lower"
+#~ msgstr "Batas Bawah"
+
+#~ msgid "Initial"
+#~ msgstr "Awal"
+
+#~ msgid "Upper"
+#~ msgstr "Batas Atas"
+
+#~ msgid "Fixed"
+#~ msgstr "Tetap"
+
+#~ msgid "Use"
+#~ msgstr "Gunakan"
+
+#~ msgid "Pick both compounds first."
+#~ msgstr "Pilih kedua senyawa terlebih dahulu."
+
+#~ msgid "The database was not installed."
+#~ msgstr "Basis data belum terpasang."
+
+#~ msgid "Parameters transferred."
+#~ msgstr "Parameter ditransfer."
+
+#~ msgid "One of the compounds is not in the database."
+#~ msgstr "Salah satu senyawa tidak ada dalam basis data."
+
+#~ msgid "Add experimental data points first."
+#~ msgstr "Tambahkan titik data eksperimen terlebih dahulu."
+
+#~ msgid "Pick a model first."
+#~ msgstr "Pilih model terlebih dahulu."
+
+#~ msgid "(there aren't any results yet)"
+#~ msgstr "(belum ada hasil)"
+
+#~ msgid "Load Regression Case"
+#~ msgstr "Muat Kasus Regresi"
+
+#~ msgid "The file does not contain a regression case."
+#~ msgstr "Berkas tidak berisi kasus regresi."
+
+#~ msgid "Save Regression Case"
+#~ msgstr "Simpan Kasus Regresi"
+
+#~ msgid "Export Interaction Parameters"
+#~ msgstr "Ekspor Parameter Interaksi"
 
 #~ msgid "Dynamics Wizard"
 #~ msgstr "Asisten Dinamika"

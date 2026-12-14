@@ -13382,7 +13382,7 @@ msgstr "La base de datos de compuestos no tiene estos compuestos: {0}."
 msgid "New Dynamic Simulation"
 msgstr "Nueva simulación dinámica"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "Punto de partida"
 
@@ -14067,6 +14067,1191 @@ msgstr "La válvula no tiene un coeficiente de flujo para aplicar."
 msgid "The wizard couldn't add the valve."
 msgstr "El asistente no pudo agregar la válvula."
 
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Data Regression"
+msgstr "Regresión de datos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Start a new regression, or open a case that you saved or one of the examples that come with DWSIM."
+msgstr "Inicie una nueva regresión, o abra un caso que haya guardado o uno de los ejemplos que vienen con DWSIM."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "New Regression"
+msgstr "Nueva regresión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the compounds, enter or search the experimental data, and fit the parameters of a model."
+msgstr "Seleccione los componentes, ingrese o busque los datos experimentales y ajuste los parámetros de un modelo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Open a Saved Case"
+msgstr "Abrir un caso guardado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Continue a regression that you saved before."
+msgstr "Continúe una regresión que guardó antes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Open an Example"
+msgstr "Abrir un ejemplo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The examples cover VLE, LLE and SLE data with activity models and equations of state."
+msgstr "Los ejemplos abarcan datos VLE, LLE y SLE con modelos de actividad y ecuaciones de estado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Case file"
+msgstr "Archivo del caso"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Regression Case"
+msgstr "Caso de regresión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the file of the case."
+msgstr "Seleccione el archivo del caso."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Example"
+msgstr "Ejemplo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Search the examples"
+msgstr "Buscar en los ejemplos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick an example."
+msgstr "Seleccione un ejemplo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
+msgid "Model"
+msgstr "Modelo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Data"
+msgstr "Datos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Compounds"
+msgstr "Compuestos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the two compounds of the data and the kind of equilibrium that was measured. The mole fractions of the data are those of the first compound."
+msgstr "Seleccione los dos componentes de los datos y el tipo de equilibrio que se midió. Las fracciones molares de los datos son las del primer componente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Title of the regression"
+msgstr "Título de la regresión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "For example: ethanol and water at 1 atm"
+msgstr "Por ejemplo: etanol y agua a 1 atm"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The data are for {0} (1) and {1} (2)."
+msgstr "Los datos son de {0} (1) y {1} (2)."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "First compound"
+msgstr "Primer componente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Second compound"
+msgstr "Segundo componente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Name"
+msgstr "Nombre"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the compounds"
+msgstr "Buscar en los compuestos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the first compound."
+msgstr "Seleccione el primer componente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the second compound."
+msgstr "Seleccione el segundo componente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "CAS Number"
+msgstr "Número CAS"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Formula"
+msgstr "Fórmula"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Database"
+msgstr "Base de datos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Kind of equilibrium"
+msgstr "Tipo de equilibrio"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor-Liquid Equilibrium (VLE)"
+msgstr "Equilibrio líquido-vapor (VLE)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Boiling points, dew points and the composition of the vapor."
+msgstr "Puntos de burbuja, puntos de rocío y la composición del vapor."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid-Liquid Equilibrium (LLE)"
+msgstr "Equilibrio líquido-líquido (LLE)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The compositions of two liquid phases that don't mix."
+msgstr "Las composiciones de dos fases líquidas que no se mezclan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solid-Liquid Equilibrium (SLE)"
+msgstr "Equilibrio sólido-líquido (SLE)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Melting points of mixtures with a eutectic: the liquidus and solidus temperatures."
+msgstr "Puntos de fusión de mezclas con un eutéctico: las temperaturas de liquidus y de solidus."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solid Solution"
+msgstr "Solución sólida"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Melting points of mixtures whose solids mix in any proportion."
+msgstr "Puntos de fusión de mezclas cuyos sólidos se mezclan en cualquier proporción."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "What the data keep constant"
+msgstr "Lo que los datos mantienen constante"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The pressure"
+msgstr "La presión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The temperature"
+msgstr "La temperatura"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Neither (T and P measured)"
+msgstr "Ninguna de las dos (T y P medidas)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick two different compounds."
+msgstr "Seleccione dos componentes diferentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Experimental Data"
+msgstr "Datos experimentales"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Type or paste the measured points, or search the databases. Untick a point in the first column to leave it out of the regression."
+msgstr "Escriba o pegue los puntos medidos, o busque en las bases de datos. Desmarque un punto en la primera columna para excluirlo de la regresión."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature unit of the table"
+msgstr "Unidad de temperatura de la tabla"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pressure unit of the table"
+msgstr "Unidad de presión de la tabla"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fit the liquidus temperatures"
+msgstr "Ajustar las temperaturas de liquidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fit the solidus temperatures"
+msgstr "Ajustar las temperaturas de solidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Import the points from a file"
+msgstr "Importar los puntos desde un archivo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Spreadsheet or Text File"
+msgstr "Hoja de cálculo o archivo de texto"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "An XLSX workbook (first sheet), or a CSV, TSV or TXT file. A header row with T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE) and the units, as in T (K), places the columns; without it, the columns go in the order of the table."
+msgstr "Un libro XLSX (primera hoja), o un archivo CSV, TSV o TXT. Una fila de encabezado con T, P, x1, y1 (x1 y x2 para LLE; x1, T liquidus y T solidus para SLE) y las unidades, como en T (K), ubica las columnas; sin ella, las columnas siguen el orden de la tabla."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Couldn't import {0}: {1}"
+msgstr "No se pudo importar {0}: {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "An import replaces the points of the table"
+msgstr "Una importación reemplaza los puntos de la tabla"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Paste From the Clipboard"
+msgstr "Pegar desde el portapapeles"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Search the KDB..."
+msgstr "Buscar en KDB..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Search the Local Database..."
+msgstr "Buscar en la base de datos local..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use All Points"
+msgstr "Usar todos los puntos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Clear the Table"
+msgstr "Vaciar la tabla"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculate the Missing Values"
+msgstr "Calcular los valores faltantes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculates the empty T, P, x1 or y1 of each point from the values it has, with a model and the parameters of its databank."
+msgstr "Calcula los valores vacíos de T, P, x1 o y1 de cada punto a partir de los valores que tiene, con un modelo y los parámetros de su banco de datos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the model whose interaction parameters you want to fit, and check the initial values and the limits of the parameters."
+msgstr "Seleccione el modelo cuyos parámetros de interacción desea ajustar, y revise los valores iniciales y los límites de los parámetros."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Recommended for these compounds and data"
+msgstr "Recomendado para estos componentes y datos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
+msgid "Parameters"
+msgstr "Parámetros"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Parameter"
+msgstr "Parámetro"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Initial value"
+msgstr "Valor inicial"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Lower limit"
+msgstr "Límite inferior"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Upper limit"
+msgstr "Límite superior"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fixed"
+msgstr "Fijo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Estimate With UNIFAC"
+msgstr "Estimar con UNIFAC"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Estimate With Modified UNIFAC (Dortmund)"
+msgstr "Estimar con Modified UNIFAC (Dortmund)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use the Databank Values"
+msgstr "Usar los valores del banco de datos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Reset the Parameters"
+msgstr "Restablecer los parámetros"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Ideal vapor (otherwise Peng-Robinson for the vapor)"
+msgstr "Vapor ideal (de lo contrario, Peng-Robinson para el vapor)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fit temperature-dependent parameters (A + B T + C T²)"
+msgstr "Ajustar parámetros dependientes de la temperatura (A + B T + C T²)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fits the parameters at each temperature, and then a parabola in T to them. It needs at least three points at different temperatures."
+msgstr "Ajusta los parámetros a cada temperatura y luego ajusta a ellos una parábola en T. Requiere al menos tres puntos a temperaturas diferentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fill in the initial value and the limits of every parameter."
+msgstr "Complete el valor inicial y los límites de cada parámetro."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The lower limit of {0} is above its upper limit."
+msgstr "El límite inferior de {0} está por encima de su límite superior."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The initial value of {0} is outside its limits."
+msgstr "El valor inicial de {0} está fuera de sus límites."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The Wilson model can't describe two liquid phases. Pick NRTL or UNIQUAC for LLE data."
+msgstr "El modelo de Wilson no puede describir dos fases líquidas. Seleccione NRTL o UNIQUAC para datos LLE."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Regression Options"
+msgstr "Opciones de la regresión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The defaults suit most data: you can go on without changing anything."
+msgstr "Los valores predeterminados sirven para la mayoría de los datos: puede continuar sin cambiar nada."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "What the regression minimizes"
+msgstr "Lo que minimiza la regresión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature or Pressure, and Vapor Composition"
+msgstr "Temperatura o presión, y composición del vapor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The sum of the squared deviations of the calculated bubble temperature or pressure and of the vapor mole fraction. Recommended."
+msgstr "La suma de los cuadrados de las desviaciones de la temperatura o presión de burbuja calculada y de la fracción molar del vapor. Recomendado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature or Pressure Only"
+msgstr "Solo temperatura o presión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "When the data don't have the vapor composition, or it is less reliable."
+msgstr "Cuando los datos no tienen la composición del vapor, o esta es menos confiable."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor Composition Only"
+msgstr "Solo composición del vapor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "When the temperatures or the pressures are less reliable."
+msgstr "Cuando las temperaturas o las presiones son menos confiables."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Relative deviations (divide each deviation by the measured value)"
+msgstr "Desviaciones relativas (dividir cada desviación por el valor medido)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Gives the small values as much weight as the large ones."
+msgstr "Da a los valores pequeños tanto peso como a los grandes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Optimizer"
+msgstr "Optimizador"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Tolerance"
+msgstr "Tolerancia"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The tolerance must be between 1E-14 and 1."
+msgstr "La tolerancia debe estar entre 1E-14 y 1."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Maximum number of iterations"
+msgstr "Número máximo de iteraciones"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The number of iterations must be between 1 and 100000."
+msgstr "El número de iteraciones debe estar entre 1 y 100000."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run"
+msgstr "Ejecutar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the regression. You can cancel it at any time, and the best parameters found until then are kept."
+msgstr "Ejecute la regresión. Puede cancelarla en cualquier momento, y se conservan los mejores parámetros encontrados hasta entonces."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the Regression"
+msgstr "Ejecutar la regresión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculate With the Initial Values"
+msgstr "Calcular con los valores iniciales"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Log"
+msgstr "Registro"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the regression before you go on."
+msgstr "Ejecute la regresión antes de continuar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data, the model or the options changed after the last run. Run the regression again."
+msgstr "Los datos, el modelo o las opciones cambiaron después de la última ejecución. Ejecute la regresión de nuevo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The regression failed: {0}"
+msgstr "La regresión falló: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The regression didn't find any parameters. Check the data and the initial values, and run it again."
+msgstr "La regresión no encontró ningún parámetro. Revise los datos y los valores iniciales, y ejecútela de nuevo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Results"
+msgstr "Resultados"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Compare the model with the data. To improve the fit, go back to the data, the model or the options with the steps on the left, and run again."
+msgstr "Compare el modelo con los datos. Para mejorar el ajuste, vuelva a los datos, al modelo o a las opciones con los pasos de la izquierda, y ejecute de nuevo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use These Values as the Initial Values"
+msgstr "Usar estos valores como valores iniciales"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
+msgid "Chart"
+msgstr "Gráfico"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Phase diagram"
+msgstr "Diagrama de fases"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculated against measured"
+msgstr "Calculado frente a medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Deviation of each point"
+msgstr "Desviación de cada punto"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Points"
+msgstr "Puntos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use the Results"
+msgstr "Usar los resultados"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish sends the parameters to the property package editor that opened the regression."
+msgstr "Finalizar envía los parámetros al editor del paquete de propiedades que abrió la regresión."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick what Finish does with the parameters. You can also keep the case and open it again later."
+msgstr "Seleccione lo que hace Finalizar con los parámetros. También puede guardar el caso y abrirlo de nuevo más tarde."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Write the parameters into a property package of the flowsheet"
+msgstr "Escribir los parámetros en un paquete de propiedades del diagrama de flujo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
+msgid "Property package"
+msgid_plural "Property packages"
+msgstr[0] "Paquete de propiedades"
+msgstr[1] "Paquetes de propiedades"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Save the regression case"
+msgstr "Guardar el caso de regresión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Add the parameters to an interaction parameter database (XML)"
+msgstr "Agregar los parámetros a una base de datos de parámetros de interacción (XML)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A property package can load the parameters of this file in its editor. Parameters of the same pair and model in the file are replaced."
+msgstr "Un paquete de propiedades puede cargar los parámetros de este archivo en su editor. Si el archivo ya tiene parámetros del mismo par y modelo, se reemplazan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Database file"
+msgstr "Archivo de la base de datos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "XML File"
+msgstr "Archivo XML"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Export the table of points (CSV)"
+msgstr "Exportar la tabla de puntos (CSV)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "CSV file"
+msgstr "Archivo CSV"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "CSV File"
+msgstr "Archivo CSV"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the property package that takes the parameters."
+msgstr "Seleccione el paquete de propiedades que recibe los parámetros."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the database file."
+msgstr "Seleccione el archivo de la base de datos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the CSV file."
+msgstr "Seleccione el archivo CSV."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Done"
+msgstr "Listo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish did the following:"
+msgstr "Finalizar hizo lo siguiente:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Close the Data Regression without keeping the result? The parameters aren't saved anywhere yet."
+msgstr "¿Cerrar la regresión de datos sin conservar el resultado? Los parámetros todavía no están guardados en ningún lugar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Could not open the case: {0}"
+msgstr "No se pudo abrir el caso: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The case uses {0}, which this installation doesn't have in its databanks. Pick another compound."
+msgstr "El caso usa {0}, que esta instalación no tiene en sus bancos de datos. Seleccione otro componente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "VLE, T-x-y"
+msgstr "VLE, T-x-y"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "VLE, P-x-y"
+msgstr "VLE, P-x-y"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "VLE, T-P-x-y"
+msgstr "VLE, T-P-x-y"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "LLE, T-x-x"
+msgstr "LLE, T-x-x"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "LLE, P-x-x"
+msgstr "LLE, P-x-x"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "LLE, T-P-x-x"
+msgstr "LLE, T-P-x-x"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "SLE, eutectic"
+msgstr "SLE, eutéctico"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "SLE, solid solution"
+msgstr "SLE, solución sólida"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "T"
+msgstr "T"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "P"
+msgstr "P"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1, liquid 1"
+msgstr "x1, líquido 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1"
+msgstr "x1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1, liquid 2"
+msgstr "x1, líquido 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "y1"
+msgstr "y1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus T"
+msgstr "T liquidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus T"
+msgstr "T solidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature of the data"
+msgstr "Temperatura de los datos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pressure of the data"
+msgstr "Presión de los datos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Enter the temperature of the data."
+msgstr "Ingrese la temperatura de los datos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Enter the pressure of the data."
+msgstr "Ingrese la presión de los datos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use"
+msgstr "Usar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "x1 and y1 are the mole fractions of {0} in the liquid and in the vapor. Paste a block of cells from a spreadsheet with Ctrl+V."
+msgstr "x1 e y1 son las fracciones molares de {0} en el líquido y en el vapor. Pegue un bloque de celdas de una hoja de cálculo con Ctrl+V."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "the first compound"
+msgstr "el primer componente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "the clipboard"
+msgstr "el portapapeles"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The columns of {0} weren't recognized. Name them T, P, x1 and y1, or put them in the order of the table."
+msgstr "No se reconocieron las columnas de {0}. Nómbrelas T, P, x1 e y1, o colóquelas en el orden de la tabla."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} doesn't have any number in the recognized columns."
+msgstr "{0} no tiene ningún número en las columnas reconocidas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: {1} must be between 0 and 1."
+msgstr "Punto {0}: {1} debe estar entre 0 y 1."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: {1} is empty."
+msgstr "Punto {0}: {1} está vacío."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0} repeats point {1}."
+msgstr "El punto {0} repite el punto {1}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: {1} must be above zero."
+msgstr "Punto {0}: {1} debe ser mayor que cero."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The table has fewer points in use than the model has parameters, so the fit isn't unique."
+msgstr "La tabla tiene menos puntos en uso que parámetros tiene el modelo, por lo que el ajuste no es único."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: the two liquids have the same composition."
+msgstr "Punto {0}: los dos líquidos tienen la misma composición."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Add at least one point."
+msgstr "Agregue al menos un punto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The table is empty. Type the points, paste them, import a file, or search the databases."
+msgstr "La tabla está vacía. Escriba los puntos, péguelos, importe un archivo o busque en las bases de datos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Herington consistency test: D = {0} %, J = {1} %, D - J = {2} %."
+msgstr "Prueba de consistencia de Herington: D = {0} %, J = {1} %, D - J = {2} %."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Herington consistency test: D = {0} %."
+msgstr "Prueba de consistencia de Herington: D = {0} %."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data pass the test (the limit is 10 %)."
+msgstr "Los datos pasan la prueba (el límite es 10 %)."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data fail the test (the limit is 10 %): check the vapor compositions, or fit the temperatures or pressures only."
+msgstr "Los datos no pasan la prueba (el límite es 10 %): revise las composiciones del vapor, o ajuste solo las temperaturas o las presiones."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The chart shows the points once the table has them."
+msgstr "El gráfico muestra los puntos cuando la tabla los tiene."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "compound 1"
+msgstr "componente 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}"
+msgstr "Fracción molar de {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "T ({0})"
+msgstr "T ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid"
+msgstr "Líquido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor"
+msgstr "Vapor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "P ({0})"
+msgstr "P ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 1"
+msgstr "Líquido 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 2"
+msgstr "Líquido 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus"
+msgstr "Liquidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus"
+msgstr "Solidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the two compounds first."
+msgstr "Seleccione primero los dos componentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Calculating point {0} of {1}..."
+msgstr "Calculando el punto {0} de {1}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "All points already have their values, or they don't have a composition and a temperature or a pressure."
+msgstr "Todos los puntos ya tienen sus valores, o no tienen una composición y una temperatura o una presión."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The Wilson model can't describe two liquid phases."
+msgstr "El modelo de Wilson no puede describir dos fases líquidas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity model for polar and non-ideal liquids, VLE and LLE. Fits A12, A21 and the non-randomness alpha12."
+msgstr "Modelo de actividad para líquidos polares y no ideales, VLE y LLE. Ajusta A12, A21 y el parámetro de no aleatoriedad alpha12."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity model for polar and non-ideal liquids, VLE and LLE. Fits A12 and A21."
+msgstr "Modelo de actividad para líquidos polares y no ideales, VLE y LLE. Ajusta A12 y A21."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity model for miscible liquids (VLE only). Fits A12 and A21."
+msgstr "Modelo de actividad para líquidos miscibles (solo VLE). Ajusta A12 y A21."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Cubic equation of state for hydrocarbons and gases, also at high pressure. Fits kij."
+msgstr "Ecuación de estado cúbica para hidrocarburos y gases, también a alta presión. Ajusta kij."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Equation of state for light gases with hydrocarbons, for example hydrogen. Fits kij."
+msgstr "Ecuación de estado para gases ligeros con hidrocarburos, por ejemplo hidrógeno. Ajusta kij."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Peng-Robinson with a better vapor pressure of polar compounds. Fits kij and kji."
+msgstr "Peng-Robinson con una mejor presión de vapor de los componentes polares. Ajusta kij y kji."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Model: {0}."
+msgstr "Modelo: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A12 and A21 are in cal/mol. An estimate from UNIFAC is a good starting point when the databank doesn't have the pair."
+msgstr "A12 y A21 están en cal/mol. Una estimación con UNIFAC es un buen punto de partida cuando el banco de datos no tiene el par."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The databank of DWSIM has this pair: {0}."
+msgstr "El banco de datos de DWSIM tiene este par: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Estimating the parameters..."
+msgstr "Estimando los parámetros..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} and {1}, {2}, {3} model."
+msgstr "{0} y {1}, {2}, modelo {3}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The parameters are fitted at each temperature, and then a parabola in T to them."
+msgstr "Los parámetros se ajustan a cada temperatura, y luego se les ajusta una parábola en T."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data, the model or the options changed after the last run."
+msgstr "Los datos, el modelo o las opciones cambiaron después de la última ejecución."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The last run was cancelled; the best parameters found until then are kept."
+msgstr "La última ejecución se canceló; se conservan los mejores parámetros encontrados hasta entonces."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The last run failed: {0}"
+msgstr "La última ejecución falló: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The last run finished in {0} s. Click Next to see the results."
+msgstr "La última ejecución terminó en {0} s. Haga clic en Siguiente para ver los resultados."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Calculating the points with the initial values of the {0} model..."
+msgstr "Calculando los puntos con los valores iniciales del modelo {0}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Fitting the {0} model to {1} points with {2}..."
+msgstr "Ajustando el modelo {0} a {1} puntos con {2}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0} of {1}, evaluation {2}: F = {3}, {4}"
+msgstr "Punto {0} de {1}, evaluación {2}: F = {3}, {4}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Evaluation {0}: F = {1}, {2}"
+msgstr "Evaluación {0}: F = {1}, {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Evaluation {0}, best F = {1}"
+msgstr "Evaluación {0}, mejor F = {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculating the curves of the phase diagram..."
+msgstr "Calculando las curvas del diagrama de fases..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Cancelled."
+msgstr "Cancelado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
+#, csharp-format
+msgid "Error: {0}"
+msgstr "Error: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Parameters: {0}"
+msgstr "Parámetros: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Objective function: {0}"
+msgstr "Función objetivo: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Finished in {0} s."
+msgstr "Terminado en {0} s."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Evaluation"
+msgstr "Evaluación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "log10 of the objective function"
+msgstr "log10 de la función objetivo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The chart follows the objective function while the regression runs."
+msgstr "El gráfico sigue la función objetivo mientras se ejecuta la regresión."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Each evaluation"
+msgstr "Cada evaluación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Best so far"
+msgstr "Mejor hasta ahora"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature"
+msgstr "Temperatura"
+
+#. the dynamic specification of a stream that holds its pressure.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+msgid "Pressure"
+msgstr "Presión"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor mole fraction y1"
+msgstr "Fracción molar del vapor y1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid mole fraction x1"
+msgstr "Fracción molar del líquido x1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1 of liquid 1"
+msgstr "x1 del líquido 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1 of liquid 2"
+msgstr "x1 del líquido 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus temperature"
+msgstr "Temperatura de liquidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus temperature"
+msgstr "Temperatura de solidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "There aren't any parameters yet."
+msgstr "Todavía no hay parámetros."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} parameters for {1} (1) and {2} (2):"
+msgstr "Parámetros de {0} para {1} (1) y {2} (2):"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the regression first."
+msgstr "Ejecute primero la regresión."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data, the model or the options changed after this run. Run the regression again."
+msgstr "Los datos, el modelo o las opciones cambiaron después de esta ejecución. Ejecute la regresión de nuevo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "A12(T) = {0} + {1} T + {2} T², R² = {3}"
+msgstr "A12(T) = {0} + {1} T + {2} T², R² = {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "A21(T) = {0} + {1} T + {2} T², R² = {3}"
+msgstr "A21(T) = {0} + {1} T + {2} T², R² = {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "T is in K."
+msgstr "T está en K."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: average absolute deviation {1}, largest {2} (point {3})."
+msgstr "{0}: desviación absoluta media {1}, máxima {2} (punto {3})."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: average absolute deviation {1} {2} ({3} %), largest {4} {2} (point {5})."
+msgstr "{0}: desviación absoluta media {1} {2} ({3} %), máxima {4} {2} (punto {5})."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} evaluations of the objective function in {1} s."
+msgstr "{0} evaluaciones de la función objetivo en {1} s."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} ended at one of its limits ({1}). Widen the limits and run again, or check the data."
+msgstr "{0} terminó en uno de sus límites ({1}). Amplíe los límites y ejecute de nuevo, o revise los datos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The optimizer used all its iterations. Raise the maximum number of iterations, or start from the values found."
+msgstr "El optimizador usó todas sus iteraciones. Aumente el número máximo de iteraciones, o parta de los valores encontrados."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "IPOPT didn't move from the initial values, so the regression went on with Limited Memory BFGS."
+msgstr "IPOPT no se movió de los valores iniciales, por lo que la regresión continuó con Limited Memory BFGS."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The deviation of {0} is large. Another model, other initial values or the temperature-dependent fit may describe the data better."
+msgstr "La desviación de {0} es grande. Otro modelo, otros valores iniciales o el ajuste dependiente de la temperatura pueden describir mejor los datos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "There are fewer points in use than parameters to fit."
+msgstr "Hay menos puntos en uso que parámetros por ajustar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Point"
+msgstr "Punto"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} measured"
+msgstr "{0} medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} calculated"
+msgstr "{0} calculado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Deviation"
+msgstr "Desviación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Measured"
+msgstr "Medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculated"
+msgstr "Calculado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Mole fractions and temperatures or pressures share the axes: pick the deviation chart to see them apart."
+msgstr "Las fracciones molares y las temperaturas o presiones comparten los ejes: seleccione el gráfico de desviaciones para verlas por separado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculated = measured"
+msgstr "Calculado = medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Relative deviation (%)"
+msgstr "Desviación relativa (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid, measured"
+msgstr "Líquido, medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor, measured"
+msgstr "Vapor, medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid, calculated"
+msgstr "Líquido, calculado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor, calculated"
+msgstr "Vapor, calculado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}, measured"
+msgstr "Fracción molar de {0}, medida"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}, calculated"
+msgstr "Fracción molar de {0}, calculada"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 1, measured"
+msgstr "Líquido 1, medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 2, measured"
+msgstr "Líquido 2, medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 1, calculated"
+msgstr "Líquido 1, calculado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 2, calculated"
+msgstr "Líquido 2, calculado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus, measured"
+msgstr "Liquidus, medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus, measured"
+msgstr "Solidus, medido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus, calculated"
+msgstr "Liquidus, calculado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus, calculated"
+msgstr "Solidus, calculado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The parameters are in the property package {0}. Solve the flowsheet again to use them."
+msgstr "Los parámetros están en el paquete de propiedades {0}. Resuelva de nuevo el diagrama de flujo para usarlos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The case is saved in {0}."
+msgstr "El caso está guardado en {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The parameters are in the database {0}."
+msgstr "Los parámetros están en la base de datos {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The table of points is in {0}."
+msgstr "La tabla de puntos está en {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Finish couldn't complete: {0}"
+msgstr "Finalizar no pudo completarse: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish didn't keep the parameters anywhere. They are in the summary of the results above."
+msgstr "Finalizar no guardó los parámetros en ningún lugar. Están en el resumen de los resultados de arriba."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point imported from {1}, with the columns {2}."
+msgid_plural "{0} points imported from {1}, with the columns {2}."
+msgstr[0] "{0} punto importado de {1}, con las columnas {2}."
+msgstr[1] "{0} puntos importados de {1}, con las columnas {2}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point in use of {1}."
+msgid_plural "{0} points in use of {1}."
+msgstr[0] "{0} punto en uso de {1}."
+msgstr[1] "{0} puntos en uso de {1}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "... and {0} more."
+msgid_plural "... and {0} more."
+msgstr[0] "... y {0} más."
+msgstr[1] "... y {0} más."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point couldn't be calculated."
+msgid_plural "{0} points couldn't be calculated."
+msgstr[0] "No se pudo calcular {0} punto."
+msgstr[1] "No se pudieron calcular {0} puntos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point in use."
+msgid_plural "{0} points in use."
+msgstr[0] "{0} punto en uso."
+msgstr[1] "{0} puntos en uso."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The model couldn't calculate {0} point."
+msgid_plural "The model couldn't calculate {0} points."
+msgstr[0] "El modelo no pudo calcular {0} punto."
+msgstr[1] "El modelo no pudo calcular {0} puntos."
+
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Check"
 msgstr "Verificación"
@@ -14393,11 +15578,6 @@ msgstr "Expresión"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Table"
 msgstr "Tabla"
-
-#. the dynamic specification of a stream that holds its pressure.
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
-msgid "Pressure"
-msgstr "Presión"
 
 #. the dynamic specification of a stream that holds its flow.
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
@@ -14781,36 +15961,12 @@ msgid "This process doesn't have a starting flowsheet."
 msgstr "Este proceso no tiene un diagrama de flujo inicial."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Compounds"
-msgstr "Compuestos"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Tick the compounds of the simulation. Search by name, formula or CAS number, and press Enter to tick the first result."
 msgstr "Marque los compuestos de la simulación. Busque por nombre, fórmula o número CAS, y pulse Intro para marcar el primer resultado."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Name"
-msgstr "Nombre"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Search the compounds"
-msgstr "Buscar en los compuestos"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "CAS Number"
-msgstr "Número CAS"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Formula"
-msgstr "Fórmula"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Type"
 msgstr "Tipo"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Database"
-msgstr "Base de datos"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Show the Properties"
@@ -14895,10 +16051,6 @@ msgstr "Paquetes de propiedades de la simulación"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Add at least one property package."
 msgstr "Agregue al menos un paquete de propiedades."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
-msgid "Model"
-msgstr "Modelo"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Configure"
@@ -15183,10 +16335,6 @@ msgstr "Tabla de hoja de cálculo"
 #: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Floating property table"
 msgstr "Tabla flotante de propiedades"
-
-#: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
-msgid "Chart"
-msgstr "Gráfico"
 
 #: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Animation"
@@ -16069,12 +17217,6 @@ msgid_plural "{0} site objects"
 msgstr[0] "{0} objeto del sitio"
 msgstr[1] "{0} objetos del sitio"
 
-#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
-msgid "Property package"
-msgid_plural "Property packages"
-msgstr[0] "Paquete de propiedades"
-msgstr[1] "Paquetes de propiedades"
-
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 #, csharp-format
 msgid "{0} material stream"
@@ -16260,10 +17402,6 @@ msgstr "Flujo y producción"
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Plant Operation"
 msgstr "Operación de planta"
-
-#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "Data"
-msgstr "Datos"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Choose the compounds, the property package and a typical process, and start from a ready flowsheet."
@@ -19623,11 +20761,6 @@ msgstr "{0}: la fase de la corriente se ha definido/forzado como '{1}'"
 msgid "{0}: Single-compound Stream detected. Switching to PH Flash"
 msgstr "{0}: se detectó una corriente de un solo compuesto. Cambiando a flash PH"
 
-#: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
-#, csharp-format
-msgid "Error: {0}"
-msgstr "Error: {0}"
-
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb engine/DWSIM.Thermodynamics/PropertyPackages/Base/PropertyPackage.vb
 msgid "Invalid Phase ID"
 msgstr "ID de fase no válido"
@@ -21254,10 +22387,6 @@ msgstr "Balance de azufre"
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "Feed Nitrogen and Alkalinity (ADM1 Full and ADM1-S)"
 msgstr "Nitrógeno y alcalinidad de la alimentación (ADM1 Full y ADM1-S)"
-
-#: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
-msgid "Parameters"
-msgstr "Parámetros"
 
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "Results && Diagnostics"

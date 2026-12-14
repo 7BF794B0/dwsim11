@@ -1205,11 +1205,11 @@ msgstr "整體性質"
 msgid "Distillation curves"
 msgstr "蒸餾曲線"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Yes"
 msgstr "是"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "No"
 msgstr "否"
 
@@ -1411,7 +1411,7 @@ msgstr "選擇兩個組分、一個物性包和一種包絡線類型，然後點
 msgid "Build Envelope"
 msgstr "生成包絡線"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
 msgid "Chart"
 msgstr "圖表"
 
@@ -2080,7 +2080,7 @@ msgstr "TAN"
 msgid "Bulk Add Pseudocompounds"
 msgstr "批次新增虛擬組分"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 msgid "The clipboard doesn't have any text."
 msgstr "剪貼簿中沒有文本。"
 
@@ -2187,7 +2187,7 @@ msgstr "CAPE-OPEN 版本：{0}"
 msgid "Vendor: {0}"
 msgstr "供應商：{0}"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Cancel"
 msgstr "取消"
 
@@ -2287,7 +2287,7 @@ msgstr "未找到物流。"
 msgid "Calculating, please wait..."
 msgstr "正在計算，請稍候..."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml.cs
 msgid "Done."
 msgstr "完成。"
 
@@ -2817,7 +2817,7 @@ msgstr "文丘裡（流線型）孔"
 msgid "Add"
 msgstr "新增"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Remove"
 msgstr "刪除"
 
@@ -3598,280 +3598,22 @@ msgstr "已建立空資料庫。"
 msgid "Database removed from the list. The file on disk was left alone."
 msgstr "資料庫已從列表中移除。磁碟上的檔案保持不變。"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Iteration #{0}, Exception: {1}\n"
-msgstr "迭代 #{0}，異常：{1}\n"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Iteration #{0}, Function Value = {1:E} {2}\n"
-msgstr "迭代 #{0}，函數值 = {1:E} {2}\n"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid ""
-"The local phase-equilibrium database is not installed.\n"
-"\n"
-"Download the pre-built database (about 94 MB compressed, about 800 MB installed) now?\n"
-"\n"
-"Destination: {0}"
-msgstr ""
-"未安裝本地相平衡資料庫。\n"
-"\n"
-"現在下載預編譯的資料庫嗎（壓縮後約 94 MB，安裝後約 800 MB）？\n"
-"\n"
-"目標位置：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "{0} data point(s) loaded."
-msgstr "已載入 {0} 個數據點。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Evaluating..."
-msgstr "正在計算..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Running regression..."
-msgstr "正在執行迴歸..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Error: {0}\n"
-msgstr "錯誤：{0}\n"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Series {0}"
-msgstr "系列 {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Case loaded from {0}."
-msgstr "已從 {0} 載入算例。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Could not load the case: {0}"
-msgstr "無法載入算例：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Case saved to {0}."
-msgstr "算例已儲存到 {0}。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Could not save the case: {0}"
-msgstr "無法儲存算例：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "{0} data point(s) pasted."
-msgstr "已貼上 {0} 個數據點。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "The clipboard doesn't have numeric rows."
-msgstr "剪貼簿中沒有數值行。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Parameters exported to {0}."
-msgstr "參數已匯出到 {0}。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Could not export the parameters: {0}"
-msgstr "無法匯出參數：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Download phase-equilibrium database"
-msgstr "下載相平衡資料庫"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Ideal Vapor Phase"
-msgstr "理想氣相"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "(a regression hasn't run yet)"
-msgstr "（尚未執行迴歸）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Run Regression"
-msgstr "執行迴歸"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Calculate Once"
-msgstr "計算一次"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Export BIPs..."
-msgstr "匯出 BIP..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Transfer to Property Package"
-msgstr "傳遞到物性包"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Search KDB..."
-msgstr "在 KDB 中搜索..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Search Local DB..."
-msgstr "在本地資料庫中搜索..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Data Regression"
-msgstr "資料迴歸"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Data Regression - Transfer to Property Package"
-msgstr "資料迴歸 - 傳遞到物性包"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Regress the parameters, then press Transfer to send them back to the property package."
-msgstr "先對參數進行迴歸，然後點選「傳遞」將它們送回物性包。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
-msgid "Case"
-msgstr "算例"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Regression"
-msgstr "迴歸"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "T unit:"
-msgstr "T 的單位："
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "P unit:"
-msgstr "P 的單位："
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Tolerance:"
-msgstr "容差："
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Max Iterations:"
-msgstr "最大迭代次數："
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Parameters"
-msgstr "參數"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
-msgid "Add Row"
-msgstr "新增行"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Paste (TSV/CSV)"
-msgstr "貼上 (TSV/CSV)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
-msgid "Clear"
-msgstr "清除"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Experimental Data"
-msgstr "實驗資料"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs
-msgid "Log"
-msgstr "日誌"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Statistics"
-msgstr "統計"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Parameters (BIPs)"
-msgstr "參數 (BIP)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Load Case..."
-msgstr "載入案例..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Save Case..."
-msgstr "儲存案例..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Parameter"
-msgstr "參數"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Lower"
-msgstr "下限"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Initial"
-msgstr "初值"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Upper"
-msgstr "上限"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Fixed"
-msgstr "固定"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Use"
-msgstr "使用"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
-msgid "Cancelling..."
-msgstr "正在取消..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Pick both compounds first."
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+msgid "Pick the two compounds first."
 msgstr "請先選擇兩個組分。"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "The database was not installed."
-msgstr "資料庫尚未安裝。"
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+#, csharp-format
+msgid "The local phase equilibrium database isn't installed. Download the database now (about 94 MB, 800 MB once installed)? It goes to {0}."
+msgstr "本地相平衡資料庫尚未安裝。現在下載該資料庫嗎（約 94 MB，安裝後約 800 MB）？它將儲存到 {0}。"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Parameters transferred."
-msgstr "參數已傳輸。"
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+msgid "The database wasn't installed."
+msgstr "資料庫未能安裝。"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "One of the compounds is not in the database."
-msgstr "其中一個組分不在資料庫中。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Add experimental data points first."
-msgstr "請先新增實驗資料點。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Pick a model first."
-msgstr "請先選擇一個模型。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml.cs
-msgid "Failed."
-msgstr "失敗。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "(there aren't any results yet)"
-msgstr "（尚無結果）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Load Regression Case"
-msgstr "載入迴歸案例"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "The file does not contain a regression case."
-msgstr "該檔案不包含迴歸案例。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Save Regression Case"
-msgstr "儲存迴歸案例"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Export Interaction Parameters"
-msgstr "匯出交互參數"
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+msgid "Data Regression"
+msgstr "資料迴歸"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "The study holds the values of the wizard. Click Run to start it."
@@ -4100,6 +3842,10 @@ msgstr "封頭類型"
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "Wall material"
 msgstr "壁面材料"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
+msgid "Case"
+msgstr "算例"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "Adiabatic (cold blowdown)"
@@ -4647,6 +4393,10 @@ msgstr "積分器"
 msgid "Schedules"
 msgstr "時間表"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Parameters"
+msgstr "參數"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Monitored Variables"
 msgstr "監控變數"
@@ -4985,6 +4735,10 @@ msgstr "動態管理器"
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Objects"
 msgstr "物件"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs
+msgid "Log"
+msgstr "日誌"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Integrator Controls"
@@ -7460,6 +7214,10 @@ msgstr "錯誤：{0}"
 msgid "Aborted."
 msgstr "已中止。"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml.cs
+msgid "Failed."
+msgstr "失敗。"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs
 msgid "This flowsheet does not support stored optimization cases."
 msgstr "此流程圖不支援已儲存的最佳化案例。"
@@ -7606,6 +7364,10 @@ msgstr "固定溫度下的P-x-y"
 #: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs
 msgid "From the database..."
 msgstr "從資料庫..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
+msgid "Clear"
+msgstr "清除"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs
 msgid "Property Package Comparison"
@@ -9405,6 +9167,10 @@ msgstr "載入所選"
 msgid "Downloading Phase-Equilibrium Database"
 msgstr "正在下載相平衡資料庫"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
+msgid "Cancelling..."
+msgstr "正在取消..."
+
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
 msgid "Letter"
 msgstr "Letter"
@@ -10970,6 +10736,10 @@ msgstr "完成"
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "All Files"
 msgstr "所有檔案"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+msgid "Add Row"
+msgstr "新增行"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Remove Row"
@@ -15614,6 +15384,194 @@ msgstr "複製為 [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "第 {0} 步，共 {1} 步 - {2}"
+
+#, csharp-format
+#~ msgid "Iteration #{0}, Exception: {1}\n"
+#~ msgstr "迭代 #{0}，異常：{1}\n"
+
+#, csharp-format
+#~ msgid "Iteration #{0}, Function Value = {1:E} {2}\n"
+#~ msgstr "迭代 #{0}，函數值 = {1:E} {2}\n"
+
+#, csharp-format
+#~ msgid ""
+#~ "The local phase-equilibrium database is not installed.\n"
+#~ "\n"
+#~ "Download the pre-built database (about 94 MB compressed, about 800 MB installed) now?\n"
+#~ "\n"
+#~ "Destination: {0}"
+#~ msgstr ""
+#~ "未安裝本地相平衡資料庫。\n"
+#~ "\n"
+#~ "現在下載預編譯的資料庫嗎（壓縮後約 94 MB，安裝後約 800 MB）？\n"
+#~ "\n"
+#~ "目標位置：{0}"
+
+#, csharp-format
+#~ msgid "{0} data point(s) loaded."
+#~ msgstr "已載入 {0} 個數據點。"
+
+#~ msgid "Evaluating..."
+#~ msgstr "正在計算..."
+
+#~ msgid "Running regression..."
+#~ msgstr "正在執行迴歸..."
+
+#, csharp-format
+#~ msgid "Error: {0}\n"
+#~ msgstr "錯誤：{0}\n"
+
+#, csharp-format
+#~ msgid "Series {0}"
+#~ msgstr "系列 {0}"
+
+#, csharp-format
+#~ msgid "Case loaded from {0}."
+#~ msgstr "已從 {0} 載入算例。"
+
+#, csharp-format
+#~ msgid "Could not load the case: {0}"
+#~ msgstr "無法載入算例：{0}"
+
+#, csharp-format
+#~ msgid "Case saved to {0}."
+#~ msgstr "算例已儲存到 {0}。"
+
+#, csharp-format
+#~ msgid "Could not save the case: {0}"
+#~ msgstr "無法儲存算例：{0}"
+
+#, csharp-format
+#~ msgid "{0} data point(s) pasted."
+#~ msgstr "已貼上 {0} 個數據點。"
+
+#~ msgid "The clipboard doesn't have numeric rows."
+#~ msgstr "剪貼簿中沒有數值行。"
+
+#, csharp-format
+#~ msgid "Parameters exported to {0}."
+#~ msgstr "參數已匯出到 {0}。"
+
+#, csharp-format
+#~ msgid "Could not export the parameters: {0}"
+#~ msgstr "無法匯出參數：{0}"
+
+#~ msgid "Download phase-equilibrium database"
+#~ msgstr "下載相平衡資料庫"
+
+#~ msgid "Ideal Vapor Phase"
+#~ msgstr "理想氣相"
+
+#~ msgid "(a regression hasn't run yet)"
+#~ msgstr "（尚未執行迴歸）"
+
+#~ msgid "Run Regression"
+#~ msgstr "執行迴歸"
+
+#~ msgid "Calculate Once"
+#~ msgstr "計算一次"
+
+#~ msgid "Export BIPs..."
+#~ msgstr "匯出 BIP..."
+
+#~ msgid "Transfer to Property Package"
+#~ msgstr "傳遞到物性包"
+
+#~ msgid "Search KDB..."
+#~ msgstr "在 KDB 中搜索..."
+
+#~ msgid "Search Local DB..."
+#~ msgstr "在本地資料庫中搜索..."
+
+#~ msgid "Data Regression - Transfer to Property Package"
+#~ msgstr "資料迴歸 - 傳遞到物性包"
+
+#~ msgid "Regress the parameters, then press Transfer to send them back to the property package."
+#~ msgstr "先對參數進行迴歸，然後點選「傳遞」將它們送回物性包。"
+
+#~ msgid "Regression"
+#~ msgstr "迴歸"
+
+#~ msgid "T unit:"
+#~ msgstr "T 的單位："
+
+#~ msgid "P unit:"
+#~ msgstr "P 的單位："
+
+#~ msgid "Tolerance:"
+#~ msgstr "容差："
+
+#~ msgid "Max Iterations:"
+#~ msgstr "最大迭代次數："
+
+#~ msgid "Paste (TSV/CSV)"
+#~ msgstr "貼上 (TSV/CSV)"
+
+#~ msgid "Experimental Data"
+#~ msgstr "實驗資料"
+
+#~ msgid "Statistics"
+#~ msgstr "統計"
+
+#~ msgid "Parameters (BIPs)"
+#~ msgstr "參數 (BIP)"
+
+#~ msgid "Load Case..."
+#~ msgstr "載入案例..."
+
+#~ msgid "Save Case..."
+#~ msgstr "儲存案例..."
+
+#~ msgid "Parameter"
+#~ msgstr "參數"
+
+#~ msgid "Lower"
+#~ msgstr "下限"
+
+#~ msgid "Initial"
+#~ msgstr "初值"
+
+#~ msgid "Upper"
+#~ msgstr "上限"
+
+#~ msgid "Fixed"
+#~ msgstr "固定"
+
+#~ msgid "Use"
+#~ msgstr "使用"
+
+#~ msgid "Pick both compounds first."
+#~ msgstr "請先選擇兩個組分。"
+
+#~ msgid "The database was not installed."
+#~ msgstr "資料庫尚未安裝。"
+
+#~ msgid "Parameters transferred."
+#~ msgstr "參數已傳輸。"
+
+#~ msgid "One of the compounds is not in the database."
+#~ msgstr "其中一個組分不在資料庫中。"
+
+#~ msgid "Add experimental data points first."
+#~ msgstr "請先新增實驗資料點。"
+
+#~ msgid "Pick a model first."
+#~ msgstr "請先選擇一個模型。"
+
+#~ msgid "(there aren't any results yet)"
+#~ msgstr "（尚無結果）"
+
+#~ msgid "Load Regression Case"
+#~ msgstr "載入迴歸案例"
+
+#~ msgid "The file does not contain a regression case."
+#~ msgstr "該檔案不包含迴歸案例。"
+
+#~ msgid "Save Regression Case"
+#~ msgstr "儲存迴歸案例"
+
+#~ msgid "Export Interaction Parameters"
+#~ msgstr "匯出交互參數"
 
 #~ msgid "Dynamics Wizard"
 #~ msgstr "動態嚮導"

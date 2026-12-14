@@ -221,6 +221,10 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Reporting
             Dim tsExp = SafeAt(c.ts, i)
             Dim tlCalc = SystemsOfUnits.Converter.ConvertFromSI(c.tunit, SafeAt(c.calctl, j))
             Dim tsCalc = SystemsOfUnits.Converter.ConvertFromSI(c.tunit, SafeAt(c.calcts, j))
+            r.TLExp = tlExp
+            r.TSExp = tsExp
+            r.TLCalc = tlCalc
+            r.TSCalc = tsCalc
             r.TLErrPct = SafeRatio(tlCalc - tlExp, tlExp) * 100.0
             r.TSErrPct = SafeRatio(tsCalc - tsExp, tsExp) * 100.0
 

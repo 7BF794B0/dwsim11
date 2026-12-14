@@ -13382,7 +13382,7 @@ msgstr "組分資料庫中沒有以下組分：{0}。"
 msgid "New Dynamic Simulation"
 msgstr "新建動態模擬"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "起點"
 
@@ -14065,6 +14065,1184 @@ msgstr "該閥門沒有可套用的流量係數。"
 msgid "The wizard couldn't add the valve."
 msgstr "嚮導無法新增閥門。"
 
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Data Regression"
+msgstr "資料迴歸"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Start a new regression, or open a case that you saved or one of the examples that come with DWSIM."
+msgstr "開始新的迴歸，或者開啟您儲存的案例或 DWSIM 自帶的示例之一。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "New Regression"
+msgstr "新建迴歸"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the compounds, enter or search the experimental data, and fit the parameters of a model."
+msgstr "選擇組分，輸入或搜尋實驗資料，然後擬合模型的參數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Open a Saved Case"
+msgstr "開啟已儲存的案例"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Continue a regression that you saved before."
+msgstr "繼續之前儲存的迴歸。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Open an Example"
+msgstr "開啟示例"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The examples cover VLE, LLE and SLE data with activity models and equations of state."
+msgstr "這些示例涵蓋使用活度模型和狀態方程的 VLE、LLE 和 SLE 資料。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Case file"
+msgstr "案例檔案"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Regression Case"
+msgstr "迴歸案例"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the file of the case."
+msgstr "請選擇案例檔案。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Example"
+msgstr "示例"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Search the examples"
+msgstr "搜尋示例"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick an example."
+msgstr "請選擇一個示例。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
+msgid "Model"
+msgstr "模型"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Data"
+msgstr "資料"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Compounds"
+msgstr "組分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the two compounds of the data and the kind of equilibrium that was measured. The mole fractions of the data are those of the first compound."
+msgstr "請選擇資料中的兩個組分以及所測量的平衡類型。資料中的摩爾分數為第一個組分的摩爾分數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Title of the regression"
+msgstr "迴歸標題"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "For example: ethanol and water at 1 atm"
+msgstr "例如：1 atm 下的乙醇和水"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The data are for {0} (1) and {1} (2)."
+msgstr "資料對應 {0} (1) 和 {1} (2)。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "First compound"
+msgstr "第一個組分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Second compound"
+msgstr "第二個組分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Name"
+msgstr "名稱"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the compounds"
+msgstr "搜尋組分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the first compound."
+msgstr "請選擇第一個組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the second compound."
+msgstr "請選擇第二個組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "CAS Number"
+msgstr "CAS 號"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Formula"
+msgstr "分子式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Database"
+msgstr "資料庫"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Kind of equilibrium"
+msgstr "平衡類型"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor-Liquid Equilibrium (VLE)"
+msgstr "汽液平衡 (VLE)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Boiling points, dew points and the composition of the vapor."
+msgstr "泡點、露點以及氣相組成。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid-Liquid Equilibrium (LLE)"
+msgstr "液液平衡 (LLE)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The compositions of two liquid phases that don't mix."
+msgstr "兩個互不相溶液相的組成。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solid-Liquid Equilibrium (SLE)"
+msgstr "固液平衡 (SLE)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Melting points of mixtures with a eutectic: the liquidus and solidus temperatures."
+msgstr "具有低共熔點的混合物的熔點：液相線溫度和固相線溫度。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solid Solution"
+msgstr "固溶體"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Melting points of mixtures whose solids mix in any proportion."
+msgstr "固體可按任意比例互溶的混合物的熔點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "What the data keep constant"
+msgstr "資料中保持恆定的量"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The pressure"
+msgstr "壓力"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The temperature"
+msgstr "溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Neither (T and P measured)"
+msgstr "兩者都不恆定（測量了 T 和 P）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick two different compounds."
+msgstr "請選擇兩個不同的組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Experimental Data"
+msgstr "實驗資料"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Type or paste the measured points, or search the databases. Untick a point in the first column to leave it out of the regression."
+msgstr "輸入或貼上測量點，或者搜尋資料庫。如果要將某個點排除在迴歸之外，請取消勾選第一列中的該點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature unit of the table"
+msgstr "表格的溫度單位"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pressure unit of the table"
+msgstr "表格的壓力單位"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fit the liquidus temperatures"
+msgstr "擬合液相線溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fit the solidus temperatures"
+msgstr "擬合固相線溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Import the points from a file"
+msgstr "從檔案匯入資料點"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Spreadsheet or Text File"
+msgstr "電子表格或文本檔案"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "An XLSX workbook (first sheet), or a CSV, TSV or TXT file. A header row with T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE) and the units, as in T (K), places the columns; without it, the columns go in the order of the table."
+msgstr "XLSX 工作簿（第一個工作表），或者 CSV、TSV 或 TXT 檔案。如果有包含 T、P、x1、y1（LLE 為 x1 和 x2，SLE 為 x1、Liquidus T 和 Solidus T）及單位（如 T (K)）的標題行，程式將按標題行確定各列；如果沒有標題行，各列將按表格的順序排列。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Couldn't import {0}: {1}"
+msgstr "無法匯入 {0}：{1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "An import replaces the points of the table"
+msgstr "匯入會替換表格中的資料點"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Paste From the Clipboard"
+msgstr "從剪貼簿貼上"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Search the KDB..."
+msgstr "搜尋 KDB..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Search the Local Database..."
+msgstr "搜尋本地資料庫..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use All Points"
+msgstr "使用所有資料點"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Clear the Table"
+msgstr "清空表格"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculate the Missing Values"
+msgstr "計算缺失值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculates the empty T, P, x1 or y1 of each point from the values it has, with a model and the parameters of its databank."
+msgstr "使用模型及其資料庫中的參數，根據每個點已有的值計算該點為空的 T、P、x1 或 y1。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the model whose interaction parameters you want to fit, and check the initial values and the limits of the parameters."
+msgstr "請選擇要擬合其交互參數的模型，並檢查參數的初始值和上下限。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Recommended for these compounds and data"
+msgstr "推薦用於這些組分和資料"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
+msgid "Parameters"
+msgstr "參數"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Parameter"
+msgstr "參數"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Initial value"
+msgstr "初始值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Lower limit"
+msgstr "下限"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Upper limit"
+msgstr "上限"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fixed"
+msgstr "固定"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Estimate With UNIFAC"
+msgstr "用 UNIFAC 估算"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Estimate With Modified UNIFAC (Dortmund)"
+msgstr "用 Modified UNIFAC (Dortmund) 估算"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use the Databank Values"
+msgstr "使用資料庫中的值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Reset the Parameters"
+msgstr "重置參數"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Ideal vapor (otherwise Peng-Robinson for the vapor)"
+msgstr "理想氣相（否則氣相採用 Peng-Robinson）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fit temperature-dependent parameters (A + B T + C T²)"
+msgstr "擬合隨溫度變化的參數 (A + B T + C T²)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fits the parameters at each temperature, and then a parabola in T to them. It needs at least three points at different temperatures."
+msgstr "先在每個溫度下擬合參數，然後用 T 的拋物線擬合這些參數。此功能至少需要三個不同溫度下的資料點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fill in the initial value and the limits of every parameter."
+msgstr "請填寫每個參數的初始值和上下限。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The lower limit of {0} is above its upper limit."
+msgstr "{0} 的下限高於其上限。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The initial value of {0} is outside its limits."
+msgstr "{0} 的初始值超出了其上下限。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The Wilson model can't describe two liquid phases. Pick NRTL or UNIQUAC for LLE data."
+msgstr "Wilson 模型無法描述兩個液相。對於 LLE 資料，請選擇 NRTL 或 UNIQUAC。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Regression Options"
+msgstr "迴歸選項"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The defaults suit most data: you can go on without changing anything."
+msgstr "預設設定適用於大多數資料：您可以不做任何更改直接繼續。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "What the regression minimizes"
+msgstr "迴歸最小化的目標"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature or Pressure, and Vapor Composition"
+msgstr "溫度或壓力，以及氣相組成"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The sum of the squared deviations of the calculated bubble temperature or pressure and of the vapor mole fraction. Recommended."
+msgstr "計算的泡點溫度或壓力與氣相摩爾分數的偏差平方和。推薦。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature or Pressure Only"
+msgstr "僅溫度或壓力"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "When the data don't have the vapor composition, or it is less reliable."
+msgstr "適用於資料中沒有氣相組成或氣相組成不太可靠的情況。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor Composition Only"
+msgstr "僅氣相組成"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "When the temperatures or the pressures are less reliable."
+msgstr "適用於溫度或壓力不太可靠的情況。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Relative deviations (divide each deviation by the measured value)"
+msgstr "相對偏差（每個偏差除以測量值）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Gives the small values as much weight as the large ones."
+msgstr "使小數值與大數值具有同等權重。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Optimizer"
+msgstr "最佳化器"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Tolerance"
+msgstr "容差"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The tolerance must be between 1E-14 and 1."
+msgstr "容差必須介於 1E-14 和 1 之間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Maximum number of iterations"
+msgstr "最大迭代次數"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The number of iterations must be between 1 and 100000."
+msgstr "迭代次數必須介於 1 和 100000 之間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run"
+msgstr "執行"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the regression. You can cancel it at any time, and the best parameters found until then are kept."
+msgstr "執行迴歸。您可以隨時取消迴歸，此時程式會保留到那時為止找到的最佳參數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the Regression"
+msgstr "執行迴歸"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculate With the Initial Values"
+msgstr "用初始值計算"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Log"
+msgstr "日誌"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the regression before you go on."
+msgstr "請先執行迴歸，然後再繼續。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data, the model or the options changed after the last run. Run the regression again."
+msgstr "資料、模型或選項在上次執行後已更改。請重新執行迴歸。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The regression failed: {0}"
+msgstr "迴歸失敗：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The regression didn't find any parameters. Check the data and the initial values, and run it again."
+msgstr "迴歸沒有找到任何參數。請檢查資料和初始值，然後重新執行。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Results"
+msgstr "結果"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Compare the model with the data. To improve the fit, go back to the data, the model or the options with the steps on the left, and run again."
+msgstr "將模型與資料進行比較。如果要改進擬合，請通過左側的步驟返回資料、模型或選項，然後重新執行。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use These Values as the Initial Values"
+msgstr "將這些值用作初始值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
+msgid "Chart"
+msgstr "圖表"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Phase diagram"
+msgstr "相圖"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculated against measured"
+msgstr "計算值對比測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Deviation of each point"
+msgstr "各點的偏差"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Points"
+msgstr "資料點"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use the Results"
+msgstr "使用結果"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish sends the parameters to the property package editor that opened the regression."
+msgstr "單擊「完成」後，參數將傳送到開啟此迴歸的物性包編輯器。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick what Finish does with the parameters. You can also keep the case and open it again later."
+msgstr "請選擇單擊「完成」後如何處理這些參數。您也可以儲存案例，以後再次開啟。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Write the parameters into a property package of the flowsheet"
+msgstr "將參數寫入流程圖的物性包"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
+msgid "Property package"
+msgid_plural "Property packages"
+msgstr[0] "物性包"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Save the regression case"
+msgstr "儲存迴歸案例"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Add the parameters to an interaction parameter database (XML)"
+msgstr "將參數新增到交互參數資料庫 (XML)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A property package can load the parameters of this file in its editor. Parameters of the same pair and model in the file are replaced."
+msgstr "物性包可以在其編輯器中載入此檔案中的參數。檔案中同一組分對和同一模型的參數將被替換。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Database file"
+msgstr "資料庫檔案"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "XML File"
+msgstr "XML 檔案"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Export the table of points (CSV)"
+msgstr "匯出資料點表格 (CSV)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "CSV file"
+msgstr "CSV 檔案"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "CSV File"
+msgstr "CSV 檔案"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the property package that takes the parameters."
+msgstr "請選擇接收參數的物性包。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the database file."
+msgstr "請選擇資料庫檔案。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the CSV file."
+msgstr "請選擇 CSV 檔案。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Done"
+msgstr "完成"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish did the following:"
+msgstr "「完成」執行了以下操作："
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Close the Data Regression without keeping the result? The parameters aren't saved anywhere yet."
+msgstr "關閉資料迴歸而不保留結果嗎？參數尚未儲存到任何位置。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Could not open the case: {0}"
+msgstr "無法開啟案例：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The case uses {0}, which this installation doesn't have in its databanks. Pick another compound."
+msgstr "該案例使用了 {0}，但本安裝的資料庫中沒有該組分。請選擇其他組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "VLE, T-x-y"
+msgstr "VLE，T-x-y"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "VLE, P-x-y"
+msgstr "VLE，P-x-y"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "VLE, T-P-x-y"
+msgstr "VLE，T-P-x-y"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "LLE, T-x-x"
+msgstr "LLE，T-x-x"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "LLE, P-x-x"
+msgstr "LLE，P-x-x"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "LLE, T-P-x-x"
+msgstr "LLE，T-P-x-x"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "SLE, eutectic"
+msgstr "SLE，低共熔"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "SLE, solid solution"
+msgstr "SLE，固溶體"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "T"
+msgstr "T"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "P"
+msgstr "P"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1, liquid 1"
+msgstr "x1，液相 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1"
+msgstr "x1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1, liquid 2"
+msgstr "x1，液相 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "y1"
+msgstr "y1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus T"
+msgstr "液相線 T"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus T"
+msgstr "固相線 T"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature of the data"
+msgstr "資料的溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pressure of the data"
+msgstr "資料的壓力"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Enter the temperature of the data."
+msgstr "請輸入資料的溫度。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Enter the pressure of the data."
+msgstr "請輸入資料的壓力。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use"
+msgstr "使用"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "x1 and y1 are the mole fractions of {0} in the liquid and in the vapor. Paste a block of cells from a spreadsheet with Ctrl+V."
+msgstr "x1 和 y1 是 {0} 在液相和氣相中的摩爾分數。可以用 Ctrl+V 從電子表格貼上一塊單元格。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "the first compound"
+msgstr "第一個組分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "the clipboard"
+msgstr "剪貼簿"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The columns of {0} weren't recognized. Name them T, P, x1 and y1, or put them in the order of the table."
+msgstr "無法識別 {0} 的列。請將它們命名為 T、P、x1 和 y1，或者按表格的順序排列。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} doesn't have any number in the recognized columns."
+msgstr "{0} 中已識別的列裡沒有任何數字。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: {1} must be between 0 and 1."
+msgstr "資料點 {0}：{1} 必須介於 0 和 1 之間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: {1} is empty."
+msgstr "資料點 {0}：{1} 為空。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0} repeats point {1}."
+msgstr "資料點 {0} 與資料點 {1} 重複。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: {1} must be above zero."
+msgstr "資料點 {0}：{1} 必須大於零。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The table has fewer points in use than the model has parameters, so the fit isn't unique."
+msgstr "表格中使用的資料點少於模型的參數個數，因此擬合結果不唯一。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: the two liquids have the same composition."
+msgstr "資料點 {0}：兩個液相的組成相同。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Add at least one point."
+msgstr "請至少新增一個數據點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The table is empty. Type the points, paste them, import a file, or search the databases."
+msgstr "表格為空。請輸入或貼上資料點、匯入檔案，或者搜尋資料庫。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Herington consistency test: D = {0} %, J = {1} %, D - J = {2} %."
+msgstr "Herington 一致性檢驗：D = {0} %，J = {1} %，D - J = {2} %。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Herington consistency test: D = {0} %."
+msgstr "Herington 一致性檢驗：D = {0} %。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data pass the test (the limit is 10 %)."
+msgstr "資料通過了檢驗（限值為 10 %）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data fail the test (the limit is 10 %): check the vapor compositions, or fit the temperatures or pressures only."
+msgstr "資料未通過檢驗（限值為 10 %）：請檢查氣相組成，或者僅擬合溫度或壓力。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The chart shows the points once the table has them."
+msgstr "表格中有資料點後，圖表將顯示這些點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "compound 1"
+msgstr "組分 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}"
+msgstr "{0} 的摩爾分數"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "T ({0})"
+msgstr "T ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid"
+msgstr "液相"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor"
+msgstr "氣相"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "P ({0})"
+msgstr "P ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 1"
+msgstr "液相 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 2"
+msgstr "液相 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus"
+msgstr "液相線"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus"
+msgstr "固相線"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the two compounds first."
+msgstr "請先選擇兩個組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Calculating point {0} of {1}..."
+msgstr "正在計算第 {0} 個數據點（共 {1} 個）..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "All points already have their values, or they don't have a composition and a temperature or a pressure."
+msgstr "所有資料點都已有其值，或者缺少組成以及溫度或壓力。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The Wilson model can't describe two liquid phases."
+msgstr "Wilson 模型無法描述兩個液相。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity model for polar and non-ideal liquids, VLE and LLE. Fits A12, A21 and the non-randomness alpha12."
+msgstr "適用於極性和非理想液體的活度模型，可用於 VLE 和 LLE。擬合 A12、A21 和非隨機參數 alpha12。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity model for polar and non-ideal liquids, VLE and LLE. Fits A12 and A21."
+msgstr "適用於極性和非理想液體的活度模型，可用於 VLE 和 LLE。擬合 A12 和 A21。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity model for miscible liquids (VLE only). Fits A12 and A21."
+msgstr "適用於互溶液體的活度模型（僅限 VLE）。擬合 A12 和 A21。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Cubic equation of state for hydrocarbons and gases, also at high pressure. Fits kij."
+msgstr "適用於烴類和氣體的立方狀態方程，也適用於高壓。擬合 kij。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Equation of state for light gases with hydrocarbons, for example hydrogen. Fits kij."
+msgstr "適用於輕質氣體（例如氫氣）與烴類體系的狀態方程。擬合 kij。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Peng-Robinson with a better vapor pressure of polar compounds. Fits kij and kji."
+msgstr "改進了極性化合物蒸氣壓計算的 Peng-Robinson。擬合 kij 和 kji。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Model: {0}."
+msgstr "模型：{0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A12 and A21 are in cal/mol. An estimate from UNIFAC is a good starting point when the databank doesn't have the pair."
+msgstr "A12 和 A21 的單位為 cal/mol。如果資料庫中沒有該組分對，可以用 UNIFAC 估算值作為良好的初值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The databank of DWSIM has this pair: {0}."
+msgstr "DWSIM 的資料庫中有該組分對：{0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Estimating the parameters..."
+msgstr "正在估算參數..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} and {1}, {2}, {3} model."
+msgstr "{0} 和 {1}，{2}，{3} 模型。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The parameters are fitted at each temperature, and then a parabola in T to them."
+msgstr "先在每個溫度下擬合參數，然後用 T 的拋物線擬合這些參數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data, the model or the options changed after the last run."
+msgstr "資料、模型或選項在上次執行後已更改。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The last run was cancelled; the best parameters found until then are kept."
+msgstr "上次執行已取消；程式保留了到那時為止找到的最佳參數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The last run failed: {0}"
+msgstr "上次執行失敗：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The last run finished in {0} s. Click Next to see the results."
+msgstr "上次執行在 {0} s 內完成。單擊「下一步」檢視結果。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Calculating the points with the initial values of the {0} model..."
+msgstr "正在用 {0} 模型的初始值計算資料點..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Fitting the {0} model to {1} points with {2}..."
+msgstr "正在用 {2} 將 {0} 模型擬合到 {1} 個數據點..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0} of {1}, evaluation {2}: F = {3}, {4}"
+msgstr "第 {0} 個數據點（共 {1} 個），第 {2} 次評估：F = {3}，{4}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Evaluation {0}: F = {1}, {2}"
+msgstr "第 {0} 次評估：F = {1}，{2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Evaluation {0}, best F = {1}"
+msgstr "第 {0} 次評估，最佳 F = {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculating the curves of the phase diagram..."
+msgstr "正在計算相圖曲線..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Cancelled."
+msgstr "已取消。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
+#, csharp-format
+msgid "Error: {0}"
+msgstr "錯誤：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Parameters: {0}"
+msgstr "參數：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Objective function: {0}"
+msgstr "目標函數：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Finished in {0} s."
+msgstr "在 {0} s 內完成。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Evaluation"
+msgstr "評估次數"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "log10 of the objective function"
+msgstr "目標函數的 log10"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The chart follows the objective function while the regression runs."
+msgstr "迴歸執行期間，圖表會跟蹤目標函數的變化。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Each evaluation"
+msgstr "每次評估"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Best so far"
+msgstr "當前最佳"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature"
+msgstr "溫度"
+
+#. the dynamic specification of a stream that holds its pressure.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+msgid "Pressure"
+msgstr "壓力"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor mole fraction y1"
+msgstr "氣相摩爾分數 y1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid mole fraction x1"
+msgstr "液相摩爾分數 x1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1 of liquid 1"
+msgstr "液相 1 的 x1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1 of liquid 2"
+msgstr "液相 2 的 x1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus temperature"
+msgstr "液相線溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus temperature"
+msgstr "固相線溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "There aren't any parameters yet."
+msgstr "目前還沒有任何參數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} parameters for {1} (1) and {2} (2):"
+msgstr "{1} (1) 和 {2} (2) 的 {0} 參數："
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the regression first."
+msgstr "請先執行迴歸。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data, the model or the options changed after this run. Run the regression again."
+msgstr "資料、模型或選項在此次執行後已更改。請重新執行迴歸。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "A12(T) = {0} + {1} T + {2} T², R² = {3}"
+msgstr "A12(T) = {0} + {1} T + {2} T²，R² = {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "A21(T) = {0} + {1} T + {2} T², R² = {3}"
+msgstr "A21(T) = {0} + {1} T + {2} T²，R² = {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "T is in K."
+msgstr "T 的單位為 K。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: average absolute deviation {1}, largest {2} (point {3})."
+msgstr "{0}：平均絕對偏差 {1}，最大偏差 {2}（資料點 {3}）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: average absolute deviation {1} {2} ({3} %), largest {4} {2} (point {5})."
+msgstr "{0}：平均絕對偏差 {1} {2}（{3} %），最大偏差 {4} {2}（資料點 {5}）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} evaluations of the objective function in {1} s."
+msgstr "在 {1} s 內對目標函數進行了 {0} 次評估。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} ended at one of its limits ({1}). Widen the limits and run again, or check the data."
+msgstr "{0} 停在其某個限值處（{1}）。請放寬上下限後重新執行，或者檢查資料。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The optimizer used all its iterations. Raise the maximum number of iterations, or start from the values found."
+msgstr "最佳化器已用完所有迭代次數。請提高最大迭代次數，或者從已找到的值開始。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "IPOPT didn't move from the initial values, so the regression went on with Limited Memory BFGS."
+msgstr "IPOPT 沒有離開初始值，因此迴歸改用 Limited Memory BFGS 繼續進行。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The deviation of {0} is large. Another model, other initial values or the temperature-dependent fit may describe the data better."
+msgstr "{0} 的偏差較大。換用其他模型、其他初始值或隨溫度變化的擬合，可能會更好地描述資料。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "There are fewer points in use than parameters to fit."
+msgstr "使用中的資料點少於待擬合的參數個數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Point"
+msgstr "資料點"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} measured"
+msgstr "{0} 測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} calculated"
+msgstr "{0} 計算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Deviation"
+msgstr "偏差"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Measured"
+msgstr "測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculated"
+msgstr "計算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Mole fractions and temperatures or pressures share the axes: pick the deviation chart to see them apart."
+msgstr "摩爾分數與溫度或壓力共用座標軸：如果要分開檢視，請選擇偏差圖。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculated = measured"
+msgstr "計算值 = 測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Relative deviation (%)"
+msgstr "相對偏差 (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid, measured"
+msgstr "液相，測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor, measured"
+msgstr "氣相，測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid, calculated"
+msgstr "液相，計算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor, calculated"
+msgstr "氣相，計算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}, measured"
+msgstr "{0} 的摩爾分數，測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}, calculated"
+msgstr "{0} 的摩爾分數，計算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 1, measured"
+msgstr "液相 1，測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 2, measured"
+msgstr "液相 2，測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 1, calculated"
+msgstr "液相 1，計算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 2, calculated"
+msgstr "液相 2，計算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus, measured"
+msgstr "液相線，測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus, measured"
+msgstr "固相線，測量值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus, calculated"
+msgstr "液相線，計算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus, calculated"
+msgstr "固相線，計算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The parameters are in the property package {0}. Solve the flowsheet again to use them."
+msgstr "參數已寫入物性包 {0}。請重新求解流程圖以使用這些參數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The case is saved in {0}."
+msgstr "案例已儲存到 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The parameters are in the database {0}."
+msgstr "參數已寫入資料庫 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The table of points is in {0}."
+msgstr "資料點表格已儲存到 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Finish couldn't complete: {0}"
+msgstr "「完成」未能執行完畢：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish didn't keep the parameters anywhere. They are in the summary of the results above."
+msgstr "「完成」沒有將參數儲存到任何位置。參數列在上方的結果摘要中。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point imported from {1}, with the columns {2}."
+msgid_plural "{0} points imported from {1}, with the columns {2}."
+msgstr[0] "已從 {1} 匯入 {0} 個數據點，列為 {2}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point in use of {1}."
+msgid_plural "{0} points in use of {1}."
+msgstr[0] "使用中的資料點：{0} 個（共 {1} 個）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "... and {0} more."
+msgid_plural "... and {0} more."
+msgstr[0] "... 以及另外 {0} 個。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point couldn't be calculated."
+msgid_plural "{0} points couldn't be calculated."
+msgstr[0] "有 {0} 個數據點無法計算。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point in use."
+msgid_plural "{0} points in use."
+msgstr[0] "使用中的資料點：{0} 個。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The model couldn't calculate {0} point."
+msgid_plural "The model couldn't calculate {0} points."
+msgstr[0] "模型無法計算 {0} 個數據點。"
+
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Check"
 msgstr "檢查"
@@ -14378,11 +15556,6 @@ msgstr "表示式"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Table"
 msgstr "表格"
-
-#. the dynamic specification of a stream that holds its pressure.
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
-msgid "Pressure"
-msgstr "壓力"
 
 #. the dynamic specification of a stream that holds its flow.
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
@@ -14766,36 +15939,12 @@ msgid "This process doesn't have a starting flowsheet."
 msgstr "此工藝沒有初始流程圖。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Compounds"
-msgstr "組分"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Tick the compounds of the simulation. Search by name, formula or CAS number, and press Enter to tick the first result."
 msgstr "勾選模擬中的組分。可依名稱、分子式或 CAS 號搜尋，按 Enter 勾選第一個結果。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Name"
-msgstr "名稱"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Search the compounds"
-msgstr "搜尋組分"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "CAS Number"
-msgstr "CAS 號"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Formula"
-msgstr "分子式"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Type"
 msgstr "類型"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Database"
-msgstr "資料庫"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Show the Properties"
@@ -14880,10 +16029,6 @@ msgstr "模擬中的物性包"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Add at least one property package."
 msgstr "請至少新增一個物性包。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
-msgid "Model"
-msgstr "模型"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Configure"
@@ -15167,10 +16312,6 @@ msgstr "電子表格表"
 #: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Floating property table"
 msgstr "浮動屬性表"
-
-#: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
-msgid "Chart"
-msgstr "圖表"
 
 #: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Animation"
@@ -16051,11 +17192,6 @@ msgid "{0} site object"
 msgid_plural "{0} site objects"
 msgstr[0] "{0} 個場地物件"
 
-#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
-msgid "Property package"
-msgid_plural "Property packages"
-msgstr[0] "物性包"
-
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 #, csharp-format
 msgid "{0} material stream"
@@ -16239,10 +17375,6 @@ msgstr "流動與生產"
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Plant Operation"
 msgstr "裝置執行"
-
-#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "Data"
-msgstr "資料"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Choose the compounds, the property package and a typical process, and start from a ready flowsheet."
@@ -19602,11 +20734,6 @@ msgstr "{0}：物流相態已定義/強制為'{1}'"
 msgid "{0}: Single-compound Stream detected. Switching to PH Flash"
 msgstr "{0}：檢測到單組分物流。切換到PH閃蒸"
 
-#: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
-#, csharp-format
-msgid "Error: {0}"
-msgstr "錯誤：{0}"
-
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb engine/DWSIM.Thermodynamics/PropertyPackages/Base/PropertyPackage.vb
 msgid "Invalid Phase ID"
 msgstr "無效的相ID"
@@ -21233,10 +22360,6 @@ msgstr "硫衡算"
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "Feed Nitrogen and Alkalinity (ADM1 Full and ADM1-S)"
 msgstr "進料氮與鹼度（ADM1 Full和ADM1-S）"
-
-#: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
-msgid "Parameters"
-msgstr "參數"
 
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "Results && Diagnostics"

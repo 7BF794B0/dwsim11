@@ -64,6 +64,10 @@ internal sealed class WelcomeWizardWindow : Window
     private bool _busy;
     // Finish has done its work, and the window shows the result step with a Close button
     private bool _showingResult;
+    // the user answered Yes to the question of ConfirmClose
+    private bool _closeConfirmed;
+    // set while an action that the user can cancel runs
+    private System.Threading.CancellationTokenSource? _actionCancel;
 
     /// <summary>Shows the wizard over the owner. Returns True when the user clicked Finish.</summary>
     public static async Task<bool> RunAsync(Window owner, WelcomeWizard wizard)
@@ -72,6 +76,20 @@ internal sealed class WelcomeWizardWindow : Window
         if (!w.ShowFirstStep()) return false;
         await w.ShowDialog(owner);
         return w._finished || w._showingResult;
+    }
+
+    /// <summary>
+    /// Shows the wizard beside the owner without blocking it, for a tool that the user keeps open while working in
+    /// the program. The task ends when the window closes and returns True when the user clicked Finish.
+    /// </summary>
+    public static Task<bool> ShowAsync(Window owner, WelcomeWizard wizard)
+    {
+        var w = new WelcomeWizardWindow(wizard) { ShowInTaskbar = true, WindowStartupLocation = WindowStartupLocation.CenterOwner };
+        if (!w.ShowFirstStep()) return Task.FromResult(false);
+        var done = new TaskCompletionSource<bool>();
+        w.Closed += (_, _) => done.TrySetResult(w._finished || w._showingResult);
+        w.Show(owner);
+        return done.Task;
     }
 
     internal WelcomeWizardWindow(WelcomeWizard wizard)
@@ -130,7 +148,11 @@ internal sealed class WelcomeWizardWindow : Window
         };
         Dyn(_error, TextBlock.ForegroundProperty, "WelcomeErrorForeground");
         _cancel = BarButton("WizardCancel", L10n.T("Cancel"), false, 96);
-        _cancel.Click += (_, _) => { if (!_busy) Close(); };
+        _cancel.Click += (_, _) =>
+        {
+            if (_actionCancel != null) _actionCancel.Cancel();
+            else if (!_busy) Close();
+        };
         _back = BarButton("WizardBack", L10n.T("Back"), false, 96);
         _back.Click += (_, _) => GoBack();
         _next = BarButton("WizardNext", L10n.T("Next"), true, 110);
@@ -218,6 +240,24 @@ internal sealed class WelcomeWizardWindow : Window
     {
         // an action or Finish is still working with the flowsheet
         if (_busy) e.Cancel = true;
+        else if (!_finished && !_showingResult && !_closeConfirmed && _wizard.ConfirmClose != null)
+        {
+            string? question = null;
+            try { question = _wizard.ConfirmClose(); }
+            catch (Exception) { }
+            if (!string.IsNullOrEmpty(question))
+            {
+                e.Cancel = true;
+                Dispatcher.UIThread.Post(async () =>
+                {
+                    if (await AskYesNoAsync(question))
+                    {
+                        _closeConfirmed = true;
+                        Close();
+                    }
+                });
+            }
+        }
         base.OnClosing(e);
     }
 
@@ -283,7 +323,7 @@ internal sealed class WelcomeWizardWindow : Window
     {
         _back.IsEnabled = !_busy && _nav.CanGoBack();
         _next.IsEnabled = !_busy;
-        _cancel.IsEnabled = !_busy;
+        _cancel.IsEnabled = !_busy || _actionCancel != null;
         _back.IsVisible = !_showingResult;
         _cancel.IsVisible = !_showingResult;
         _next.Content = _showingResult ? L10n.T("Close") : _nav.IsLast() ? L10n.T("Finish") : L10n.T("Next");
@@ -383,6 +423,7 @@ internal sealed class WelcomeWizardWindow : Window
             if (!double.IsNaN(p.Fraction)) _progress.Value = 100 * Math.Clamp(p.Fraction, 0, 1);
             if (!string.IsNullOrEmpty(p.Text)) _error.Text = p.Text;
             Dyn(_error, TextBlock.ForegroundProperty, "WelcomeMutedForeground");
+            if (p.RefreshFields) RefreshViews();
         });
         try
         {
@@ -408,11 +449,23 @@ internal sealed class WelcomeWizardWindow : Window
     private async Task RunActionAsync(WizardField field, WizardAction action, object? argument)
     {
         if (_busy || !action.Enabled()) return;
-        var msg = await RunBusyAsync(async p =>
+        if (action.CanCancel) _actionCancel = new System.Threading.CancellationTokenSource();
+        var token = _actionCancel?.Token ?? System.Threading.CancellationToken.None;
+        string? msg;
+        try
         {
-            await _wizard.RunActionAsync(action, new WizardActionContext { Owner = this, Argument = argument, Progress = p });
-            return null;
-        }, action.IsLong);
+            msg = await RunBusyAsync(async p =>
+            {
+                await _wizard.RunActionAsync(action, new WizardActionContext { Owner = this, Argument = argument, Progress = p, Cancellation = token });
+                return null;
+            }, action.IsLong);
+        }
+        finally
+        {
+            _actionCancel?.Dispose();
+            _actionCancel = null;
+            UpdateButtons();
+        }
         FieldChanged(field);
         if (msg != null) _error.Text = msg;
     }
@@ -422,10 +475,65 @@ internal sealed class WelcomeWizardWindow : Window
     {
         f.RaiseChanged();
         _error.Text = "";
-        foreach (var v in _views) v.Refresh();
+        RefreshViews();
         UpdateVisibility();
         UpdateButtons();
         BuildStepList();
+    }
+
+    /// <summary>
+    /// Updates the views of the step. A field that the handler asked to build again (<see cref="WizardField.Rebuild"/>)
+    /// gets a new view in the same place.
+    /// </summary>
+    private void RefreshViews()
+    {
+        for (int i = 0; i < _views.Count; i++)
+        {
+            var v = _views[i];
+            if (v.LayoutVersion != v.Field.LayoutVersion)
+            {
+                var nv = FieldView.Create(v.Field, this);
+                if (nv == null) continue;
+                var index = _fieldsHost.Children.IndexOf(v.Root);
+                _fieldsHost.Children[index] = nv.Root;
+                _views[i] = nv;
+                nv.Root.IsVisible = nv.Field.Visible() && nv.Shows;
+            }
+            else
+            {
+                v.Refresh();
+            }
+        }
+    }
+
+    /// <summary>Asks a question with Yes and No buttons over the wizard.</summary>
+    private async Task<bool> AskYesNoAsync(string question)
+    {
+        var result = false;
+        var dlg = new Window
+        {
+            Title = _wizard.Title,
+            SizeToContent = SizeToContent.WidthAndHeight,
+            CanResize = false,
+            ShowInTaskbar = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner
+        };
+        IconHelper.ApplyWindowIcon(dlg);
+        var yes = new Button { Content = L10n.T("Yes"), MinWidth = S(80) };
+        var no = new Button { Content = L10n.T("No"), MinWidth = S(80), Margin = new Thickness(S(8), 0, 0, 0) };
+        yes.Classes.Add("dialog");
+        no.Classes.Add("dialog");
+        yes.Click += (_, _) => { result = true; dlg.Close(); };
+        no.Click += (_, _) => dlg.Close();
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, S(16), 0, 0) };
+        buttons.Children.Add(yes);
+        buttons.Children.Add(no);
+        var panel = new StackPanel { Margin = new Thickness(S(20)), MaxWidth = S(460) };
+        panel.Children.Add(new TextBlock { Text = question, TextWrapping = TextWrapping.Wrap, FontSize = Px(9.5) });
+        panel.Children.Add(buttons);
+        dlg.Content = panel;
+        await dlg.ShowDialog(this);
+        return result;
     }
 
     /// <summary>The steps on the left: one row per visible step, with its number, or a check mark once it is done.</summary>
@@ -659,10 +767,14 @@ internal sealed class WelcomeWizardWindow : Window
         protected readonly WelcomeWizardWindow Owner;
         public readonly StackPanel Root = new();
 
+        /// <summary>The <see cref="WizardField.LayoutVersion"/> the view was built for.</summary>
+        public readonly int LayoutVersion;
+
         protected FieldView(WizardField f, WelcomeWizardWindow owner)
         {
             Field = f;
             Owner = owner;
+            LayoutVersion = f.LayoutVersion;
         }
 
         /// <summary>Puts the label, the body and the help text in the root. The views call it once their body exists.</summary>
@@ -707,6 +819,7 @@ internal sealed class WelcomeWizardWindow : Window
             WizardTableField tb => new TableView(tb, owner),
             WizardPickField p => new PickView(p, owner),
             WizardActionField a => new ActionView(a, owner),
+            WizardChartField c => new ChartView(c, owner),
             _ => null
         };
 
@@ -1083,17 +1196,86 @@ internal sealed class WelcomeWizardWindow : Window
         public override void FocusFirst() => _box.Focus();
     }
 
+    /// <summary>An XY chart.</summary>
+    private sealed class ChartView : FieldView
+    {
+        private readonly WizardChartField F;
+        private readonly XYPlot _plot = new() { Name = "WizardChart" };
+
+        public ChartView(WizardChartField f, WelcomeWizardWindow owner) : base(f, owner)
+        {
+            F = f;
+            _plot.Height = S(Math.Max(160, f.Height));
+            var frame = new Border { Child = _plot, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(S(4)), Padding = new Thickness(S(4)) };
+            Dyn(frame, Border.BorderBrushProperty, "WelcomeCardBorder");
+            Dyn(frame, Border.BackgroundProperty, "WelcomeCardBackground");
+            Build(frame);
+            Refresh();
+        }
+
+        public override void Refresh()
+        {
+            var c = F.Build();
+            _plot.Clear();
+            _plot.EmptyText = c?.EmptyText ?? "";
+            if (c != null)
+            {
+                _plot.PlotTitle = c.Title;
+                _plot.PlotSubtitle = c.Subtitle;
+                _plot.XAxisTitle = c.XTitle;
+                _plot.YAxisTitle = c.YTitle;
+                foreach (var s in c.Series)
+                {
+                    var dashes = s.Style == WizardSeriesStyle.DashedLine ? new double[] { 4, 3 } : null;
+                    var added = _plot.AddSeries(s.Title, s.X, s.Y, s.Style == WizardSeriesStyle.Points, dashes);
+                    if (added != null && s.Style == WizardSeriesStyle.LineAndPoints)
+                    {
+                        var markers = _plot.AddSeries("", s.X, s.Y, true);
+                        if (markers != null) markers.Color = added.Color;
+                    }
+                }
+            }
+            _plot.InvalidateVisual();
+        }
+    }
+
     private sealed class InfoView : FieldView
     {
         private readonly WizardInfoField F;
         private readonly TextBlock _text;
+        private readonly ScrollViewer? _log;
 
         public InfoView(WizardInfoField f, WelcomeWizardWindow owner) : base(f, owner)
         {
             F = f;
             _text = new TextBlock { FontSize = Px(9.5), TextWrapping = TextWrapping.Wrap, LineHeight = Px(9.5) * 1.4 };
+            if (f.Monospace)
+            {
+                _text.FontFamily = new FontFamily("Consolas,Menlo,DejaVu Sans Mono,monospace");
+                _text.FontSize = Px(8.5);
+                _text.LineHeight = Px(8.5) * 1.3;
+                _text.TextWrapping = f.LogHeight > 0 ? TextWrapping.NoWrap : TextWrapping.Wrap;
+            }
             Dyn(_text, TextBlock.ForegroundProperty, f.IsWarning ? "WelcomeWarningForeground" : "WelcomeTextForeground");
-            Build(_text);
+            if (f.LogHeight > 0)
+            {
+                _log = new ScrollViewer
+                {
+                    Content = _text,
+                    Height = S(f.LogHeight),
+                    HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                    Padding = new Thickness(S(8), S(6))
+                };
+                var frame = new Border { Child = _log, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(S(4)) };
+                Dyn(frame, Border.BorderBrushProperty, "WelcomeCardBorder");
+                Dyn(frame, Border.BackgroundProperty, "WelcomeCardBackground");
+                Build(frame);
+            }
+            else
+            {
+                Build(_text);
+            }
             Refresh();
         }
 
@@ -1102,7 +1284,9 @@ internal sealed class WelcomeWizardWindow : Window
             string value;
             try { value = F.Content?.Invoke() ?? ""; }
             catch (Exception ex) { value = ex.Message; }
+            if (_text.Text == value) return;
             _text.Text = value;
+            if (_log != null) Dispatcher.UIThread.Post(() => _log.ScrollToEnd(), DispatcherPriority.Background);
         }
     }
 
@@ -1210,8 +1394,55 @@ internal sealed class WelcomeWizardWindow : Window
                 body.Children.Add(add);
             }
             _grid.SizeChanged += (_, e) => FitColumns(e.NewSize.Width);
+            // Ctrl+V reaches the grid before the editor of the cell, so a block from a spreadsheet fills many cells
+            if (f.CanPaste) _grid.AddHandler(InputElement.KeyDownEvent, OnPasteKey, global::Avalonia.Interactivity.RoutingStrategies.Tunnel);
             UpdateHeight();
             Build(body);
+        }
+
+        private async void OnPasteKey(object? sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.V || (e.KeyModifiers & (KeyModifiers.Control | KeyModifiers.Meta)) == 0) return;
+            e.Handled = true;
+            var clipboard = TopLevel.GetTopLevel(_grid)?.Clipboard;
+            if (clipboard == null) return;
+            string? text;
+            try { text = await clipboard.GetTextAsync(); }
+            catch (Exception) { return; }
+            if (string.IsNullOrEmpty(text)) return;
+            int startRow = -1, startColumn = -1;
+            for (int k = 0; k < _rows.Count && startRow < 0; k++)
+                for (int i = 0; i < _rows[k].Views.Length; i++)
+                    if (_rows[k].Views[i]?.IsKeyboardFocusWithin == true) { startRow = k; startColumn = i; break; }
+            if (startRow < 0)
+            {
+                startRow = Math.Max(0, _grid.SelectedIndex);
+                startColumn = Enumerable.Range(0, F.Columns.Count).FirstOrDefault(i => !F.Columns[i].ReadOnly && F.Columns[i].Kind is WizardColumnKind.Number or WizardColumnKind.Text);
+            }
+            // the cell keeps the focus only if it doesn't take the pasted text
+            _grid.Focus();
+            var n = F.PasteText(text, startRow, startColumn, (col, cell) =>
+            {
+                var c = F.Columns[col];
+                switch (c.Kind)
+                {
+                    case WizardColumnKind.Number:
+                        var v = Parse(cell);
+                        return double.IsNaN(v) ? null : ToSI(_units[col], v);
+                    case WizardColumnKind.Check:
+                        if (bool.TryParse(cell, out var b)) return b;
+                        return cell == "1" || cell.Equals("x", StringComparison.OrdinalIgnoreCase) ? true : cell == "0" || cell.Length == 0 ? false : null;
+                    case WizardColumnKind.Choice:
+                        return c.Choices.Contains(cell) ? cell : null;
+                    case WizardColumnKind.Text:
+                        return cell;
+                    default:
+                        return null;
+                }
+            });
+            if (n == 0) return;
+            Refresh();
+            Changed();
         }
 
         /// <summary>
@@ -1825,7 +2056,13 @@ internal sealed class WelcomeWizardWindow : Window
             _grid.ItemsSource = rows;
             var focused = rows.FindIndex(r => r.Item != null && string.Equals(r.Item.Id, F.Focused ?? F.Value, StringComparison.OrdinalIgnoreCase));
             _grid.SelectedIndex = focused;
-            if (focused >= 0) _grid.ScrollIntoView(rows[focused], null);
+            if (focused >= 0)
+            {
+                _grid.ScrollIntoView(rows[focused], null);
+                // the grid has no size yet while the step is being built: scroll again once it is laid out
+                var target = rows[focused];
+                Dispatcher.UIThread.Post(() => { if (ReferenceEquals(_rows, rows)) _grid.ScrollIntoView(target, null); }, DispatcherPriority.Loaded);
+            }
             _updating = false;
             UpdateTexts();
         }

@@ -1205,11 +1205,11 @@ msgstr "Gesamteigenschaften"
 msgid "Distillation curves"
 msgstr "Destillationskurven"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Yes"
 msgstr "Ja"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "No"
 msgstr "Nein"
 
@@ -1411,7 +1411,7 @@ msgstr "Wählen Sie zwei Komponenten, ein Stoffdatenpaket und einen Hüllkurvent
 msgid "Build Envelope"
 msgstr "Hüllkurve erstellen"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BinaryEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
 msgid "Chart"
 msgstr "Diagramm"
 
@@ -2080,7 +2080,7 @@ msgstr "TAN"
 msgid "Bulk Add Pseudocompounds"
 msgstr "Pseudokomponenten gesammelt hinzufügen"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 msgid "The clipboard doesn't have any text."
 msgstr "Die Zwischenablage enthält keinen Text."
 
@@ -2187,7 +2187,7 @@ msgstr "CAPE-OPEN-Version: {0}"
 msgid "Vendor: {0}"
 msgstr "Hersteller: {0}"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -2287,7 +2287,7 @@ msgstr "Strom nicht gefunden."
 msgid "Calculating, please wait..."
 msgstr "Berechnung läuft, bitte warten..."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs ui/DWSIM.UI.Desktop.Avalonia/McCabeThieleWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SeparatorSizingWindow.cs ui/DWSIM.UI.Desktop.Avalonia/StreamDistillationCurvesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml.cs
 msgid "Done."
 msgstr "Fertig."
 
@@ -2817,7 +2817,7 @@ msgstr "Venturi-Öffnung (konturiert)"
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -3599,280 +3599,22 @@ msgstr "Leere Datenbank erstellt."
 msgid "Database removed from the list. The file on disk was left alone."
 msgstr "Datenbank aus der Liste entfernt. Die Datei auf dem Datenträger wurde nicht verändert."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+msgid "Pick the two compounds first."
+msgstr "Wählen Sie zuerst die beiden Komponenten."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 #, csharp-format
-msgid "Iteration #{0}, Exception: {1}\n"
-msgstr "Iteration #{0}, Ausnahme: {1}\n"
+msgid "The local phase equilibrium database isn't installed. Download the database now (about 94 MB, 800 MB once installed)? It goes to {0}."
+msgstr "Die lokale Phasengleichgewichts-Datenbank ist nicht installiert. Möchten Sie die Datenbank jetzt herunterladen (etwa 94 MB, 800 MB nach der Installation)? Sie wird in {0} gespeichert."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Iteration #{0}, Function Value = {1:E} {2}\n"
-msgstr "Iteration #{0}, Funktionswert = {1:E} {2}\n"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid ""
-"The local phase-equilibrium database is not installed.\n"
-"\n"
-"Download the pre-built database (about 94 MB compressed, about 800 MB installed) now?\n"
-"\n"
-"Destination: {0}"
-msgstr ""
-"Die lokale Phasengleichgewichts-Datenbank ist nicht installiert.\n"
-"\n"
-"Die vorkompilierte Datenbank (etwa 94 MB komprimiert, etwa 800 MB installiert) jetzt herunterladen?\n"
-"\n"
-"Ziel: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "{0} data point(s) loaded."
-msgstr "{0} Datenpunkt(e) geladen."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Evaluating..."
-msgstr "Auswertung läuft..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Running regression..."
-msgstr "Regression läuft..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Error: {0}\n"
-msgstr "Fehler: {0}\n"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Series {0}"
-msgstr "Reihe {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Case loaded from {0}."
-msgstr "Fall aus {0} geladen."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Could not load the case: {0}"
-msgstr "Der Fall konnte nicht geladen werden: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Case saved to {0}."
-msgstr "Fall in {0} gespeichert."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Could not save the case: {0}"
-msgstr "Der Fall konnte nicht gespeichert werden: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "{0} data point(s) pasted."
-msgstr "{0} Datenpunkt(e) eingefügt."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "The clipboard doesn't have numeric rows."
-msgstr "Die Zwischenablage enthält keine numerischen Zeilen."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Parameters exported to {0}."
-msgstr "Parameter nach {0} exportiert."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-#, csharp-format
-msgid "Could not export the parameters: {0}"
-msgstr "Die Parameter konnten nicht exportiert werden: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Download phase-equilibrium database"
-msgstr "Phasengleichgewichts-Datenbank herunterladen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Ideal Vapor Phase"
-msgstr "Ideale Dampfphase"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "(a regression hasn't run yet)"
-msgstr "(es wurde noch keine Regression ausgeführt)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Run Regression"
-msgstr "Regression ausführen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Calculate Once"
-msgstr "Einmal berechnen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Export BIPs..."
-msgstr "BIPs exportieren..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Transfer to Property Package"
-msgstr "In das Stoffdatenpaket übertragen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Search KDB..."
-msgstr "In KDB suchen..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Search Local DB..."
-msgstr "In lokaler DB suchen..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Data Regression"
-msgstr "Datenregression"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Data Regression - Transfer to Property Package"
-msgstr "Datenregression - In das Stoffdatenpaket übertragen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Regress the parameters, then press Transfer to send them back to the property package."
-msgstr "Führen Sie die Regression der Parameter durch und klicken Sie dann auf Übertragen, um sie an das Stoffdatenpaket zurückzusenden."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
-msgid "Case"
-msgstr "Fall"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Regression"
-msgstr "Regression"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "T unit:"
-msgstr "Einheit von T:"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "P unit:"
-msgstr "Einheit von P:"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Tolerance:"
-msgstr "Toleranz:"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Max Iterations:"
-msgstr "Max. Iterationen:"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Parameters"
-msgstr "Parameter"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
-msgid "Add Row"
-msgstr "Zeile hinzufügen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Paste (TSV/CSV)"
-msgstr "Einfügen (TSV/CSV)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
-msgid "Clear"
-msgstr "Löschen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Experimental Data"
-msgstr "Experimentelle Daten"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs
-msgid "Log"
-msgstr "Protokoll"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Statistics"
-msgstr "Statistik"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Parameters (BIPs)"
-msgstr "Parameter (BIPs)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Load Case..."
-msgstr "Fall laden..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Save Case..."
-msgstr "Fall speichern..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Parameter"
-msgstr "Parameter"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Lower"
-msgstr "Untere Grenze"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Initial"
-msgstr "Anfangswert"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Upper"
-msgstr "Obere Grenze"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Fixed"
-msgstr "Fest"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Use"
-msgstr "Verwenden"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
-msgid "Cancelling..."
-msgstr "Wird abgebrochen..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Pick both compounds first."
-msgstr "Wählen Sie zuerst beide Komponenten aus."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "The database was not installed."
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+msgid "The database wasn't installed."
 msgstr "Die Datenbank wurde nicht installiert."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Parameters transferred."
-msgstr "Parameter übertragen."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "One of the compounds is not in the database."
-msgstr "Eine der Komponenten ist nicht in der Datenbank enthalten."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Add experimental data points first."
-msgstr "Fügen Sie zuerst experimentelle Datenpunkte hinzu."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Pick a model first."
-msgstr "Wählen Sie zuerst ein Modell aus."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml.cs
-msgid "Failed."
-msgstr "Fehlgeschlagen."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "(there aren't any results yet)"
-msgstr "(noch keine Ergebnisse vorhanden)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Load Regression Case"
-msgstr "Regressionsfall laden"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "The file does not contain a regression case."
-msgstr "Die Datei enthält keinen Regressionsfall."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Save Regression Case"
-msgstr "Regressionsfall speichern"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionWindow.cs
-msgid "Export Interaction Parameters"
-msgstr "Wechselwirkungsparameter exportieren"
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+msgid "Data Regression"
+msgstr "Datenregression"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "The study holds the values of the wizard. Click Run to start it."
@@ -4101,6 +3843,10 @@ msgstr "Bodentyp"
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "Wall material"
 msgstr "Wandwerkstoff"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
+msgid "Case"
+msgstr "Fall"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs
 msgid "Adiabatic (cold blowdown)"
@@ -4648,6 +4394,10 @@ msgstr "Integratoren"
 msgid "Schedules"
 msgstr "Zeitpläne"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AdjustControlPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Parameters"
+msgstr "Parameter"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Monitored Variables"
 msgstr "Überwachte Variablen"
@@ -4986,6 +4736,10 @@ msgstr "Dynamik-Manager"
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Objects"
 msgstr "Objekte"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs
+msgid "Log"
+msgstr "Protokoll"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetDockFactory.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Integrator Controls"
@@ -7462,6 +7216,10 @@ msgstr "FEHLER: {0}"
 msgid "Aborted."
 msgstr "Abgebrochen."
 
+#: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml.cs
+msgid "Failed."
+msgstr "Fehlgeschlagen."
+
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml.cs
 msgid "This flowsheet does not support stored optimization cases."
 msgstr "Dieses Fließbild unterstützt keine gespeicherten Optimierungsfälle."
@@ -7608,6 +7366,10 @@ msgstr "P-x-y bei fester Temperatur"
 #: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs
 msgid "From the database..."
 msgstr "Aus der Datenbank..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
+msgid "Clear"
+msgstr "Löschen"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PackageComparisonWindow.cs
 msgid "Property Package Comparison"
@@ -9410,6 +9172,10 @@ msgstr "Auswahl laden"
 msgid "Downloading Phase-Equilibrium Database"
 msgstr "Phasengleichgewichts-Datenbank wird heruntergeladen"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
+msgid "Cancelling..."
+msgstr "Wird abgebrochen..."
+
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
 msgid "Letter"
 msgstr "Letter"
@@ -10975,6 +10741,10 @@ msgstr "Fertig stellen"
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "All Files"
 msgstr "Alle Dateien"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
+msgid "Add Row"
+msgstr "Zeile hinzufügen"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Remove Row"
@@ -15621,6 +15391,194 @@ msgstr "Kopieren als [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "Schritt {0} von {1} - {2}"
+
+#, csharp-format
+#~ msgid "Iteration #{0}, Exception: {1}\n"
+#~ msgstr "Iteration #{0}, Ausnahme: {1}\n"
+
+#, csharp-format
+#~ msgid "Iteration #{0}, Function Value = {1:E} {2}\n"
+#~ msgstr "Iteration #{0}, Funktionswert = {1:E} {2}\n"
+
+#, csharp-format
+#~ msgid ""
+#~ "The local phase-equilibrium database is not installed.\n"
+#~ "\n"
+#~ "Download the pre-built database (about 94 MB compressed, about 800 MB installed) now?\n"
+#~ "\n"
+#~ "Destination: {0}"
+#~ msgstr ""
+#~ "Die lokale Phasengleichgewichts-Datenbank ist nicht installiert.\n"
+#~ "\n"
+#~ "Die vorkompilierte Datenbank (etwa 94 MB komprimiert, etwa 800 MB installiert) jetzt herunterladen?\n"
+#~ "\n"
+#~ "Ziel: {0}"
+
+#, csharp-format
+#~ msgid "{0} data point(s) loaded."
+#~ msgstr "{0} Datenpunkt(e) geladen."
+
+#~ msgid "Evaluating..."
+#~ msgstr "Auswertung läuft..."
+
+#~ msgid "Running regression..."
+#~ msgstr "Regression läuft..."
+
+#, csharp-format
+#~ msgid "Error: {0}\n"
+#~ msgstr "Fehler: {0}\n"
+
+#, csharp-format
+#~ msgid "Series {0}"
+#~ msgstr "Reihe {0}"
+
+#, csharp-format
+#~ msgid "Case loaded from {0}."
+#~ msgstr "Fall aus {0} geladen."
+
+#, csharp-format
+#~ msgid "Could not load the case: {0}"
+#~ msgstr "Der Fall konnte nicht geladen werden: {0}"
+
+#, csharp-format
+#~ msgid "Case saved to {0}."
+#~ msgstr "Fall in {0} gespeichert."
+
+#, csharp-format
+#~ msgid "Could not save the case: {0}"
+#~ msgstr "Der Fall konnte nicht gespeichert werden: {0}"
+
+#, csharp-format
+#~ msgid "{0} data point(s) pasted."
+#~ msgstr "{0} Datenpunkt(e) eingefügt."
+
+#~ msgid "The clipboard doesn't have numeric rows."
+#~ msgstr "Die Zwischenablage enthält keine numerischen Zeilen."
+
+#, csharp-format
+#~ msgid "Parameters exported to {0}."
+#~ msgstr "Parameter nach {0} exportiert."
+
+#, csharp-format
+#~ msgid "Could not export the parameters: {0}"
+#~ msgstr "Die Parameter konnten nicht exportiert werden: {0}"
+
+#~ msgid "Download phase-equilibrium database"
+#~ msgstr "Phasengleichgewichts-Datenbank herunterladen"
+
+#~ msgid "Ideal Vapor Phase"
+#~ msgstr "Ideale Dampfphase"
+
+#~ msgid "(a regression hasn't run yet)"
+#~ msgstr "(es wurde noch keine Regression ausgeführt)"
+
+#~ msgid "Run Regression"
+#~ msgstr "Regression ausführen"
+
+#~ msgid "Calculate Once"
+#~ msgstr "Einmal berechnen"
+
+#~ msgid "Export BIPs..."
+#~ msgstr "BIPs exportieren..."
+
+#~ msgid "Transfer to Property Package"
+#~ msgstr "In das Stoffdatenpaket übertragen"
+
+#~ msgid "Search KDB..."
+#~ msgstr "In KDB suchen..."
+
+#~ msgid "Search Local DB..."
+#~ msgstr "In lokaler DB suchen..."
+
+#~ msgid "Data Regression - Transfer to Property Package"
+#~ msgstr "Datenregression - In das Stoffdatenpaket übertragen"
+
+#~ msgid "Regress the parameters, then press Transfer to send them back to the property package."
+#~ msgstr "Führen Sie die Regression der Parameter durch und klicken Sie dann auf Übertragen, um sie an das Stoffdatenpaket zurückzusenden."
+
+#~ msgid "Regression"
+#~ msgstr "Regression"
+
+#~ msgid "T unit:"
+#~ msgstr "Einheit von T:"
+
+#~ msgid "P unit:"
+#~ msgstr "Einheit von P:"
+
+#~ msgid "Tolerance:"
+#~ msgstr "Toleranz:"
+
+#~ msgid "Max Iterations:"
+#~ msgstr "Max. Iterationen:"
+
+#~ msgid "Paste (TSV/CSV)"
+#~ msgstr "Einfügen (TSV/CSV)"
+
+#~ msgid "Experimental Data"
+#~ msgstr "Experimentelle Daten"
+
+#~ msgid "Statistics"
+#~ msgstr "Statistik"
+
+#~ msgid "Parameters (BIPs)"
+#~ msgstr "Parameter (BIPs)"
+
+#~ msgid "Load Case..."
+#~ msgstr "Fall laden..."
+
+#~ msgid "Save Case..."
+#~ msgstr "Fall speichern..."
+
+#~ msgid "Parameter"
+#~ msgstr "Parameter"
+
+#~ msgid "Lower"
+#~ msgstr "Untere Grenze"
+
+#~ msgid "Initial"
+#~ msgstr "Anfangswert"
+
+#~ msgid "Upper"
+#~ msgstr "Obere Grenze"
+
+#~ msgid "Fixed"
+#~ msgstr "Fest"
+
+#~ msgid "Use"
+#~ msgstr "Verwenden"
+
+#~ msgid "Pick both compounds first."
+#~ msgstr "Wählen Sie zuerst beide Komponenten aus."
+
+#~ msgid "The database was not installed."
+#~ msgstr "Die Datenbank wurde nicht installiert."
+
+#~ msgid "Parameters transferred."
+#~ msgstr "Parameter übertragen."
+
+#~ msgid "One of the compounds is not in the database."
+#~ msgstr "Eine der Komponenten ist nicht in der Datenbank enthalten."
+
+#~ msgid "Add experimental data points first."
+#~ msgstr "Fügen Sie zuerst experimentelle Datenpunkte hinzu."
+
+#~ msgid "Pick a model first."
+#~ msgstr "Wählen Sie zuerst ein Modell aus."
+
+#~ msgid "(there aren't any results yet)"
+#~ msgstr "(noch keine Ergebnisse vorhanden)"
+
+#~ msgid "Load Regression Case"
+#~ msgstr "Regressionsfall laden"
+
+#~ msgid "The file does not contain a regression case."
+#~ msgstr "Die Datei enthält keinen Regressionsfall."
+
+#~ msgid "Save Regression Case"
+#~ msgstr "Regressionsfall speichern"
+
+#~ msgid "Export Interaction Parameters"
+#~ msgstr "Wechselwirkungsparameter exportieren"
 
 #~ msgid "Dynamics Wizard"
 #~ msgstr "Dynamik-Assistent"

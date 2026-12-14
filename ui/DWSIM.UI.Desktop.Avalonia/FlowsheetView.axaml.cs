@@ -101,9 +101,7 @@ public partial class FlowsheetView : UserControl
     {
         if (_flowsheet == null) return;
 
-        var window = new DataRegressionWindow(_flowsheet);
-        if (loadFromFile) window.PromptLoadCase();
-        window.Show(HostWindow);
+        _ = DataRegressionActions.ShowAsync(HostWindow, _flowsheet, openCase: loadFromFile);
     }
 
     /// <summary>Opens the data regression tool over this simulation with a regression case file loaded, for the examples of the welcome screen.</summary>
@@ -111,9 +109,7 @@ public partial class FlowsheetView : UserControl
     {
         if (_flowsheet == null) return;
 
-        var window = new DataRegressionWindow(_flowsheet);
-        window.LoadCaseOnOpen(casePath);
-        window.Show(HostWindow);
+        _ = DataRegressionActions.ShowAsync(HostWindow, _flowsheet, casePath);
     }
 
     /// <summary>Opens the dynamics wizard over this simulation, as Dynamics &gt; Wizard does.</summary>
@@ -2389,7 +2385,7 @@ public partial class FlowsheetView : UserControl
         MenuDataRegression.Click += (_, _) =>
         {
             if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-            new DataRegressionWindow(_flowsheet).Show(HostWindow);
+            _ = DataRegressionActions.ShowAsync(HostWindow, _flowsheet);
         };
 
         // in a document shell these open another simulation instead of replacing this one
@@ -4151,16 +4147,8 @@ public partial class FlowsheetView : UserControl
 
             DWSIM.Interfaces.IInteractionParameter? result = null;
 
-            void Show()
-            {
-                var win = new DataRegressionWindow(_flowsheet, comp1, comp2, model);
-                var frame = new DispatcherFrame();
-                win.Closed += (_, _) => { result = win.Result; frame.Continue = false; };
-                // Own it from whatever window made the call (typically a property package
-                // editor), so it does not open behind the caller.
-                win.Show(ActiveOwnerWindow());
-                Dispatcher.UIThread.PushFrame(frame);
-            }
+            // owned by the window that made the call (a property package editor), so that it doesn't open behind it
+            void Show() => result = DataRegressionActions.RunForEditor(ActiveOwnerWindow(), _flowsheet, comp1, comp2, model);
 
             if (Dispatcher.UIThread.CheckAccess()) Show();
             else Dispatcher.UIThread.Invoke(Show);

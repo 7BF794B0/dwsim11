@@ -49,6 +49,10 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Reporting
         Public Property DeltaX1L2Pct As Double = Double.NaN
 
         ' SLE % errors
+        Public Property TLExp As Double = Double.NaN
+        Public Property TLCalc As Double = Double.NaN
+        Public Property TSExp As Double = Double.NaN
+        Public Property TSCalc As Double = Double.NaN
         Public Property TLErrPct As Double = Double.NaN
         Public Property TSErrPct As Double = Double.NaN
     End Class

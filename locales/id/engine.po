@@ -13382,7 +13382,7 @@ msgstr "Basis data senyawa tidak memiliki senyawa berikut: {0}."
 msgid "New Dynamic Simulation"
 msgstr "Simulasi Dinamis Baru"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "Titik Awal"
 
@@ -14065,6 +14065,1184 @@ msgstr "Katup tidak memiliki koefisien aliran yang dapat diterapkan."
 msgid "The wizard couldn't add the valve."
 msgstr "Asisten tidak dapat menambahkan katup."
 
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Data Regression"
+msgstr "Regresi Data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Start a new regression, or open a case that you saved or one of the examples that come with DWSIM."
+msgstr "Mulai regresi baru, atau buka kasus yang telah Anda simpan atau salah satu contoh yang disertakan dengan DWSIM."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "New Regression"
+msgstr "Regresi Baru"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the compounds, enter or search the experimental data, and fit the parameters of a model."
+msgstr "Pilih senyawa, masukkan atau cari data eksperimen, lalu cocokkan parameter suatu model."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Open a Saved Case"
+msgstr "Buka Kasus Tersimpan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Continue a regression that you saved before."
+msgstr "Lanjutkan regresi yang telah Anda simpan sebelumnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Open an Example"
+msgstr "Buka Contoh"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The examples cover VLE, LLE and SLE data with activity models and equations of state."
+msgstr "Contoh-contoh ini mencakup data VLE, LLE, dan SLE dengan model aktivitas dan persamaan keadaan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Case file"
+msgstr "Berkas kasus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Regression Case"
+msgstr "Kasus Regresi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the file of the case."
+msgstr "Pilih berkas kasus."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Example"
+msgstr "Contoh"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Search the examples"
+msgstr "Cari contoh"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick an example."
+msgstr "Pilih sebuah contoh."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
+msgid "Model"
+msgstr "Model"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
+msgid "Data"
+msgstr "Data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Compounds"
+msgstr "Komponen"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the two compounds of the data and the kind of equilibrium that was measured. The mole fractions of the data are those of the first compound."
+msgstr "Pilih kedua senyawa dari data dan jenis kesetimbangan yang diukur. Fraksi mol pada data adalah fraksi mol senyawa pertama."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Title of the regression"
+msgstr "Judul regresi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "For example: ethanol and water at 1 atm"
+msgstr "Misalnya: etanol dan air pada 1 atm"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The data are for {0} (1) and {1} (2)."
+msgstr "Data ini untuk {0} (1) dan {1} (2)."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "First compound"
+msgstr "Senyawa pertama"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Second compound"
+msgstr "Senyawa kedua"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Name"
+msgstr "Nama"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the compounds"
+msgstr "Cari senyawa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the first compound."
+msgstr "Pilih senyawa pertama."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the second compound."
+msgstr "Pilih senyawa kedua."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "CAS Number"
+msgstr "Nomor CAS"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Formula"
+msgstr "Rumus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Database"
+msgstr "Basis Data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Kind of equilibrium"
+msgstr "Jenis kesetimbangan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor-Liquid Equilibrium (VLE)"
+msgstr "Kesetimbangan Uap-Cair (VLE)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Boiling points, dew points and the composition of the vapor."
+msgstr "Titik gelembung, titik embun, dan komposisi uap."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid-Liquid Equilibrium (LLE)"
+msgstr "Kesetimbangan Cair-Cair (LLE)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The compositions of two liquid phases that don't mix."
+msgstr "Komposisi dua fasa cair yang tidak saling bercampur."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solid-Liquid Equilibrium (SLE)"
+msgstr "Kesetimbangan Padat-Cair (SLE)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Melting points of mixtures with a eutectic: the liquidus and solidus temperatures."
+msgstr "Titik leleh campuran dengan eutektik: suhu liquidus dan solidus."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solid Solution"
+msgstr "Larutan Padat"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Melting points of mixtures whose solids mix in any proportion."
+msgstr "Titik leleh campuran yang padatannya dapat bercampur dalam proporsi berapa pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "What the data keep constant"
+msgstr "Besaran yang dijaga konstan pada data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The pressure"
+msgstr "Tekanan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The temperature"
+msgstr "Suhu"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Neither (T and P measured)"
+msgstr "Tidak keduanya (T dan P diukur)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick two different compounds."
+msgstr "Pilih dua senyawa yang berbeda."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Experimental Data"
+msgstr "Data Eksperimen"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Type or paste the measured points, or search the databases. Untick a point in the first column to leave it out of the regression."
+msgstr "Ketik atau tempel titik-titik hasil pengukuran, atau cari di basis data. Hapus centang suatu titik di kolom pertama untuk mengecualikannya dari regresi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature unit of the table"
+msgstr "Satuan suhu pada tabel"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pressure unit of the table"
+msgstr "Satuan tekanan pada tabel"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fit the liquidus temperatures"
+msgstr "Cocokkan suhu liquidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fit the solidus temperatures"
+msgstr "Cocokkan suhu solidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Import the points from a file"
+msgstr "Impor titik-titik dari berkas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Spreadsheet or Text File"
+msgstr "Berkas Spreadsheet atau Teks"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "An XLSX workbook (first sheet), or a CSV, TSV or TXT file. A header row with T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE) and the units, as in T (K), places the columns; without it, the columns go in the order of the table."
+msgstr "Buku kerja XLSX (lembar pertama), atau berkas CSV, TSV, atau TXT. Baris judul dengan T, P, x1, y1 (x1 dan x2 untuk LLE, x1, Liquidus T dan Solidus T untuk SLE) beserta satuannya, seperti T (K), menentukan letak kolom; tanpa baris judul, kolom mengikuti urutan tabel."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Couldn't import {0}: {1}"
+msgstr "Tidak dapat mengimpor {0}: {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "An import replaces the points of the table"
+msgstr "Impor akan menggantikan titik-titik pada tabel"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Paste From the Clipboard"
+msgstr "Tempel dari Papan Klip"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Search the KDB..."
+msgstr "Cari di KDB..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Search the Local Database..."
+msgstr "Cari di Basis Data Lokal..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use All Points"
+msgstr "Gunakan Semua Titik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Clear the Table"
+msgstr "Bersihkan Tabel"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculate the Missing Values"
+msgstr "Hitung Nilai yang Kosong"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculates the empty T, P, x1 or y1 of each point from the values it has, with a model and the parameters of its databank."
+msgstr "Menghitung T, P, x1, atau y1 yang kosong pada setiap titik dari nilai-nilai yang ada, dengan sebuah model dan parameter dari bank datanya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the model whose interaction parameters you want to fit, and check the initial values and the limits of the parameters."
+msgstr "Pilih model yang parameter interaksinya ingin Anda cocokkan, lalu periksa nilai awal dan batas-batas parameternya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Recommended for these compounds and data"
+msgstr "Direkomendasikan untuk senyawa dan data ini"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
+msgid "Parameters"
+msgstr "Parameter"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Parameter"
+msgstr "Parameter"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Initial value"
+msgstr "Nilai awal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Lower limit"
+msgstr "Batas bawah"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Upper limit"
+msgstr "Batas atas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fixed"
+msgstr "Tetap"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Estimate With UNIFAC"
+msgstr "Perkirakan dengan UNIFAC"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Estimate With Modified UNIFAC (Dortmund)"
+msgstr "Perkirakan dengan Modified UNIFAC (Dortmund)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use the Databank Values"
+msgstr "Gunakan Nilai Bank Data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Reset the Parameters"
+msgstr "Atur Ulang Parameter"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Ideal vapor (otherwise Peng-Robinson for the vapor)"
+msgstr "Uap ideal (jika tidak, Peng-Robinson untuk uap)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fit temperature-dependent parameters (A + B T + C T²)"
+msgstr "Cocokkan parameter yang bergantung pada suhu (A + B T + C T²)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fits the parameters at each temperature, and then a parabola in T to them. It needs at least three points at different temperatures."
+msgstr "Mencocokkan parameter pada setiap suhu, lalu mencocokkan sebuah parabola dalam T terhadap parameter tersebut. Diperlukan sedikitnya tiga titik pada suhu yang berbeda."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Fill in the initial value and the limits of every parameter."
+msgstr "Isi nilai awal dan batas setiap parameter."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The lower limit of {0} is above its upper limit."
+msgstr "Batas bawah {0} berada di atas batas atasnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The initial value of {0} is outside its limits."
+msgstr "Nilai awal {0} berada di luar batasnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The Wilson model can't describe two liquid phases. Pick NRTL or UNIQUAC for LLE data."
+msgstr "Model Wilson tidak dapat menggambarkan dua fasa cair. Pilih NRTL atau UNIQUAC untuk data LLE."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Regression Options"
+msgstr "Opsi Regresi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The defaults suit most data: you can go on without changing anything."
+msgstr "Nilai bawaan cocok untuk sebagian besar data: Anda dapat melanjutkan tanpa mengubah apa pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "What the regression minimizes"
+msgstr "Besaran yang diminimalkan oleh regresi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature or Pressure, and Vapor Composition"
+msgstr "Suhu atau Tekanan, dan Komposisi Uap"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The sum of the squared deviations of the calculated bubble temperature or pressure and of the vapor mole fraction. Recommended."
+msgstr "Jumlah kuadrat deviasi suhu atau tekanan gelembung terhitung dan deviasi fraksi mol uap. Direkomendasikan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature or Pressure Only"
+msgstr "Hanya Suhu atau Tekanan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "When the data don't have the vapor composition, or it is less reliable."
+msgstr "Jika data tidak memiliki komposisi uap, atau komposisi uapnya kurang andal."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor Composition Only"
+msgstr "Hanya Komposisi Uap"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "When the temperatures or the pressures are less reliable."
+msgstr "Jika suhu atau tekanannya kurang andal."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Relative deviations (divide each deviation by the measured value)"
+msgstr "Deviasi relatif (bagi setiap deviasi dengan nilai terukur)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Gives the small values as much weight as the large ones."
+msgstr "Memberi bobot yang sama pada nilai kecil dan nilai besar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Optimizer"
+msgstr "Pengoptimal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Tolerance"
+msgstr "Toleransi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The tolerance must be between 1E-14 and 1."
+msgstr "Toleransi harus antara 1E-14 dan 1."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Maximum number of iterations"
+msgstr "Jumlah iterasi maksimum"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The number of iterations must be between 1 and 100000."
+msgstr "Jumlah iterasi harus antara 1 dan 100000."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run"
+msgstr "Jalankan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the regression. You can cancel it at any time, and the best parameters found until then are kept."
+msgstr "Jalankan regresi. Anda dapat membatalkannya kapan saja, dan parameter terbaik yang ditemukan hingga saat itu tetap disimpan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the Regression"
+msgstr "Jalankan Regresi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculate With the Initial Values"
+msgstr "Hitung dengan Nilai Awal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Log"
+msgstr "Log"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the regression before you go on."
+msgstr "Jalankan regresi sebelum Anda melanjutkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data, the model or the options changed after the last run. Run the regression again."
+msgstr "Data, model, atau opsi berubah setelah eksekusi terakhir. Jalankan regresi lagi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The regression failed: {0}"
+msgstr "Regresi gagal: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The regression didn't find any parameters. Check the data and the initial values, and run it again."
+msgstr "Regresi tidak menemukan parameter apa pun. Periksa data dan nilai awal, lalu jalankan lagi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Results"
+msgstr "Hasil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Compare the model with the data. To improve the fit, go back to the data, the model or the options with the steps on the left, and run again."
+msgstr "Bandingkan model dengan data. Untuk memperbaiki kecocokan, kembali ke data, model, atau opsi melalui langkah-langkah di sebelah kiri, lalu jalankan lagi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use These Values as the Initial Values"
+msgstr "Gunakan Nilai Ini sebagai Nilai Awal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
+msgid "Chart"
+msgstr "Grafik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Phase diagram"
+msgstr "Diagram fasa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculated against measured"
+msgstr "Terhitung terhadap terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Deviation of each point"
+msgstr "Deviasi setiap titik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Points"
+msgstr "Titik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use the Results"
+msgstr "Gunakan Hasil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish sends the parameters to the property package editor that opened the regression."
+msgstr "Tombol Selesai mengirimkan parameter ke editor paket properti yang membuka regresi ini."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick what Finish does with the parameters. You can also keep the case and open it again later."
+msgstr "Pilih apa yang dilakukan tombol Selesai terhadap parameter. Anda juga dapat menyimpan kasus ini dan membukanya lagi nanti."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Write the parameters into a property package of the flowsheet"
+msgstr "Tulis parameter ke paket properti di diagram alir"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
+msgid "Property package"
+msgid_plural "Property packages"
+msgstr[0] "Paket properti"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Save the regression case"
+msgstr "Simpan kasus regresi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Add the parameters to an interaction parameter database (XML)"
+msgstr "Tambahkan parameter ke basis data parameter interaksi (XML)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A property package can load the parameters of this file in its editor. Parameters of the same pair and model in the file are replaced."
+msgstr "Paket properti dapat memuat parameter dari berkas ini di editornya. Parameter dengan pasangan dan model yang sama di dalam berkas akan digantikan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Database file"
+msgstr "Berkas basis data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "XML File"
+msgstr "Berkas XML"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Export the table of points (CSV)"
+msgstr "Ekspor tabel titik (CSV)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "CSV file"
+msgstr "Berkas CSV"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "CSV File"
+msgstr "Berkas CSV"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the property package that takes the parameters."
+msgstr "Pilih paket properti yang menerima parameter."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the database file."
+msgstr "Pilih berkas basis data."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the CSV file."
+msgstr "Pilih berkas CSV."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Done"
+msgstr "Selesai"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish did the following:"
+msgstr "Tombol Selesai melakukan hal berikut:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Close the Data Regression without keeping the result? The parameters aren't saved anywhere yet."
+msgstr "Tutup Regresi Data tanpa menyimpan hasilnya? Parameter belum disimpan di mana pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Could not open the case: {0}"
+msgstr "Tidak dapat membuka kasus: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The case uses {0}, which this installation doesn't have in its databanks. Pick another compound."
+msgstr "Kasus ini menggunakan {0}, yang tidak tersedia di bank data instalasi ini. Pilih senyawa lain."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "VLE, T-x-y"
+msgstr "VLE, T-x-y"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "VLE, P-x-y"
+msgstr "VLE, P-x-y"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "VLE, T-P-x-y"
+msgstr "VLE, T-P-x-y"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "LLE, T-x-x"
+msgstr "LLE, T-x-x"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "LLE, P-x-x"
+msgstr "LLE, P-x-x"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "LLE, T-P-x-x"
+msgstr "LLE, T-P-x-x"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "SLE, eutectic"
+msgstr "SLE, eutektik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "SLE, solid solution"
+msgstr "SLE, larutan padat"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "T"
+msgstr "T"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "P"
+msgstr "P"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1, liquid 1"
+msgstr "x1, cairan 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1"
+msgstr "x1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1, liquid 2"
+msgstr "x1, cairan 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "y1"
+msgstr "y1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus T"
+msgstr "Liquidus T"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus T"
+msgstr "Solidus T"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature of the data"
+msgstr "Suhu data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pressure of the data"
+msgstr "Tekanan data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Enter the temperature of the data."
+msgstr "Masukkan suhu data."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Enter the pressure of the data."
+msgstr "Masukkan tekanan data."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Use"
+msgstr "Gunakan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "x1 and y1 are the mole fractions of {0} in the liquid and in the vapor. Paste a block of cells from a spreadsheet with Ctrl+V."
+msgstr "x1 dan y1 adalah fraksi mol {0} dalam cairan dan dalam uap. Tempel blok sel dari spreadsheet dengan Ctrl+V."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "the first compound"
+msgstr "senyawa pertama"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "the clipboard"
+msgstr "papan klip"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The columns of {0} weren't recognized. Name them T, P, x1 and y1, or put them in the order of the table."
+msgstr "Kolom-kolom pada {0} tidak dikenali. Beri nama T, P, x1, dan y1, atau susun sesuai urutan tabel."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} doesn't have any number in the recognized columns."
+msgstr "{0} tidak memiliki angka apa pun di kolom yang dikenali."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: {1} must be between 0 and 1."
+msgstr "Titik {0}: {1} harus antara 0 dan 1."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: {1} is empty."
+msgstr "Titik {0}: {1} kosong."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0} repeats point {1}."
+msgstr "Titik {0} mengulang titik {1}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: {1} must be above zero."
+msgstr "Titik {0}: {1} harus lebih besar dari nol."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The table has fewer points in use than the model has parameters, so the fit isn't unique."
+msgstr "Jumlah titik yang digunakan dalam tabel lebih sedikit daripada jumlah parameter model, sehingga hasil pencocokan tidak unik."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0}: the two liquids have the same composition."
+msgstr "Titik {0}: kedua cairan memiliki komposisi yang sama."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Add at least one point."
+msgstr "Tambahkan sedikitnya satu titik."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The table is empty. Type the points, paste them, import a file, or search the databases."
+msgstr "Tabel masih kosong. Ketik titik-titik, tempelkan, impor berkas, atau cari di basis data."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Herington consistency test: D = {0} %, J = {1} %, D - J = {2} %."
+msgstr "Uji konsistensi Herington: D = {0} %, J = {1} %, D - J = {2} %."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Herington consistency test: D = {0} %."
+msgstr "Uji konsistensi Herington: D = {0} %."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data pass the test (the limit is 10 %)."
+msgstr "Data lolos uji (batasnya 10 %)."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data fail the test (the limit is 10 %): check the vapor compositions, or fit the temperatures or pressures only."
+msgstr "Data tidak lolos uji (batasnya 10 %): periksa komposisi uap, atau cocokkan suhu atau tekanan saja."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The chart shows the points once the table has them."
+msgstr "Grafik menampilkan titik-titik setelah tabel memilikinya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "compound 1"
+msgstr "senyawa 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}"
+msgstr "Fraksi mol {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "T ({0})"
+msgstr "T ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid"
+msgstr "Cairan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor"
+msgstr "Uap"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "P ({0})"
+msgstr "P ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 1"
+msgstr "Cairan 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 2"
+msgstr "Cairan 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus"
+msgstr "Liquidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus"
+msgstr "Solidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the two compounds first."
+msgstr "Pilih kedua senyawa terlebih dahulu."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Calculating point {0} of {1}..."
+msgstr "Menghitung titik {0} dari {1}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "All points already have their values, or they don't have a composition and a temperature or a pressure."
+msgstr "Semua titik sudah memiliki nilainya, atau tidak memiliki komposisi serta suhu atau tekanan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The Wilson model can't describe two liquid phases."
+msgstr "Model Wilson tidak dapat menggambarkan dua fasa cair."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity model for polar and non-ideal liquids, VLE and LLE. Fits A12, A21 and the non-randomness alpha12."
+msgstr "Model aktivitas untuk cairan polar dan non-ideal, VLE dan LLE. Mencocokkan A12, A21, dan parameter ketidakacakan alpha12."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity model for polar and non-ideal liquids, VLE and LLE. Fits A12 and A21."
+msgstr "Model aktivitas untuk cairan polar dan non-ideal, VLE dan LLE. Mencocokkan A12 dan A21."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Activity model for miscible liquids (VLE only). Fits A12 and A21."
+msgstr "Model aktivitas untuk cairan yang saling larut (hanya VLE). Mencocokkan A12 dan A21."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Cubic equation of state for hydrocarbons and gases, also at high pressure. Fits kij."
+msgstr "Persamaan keadaan kubik untuk hidrokarbon dan gas, juga pada tekanan tinggi. Mencocokkan kij."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Equation of state for light gases with hydrocarbons, for example hydrogen. Fits kij."
+msgstr "Persamaan keadaan untuk gas ringan bersama hidrokarbon, misalnya hidrogen. Mencocokkan kij."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Peng-Robinson with a better vapor pressure of polar compounds. Fits kij and kji."
+msgstr "Peng-Robinson dengan perhitungan tekanan uap senyawa polar yang lebih baik. Mencocokkan kij dan kji."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Model: {0}."
+msgstr "Model: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "A12 and A21 are in cal/mol. An estimate from UNIFAC is a good starting point when the databank doesn't have the pair."
+msgstr "A12 dan A21 dalam cal/mol. Perkiraan dari UNIFAC merupakan titik awal yang baik jika bank data tidak memiliki pasangan ini."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The databank of DWSIM has this pair: {0}."
+msgstr "Bank data DWSIM memiliki pasangan ini: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Estimating the parameters..."
+msgstr "Memperkirakan parameter..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} and {1}, {2}, {3} model."
+msgstr "{0} dan {1}, {2}, model {3}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The parameters are fitted at each temperature, and then a parabola in T to them."
+msgstr "Parameter dicocokkan pada setiap suhu, lalu sebuah parabola dalam T dicocokkan terhadap parameter tersebut."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data, the model or the options changed after the last run."
+msgstr "Data, model, atau opsi berubah setelah eksekusi terakhir."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The last run was cancelled; the best parameters found until then are kept."
+msgstr "Eksekusi terakhir dibatalkan; parameter terbaik yang ditemukan hingga saat itu tetap disimpan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The last run failed: {0}"
+msgstr "Eksekusi terakhir gagal: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The last run finished in {0} s. Click Next to see the results."
+msgstr "Eksekusi terakhir selesai dalam {0} s. Klik Berikutnya untuk melihat hasilnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Calculating the points with the initial values of the {0} model..."
+msgstr "Menghitung titik-titik dengan nilai awal model {0}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Fitting the {0} model to {1} points with {2}..."
+msgstr "Mencocokkan model {0} terhadap {1} titik dengan {2}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Point {0} of {1}, evaluation {2}: F = {3}, {4}"
+msgstr "Titik {0} dari {1}, evaluasi {2}: F = {3}, {4}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Evaluation {0}: F = {1}, {2}"
+msgstr "Evaluasi {0}: F = {1}, {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Evaluation {0}, best F = {1}"
+msgstr "Evaluasi {0}, F terbaik = {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculating the curves of the phase diagram..."
+msgstr "Menghitung kurva diagram fasa..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Cancelled."
+msgstr "Dibatalkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
+#, csharp-format
+msgid "Error: {0}"
+msgstr "Kesalahan: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Parameters: {0}"
+msgstr "Parameter: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Objective function: {0}"
+msgstr "Fungsi objektif: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Finished in {0} s."
+msgstr "Selesai dalam {0} s."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Evaluation"
+msgstr "Evaluasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "log10 of the objective function"
+msgstr "log10 fungsi objektif"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The chart follows the objective function while the regression runs."
+msgstr "Grafik mengikuti fungsi objektif selama regresi berjalan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Each evaluation"
+msgstr "Setiap evaluasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Best so far"
+msgstr "Terbaik sejauh ini"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature"
+msgstr "Suhu"
+
+#. the dynamic specification of a stream that holds its pressure.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+msgid "Pressure"
+msgstr "Tekanan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor mole fraction y1"
+msgstr "Fraksi mol uap y1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid mole fraction x1"
+msgstr "Fraksi mol cairan x1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1 of liquid 1"
+msgstr "x1 cairan 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "x1 of liquid 2"
+msgstr "x1 cairan 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus temperature"
+msgstr "Suhu liquidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus temperature"
+msgstr "Suhu solidus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "There aren't any parameters yet."
+msgstr "Belum ada parameter apa pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} parameters for {1} (1) and {2} (2):"
+msgstr "Parameter {0} untuk {1} (1) dan {2} (2):"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Run the regression first."
+msgstr "Jalankan regresi terlebih dahulu."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The data, the model or the options changed after this run. Run the regression again."
+msgstr "Data, model, atau opsi berubah setelah eksekusi ini. Jalankan regresi lagi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "A12(T) = {0} + {1} T + {2} T², R² = {3}"
+msgstr "A12(T) = {0} + {1} T + {2} T², R² = {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "A21(T) = {0} + {1} T + {2} T², R² = {3}"
+msgstr "A21(T) = {0} + {1} T + {2} T², R² = {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "T is in K."
+msgstr "T dalam K."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: average absolute deviation {1}, largest {2} (point {3})."
+msgstr "{0}: deviasi absolut rata-rata {1}, terbesar {2} (titik {3})."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0}: average absolute deviation {1} {2} ({3} %), largest {4} {2} (point {5})."
+msgstr "{0}: deviasi absolut rata-rata {1} {2} ({3} %), terbesar {4} {2} (titik {5})."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} evaluations of the objective function in {1} s."
+msgstr "{0} evaluasi fungsi objektif dalam {1} s."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} ended at one of its limits ({1}). Widen the limits and run again, or check the data."
+msgstr "{0} berhenti di salah satu batasnya ({1}). Perlebar batas tersebut lalu jalankan lagi, atau periksa data."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "The optimizer used all its iterations. Raise the maximum number of iterations, or start from the values found."
+msgstr "Pengoptimal menggunakan seluruh iterasinya. Naikkan jumlah iterasi maksimum, atau mulai dari nilai yang ditemukan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "IPOPT didn't move from the initial values, so the regression went on with Limited Memory BFGS."
+msgstr "IPOPT tidak bergerak dari nilai awal, sehingga regresi dilanjutkan dengan Limited Memory BFGS."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The deviation of {0} is large. Another model, other initial values or the temperature-dependent fit may describe the data better."
+msgstr "Deviasi {0} besar. Model lain, nilai awal lain, atau pencocokan yang bergantung pada suhu mungkin dapat menggambarkan data dengan lebih baik."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "There are fewer points in use than parameters to fit."
+msgstr "Jumlah titik yang digunakan lebih sedikit daripada jumlah parameter yang akan dicocokkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Point"
+msgstr "Titik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} measured"
+msgstr "{0} terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} calculated"
+msgstr "{0} terhitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Deviation"
+msgstr "Deviasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Measured"
+msgstr "Terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculated"
+msgstr "Terhitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Mole fractions and temperatures or pressures share the axes: pick the deviation chart to see them apart."
+msgstr "Fraksi mol dan suhu atau tekanan berbagi sumbu yang sama: pilih grafik deviasi untuk melihatnya secara terpisah."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Calculated = measured"
+msgstr "Terhitung = terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Relative deviation (%)"
+msgstr "Deviasi relatif (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid, measured"
+msgstr "Cairan, terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor, measured"
+msgstr "Uap, terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid, calculated"
+msgstr "Cairan, terhitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Vapor, calculated"
+msgstr "Uap, terhitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}, measured"
+msgstr "Fraksi mol {0}, terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Mole fraction of {0}, calculated"
+msgstr "Fraksi mol {0}, terhitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 1, measured"
+msgstr "Cairan 1, terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 2, measured"
+msgstr "Cairan 2, terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 1, calculated"
+msgstr "Cairan 1, terhitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquid 2, calculated"
+msgstr "Cairan 2, terhitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus, measured"
+msgstr "Liquidus, terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus, measured"
+msgstr "Solidus, terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Liquidus, calculated"
+msgstr "Liquidus, terhitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Solidus, calculated"
+msgstr "Solidus, terhitung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The parameters are in the property package {0}. Solve the flowsheet again to use them."
+msgstr "Parameter sudah berada di paket properti {0}. Selesaikan diagram alir kembali untuk menggunakannya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The case is saved in {0}."
+msgstr "Kasus disimpan di {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The parameters are in the database {0}."
+msgstr "Parameter sudah berada di basis data {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The table of points is in {0}."
+msgstr "Tabel titik disimpan di {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Finish couldn't complete: {0}"
+msgstr "Tombol Selesai tidak dapat menyelesaikan prosesnya: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish didn't keep the parameters anywhere. They are in the summary of the results above."
+msgstr "Tombol Selesai tidak menyimpan parameter di mana pun. Parameter tersebut tercantum dalam ringkasan hasil di atas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point imported from {1}, with the columns {2}."
+msgid_plural "{0} points imported from {1}, with the columns {2}."
+msgstr[0] "{0} titik diimpor dari {1}, dengan kolom {2}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point in use of {1}."
+msgid_plural "{0} points in use of {1}."
+msgstr[0] "{0} titik digunakan dari {1}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "... and {0} more."
+msgid_plural "... and {0} more."
+msgstr[0] "... dan {0} lainnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point couldn't be calculated."
+msgid_plural "{0} points couldn't be calculated."
+msgstr[0] "{0} titik tidak dapat dihitung."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "{0} point in use."
+msgid_plural "{0} points in use."
+msgstr[0] "{0} titik digunakan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "The model couldn't calculate {0} point."
+msgid_plural "The model couldn't calculate {0} points."
+msgstr[0] "Model tidak dapat menghitung {0} titik."
+
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Check"
 msgstr "Pemeriksaan"
@@ -14378,11 +15556,6 @@ msgstr "Ekspresi"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Table"
 msgstr "Tabel"
-
-#. the dynamic specification of a stream that holds its pressure.
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
-msgid "Pressure"
-msgstr "Tekanan"
 
 #. the dynamic specification of a stream that holds its flow.
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
@@ -14766,36 +15939,12 @@ msgid "This process doesn't have a starting flowsheet."
 msgstr "Proses ini tidak memiliki diagram alir awal."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Compounds"
-msgstr "Komponen"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Tick the compounds of the simulation. Search by name, formula or CAS number, and press Enter to tick the first result."
 msgstr "Centang senyawa untuk simulasi. Cari berdasarkan nama, rumus, atau nomor CAS, lalu tekan Enter untuk mencentang hasil pertama."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Name"
-msgstr "Nama"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Search the compounds"
-msgstr "Cari senyawa"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "CAS Number"
-msgstr "Nomor CAS"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Formula"
-msgstr "Rumus"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Type"
 msgstr "Tipe"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Database"
-msgstr "Basis Data"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Show the Properties"
@@ -14880,10 +16029,6 @@ msgstr "Paket properti simulasi"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Add at least one property package."
 msgstr "Tambahkan setidaknya satu paket properti."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
-msgid "Model"
-msgstr "Model"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Configure"
@@ -15167,10 +16312,6 @@ msgstr "Tabel spreadsheet"
 #: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Floating property table"
 msgstr "Tabel properti mengambang"
-
-#: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
-msgid "Chart"
-msgstr "Grafik"
 
 #: engine/DWSIM.Drawing.SkiaSharp/Appearance/AppearanceDescriptors.vb
 msgid "Animation"
@@ -16051,11 +17192,6 @@ msgid "{0} site object"
 msgid_plural "{0} site objects"
 msgstr[0] "{0} objek lokasi"
 
-#: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb engine/DWSIM.UnitOperations/UnitOperations/Crystallizer.vb
-msgid "Property package"
-msgid_plural "Property packages"
-msgstr[0] "Paket properti"
-
 #: engine/DWSIM.SharedClasses/Misc/FlowsheetFileInfo.vb
 #, csharp-format
 msgid "{0} material stream"
@@ -16239,10 +17375,6 @@ msgstr "Aliran dan Produksi"
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Plant Operation"
 msgstr "Operasi Pabrik"
-
-#: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "Data"
-msgstr "Data"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "Choose the compounds, the property package and a typical process, and start from a ready flowsheet."
@@ -19602,11 +20734,6 @@ msgstr "{0}: fasa aliran ditetapkan/ditimpa menjadi '{1}'"
 msgid "{0}: Single-compound Stream detected. Switching to PH Flash"
 msgstr "{0}: Aliran satu senyawa terdeteksi. Beralih ke Flash PH"
 
-#: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
-#, csharp-format
-msgid "Error: {0}"
-msgstr "Kesalahan: {0}"
-
 #: engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb engine/DWSIM.Thermodynamics/PropertyPackages/Base/PropertyPackage.vb
 msgid "Invalid Phase ID"
 msgstr "ID Fasa tidak valid"
@@ -21233,10 +22360,6 @@ msgstr "Neraca Sulfur"
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "Feed Nitrogen and Alkalinity (ADM1 Full and ADM1-S)"
 msgstr "Nitrogen dan Alkalinitas Umpan (ADM1 Full dan ADM1-S)"
-
-#: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
-msgid "Parameters"
-msgstr "Parameter"
 
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "Results && Diagnostics"

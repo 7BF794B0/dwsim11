@@ -75,6 +75,12 @@ Public Class WelcomeWizard
     Public Property Cancelled As Action
 
     ''' <summary>
+    ''' Called before the window closes without Finish. When it returns a question, the window asks it with Yes and No
+    ''' buttons and stays open on No, for example when the user would lose a result that isn't saved.
+    ''' </summary>
+    Public Property ConfirmClose As Func(Of String)
+
+    ''' <summary>
     ''' A step that the window shows after Finish has done its work, when the step is visible: the result of
     ''' Finish (for example a test run). The step isn't listed with the other steps, the window shows only a
     ''' Close button on it, and closing the window from it doesn't call <see cref="Cancelled"/>.
@@ -175,6 +181,9 @@ Public Class WizardProgress
     ''' <summary>What the action is doing now.</summary>
     Public Property Text As String = ""
 
+    ''' <summary>True makes the window update the fields of the step, for example a log or a chart that the action fills.</summary>
+    Public Property RefreshFields As Boolean
+
     Public Sub New()
     End Sub
 
@@ -213,6 +222,9 @@ Public Class WizardActionContext
     ''' <summary>Where a long action reports its progress.</summary>
     Public Property Progress As IProgress(Of WizardProgress)
 
+    ''' <summary>Cancelled when the user clicks Cancel while an action that <see cref="WizardAction.CanCancel"/> runs.</summary>
+    Public Property Cancellation As Threading.CancellationToken
+
 End Class
 
 ''' <summary>
@@ -231,6 +243,9 @@ Public Class WizardAction
 
     ''' <summary>True shows the progress in the bar at the bottom while the action runs.</summary>
     Public Property IsLong As Boolean
+
+    ''' <summary>True keeps the Cancel button enabled while the action runs; a click cancels <see cref="WizardActionContext.Cancellation"/> and doesn't close the window.</summary>
+    Public Property CanCancel As Boolean
 
     ''' <summary>False disables the button or the menu item, for example while the selection is empty.</summary>
     Public Property IsEnabled As Func(Of Boolean)
@@ -396,6 +411,17 @@ Public MustInherit Class WizardField
         Changed?.Invoke()
     End Sub
 
+    ''' <summary>Goes up each time the handler calls <see cref="Rebuild"/>.</summary>
+    Public ReadOnly Property LayoutVersion As Integer
+
+    ''' <summary>
+    ''' The handler calls it after it changed how the field looks (the columns of a table, the options of a choice), so
+    ''' that the window builds the field again the next time it updates the step.
+    ''' </summary>
+    Public Sub Rebuild()
+        _LayoutVersion += 1
+    End Sub
+
 End Class
 
 ''' <summary>One option of a <see cref="WizardChoiceField"/>.</summary>
@@ -541,6 +567,15 @@ Public Class WizardInfoField
     ''' <summary>True draws the text as a warning.</summary>
     Public Property IsWarning As Boolean
 
+    ''' <summary>True draws the text with a fixed-width font, for a log or a table of numbers.</summary>
+    Public Property Monospace As Boolean
+
+    ''' <summary>
+    ''' When it is more than zero, the text sits in a box of this height (in pixels at 100 % scale) that scrolls, and the
+    ''' box shows the end of the text after each update, as a log does.
+    ''' </summary>
+    Public Property LogHeight As Integer
+
 End Class
 
 Public Enum WizardColumnKind
@@ -614,6 +649,13 @@ Public Class WizardTableField
 
     Public Property CanAddRows As Boolean = True
 
+    ''' <summary>
+    ''' True lets the user paste a block of cells (from a spreadsheet, columns split by tabs) with Ctrl+V, from the
+    ''' selected cell on. Rows are added when the block goes past the last row and <see cref="CanAddRows"/> is True.
+    ''' Number cells read the text in the unit that the column shows.
+    ''' </summary>
+    Public Property CanPaste As Boolean
+
     ''' <summary>The values of a new row. When it is Nothing, the new row is empty.</summary>
     Public Property NewRow As Func(Of Object())
 
@@ -663,6 +705,49 @@ Public Class WizardTableField
         Next
         RowsChanged()
     End Sub
+
+    ''' <summary>
+    ''' Pastes a block of text (rows on lines, cells split by tabs or semicolons) from a cell on, and returns the number
+    ''' of cells it changed. <paramref name="toValue"/> turns the text of a cell into the value of a column (by the index
+    ''' of the column), or returns Nothing when the text isn't a value of the column, and then the cell stays as it was.
+    ''' Read-only cells are skipped. Afterwards the handler gets <see cref="CellChanged"/> for each changed cell, and the
+    ''' rows are reloaded.
+    ''' </summary>
+    Public Function PasteText(text As String, startRow As Integer, startColumn As Integer, toValue As Func(Of Integer, String, Object)) As Integer
+        If String.IsNullOrEmpty(text) OrElse startColumn < 0 Then Return 0
+        Dim lines = text.Replace(vbCrLf, vbLf).Replace(vbCr, vbLf).Split({vbLf}, StringSplitOptions.None).ToList()
+        While lines.Count > 0 AndAlso lines(lines.Count - 1).Trim().Length = 0
+            lines.RemoveAt(lines.Count - 1)
+        End While
+        If lines.Count = 0 Then Return 0
+        Dim sep As Char = If(lines.Any(Function(l) l.Contains(vbTab)), vbTab(0), ";"c)
+        Dim changed As New List(Of Tuple(Of Integer, Integer))
+        Dim row = Math.Max(0, startRow)
+        For Each line In lines
+            If row >= Rows.Count Then
+                If Not CanAddRows Then Exit For
+                Rows.Add(CreateRow())
+            End If
+            Dim col = startColumn
+            For Each part In line.Split(sep)
+                If col >= Columns.Count Then Exit For
+                If Not IsReadOnly(row, col) Then
+                    Dim v = toValue(col, part.Trim())
+                    If v IsNot Nothing Then
+                        Rows(row)(col) = v
+                        changed.Add(Tuple.Create(row, col))
+                    End If
+                End If
+                col += 1
+            Next
+            row += 1
+        Next
+        For Each c In changed
+            RaiseCellChanged(c.Item1, c.Item2)
+        Next
+        RowsChanged()
+        Return changed.Count
+    End Function
 
     Public Function AddColumn(id As String, title As String, Optional kind As WizardColumnKind = WizardColumnKind.Text, Optional unit As UnitOfMeasure = UnitOfMeasure.none) As WizardColumn
         Dim c As New WizardColumn With {.Id = id, .Title = title, .Kind = kind, .Unit = unit}
@@ -916,6 +1001,81 @@ Public Class WizardActionField
     Public Function Available() As List(Of WizardAction)
         Dim w = [Step]?.Wizard
         Return Actions.Where(Function(a) a.Run IsNot Nothing OrElse (w IsNot Nothing AndAlso w.CanRun(a))).ToList()
+    End Function
+
+End Class
+
+''' <summary>How a series of a <see cref="WizardChart"/> is drawn.</summary>
+Public Enum WizardSeriesStyle
+    ''' <summary>Markers only, for measured points.</summary>
+    Points = 0
+    ''' <summary>A line through the points, for a calculated curve.</summary>
+    Line = 1
+    ''' <summary>A line with markers on the points.</summary>
+    LineAndPoints = 2
+    ''' <summary>A dashed line.</summary>
+    DashedLine = 3
+End Enum
+
+''' <summary>One series of a <see cref="WizardChart"/>.</summary>
+Public Class WizardChartSeries
+
+    Public Property Title As String = ""
+    Public Property X As Double() = New Double() {}
+    Public Property Y As Double() = New Double() {}
+    Public Property Style As WizardSeriesStyle = WizardSeriesStyle.Line
+
+End Class
+
+''' <summary>An XY chart, described without any interface. Points that aren't finite are left out.</summary>
+Public Class WizardChart
+
+    Public Property Title As String = ""
+    Public Property Subtitle As String = ""
+    Public Property XTitle As String = ""
+    Public Property YTitle As String = ""
+
+    ''' <summary>The text in the middle of an empty chart.</summary>
+    Public Property EmptyText As String = ""
+
+    Public ReadOnly Property Series As New List(Of WizardChartSeries)
+
+    Public Function AddSeries(title As String, x As IEnumerable(Of Double), y As IEnumerable(Of Double), Optional style As WizardSeriesStyle = WizardSeriesStyle.Line) As WizardChartSeries
+        Dim s As New WizardChartSeries With {.Title = title, .X = x.ToArray(), .Y = y.ToArray(), .Style = style}
+        Series.Add(s)
+        Return s
+    End Function
+
+    ''' <summary>True when no series has a finite point.</summary>
+    Public Function IsEmpty() As Boolean
+        For Each s In Series
+            For i = 0 To Math.Min(s.X.Length, s.Y.Length) - 1
+                If Not (Double.IsNaN(s.X(i)) OrElse Double.IsInfinity(s.X(i)) OrElse Double.IsNaN(s.Y(i)) OrElse Double.IsInfinity(s.Y(i))) Then Return False
+            Next
+        Next
+        Return True
+    End Function
+
+End Class
+
+''' <summary>A chart that the step shows, built again each time the step shows or a field of the step changes.</summary>
+Public Class WizardChartField
+
+    Inherits WizardField
+
+    ''' <summary>Builds the chart, or returns Nothing when there isn't anything to draw.</summary>
+    Public Property Content As Func(Of WizardChart)
+
+    ''' <summary>The height of the chart in pixels at 100 % scale.</summary>
+    Public Property Height As Integer = 300
+
+    ''' <summary>The chart to draw now, or Nothing.</summary>
+    Public Function Build() As WizardChart
+        Try
+            Return Content?.Invoke()
+        Catch
+            Return Nothing
+        End Try
     End Function
 
 End Class

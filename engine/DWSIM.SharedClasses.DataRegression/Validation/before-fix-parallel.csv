@@ -1,0 +1,20 @@
+case;model;datatype;method;objfunction;points;parameters;objective;seconds
+1-Propanol-Water-NRTL;NRTL;Txy;IPOPT;Least Squares (min T/P);5;A12=207.1921 A21=1790.1027 alpha12=0.40753913;0.00023194423;9.5
+1-Propanol-Water-UNIQUAC;UNIQUAC;Txy;IPOPT;Least Squares (min T/P);5;A12=155.76525 A21=300.67149;0.033578341;6.1
+1,2-Dichloroethane-N-Heptane-LKP;Lee-Kesler-Plöcker;Pxy;IPOPT;Least Squares (min T/P);17;kij=0.96560995;66204119;6.7
+1,2-Dichloroethane-N-Heptane-SRK;Soave-Redlich-Kwong;Pxy;IPOPT;Least Squares (min T/P);17;kij=-0.49999995;2.3159728E+10;0.7
+2,3-Dimethylbutane-Chloroform-PRSV2_VL;PRSV2-VL;Txy;IPOPT;Least Squares (min T/P);9;TIMEOUT kij=-0.01046 kji=0.0087334592;118.4907;253.4
+Acetonitrile-Nitromethane-PRSV2-VL;PRSV2-VL;Pxy;IPOPT;Least Squares (min T/P);5;kij=0.01528488 kji=0.0041012295;1730985.7;2.7
+Ammonia-Water-NRTL;NRTL;Pxy;IPOPT;Least Squares (min T/P);11;A12=0 A21=0 alpha12=0.2;1.0515164E+13;1.9
+Benzene-Cyclopentane-PR;Peng-Robinson;Pxy;Nelder-Mead Simplex Downhill;Least Squares (min T/P);5;;5.217917E+08;0.3
+Benzene-m-Xylene-SLE;UNIQUAC;TTxSE;IPOPT;Least Squares (min T/P);11;A12=792.76231 A21=4328.623;273250.71;2.1
+Benzene-p-Xylene-SLE;NRTL;TTxSE;Nelder-Mead Simplex Downhill;Least Squares (min T/P);63;A12=9.7685542 A21=9.6923691 alpha12=-5.3490344E-07;963513.05;3.7
+Cyclohexane-Aniline-NRTL;NRTL;Pxy;Truncated Newton;Least Squares (min T/P);9;A12=925.18043 A21=968.65929 alpha12=0.41793532;5067034.5;1.1
+Ethanol-Benzene-SLE;UNIQUAC;TTxSE;IPOPT;Least Squares (min T/P);95;TIMEOUT A12=3772.4305 A21=-2792.5023;403455.16;240.2
+Ethanol-Benzene-UNIQUAC;UNIQUAC;Pxy;IPOPT;Least Squares (min T/P);14;A12=-150.09529 A21=893.06537;1205349.7;2.0
+Methanol-12-Dichloroethane-NRTL;NRTL;Pxy;IPOPT;Least Squares (min T/P);5;A12=288.77608 A21=926.32882 alpha12=0.13159834;83377.131;4.5
+ss-11-1-propanol-water-nrtl;NRTL;Txy;IPOPT;Least Squares (min T/P);5;A12=207.1921 A21=1790.1027 alpha12=0.40753913;0.00023194423;8.0
+ss-11-1-propanol-water-uniquac;UNIQUAC;Txy;IPOPT;Least Squares (min T/P);5;A12=155.76525 A21=300.67149;0.033578341;6.0
+ss-11-ethanol-benzene-uniquac;UNIQUAC;Pxy;IPOPT;Least Squares (min T/P);14;A12=-150.09529 A21=893.06537;1205349.7;2.5
+ss-11-water-benzene-lle-uniquac;UNIQUAC;Txx;Nelder-Mead Simplex Downhill;Least Squares (min T/P+y/x);3;;NaN;0.3
+Water-Benzene-LLE-UNIQUAC;UNIQUAC;Txx;Nelder-Mead Simplex Downhill;Least Squares (min T/P+y/x);3;;NaN;0.3

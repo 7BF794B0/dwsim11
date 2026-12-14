@@ -2424,10 +2424,6 @@ msgid "To"
 msgstr "Ke"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "T"
-msgstr "T"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Vapor fraction"
 msgstr "Fraksi uap"
 
@@ -4051,10 +4047,6 @@ msgid "The point cloud does not have any point."
 msgstr "Awan titik tidak memiliki titik apa pun."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudOctree.cs
-msgid "Done"
-msgstr "Selesai"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudOctree.cs
 msgid "Counting the points"
 msgstr "Menghitung titik"
 
@@ -4346,6 +4338,12 @@ msgstr "Ekspor Pabrik 3D (GLB, IFC, Halaman Web, OBJ)..."
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D tertutup secara tak terduga dengan Vulkan atau Direct3D, yang terjadi pada beberapa driver grafis. DWSIM 3D dibuka lagi dengan OpenGL, dan DWSIM akan menggunakan OpenGL untuk DWSIM 3D mulai sekarang. Anda dapat mengubahnya di pengaturan."
+
+#~ msgid "T"
+#~ msgstr "T"
+
+#~ msgid "Done"
+#~ msgstr "Selesai"
 
 #~ msgid "Export 3D Plant (GLB, IFC, Web Page)..."
 #~ msgstr "Ekspor Pabrik 3D (GLB, IFC, Halaman Web)..."

@@ -18,6 +18,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
         Public Property ParameterText As String
         Public Property IsException As Boolean
         Public Property ExceptionMessage As String
+        ''' <summary>The parameters of this evaluation.</summary>
+        Public Property Parameters As Double()
     End Class
 
     Public Class LogEventArgs
@@ -165,6 +167,10 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                         problem.AddOption("max_iter", Convert.ToInt32(currcase.maxits))
                         problem.AddOption("mu_strategy", "adaptive")
                         problem.AddOption("hessian_approximation", "limited-memory")
+                        'an objective in Pa² can be 1E13 at the start: IPOPT then takes the first point as optimal, so the
+                        'objective is scaled to about 1 there
+                        Dim f0 = FunctionValue(initval2)
+                        If f0 > 1.0 AndAlso Not Double.IsInfinity(f0) AndAlso f0 < Double.MaxValue Then problem.AddOption("obj_scaling_factor", 1.0 / f0)
                         status = problem.SolveProblem(initval2, obj, Nothing, Nothing, Nothing, Nothing)
                     End Using
                 Case "Particle Swarm", "Local Unimodal Sampling", "Gradient Descent", "Differential Evolution",
@@ -295,7 +301,7 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                 Select Case CurrentCase.datatype
                     Case DataType.Pxy, DataType.Txy
                         PropertyPackage.FlashAlgorithm = New FlashAlgorithms.NestedLoops
-                        ConfigureProppackIPs(CurrentCase.model, x, useTDep:=False)
+                        ConfigureProppackIPs(CurrentCase.model, x, useTDep:=TDep.Enabled)
                         If PVF Then
                             RunBubT(CurrentCase.model, x, np, Vx1, VP, VT, VTc, Vyc, doparallel, poptions)
                         Else
@@ -303,15 +309,16 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                         End If
                         vartext = BuildParameterText(CurrentCase.model, x)
                     Case DataType.TPxy
+                        PropertyPackage.FlashAlgorithm = New FlashAlgorithms.NestedLoops
+                        ConfigureProppackIPs(CurrentCase.model, x, useTDep:=TDep.Enabled)
+                        RunTPxyFlashLoop(np, Vx1, Vy, VT, VP, Vx1c, Vyc)
+                        vartext = BuildParameterText(CurrentCase.model, x)
                     Case DataType.Pxx, DataType.Txx
-                        PropertyPackage.FlashAlgorithm = New FlashAlgorithms.SimpleLLE
-                        Dim flashinstance As FlashAlgorithms.SimpleLLE = TryCast(PropertyPackage.FlashBase, FlashAlgorithms.SimpleLLE)
-                        If flashinstance IsNot Nothing Then
-                            With flashinstance
-                                .UseInitialEstimatesForPhase1 = True
-                                .UseInitialEstimatesForPhase2 = True
-                            End With
-                        End If
+                        'the package's FlashBase is always the universal flash, so the LLE flash is an instance of its own
+                        Dim flashinstance As New FlashAlgorithms.SimpleLLE With {
+                            .UseInitialEstimatesForPhase1 = True,
+                            .UseInitialEstimatesForPhase2 = True
+                        }
                         ConfigureProppackIPs(CurrentCase.model, x, useTDep:=TDep.Enabled)
                         RunLLEFlashPTLoop(flashinstance, np, Vx1, Vx2, VP, VT, Vx1c, Vx2c)
                         vartext = BuildParameterText(CurrentCase.model, x)
@@ -319,12 +326,9 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                         RunTPxxFlashLoop(CurrentCase.model, x, np, Vx1, Vx2, VT, VP, Vx1c, Vx2c)
                         vartext = BuildParameterText(CurrentCase.model, x)
                     Case DataType.TTxSE, DataType.TTxSS
-                        If CurrentCase.datatype = DataType.TTxSE Then
-                            PropertyPackage.FlashAlgorithm = New FlashAlgorithms.NestedLoopsSLE
-                        Else
-                            PropertyPackage.FlashAlgorithm = New FlashAlgorithms.NestedLoopsSLE With {.SolidSolution = True}
-                        End If
-                        ConfigureProppackIPs(CurrentCase.model, x, useTDep:=False)
+                        'the package's FlashBase is always the universal flash, so the SLE flash is an instance of its own
+                        _sleSolidSolution = CurrentCase.datatype = DataType.TTxSS
+                        ConfigureProppackIPs(CurrentCase.model, x, useTDep:=TDep.Enabled)
                         RunSLEFlashes(np, Vx1, VP, VTL, VTS, VTLc, VTSc,
                                       CurrentCase.useTLdata, CurrentCase.useTSdata,
                                       doparallel, poptions)
@@ -343,6 +347,17 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                             CurrentCase.calctl.Add(0.0#)
                             CurrentCase.calcts.Add(0.0#)
                             f += ComputeVLEResidual(CurrentCase.objfunction, PVF, VTc(i), VT(i), VPc(i), VP(i), Vyc(i), Vy(i))
+                        Next
+                    Case DataType.TPxy
+                        For i = 0 To np - 1
+                            CurrentCase.calct.Add(VT(i))
+                            CurrentCase.calcp.Add(VP(i))
+                            CurrentCase.calcy.Add(Vyc(i))
+                            CurrentCase.calcx1l1.Add(Vx1c(i))
+                            CurrentCase.calcx1l2.Add(0.0#)
+                            CurrentCase.calctl.Add(0.0#)
+                            CurrentCase.calcts.Add(0.0#)
+                            f += ComputeTPxyResidual(CurrentCase.objfunction, Vx1c(i), Vx1(i), Vyc(i), Vy(i))
                         Next
                     Case DataType.Pxx, DataType.Txx
                         If Math.Abs(Vx1(0) - Vx1c(0)) > Math.Abs(Vx1(0) - Vx2c(0)) Then
@@ -395,7 +410,8 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                     RaiseEvent IterationCompleted(Me, New IterationEventArgs With {
                         .Iteration = IterationCount,
                         .FunctionValue = f,
-                        .ParameterText = vartext
+                        .ParameterText = vartext,
+                        .Parameters = CType(x.Clone(), Double())
                     })
                 End If
 
@@ -433,8 +449,10 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                     x2(i) = x(i) * (1 + epsilon)
                     x3(i) = x(i) * (1 - epsilon)
                 Else
-                    x2(i) = x(i) + epsilon / 1000
-                    x3(i) = x(i) - epsilon / 1000
+                    'at zero the step follows the width of the limits: 1E-5 for a kij, 0.1 cal/mol for an activity parameter
+                    Dim h = epsilon / 1000 * Math.Max(1.0, GradientRange(i))
+                    x2(i) = x(i) + h
+                    x3(i) = x(i) - h
                 End If
                 f2(i) = FunctionValue(x2)
                 f3(i) = FunctionValue(x3)
@@ -444,6 +462,14 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
         End Function
 
 #End Region
+
+        ''' <summary>The width between the limits of a parameter of the current case, or 1 when the case doesn't have them.</summary>
+        Private Function GradientRange(i As Integer) As Double
+            If CurrentCase Is Nothing Then Return 1.0
+            Dim lo = CaseAccessor.GetLowerBound(CurrentCase, i), hi = CaseAccessor.GetUpperBound(CurrentCase, i)
+            Dim w = hi - lo
+            Return If(w > 0 AndAlso Not Double.IsInfinity(w), w, 1.0)
+        End Function
 
 #Region "Per-objective residual formulas"
 
@@ -492,6 +518,16 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                 Case Else
                     Return 0.0
             End Select
+        End Function
+
+        ''' <summary>VLE points with both T and P measured: the residual is on the liquid and the vapor compositions.</summary>
+        Private Shared Function ComputeTPxyResidual(objfn As String,
+                                                    Vx1ci As Double, Vx1i As Double,
+                                                    Vyci As Double, Vyi As Double) As Double
+            If objfn.StartsWith("Weighted", StringComparison.Ordinal) Then
+                Return ((Vx1ci - Vx1i) / Math.Max(Vx1i, 0.000001)) ^ 2 + ((Vyci - Vyi) / Math.Max(Vyi, 0.000001)) ^ 2
+            End If
+            Return (Vx1ci - Vx1i) ^ 2 + (Vyci - Vyi) ^ 2
         End Function
 
         Private Shared Function ComputeTPxxResidual(objfn As String,
@@ -557,6 +593,11 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                             New Double(,) {{0.0#, x(2)}, {x(2), 0.0#}}, Nothing, Nothing, Nothing, Nothing)
                     End If
             End Select
+            'the equations of state keep a kij matrix that they build when the material stream is set, which
+            'AddCompounds did before the new parameters were in: without this, the direct bubble point calls
+            '(DW_CalcBubT/DW_CalcBubP) use the parameters of the previous evaluation
+            PropertyPackage.AreModelParametersDirty = True
+            PropertyPackage.RunPostMaterialStreamSetRoutine()
         End Sub
 
         Private Function BuildParameterText(model As String, x As Double()) As String
@@ -688,11 +729,27 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                     .InitialEstimatesForPhase1 = New Double() {Vx1(i), 1 - Vx1(i)}
                     .InitialEstimatesForPhase2 = New Double() {Vx2(i), 1 - Vx2(i)}
                 End With
-                Dim r = PropertyPackage.FlashBase.Flash_PT(
+                Dim r = flashinstance.Flash_PT(
                     New Double() {(Vx1(i) + Vx2(i)) / 2, 1 - (Vx1(i) + Vx2(i)) / 2},
                     VP(0), VT(i), PropertyPackage)
                 Vx1c(i) = r(2)(0)
                 Vx2c(i) = r(6)(0)
+            Next
+        End Sub
+
+        ''' <summary>
+        ''' A PT flash of the mixture halfway between the measured liquid and vapor, at the measured T and P, gives the
+        ''' calculated compositions of both phases.
+        ''' </summary>
+        Private Sub RunTPxyFlashLoop(np As Integer,
+                                     Vx1 As ArrayList, Vy As ArrayList,
+                                     VT As ArrayList, VP As ArrayList,
+                                     Vx1c As ArrayList, Vyc As ArrayList)
+            For i = 0 To np - 1
+                Dim z1 As Double = (CDbl(Vx1(i)) + CDbl(Vy(i))) / 2
+                Dim r = PropertyPackage.FlashBase.Flash_PT(New Double() {z1, 1 - z1}, VP(i), VT(i), PropertyPackage)
+                Vx1c(i) = r(2)(0)
+                Vyc(i) = r(3)(0)
             Next
         End Sub
 
@@ -713,6 +770,19 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
             Next
         End Sub
 
+        Private _sleSolidSolution As Boolean
+
+        ''' <summary>
+        ''' A liquidus (liquid fraction 0.999) or solidus (liquid fraction 0.001) temperature, by the pressure and solid
+        ''' fraction flash of the SLE flash, as the phase diagrams of DWSIM calculate them. Flash_PV takes a vapor fraction
+        ''' and would give a dew point. One instance per call, so that the parallel points don't share it.
+        ''' </summary>
+        Private Function SleTemperature(x1 As Double, P As Double, liquidFraction As Double, Test As Double) As Double
+            Dim flash As New FlashAlgorithms.NestedLoopsSLE With {.SolidSolution = _sleSolidSolution}
+            Dim r = flash.Flash_PSF(New Double() {x1, 1 - x1}, P, 1 - liquidFraction, If(Test > 0, Test, 0.0), PropertyPackage)
+            Return r(4)
+        End Function
+
         Private Sub RunSLEFlashes(np As Integer,
                                   Vx1 As ArrayList, VP As ArrayList,
                                   VTL As ArrayList, VTS As ArrayList,
@@ -724,14 +794,12 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
                     Dim task1 As Task = Task.Factory.StartNew(Sub() Parallel.For(0, np, poptions,
                         Sub(ipar)
                             If useTL Then
-                                Dim r = PropertyPackage.FlashBase.Flash_PV(New Double() {Vx1(ipar), 1 - Vx1(ipar)}, VP(0), 0.999, VTL(ipar), PropertyPackage)
-                                VTLc(ipar) = r(4)
+                                VTLc(ipar) = SleTemperature(Vx1(ipar), VP(0), 0.999, VTL(ipar))
                             Else
                                 VTLc(ipar) = 0.0#
                             End If
                             If useTS Then
-                                Dim r = PropertyPackage.FlashBase.Flash_PV(New Double() {Vx1(ipar), 1 - Vx1(ipar)}, VP(0), 0.001, VTS(ipar), PropertyPackage)
-                                VTSc(ipar) = r(4)
+                                VTSc(ipar) = SleTemperature(Vx1(ipar), VP(0), 0.001, VTS(ipar))
                             Else
                                 VTSc(ipar) = 0.0#
                             End If
@@ -743,14 +811,12 @@ Namespace Global.DWSIM.SharedClasses.DataRegression.Engine
             Else
                 For i = 0 To np - 1
                     If useTL Then
-                        Dim r = PropertyPackage.FlashBase.Flash_PV(New Double() {Vx1(i), 1 - Vx1(i)}, VP(0), 0.999, VTL(i), PropertyPackage)
-                        VTLc(i) = r(4)
+                        VTLc(i) = SleTemperature(Vx1(i), VP(0), 0.999, VTL(i))
                     Else
                         VTLc(i) = 0.0#
                     End If
                     If useTS Then
-                        Dim r = PropertyPackage.FlashBase.Flash_PV(New Double() {Vx1(i), 1 - Vx1(i)}, VP(0), 0.001, VTS(i), PropertyPackage)
-                        VTSc(i) = r(4)
+                        VTSc(i) = SleTemperature(Vx1(i), VP(0), 0.001, VTS(i))
                     Else
                         VTSc(i) = 0.0#
                     End If

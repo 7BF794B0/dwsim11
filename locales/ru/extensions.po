@@ -2430,10 +2430,6 @@ msgid "To"
 msgstr "Куда"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
-msgid "T"
-msgstr "T"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs
 msgid "Vapor fraction"
 msgstr "Доля пара"
 
@@ -4099,10 +4095,6 @@ msgid "The point cloud does not have any point."
 msgstr "В облаке точек нет ни одной точки."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudOctree.cs
-msgid "Done"
-msgstr "Готово"
-
-#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/PointCloud/CloudOctree.cs
 msgid "Counting the points"
 msgstr "Подсчет точек"
 
@@ -4398,6 +4390,12 @@ msgstr "Экспортировать 3D-установку (GLB, IFC, веб-с�
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D неожиданно закрылся при работе с Vulkan или Direct3D, что случается с некоторыми графическими драйверами. Он снова открывается с OpenGL, и с этого момента DWSIM будет использовать OpenGL для DWSIM 3D. Это можно изменить в настройках."
+
+#~ msgid "T"
+#~ msgstr "T"
+
+#~ msgid "Done"
+#~ msgstr "Готово"
 
 #~ msgid "Export 3D Plant (GLB, IFC, Web Page)..."
 #~ msgstr "Экспортировать 3D-установку (GLB, IFC, веб-страница)..."

@@ -1,0 +1,20 @@
+case;model;datatype;method;points;parameters;objective;evaluations;deviations;warnings;seconds
+1-Propanol-Water-NRTL;NRTL;Txy;IPOPT;5;A12=207.1921 A21=1790.1027 alpha12=0.40753913;0.00023194423;1251;Temperature:AAD=0.005472C,AARD%=0.001514 VaporFraction:AAD=0.007958,AARD%=1.725;;8.0
+1-Propanol-Water-UNIQUAC;UNIQUAC;Txy;IPOPT;5;A12=155.76525 A21=300.67149;0.033578341;119;Temperature:AAD=0.07155C,AARD%=0.01974 VaporFraction:AAD=0.01011,AARD%=2.196;;6.9
+1,2-Dichloroethane-N-Heptane-LKP;Lee-Kesler-Plöcker;Pxy;IPOPT;17;kij=0.9603;6996826.8;36;Pressure:AAD=4.023mmHg,AARD%=0.7872 VaporFraction:AAD=0.009005,AARD%=1.419;;5.6
+1,2-Dichloroethane-N-Heptane-SRK;Soave-Redlich-Kwong;Pxy;IPOPT;17;kij=0.045462946;5307561.2;8117;Pressure:AAD=2.807mmHg,AARD%=0.594 VaporFraction:AAD=0.01257,AARD%=1.792;;5.8
+2,3-Dimethylbutane-Chloroform-PRSV2_VL;PRSV2-VL;Txy;IPOPT;9;TIMEOUT kij=0.0051686549 kji=0.0087089055;0.58369942;77;Temperature:AAD=0.2393C,AARD%=0.07252 VaporFraction:AAD=0.007478,AARD%=3.262;;244.7
+Acetonitrile-Nitromethane-PRSV2-VL;PRSV2-VL;Pxy;IPOPT;5;kij=0.01528488 kji=0.0041012295;1730985.7;1162;Pressure:AAD=0.431kPa,AARD%=0.5829 VaporFraction:AAD=0.01646,AARD%=3.956;;2.4
+Ammonia-Water-NRTL;NRTL;Pxy;IPOPT;11;A12=1416.872 A21=-1645.8656 alpha12=0.2;3.6470756E+11;398;Pressure:AAD=0.113MPa,AARD%=3.432 VaporFraction:AAD=0.009858,AARD%=135.7;OptimizerSwitched LargeDeviation;2.8
+Benzene-Cyclopentane-PR;Peng-Robinson;Pxy;Nelder-Mead Simplex Downhill;5;kij=0.01777848;902240.09;32;Pressure:AAD=0.00345bar,AARD%=1.002 VaporFraction:AAD=0.007261,AARD%=3.666;;0.7
+Benzene-m-Xylene-SLE;UNIQUAC;TTxSE;IPOPT;11;A12=-1.4177821 A21=-12.924696;32.538637;1674;LiquidusTemperature:AAD=1.38K,AARD%=0.6141;;17.5
+Benzene-p-Xylene-SLE;NRTL;TTxSE;Nelder-Mead Simplex Downhill;63;A12=-7.0084092 A21=-6.3879534 alpha12=0.46207495;22.337519;250;LiquidusTemperature:AAD=0.4983K,AARD%=0.1905;IterationLimit;10.6
+Cyclohexane-Aniline-NRTL;NRTL;Pxy;Truncated Newton;9;A12=925.18043 A21=968.65929 alpha12=0.42215689;4989404.2;589;Pressure:AAD=0.004708bar,AARD%=1.479 VaporFraction:AAD=0.001509,AARD%=0.1527;IterationLimit;1.1
+Ethanol-Benzene-SLE;UNIQUAC;TTxSE;IPOPT;95;A12=-146.44676 A21=898.15933;973.41105;540;LiquidusTemperature:AAD=1.682K,AARD%=0.7818;OptimizerSwitched;43.5
+Ethanol-Benzene-UNIQUAC;UNIQUAC;Pxy;IPOPT;14;A12=-150.09529 A21=893.06537;1205349.7;127;Pressure:AAD=0.002529bar,AARD%=0.7321 VaporFraction:AAD=0.007265,AARD%=1.989;;1.1
+Methanol-12-Dichloroethane-NRTL;NRTL;Pxy;IPOPT;5;A12=288.77608 A21=926.32882 alpha12=0.13159834;83377.131;975;Pressure:AAD=0.001148bar,AARD%=0.176 VaporFraction:AAD=0.01043,AARD%=1.631;;2.0
+ss-11-1-propanol-water-nrtl;NRTL;Txy;IPOPT;5;A12=207.1921 A21=1790.1027 alpha12=0.40753913;0.00023194423;1251;Temperature:AAD=0.005472C,AARD%=0.001514 VaporFraction:AAD=0.007958,AARD%=1.725;;3.5
+ss-11-1-propanol-water-uniquac;UNIQUAC;Txy;IPOPT;5;A12=155.76525 A21=300.67149;0.033578341;119;Temperature:AAD=0.07155C,AARD%=0.01974 VaporFraction:AAD=0.01011,AARD%=2.196;;3.1
+ss-11-ethanol-benzene-uniquac;UNIQUAC;Pxy;IPOPT;14;A12=-150.09529 A21=893.06537;1205349.7;127;Pressure:AAD=0.002529bar,AARD%=0.7321 VaporFraction:AAD=0.007265,AARD%=1.989;;1.1
+ss-11-water-benzene-lle-uniquac;UNIQUAC;Txx;Nelder-Mead Simplex Downhill;3;A12=587.24694 A21=1735.4368;4.2982568E-07;250;FirstLiquidFraction:AAD=0.0002974,AARD%=0.02976 SecondLiquidFraction:AAD=0.000404,AARD%=19.27;IterationLimit;0.5
+Water-Benzene-LLE-UNIQUAC;UNIQUAC;Txx;Nelder-Mead Simplex Downhill;3;A12=587.24694 A21=1735.4368;4.2982568E-07;250;FirstLiquidFraction:AAD=0.0002974,AARD%=0.02976 SecondLiquidFraction:AAD=0.000404,AARD%=19.27;IterationLimit;0.5
