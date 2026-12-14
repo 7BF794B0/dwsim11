@@ -6389,6 +6389,16 @@ func _run_construction() -> void:
 	var info := {"start": "2027-01-01", "days": 730.0, "months": 24.0, "monthsBasis": "default",
 		"stages": [{"key": "site", "name": "Site", "start": 0.0, "end": 146.0}, {"key": "equipment", "name": "Equipment", "start": 219.0, "end": 453.0}],
 		"tasks": tasks, "cost": {"has": true, "total": 2.0e6, "currency": "USD", "curve": [[0.0, 0.0], [730.0, 2.0e6]]}}
+	# a sequence that DWSIM wrote for the scene ("--construction-info=file", for the pictures of the docs) takes the place
+	# of the one made here
+	var days_to_show := [100.0, 250.0, 730.0]
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--construction-info="):
+			var parsed = JSON.parse_string(FileAccess.get_file_as_string(arg.substr(20)))
+			if parsed is Dictionary:
+				info = parsed
+				var total := float(info.get("days", 730.0))
+				days_to_show = [roundf(total * 0.15), roundf(total * 0.5), roundf(total * 0.62), total]
 	res["equipment"] = eq.size()
 	res["lines"] = lines.size()
 	var c: PlantConstruction = main.construction
@@ -6404,7 +6414,7 @@ func _run_construction() -> void:
 	var shown := func(id) -> bool:
 		var n: Node3D = main.entries[id]["node"]
 		return n.visible
-	for d in [100.0, 250.0, 730.0]:
+	for d in days_to_show:
 		c.set_day(d)
 		await _wait(0.3)
 		var vis_eq := 0

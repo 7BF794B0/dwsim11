@@ -348,6 +348,11 @@ func _build_panel() -> void:
 	_tree.set_column_expand_ratio(0, 2)
 	_tree.set_column_expand(1, true)
 	_tree.set_column_expand_ratio(1, 3)
+	_tree.set_column_expand(2, false)
+	_tree.set_column_custom_minimum_width(2, 100)
+	_tree.set_column_expand(3, false)
+	_tree.set_column_custom_minimum_width(3, 56)
+	_style_tree(_tree)
 	_tree.item_edited.connect(_item_edited)
 	_tree.item_selected.connect(func():
 		var it := _tree.get_selected()
@@ -373,6 +378,7 @@ func _build_panel() -> void:
 	all.focus_mode = Control.FOCUS_NONE
 	all.pressed.connect(func(): edit({"op": "reset"}))
 	buttons.add_child(all)
+	main.hud.add_child(panel)
 
 
 func _stage_names() -> Array:
@@ -534,3 +540,26 @@ func _fill_status() -> void:
 		_cost.text = tr("Cost to date: %s of %s") % [money(cost_at(day)), money(float(cost.get("total", 0.0)))]
 	else:
 		_cost.text = tr("Run the techno-economic analysis to see the cost by date.")
+
+
+## The light look of the panels for the table: a pale background, dark text, light column titles and a blue selection.
+func _style_tree(t: Tree) -> void:
+	var flat := func(c: Color) -> StyleBoxFlat:
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = c
+		sb.set_corner_radius_all(3)
+		sb.content_margin_left = 4
+		sb.content_margin_right = 4
+		sb.content_margin_top = 2
+		sb.content_margin_bottom = 2
+		return sb
+	t.add_theme_stylebox_override("panel", flat.call(Color(1, 1, 1, 0.65)))
+	t.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	for k in ["title_button_normal", "title_button_hover", "title_button_pressed"]:
+		t.add_theme_stylebox_override(k, flat.call(Color(0.9, 0.92, 0.95)))
+	for k in ["selected", "selected_focus"]:
+		t.add_theme_stylebox_override(k, flat.call(Color(0.76, 0.86, 0.98)))
+	for k in ["font_color", "font_selected_color", "title_button_color", "font_hovered_color"]:
+		t.add_theme_color_override(k, INK)
+	t.add_theme_color_override("guide_color", Color(0.86, 0.88, 0.91))
+	t.add_theme_color_override("relationship_line_color", Color(0, 0, 0, 0))
