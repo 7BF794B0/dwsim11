@@ -321,6 +321,35 @@ El control deslizante del panel elige el día, y **Reproducir** lo hace avanzar 
 
 En un script, Plant3D.Of(fs).Construction da el plan con sus fechas y su costo, y cambia el inicio, la duración, una etapa o un elemento; el asistente de IA hace lo mismo con sus herramientas de construcción.
 
+#### Realidad virtual
+
+Usted puede recorrer la planta como el operador de campo con un visor de RV para PC, como un Meta Quest con Link o Air Link, un Valve Index, un HTC Vive o un visor Windows Mixed Reality. Primero inicie el runtime OpenXR del visor (SteamVR o la aplicación Meta Quest Link) y configúrelo como el activo. Luego elija **CAD \> Recorrer la planta en RV (DWSIM 3D)** en DWSIM. Si la ventana 3D ya está abierta para el diagrama de flujo, DWSIM la cierra y la vuelve a abrir en RV, porque el visor se inicia junto con la ventana. Usted empieza en la puerta de la sala de control, como lo hace el operador de campo en la pantalla, y el equipo de protección se abre en la tableta. Los controles reemplazan a las teclas:
+
+- **Palanca izquierda:** camina hacia donde usted mira, y corre cuando usted la presiona.
+
+- **Palanca derecha:** lo gira 30 grados a la izquierda o a la derecha. Cuando usted la empuja hacia adelante, apunta un arco de teletransporte, y usted salta a su extremo cuando la suelta.
+
+- **Gatillo derecho:** apunta a un elemento y muestra su tarjeta sobre su muñeca izquierda.
+
+- **A:** usa lo que está cerca: toma una válvula, lee un indicador, y sube o baja de una escalera marinera.
+
+- **B:** suelta una válvula o cierra el panel que está abierto.
+
+- **X:** abre la radio.
+
+- **Y o el botón de menú:** muestra u oculta la tableta en su mano izquierda.
+
+Mientras usted sostiene una válvula, la palanca derecha la abre y la cierra. Cuando usted lee un indicador, aparece un teclado numérico en la tableta, y usted escribe la lectura con el puntero derecho y el gatillo. La tableta lleva los paneles de la ventana, así que la radio, el equipo de protección y los menús funcionan en RV de la misma manera que en la pantalla. En RV, la ventana usa como máximo la calidad media, para que el visor mantenga su tasa de fotogramas. Si el visor no se inicia, la ventana indica el motivo y se queda en la pantalla.
+
+
+
+
+![El operador de campo en RV junto a V-200, con la tarjeta del recipiente sobre la muñeca izquierda.](images/screens_3d/vr.jpg)
+
+*El operador de campo en RV junto a V-200, con la tarjeta del recipiente sobre la muñeca izquierda.*
+
+
+
 #### Sala de control, rondas y mantenimiento
 
 Usted puede construir una sala de control a partir de la categoría Edificios (*Buildings*) del menú Área de la planta (*Site*) (consulte Construcción del área de la planta, más abajo). De vez en cuando, un operador o un ingeniero sale de ella, visita de dos a cuatro unidades (primero las que están en alarma), se detiene en cada una para escribir una nota sobre su alarma, su error o sus valores principales, y regresa. También salen cuadrillas de mantenimiento, ponen conos y cinta alrededor de una unidad, y sueldan, amolan, martillan o ajustan pernos allí durante un rato, con chispas y sonidos, y una segunda persona hace guardia de incendio mientras el soldador trabaja. K, o la última fila del menú Área de la planta, muestra el panel con las últimas notas y trabajos.

@@ -321,6 +321,35 @@ Le curseur du panneau choisit le jour, et **Lecture** le fait avancer à une sem
 
 Dans un script, Plant3D.Of(fs).Construction donne le planning avec ses dates et son coût, et modifie le début, la durée, une étape ou un élément ; l’assistant IA fait de même avec ses outils de construction.
 
+#### Réalité virtuelle
+
+Vous pouvez parcourir l’installation en tant qu’opérateur extérieur avec un casque de RV pour PC, par exemple un Meta Quest avec Link ou Air Link, un Valve Index, un HTC Vive ou un casque Windows Mixed Reality. Démarrez d’abord le runtime OpenXR du casque (SteamVR ou l’application Meta Quest Link) et définissez-le comme runtime actif. Choisissez ensuite **CAO \> Parcourir l’installation en RV (DWSIM 3D)** dans DWSIM. Si la fenêtre 3D est déjà ouverte pour le schéma de procédé, DWSIM la ferme et la rouvre en RV, parce que le casque démarre en même temps que la fenêtre. Vous commencez à la porte de la salle de contrôle, comme l’opérateur extérieur le fait à l’écran, et le kit d’équipement de protection s’ouvre sur la tablette. Les manettes remplacent les touches :
+
+- **Stick gauche :** vous fait marcher dans la direction où vous regardez, et vous fait courir lorsque vous l’enfoncez.
+
+- **Stick droit :** vous fait pivoter de 30 degrés vers la gauche ou vers la droite. Lorsque vous le poussez vers l’avant, il vise avec un arc de téléportation, et vous sautez à l’extrémité de l’arc lorsque vous le relâchez.
+
+- **Gâchette droite :** pointe un équipement et affiche sa fiche au-dessus de votre poignet gauche.
+
+- **A :** utilise ce qui est proche : il prend une vanne, lit un cadran, et prend ou quitte une échelle.
+
+- **B :** lâche une vanne ou ferme le panneau ouvert.
+
+- **X :** ouvre la radio.
+
+- **Y ou le bouton de menu :** affiche ou masque la tablette dans votre main gauche.
+
+Pendant que vous tenez une vanne, le stick droit l’ouvre et la ferme. Lorsque vous lisez un cadran, un pavé numérique s’affiche sur la tablette, et vous saisissez la valeur lue avec le pointeur droit et la gâchette. La tablette porte les panneaux de la fenêtre, si bien que la radio, le kit et les menus fonctionnent en RV de la même façon qu’à l’écran. En RV, la fenêtre utilise au plus la qualité moyenne, pour que le casque garde sa fréquence d’images. Si le casque ne démarre pas, la fenêtre indique pourquoi et reste à l’écran.
+
+
+
+
+![L’opérateur extérieur en RV à côté de V-200, avec la fiche de la capacité au-dessus du poignet gauche.](images/screens_3d/vr.jpg)
+
+*L’opérateur extérieur en RV à côté de V-200, avec la fiche de la capacité au-dessus du poignet gauche.*
+
+
+
 #### Salle de contrôle, tournées et maintenance
 
 Vous pouvez construire une salle de contrôle à partir de la catégorie Bâtiments du menu Site (voir Construire le site, plus loin). De temps en temps, un opérateur ou un ingénieur en sort, visite de deux à quatre unités (celles en alarme d’abord), s’arrête devant chacune pour écrire une note sur son alarme, son erreur ou ses principales valeurs, puis revient. Des équipes de maintenance sortent aussi, posent des cônes et des rubans autour d’une unité, et y soudent, meulent, martèlent ou serrent des boulons pendant un moment, avec des étincelles et des sons, et une seconde personne assure la surveillance incendie pendant que le soudeur travaille. K, ou la dernière ligne du menu Site, affiche le panneau avec les dernières notes et les derniers travaux.

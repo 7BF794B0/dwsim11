@@ -321,6 +321,35 @@ Der Schieberegler des Felds wählt den Tag, und **Abspielen** lässt ihn mit ein
 
 In einem Skript liefert Plant3D.Of(fs).Construction den Plan mit seinen Daten und Kosten und ändert den Beginn, die Dauer, eine Phase oder ein Element; der KI-Assistent erledigt dasselbe mit seinen Werkzeugen für den Bauablauf.
 
+#### Virtuelle Realität
+
+Sie können die Anlage als Feldbediener mit einem PC-VR-Headset begehen, etwa mit einer Meta Quest mit Link oder Air Link, einem Valve Index, einem HTC Vive oder einem Windows-Mixed-Reality-Headset. Starten Sie zuerst die OpenXR-Laufzeit des Headsets (SteamVR oder die App Meta Quest Link) und legen Sie sie als aktive Laufzeit fest. Wählen Sie dann in DWSIM **CAD \> Anlage in VR begehen (DWSIM 3D)**. Wenn das 3D-Fenster für das Fließbild bereits geöffnet ist, schließt DWSIM es und öffnet es in VR erneut, weil das Headset zusammen mit dem Fenster startet. Sie beginnen an der Tür der Leitwarte, wie der Feldbediener auf dem Bildschirm, und das Set der Schutzausrüstung öffnet sich auf dem Tablet. Die Controller ersetzen die Tasten:
+
+- **Linker Stick:** Sie gehen in Blickrichtung, und wenn Sie den Stick drücken, laufen Sie.
+
+- **Rechter Stick:** Er dreht Sie um 30 Grad nach links oder rechts. Wenn Sie ihn nach vorne drücken, zielt er mit einem Teleportbogen, und wenn Sie ihn loslassen, springen Sie an dessen Ende.
+
+- **Rechter Trigger:** Er zeigt auf ein Element und blendet dessen Karte über Ihrem linken Handgelenk ein.
+
+- **A:** Die Taste benutzt, was in der Nähe ist: Sie greift ein Ventil, liest eine Anzeige ab und nimmt eine Leiter oder verlässt sie.
+
+- **B:** Die Taste lässt ein Ventil los oder schließt das geöffnete Panel.
+
+- **X:** Die Taste öffnet den Funk.
+
+- **Y oder die Menütaste:** Sie blendet das Tablet in Ihrer linken Hand ein oder aus.
+
+Während Sie ein Ventil halten, öffnen und schließen Sie es mit dem rechten Stick. Wenn Sie eine Anzeige ablesen, erscheint auf dem Tablet ein Ziffernblock, und Sie geben den Messwert mit dem rechten Zeiger und dem Trigger ein. Das Tablet trägt die Panels des Fensters, sodass der Funk, das Set und die Menüs in VR genauso funktionieren wie auf dem Bildschirm. In VR verwendet das Fenster höchstens die mittlere Qualität, damit das Headset seine Bildrate hält. Wenn das Headset nicht startet, meldet das Fenster den Grund und bleibt auf dem Bildschirm.
+
+
+
+
+![Der Feldbediener in VR neben V-200, mit der Karte des Behälters über dem linken Handgelenk.](images/screens_3d/vr.jpg)
+
+*Der Feldbediener in VR neben V-200, mit der Karte des Behälters über dem linken Handgelenk.*
+
+
+
 #### Leitstand, Rundgänge und Instandhaltung
 
 Sie können einen Leitstand aus der Kategorie Gebäude (*Buildings*) des Menüs Gelände (*Site*) bauen (siehe Aufbau des Geländes, weiter unten). Von Zeit zu Zeit geht ein Bediener oder ein Ingenieur hinaus, besucht zwei bis vier Einheiten (zuerst die, die im Alarm sind), bleibt bei jeder stehen, um eine Notiz über ihren Alarm, ihren Fehler oder ihre wichtigsten Werte zu schreiben, und geht zurück. Auch Instandhaltungsmannschaften kommen heraus, stellen Leitkegel auf und spannen Absperrband um eine Einheit und schweißen, schleifen, hämmern oder ziehen dort eine Weile Schrauben an, mit Funken und Geräuschen, und eine zweite Person hält Brandwache, während der Schweißer arbeitet. K oder die letzte Zeile des Menüs Gelände zeigt das Feld mit den letzten Notizen und Aufträgen.

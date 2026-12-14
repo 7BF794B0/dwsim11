@@ -321,6 +321,35 @@ Slider pada panel memilih hari, dan **Putar** menjalankannya maju dengan kecepat
 
 Dalam skrip, Plant3D.Of(fs).Construction memberikan rencana beserta tanggal dan biayanya, serta mengubah awal, durasi, sebuah tahap, atau sebuah item; asisten AI melakukan hal yang sama dengan alat konstruksinya.
 
+#### Realitas virtual
+
+Anda dapat menjelajahi pabrik sebagai operator lapangan dengan headset VR untuk PC, seperti Meta Quest dengan Link atau Air Link, Valve Index, HTC Vive, atau headset Windows Mixed Reality. Jalankan terlebih dahulu runtime OpenXR headset tersebut (SteamVR atau aplikasi Meta Quest Link) dan atur runtime itu sebagai runtime aktif. Lalu pilih **CAD \> Jelajahi Pabrik dalam VR (DWSIM 3D)** di DWSIM. Jika jendela 3D sudah terbuka untuk flowsheet tersebut, DWSIM menutupnya dan membukanya kembali dalam VR, karena headset dimulai bersama jendela. Anda mulai di pintu ruang kendali, seperti operator lapangan di layar, dan kit alat pelindung diri terbuka di tablet. Kontroler menggantikan tombol keyboard:
+
+- **Stik kiri:** berjalan ke arah pandangan Anda, dan berlari jika Anda menekannya.
+
+- **Stik kanan:** memutar Anda 30 derajat ke kiri atau ke kanan. Jika Anda mendorongnya ke depan, stik ini membidikkan busur teleportasi, dan Anda melompat ke ujung busur saat Anda melepaskannya.
+
+- **Pelatuk kanan:** menunjuk sebuah item dan menampilkan kartunya di atas pergelangan tangan kiri Anda.
+
+- **A:** menggunakan apa yang ada di dekat Anda: memegang katup, membaca penunjuk, dan menaiki atau meninggalkan tangga vertikal.
+
+- **B:** melepaskan katup atau menutup panel yang sedang terbuka.
+
+- **X:** membuka radio.
+
+- **Y atau tombol menu:** menampilkan atau menyembunyikan tablet di tangan kiri Anda.
+
+Selama Anda memegang katup, stik kanan membuka dan menutupnya. Saat Anda membaca penunjuk, papan angka muncul di tablet, dan Anda mengetikkan hasil bacaan dengan penunjuk kanan dan pelatuk. Tablet memuat panel-panel jendela, sehingga radio, kit, dan menu bekerja dalam VR dengan cara yang sama seperti di layar. Dalam VR, jendela memakai kualitas paling tinggi sedang, sehingga headset dapat mempertahankan laju bingkainya. Jika headset tidak mau mulai, jendela menjelaskan alasannya dan tetap tampil di layar.
+
+
+
+
+![Operator lapangan dalam VR di samping V-200, dengan kartu bejana di atas pergelangan tangan kiri.](images/screens_3d/vr.jpg)
+
+*Operator lapangan dalam VR di samping V-200, dengan kartu bejana di atas pergelangan tangan kiri.*
+
+
+
 #### Ruang kendali, putaran, dan pemeliharaan
 
 Anda dapat membangun ruang kendali dari kategori Bangunan (*Buildings*) pada menu Lokasi (lihat Membangun lokasi, di bawah). Dari waktu ke waktu seorang operator atau insinyur keluar dari ruang itu, mengunjungi dua sampai empat unit (yang beralarm lebih dahulu), berhenti di setiap unit untuk menulis catatan tentang alarm, kesalahan, atau nilai utamanya, lalu berjalan kembali. Kru pemeliharaan juga keluar, memasang kerucut dan pita di sekitar sebuah unit, dan mengelas, menggerinda, memalu, atau mengencangkan baut di sana untuk beberapa waktu, dengan percikan api dan suara, sementara orang kedua berjaga api selama tukang las bekerja. K, atau baris terakhir menu Lokasi, menampilkan panel berisi catatan dan pekerjaan terbaru.

@@ -321,6 +321,35 @@ O controle deslizante do painel escolhe o dia, e **Reproduzir** avança no tempo
 
 Num script, Plant3D.Of(fs).Construction dá o plano com as suas datas e o seu custo, e muda o início, a duração, uma etapa ou um item; o assistente de IA faz o mesmo com as suas ferramentas de construção.
 
+#### Realidade virtual
+
+Você pode percorrer a planta como o operador de campo num headset de RV para PC, como um Meta Quest com Link ou Air Link, um Valve Index, um HTC Vive ou um headset Windows Mixed Reality. Primeiro, inicie o runtime OpenXR do headset (o SteamVR ou o aplicativo Meta Quest Link) e defina-o como o runtime ativo. Depois escolha **CAD \> Andar pela Planta em RV (DWSIM 3D)** no DWSIM. Se a janela 3D já estiver aberta para o fluxograma, o DWSIM a fecha e a abre de novo em RV, porque o headset inicia junto com a janela. Você começa na porta da sala de controle, como o operador de campo faz na tela, e o kit de equipamento de proteção se abre no tablet. Os controles tomam o lugar das teclas:
+
+- **Analógico esquerdo:** anda na direção para onde você olha, e corre quando você o pressiona.
+
+- **Analógico direito:** gira você 30 graus para a esquerda ou para a direita. Quando você o empurra para a frente, ele mira um arco de teletransporte, e você salta para o fim do arco quando o solta.
+
+- **Gatilho direito:** aponta para um item e mostra o cartão dele sobre o seu pulso esquerdo.
+
+- **A:** usa o que está perto: segura uma válvula, lê um mostrador, e segura ou solta uma escada.
+
+- **B:** solta uma válvula ou fecha o painel que está aberto.
+
+- **X:** abre o rádio.
+
+- **Y ou o botão de menu:** mostra ou oculta o tablet na sua mão esquerda.
+
+Enquanto você segura uma válvula, o analógico direito a abre e a fecha. Quando você lê um mostrador, um teclado numérico aparece no tablet, e você digita a leitura com o ponteiro direito e o gatilho. O tablet leva os painéis da janela, por isso o rádio, o kit e os menus funcionam em RV do mesmo jeito que na tela. Em RV, a janela usa no máximo a qualidade média, para que o headset mantenha a sua taxa de quadros. Se o headset não iniciar, a janela diz o motivo e continua na tela.
+
+
+
+
+![O operador de campo em RV ao lado de V-200, com o cartão do vaso sobre o pulso esquerdo.](images/screens_3d/vr.jpg)
+
+*O operador de campo em RV ao lado de V-200, com o cartão do vaso sobre o pulso esquerdo.*
+
+
+
 #### Sala de controle, rondas e manutenção
 
 Você pode construir uma sala de controle a partir da categoria Edificações (*Buildings*) do menu Área da planta (*Site*) (veja Construção da área da planta, mais adiante). De tempos em tempos, um operador ou um engenheiro sai dela, visita de duas a quatro unidades (primeiro as que estão em alarme), para em cada uma para escrever uma nota sobre o alarme, o erro ou os principais valores dela, e volta. Equipes de manutenção também saem, colocam cones e fitas em volta de uma unidade e soldam, esmerilham, martelam ou apertam parafusos lá por um tempo, com faíscas e sons, e uma segunda pessoa faz a vigia de incêndio enquanto o soldador trabalha. K, ou a última linha do menu Área da planta, mostra o painel com as últimas notas e os últimos serviços.

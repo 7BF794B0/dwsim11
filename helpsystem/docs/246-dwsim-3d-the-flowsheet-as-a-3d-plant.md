@@ -321,6 +321,35 @@ The slider of the panel picks the day, and **Play** runs it forward at a week, a
 
 In a script, Plant3D.Of(fs).Construction gives the plan with its dates and cost, and changes the start, the length, a stage or an item; the AI assistant does the same with its construction tools.
 
+#### Virtual reality
+
+You can walk the plant as the field operator in a PC VR headset, such as a Meta Quest with Link or Air Link, a Valve Index, an HTC Vive or a Windows Mixed Reality headset. Start the headset’s OpenXR runtime first (SteamVR or the Meta Quest Link app) and set it as the active one. Then pick **CAD Tools \> Walk the Plant in VR (DWSIM 3D)** in DWSIM. If the 3D window is already open for the flowsheet, DWSIM closes it and opens it again in VR, because the headset starts together with the window. You start at the control room door, as the field operator does on the screen, and the protective equipment kit opens on the tablet. The controllers take the place of the keys:
+
+- **Left stick:** walks the way you look, and runs when you press it.
+
+- **Right stick:** turns you 30 degrees to the left or the right. When you push it forward, it aims a teleport arc, and you jump to its end when you release it.
+
+- **Right trigger:** points at an item and shows its card over your left wrist.
+
+- **A:** uses what is near: it takes a valve, reads a dial, and takes or leaves a ladder.
+
+- **B:** lets a valve go or closes the panel that is open.
+
+- **X:** opens the radio.
+
+- **Y or the menu button:** shows or hides the tablet in your left hand.
+
+While you hold a valve, the right stick opens and shuts it. When you read a dial, a number pad shows on the tablet, and you type the reading with the right pointer and the trigger. The tablet carries the panels of the window, so the radio, the kit and the menus work in VR the same way as on the screen. In VR the window uses the medium quality at most, so that the headset keeps its frame rate. If the headset doesn’t start, the window says why and stays on the screen.
+
+
+
+
+![The field operator in VR beside V-200, with the card of the vessel over the left wrist.](images/screens_3d/vr.jpg)
+
+*The field operator in VR beside V-200, with the card of the vessel over the left wrist.*
+
+
+
 #### Control room, rounds and maintenance
 
 You can build a control room from the Buildings category of the Site menu (see Building the site, below). From time to time an operator or an engineer walks out of it, visits two to four units (the ones in alarm first), stops by each one to write a note about its alarm, its error or its main values, and walks back. Maintenance crews also come out, set cones and tape around a unit, and weld, grind, hammer or tighten bolts there for a while, with sparks and sounds, and a second person keeps fire watch while the welder works. K, or the last row of the Site menu, shows the panel with the latest notes and jobs.
