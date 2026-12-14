@@ -1211,6 +1211,98 @@ msgstr ""
 msgid "The 3D window could not read that picture."
 msgstr ""
 
+#: scripts/construction.gd
+msgid "Pause"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Play"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Item"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Stage"
+msgstr ""
+
+#: scripts/construction.gd scripts/field_station.gd
+msgid "Start"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Days"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Type the date as year-month-day, such as 2026-12-31."
+msgstr ""
+
+#: scripts/construction.gd
+msgid "The length needs a number of days of 0 or more."
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Waiting for the sequence from DWSIM..."
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Day %d of %d, %s"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Stage: %s"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Equipment and lines finished: %d %%"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Cost to date: %s of %s"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Run the techno-economic analysis to see the cost by date."
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Construction sequence"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Months"
+msgstr ""
+
+#: scripts/construction.gd scripts/section_box.gd
+msgid "Turn off"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "yyyy-mm-dd"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "A week a second"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "A month a second"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Three months a second"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Back to DWSIM's dates"
+msgstr ""
+
+#: scripts/construction.gd
+msgid "Reset the sequence"
+msgstr ""
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr ""
@@ -1413,6 +1505,10 @@ msgstr ""
 
 #: scripts/dock.gd scripts/main.gd scripts/section_box.gd
 msgid "Section box"
+msgstr ""
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Construction sequence (4D)"
 msgstr ""
 
 #: scripts/dock.gd
@@ -2395,10 +2491,6 @@ msgstr ""
 
 #: scripts/field_station.gd
 msgid "The password the field operator types (4 characters or more)."
-msgstr ""
-
-#: scripts/field_station.gd
-msgid "Start"
 msgstr ""
 
 #: scripts/field_station.gd
@@ -3717,10 +3809,6 @@ msgstr ""
 
 #: scripts/section_box.gd
 msgid "Select the equipment to fit the box round."
-msgstr ""
-
-#: scripts/section_box.gd
-msgid "Turn off"
 msgstr ""
 
 #: scripts/section_box.gd

@@ -1212,6 +1212,98 @@ msgstr "Befehle, Apparate und Tags suchen"
 msgid "The 3D window could not read that picture."
 msgstr "Das 3D-Fenster konnte dieses Bild nicht lesen."
 
+#: scripts/construction.gd
+msgid "Pause"
+msgstr "Pause"
+
+#: scripts/construction.gd
+msgid "Play"
+msgstr "Abspielen"
+
+#: scripts/construction.gd
+msgid "Item"
+msgstr "Element"
+
+#: scripts/construction.gd
+msgid "Stage"
+msgstr "Phase"
+
+#: scripts/construction.gd scripts/field_station.gd
+msgid "Start"
+msgstr "Starten"
+
+#: scripts/construction.gd
+msgid "Days"
+msgstr "Tage"
+
+#: scripts/construction.gd
+msgid "Type the date as year-month-day, such as 2026-12-31."
+msgstr "Geben Sie das Datum als Jahr-Monat-Tag ein, etwa 2026-12-31."
+
+#: scripts/construction.gd
+msgid "The length needs a number of days of 0 or more."
+msgstr "Die Dauer braucht eine Zahl von 0 oder mehr Tagen."
+
+#: scripts/construction.gd
+msgid "Waiting for the sequence from DWSIM..."
+msgstr "Warten auf die Abfolge von DWSIM..."
+
+#: scripts/construction.gd
+msgid "Day %d of %d, %s"
+msgstr "Tag %d von %d, %s"
+
+#: scripts/construction.gd
+msgid "Stage: %s"
+msgstr "Phase: %s"
+
+#: scripts/construction.gd
+msgid "Equipment and lines finished: %d %%"
+msgstr "Fertige Apparate und Leitungen: %d %%"
+
+#: scripts/construction.gd
+msgid "Cost to date: %s of %s"
+msgstr "Kosten bis heute: %s von %s"
+
+#: scripts/construction.gd
+msgid "Run the techno-economic analysis to see the cost by date."
+msgstr "Führen Sie die techno-ökonomische Analyse aus, um die Kosten nach Datum zu sehen."
+
+#: scripts/construction.gd
+msgid "Construction sequence"
+msgstr "Bauablauf"
+
+#: scripts/construction.gd
+msgid "Months"
+msgstr "Monate"
+
+#: scripts/construction.gd scripts/section_box.gd
+msgid "Turn off"
+msgstr "Ausschalten"
+
+#: scripts/construction.gd
+msgid "yyyy-mm-dd"
+msgstr "JJJJ-MM-TT"
+
+#: scripts/construction.gd
+msgid "A week a second"
+msgstr "Eine Woche pro Sekunde"
+
+#: scripts/construction.gd
+msgid "A month a second"
+msgstr "Ein Monat pro Sekunde"
+
+#: scripts/construction.gd
+msgid "Three months a second"
+msgstr "Drei Monate pro Sekunde"
+
+#: scripts/construction.gd
+msgid "Back to DWSIM's dates"
+msgstr "Zurück zu den Daten von DWSIM"
+
+#: scripts/construction.gd
+msgid "Reset the sequence"
+msgstr "Bauablauf zurücksetzen"
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "Konsole %d"
@@ -1415,6 +1507,10 @@ msgstr "Zwischen zwei Punkten der Anlage messen"
 #: scripts/dock.gd scripts/main.gd scripts/section_box.gd
 msgid "Section box"
 msgstr "Schnittbox"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Construction sequence (4D)"
+msgstr "Bauablauf (4D)"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -2397,10 +2493,6 @@ msgstr "Passwort"
 #: scripts/field_station.gd
 msgid "The password the field operator types (4 characters or more)."
 msgstr "Das Passwort, das der Feldoperator eingibt (mindestens 4 Zeichen)."
-
-#: scripts/field_station.gd
-msgid "Start"
-msgstr "Starten"
 
 #: scripts/field_station.gd
 msgid "Lets the 3D window of a field operator on another computer connect to this simulation over the network."
@@ -3721,10 +3813,6 @@ msgstr "Nachricht an das Feld"
 #: scripts/section_box.gd
 msgid "Select the equipment to fit the box round."
 msgstr "Wählen Sie die Geräte aus, um die die Box liegen soll."
-
-#: scripts/section_box.gd
-msgid "Turn off"
-msgstr "Ausschalten"
 
 #: scripts/section_box.gd
 msgid "Fit to the selection"

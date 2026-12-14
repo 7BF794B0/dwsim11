@@ -61,6 +61,8 @@ func _ready() -> void:
 		_run_maintenance()
 	elif item_id == "measure":
 		_run_measure_section()
+	elif item_id == "construction":
+		_run_construction()
 	elif item_id == "reliefpanel":
 		_run_reliefpanel()
 	elif item_id == "drainage":
@@ -6351,4 +6353,96 @@ func _cloud_bridge_end(checks: Dictionary, notes: Dictionary, rows: Array) -> vo
 	f.store_string(JSON.stringify({"ok": all_ok, "driver": RenderingServer.get_current_rendering_driver_name(), "checks": checks, "notes": notes, "rows": rows}, " "))
 	f.close()
 	print("selftest cloudbridge: ", "passed" if all_ok else "FAILED")
+	get_tree().quit()
+
+
+## The construction sequence self-test ("--selftest-item=construction"): Shift+C opens the panel, a sequence made from
+## the items of the scene (offline, without DWSIM) shows the plant on three days, and the rows of the panel are checked
+## at 100 % and 200 %.
+func _run_construction() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 300:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.0)
+	main.rig.fit_points(main._corners(), main._aspect())
+	await _wait(0.5)
+	var res := {}
+	var eq := []
+	var lines := []
+	for id in main.entries.keys():
+		var d: Dictionary = main.entries[id].get("data", {})
+		if d.has("site") or main.entries[id].get("node") == null:
+			continue
+		if str(main.entries[id].get("kind", "")) == "line":
+			lines.append(id)
+		else:
+			eq.append(id)
+	var tasks := [{"id": "group:site", "tag": "Site", "kind": "group", "stage": "site", "start": 0.0, "end": 100.0},
+		{"id": "group:structures", "tag": "Racks", "kind": "group", "stage": "structures", "start": 80.0, "end": 250.0},
+		{"id": "group:insulation", "tag": "Insulation", "kind": "group", "stage": "insulation", "start": 500.0, "end": 650.0}]
+	for i in eq.size():
+		tasks.append({"id": eq[i], "tag": str(eq[i]), "kind": "equipment", "stage": "equipment", "start": 200.0 + 20.0 * i, "end": 300.0 + 20.0 * i})
+	for i in lines.size():
+		tasks.append({"id": lines[i], "tag": str(lines[i]), "kind": "line", "stage": "piping", "start": 350.0 + 10.0 * i, "end": 400.0 + 10.0 * i})
+	var info := {"start": "2027-01-01", "days": 730.0, "months": 24.0, "monthsBasis": "default",
+		"stages": [{"key": "site", "name": "Site", "start": 0.0, "end": 146.0}, {"key": "equipment", "name": "Equipment", "start": 219.0, "end": 453.0}],
+		"tasks": tasks, "cost": {"has": true, "total": 2.0e6, "currency": "USD", "curve": [[0.0, 0.0], [730.0, 2.0e6]]}}
+	res["equipment"] = eq.size()
+	res["lines"] = lines.size()
+	var c: PlantConstruction = main.construction
+	var e := InputEventKey.new()
+	e.keycode = KEY_C
+	e.physical_keycode = KEY_C
+	e.shift_pressed = true
+	e.pressed = true
+	Input.parse_input_event(e)
+	await _wait(0.4)
+	res["on"] = c.on
+	c.on_info(info)
+	var shown := func(id) -> bool:
+		var n: Node3D = main.entries[id]["node"]
+		return n.visible
+	for d in [100.0, 250.0, 730.0]:
+		c.set_day(d)
+		await _wait(0.3)
+		var vis_eq := 0
+		for id in eq:
+			if shown.call(id):
+				vis_eq += 1
+		var vis_lines := 0
+		for id in lines:
+			if shown.call(id):
+				vis_lines += 1
+		res["day_%d" % int(d)] = {"equipment_shown": vis_eq, "lines_shown": vis_lines, "boxes": c._boxes.size(),
+			"rack_shown": main.rack_root == null or main.rack_root.visible, "built": snappedf(c.built_at(d), 0.01),
+			"cost": roundi(c.cost_at(d)), "stage": c.stage_at(d), "date": c._date_text(d)}
+		await _grab("construction_day_%d" % int(d))
+	var win := get_window()
+	for scale in [1.0, 2.0]:
+		win.content_scale_factor = scale
+		await _wait(0.6)
+		var spread := 0.0
+		for row_name in ["construction_head", "construction_dates", "construction_play", "construction_buttons"]:
+			var row := main.hud.find_child(row_name, true, false) as HBoxContainer
+			if row == null or not row.is_visible_in_tree():
+				continue
+			var centres := []
+			for ch in row.get_children():
+				if ch is Control and (ch as Control).visible:
+					var rr := (ch as Control).get_global_rect()
+					centres.append(rr.position.y + rr.size.y / 2.0)
+			if centres.size() > 1:
+				spread = maxf(spread, float(centres.max()) - float(centres.min()))
+		res["centre_spread_%d" % int(scale * 100)] = snappedf(spread, 0.01)
+	win.content_scale_factor = 1.0
+	c.set_on(false)
+	await _wait(0.3)
+	var all_back := true
+	for id in eq + lines:
+		if not shown.call(id):
+			all_back = false
+	res["restored"] = all_back and c._boxes.is_empty()
+	_save_json("selftest_construction.json", res)
 	get_tree().quit()

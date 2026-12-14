@@ -431,6 +431,74 @@ msgid "{0} file from an earlier export will be replaced: {1}. Changes made to it
 msgid_plural "{0} files from an earlier export will be replaced: {1}. Changes made to them in CADCraft or another CAD program are lost unless the old files are kept."
 msgstr[0] "將替換上次匯出的 {0} 個檔案：{1}。除非保留舊檔案，否則在 CADCraft 或其他 CAD 程式中對它們所做的更改將會丟失。"
 
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Site preparation and foundations"
+msgstr "場地準備與基礎"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Steel structures and pipe racks"
+msgstr "鋼結構與管廊"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Equipment setting"
+msgstr "設備就位"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Piping"
+msgstr "管道安裝"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Insulation and painting"
+msgstr "保溫與塗裝"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Commissioning"
+msgstr "除錯投產"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Site and buildings"
+msgstr "場地與建築"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Pipe racks and access structures"
+msgstr "管廊與通道結構"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
+msgid "Insulation"
+msgstr "保溫"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Type the date as year-month-day, such as 2026-12-31."
+msgstr "請按 年-月-日 輸入日期，例如 2026-12-31。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The construction takes 1 to 240 months, or 0 to take the TEA's period."
+msgstr "施工期為 1 到 240 個月，或填 0 以採用 TEA 的工期。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The item is missing."
+msgstr "缺少項目。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The stage is one of site, structures, equipment, piping, insulation or commissioning."
+msgstr "階段為 site、structures、equipment、piping、insulation 或 commissioning 之一。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The start needs a number of days of 0 or more."
+msgstr "開始需要為 0 或以上的天數。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The length needs a number of days of 0 or more."
+msgstr "工期需要為 0 或以上的天數。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "A stage needs a start and an end as shares of the period, from 0 to 1, with the end after the start."
+msgstr "階段需要以工期比例表示的開始和結束，取 0 到 1，且結束晚於開始。"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The change is start, months, item, stage or reset."
+msgstr "修改為 start、months、item、stage 或 reset。"
+
 #: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
 msgid "a swing higher than the crane's hook"
 msgstr "迴轉高度超過起重機吊鉤高度"
@@ -1532,10 +1600,6 @@ msgstr "先讀取在 SolidCraft 中移動的項目位置"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Labels over the items"
 msgstr "項目上方的標籤"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
-msgid "Insulation"
-msgstr "保溫"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Platforms and ladders"

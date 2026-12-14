@@ -2691,6 +2691,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
                 case SceneProtocol.ColourBasis: return ColourInfo();
                 case SceneProtocol.MaintenanceBasis: return MaintenanceInfo(m);
                 case SceneProtocol.MaintenanceEdit: return MaintenanceEdit(m);
+                case SceneProtocol.ConstructionBasis: return ConstructionInfo();
+                case SceneProtocol.ConstructionEdit: return ConstructionEdit(m);
                 case SceneProtocol.ColourEdit: return ColourEdit(m);
                 case SceneProtocol.CrewEdit: return CrewEdit(m);
                 case SceneProtocol.SiteAdopt: return SiteAdopt(m);
@@ -2877,6 +2879,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             public string Drainage;
             public string Spacing;
             public string Maintenance;
+            public string Construction;
             public string Crew;
             public System.Xml.Linq.XDocument Flowsheet;
         }
@@ -2892,7 +2895,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         Step Capture(bool flowsheet)
         {
-            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs), Drainage = DrainageSettings.Text(fs), Spacing = SpacingTable.Text(fs), Maintenance = MaintenanceSettings.Text(fs), Crew = CrewSettings.Text(fs) };
+            var step = new Step { Layout = LayoutText(), Sizes = PlantSizes.Text(fs), Site = SiteLayout.Text(fs), Terrain = SiteLayout.TerrainText(fs), Model = ModelImport.ModelStore.Text(fs), Clouds = PointCloud.CloudStore.Text(fs), Access = AccessLayout.Text(fs), Relief = ReliefSettings.Text(fs), Drainage = DrainageSettings.Text(fs), Spacing = SpacingTable.Text(fs), Maintenance = MaintenanceSettings.Text(fs), Construction = ConstructionSettings.Text(fs), Crew = CrewSettings.Text(fs) };
             if (flowsheet)
                 try { step.Flowsheet = fs.GetSnapshot(SnapshotType.ObjectAddedOrRemoved); }
                 catch (Exception) { step.Flowsheet = null; }
@@ -2928,6 +2931,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             DrainageSettings.SetText(fs, step.Drainage);
             SpacingTable.SetText(fs, step.Spacing);
             MaintenanceSettings.SetText(fs, step.Maintenance);
+            ConstructionSettings.SetText(fs, step.Construction);
             CrewSettings.SetText(fs, step.Crew);
             return null;
         }
@@ -3512,6 +3516,31 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             Remember();
             MaintenanceSettings.Save(fs, s);
             return MaintenanceInfo(m);
+        }
+
+        /// <summary>The construction sequence (4D) of the plant for the window's panel.</summary>
+        JObject ConstructionInfo()
+        {
+            var answer = SceneProtocol.Message(SceneProtocol.ConstructionInfo);
+            try
+            {
+                foreach (var kv in ConstructionSchedule.ToJson(ConstructionSchedule.Plan(fs, model ?? SceneBuilder.Model(fs)))) answer[kv.Key] = kv.Value;
+            }
+            catch (Exception ex) { return Error(ex.Message, SceneProtocol.ConstructionBasis); }
+            return answer;
+        }
+
+        /// <summary>The user changed the construction sequence in the window: a step of the undo; the answer is the sequence again.</summary>
+        JObject ConstructionEdit(JObject m)
+        {
+            var s = ConstructionSettings.Load(fs);
+            string wrong;
+            try { wrong = ConstructionSchedule.Apply(s, m); }
+            catch (Exception ex) { wrong = ex.Message; }
+            if (wrong != null) return Error(wrong, SceneProtocol.ConstructionEdit);
+            Remember();
+            ConstructionSettings.Save(fs, s);
+            return ConstructionInfo();
         }
 
         JObject ColourInfo()

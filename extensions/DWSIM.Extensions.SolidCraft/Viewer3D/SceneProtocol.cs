@@ -432,6 +432,17 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         /// <summary>{op: "off" | "flip" (id, value) | "pad" (id, x, y m) | "laydown" (id, box m) | "set" (name, value) | "on" (value)}: the user changed the maintenance in the window; the answer is "maintenance.info".</summary>
         public const string MaintenanceEdit = "maintenance.edit";
 
+        /// <summary>
+        /// The window asks for the construction sequence (4D) of the plant while its panel is open; the answer is
+        /// "construction.info" {start (yyyy-mm-dd), days, months, monthsBasis, stages: [{key, name, start, end (days)}],
+        /// tasks: [{id, tag, kind (equipment, line, group), stage, start, end (days), cost (USD), user}], cost: {has, total,
+        /// currency, curve: [[day, cost to date]]}} (see <see cref="ConstructionSchedule"/>).
+        /// </summary>
+        public const string ConstructionBasis = "construction.basis";
+        public const string ConstructionInfo = "construction.info";
+        /// <summary>{op: "start" | "months" | "item" | "stage" | "reset", ...} (see <see cref="ConstructionSchedule.Apply"/>): the user changed the sequence; the answer is "construction.info".</summary>
+        public const string ConstructionEdit = "construction.edit";
+
         /// <summary>{op, ...}: the user changed the colour mode in the window (see <see cref="ColourSettings.Apply"/>); the answer is "colour.info".</summary>
         public const string ColourEdit = "colour.edit";
         /// <summary>{op: "rename" | "role" | "model" | "cloth" (id, value) | "add" (name, role?, model?, cloth?) | "remove" (id)}: the user changed the crew in the window (see <see cref="CrewSettings"/>).</summary>

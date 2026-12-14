@@ -432,6 +432,74 @@ msgid_plural "{0} files from an earlier export will be replaced: {1}. Changes ma
 msgstr[0] "{0} Datei eines früheren Exports wird ersetzt: {1}. Änderungen, die in CADCraft oder einem anderen CAD-Programm daran vorgenommen wurden, gehen verloren, sofern die alte Datei nicht aufbewahrt wird."
 msgstr[1] "{0} Dateien eines früheren Exports werden ersetzt: {1}. Änderungen, die in CADCraft oder einem anderen CAD-Programm daran vorgenommen wurden, gehen verloren, sofern die alten Dateien nicht aufbewahrt werden."
 
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Site preparation and foundations"
+msgstr "Baustellenvorbereitung und Fundamente"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Steel structures and pipe racks"
+msgstr "Stahlbau und Rohrbrücken"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Equipment setting"
+msgstr "Aufstellung der Apparate"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Piping"
+msgstr "Rohrleitungsbau"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Insulation and painting"
+msgstr "Isolierung und Anstrich"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Commissioning"
+msgstr "Inbetriebnahme"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Site and buildings"
+msgstr "Gelände und Gebäude"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Pipe racks and access structures"
+msgstr "Rohrbrücken und Zugangsbauwerke"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
+msgid "Insulation"
+msgstr "Isolierung"
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "Type the date as year-month-day, such as 2026-12-31."
+msgstr "Geben Sie das Datum als Jahr-Monat-Tag ein, etwa 2026-12-31."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The construction takes 1 to 240 months, or 0 to take the TEA's period."
+msgstr "Der Bau dauert 1 bis 240 Monate, oder 0, um die Bauzeit der TEA zu übernehmen."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The item is missing."
+msgstr "Das Element fehlt."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The stage is one of site, structures, equipment, piping, insulation or commissioning."
+msgstr "Die Phase ist eine von site, structures, equipment, piping, insulation oder commissioning."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The start needs a number of days of 0 or more."
+msgstr "Der Beginn braucht eine Zahl von 0 oder mehr Tagen."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The length needs a number of days of 0 or more."
+msgstr "Die Dauer braucht eine Zahl von 0 oder mehr Tagen."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "A stage needs a start and an end as shares of the period, from 0 to 1, with the end after the start."
+msgstr "Eine Phase braucht einen Beginn und ein Ende als Anteile der Bauzeit, von 0 bis 1, mit dem Ende nach dem Beginn."
+
+#: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
+msgid "The change is start, months, item, stage or reset."
+msgstr "Die Änderung ist start, months, item, stage oder reset."
+
 #: extensions/DWSIM.Extensions.SolidCraft/CraneLift.cs
 msgid "a swing higher than the crane's hook"
 msgstr "ein Schwenk höher als der Haken des Krans"
@@ -1535,10 +1603,6 @@ msgstr "Zuerst die Positionen der in SolidCraft verschobenen Elemente lesen"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Labels over the items"
 msgstr "Beschriftungen über den Elementen"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
-msgid "Insulation"
-msgstr "Isolierung"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/CadToolWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/CadToolDialog.Designer.cs
 msgid "Platforms and ladders"

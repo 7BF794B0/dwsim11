@@ -1212,6 +1212,98 @@ msgstr "搜尋命令、設備和位號"
 msgid "The 3D window could not read that picture."
 msgstr "3D 視窗無法讀取該圖片。"
 
+#: scripts/construction.gd
+msgid "Pause"
+msgstr "暫停"
+
+#: scripts/construction.gd
+msgid "Play"
+msgstr "播放"
+
+#: scripts/construction.gd
+msgid "Item"
+msgstr "項目"
+
+#: scripts/construction.gd
+msgid "Stage"
+msgstr "階段"
+
+#: scripts/construction.gd scripts/field_station.gd
+msgid "Start"
+msgstr "啟動"
+
+#: scripts/construction.gd
+msgid "Days"
+msgstr "天數"
+
+#: scripts/construction.gd
+msgid "Type the date as year-month-day, such as 2026-12-31."
+msgstr "請按 年-月-日 輸入日期，例如 2026-12-31。"
+
+#: scripts/construction.gd
+msgid "The length needs a number of days of 0 or more."
+msgstr "工期需要為 0 或以上的天數。"
+
+#: scripts/construction.gd
+msgid "Waiting for the sequence from DWSIM..."
+msgstr "正在等待 DWSIM 的施工順序..."
+
+#: scripts/construction.gd
+msgid "Day %d of %d, %s"
+msgstr "第 %d 天，共 %d 天，%s"
+
+#: scripts/construction.gd
+msgid "Stage: %s"
+msgstr "階段：%s"
+
+#: scripts/construction.gd
+msgid "Equipment and lines finished: %d %%"
+msgstr "已完成的設備和管線：%d %%"
+
+#: scripts/construction.gd
+msgid "Cost to date: %s of %s"
+msgstr "截至當日的費用：%s，共 %s"
+
+#: scripts/construction.gd
+msgid "Run the techno-economic analysis to see the cost by date."
+msgstr "執行技術經濟分析以檢視按日期的費用。"
+
+#: scripts/construction.gd
+msgid "Construction sequence"
+msgstr "施工順序"
+
+#: scripts/construction.gd
+msgid "Months"
+msgstr "月數"
+
+#: scripts/construction.gd scripts/section_box.gd
+msgid "Turn off"
+msgstr "關閉"
+
+#: scripts/construction.gd
+msgid "yyyy-mm-dd"
+msgstr "yyyy-mm-dd"
+
+#: scripts/construction.gd
+msgid "A week a second"
+msgstr "每秒一週"
+
+#: scripts/construction.gd
+msgid "A month a second"
+msgstr "每秒一個月"
+
+#: scripts/construction.gd
+msgid "Three months a second"
+msgstr "每秒三個月"
+
+#: scripts/construction.gd
+msgid "Back to DWSIM's dates"
+msgstr "恢復 DWSIM 的日期"
+
+#: scripts/construction.gd
+msgid "Reset the sequence"
+msgstr "重置施工順序"
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "控制台 %d"
@@ -1415,6 +1507,10 @@ msgstr "測量裝置上兩點之間的距離"
 #: scripts/dock.gd scripts/main.gd scripts/section_box.gd
 msgid "Section box"
 msgstr "剖切框"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Construction sequence (4D)"
+msgstr "施工順序 (4D)"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -2397,10 +2493,6 @@ msgstr "密碼"
 #: scripts/field_station.gd
 msgid "The password the field operator types (4 characters or more)."
 msgstr "現場操作員輸入的密碼（4 個字元或更多）。"
-
-#: scripts/field_station.gd
-msgid "Start"
-msgstr "啟動"
 
 #: scripts/field_station.gd
 msgid "Lets the 3D window of a field operator on another computer connect to this simulation over the network."
@@ -3721,10 +3813,6 @@ msgstr "發給現場的訊息"
 #: scripts/section_box.gd
 msgid "Select the equipment to fit the box round."
 msgstr "請選擇要用剖切框框住的設備。"
-
-#: scripts/section_box.gd
-msgid "Turn off"
-msgstr "關閉"
 
 #: scripts/section_box.gd
 msgid "Fit to the selection"

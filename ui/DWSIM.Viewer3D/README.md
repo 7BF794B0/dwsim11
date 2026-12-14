@@ -646,6 +646,20 @@ on: the save dialog has a checkbox for it, `--export-surroundings` turns it on f
 takes includeSurroundings. The CAD Tools menu runs the same export from DWSIM (Plant3DExportExtender), with the
 format and the surroundings chosen in its save dialog.
 
+## Construction sequence (4D)
+
+Shift+C, or "Construction sequence (4D)" in the Layers menu, opens the panel of construction.gd. The window asks DWSIM for
+the sequence ("construction.basis"; the answer is "construction.info": the start date, the days, the six stages and the
+days of each item, and the cost curve when the flowsheet has a TEA analysis) and shows the plant on the day of the
+slider. An item finished is drawn as usual, an item under construction has a translucent orange box round it, and an
+item that hasn't started is hidden; the site (with the window's own props), the racks and access structures, and the
+insulation follow their stage as groups. Play runs the day at a week, a month or three months a second. The table of
+the panel changes the stage, the start (a date) and the length of an item, and the buttons give an item or the whole
+sequence back to DWSIM ("construction.edit", a step of the undo). ConstructionSchedule (SolidCraft) proposes the
+sequence: the equipment largest first over the equipment stage, the lines after the equipment they join over the
+piping stage, over the TEA's construction period (the summary "TEAConstructionSummary" the TEA writes at each
+analysis) or 24 months. Turning the panel off shows every item again.
+
 ## Flyby videos
 
 B plays a flyby in the window (B or Esc stops it): a perspective camera opens on the whole plant,

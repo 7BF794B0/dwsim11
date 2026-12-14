@@ -85,6 +85,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
             Colour = new Plant3DColour(this);
             Spacing = new Plant3DSpacing(this);
             Maintenance = new Plant3DMaintenance(this);
+            Construction = new Plant3DConstruction(this);
         }
 
         public IFlowsheet Flowsheet => fs;
@@ -121,6 +122,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
 
         /// <summary>The maintenance envelopes: bundles, rotors, drop zones, valves, and what blocks them.</summary>
         public Plant3DMaintenance Maintenance { get; }
+
+        /// <summary>The construction sequence (4D): the stages, the days of each item and the cost by date.</summary>
+        public Plant3DConstruction Construction { get; }
 
         /// <summary>
         /// The link of the open 3D window, or a link of this object's own when no window is open. The

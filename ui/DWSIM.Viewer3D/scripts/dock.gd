@@ -78,6 +78,8 @@ func _groups() -> Array:
 				"on": func(): return m.measure != null and m.measure.active},
 			{"icon": "scissors", "text": "Section box", "key": [KEY_S, true], "hint": "Shift+S",
 				"on": func(): return m.section != null and m.section.on},
+			{"icon": "building-factory-2", "text": "Construction sequence (4D)", "key": [KEY_C, true], "hint": "Shift+C",
+				"on": func(): return m.construction != null and m.construction.on},
 			{"icon": "gauge", "text": "Live gauges and twin labels", "key": [KEY_H], "hint": "H",
 				"on": func(): return m.live != null and m.live.shown, "show": func(): return m.live != null},
 			{"icon": "wall", "text": "Insulation", "key": [KEY_I], "hint": "I",

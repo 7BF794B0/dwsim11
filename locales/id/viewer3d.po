@@ -1212,6 +1212,98 @@ msgstr "Cari perintah, peralatan, dan tag"
 msgid "The 3D window could not read that picture."
 msgstr "Jendela 3D tidak dapat membaca gambar itu."
 
+#: scripts/construction.gd
+msgid "Pause"
+msgstr "Jeda"
+
+#: scripts/construction.gd
+msgid "Play"
+msgstr "Putar"
+
+#: scripts/construction.gd
+msgid "Item"
+msgstr "Item"
+
+#: scripts/construction.gd
+msgid "Stage"
+msgstr "Tahap"
+
+#: scripts/construction.gd scripts/field_station.gd
+msgid "Start"
+msgstr "Mulai"
+
+#: scripts/construction.gd
+msgid "Days"
+msgstr "Hari"
+
+#: scripts/construction.gd
+msgid "Type the date as year-month-day, such as 2026-12-31."
+msgstr "Ketik tanggal sebagai tahun-bulan-hari, misalnya 2026-12-31."
+
+#: scripts/construction.gd
+msgid "The length needs a number of days of 0 or more."
+msgstr "Durasi memerlukan jumlah hari 0 atau lebih."
+
+#: scripts/construction.gd
+msgid "Waiting for the sequence from DWSIM..."
+msgstr "Menunggu urutan dari DWSIM..."
+
+#: scripts/construction.gd
+msgid "Day %d of %d, %s"
+msgstr "Hari %d dari %d, %s"
+
+#: scripts/construction.gd
+msgid "Stage: %s"
+msgstr "Tahap: %s"
+
+#: scripts/construction.gd
+msgid "Equipment and lines finished: %d %%"
+msgstr "Peralatan dan jalur yang selesai: %d %%"
+
+#: scripts/construction.gd
+msgid "Cost to date: %s of %s"
+msgstr "Biaya sampai tanggal ini: %s dari %s"
+
+#: scripts/construction.gd
+msgid "Run the techno-economic analysis to see the cost by date."
+msgstr "Jalankan analisis tekno-ekonomi untuk melihat biaya per tanggal."
+
+#: scripts/construction.gd
+msgid "Construction sequence"
+msgstr "Urutan konstruksi"
+
+#: scripts/construction.gd
+msgid "Months"
+msgstr "Bulan"
+
+#: scripts/construction.gd scripts/section_box.gd
+msgid "Turn off"
+msgstr "Matikan"
+
+#: scripts/construction.gd
+msgid "yyyy-mm-dd"
+msgstr "tttt-bb-hh"
+
+#: scripts/construction.gd
+msgid "A week a second"
+msgstr "Satu minggu per detik"
+
+#: scripts/construction.gd
+msgid "A month a second"
+msgstr "Satu bulan per detik"
+
+#: scripts/construction.gd
+msgid "Three months a second"
+msgstr "Tiga bulan per detik"
+
+#: scripts/construction.gd
+msgid "Back to DWSIM's dates"
+msgstr "Kembali ke tanggal DWSIM"
+
+#: scripts/construction.gd
+msgid "Reset the sequence"
+msgstr "Atur ulang urutan"
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "Konsol %d"
@@ -1415,6 +1507,10 @@ msgstr "Ukur antara dua titik pabrik"
 #: scripts/dock.gd scripts/main.gd scripts/section_box.gd
 msgid "Section box"
 msgstr "Kotak potong"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Construction sequence (4D)"
+msgstr "Urutan konstruksi (4D)"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -2397,10 +2493,6 @@ msgstr "kata sandi"
 #: scripts/field_station.gd
 msgid "The password the field operator types (4 characters or more)."
 msgstr "Kata sandi yang diketik operator lapangan (4 karakter atau lebih)."
-
-#: scripts/field_station.gd
-msgid "Start"
-msgstr "Mulai"
 
 #: scripts/field_station.gd
 msgid "Lets the 3D window of a field operator on another computer connect to this simulation over the network."
@@ -3721,10 +3813,6 @@ msgstr "Pesan ke lapangan"
 #: scripts/section_box.gd
 msgid "Select the equipment to fit the box round."
 msgstr "Pilih peralatan yang akan dikelilingi kotak."
-
-#: scripts/section_box.gd
-msgid "Turn off"
-msgstr "Matikan"
 
 #: scripts/section_box.gd
 msgid "Fit to the selection"

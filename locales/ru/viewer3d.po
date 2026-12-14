@@ -1212,6 +1212,98 @@ msgstr "Поиск команд, оборудования и тегов"
 msgid "The 3D window could not read that picture."
 msgstr "3D-окно не смогло прочитать это изображение."
 
+#: scripts/construction.gd
+msgid "Pause"
+msgstr "Пауза"
+
+#: scripts/construction.gd
+msgid "Play"
+msgstr "Воспроизвести"
+
+#: scripts/construction.gd
+msgid "Item"
+msgstr "Элемент"
+
+#: scripts/construction.gd
+msgid "Stage"
+msgstr "Этап"
+
+#: scripts/construction.gd scripts/field_station.gd
+msgid "Start"
+msgstr "Запустить"
+
+#: scripts/construction.gd
+msgid "Days"
+msgstr "Дни"
+
+#: scripts/construction.gd
+msgid "Type the date as year-month-day, such as 2026-12-31."
+msgstr "Введите дату в виде год-месяц-день, например 2026-12-31."
+
+#: scripts/construction.gd
+msgid "The length needs a number of days of 0 or more."
+msgstr "Длительность должна быть числом дней не меньше 0."
+
+#: scripts/construction.gd
+msgid "Waiting for the sequence from DWSIM..."
+msgstr "Ожидание последовательности от DWSIM..."
+
+#: scripts/construction.gd
+msgid "Day %d of %d, %s"
+msgstr "День %d из %d, %s"
+
+#: scripts/construction.gd
+msgid "Stage: %s"
+msgstr "Этап: %s"
+
+#: scripts/construction.gd
+msgid "Equipment and lines finished: %d %%"
+msgstr "Готово оборудования и трубопроводов: %d %%"
+
+#: scripts/construction.gd
+msgid "Cost to date: %s of %s"
+msgstr "Затраты на дату: %s из %s"
+
+#: scripts/construction.gd
+msgid "Run the techno-economic analysis to see the cost by date."
+msgstr "Выполните технико-экономический анализ, чтобы увидеть затраты по датам."
+
+#: scripts/construction.gd
+msgid "Construction sequence"
+msgstr "Последовательность строительства"
+
+#: scripts/construction.gd
+msgid "Months"
+msgstr "Месяцы"
+
+#: scripts/construction.gd scripts/section_box.gd
+msgid "Turn off"
+msgstr "Выключить"
+
+#: scripts/construction.gd
+msgid "yyyy-mm-dd"
+msgstr "гггг-мм-дд"
+
+#: scripts/construction.gd
+msgid "A week a second"
+msgstr "Неделя в секунду"
+
+#: scripts/construction.gd
+msgid "A month a second"
+msgstr "Месяц в секунду"
+
+#: scripts/construction.gd
+msgid "Three months a second"
+msgstr "Три месяца в секунду"
+
+#: scripts/construction.gd
+msgid "Back to DWSIM's dates"
+msgstr "Вернуть даты DWSIM"
+
+#: scripts/construction.gd
+msgid "Reset the sequence"
+msgstr "Сбросить последовательность"
+
 #: scripts/control_room.gd scripts/room.gd
 msgid "Console %d"
 msgstr "Пульт %d"
@@ -1415,6 +1507,10 @@ msgstr "Измерить расстояние между двумя точкам
 #: scripts/dock.gd scripts/main.gd scripts/section_box.gd
 msgid "Section box"
 msgstr "Секущий параллелепипед"
+
+#: scripts/dock.gd scripts/main.gd
+msgid "Construction sequence (4D)"
+msgstr "Последовательность строительства (4D)"
 
 #: scripts/dock.gd
 msgid "Live gauges and twin labels"
@@ -2397,10 +2493,6 @@ msgstr "пароль"
 #: scripts/field_station.gd
 msgid "The password the field operator types (4 characters or more)."
 msgstr "Пароль, который вводит обходчик (не менее 4 символов)."
-
-#: scripts/field_station.gd
-msgid "Start"
-msgstr "Запустить"
 
 #: scripts/field_station.gd
 msgid "Lets the 3D window of a field operator on another computer connect to this simulation over the network."
@@ -3721,10 +3813,6 @@ msgstr "Сообщение в поле"
 #: scripts/section_box.gd
 msgid "Select the equipment to fit the box round."
 msgstr "Выберите оборудование, вокруг которого нужно поставить параллелепипед."
-
-#: scripts/section_box.gd
-msgid "Turn off"
-msgstr "Выключить"
 
 #: scripts/section_box.gd
 msgid "Fit to the selection"

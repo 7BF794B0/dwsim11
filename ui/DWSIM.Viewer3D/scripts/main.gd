@@ -79,6 +79,7 @@ const SHORTCUTS := [
 		["Shift+X", "Maintenance envelopes and crane pads"],
 		["Shift+M", "Measure between two points of the plant"],
 		["Shift+S", "Section box"],
+		["Shift+C", "Construction sequence (4D)"],
 		["H", "Live gauges, twin labels and trends"],
 		["I", "Insulation"],
 		["R", "Pipe rack"],
@@ -113,6 +114,8 @@ var envelopes: MaintenanceEnvelopes
 ## Measuring between two points of the plant (Shift+M) and the section box that cuts it (Shift+S).
 var measure: PlantMeasure
 var section: PlantSection
+## The construction sequence (4D): the plant on a date of its construction (Shift+C).
+var construction: PlantConstruction
 ## The plant out of the window: GLB, IFC 4 and a web page.
 var exporter: PlantExport
 var drainage_tools: DrainageTools
@@ -418,6 +421,8 @@ func _ready() -> void:
 	add_child(measure)
 	section = PlantSection.new(self)
 	add_child(section)
+	construction = PlantConstruction.new(self)
+	add_child(construction)
 	exporter = PlantExport.new(self)
 	add_child(exporter)
 	drainage_tools = DrainageTools.new(self)
@@ -838,6 +843,9 @@ func _on_message(m: Dictionary) -> void:
 		"maintenance.info":
 			if envelopes != null:
 				envelopes.on_info(m)
+		"construction.info":
+			if construction != null:
+				construction.on_info(m)
 		"drainage.info":
 			if drainage_tools != null:
 				drainage_tools.on_info(m)
@@ -888,6 +896,8 @@ func _on_message(m: Dictionary) -> void:
 				return
 			if about.begins_with("maintenance.") and envelopes != null:
 				envelopes.on_error()
+			if about.begins_with("construction.") and construction != null:
+				construction.on_error()
 			if about == "hello" and field_connect != null:
 				field_connect.fail(str(m.get("message", "")))
 				return
@@ -1265,6 +1275,8 @@ func _load_scene(scene: Dictionary) -> void:
 		spacing.set_info(scene.get("spacing"))
 	if envelopes != null:
 		envelopes.ask()
+	if construction != null:
+		construction.ask()
 	if access_tools != null:
 		access_tools.refresh()
 	if relief_tools != null:
@@ -1286,6 +1298,8 @@ func _load_scene(scene: Dictionary) -> void:
 func _apply_delta(m: Dictionary) -> void:
 	if envelopes != null:
 		envelopes.ask()
+	if construction != null:
+		construction.ask()
 	if m.has("room"):
 		room.set_layout(m["room"])
 	if m.has("crew") and crew != null:
@@ -1430,6 +1444,9 @@ func _after_change() -> void:
 	# the new parts of the plant take the cut of the section box
 	if section != null:
 		section.reapply()
+	# the new parts of the plant take the day of the construction sequence
+	if construction != null:
+		construction.reapply()
 	CompanyLogo.refresh_tanks(self)
 	# the items were built again: the hover marks a node that may be gone
 	_hover_id = ""
@@ -2026,6 +2043,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if (event as InputEventKey).shift_pressed and k == KEY_S and section != null:
 			section.toggle()
 			return
+		if (event as InputEventKey).shift_pressed and k == KEY_C and construction != null:
+			construction.toggle()
+			return
 		if surroundings != null and surroundings.handle_key(k):
 			return
 		if KEY_VIEWS.has(k):
@@ -2366,6 +2386,7 @@ func dock_regions() -> Dictionary:
 			envelopes.panel if envelopes != null else null,
 			measure.panel if measure != null else null,
 			section.panel if section != null else null,
+			construction.panel if construction != null else null,
 			hazard.legend_panel if hazard != null else null,
 			hud.get_node_or_null("environment_panel")],
 	}
@@ -2708,7 +2729,8 @@ func _locked_key(event: InputEvent) -> bool:
 	if k.ctrl_pressed or k.meta_pressed:
 		locked = k.keycode == KEY_Z or k.keycode == KEY_Y
 	else:
-		locked = k.keycode in [KEY_U, KEY_C, KEY_P, KEY_T, KEY_DELETE, KEY_PAGEUP, KEY_PAGEDOWN]
+		# Shift+C is the construction sequence, which doesn't change the layout
+		locked = k.keycode in [KEY_U, KEY_C, KEY_P, KEY_T, KEY_DELETE, KEY_PAGEUP, KEY_PAGEDOWN] and not (k.keycode == KEY_C and k.shift_pressed)
 	if locked:
 		_show_toast("Simulation mode: the layout is locked. Press F3 to edit it.")
 	return locked
