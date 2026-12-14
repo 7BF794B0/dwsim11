@@ -81,6 +81,26 @@ namespace DWSIM.PureCompoundData.Builder
             TryPickScalar(groups, PropertyCategory.Critical, "Zc", v => built.CriticalCompressibility = v, built);
             TryPickScalar(groups, PropertyCategory.Acentric, "omega", v => built.AcentricFactor = v, built);
             TryPickScalar(groups, PropertyCategory.NormalBoilingPoint, "Tb", v => built.NormalBoilingPoint = v, built);
+            // ThermoML gives the boiling points of a VLE study at its pressures, without a value at 1 atm, so the normal
+            // boiling point is read off those points before the estimators get a chance to fill it in
+            if (!built.NormalBoilingPoint.HasValue)
+            {
+                var tb = NormalBoilingPointFromPoints(records
+                    .Where(r => r.Category == PropertyCategory.NormalBoilingPoint && r.Points != null)
+                    .SelectMany(r => r.Points)
+                    .Where(p => p.P.HasValue)
+                    .Select(p => (p.P!.Value, p.Value)));
+                if (tb.HasValue)
+                {
+                    built.NormalBoilingPoint = tb;
+                    built.Provenance["Tb"] = new FieldProvenance
+                    {
+                        Kind = "source",
+                        Label = records.First(r => r.Category == PropertyCategory.NormalBoilingPoint).SourceProvider,
+                        Method = "boiling points at 101.325 kPa"
+                    };
+                }
+            }
             TryPickScalar(groups, PropertyCategory.MeltingPoint, "Tm", v => built.NormalMeltingPoint = v, built);
             TryPickScalar(groups, PropertyCategory.FormationEnergetics, "HformIG", v => built.IgEnthalpyOfFormation25C = v, built);
             TryPickScalar(groups, PropertyCategory.FormationEnergetics, "GformIG", v => built.IgGibbsEnergyOfFormation25C = v, built);
@@ -147,6 +167,30 @@ namespace DWSIM.PureCompoundData.Builder
             EstimateMissing(built, jobackGroups);
 
             return built;
+        }
+
+        /// The normal boiling point from boiling points measured at other pressures, (P in Pa, T in K): the median of the
+        /// points within 0.5 % of 101.325 kPa, or else the interpolation of ln P against 1/T between the nearest points
+        /// below and above 101.325 kPa, when they lie between 50 and 200 kPa. Null when the points don't allow it.
+        public static double? NormalBoilingPointFromPoints(IEnumerable<(double P, double T)> points)
+        {
+            const double p0 = 101325.0;
+            var pts = points.Where(p => p.P > 0 && p.T > 0 && !double.IsNaN(p.P) && !double.IsNaN(p.T)).ToList();
+            if (pts.Count == 0) return null;
+            var near = pts.Where(p => Math.Abs(p.P - p0) <= 0.005 * p0).Select(p => p.T).OrderBy(t => t).ToList();
+            if (near.Count > 0) return near[near.Count / 2];
+            var below = pts.Where(p => p.P < p0).OrderByDescending(p => p.P).ToList();
+            var above = pts.Where(p => p.P > p0).OrderBy(p => p.P).ToList();
+            if (below.Count == 0 || above.Count == 0) return null;
+            var lo = below[0];
+            var hi = above[0];
+            if (lo.P < 0.5 * p0 || hi.P > 2.0 * p0) return null;
+            double x1 = 1.0 / lo.T, x2 = 1.0 / hi.T, y1 = Math.Log(lo.P), y2 = Math.Log(hi.P);
+            if (x1 == x2) return null;
+            var b = (y2 - y1) / (x2 - x1);
+            var a = y1 - b * x1;
+            var t0 = b / (Math.Log(p0) - a);
+            return t0 > 0 && t0 >= Math.Min(lo.T, hi.T) && t0 <= Math.Max(lo.T, hi.T) ? t0 : (double?)null;
         }
 
         private static void TryPickScalar(

@@ -328,6 +328,66 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(unifacOk, Is.GreaterThanOrEqualTo(names.Count - 2), sb.ToString());
         }
 
+        /// <summary>
+        /// A record of the ChEDL Thermo and ChemSep databanks gives the same curves once the creator marks it as a
+        /// User compound, because its equations are converted to the units of a User compound.
+        /// </summary>
+        [TestCase("ChEDL Thermo")]
+        [TestCase("ChemSep")]
+        public void ConversionToAUserCompoundKeepsTheCurves(string origin)
+        {
+            var sources = Flowsheet().AvailableCompounds.Values.OfType<ConstantProperties>()
+                .Where(c => c.OriginalDB == origin && !c.IsIon && !c.IsSalt && c.Molar_Weight > 0 && c.Critical_Temperature > 0).Take(15).ToList();
+            Assert.That(sources.Count, Is.GreaterThan(3), origin + " compounds; the databanks have " + string.Join(", ",
+                Flowsheet().AvailableCompounds.Values.GroupBy(c => (c.OriginalDB ?? "") + "/" + (c.CurrentDB ?? "")).Select(g => g.Key + " " + g.Count())));
+            var failures = new List<string>();
+            var checkedCurves = 0;
+            foreach (var src in sources)
+            {
+                var cp = CompoundEditor.BeginEdit(src);
+                Assert.That(CompoundUnits.ConvertToUserOrigin(cp), Is.True, src.Name);
+                Assert.That(cp.OriginalDB, Is.EqualTo("User"));
+                foreach (var blk in CompoundPropertyDescriptors.Blocks)
+                {
+                    var range = blk.DefaultRange(src);
+                    if (!(range.Tmax > range.Tmin)) continue;
+                    List<CurvePoint> a, b;
+                    try { a = blk.Sample(src, range.Tmin, range.Tmax, 9); b = blk.Sample(cp, range.Tmin, range.Tmax, 9); }
+                    catch { continue; }
+                    for (var i = 0; i < Math.Min(a.Count, b.Count); i++)
+                    {
+                        var y0 = a[i].Y; var y1 = b[i].Y;
+                        if (double.IsNaN(y0) || double.IsInfinity(y0) || y0 == 0) continue;
+                        checkedCurves++;
+                        if (Math.Abs(y1 - y0) > 1e-6 * Math.Abs(y0))
+                        {
+                            failures.Add($"{src.Name} {blk.Key} at {a[i].T:0.#} K: {y0:G6} became {y1:G6}");
+                            break;
+                        }
+                    }
+                }
+            }
+            Assert.That(checkedCurves, Is.GreaterThan(50));
+            Assert.That(failures, Is.Empty, string.Join(Environment.NewLine, failures.Take(20)));
+        }
+
+        /// <summary>The normal boiling point comes from boiling points that ThermoML gives at other pressures.</summary>
+        [Test]
+        public void NormalBoilingPointFromBoilingPointsAtOtherPressures()
+        {
+            // ethanol: ln P = a + b/T through (80 kPa, 345.4 K) and (120 kPa, 356.4 K)
+            var tb = DWSIM.PureCompoundData.Builder.ConstantPropertiesBuilder.NormalBoilingPointFromPoints(new[] { (40000.0, 329.9), (80000.0, 345.4), (120000.0, 356.4) });
+            Assert.That(tb, Is.EqualTo(351.4).Within(0.5));
+            Assert.That(DWSIM.PureCompoundData.Builder.ConstantPropertiesBuilder.NormalBoilingPointFromPoints(new[] { (101500.0, 351.6), (101325.0, 351.44), (101000.0, 351.3) }), Is.EqualTo(351.44));
+            // points that don't reach 1 atm don't give it
+            Assert.That(DWSIM.PureCompoundData.Builder.ConstantPropertiesBuilder.NormalBoilingPointFromPoints(new[] { (20000.0, 315.6), (40000.0, 329.9) }), Is.Null);
+            if (!PureCompoundImporter.DatabaseInstalled) return;
+            var cand = PureCompoundImporter.Search("ethanol").FirstOrDefault();
+            Assert.That(cand, Is.Not.Null);
+            var cp = PureCompoundImporter.ToConstantProperties(PureCompoundImporter.Build(cand));
+            Assert.That(cp.Normal_Boiling_Point, Is.EqualTo(351.4).Within(1.5), "ethanol from the local pure compound database");
+        }
+
         // ---------------------------------------------------------------------
         // The wizard, without a window
         // ---------------------------------------------------------------------

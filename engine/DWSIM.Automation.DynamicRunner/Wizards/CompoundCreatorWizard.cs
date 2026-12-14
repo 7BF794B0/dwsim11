@@ -695,6 +695,16 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                             break;
                         }
                         var found = await Task.Run(() => PureCompoundImporter.Search(text), ctx.Cancellation);
+                        // the index keeps InChIKeys where ThermoML doesn't give a CAS number, so a CAS number that it doesn't
+                        // find is searched again by the names that the databanks give it
+                        if (found.Count == 0 && System.Text.RegularExpressions.Regex.IsMatch(text, @"^\d+-\d{2}-\d$") && Compounds != null)
+                        {
+                            foreach (var name in Compounds.Values.Where(c => (c.CAS_Number ?? "").Trim() == text).Select(c => c.Name).Distinct(StringComparer.OrdinalIgnoreCase))
+                            {
+                                var byName = await Task.Run(() => PureCompoundImporter.Search(name), ctx.Cancellation);
+                                found.AddRange(byName.Where(f => !found.Any(g => g.Identifier == f.Identifier)));
+                            }
+                        }
                         foreach (var cand in found)
                         {
                             var id = "td" + _results.Count.ToString(CultureInfo.InvariantCulture);

@@ -771,7 +771,7 @@ Namespace CompoundEditing
                 "kJ/kg", Function(su) su.enthalpy,
                 Function(cp)
                     Select Case Db(cp)
-                        Case "CheResources", "CoolProp", "KDB" : Return "kJ/kg"
+                        Case "CheResources", "CoolProp", "KDB", "ChEDL Thermo" : Return "kJ/kg"
                         Case "DWSIM", "" : Return "kJ/kg, from the built-in Watson form using A only"
                         Case Else : Return "J/kmol"
                     End Select
