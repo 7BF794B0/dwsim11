@@ -71,7 +71,7 @@ Geben Sie den Namen der Komponente ein und, falls vorhanden, ihre CAS-Nummer, ih
 
 
 
-Die Gruppen des Moleküls liefern die Schätzungen der Konstanten und die Parameter der UNIFAC-Modelle. Geben Sie die SMILES-Zeichenfolge des Moleküls ein und klicken Sie auf **Gruppen in der SMILES-Zeichenfolge ermitteln** (*Find the Groups in the SMILES*): Der Editor zerlegt das Molekül in die Gruppen von UNIFAC, der beiden modifizierten UNIFAC-Modelle (Dortmund und NIST) und von Joback und meldet, welche davon das ganze Molekül abdecken. **Gruppen aus der DDB abrufen** (*Get the Groups from the DDB*) liest die UNIFAC- und die modifizierten UNIFAC-Gruppen der Komponente anhand ihrer CAS-Nummer über das Internet aus der Dortmund Data Bank.
+Die Gruppen des Moleküls liefern die Schätzungen der Konstanten und die Parameter der UNIFAC-Modelle. Geben Sie die SMILES-Zeichenfolge des Moleküls ein und klicken Sie auf **Gruppen in der SMILES-Zeichenfolge ermitteln** (*Find the Groups in the SMILES*): Der Editor zerlegt das Molekül in die Gruppen von UNIFAC, der beiden modifizierten UNIFAC-Modelle (Dortmund und NIST) und von Joback und meldet, welche davon das ganze Molekül abdecken.
 
 Die Gruppentabellen zeigen die Anzahl jeder Gruppe, und Sie können sie ändern oder die Gruppen eines Moleküls ohne SMILES-Zeichenfolge eingeben. Wählen Sie die Tabelle in der Liste **Gruppen** (*Groups*) aus, und aktivieren Sie **Nur die Gruppen des Moleküls anzeigen** (*Show only the groups of the molecule*), um die übrigen auszublenden. Die Joback-Tabelle zeigt die Gruppen, die aus der Struktur stammen, und Sie können ihnen Gruppen hinzufügen. Die letzte Tabelle fügt Atome hinzu, die in den Gruppen nicht enthalten sind.
 

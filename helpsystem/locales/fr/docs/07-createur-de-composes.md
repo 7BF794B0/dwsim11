@@ -71,7 +71,7 @@ Saisissez le nom du composé et, si vous les avez, son numéro CAS, sa formule e
 
 
 
-Les groupes de la molécule donnent les estimations des constantes et les paramètres des modèles UNIFAC. Saisissez le SMILES de la molécule et cliquez sur **Trouver les groupes dans le SMILES** (*Find the Groups in the SMILES*): le créateur décompose la molécule en groupes UNIFAC, en groupes des deux modèles UNIFAC modifiés (Dortmund et NIST) et en groupes de Joback, et indique lesquels de ces modèles couvrent toute la molécule. **Obtenir les groupes depuis la DDB** (*Get the Groups from the DDB*) lit les groupes UNIFAC et UNIFAC modifié du composé dans la Dortmund Data Bank à partir de son numéro CAS, par Internet.
+Les groupes de la molécule donnent les estimations des constantes et les paramètres des modèles UNIFAC. Saisissez le SMILES de la molécule et cliquez sur **Trouver les groupes dans le SMILES** (*Find the Groups in the SMILES*): le créateur décompose la molécule en groupes UNIFAC, en groupes des deux modèles UNIFAC modifiés (Dortmund et NIST) et en groupes de Joback, et indique lesquels de ces modèles couvrent toute la molécule.
 
 Les tableaux des groupes montrent le nombre de chaque groupe, et vous pouvez les modifier ou saisir les groupes d’une molécule sans SMILES. Choisissez le tableau dans la liste **Groupes** (*Groups*), et cochez **Afficher uniquement les groupes de la molécule** (*Show only the groups of the molecule*) pour masquer les autres. Le tableau Joback montre les groupes qui viennent de la structure, et vous pouvez y ajouter des groupes. Le dernier tableau ajoute les atomes que les groupes n’ont pas.
 

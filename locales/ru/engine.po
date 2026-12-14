@@ -14294,10 +14294,6 @@ msgid "Find the Groups in the SMILES"
 msgstr "Найти группы в SMILES"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "Get the Groups from the DDB"
-msgstr "Получить группы из DDB"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "Groups"
 msgstr "Группы"
 
@@ -14667,26 +14663,6 @@ msgstr "Группы из SMILES охватывают всю молекулу д
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "The Joback groups come from the UNIFAC groups."
 msgstr "Группы Joback получены из групп UNIFAC."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "Searching the DDB for {0}..."
-msgstr "Поиск {0} в DDB..."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB doesn't have the structure of {0}."
-msgstr "В DDB нет структуры {0}."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB gave the groups of: {0}."
-msgstr "DDB вернула группы для: {0}."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB couldn't be read: {0}"
-msgstr "Не удалось прочитать DDB: {0}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 #, csharp-format
@@ -28610,6 +28586,25 @@ msgstr "[Только устаревший режим] Переопределя�
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Только устаревший режим] Если температура сепарации переопределена, введите нужное значение."
+
+#~ msgid "Get the Groups from the DDB"
+#~ msgstr "Получить группы из DDB"
+
+#, csharp-format
+#~ msgid "Searching the DDB for {0}..."
+#~ msgstr "Поиск {0} в DDB..."
+
+#, csharp-format
+#~ msgid "The DDB doesn't have the structure of {0}."
+#~ msgstr "В DDB нет структуры {0}."
+
+#, csharp-format
+#~ msgid "The DDB gave the groups of: {0}."
+#~ msgstr "DDB вернула группы для: {0}."
+
+#, csharp-format
+#~ msgid "The DDB couldn't be read: {0}"
+#~ msgstr "Не удалось прочитать DDB: {0}"
 
 #~ msgid "The local pure compound database isn't installed. Download it with the button above (about 100 MB), or pick another source."
 #~ msgstr "Локальная база данных чистых компонентов не установлена. Загрузите ее кнопкой выше (около 100 MB) или выберите другой источник."

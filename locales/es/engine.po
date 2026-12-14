@@ -14292,10 +14292,6 @@ msgid "Find the Groups in the SMILES"
 msgstr "Buscar los grupos en el SMILES"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "Get the Groups from the DDB"
-msgstr "Obtener los grupos de la DDB"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "Groups"
 msgstr "Grupos"
 
@@ -14665,26 +14661,6 @@ msgstr "Los grupos del SMILES cubren toda la molécula para: {0}."
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "The Joback groups come from the UNIFAC groups."
 msgstr "Los grupos de Joback provienen de los grupos UNIFAC."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "Searching the DDB for {0}..."
-msgstr "Buscando {0} en la DDB..."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB doesn't have the structure of {0}."
-msgstr "La DDB no tiene la estructura de {0}."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB gave the groups of: {0}."
-msgstr "La DDB dio los grupos de: {0}."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB couldn't be read: {0}"
-msgstr "No se pudo leer la DDB: {0}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 #, csharp-format
@@ -28581,6 +28557,25 @@ msgstr "[Solo modo heredado] Anula la temperatura de separación. Para activar e
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Solo modo heredado] Si se anula la temperatura de separación, introduzca el valor deseado."
+
+#~ msgid "Get the Groups from the DDB"
+#~ msgstr "Obtener los grupos de la DDB"
+
+#, csharp-format
+#~ msgid "Searching the DDB for {0}..."
+#~ msgstr "Buscando {0} en la DDB..."
+
+#, csharp-format
+#~ msgid "The DDB doesn't have the structure of {0}."
+#~ msgstr "La DDB no tiene la estructura de {0}."
+
+#, csharp-format
+#~ msgid "The DDB gave the groups of: {0}."
+#~ msgstr "La DDB dio los grupos de: {0}."
+
+#, csharp-format
+#~ msgid "The DDB couldn't be read: {0}"
+#~ msgstr "No se pudo leer la DDB: {0}"
 
 #~ msgid "The local pure compound database isn't installed. Download it with the button above (about 100 MB), or pick another source."
 #~ msgstr "La base de datos local de compuestos puros no está instalada. Descárguela con el botón de arriba (unos 100 MB) o seleccione otra fuente."

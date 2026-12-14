@@ -71,7 +71,7 @@ Ketik nama senyawa dan, jika ada, nomor CAS, rumus, dan komentarnya. Simulasi da
 
 
 
-Gugus-gugus molekul menjadi dasar perkiraan konstanta dan parameter model UNIFAC. Ketik SMILES molekul dan klik **Temukan Gugus dalam SMILES** (*Find the Groups in the SMILES*): pembuat senyawa memecah molekul menjadi gugus UNIFAC, gugus kedua model Modified UNIFAC (Dortmund dan NIST), dan gugus Joback, lalu melaporkan gugus mana yang mencakup seluruh molekul. **Ambil Gugus dari DDB** (*Get the Groups from the DDB*) membaca gugus UNIFAC dan Modified UNIFAC senyawa dari Dortmund Data Bank berdasarkan nomor CAS-nya, melalui internet.
+Gugus-gugus molekul menjadi dasar perkiraan konstanta dan parameter model UNIFAC. Ketik SMILES molekul dan klik **Temukan Gugus dalam SMILES** (*Find the Groups in the SMILES*): pembuat senyawa memecah molekul menjadi gugus UNIFAC, gugus kedua model Modified UNIFAC (Dortmund dan NIST), dan gugus Joback, lalu melaporkan gugus mana yang mencakup seluruh molekul.
 
 Tabel gugus menunjukkan jumlah setiap gugus, dan Anda dapat mengubahnya atau mengetik gugus suatu molekul tanpa SMILES. Pilih tabel di daftar **Gugus** (*Groups*), dan centang **Tampilkan hanya gugus molekul** (*Show only the groups of the molecule*) untuk menyembunyikan gugus lainnya. Tabel Joback menunjukkan gugus yang berasal dari struktur, dan Anda dapat menambahkan gugus ke dalamnya. Tabel terakhir menambahkan atom yang tidak dimiliki gugus-gugus tersebut.
 

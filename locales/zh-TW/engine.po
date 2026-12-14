@@ -14290,10 +14290,6 @@ msgid "Find the Groups in the SMILES"
 msgstr "從 SMILES 中查詢基團"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "Get the Groups from the DDB"
-msgstr "從 DDB 獲取基團"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "Groups"
 msgstr "基團"
 
@@ -14663,26 +14659,6 @@ msgstr "對於以下方法，SMILES 的基團覆蓋了整個分子：{0}。"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "The Joback groups come from the UNIFAC groups."
 msgstr "Joback 基團由 UNIFAC 基團得出。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "Searching the DDB for {0}..."
-msgstr "正在 DDB 中搜索 {0}..."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB doesn't have the structure of {0}."
-msgstr "DDB 中沒有 {0} 的結構。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB gave the groups of: {0}."
-msgstr "DDB 提供了以下方法的基團：{0}。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB couldn't be read: {0}"
-msgstr "無法讀取 DDB：{0}"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 #, csharp-format
@@ -28552,6 +28528,25 @@ msgstr "[僅限舊版模式] 覆蓋分離溫度。啟用此設定需要將一個
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[僅限舊版模式] 如果覆蓋了分離溫度，請輸入所需的值。"
+
+#~ msgid "Get the Groups from the DDB"
+#~ msgstr "從 DDB 獲取基團"
+
+#, csharp-format
+#~ msgid "Searching the DDB for {0}..."
+#~ msgstr "正在 DDB 中搜索 {0}..."
+
+#, csharp-format
+#~ msgid "The DDB doesn't have the structure of {0}."
+#~ msgstr "DDB 中沒有 {0} 的結構。"
+
+#, csharp-format
+#~ msgid "The DDB gave the groups of: {0}."
+#~ msgstr "DDB 提供了以下方法的基團：{0}。"
+
+#, csharp-format
+#~ msgid "The DDB couldn't be read: {0}"
+#~ msgstr "無法讀取 DDB：{0}"
 
 #~ msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
 #~ msgstr "嚮導不會為兩種液體之間的界面建立迴路。如果重液透過閥門排出，請手動新增一個迴路。"

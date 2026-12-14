@@ -14234,10 +14234,6 @@ msgid "Find the Groups in the SMILES"
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "Get the Groups from the DDB"
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "Groups"
 msgstr ""
 
@@ -14606,26 +14602,6 @@ msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "The Joback groups come from the UNIFAC groups."
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "Searching the DDB for {0}..."
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB doesn't have the structure of {0}."
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB gave the groups of: {0}."
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-#, csharp-format
-msgid "The DDB couldn't be read: {0}"
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs

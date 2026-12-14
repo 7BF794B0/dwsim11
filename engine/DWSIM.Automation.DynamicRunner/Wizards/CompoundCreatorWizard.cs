@@ -408,10 +408,6 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             var structureActions = s4.Add(new WizardActionField { Id = StructureActionsId });
             structureActions.AddAction(L10n.T("Find the Groups in the SMILES"), "", ctx => { FindGroups(); return Task.CompletedTask; })
                 .IsEnabled = () => !string.IsNullOrWhiteSpace(Wizard.Text(SmilesId));
-            var ddb = structureActions.AddAction(L10n.T("Get the Groups from the DDB"), "", DdbAsync);
-            ddb.IsLong = true;
-            ddb.CanCancel = true;
-            ddb.IsEnabled = () => !string.IsNullOrWhiteSpace(_case.cp.CAS_Number);
             s4.Add(new WizardInfoField { Id = StructureInfoId, Content = StructureText });
             var table = s4.Add(new WizardChoiceField { Id = GroupTableId, Label = L10n.T("Groups"), Style = WizardChoiceStyle.List, Value = TableUnifac });
             table.AddOption(TableUnifac, L10n.T("UNIFAC"));
@@ -729,7 +725,7 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
                     _importNote = L10n.T("The source didn't find anything for {0}. Try another name, the CAS number or another source.", text);
                 else if (pick.Items.Count > 0)
                 {
-                    _importNote = L10n.N("The source found {0} compound. Pick it and import it.", "The source found {0} compounds. Pick one and import it.", pick.Items.Count);
+                    _importNote = L10n.N("The source found {0} compound. Pick it and import it.", "The source found {0} compounds. Pick one and import it.", pick.Items.Count, pick.Items.Count);
                     if (pick.Items.Count == 1) pick.Value = pick.Items[0].Id;
                 }
             }
@@ -839,7 +835,8 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             var c = new CompoundCreatorCase { Kind = CompoundKinds.Molecule };
             // the creator saves a User compound, whose liquid density is in kg/m3
             var origin = cp.OriginalDB ?? "";
-            var unitsOk = origin == "" || origin == "User" || CompoundUnits.ConvertToUserOrigin(cp);
+            var hasEquations = Enum.GetValues(typeof(TDepProperty)).Cast<TDepProperty>().Any(p => !CompoundEquationCatalog.IsNotDefined(CompoundBuilder.Equation(cp, p)));
+            var unitsOk = origin == "" || origin == "User" || CompoundUnits.ConvertToUserOrigin(cp) || !hasEquations;
             cp.OriginalDB = "User";
             cp.CurrentDB = "User";
             cp.IsModified = false;
@@ -913,52 +910,6 @@ namespace DWSIM.Automation.DynamicRunner.Wizards
             var text = L10n.T("The groups of the SMILES cover the whole molecule for: {0}.", string.Join(", ", found));
             if (!r.Joback) text += " " + L10n.T("The Joback groups come from the UNIFAC groups.");
             return text;
-        }
-
-        private async Task DdbAsync(WizardActionContext ctx)
-        {
-            var cas = (_case.cp.CAS_Number ?? "").Trim();
-            ctx.Progress?.Report(new WizardProgress(double.NaN, L10n.T("Searching the DDB for {0}...", cas)));
-            try
-            {
-                var data = await Task.Run(() =>
-                {
-                    var id = DWSIM.Thermodynamics.Databases.DDBStructureLink.DDBStructureParser.GetID(cas);
-                    return string.IsNullOrEmpty(id) ? null : DWSIM.Thermodynamics.Databases.DDBStructureLink.DDBStructureParser.GetData(id);
-                }, ctx.Cancellation);
-                if (data == null || data.Count == 0) { _structureNote = L10n.T("The DDB doesn't have the structure of {0}.", cas); return; }
-                var found = new List<string>();
-                if (data.ContainsKey("Original"))
-                {
-                    _case.cp.UNIFACGroups.Clear();
-                    foreach (var item in data["Original"]) _case.cp.UNIFACGroups[item[1]] = int.Parse(item[2], CultureInfo.InvariantCulture);
-                    found.Add(L10n.T("UNIFAC"));
-                }
-                if (data.ContainsKey("Modified"))
-                {
-                    _case.cp.MODFACGroups.Clear();
-                    _case.cp.NISTMODFACGroups.Clear();
-                    foreach (var item in data["Modified"])
-                    {
-                        _case.cp.MODFACGroups[item[1]] = int.Parse(item[2], CultureInfo.InvariantCulture);
-                        _case.cp.NISTMODFACGroups[item[1]] = int.Parse(item[2], CultureInfo.InvariantCulture);
-                    }
-                    found.Add(L10n.T("Modified UNIFAC (Dortmund)"));
-                }
-                // the groups of the DDB replace those of a SMILES, and the Joback groups come from them again
-                _case.StructureJoback.Clear();
-                _structureNote = L10n.T("The DDB gave the groups of: {0}.", string.Join(", ", found));
-                FillGroupTables();
-                Touch();
-            }
-            catch (OperationCanceledException)
-            {
-                _structureNote = L10n.T("The search was cancelled.");
-            }
-            catch (Exception ex)
-            {
-                _structureNote = L10n.T("The DDB couldn't be read: {0}", ex.Message);
-            }
         }
 
         private string StructureText()

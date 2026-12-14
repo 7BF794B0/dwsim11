@@ -71,7 +71,7 @@ Type the name of the compound and, when you have them, its CAS number, its formu
 
 
 
-The groups of the molecule give the estimates of the constants and the parameters of the UNIFAC models. Type the SMILES of the molecule and click **Find the Groups in the SMILES**: the creator splits the molecule into the groups of UNIFAC, of the two Modified UNIFAC models (Dortmund and NIST) and of Joback, and reports which of them cover the whole molecule. **Get the Groups from the DDB** reads the UNIFAC and Modified UNIFAC groups of the compound from the Dortmund Data Bank by its CAS number, through the internet.
+The groups of the molecule give the estimates of the constants and the parameters of the UNIFAC models. Type the SMILES of the molecule and click **Find the Groups in the SMILES**: the creator splits the molecule into the groups of UNIFAC, of the two Modified UNIFAC models (Dortmund and NIST) and of Joback, and reports which of them cover the whole molecule.
 
 The tables of the groups show the count of each group, and you can change them or type the groups of a molecule without a SMILES. Pick the table in the **Groups** list, and tick **Show only the groups of the molecule** to hide the others. The Joback table shows the groups that come from the structure, and you can add groups to them. The last table adds atoms that the groups don’t have.
 
