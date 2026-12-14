@@ -130,13 +130,15 @@ func _build() -> void:
 	main.add_child(_marker)
 	card = Label3D.new()
 	card.name = "vr_card"
-	card.pixel_size = 0.0009
+	card.pixel_size = 0.0007
 	card.font_size = 32
 	card.outline_size = 8
 	card.no_depth_test = true
 	card.width = 900.0
 	card.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	card.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	# the card grows up from the wrist, so that it never hides the hand
+	card.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	card.position = Vector3(0.0, 0.12, -0.05)
 	card.rotation_degrees = Vector3(-30, 0, 0)
 	card.visible = false
@@ -228,6 +230,17 @@ func _move_hud_to_tablet() -> void:
 
 func toggle_tablet() -> void:
 	set_tablet(not tablet_open)
+
+
+## The lines of the card on the wrist: the tag, the kind and the main values; the rest is on the tablet.
+const CARD_LINES := 8
+
+
+func _card_lines(text: String, n: int) -> String:
+	var lines := text.split("\n", false)
+	if lines.size() <= n:
+		return text
+	return "\n".join(lines.slice(0, n)) + "\n..."
 
 
 func set_tablet(value: bool) -> void:
@@ -473,7 +486,7 @@ func _point() -> void:
 		return
 	if trigger:
 		pointed = main.pick_ray(from, dir)
-		card.text = main.card_plain(pointed) if pointed != "" else ""
+		card.text = _card_lines(main.card_plain(pointed), CARD_LINES) if pointed != "" else ""
 		card.visible = card.text != ""
 		_draw_ray(length)
 	else:

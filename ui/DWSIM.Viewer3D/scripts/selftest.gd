@@ -6574,5 +6574,27 @@ func _run_vr() -> void:
 	res["keypad_text"] = fm.ops._edit.text
 	fm.ops.reading = {}
 	fm.ops._panel.visible = false
+	# a picture for the documents: outside, beside V-200, the card of the vessel on the wrist and the arc ahead
+	if vr.tablet_open:
+		vr.set_tablet(false)
+	var sep := ""
+	for id in main.entries.keys():
+		if str(id).begins_with("SEP-9fd86f33"):
+			sep = id
+	if sep != "":
+		var node: Node3D = main.entries[sep]["node"]
+		var c := node.global_position
+		fm.body.global_position = Vector3(c.x + 4.5, fm.body.global_position.y, c.z + 3.0)
+		await _wait(0.3)
+		# the person faces the vessel, looks a little down at the hands, and points at the vessel
+		var o: Vector3 = vr.origin.global_position
+		vr.origin.look_at(Vector3(c.x, o.y, c.z), Vector3.UP)
+		vr.head.rotation_degrees = Vector3(-14, 4, 0)
+		vr.right.look_at(Vector3(c.x, c.y + 1.0, c.z), Vector3.UP)
+		vr.sim["R:trigger_click"] = true
+		await _wait(0.3)
+		res["doc_card"] = vr.card.text.get_slice("\n", 0)
+		await _grab("vr_3_docs")
+		vr.sim["R:trigger_click"] = false
 	_save_json("selftest_vr.json", res)
 	get_tree().quit()
