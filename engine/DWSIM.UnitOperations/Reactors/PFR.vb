@@ -30,7 +30,6 @@ Imports OxyPlot.Axes
 Imports DWSIM.UnitOperations.Streams
 Imports System.Xml.Serialization
 Imports DotNumerics.Optimization
-Imports Microsoft.Research.Oslo
 Imports DWSIM.Localization
 
 Namespace Reactors
@@ -202,7 +201,7 @@ Namespace Reactors
         ''' <summary>Gets or sets the slurry viscosity model index (0 = default).</summary>
         Public Property SlurryViscosityMode As Integer = 0
 
-        ''' <summary>Gets or sets the internal ODE solver type index (0 = Oslo/RK, 1 = manual Euler).</summary>
+        ''' <summary>Gets or sets the internal ODE solver: 0 = implicit Runge-Kutta, 1 = explicit Runge-Kutta, 2 = Adams-Moulton, 3 = Gear's BDF, 4 = Dormand-Prince RK45.</summary>
         Public Property InternalSolver As Integer = 0
 
         ''' <summary>Initializes a new default instance of the <see cref="Reactor_PFR"/> class.</summary>
@@ -1361,17 +1360,10 @@ Namespace Reactors
                                                 vc = solutions.Where(Function(r) Not r.HasNegative()).Last()
                                                 If vc.Equals(solutions.First) Then vc = solutions.Last()
                                             Case 4
-                                                Dim options As New Options
-                                                options.InitialStep = 0.01 * deltaV * Volume * vfrac
-                                                options.MinStep = 0.0000000001
-                                                options.MaxStep = 0.1 * deltaV * Volume * vfrac
-                                                Dim results = Microsoft.Research.Oslo.Ode.RK45(0.0, vc0,
-                                                                                              Function(x, yv)
-                                                                                                  Dim dy = ODEFunc(x, yv.ToArray())
-                                                                                                  Return New Vector(dy)
-                                                                                              End Function, options).SolveTo(deltaV * vfrac * Volume).ToArray()
-                                                vc = results.Where(Function(r) Not r.X.ToArray().HasNegative()).Last().X.ToArray()
-                                                If vc.Equals(results.First().X.ToArray()) Then vc = results.Last().X.ToArray()
+                                                Dim results = DormandPrince45.Integrate(Function(x, yv) ODEFunc(x, yv), 0.0, vc0, deltaV * vfrac * Volume,
+                                                                                        0.01 * deltaV * Volume * vfrac, 0.0000000001, 0.1 * deltaV * Volume * vfrac)
+                                                vc = results.Where(Function(r) Not r.HasNegative()).Last()
+                                                If vc.Equals(results.First()) Then vc = results.Last()
                                         End Select
 
                                     End If

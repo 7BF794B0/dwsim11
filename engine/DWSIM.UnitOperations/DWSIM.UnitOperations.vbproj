@@ -59,9 +59,6 @@
       <HintPath>..\..\lib\Interop.CAPEOPEN110.dll</HintPath>
       <EmbedInteropTypes>False</EmbedInteropTypes>
     </Reference>
-    <Reference Include="Microsoft.Research.Oslo">
-      <HintPath>..\..\lib\Microsoft.Research.Oslo.dll</HintPath>
-    </Reference>
   </ItemGroup>
 
   <ItemGroup>

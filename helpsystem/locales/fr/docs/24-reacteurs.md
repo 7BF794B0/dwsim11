@@ -1112,7 +1112,7 @@ DWSIM propose cinq intégrateurs numériques pour le PFR, sélectionnables par l
 | 1 | Runge–Kutta explicite 4(5) | Pour les problèmes non raides |
 | 2 | Adams–Moulton | Prédicteur–correcteur multipas |
 | 3 | BDF de Gear | Pour les systèmes très raides |
-| 4 | OSLO RK4(5) | Runge–Kutta adaptatif avec contrôle du pas intégré |
+| 4 | Dormand–Prince RK4(5) | Runge–Kutta adaptatif avec contrôle du pas intégré |
 
 Tableau 5: Solveurs d’EDO disponibles pour le PFR.
 

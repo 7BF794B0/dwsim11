@@ -411,7 +411,7 @@ namespace DWSIM.UI.Desktop.Editors
 
         private static readonly List<string> InternalSolvers = new List<string>
         {
-            "Implicit Runge-Kutta", "Explicit Runge-Kutta", "Adams-Moulton", "Gear's BDF", "OSLO RK45"
+            "Implicit Runge-Kutta", "Explicit Runge-Kutta", "Adams-Moulton", "Gear's BDF", "Dormand-Prince RK45"
         };
 
         public static Control Build(Reactor_PFR reactor)
