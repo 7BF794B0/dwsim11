@@ -84,6 +84,22 @@ Escolha uma linha e clique em **Mostrar em 3D** (*Show in 3D*), ou clique duas v
 
 
 
+#### Os modelos do DisperSim {#sec:pha_dispersim}
+
+Os efeitos podem seguir dois conjuntos de modelos, que o **Modelo de dispersão** da aba Configurações escolhe. O **Yellow Book** usa a pluma e o puff gaussianos e as correlações de gás denso de Britter e McQuaid para as nuvens, e os fatores de forma analíticos do Yellow Book para os incêndios. O **Modelo integral do DisperSim** usa os modelos do DisperSim 3D \[39\], o programa de dispersão com o qual as ferramentas de segurança de processo do DWSIM compartilham os seus modelos. Um estudo novo começa com os modelos do DisperSim. Um estudo salvo antes da versão 11.0.2 mantém o Yellow Book, para que os seus resultados não mudem, e você pode trocar o modelo na aba Configurações.
+
+Com os modelos do DisperSim, um vazamento contínuo segue o modelo integral unificado de Witlox e Holt \[36\]: um único conjunto de equações ao longo da linha central da nuvem a conduz de um jato com quantidade de movimento, passando pelo toque no solo e pela fase de gás denso, até a dispersão passiva. Um jato de gás sai pela sua fonte expandida, que carrega a quantidade de movimento do jato \[37\], por isso um jato de alta pressão se dilui até o seu limite inferior de inflamabilidade a poucas centenas de diâmetros do furo. Se um líquido sofre flash no furo, a nuvem carrega as gotas que o estudo mantém suspensas, e elas evaporam à medida que a nuvem incorpora ar. A pressão de vapor e o calor de vaporização do líquido vêm do pacote de propriedades da corrente. Um derramamento que só deixa uma poça é uma fonte de área do tamanho da poça. Os vazamentos instantâneos mantêm o puff do Yellow Book.
+
+Os jatos de fogo e os incêndios em poça irradiam a partir das mesmas chamas dos modelos do Yellow Book, mas a chama é dividida em painéis e o fator de forma é somado painel por painel. Por isso, um alvo vê apenas o lado da chama que está voltado para ele, e a ponta de uma chama inclinada contribui para o fluxo. Na locação de edificações, os equipamentos da planta 3D fazem sombra sobre as edificações atrás deles: quando uma caixa da planta esconde um painel da parede de uma edificação, esse painel não a atinge, e o vento inclina a chama na direção da edificação no pior caso. Uma bola de fogo é vista inteira ou não é vista.
+
+Um incêndio em nuvem é queimado numa grade em volta do seu item, com o vento dos desenhos 3D. Ele é ignitado na borda mais distante da nuvem, e a chama volta queimando a parte da nuvem acima da metade do LFL que está ligada a esse ponto, em volta dos equipamentos da planta 3D, onde não há gás. A coluna Anotações (Notes) dá o volume queimado, o gás que queima e o tempo que a chama leva para chegar ao vazamento, e a janela 3D desenha o contorno da nuvem queimada.
+
+#### Simulações no DisperSim 3D {#sec:pha_dispersim_runs}
+
+Para as nuvens e as explosões que definem o projeto, você pode rodar o efeito no próprio DisperSim 3D, com o OpenFOAM (instalado pelo usuário), com o solver NativeRans do DisperSim ou com o seu modelo integral. Escolha o efeito na aba Efeitos, escolha o solver e pressione **Rodar no DisperSim 3D**. Se o DisperSim 3D não estiver aberto, o DWSIM o inicia com o seu servidor de automação. O DWSIM exporta a planta 3D como obstáculos (um arquivo OBJ), grava um projeto do DisperSim ao lado do fluxograma com o gás, a condição meteorológica do efeito soprando na direção do vento dos desenhos 3D e o vazamento do termo-fonte do DWSIM, e coloca a simulação na fila. Uma explosão roda em duas etapas: primeiro a nuvem, e depois o solver de explosão sobre ela, com a ignição a meio caminho do limite inferior de inflamabilidade. A janela do DisperSim continua aberta, para que você possa acompanhar a simulação.
+
+Quando a simulação terminar, pressione **Atualizar as simulações do DisperSim 3D**. O DWSIM salva o campo de pico da simulação ao lado do projeto, tira dele as distâncias dos níveis do efeito e monta os efeitos de novo. O efeito então mostra as distâncias da simulação, as suas Anotações dizem qual solver as deu e quando, a janela 3D desenha a isossuperfície do seu primeiro nível, e o mapeamento de fogo e gás lê a nuvem da simulação para o setor de vento em que ela rodou. O restante do estudo (os outros casos de tempo, os contornos de risco e a locação) mantém o modelo da aba Configurações. O DWSIM procura o DisperSim 3D onde o instalador dele o coloca, e um outro lugar pode ser definido na variável de ambiente `DISPERSIM3D_EXE`.
+
 #### O site, as edificações e a planta de locação
 
 A APR posiciona os efeitos na planta com o modelo 3D da planta, que o DWSIM constrói a partir do fluxograma. As edificações, os hidrantes, os pontos de encontro e a cerca vêm do site da janela 3D, onde a barra de construção os posiciona. A APR obtém os efeitos em cada edificação e a sua localização, conta os jatos de mangueira de cada Hidrante (*Fire Hydrant*), usa cada Ponto de encontro (*Assembly Point*) como um ponto de encontro das rotas de fuga, e usa a cerca como o limite do site e os seus portões como as saídas. Quando o site muda, clique em **Montar o inventário** (*Build the inventory*) de novo para que o estudo o leia.
@@ -195,6 +211,8 @@ A aba **Liberações não vistas** lista as liberações mais frequentes que os 
 
 
 Quando a pluma de um vazamento pequeno é estreita, poucos detectores podem cumprir a meta geográfica e ainda assim ver uma fração pequena desses vazamentos, porque a nuvem gaussiana tem menos de 1 m de largura a poucos metros da liberação. A proposta para quando mais um detector acrescenta menos de 2 % à cobertura da zona, e a mensagem lista as zonas que ficam abaixo de suas metas.
+
+**Propor por cobertura de conjuntos** usa o método de Vianna et al. \[38\] no lugar da proposta detector a detector: para cada zona, ele procura o menor número de locais candidatos que veem todos os nós e todos os vazamentos de que a zona ainda precisa, com uma camada para cada voto, e depois remove os locais que as metas dispensam. Ele costuma atingir as metas com menos detectores.
 
 #### Rotas de fuga
 
@@ -523,7 +541,9 @@ Quando o DWSIM propõe os pontos de trabalho e os grupos, ele adiciona 5 pontos 
 
 - As frequências são as genéricas do Purple Book. Os furos médios e grandes de um vaso não têm frequência lá, por isso não viram linhas da planilha.
 
-- Os modelos de efeito são modelos de triagem sobre terreno plano. As nuvens seguem uma pluma gaussiana, e as explosões seguem o método multienergia do TNO com uma força de explosão para a planta toda.
+- Os modelos de efeito são modelos de triagem sobre terreno plano. As nuvens seguem a pluma gaussiana do Yellow Book ou o modelo integral do DisperSim 3D, e nenhum dos dois enxerga os equipamentos, e as explosões seguem o método multienergia do TNO com uma força de explosão para a planta toda. Uma simulação no DisperSim 3D enxerga a planta, e ela cobre um efeito com um único vento.
+
+- Com os modelos do DisperSim, a nuvem bifásica trata o líquido liberado como um único pseudocomponente, e a água do ar não condensa nela.
 
 - As posições vêm do modelo 3D da planta e do local da janela 3D. Um volume ou um comprimento que o DWSIM estima a partir do arranjo leva um asterisco.
 
@@ -531,7 +551,7 @@ Quando o DWSIM propõe os pontos de trabalho e os grupos, ele adiciona 5 pontos 
 
 - O DWSIM não sabe quanto uma recomendação reduz a frequência ou a severidade, por isso a equipe define as categorias depois das recomendações.
 
-- A planilha do PrHA é exportada para uma pasta de trabalho do Excel. A janela Relatório tem seções para o risco quantitativo, o estudo de saúde ocupacional e o mapa de risco, e não tem uma para a planilha.
+- A planilha da APR é exportada para uma pasta de trabalho do Excel. A janela Relatório tem seções para o risco quantitativo, o estudo de saúde ocupacional e o mapa de risco, e não tem uma para a planilha.
 
 - O risco individual é calculado para uma pessoa ao ar livre que não escapa, a partir dos modelos de triagem sobre terreno plano, por isso os contornos são uma primeira estimativa para a localização e o planejamento do uso do solo.
 
@@ -539,7 +559,7 @@ Quando o DWSIM propõe os pontos de trabalho e os grupos, ele adiciona 5 pontos 
 
 - O inventário de riscos e o mapa de risco cobrem os agentes que o DWSIM consegue encontrar no estudo, no modelo 3D da planta e no local. Vibração, radiação, espaços confinados, contato com a pele e os riscos das tarefas não estão neles, por isso a equipe os adiciona.
 
-- O mapeamento de fogo e gás toma as nuvens dos modelos de triagem na altura de liberação dos ajustes, sem obstáculos nem confinamento, e o alcance de um detector de chama a partir da raiz quadrada da liberação de calor. Suas metas e fogos de projeto são valores padrão que a equipe define.
+- O mapeamento de fogo e gás toma as nuvens dos modelos de triagem na altura de liberação dos ajustes, sem obstáculos nem confinamento, e o alcance de um detector de chama a partir da raiz quadrada da liberação de calor. Suas metas e incêndios de projeto são valores padrão que a equipe define.
 
 #### Referências
 
@@ -612,4 +632,12 @@ ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessm
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 
 ISA-TR84.00.07-2026, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2026.
+
+H.W.M. Witlox, A. Holt, A unified model for jet, heavy and passive dispersion including droplet rainout and re-evaporation, CCPS International Conference and Workshop on Modelling the Consequences of Accidental Releases of Hazardous Materials, San Francisco, 1999.
+
+A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Combustion Science and Technology 52 (1987) 161-171.
+
+S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
+
+D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
 

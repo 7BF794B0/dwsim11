@@ -271,13 +271,15 @@ Tombol Shift+S, atau Kotak potong di menu Lapisan, memotong pabrik dengan sebuah
 
 #### Mengekspor pabrik
 
-Ekspor pabrik di bilah bawah menulis pabrik ke sebuah file untuk program lain, atau untuk orang yang tidak memiliki DWSIM. Secara bawaan, file disimpan di samping simulasi, dan Anda memilih salah satu dari tiga format:
+Ekspor pabrik di bilah bawah menulis pabrik ke sebuah file untuk program lain, atau untuk orang yang tidak memiliki DWSIM. Secara bawaan, file disimpan di samping simulasi, dan Anda memilih salah satu dari empat format:
 
 - **Model 3D (glTF, .glb):** pabrik sebagaimana digambar, dengan peralatan, jalur, pipe rack, insulasi, model pabrik, struktur, dan tapaknya. Setiap item dan jalur menjadi sebuah node yang dinamai menurut tag-nya, dan node itu membawa jenisnya serta nilai-nilai kartunya sebagai extras glTF. Blender, penampil web, mesin game, dan PowerPoint dapat membacanya.
 
 - **Model IFC 4 (.ifc):** setiap item dan jalur menjadi elemen IFC sesuai jenisnya (pompa, kompresor, penukar panas, tangki, katup, atau segmen pipa, dan jika bukan salah satunya, sebuah proxy), dengan segitiganya dalam meter pada sistem koordinat pabrik, warnanya, dan sebuah property set bernama DWSIM yang berisi tag, jenis, dan nilai-nilai kartunya. Pipe rack, struktur, dan bangunan tapak masuk sebagai proxy. Navisworks, Revit, BIMcollab, dan penampil IFC lainnya dapat membukanya.
 
 - **Halaman web untuk peramban apa pun (.html):** satu file yang berisi pabrik dan penampil kecilnya sendiri, yang terbuka di peramban apa pun tanpa DWSIM dan tanpa jaringan. Seret untuk memutar pabrik, seret dengan tombol kanan untuk menggesernya, dan gunakan roda tetikus untuk memperbesar atau memperkecil. Jika Anda mengklik sebuah item, halaman menampilkan kartunya.
+
+- **Penghalang untuk program dispersi (OBJ, .obj):** segitiga dari item, jalur, dan pemandangan sekitar dalam meter pada sistem koordinat pabrik, dengan sumbu z ke atas, satu objek per item yang dinamai menurut tag-nya, dan satu material per warna dalam file .mtl di sampingnya. Program dispersi dan CFD membacanya sebagai penghalang, dan DisperSim 3D memakainya saat studi keselamatan proses menjalankan sebuah efek di sana.
 
 
 

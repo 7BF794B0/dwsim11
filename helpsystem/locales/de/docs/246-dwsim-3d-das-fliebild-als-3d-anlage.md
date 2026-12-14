@@ -271,13 +271,15 @@ Shift+S oder „Schnittbox“ (Section box) im Menü Ebenen (Layers) schneidet d
 
 #### Die Anlage exportieren
 
-„Anlage exportieren“ (Export the plant) in der unteren Leiste schreibt die Anlage in eine Datei für andere Programme oder für Personen, die DWSIM nicht haben. Die Datei wird standardmäßig neben der Simulation gespeichert, und Sie wählen eines von drei Formaten:
+„Anlage exportieren“ (Export the plant) in der unteren Leiste schreibt die Anlage in eine Datei für andere Programme oder für Personen, die DWSIM nicht haben. Die Datei wird standardmäßig neben der Simulation gespeichert, und Sie wählen eines von vier Formaten:
 
 - **3D-Modell (glTF, .glb):** Die Anlage, wie sie gezeichnet ist, mit ihren Apparaten, Leitungen, der Rohrbrücke, der Isolierung, dem Anlagenmodell, den Tragwerken und dem Gelände. Jedes Gerät und jede Leitung ist ein Knoten, der nach dem Tag benannt ist und die Art und die Werte der Karte als glTF-Extras trägt. Blender, Web-Viewer, Game-Engines und PowerPoint können die Datei lesen.
 
 - **IFC-4-Modell (.ifc):** Jedes Gerät und jede Leitung wird zu einem IFC-Element der passenden Art (eine Pumpe, ein Verdichter, ein Wärmeübertrager, ein Tank, ein Ventil oder ein Rohrsegment, sonst ein Proxy), mit den Dreiecken in Metern im Koordinatensystem der Anlage, den Farben und einem Eigenschaftssatz namens DWSIM mit dem Tag, der Art und den Werten der Karte. Die Rohrbrücke, die Tragwerke und die Gebäude des Geländes werden als Proxys exportiert. Navisworks, Revit, BIMcollab und andere IFC-Viewer können die Datei öffnen.
 
 - **Webseite für jeden Browser (.html):** Eine einzige Datei enthält die Anlage und einen kleinen eigenen Viewer und öffnet sich in jedem Browser, ohne DWSIM und ohne Netzwerk. Ziehen Sie, um die Anlage zu drehen, ziehen Sie mit der rechten Maustaste, um sie zu verschieben, und zoomen Sie mit dem Mausrad. Ein Klick auf ein Gerät zeigt seine Karte.
+
+- **Hindernisse für Ausbreitungsprogramme (OBJ, .obj):** Die Datei enthält die Dreiecke der Geräte, der Leitungen und der Szenerie in Metern im Koordinatensystem der Anlage, mit z nach oben, ein Objekt pro Gerät, das nach seinem Tag benannt ist, und ein Material pro Farbe in einer .mtl-Datei daneben. Ausbreitungs- und CFD-Programme lesen sie als Hindernisse, und DisperSim 3D übernimmt sie, wenn die Sicherheitsstudie dort eine Auswirkung rechnet.
 
 
 

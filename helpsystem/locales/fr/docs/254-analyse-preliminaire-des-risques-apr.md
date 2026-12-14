@@ -84,6 +84,22 @@ Choisissez une ligne et appuyez sur **Afficher en 3D** (*Show in 3D*), ou double
 
 
 
+#### Les modèles de DisperSim {#sec:pha_dispersim}
+
+Les effets peuvent suivre deux ensembles de modèles, que le **Modèle de dispersion** de l’onglet Paramètres choisit. Le **Yellow Book** prend le panache et la bouffée gaussiens et les corrélations de gaz lourd de Britter et McQuaid pour les nuages, et les facteurs de forme analytiques du Yellow Book pour les incendies. Le **Modèle intégral de DisperSim** prend les modèles de DisperSim 3D \[39\], le logiciel de dispersion avec lequel les outils de sécurité des procédés de DWSIM partagent leurs modèles. Une nouvelle étude commence avec les modèles de DisperSim. Une étude enregistrée avant la version 11.0.2 garde le Yellow Book, pour que ses résultats ne changent pas, et vous pouvez la basculer dans l’onglet Paramètres.
+
+Avec les modèles de DisperSim, un rejet continu suit le modèle intégral unifié de Witlox et Holt \[36\] : un seul jeu d’équations le long de l’axe du nuage le mène d’un jet à quantité de mouvement, en passant par le contact avec le sol et la phase de gaz lourd, jusqu’à la dispersion passive. Un jet de gaz sort par sa source détendue, qui porte la quantité de mouvement du jet \[37\], si bien qu’un jet à haute pression se dilue jusqu’à sa limite inférieure d’inflammabilité en quelques centaines de diamètres de la brèche. Si un liquide se vaporise par flash à la brèche, le nuage emporte les gouttelettes que l’étude maintient en suspension, et elles s’évaporent à mesure que le nuage entraîne de l’air. La pression de vapeur et la chaleur de vaporisation du liquide viennent du paquet de propriétés du courant. Un épandage qui ne laisse qu’une nappe est une source surfacique de la taille de la nappe. Les rejets instantanés gardent la bouffée du Yellow Book.
+
+Les feux torches et les feux de nappe rayonnent à partir des mêmes flammes que les modèles du Yellow Book, mais la flamme est découpée en panneaux et le facteur de forme est additionné panneau par panneau. Une cible ne voit donc que le côté de la flamme qui lui fait face, et l’extrémité d’une flamme inclinée s’ajoute au flux. Dans l’implantation des bâtiments, les équipements de l’installation 3D font de l’ombre aux bâtiments situés derrière eux : si une boîte de l’installation cache un panneau au mur d’un bâtiment, ce panneau ne l’atteint pas, et le vent tourne la flamme vers le bâtiment dans le cas le plus défavorable. Une boule de feu est vue entière ou pas du tout.
+
+Un feu de nuage est brûlé sur une grille autour de son équipement, avec le vent des dessins 3D. Il est allumé au bord éloigné du nuage, et la flamme remonte à travers la partie du nuage au-dessus de la moitié de la LFL qui est reliée à ce point, en contournant les équipements de l’installation 3D, qui ne contiennent pas de gaz. La colonne Notes donne le volume brûlé, le gaz qui brûle et le temps que met la flamme pour atteindre le rejet, et la fenêtre 3D dessine le contour du nuage brûlé.
+
+#### Calculs dans DisperSim 3D {#sec:pha_dispersim_runs}
+
+Pour les nuages et les explosions qui déterminent la conception, vous pouvez calculer l’effet dans DisperSim 3D lui-même, avec OpenFOAM (installé par l’utilisateur), avec le solveur NativeRans de DisperSim, ou avec son modèle intégral. Choisissez l’effet dans l’onglet Effets, choisissez le solveur et appuyez sur **Lancer dans DisperSim 3D**. Si DisperSim 3D n’est pas ouvert, DWSIM le démarre avec son serveur d’automatisation. DWSIM exporte l’installation 3D comme obstacles (un fichier OBJ), écrit un projet DisperSim à côté du schéma de procédé avec le gaz, la météo de l’effet soufflant vers le vent des dessins 3D et le rejet du terme source de DWSIM, et met le calcul en file d’attente. Une explosion se calcule en deux étapes : d’abord le nuage, puis le solveur d’explosion sur ce nuage, allumé à mi-chemin de la limite inférieure d’inflammabilité. La fenêtre de DisperSim reste ouverte, si bien que vous pouvez suivre le calcul.
+
+Lorsque le calcul est terminé, appuyez sur **Mettre à jour les calculs de DisperSim 3D**. DWSIM enregistre le champ maximal du calcul à côté du projet, en tire les distances des niveaux de l’effet et reconstruit les effets. L’effet affiche alors les distances du calcul, ses Notes indiquent quel solveur les a données et quand, la fenêtre 3D dessine l’isosurface de son premier niveau, et la cartographie feu et gaz lit le nuage du calcul pour le secteur de vent dans lequel il a été calculé. Le reste de l’étude (les autres cas météorologiques, les courbes d’isorisque et l’implantation) garde le modèle de l’onglet Paramètres. DWSIM cherche DisperSim 3D à l’endroit où son programme d’installation le place, et un autre emplacement peut être indiqué dans la variable d’environnement `DISPERSIM3D_EXE`.
+
 #### Le site, les bâtiments et le plan d’implantation
 
 L’APR place les effets dans l’installation avec le modèle d’installation 3D, que DWSIM construit à partir du schéma de procédé. Les bâtiments, les poteaux d’incendie, les points de rassemblement et la clôture proviennent du site de la fenêtre 3D, où la barre de construction les place. L’APR prend les effets à chaque bâtiment et son implantation, compte les lances de chaque Poteau d’incendie (*Fire Hydrant*), prend chaque Point de rassemblement (*Assembly Point*) comme point de rassemblement des voies d’évacuation, et prend la clôture comme limite du site et ses portails comme sorties. Une fois le site modifié, appuyez de nouveau sur **Établir l’inventaire** afin que l’étude le relise.
@@ -195,6 +211,8 @@ L’onglet **Rejets non détectés** liste les rejets les plus fréquents que le
 
 
 Lorsque le panache d’une petite fuite est étroit, quelques détecteurs peuvent atteindre l’objectif géographique et ne voir qu’une petite part de ces fuites, parce que le nuage gaussien fait moins de 1 m de large à quelques mètres du rejet. La proposition s’arrête lorsqu’un détecteur de plus ajoute moins de 2 % à la couverture de la zone, et le message liste les zones qui restent sous leurs objectifs.
+
+**Proposer par recouvrement d’ensembles** prend la méthode de Vianna et al. \[38\] à la place de la proposition détecteur par détecteur : pour chaque zone, elle cherche le plus petit nombre d’emplacements candidats qui voient chaque nœud et chaque fuite dont la zone a encore besoin, avec une couche pour chaque vote, puis elle retire les emplacements dont les objectifs peuvent se passer. Elle atteint souvent les objectifs avec moins de détecteurs.
 
 #### Voies d’évacuation
 
@@ -521,25 +539,27 @@ Lorsque DWSIM propose les postes de travail et les groupes, il ajoute 5 points e
 
 #### Limites
 
-- Les fréquences sont les fréquences génériques du Purple Book. Les brèches moyennes et grandes d’un récipient n’y ont pas de fréquence, donc elles ne deviennent pas des lignes de la feuille de travail.
+- Les fréquences sont les fréquences génériques du Purple Book. Les brèches moyennes et grandes d’une capacité n’y ont pas de fréquence, donc elles ne deviennent pas des lignes de la feuille de travail.
 
-- Les modèles d’effets sont des modèles de dépistage sur terrain plat. Les nuages suivent un panache gaussien, et les explosions suivent la méthode multi-énergie du TNO avec une seule intensité d’explosion pour toute l’installation.
+- Les modèles d’effets sont des modèles de criblage sur un terrain plat. Les nuages suivent le panache gaussien du Yellow Book ou le modèle intégral de DisperSim 3D, et aucun des deux ne voit les équipements ; les explosions suivent la méthode multi-énergie du TNO avec un seul indice de violence pour toute l’installation. Un calcul dans DisperSim 3D voit l’installation, et il couvre un seul effet dans un seul vent.
 
-- Les positions viennent du modèle 3D de l’installation et du site de la fenêtre 3D. Un volume ou une longueur que DWSIM estime à partir de l’implantation porte un astérisque.
+- Avec les modèles de DisperSim, le nuage diphasique prend le liquide rejeté comme un seul pseudo-composé, et l’eau de l’air ne s’y condense pas.
 
-- Le classement des zones à risque d’explosion est une première proposition, et l’équipe le vérifie avec la norme avant qu’il passe aux plans.
+- Les positions viennent du modèle 3D de l’installation et du site de la fenêtre 3D. Lorsque DWSIM estime un volume ou une longueur à partir de l’implantation, la valeur porte un astérisque.
 
-- DWSIM ne sait pas de combien une recommandation réduit la fréquence ou la gravité, donc l’équipe définit les catégories après les recommandations.
+- La classification des zones dangereuses est une première proposition, et l’équipe la vérifie par rapport à la norme avant qu’elle passe sur les plans.
 
-- La feuille de travail de la PrHA s’exporte vers un classeur Excel. La fenêtre Rapport a des sections pour le risque quantitatif, l’étude de santé au travail et la carte des risques, et elle n’en a pas pour la feuille de travail.
+- DWSIM ne sait pas de combien une recommandation abaisse la fréquence ou la gravité, donc l’équipe fixe les catégories après les recommandations.
 
-- Le risque individuel est calculé pour une personne à l’extérieur qui ne s’échappe pas, à partir des modèles de dépistage sur terrain plat, donc les contours sont une première estimation pour l’implantation et l’aménagement du territoire.
+- La feuille de travail de l’APR s’exporte vers un classeur Excel. La fenêtre Rapport contient des sections pour le risque quantitatif, l’étude de santé au travail et la carte des risques, et elle n’en contient pas pour la feuille de travail.
 
-- Les expositions professionnelles sont des estimations issues de modèles pour une installation en fonctionnement normal. Les facteurs d’émission décrivent une installation sans programme de détection et de réparation des fuites, l’onglet de chaleur prend un seul jeu de conditions météorologiques, et le couple d’une vanne est une estimation de dépistage. L’équipe vérifie les risques élevés et critiques par des mesures avant d’agir.
+- Le risque individuel est calculé pour une personne à l’extérieur qui ne s’échappe pas, à partir des modèles de criblage sur un terrain plat, donc les courbes d’isorisque sont une première estimation pour l’implantation et l’aménagement du territoire.
 
-- L’inventaire des risques et la carte des risques couvrent les agents que DWSIM peut trouver dans l’étude, le modèle 3D de l’installation et le site. Les vibrations, le rayonnement, les espaces confinés, le contact avec la peau et les risques des tâches n’y figurent pas, donc l’équipe les ajoute.
+- Les expositions professionnelles sont des estimations issues de modèles pour une installation en fonctionnement normal. Les facteurs d’émission décrivent une installation qui n’a pas de programme de détection et de réparation des fuites, l’onglet de la chaleur prend un seul jeu de conditions météorologiques, et le couple d’une vanne est une estimation de criblage. L’équipe vérifie les risques élevés et critiques par des mesurages avant d’agir sur eux.
 
-- La cartographie feu et gaz prend les nuages des modèles de dépistage à la hauteur de rejet des réglages, sans obstacles ni confinement, et la portée d’un détecteur de flamme à partir de la racine carrée du dégagement de chaleur. Ses objectifs et ses feux de conception sont des valeurs par défaut que l’équipe définit.
+- L’inventaire des risques et la carte des risques couvrent les agents que DWSIM peut trouver dans l’étude, le modèle 3D de l’installation et le site. Les vibrations, les rayonnements, les espaces confinés, le contact cutané et les risques des tâches n’y figurent pas, donc l’équipe les ajoute.
+
+- La cartographie feu et gaz prend les nuages des modèles de criblage à la hauteur de rejet des paramètres, sans obstacles ni confinement, et la portée d’un détecteur de flamme à partir de la racine carrée du dégagement de chaleur. Ses objectifs et ses incendies de conception sont des valeurs par défaut que l’équipe fixe.
 
 #### Références
 
@@ -612,4 +632,12 @@ ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessm
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 
 ISA-TR84.00.07-2026, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2026.
+
+H.W.M. Witlox, A. Holt, A unified model for jet, heavy and passive dispersion including droplet rainout and re-evaporation, CCPS International Conference and Workshop on Modelling the Consequences of Accidental Releases of Hazardous Materials, San Francisco, 1999.
+
+A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Combustion Science and Technology 52 (1987) 161-171.
+
+S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
+
+D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
 

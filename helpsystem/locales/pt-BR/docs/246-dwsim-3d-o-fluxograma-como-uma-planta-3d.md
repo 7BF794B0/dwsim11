@@ -271,13 +271,15 @@ Shift+S, ou Caixa de corte (Section box) no menu Camadas (Layers), corta a plant
 
 #### Exportando a planta
 
-Exportar a planta (Export the plant), na barra inferior, grava a planta num arquivo para outros programas, ou para pessoas que não têm o DWSIM. Por padrão, o arquivo vai para a pasta da simulação, e você escolhe um de três formatos:
+Exportar a planta (Export the plant), na barra inferior, grava a planta num arquivo para outros programas, ou para pessoas que não têm o DWSIM. Por padrão, o arquivo vai para a pasta da simulação, e você escolhe um de quatro formatos:
 
 - **Modelo 3D (glTF, .glb):** a planta como ela é desenhada, com os seus equipamentos, linhas, pipe rack, isolamento, modelo da planta, estruturas e área da planta. Cada item e cada linha é um nó com o nome da sua tag, e ele leva o seu tipo e os valores do seu cartão como extras do glTF. O Blender, os visualizadores web, os motores de jogos e o PowerPoint leem esse formato.
 
 - **Modelo IFC 4 (.ifc):** cada item e cada linha se torna um elemento IFC do seu tipo (uma bomba, um compressor, um trocador de calor, um tanque, uma válvula ou um segmento de tubo, ou então um proxy), com os seus triângulos em metros no sistema de coordenadas da planta, as suas cores e um conjunto de propriedades chamado DWSIM com a sua tag, o seu tipo e os valores do seu cartão. O pipe rack, as estruturas e as edificações da área da planta entram como proxies. O Navisworks, o Revit, o BIMcollab e outros visualizadores de IFC abrem esse arquivo.
 
 - **Página web para qualquer navegador (.html):** um único arquivo com a planta dentro e um pequeno visualizador próprio, que abre em qualquer navegador sem o DWSIM e sem a rede. Arraste para girar a planta, arraste com o botão direito para movê-la e use a roda para dar zoom. Quando você clica num item, a página mostra o cartão dele.
+
+- **Obstáculos para programas de dispersão (OBJ, .obj):** os triângulos dos itens, das linhas e do cenário, em metros, no sistema de coordenadas da planta, com o eixo z para cima, um objeto por item com o nome da sua tag e um material por cor, num arquivo .mtl ao lado. Os programas de dispersão e de CFD leem esse arquivo como obstáculos, e o DisperSim 3D o usa quando o estudo de segurança de processo roda um efeito nele.
 
 
 

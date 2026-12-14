@@ -84,6 +84,22 @@ Pick a row and press **Show in 3D**, or double-click the row, to see the effect 
 
 
 
+#### The DisperSim models {#sec:pha_dispersim}
+
+The effects can follow two sets of models, which the **Dispersion model** of the Settings tab chooses. The **Yellow Book** takes the Gaussian plume and puff and the dense-gas correlations of Britter and McQuaid for the clouds, and the analytic view factors of the Yellow Book for the fires. The **DisperSim integral model** takes the models of DisperSim 3D \[39\], the dispersion program that DWSIM’s process safety tools share their models with. A new study starts with the DisperSim models. A study saved before version 11.0.2 keeps the Yellow Book, so that its results don’t change, and you can switch it in the Settings tab.
+
+With the DisperSim models, a continuous release follows the unified integral model of Witlox and Holt \[36\]: one set of equations along the centreline of the cloud carries it from a momentum jet through touchdown and the dense-gas phase into passive dispersion. A jet of gas leaves through its expanded source, which carries the momentum of the jet \[37\], so a high-pressure jet dilutes to its lower flammable limit within a few hundred diameters of the hole. If a liquid flashes at the hole, the cloud carries the droplets that the study keeps airborne, and they evaporate as the cloud takes in air. The vapour pressure and the heat of vaporization of the liquid come from the property package of the stream. A spill that only leaves a pool is an area source of the size of the pool. The instantaneous releases keep the Yellow Book’s puff.
+
+The jet and pool fires radiate from the same flames as the Yellow Book’s models, but the flame is cut into panels and the view factor is summed panel by panel. A target therefore sees only the side of the flame that faces it, and the tip of a leaning flame adds to the flux. In the building siting, the equipment of the 3D plant shades the buildings behind it: a panel that a box of the plant hides from the wall of a building doesn’t reach it, and the wind turns the flame toward the building in the worst case. A fireball is seen whole or not at all.
+
+A flash fire is burnt on a grid around its item, with the wind of the 3D drawings. It is ignited at the far edge of the cloud, and the flame burns back through the part of the cloud above half the LFL that is connected to that point, around the equipment of the 3D plant, which holds no gas. The Notes column gives the burnt volume, the gas that burns and the time the flame takes to reach the release, and the 3D window draws the outline of the burnt cloud.
+
+#### Runs in DisperSim 3D {#sec:pha_dispersim_runs}
+
+For the clouds and the explosions that decide the design, you can run the effect in DisperSim 3D itself, with OpenFOAM (installed by the user), with the NativeRans solver of DisperSim, or with its integral model. Pick the effect in the Effects tab, choose the solver and press **Run in DisperSim 3D**. If DisperSim 3D isn’t open, DWSIM starts it with its automation server. DWSIM exports the 3D plant as obstacles (an OBJ file), writes a DisperSim project beside the flowsheet with the gas, the weather of the effect blowing toward the wind of the 3D drawings and the release of DWSIM’s source term, and queues the run. An explosion runs in two steps: the cloud first, and then the explosion solver on it, lit half way to the lower flammable limit. DisperSim’s window stays open, so you can watch the run.
+
+When the run is over, press **Update the DisperSim 3D runs**. DWSIM saves the peak field of the run beside the project, takes the distances of the effect’s levels from it and builds the effects again. The effect then shows the run’s distances, its Notes say which solver gave them and when, the 3D window draws the isosurface of its first level, and the fire and gas mapping reads the run’s cloud for the wind sector it ran in. The rest of the study (the other weather cases, the risk contours and the siting) keeps the model of the Settings tab. DWSIM looks for DisperSim 3D where its installer puts it, and a different place can be set in the environment variable `DISPERSIM3D_EXE`.
+
 #### The site, the buildings and the plot plan
 
 The PrHA places the effects in the plant with the 3D plant model, which DWSIM builds from the flowsheet. The buildings, the hydrants, the muster points and the fence come from the site of the 3D window, where the build bar places them. The PrHA takes the effects at each building and its siting, counts the hose streams of each Fire Hydrant, takes each Assembly Point as a muster point of the escape routes, and takes the fence as the site boundary and its gates as the ways out. Once the site changes, press **Build the inventory** again so that the study reads it.
@@ -195,6 +211,8 @@ The **Releases not seen** tab lists the most frequent releases that the detector
 
 
 When the plume of a small leak is narrow, a few detectors may meet the geographic target and still see a small share of those leaks, because the Gaussian cloud is less than 1 m wide a few metres from the release. The proposal stops when one more detector adds less than 2 % to the coverage of the zone, and the message lists the zones that stay below their targets.
+
+**Propose by set covering** takes the method of Vianna et al. \[38\] in place of the detector-by-detector proposal: for each zone it looks for the fewest candidate places that see every node and every leak that the zone still needs, one layer for each vote, and then drops the places the targets can do without. It often reaches the targets with fewer detectors.
 
 #### Escape routes
 
@@ -523,7 +541,9 @@ When DWSIM proposes the work points and groups, it adds 5 points and the two gro
 
 - The frequencies are the generic ones of the Purple Book. The medium and large holes of a vessel don’t have a frequency there, so they don’t become lines of the worksheet.
 
-- The effect models are screening models over flat ground. The clouds follow a Gaussian plume, and the explosions follow the TNO multi-energy method with one blast strength for the whole plant.
+- The effect models are screening models over flat ground. The clouds follow the Gaussian plume of the Yellow Book or the integral model of DisperSim 3D, neither of which sees the equipment, and the explosions follow the TNO multi-energy method with one blast strength for the whole plant. A run in DisperSim 3D sees the plant, and it covers one effect in one wind.
+
+- With the DisperSim models, the two-phase cloud takes the released liquid as one pseudo-compound, and the water of the air doesn’t condense in it.
 
 - The positions come from the 3D plant model and from the site of the 3D window. A volume or a length that DWSIM estimates from the layout carries an asterisk.
 
@@ -612,4 +632,12 @@ ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessm
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 
 ISA-TR84.00.07-2026, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2026.
+
+H.W.M. Witlox, A. Holt, A unified model for jet, heavy and passive dispersion including droplet rainout and re-evaporation, CCPS International Conference and Workshop on Modelling the Consequences of Accidental Releases of Hazardous Materials, San Francisco, 1999.
+
+A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Combustion Science and Technology 52 (1987) 161-171.
+
+S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
+
+D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
 

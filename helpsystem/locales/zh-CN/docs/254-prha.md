@@ -84,6 +84,22 @@ PrHA 是 DWSIM Patreon 2 级（Premium）的一部分，在经典界面和跨平
 
 
 
+#### DisperSim 模型 {#sec:pha_dispersim}
+
+影响可以采用两套模型，由设置选项卡中的**扩散模型**选择。**Yellow Book** 对气云采用高斯烟羽和烟团模型以及 Britter 和 McQuaid 的重气关联式，对火灾采用 Yellow Book 的解析视角系数。**DisperSim 积分模型**采用 DisperSim 3D \[39\] 的模型；DisperSim 3D 是一个扩散程序，DWSIM 的过程安全工具与它共用模型。新研究从 DisperSim 模型开始。在 11.0.2 版之前保存的研究保留 Yellow Book，使其结果不变，您可以在设置选项卡中切换。
+
+采用 DisperSim 模型时，连续泄漏遵循 Witlox 和 Holt \[36\] 的统一积分模型：沿气云中心线的一组方程将气云从动量射流经过触地和重气阶段一直带到被动扩散。气体射流从其膨胀源离开，膨胀源携带射流的动量 \[37\]，因此高压射流在距泄漏孔几百倍孔径的范围内就会稀释到其爆炸下限。如果液体在泄漏孔处闪蒸，气云会携带研究中保持悬浮的液滴，这些液滴随着气云卷吸空气而蒸发。液体的蒸气压和汽化热来自物流的物性包。只形成液池的泄漏被视为与液池大小相同的面源。瞬时泄漏保留 Yellow Book 的烟团模型。
+
+喷射火和池火的火焰与 Yellow Book 模型的火焰相同，但火焰被切分为若干面元，视角系数逐个面元求和。因此，目标只能看到火焰朝向它的一侧，倾斜火焰的顶端也会增加热通量。在建筑物选址中，3D 装置中的设备会遮挡其后方的建筑物：如果装置中的某个箱体挡在某个面元与建筑物墙面之间，该面元的辐射就不会到达这面墙，并且风会按最不利情况将火焰吹向建筑物。火球要么整体可见，要么完全不可见。
+
+闪火在其设备周围的网格上燃烧，采用 3D 图形中的风向。闪火在气云的远端被点燃，火焰沿着气云中浓度高于 LFL 一半且与该点相连的部分回燃，并绕过 3D 装置中的设备，因为设备内不含气体。备注列给出燃烧体积、燃烧的气体量以及火焰回燃到泄漏点所需的时间，3D 窗口会绘制已燃气云的轮廓。
+
+#### 在 DisperSim 3D 中运行 {#sec:pha_dispersim_runs}
+
+对于决定设计的气云和爆炸，您可以在 DisperSim 3D 中直接运行该影响，可使用 OpenFOAM（由用户自行安装）、DisperSim 的 NativeRans 求解器或其积分模型。在影响选项卡中选择该影响，选择求解器，然后点击**在 DisperSim 3D 中运行**。如果 DisperSim 3D 没有打开，DWSIM 会通过其自动化服务器启动它。DWSIM 将 3D 装置导出为障碍物（一个 OBJ 文件），在流程图旁边写入一个 DisperSim 项目，其中包含气体、该影响的天气（风向与 3D 图形中的风向一致）以及 DWSIM 源项给出的泄漏，然后将该计算加入队列。爆炸分两步计算：先计算气云，然后在该气云上运行爆炸求解器，点火位置位于到爆炸下限的一半处。DisperSim 的窗口保持打开，因此您可以观看计算过程。
+
+计算结束后，点击**更新 DisperSim 3D 计算**。DWSIM 将计算的峰值场保存在项目旁边，从中得出该影响各等级的距离，并重新建立影响。随后该影响会显示计算得到的距离，其备注会说明这些距离由哪个求解器、在何时给出，3D 窗口会绘制其第一个等级的等值面，火气系统测绘会针对该计算所在的风向扇区读取其气云。研究的其余部分（其他天气工况、风险等值线和选址）保留设置选项卡中的模型。DWSIM 会在安装程序放置 DisperSim 3D 的位置查找它，也可以在环境变量 `DISPERSIM3D_EXE` 中设置其他位置。
+
 #### 场地、建筑物和总平面布置图
 
 PrHA 借助 DWSIM 根据流程图建立的 3D 装置模型，将各种影响 定位到装置中。建筑物、消火栓、集合点和 围栏来自 3D 窗口的场地，由建造栏放置。 PrHA 获取每座建筑物处的影响及其选址，统计每个 消火栓（*Fire Hydrant*）的水枪水流数，将每个紧急集合点（*Assembly Point*）作为逃生路线的 集合点，并将围栏作为场地边界、将其 大门作为出口。场地发生变化后，要再次单击 **建立物料清单**（*Build the inventory*），以便研究读取新的场地。
@@ -195,6 +211,8 @@ DWSIM 为每个分区和每种危险给出两种覆盖率，并带有该分区�
 
 
 当小泄漏的烟羽很窄时，少量探测器可能满足地理目标，却仍然只能看到这些泄漏中的一小部分，因为在距泄放点几米处，高斯气云的宽度不到 1 m。当再增加一个探测器对分区覆盖率的提高不足 2 % 时，建议就会停止，并且消息中会列出仍低于其目标的分区。
+
+**按集合覆盖提出**采用 Vianna 等人 \[38\] 的方法，取代逐个探测器的建议方式：对于每个分区，它寻找最少的候选位置，使其能够探测到该分区仍需覆盖的每个节点和每个泄漏，表决所需的每一票各占一层，然后去掉在满足目标的前提下可以省去的位置。它通常能用更少的探测器达到目标。
 
 #### 逃生路线
 
@@ -523,7 +541,9 @@ DWSIM 的检查能发现以下问题：选址要求加固或迁移、但工作�
 
 - 频率采用《紫皮书》（Purple Book）中的通用值。容器的中孔和大孔在其中没有频率，因此不会成为工作表的行。
 
-- 后果模型是针对平坦地面的筛选模型。气云遵循高斯烟羽，爆炸遵循 TNO 多能法，全厂采用同一个爆炸强度。
+- 后果模型是针对平坦地面的筛选模型。气云遵循 Yellow Book 的高斯烟羽或 DisperSim 3D 的积分模型，二者都看不到设备；爆炸遵循 TNO 多能法，全厂采用同一个爆炸强度。在 DisperSim 3D 中运行的计算能看到装置，但只涵盖一个风向下的一个影响。
+
+- 采用 DisperSim 模型时，两相气云将泄漏的液体视为一种拟组分，空气中的水分不会在其中冷凝。
 
 - 位置来自 3D 工厂模型和 3D 窗口的场地。DWSIM 根据布局估算的体积或长度带有星号。
 
@@ -612,4 +632,12 @@ ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessm
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 
 ISA-TR84.00.07-2026, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2026.
+
+H.W.M. Witlox, A. Holt, A unified model for jet, heavy and passive dispersion including droplet rainout and re-evaporation, CCPS International Conference and Workshop on Modelling the Consequences of Accidental Releases of Hazardous Materials, San Francisco, 1999.
+
+A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Combustion Science and Technology 52 (1987) 161-171.
+
+S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
+
+D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
 

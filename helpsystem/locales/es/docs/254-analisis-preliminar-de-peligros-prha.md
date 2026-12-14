@@ -84,6 +84,22 @@ Elija una fila y pulse **Mostrar en 3D** (*Show in 3D*), o haga doble clic en la
 
 
 
+#### Los modelos de DisperSim {#sec:pha_dispersim}
+
+Los efectos pueden seguir dos conjuntos de modelos, que elige el **Modelo de dispersión** de la pestaña Configuración. El **Yellow Book** usa la pluma y la bocanada gaussianas y las correlaciones de gas denso de Britter y McQuaid para las nubes, y los factores de vista analíticos del Yellow Book para los incendios. El **Modelo integral de DisperSim** usa los modelos de DisperSim 3D \[39\], el programa de dispersión con el que las herramientas de seguridad de procesos de DWSIM comparten sus modelos. Un estudio nuevo empieza con los modelos de DisperSim. Un estudio guardado antes de la versión 11.0.2 conserva el Yellow Book, para que sus resultados no cambien, y usted puede cambiarlo en la pestaña Configuración.
+
+Con los modelos de DisperSim, una fuga continua sigue el modelo integral unificado de Witlox y Holt \[36\]: un único conjunto de ecuaciones a lo largo de la línea central de la nube la lleva desde un chorro con cantidad de movimiento, pasando por el contacto con el suelo y la fase de gas denso, hasta la dispersión pasiva. Un chorro de gas sale por su fuente expandida, que lleva la cantidad de movimiento del chorro \[37\], así que un chorro a alta presión se diluye hasta su límite inferior de inflamabilidad a unos pocos cientos de diámetros del orificio. Si un líquido se vaporiza súbitamente en el orificio, la nube lleva las gotas que el estudio mantiene en el aire, y estas se evaporan a medida que la nube incorpora aire. La presión de vapor y el calor de vaporización del líquido provienen del paquete de propiedades de la corriente. Un derrame que solo forma un charco es una fuente de área del tamaño del charco. Las fugas instantáneas conservan la bocanada del Yellow Book.
+
+Los incendios de chorro y de charco irradian desde las mismas llamas que los modelos del Yellow Book, pero la llama se divide en paneles y el factor de vista se suma panel por panel. Por eso, un blanco solo ve el lado de la llama que está frente a él, y la punta de una llama inclinada se suma al flujo. En la ubicación de edificios, los equipos de la planta 3D dan sombra a los edificios que están detrás de ellos: si una caja de la planta oculta un panel a la pared de un edificio, ese panel no la alcanza, y el viento orienta la llama hacia el edificio en el peor caso. Una bola de fuego se ve entera o no se ve.
+
+Un incendio flash se quema sobre una malla alrededor de su equipo, con el viento de los dibujos 3D. Se enciende en el borde más lejano de la nube, y la llama retrocede a través de la parte de la nube por encima de la mitad del LFL que está conectada con ese punto, rodeando los equipos de la planta 3D, que no contienen gas. La columna Notas da el volumen quemado, el gas que se quema y el tiempo que tarda la llama en llegar a la fuga, y la ventana 3D dibuja el contorno de la nube quemada.
+
+#### Simulaciones en DisperSim 3D {#sec:pha_dispersim_runs}
+
+Para las nubes y las explosiones que deciden el diseño, usted puede ejecutar el efecto en el propio DisperSim 3D, con OpenFOAM (instalado por el usuario), con el solver NativeRans de DisperSim o con su modelo integral. Elija el efecto en la pestaña Efectos, elija el solver y pulse **Ejecutar en DisperSim 3D**. Si DisperSim 3D no está abierto, DWSIM lo inicia con su servidor de automatización. DWSIM exporta la planta 3D como obstáculos (un archivo OBJ), escribe un proyecto de DisperSim junto al diagrama de flujo con el gas, el clima del efecto soplando hacia el viento de los dibujos 3D y la fuga del término fuente de DWSIM, y pone la simulación en cola. Una explosión se ejecuta en dos pasos: primero la nube, y luego el solver de explosiones sobre ella, encendida a mitad de camino hasta el límite inferior de inflamabilidad. La ventana de DisperSim se queda abierta, así que usted puede seguir la simulación.
+
+Cuando la simulación termina, pulse **Actualizar las simulaciones de DisperSim 3D**. DWSIM guarda el campo de valores máximos de la simulación junto al proyecto, toma de él las distancias de los niveles del efecto y vuelve a construir los efectos. Entonces el efecto muestra las distancias de la simulación, sus Notas indican qué solver las dio y cuándo, la ventana 3D dibuja la isosuperficie de su primer nivel, y el mapeo de fuego y gas lee la nube de la simulación para el sector de viento en el que se ejecutó. El resto del estudio (los demás casos meteorológicos, los contornos de riesgo y la ubicación de edificios) conserva el modelo de la pestaña Configuración. DWSIM busca DisperSim 3D donde lo coloca su instalador, y se puede definir otro lugar en la variable de entorno `DISPERSIM3D_EXE`.
+
 #### El sitio, los edificios y el plano de implantación
 
 El PrHA ubica los efectos en la planta con el modelo 3D de la planta, que DWSIM construye a partir del diagrama de flujo. Los edificios, los hidrantes, los puntos de reunión y la cerca provienen del sitio de la ventana 3D, donde la barra de construcción los coloca. El PrHA toma los efectos en cada edificio y su ubicación, cuenta los chorros de manguera de cada Hidrante (*Fire Hydrant*), toma cada Punto de reunión (*Assembly Point*) como punto de reunión de las rutas de escape, y toma la cerca como el límite del sitio y sus puertas como las salidas. Una vez que el sitio cambia, pulse **Construir el inventario** (*Build the inventory*) de nuevo para que el estudio lo lea.
@@ -195,6 +211,8 @@ La pestaña **Liberaciones no vistas** lista las liberaciones más frecuentes qu
 
 
 Cuando la pluma de una fuga pequeña es estrecha, unos pocos detectores pueden cumplir la meta geográfica y aun así ver una proporción pequeña de esas fugas, porque la nube gaussiana tiene menos de 1 m de ancho a pocos metros de la liberación. La propuesta se detiene cuando un detector más agrega menos de 2 % a la cobertura de la zona, y el mensaje lista las zonas que se quedan por debajo de sus metas.
+
+**Proponer por cobertura de conjuntos** usa el método de Vianna et al. \[38\] en lugar de la propuesta detector por detector: para cada zona, busca la menor cantidad de lugares candidatos que ven cada nodo y cada fuga que la zona todavía necesita, con una capa para cada voto, y luego descarta los lugares que las metas no necesitan. A menudo alcanza las metas con menos detectores.
 
 #### Rutas de escape
 
@@ -521,25 +539,27 @@ Cuando DWSIM propone los puntos de trabajo y los grupos, agrega 5 puntos y los d
 
 #### Limitaciones
 
-- Las frecuencias son las genéricas del Purple Book. Los orificios medianos y grandes de un recipiente no tienen allí una frecuencia, por lo que no se convierten en líneas de la hoja de trabajo.
+- Las frecuencias son las genéricas del Purple Book. Los orificios mediano y grande de un recipiente no tienen una frecuencia allí, por lo que no se convierten en líneas de la hoja de trabajo.
 
-- Los modelos de efectos son modelos de cribado sobre terreno plano. Las nubes siguen una pluma gaussiana, y las explosiones siguen el método multienergía de TNO con una fuerza de explosión para toda la planta.
+- Los modelos de efectos son modelos de evaluación preliminar sobre terreno plano. Las nubes siguen la pluma gaussiana del Yellow Book o el modelo integral de DisperSim 3D, y ninguno de los dos ve los equipos. Las explosiones siguen el método multienergía de TNO con una sola intensidad de explosión para toda la planta. Una simulación en DisperSim 3D sí ve la planta, y cubre un efecto con un viento.
 
-- Las posiciones vienen del modelo 3D de la planta y del sitio de la ventana 3D. Un volumen o una longitud que DWSIM estima a partir de la disposición lleva un asterisco.
+- Con los modelos de DisperSim, la nube bifásica toma el líquido liberado como un único pseudocompuesto, y el agua del aire no se condensa en ella.
 
-- La clasificación de áreas peligrosas es una primera propuesta, y el equipo la verifica con la norma antes de que pase a los planos.
+- Las posiciones provienen del modelo 3D de la planta y del área de la planta de la ventana 3D. Si DWSIM estima un volumen o una longitud a partir de la disposición, el valor lleva un asterisco.
 
-- DWSIM no sabe cuánto reduce una recomendación la frecuencia o la severidad, por lo que el equipo define las categorías después de las recomendaciones.
+- La clasificación de áreas peligrosas es una primera propuesta, y el equipo de trabajo la verifica frente a la norma antes de que pase a los planos.
 
-- La hoja de trabajo del PrHA se exporta a un libro de Excel. La ventana Informe tiene secciones para el riesgo cuantitativo, el estudio de salud ocupacional y el mapa de riesgo, y no tiene una para la hoja de trabajo.
+- DWSIM no sabe cuánto reduce una recomendación la frecuencia o la severidad, por lo que el equipo de trabajo define las categorías posteriores a las recomendaciones.
 
-- El riesgo individual se calcula para una persona al aire libre que no escapa, con los modelos de cribado sobre terreno plano, por lo que los contornos son una primera estimación para la ubicación y la planificación del uso del suelo.
+- La hoja de trabajo del PrHA se exporta a un libro de Excel. La ventana Informe tiene secciones para el riesgo cuantitativo, el estudio de salud ocupacional y el mapa de riesgos, pero no tiene una para la hoja de trabajo.
 
-- Las exposiciones ocupacionales son estimaciones de modelos para una planta en operación normal. Los factores de emisión describen una planta sin programa de detección y reparación de fugas, la pestaña de calor toma un solo conjunto de condiciones meteorológicas, y el par de una válvula es una estimación de cribado. El equipo verifica los riesgos altos y críticos con mediciones antes de actuar sobre ellos.
+- El riesgo individual se calcula para una persona al aire libre que no escapa, a partir de los modelos de evaluación preliminar sobre terreno plano, así que los contornos son una primera estimación para la ubicación de edificios y la planificación del uso del suelo.
 
-- El inventario de riesgos y el mapa de riesgo cubren los agentes que DWSIM puede encontrar en el estudio, el modelo 3D de la planta y el sitio. La vibración, la radiación, los espacios confinados, el contacto con la piel y los riesgos de las tareas no están en ellos, por lo que el equipo los agrega.
+- Las exposiciones ocupacionales son estimaciones de modelos para una planta en operación normal. Los factores de emisión describen una planta que no tiene un programa de detección y reparación de fugas, la pestaña de calor toma un solo conjunto de condiciones meteorológicas, y el par de una válvula es una estimación preliminar. El equipo de trabajo verifica los riesgos altos y críticos con mediciones antes de actuar sobre ellos.
 
-- El mapeo de fuego y gas toma las nubes de los modelos de cribado a la altura de liberación de los ajustes, sin obstáculos ni confinamiento, y el alcance de un detector de llama a partir de la raíz cuadrada de la liberación de calor. Sus metas y fuegos de diseño son valores por defecto que el equipo define.
+- El inventario de riesgos y el mapa de riesgos cubren los agentes que DWSIM puede encontrar en el estudio, en el modelo 3D de la planta y en el área de la planta. La vibración, la radiación, los espacios confinados, el contacto con la piel y los riesgos de las tareas no están incluidos, así que el equipo de trabajo los agrega.
+
+- El mapeo de fuego y gas toma las nubes de los modelos de evaluación preliminar a la altura de liberación de los ajustes, sin obstáculos ni confinamiento, y el alcance de un detector de llama a partir de la raíz cuadrada de la liberación de calor. Sus metas y sus incendios de diseño son valores por defecto que define el equipo de trabajo.
 
 #### Referencias
 
@@ -612,4 +632,12 @@ ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessm
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 
 ISA-TR84.00.07-2026, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2026.
+
+H.W.M. Witlox, A. Holt, A unified model for jet, heavy and passive dispersion including droplet rainout and re-evaporation, CCPS International Conference and Workshop on Modelling the Consequences of Accidental Releases of Hazardous Materials, San Francisco, 1999.
+
+A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Combustion Science and Technology 52 (1987) 161-171.
+
+S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
+
+D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
 

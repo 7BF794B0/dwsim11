@@ -84,6 +84,22 @@ Pilih sebuah baris dan tekan **Tampilkan dalam 3D** (*Show in 3D*), atau klik ga
 
 
 
+#### Model DisperSim {#sec:pha_dispersim}
+
+Efek dapat mengikuti dua set model, yang dipilih melalui **Model dispersi** pada tab Pengaturan. **Yellow Book** memakai plume dan puff Gauss serta korelasi gas padat dari Britter dan McQuaid untuk awan, dan faktor pandang analitik Yellow Book untuk kebakaran. **Model integral DisperSim** memakai model DisperSim 3D \[39\], program dispersi yang berbagi model dengan alat keselamatan proses DWSIM. Studi baru dimulai dengan model DisperSim. Studi yang disimpan sebelum versi 11.0.2 tetap memakai Yellow Book, sehingga hasilnya tidak berubah, dan Anda dapat menggantinya di tab Pengaturan.
+
+Dengan model DisperSim, pelepasan kontinu mengikuti model integral terpadu dari Witlox dan Holt \[36\]: satu set persamaan di sepanjang garis tengah awan membawanya dari jet momentum, melalui saat awan menyentuh tanah dan fase gas padat, hingga dispersi pasif. Jet gas keluar melalui sumber terekspansinya, yang membawa momentum jet \[37\], sehingga jet bertekanan tinggi terencerkan sampai batas bawah mudah terbakarnya dalam jarak beberapa ratus diameter dari lubang. Jika cairan menguap kilat di lubang, awan membawa tetesan yang menurut studi tetap melayang di udara, dan tetesan itu menguap saat awan menyerap udara. Tekanan uap dan kalor penguapan cairan berasal dari paket properti aliran. Tumpahan yang hanya meninggalkan genangan menjadi sumber area seukuran genangan tersebut. Pelepasan seketika tetap memakai puff Yellow Book.
+
+Api jet dan api genangan memancarkan radiasi dari nyala yang sama dengan model Yellow Book, tetapi nyala dipotong menjadi panel-panel dan faktor pandang dijumlahkan panel demi panel. Karena itu, sebuah target hanya melihat sisi nyala yang menghadapnya, dan ujung nyala yang condong menambah fluks. Dalam penempatan bangunan, peralatan pabrik 3D menaungi bangunan di belakangnya: jika sebuah kotak pabrik menutupi sebuah panel dari dinding bangunan, panel itu tidak mencapai dinding tersebut, dan angin membelokkan nyala ke arah bangunan pada kasus terburuk. Bola api terlihat seluruhnya atau tidak terlihat sama sekali.
+
+Flash fire dibakar pada sebuah grid di sekitar itemnya, dengan angin dari gambar 3D. Flash fire dinyalakan di tepi terjauh awan, dan nyala merambat balik melalui bagian awan di atas setengah LFL yang terhubung dengan titik itu, mengitari peralatan pabrik 3D, yang tidak berisi gas. Kolom Catatan memberikan volume yang terbakar, gas yang terbakar, dan waktu yang diperlukan nyala untuk mencapai titik pelepasan, dan jendela 3D menggambar garis tepi awan yang terbakar.
+
+#### Simulasi di DisperSim 3D {#sec:pha_dispersim_runs}
+
+Untuk awan dan ledakan yang menentukan desain, Anda dapat menjalankan efek tersebut di DisperSim 3D itu sendiri, dengan OpenFOAM (dipasang oleh pengguna), dengan solver NativeRans dari DisperSim, atau dengan model integralnya. Pilih efek di tab Efek, pilih solver, lalu tekan **Jalankan di DisperSim 3D**. Jika DisperSim 3D belum terbuka, DWSIM menjalankannya melalui server otomasinya. DWSIM mengekspor pabrik 3D sebagai penghalang (file OBJ), menulis proyek DisperSim di samping flowsheet yang berisi gas, cuaca efek yang bertiup ke arah angin gambar 3D, dan pelepasan dari suku sumber DWSIM, lalu memasukkan simulasi ke antrean. Ledakan dijalankan dalam dua langkah: pertama awannya, lalu solver ledakan pada awan itu, yang dinyalakan di tengah jalan menuju batas bawah mudah terbakar. Jendela DisperSim tetap terbuka, sehingga Anda dapat mengamati simulasinya.
+
+Setelah simulasi selesai, tekan **Perbarui jalannya DisperSim 3D**. DWSIM menyimpan medan puncak simulasi di samping proyek, mengambil jarak tingkat-tingkat efek darinya, dan menyusun ulang efek. Efek itu kemudian menampilkan jarak hasil simulasi, kolom Catatannya menyebutkan solver yang memberikannya dan kapan, jendela 3D menggambar isosurface tingkat pertamanya, dan pemetaan api dan gas membaca awan hasil simulasi untuk sektor angin tempat simulasi itu dijalankan. Bagian studi lainnya (kasus cuaca lain, kontur risiko, dan penempatan bangunan) tetap memakai model dari tab Pengaturan. DWSIM mencari DisperSim 3D di tempat pemasangnya menempatkannya, dan lokasi lain dapat diatur dalam variabel lingkungan `DISPERSIM3D_EXE`.
+
 #### Situs, Bangunan, dan Denah Tata Letak
 
 PrHA menempatkan efek pada pabrik dengan model pabrik 3D, yang DWSIM bangun dari diagram alir. Bangunan, hidran, titik kumpul, dan pagar berasal dari situs pada jendela 3D, tempat bilah pembangunan menempatkannya. PrHA mengambil efek pada setiap bangunan dan penempatannya, menghitung aliran selang setiap Hidran Kebakaran (*Fire Hydrant*), mengambil setiap Titik Kumpul (*Assembly Point*) sebagai titik kumpul jalur evakuasi, dan mengambil pagar sebagai batas situs serta gerbangnya sebagai jalan keluar. Setelah situs berubah, tekan **Susun inventaris** lagi agar studi membacanya.
@@ -195,6 +211,8 @@ Tab **Pelepasan yang tidak terlihat** mencantumkan pelepasan paling sering yang 
 
 
 Ketika kepulan dari kebocoran kecil sempit, beberapa detektor mungkin memenuhi target geografis namun hanya melihat sebagian kecil kebocoran tersebut, karena awan Gauss lebarnya kurang dari 1 m pada jarak beberapa meter dari pelepasan. Usulan berhenti ketika satu detektor tambahan menambah kurang dari 2 % pada cakupan zona, dan pesan mencantumkan zona yang tetap berada di bawah targetnya.
+
+**Usulkan dengan set covering** memakai metode Vianna dkk. \[38\] sebagai pengganti usulan detektor satu per satu: untuk setiap zona, metode ini mencari tempat kandidat paling sedikit yang melihat setiap node dan setiap kebocoran yang masih dibutuhkan zona, dengan satu lapisan untuk setiap suara voting, lalu membuang tempat yang tidak diperlukan untuk mencapai target. Metode ini sering mencapai target dengan detektor yang lebih sedikit.
 
 #### Jalur Evakuasi
 
@@ -523,7 +541,9 @@ Ketika DWSIM mengusulkan titik kerja dan kelompok, DWSIM menambahkan 5 titik dan
 
 - Frekuensinya adalah frekuensi generik dari Purple Book. Lubang sedang dan besar pada bejana tidak memiliki frekuensi di sana, sehingga tidak menjadi baris lembar kerja.
 
-- Model efeknya adalah model penapisan di atas tanah datar. Awan mengikuti kepulan Gauss, dan ledakan mengikuti metode multi-energi TNO dengan satu kekuatan ledakan untuk seluruh pabrik.
+- Model efeknya adalah model penapisan di atas tanah datar. Awan mengikuti plume Gauss dari Yellow Book atau model integral DisperSim 3D, dan kedua model itu tidak melihat peralatan, sedangkan ledakan mengikuti metode multi-energi TNO dengan satu kekuatan ledakan untuk seluruh pabrik. Simulasi di DisperSim 3D melihat pabrik, dan simulasi itu mencakup satu efek pada satu arah angin.
+
+- Dengan model DisperSim, awan dua fase memperlakukan cairan yang terlepas sebagai satu pseudo-senyawa, dan air dari udara tidak mengembun di dalamnya.
 
 - Posisi berasal dari model pabrik 3D dan dari lokasi jendela 3D. Volume atau panjang yang diperkirakan DWSIM dari tata letak diberi tanda bintang.
 
@@ -539,7 +559,7 @@ Ketika DWSIM mengusulkan titik kerja dan kelompok, DWSIM menambahkan 5 titik dan
 
 - Inventaris risiko dan peta risiko mencakup agen yang dapat ditemukan DWSIM dalam studi, model pabrik 3D, dan lokasi. Getaran, radiasi, ruang terbatas, kontak kulit, dan risiko pekerjaan tidak termasuk di dalamnya, sehingga tim menambahkannya.
 
-- Pemetaan api dan gas mengambil awan dari model penapisan pada ketinggian pelepasan dalam pengaturan, tanpa penghalang atau pengurungan, dan jangkauan detektor nyala dari akar kuadrat pelepasan kalor. Target dan api rancangannya adalah nilai bawaan yang ditetapkan oleh tim.
+- Pemetaan api dan gas mengambil awan dari model penapisan pada ketinggian pelepasan dalam pengaturan, tanpa penghalang atau keterkurungan, dan jangkauan detektor api dari akar kuadrat pelepasan kalor. Target dan api desainnya adalah nilai bawaan yang ditetapkan oleh tim.
 
 #### Referensi
 
@@ -612,4 +632,12 @@ ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessm
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 
 ISA-TR84.00.07-2026, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2026.
+
+H.W.M. Witlox, A. Holt, A unified model for jet, heavy and passive dispersion including droplet rainout and re-evaporation, CCPS International Conference and Workshop on Modelling the Consequences of Accidental Releases of Hazardous Materials, San Francisco, 1999.
+
+A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Combustion Science and Technology 52 (1987) 161-171.
+
+S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
+
+D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
 

@@ -271,13 +271,15 @@ Shift+S, or Section box in the Layers menu, cuts the plant with a box, so that y
 
 #### Exporting the plant
 
-Export the plant in the bottom bar writes the plant to a file for other programs, or for people who don’t have DWSIM. The file goes next to the simulation by default, and you choose one of three formats:
+Export the plant in the bottom bar writes the plant to a file for other programs, or for people who don’t have DWSIM. The file goes next to the simulation by default, and you choose one of four formats:
 
 - **3D model (glTF, .glb):** the plant as it is drawn, with its equipment, lines, pipe rack, insulation, plant model, structures and site. Each item and line is a node named by its tag, and it carries its kind and the values of its card as glTF extras. Blender, web viewers, game engines and PowerPoint read it.
 
 - **IFC 4 model (.ifc):** each item and line becomes an IFC element of its kind (a pump, a compressor, a heat exchanger, a tank, a valve or a pipe segment, else a proxy), with its triangles in metres in the plant’s frame, its colours, and a property set named DWSIM with its tag, its kind and the values of its card. The pipe rack, the structures and the buildings of the site come as proxies. Navisworks, Revit, BIMcollab and other IFC viewers open it.
 
 - **Web page for any browser (.html):** one file with the plant inside and a small viewer of its own, which opens in any browser without DWSIM and without the network. Drag to turn the plant, right-drag to move it and use the wheel to zoom. A click on an item shows its card.
+
+- **Obstacles for dispersion programs (OBJ, .obj):** the triangles of the items, the lines and the scenery in metres in the plant’s frame, with z up, one object per item named by its tag and a material per colour, in a .mtl file beside it. Dispersion and CFD programs read it as obstacles, and DisperSim 3D takes it when the process safety study runs an effect there.
 
 
 

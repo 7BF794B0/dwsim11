@@ -84,6 +84,22 @@ Wählen Sie eine Zeile aus und klicken Sie auf **In 3D anzeigen** (*Show in 3D*)
 
 
 
+#### Die DisperSim-Modelle {#sec:pha_dispersim}
+
+Die Auswirkungen können zwei Modellsätzen folgen, zwischen denen das **Ausbreitungsmodell** der Registerkarte Einstellungen wählt. Das **Yellow Book** verwendet für die Wolken die Gauß-Fahne und den Gauß-Puff sowie die Schwergaskorrelationen von Britter und McQuaid und für die Brände die analytischen Sichtfaktoren des Yellow Book. Das **Integralmodell von DisperSim** verwendet die Modelle von DisperSim 3D \[39\], dem Ausbreitungsprogramm, mit dem die Sicherheitswerkzeuge von DWSIM ihre Modelle teilen. Eine neue Studie beginnt mit den DisperSim-Modellen. Eine Studie, die vor Version 11.0.2 gespeichert wurde, behält das Yellow Book, damit sich ihre Ergebnisse nicht ändern, und Sie können sie in der Registerkarte Einstellungen umstellen.
+
+Mit den DisperSim-Modellen folgt eine kontinuierliche Freisetzung dem vereinheitlichten Integralmodell von Witlox und Holt \[36\]: Ein einziger Gleichungssatz entlang der Mittellinie der Wolke führt sie vom Impulsstrahl über das Aufsetzen und die Schwergasphase bis zur passiven Ausbreitung. Ein Gasstrahl tritt durch seine expandierte Quelle aus, die den Impuls des Strahls trägt \[37\], sodass ein Hochdruckstrahl innerhalb weniger hundert Lochdurchmesser auf seine untere Explosionsgrenze verdünnt ist. Wenn eine Flüssigkeit am Loch flasht, trägt die Wolke die Tröpfchen, die die Studie in der Luft hält, und sie verdampfen, während die Wolke Luft aufnimmt. Der Dampfdruck und die Verdampfungsenthalpie der Flüssigkeit stammen aus dem Stoffdatenpaket des Stroms. Eine Leckage, die nur eine Lache hinterlässt, ist eine Flächenquelle von der Größe der Lache. Die augenblicklichen Freisetzungen behalten den Puff des Yellow Book.
+
+Die Strahl- und Lachenbrände strahlen von denselben Flammen wie in den Modellen des Yellow Book, aber die Flamme wird in Felder zerlegt, und der Sichtfaktor wird Feld für Feld summiert. Ein Ziel sieht daher nur die Seite der Flamme, die ihm zugewandt ist, und die Spitze einer geneigten Flamme trägt zum Wärmestrom bei. Bei der Gebäudeplatzierung schattet die Ausrüstung der 3D-Anlage die Gebäude dahinter ab: Wenn ein Quader der Anlage ein Feld vor der Wand eines Gebäudes verdeckt, erreicht dieses Feld die Wand nicht, und der Wind dreht die Flamme im ungünstigsten Fall zum Gebäude hin. Ein Feuerball wird entweder ganz oder gar nicht gesehen.
+
+Ein Flammenbrand wird auf einem Gitter um sein Anlagenteil herum abgebrannt, mit dem Wind der 3D-Zeichnungen. Er wird am entfernten Rand der Wolke gezündet, und die Flamme brennt durch den Teil der Wolke über der halben LFL zurück, der mit diesem Punkt verbunden ist, und zwar um die Ausrüstung der 3D-Anlage herum, in der sich kein Gas befindet. Die Spalte Notizen gibt das verbrannte Volumen, das verbrennende Gas und die Zeit an, die die Flamme bis zur Freisetzung braucht, und das 3D-Fenster zeichnet den Umriss der verbrannten Wolke.
+
+#### Rechnungen in DisperSim 3D {#sec:pha_dispersim_runs}
+
+Für die Wolken und Explosionen, die die Auslegung bestimmen, können Sie die Auswirkung in DisperSim 3D selbst rechnen, mit OpenFOAM (vom Benutzer installiert), mit dem Löser NativeRans von DisperSim oder mit seinem Integralmodell. Wählen Sie die Auswirkung in der Registerkarte Auswirkungen, wählen Sie den Löser und klicken Sie auf **In DisperSim 3D rechnen**. Wenn DisperSim 3D nicht geöffnet ist, startet DWSIM es über seinen Automatisierungsserver. DWSIM exportiert die 3D-Anlage als Hindernisse (eine OBJ-Datei), schreibt neben dem Fließbild ein DisperSim-Projekt mit dem Gas, dem Wetter der Auswirkung mit Wind in Richtung des Winds der 3D-Zeichnungen und der Freisetzung aus dem Quellterm von DWSIM und stellt die Rechnung in die Warteschlange. Eine Explosion wird in zwei Schritten gerechnet: zuerst die Wolke und dann der Explosionslöser auf dieser Wolke, gezündet auf halbem Weg zur unteren Explosionsgrenze. Das Fenster von DisperSim bleibt geöffnet, sodass Sie die Rechnung verfolgen können.
+
+Wenn die Rechnung beendet ist, klicken Sie auf **DisperSim-3D-Rechnungen aktualisieren**. DWSIM speichert das Spitzenfeld der Rechnung neben dem Projekt, entnimmt ihm die Entfernungen der Stufen der Auswirkung und erstellt die Auswirkungen neu. Die Auswirkung zeigt dann die Entfernungen der Rechnung, ihre Notizen geben an, welcher Löser sie geliefert hat und wann, das 3D-Fenster zeichnet die Isofläche ihrer ersten Stufe, und die Brand- und Gaserfassung liest die Wolke der Rechnung für den Windsektor, in dem sie gerechnet wurde. Der Rest der Studie (die anderen Wetterfälle, die Risikokonturen und die Platzierung) behält das Modell der Registerkarte Einstellungen. DWSIM sucht DisperSim 3D dort, wo sein Installationsprogramm es ablegt, und ein anderer Ort kann in der Umgebungsvariablen `DISPERSIM3D_EXE` festgelegt werden.
+
 #### Der Standort, die Gebäude und der Aufstellungsplan
 
 Die PrHA platziert die Auswirkungen in der Anlage mit dem 3D-Anlagenmodell, das DWSIM aus dem Fließbild erstellt. Die Gebäude, die Hydranten, die Sammelplätze und der Zaun stammen vom Standort des 3D-Fensters, wo die Bauleiste sie platziert. Die PrHA übernimmt die Auswirkungen an jedem Gebäude und seiner Platzierung, zählt die Strahlrohre jedes **Hydranten** (*Fire Hydrant*), nimmt jeden **Sammelplatz** (*Assembly Point*) als Sammelplatz der Fluchtwege und nimmt den Zaun als Standortgrenze und seine Tore als Ausgänge. Sobald sich der Standort ändert, klicken Sie erneut auf **Inventar erstellen**, damit die Studie ihn einliest.
@@ -195,6 +211,8 @@ Die Registerkarte **Nicht erkannte Freisetzungen** listet die häufigsten Freise
 
 
 Wenn die Fahne eines kleinen Lecks schmal ist, können wenige Melder das geografische Ziel erfüllen und trotzdem nur einen kleinen Anteil dieser Lecks erkennen, weil die Gauß-Wolke wenige Meter von der Freisetzung entfernt weniger als 1 m breit ist. Der Vorschlag endet, wenn ein weiterer Melder weniger als 2 % zur Abdeckung der Zone beiträgt, und die Meldung listet die Zonen auf, die unter ihren Zielen bleiben.
+
+**Mit Mengenüberdeckung vorschlagen** verwendet die Methode von Vianna et al. \[38\] anstelle des Vorschlags Melder für Melder: Für jede Zone sucht es die kleinste Anzahl von Kandidatenpositionen, die jeden Knoten und jedes Leck sehen, die die Zone noch braucht, mit einer Schicht für jede Stimme, und entfernt dann die Positionen, auf die die Ziele verzichten können. Oft erreicht es die Ziele mit weniger Meldern.
 
 #### Fluchtwege
 
@@ -523,7 +541,9 @@ Wenn DWSIM die Arbeitsplätze und Gruppen vorschlägt, fügt es 5 Punkte und die
 
 - Die Häufigkeiten sind die generischen aus dem Purple Book. Die mittleren und großen Lecks eines Behälters haben dort keine Häufigkeit, deshalb werden sie nicht zu Zeilen des Arbeitsblatts.
 
-- Die Wirkungsmodelle sind Screening-Modelle über ebenem Gelände. Die Wolken folgen einer Gauß-Fahne, und die Explosionen folgen der TNO-Multi-Energy-Methode mit einer Explosionsstärke für die ganze Anlage.
+- Die Wirkungsmodelle sind Screening-Modelle über ebenem Gelände. Die Wolken folgen der Gauß-Fahne des Yellow Book oder dem Integralmodell von DisperSim 3D, und keines von beiden sieht die Ausrüstung; die Explosionen folgen der TNO-Multi-Energy-Methode mit einer Explosionsstärke für die ganze Anlage. Eine Rechnung in DisperSim 3D sieht die Anlage, und sie umfasst eine Auswirkung bei einem Wind.
+
+- Mit den DisperSim-Modellen behandelt die Zweiphasenwolke die freigesetzte Flüssigkeit als eine Pseudokomponente, und das Wasser der Luft kondensiert nicht darin.
 
 - Die Positionen stammen aus dem 3D-Anlagenmodell und vom Standort des 3D-Fensters. Ein Volumen oder eine Länge, die DWSIM aus dem Layout schätzt, trägt ein Sternchen.
 
@@ -539,7 +559,7 @@ Wenn DWSIM die Arbeitsplätze und Gruppen vorschlägt, fügt es 5 Punkte und die
 
 - Das Risikoinventar und die Risikokarte decken die Agenzien ab, die DWSIM in der Studie, im 3D-Anlagenmodell und am Standort finden kann. Vibration, Strahlung, enge Räume, Hautkontakt und die Risiken der Tätigkeiten sind darin nicht enthalten, deshalb ergänzt das Team sie.
 
-- Die Brand- und Gaserfassung nimmt die Wolken der Screening-Modelle in der Freisetzungshöhe der Einstellungen, ohne Hindernisse oder Einschluss, und die Reichweite eines Flammenmelders aus der Quadratwurzel der Wärmefreisetzung. Ihre Ziele und Bemessungsbrände sind Standardwerte, die das Team festlegt.
+- Die Brand- und Gaserfassung nimmt die Wolken der Screening-Modelle in der Freisetzungshöhe der Einstellungen, ohne Hindernisse oder Verdämmung, und die Reichweite eines Flammenmelders aus der Quadratwurzel der Wärmefreisetzung. Ihre Ziele und Auslegungsbrände sind Standardwerte, die das Team festlegt.
 
 #### Literatur
 
@@ -612,4 +632,12 @@ ISO 13732-3:2005, Ergonomics of the thermal environment, Methods for the assessm
 ASME B31.3-2022, Process Piping, The American Society of Mechanical Engineers, New York, 2022.
 
 ISA-TR84.00.07-2026, Guidance on the Evaluation of Fire, Combustible Gas, and Toxic Gas System Effectiveness, International Society of Automation, Research Triangle Park, 2026.
+
+H.W.M. Witlox, A. Holt, A unified model for jet, heavy and passive dispersion including droplet rainout and re-evaporation, CCPS International Conference and Workshop on Modelling the Consequences of Accidental Releases of Hazardous Materials, San Francisco, 1999.
+
+A.D. Birch, D.J. Hughes, F. Swaffield, Velocity decay of high pressure jets, Combustion Science and Technology 52 (1987) 161-171.
+
+S.S.V. Vianna et al., Optimal allocation of gas detectors as a Set Covering Problem, Computers & Chemical Engineering, 2019.
+
+D.W.O. de Medeiros, DisperSim 3D, an interactive 3D gas dispersion analysis tool for process safety, <https://github.com/DanWBR/DisperSim3D>.
 

@@ -271,13 +271,15 @@ Shift+S, ou Boîte de coupe dans le menu Calques, coupe l’installation avec un
 
 #### Exporter l’installation
 
-Exporter l’installation, dans la barre du bas, écrit l’installation dans un fichier pour d’autres programmes, ou pour des personnes qui n’ont pas DWSIM. Par défaut, le fichier est enregistré à côté de la simulation, et vous choisissez l’un des trois formats suivants :
+Exporter l’installation, dans la barre du bas, écrit l’installation dans un fichier pour d’autres programmes, ou pour des personnes qui n’ont pas DWSIM. Par défaut, le fichier est enregistré à côté de la simulation, et vous choisissez l’un des quatre formats suivants :
 
 - **Modèle 3D (glTF, .glb) :** l’installation telle qu’elle est dessinée, avec ses équipements, ses lignes, son rack de tuyauteries, son calorifuge, son modèle d’installation, ses structures et son site. Chaque équipement et chaque ligne est un nœud nommé d’après son repère, et il porte son type et les valeurs de sa fiche sous forme d’extras glTF. Blender, les visionneuses web, les moteurs de jeu et PowerPoint le lisent.
 
 - **Modèle IFC 4 (.ifc) :** chaque équipement et chaque ligne devient un élément IFC de son type (une pompe, un compresseur, un échangeur de chaleur, un réservoir, une vanne ou un segment de tuyauterie, sinon un proxy), avec ses triangles en mètres dans le repère de l’installation, ses couleurs, et un jeu de propriétés nommé DWSIM qui contient son repère, son type et les valeurs de sa fiche. Le rack de tuyauteries, les structures et les bâtiments du site sont exportés comme des proxys. Navisworks, Revit, BIMcollab et les autres visionneuses IFC l’ouvrent.
 
 - **Page web pour tout navigateur (.html) :** un seul fichier qui contient l’installation et sa propre petite visionneuse, et qui s’ouvre dans n’importe quel navigateur sans DWSIM et sans réseau. Faites glisser pour tourner l’installation, faites glisser avec le bouton droit pour la déplacer, et utilisez la molette pour zoomer. Un clic sur un équipement affiche sa fiche.
+
+- **Obstacles pour les logiciels de dispersion (OBJ, .obj) :** les triangles des équipements, des lignes et du décor, en mètres dans le repère de l’installation, avec l’axe z vers le haut, un objet par équipement nommé d’après son repère et un matériau par couleur, dans un fichier .mtl placé à côté. Les logiciels de dispersion et de CFD le lisent comme des obstacles, et DisperSim 3D le prend lorsque l’étude de sécurité des procédés y calcule un effet.
 
 
 
