@@ -4290,6 +4290,10 @@ msgid "The trends start when the plant sends its values."
 msgstr "Tren dimulai saat pabrik mengirimkan nilainya."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "DWSIM 3D opens in virtual reality: put the headset on. The left stick walks, the right stick turns and teleports, A uses a valve, a dial or a ladder, and the menu button opens the tablet."
+msgstr "DWSIM 3D terbuka dalam realitas virtual: pakai headset. Stik kiri berjalan, stik kanan berbelok dan berteleportasi, A memakai katup, penunjuk, atau tangga, dan tombol menu membuka tablet."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "3D model (glTF), plant only"
 msgstr "Model 3D (glTF), hanya pabrik"
 
@@ -4326,6 +4330,10 @@ msgstr "Desainer/Penampil 3D"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "Record 3D Flyby Video (DWSIM 3D)"
 msgstr "Rekam Video Terbang Lintas 3D (DWSIM 3D)"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Walk the Plant in VR (DWSIM 3D)"
+msgstr "Jelajahi Pabrik dalam VR (DWSIM 3D)"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "Export 3D Plant (GLB, IFC, Web Page)..."

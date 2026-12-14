@@ -116,6 +116,9 @@ var measure: PlantMeasure
 var section: PlantSection
 ## The construction sequence (4D): the plant on a date of its construction (Shift+C).
 var construction: PlantConstruction
+## Virtual reality: the field operator in a headset ("--vr", with Godot's --xr-mode on).
+var vr: PlantVR
+var _vr_wanted := false
 ## The plant out of the window: GLB, IFC 4 and a web page.
 var exporter: PlantExport
 var drainage_tools: DrainageTools
@@ -423,6 +426,9 @@ func _ready() -> void:
 	add_child(section)
 	construction = PlantConstruction.new(self)
 	add_child(construction)
+	vr = PlantVR.new(self)
+	add_child(vr)
+	_vr_wanted = "--vr" in OS.get_cmdline_user_args()
 	exporter = PlantExport.new(self)
 	add_child(exporter)
 	drainage_tools = DrainageTools.new(self)
@@ -1447,6 +1453,10 @@ func _after_change() -> void:
 	# the new parts of the plant take the day of the construction sequence
 	if construction != null:
 		construction.reapply()
+	# the window was opened for the headset: the person goes in once the plant is there
+	if _vr_wanted and vr != null and not vr.on and not entries.is_empty():
+		_vr_wanted = false
+		vr.call_deferred("start")
 	CompanyLogo.refresh_tanks(self)
 	# the items were built again: the hover marks a node that may be gone
 	_hover_id = ""
@@ -1890,8 +1900,11 @@ func _notification(what: int) -> void:
 
 func _pick(screen: Vector2) -> String:
 	var cam := rig.camera
-	var from := cam.project_ray_origin(screen)
-	var dirv := cam.project_ray_normal(screen)
+	return pick_ray(cam.project_ray_origin(screen), cam.project_ray_normal(screen))
+
+
+## The item a ray meets first (the boxes of its parts), or "": the mouse, and the pointer of a hand in virtual reality.
+func pick_ray(from: Vector3, dirv: Vector3) -> String:
 	var best := INF
 	var best_id := ""
 	for id in entries.keys():
@@ -2940,6 +2953,22 @@ func _show_info() -> void:
 	info_text.text = t
 	info_panel.size = Vector2.ZERO
 	info_panel.visible = true
+
+
+## The card of an item as plain text (the tag, the kind and the values), for a label in the 3D scene.
+func card_plain(id: String) -> String:
+	if not entries.has(id):
+		return ""
+	var d: Dictionary = entries[id]["data"]
+	var t := shown_tag(d)
+	var desc := tr(str(d.get("desc", "")))
+	if desc != "":
+		t += "\n" + desc
+	var props = d.get("props", {})
+	if props is Dictionary:
+		for k in props.keys():
+			t += "\n%s: %s" % [prop_label(str(k)), prop_value(str(props[k]))]
+	return t
 
 
 static func _esc(s: String) -> String:

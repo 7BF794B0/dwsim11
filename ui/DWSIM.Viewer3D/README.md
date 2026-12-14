@@ -660,6 +660,22 @@ sequence: the equipment largest first over the equipment stage, the lines after 
 piping stage, over the TEA's construction period (the summary "TEAConstructionSummary" the TEA writes at each
 analysis) or 24 months. Turning the panel off shows every item again.
 
+## Virtual reality
+
+"Walk the Plant in VR (DWSIM 3D)" in DWSIM (Viewer3DSession.OpenVR) starts the window with Godot's `--xr-mode on` and
+the window's `--vr`; a window already open for the flowsheet closes first, because OpenXR starts with the window. The
+project keeps OpenXR off otherwise, so the window on a screen never starts a VR runtime. vr.gd (PlantVR) puts the person
+in the headset as the field operator once the plant is there: an XROrigin3D follows the body of field_mode.gd, the
+XRCamera3D is the eyes, and the controllers stand for the keys (the left stick walks along the way the head looks and,
+pressed, runs; the right stick turns in 30 degree steps or, pushed forward, aims a teleport arc; A is E, B lets go or
+closes, X is the radio, Y or the menu button the tablet; the right trigger points at an item and its card shows over the
+left wrist; while a valve is turned the right stick opens and shuts it). The window's HUD goes to a SubViewport shown on a
+tablet in the left hand, where the right pointer moves and clicks (push_input), with a number pad for the reading of a
+dial. The headset takes the medium quality at most. openxr_action_map.tres is Godot's default action map with the Valve
+Index, HTC Vive, Windows Mixed Reality and KHR simple controllers added. Without an OpenXR runtime the window says why and
+stays on the screen. The self-test "vr" drives the head and the hands itself (PlantVR.sim) to check the walk, the turn, the
+teleport, the pointer, the tablet and the number pad without a headset.
+
 ## Flyby videos
 
 B plays a flyby in the window (B or Esc stops it): a perspective camera opens on the whole plant,

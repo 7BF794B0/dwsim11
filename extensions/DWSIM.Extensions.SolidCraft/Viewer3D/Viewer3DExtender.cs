@@ -139,6 +139,37 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
     }
 
     /// <summary>
+    /// Opens the 3D window in virtual reality (OpenXR on a PC headset): the person walks the plant as the field operator
+    /// at real scale, turns the valves and reads the dials with the controllers.
+    /// </summary>
+    public class Viewer3DVRExtender : IExtender, IExtender3
+    {
+        IFlowsheet Flowsheet;
+
+        public string ID => "5e9b2c47-8d31-4f6a-b0e8-3c7d1a9f2e64";
+
+        public string DisplayText => "Walk the Plant in VR (DWSIM 3D)";
+
+        public byte[] DisplayImage => PlantModelExtender.Icon();
+
+        public int InsertAtPosition => -1;
+
+        public void SetMainWindow(object mainwindow) { }
+
+        public void SetFlowsheet(IFlowsheet form) => Flowsheet = form;
+
+        public void ReleaseResources() => Flowsheet = null;
+
+        public void Run()
+        {
+            if (Flowsheet == null) return;
+            var s = Viewer3DSession.OpenVR(Flowsheet);
+            if (s != null)
+                Flowsheet.ShowMessage(DWSIM.Localization.L10n.T("DWSIM 3D opens in virtual reality: put the headset on. The left stick walks, the right stick turns and teleports, A uses a valve, a dial or a ladder, and the menu button opens the tablet."), IFlowsheet.MessageType.Information);
+        }
+    }
+
+    /// <summary>
     /// Writes the 3D plant as a glTF model, an IFC 4 model or a web page from the CAD Tools menu, through the DWSIM 3D
     /// window started on its own without a window on the screen, the same as "Export the plant" in the window.
     /// </summary>

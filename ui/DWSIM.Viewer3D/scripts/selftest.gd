@@ -63,6 +63,8 @@ func _ready() -> void:
 		_run_measure_section()
 	elif item_id == "construction":
 		_run_construction()
+	elif item_id == "vr":
+		_run_vr()
 	elif item_id == "reliefpanel":
 		_run_reliefpanel()
 	elif item_id == "drainage":
@@ -6455,4 +6457,122 @@ func _run_construction() -> void:
 			all_back = false
 	res["restored"] = all_back and c._boxes.is_empty()
 	_save_json("selftest_construction.json", res)
+	get_tree().quit()
+
+
+## The virtual reality self-test ("--selftest-item=vr"): without a headset, the window drives the head and the hands of
+## PlantVR itself and checks the walk with the left stick, the snap turn, the teleport arc, the pointer and the card of an
+## item, the tablet with the window's panels and the number pad.
+func _run_vr() -> void:
+	OS.low_processor_usage_mode = false
+	for i in 300:
+		if not main.entries.is_empty():
+			break
+		await _wait(0.1)
+	await _wait(1.0)
+	var res := {}
+	var vr: PlantVR = main.vr
+	res["started"] = vr.start(true)
+	await _wait(0.5)
+	var fm = main.field_mode
+	res["field_mode"] = fm.active
+	res["head_current"] = vr.head.current
+	var b0: Vector3 = fm.body.global_position
+	var h0: Vector3 = vr.head_position()
+	res["head_over_body"] = snappedf(Vector2(h0.x - b0.x, h0.z - b0.z).length(), 0.01)
+	res["kit_on_tablet"] = not fm.ppe.is_open() or vr.tablet_open
+	await _grab("vr_0_start")
+	# the operator takes the kit (B) and puts the tablet away (menu)
+	vr.sim["R:by_button"] = true
+	await _wait(0.1)
+	vr.sim["R:by_button"] = false
+	if vr.tablet_open:
+		vr.sim["L:menu_button"] = true
+		await _wait(0.1)
+		vr.sim["L:menu_button"] = false
+	await _wait(0.2)
+	res["kit_closed"] = not fm.ppe.is_open() and not vr.tablet_open
+	# walk with the left stick for a second
+	vr.sim["L:primary"] = Vector2(0, 1)
+	await _wait(1.0)
+	vr.sim["L:primary"] = Vector2.ZERO
+	await _wait(0.2)
+	var b1: Vector3 = fm.body.global_position
+	var h1: Vector3 = vr.head_position()
+	res["walked_m"] = snappedf(Vector2(b1.x - b0.x, b1.z - b0.z).length(), 0.01)
+	res["head_followed_m"] = snappedf(Vector2(h1.x - h0.x, h1.z - h0.z).length(), 0.01)
+	# a snap turn to the right
+	var yaw0 := vr.head.global_rotation.y
+	vr.sim["R:primary"] = Vector2(1, 0)
+	await _wait(0.1)
+	vr.sim["R:primary"] = Vector2.ZERO
+	await _wait(0.1)
+	res["turned_deg"] = snappedf(rad_to_deg(wrapf(vr.head.global_rotation.y - yaw0, -PI, PI)), 0.1)
+	# the teleport arc, with the right hand pointing ahead and a little down
+	vr.right.rotation_degrees = Vector3(-15, 0, 0)
+	vr.sim["R:primary"] = Vector2(0, 1)
+	await _wait(0.3)
+	res["teleport_target"] = vr.teleport_target != Vector3.INF
+	var target := vr.teleport_target
+	vr.sim["R:primary"] = Vector2.ZERO
+	await _wait(0.2)
+	var b2: Vector3 = fm.body.global_position
+	res["teleported_to_target"] = target != Vector3.INF and Vector2(b2.x - target.x, b2.z - target.z).length() < 0.6
+	res["teleport_m"] = snappedf(Vector2(b2.x - b1.x, b2.z - b1.z).length(), 0.01)
+	# the pointer at the nearest equipment, with the trigger held
+	var best := ""
+	var best_d := INF
+	var centre := Vector3.ZERO
+	for id in main.entries.keys():
+		if str(main.entries[id].get("kind", "")) != "item" or main.entries[id].get("node") == null:
+			continue
+		var node: Node3D = main.entries[id]["node"]
+		var box := AABB()
+		var first := true
+		for mi in node.find_children("*", "MeshInstance3D", true, false):
+			var g: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+			box = g if first else box.merge(g)
+			first = false
+		if first:
+			continue
+		var d := box.get_center().distance_to(vr.right.global_position)
+		if d < best_d:
+			best_d = d
+			best = id
+			centre = box.get_center()
+	if best != "":
+		vr.right.look_at(centre, Vector3.UP)
+		vr.head.look_at(centre, Vector3.UP)
+		vr.sim["R:trigger_click"] = true
+		await _wait(0.2)
+		res["pointed_is_nearest"] = vr.pointed == best
+		res["card_first_line"] = vr.card.text.get_slice("\n", 0)
+		res["card_shown"] = vr.card.visible
+		await _grab("vr_1_card")
+		vr.sim["R:trigger_click"] = false
+		await _wait(0.1)
+		res["card_hidden_after"] = not vr.card.visible
+	# the tablet with the window's panels
+	vr.sim["L:menu_button"] = true
+	await _wait(0.1)
+	vr.sim["L:menu_button"] = false
+	await _wait(0.3)
+	res["tablet_open"] = vr.tablet_open and vr.tablet.visible
+	res["hud_on_tablet"] = main.hud.get_parent() == vr._tablet_vp
+	vr.head.look_at(vr.tablet.global_position, Vector3.UP)
+	await _wait(0.3)
+	# a dial being read shows the number pad on the tablet
+	fm.ops.reading = {"id": "x", "tag": "PI-100", "units": "bar"}
+	fm.ops._panel.visible = true
+	await _wait(0.3)
+	res["keypad_shown"] = vr._keypad.visible
+	await _grab("vr_2_tablet")
+	# the number pad writes into the reading of a dial
+	fm.ops._edit.text = ""
+	for k in ["1", "2", ".", "5", "9", "⌫"]:
+		vr.keypad(k)
+	res["keypad_text"] = fm.ops._edit.text
+	fm.ops.reading = {}
+	fm.ops._panel.visible = false
+	_save_json("selftest_vr.json", res)
 	get_tree().quit()

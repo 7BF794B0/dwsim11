@@ -4342,6 +4342,10 @@ msgid "The trends start when the plant sends its values."
 msgstr "Тренды начнутся, когда установка пришлёт свои значения."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "DWSIM 3D opens in virtual reality: put the headset on. The left stick walks, the right stick turns and teleports, A uses a valve, a dial or a ladder, and the menu button opens the tablet."
+msgstr "DWSIM 3D открывается в виртуальной реальности: наденьте шлем. Левый стик передвигает, правый поворачивает и телепортирует, A работает с клапаном, прибором или лестницей, а кнопка меню открывает планшет."
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "3D model (glTF), plant only"
 msgstr "3D-модель (glTF), только установка"
 
@@ -4378,6 +4382,10 @@ msgstr "3D-конструктор/просмотр"
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "Record 3D Flyby Video (DWSIM 3D)"
 msgstr "Записать видео 3D-облета (DWSIM 3D)"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Walk the Plant in VR (DWSIM 3D)"
+msgstr "Обход установки в VR (DWSIM 3D)"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 msgid "Export 3D Plant (GLB, IFC, Web Page)..."

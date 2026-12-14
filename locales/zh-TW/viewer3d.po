@@ -2267,8 +2267,16 @@ msgid "Connecting..."
 msgstr "正在連接..."
 
 #: scripts/field_mode.gd
+msgid "Left stick forward: climb up, back: climb down; A: step off at a platform or at the foot of the ladder"
+msgstr "左搖桿向前：向上爬，向後：向下爬；A：在平臺或梯子底部離開梯子"
+
+#: scripts/field_mode.gd
 msgid "W: climb up, S: climb down; E: step off at a platform or at the foot of the ladder"
 msgstr "W：向上爬，S：向下爬；E：在平台或梯子底部離開梯子"
+
+#: scripts/field_mode.gd
+msgid "A: take the ladder"
+msgstr "A：上梯子"
 
 #: scripts/field_mode.gd
 msgid "E: take the ladder"
@@ -2287,8 +2295,20 @@ msgid "%s bypass"
 msgstr "%s 旁通"
 
 #: scripts/field_ops.gd
+msgid "%s: %d %%   the right stick turns it open or shut, A or B lets go"
+msgstr "%s：%d %%   右搖桿開大或關小，A 或 B 鬆手"
+
+#: scripts/field_ops.gd
 msgid "%s: %d %%   W / S turn it open or shut, E or Esc lets go"
 msgstr "%s：%d %%   W / S 開啟或關閉，E 或 Esc 鬆開"
+
+#: scripts/field_ops.gd
+msgid "A: read %s"
+msgstr "A：讀取 %s"
+
+#: scripts/field_ops.gd
+msgid "A: turn %s"
+msgstr "A：轉動 %s"
 
 #: scripts/field_ops.gd
 msgid "E: read %s"
@@ -4500,6 +4520,14 @@ msgstr "右"
 #: scripts/view_cube.gd
 msgid "LEFT"
 msgstr "左"
+
+#: scripts/vr.gd
+msgid "The headset didn't start. Check that it is connected and that its OpenXR runtime (SteamVR or the Meta Quest Link app) is running and set as the active one, then open the window in VR again."
+msgstr "頭顯未能啟動。請檢查頭顯已連接，並且其 OpenXR 執行時（SteamVR 或 Meta Quest Link 應用）正在執行並設為當前執行時，然後再次以 VR 開啟視窗。"
+
+#: scripts/vr.gd
+msgid "OK"
+msgstr "確定"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Pressure changers"

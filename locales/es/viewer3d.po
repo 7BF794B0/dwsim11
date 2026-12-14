@@ -2267,8 +2267,16 @@ msgid "Connecting..."
 msgstr "Conectando..."
 
 #: scripts/field_mode.gd
+msgid "Left stick forward: climb up, back: climb down; A: step off at a platform or at the foot of the ladder"
+msgstr "Palanca izquierda hacia adelante: subir, hacia atrás: bajar; A: bajarse en una plataforma o al pie de la escalera"
+
+#: scripts/field_mode.gd
 msgid "W: climb up, S: climb down; E: step off at a platform or at the foot of the ladder"
 msgstr "W: subir, S: bajar; E: bajarse en una plataforma o al pie de la escalera"
+
+#: scripts/field_mode.gd
+msgid "A: take the ladder"
+msgstr "A: tomar la escalera"
 
 #: scripts/field_mode.gd
 msgid "E: take the ladder"
@@ -2287,8 +2295,20 @@ msgid "%s bypass"
 msgstr "bypass de %s"
 
 #: scripts/field_ops.gd
+msgid "%s: %d %%   the right stick turns it open or shut, A or B lets go"
+msgstr "%s: %d %%   la palanca derecha la abre o la cierra, A o B la suelta"
+
+#: scripts/field_ops.gd
 msgid "%s: %d %%   W / S turn it open or shut, E or Esc lets go"
 msgstr "%s: %d %%   W / S la abre o la cierra, E o Esc la suelta"
+
+#: scripts/field_ops.gd
+msgid "A: read %s"
+msgstr "A: leer %s"
+
+#: scripts/field_ops.gd
+msgid "A: turn %s"
+msgstr "A: girar %s"
 
 #: scripts/field_ops.gd
 msgid "E: read %s"
@@ -4500,6 +4520,14 @@ msgstr "DERECHA"
 #: scripts/view_cube.gd
 msgid "LEFT"
 msgstr "IZQUIERDA"
+
+#: scripts/vr.gd
+msgid "The headset didn't start. Check that it is connected and that its OpenXR runtime (SteamVR or the Meta Quest Link app) is running and set as the active one, then open the window in VR again."
+msgstr "El visor no se inició. Compruebe que está conectado y que su runtime OpenXR (SteamVR o la aplicación Meta Quest Link) está en marcha y es el activo, y vuelva a abrir la ventana en RV."
+
+#: scripts/vr.gd
+msgid "OK"
+msgstr "Aceptar"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Palette.cs
 msgid "Pressure changers"
