@@ -20,7 +20,7 @@ Der Block ist eine direkt befeuerte Gleichstrom-Trommel, die den Nasskuchen und 
 
 - **Wärmeverlust**, **Schüttdichte des Produkts** und **Trommelfüllung**.
 
-#### Ergebnisse {#ergebnisse-25-.unnumbered}
+#### Ergebnisse {#ergebnisse-26-.unnumbered}
 
 Der Block gibt den Produktstrom und die Produktfeuchte, die Feuchte des gemischten Zulaufs, den Gasstrom und die Temperaturen, das verdampfte Wasser und die flüchtigen Stoffe, den Wassertaupunkt und die relative Feuchte des Abgases, die Wärme des Gases über 25 °C (die Brennerleistung bezogen auf den unteren Heizwert), die Wärme je kg Wasser, den Wärmeverlust, die Trocknungsgeschwindigkeit und -zeit sowie das Trommelvolumen aus. Er warnt, wenn das Gas oberhalb von 593 °C eintritt, der Brandgrenze von Kingsly et al. \[15\], wenn der Zulauf nasser ist als die 65 bis 68 %, bei denen die Mischung an den Hubschaufeln klebt, und wenn das Abgas innerhalb von 10 K seines Taupunkts liegt.
 

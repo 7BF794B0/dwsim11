@@ -25,7 +25,7 @@ com a dose em KNU(S) por g de sólidos secos. As constantes vêm dos pontos do c
 
 - **Temperatura de liquefação** (85 °C), **temperatura do cozedor a jato** (105 °C), **tempo de retenção do jato** (5 min) e **pressão do vapor**.
 
-#### Resultados {#resultados-23-.unnumbered}
+#### Resultados {#resultados-24-.unnumbered}
 
 O bloco informa o DE da alimentação, do hidrolisado e de todo o carboidrato dissolvido, o perfil de DP1 a DP4+, o comprimento médio de cadeia, o amido alimentado e liquefeito, a água consumida, o DE da curva e o tempo de que a curva precisa para o DE pedido, os sólidos totais na entrada e na saída, o calor de hidrólise, a carga térmica, o vapor do jato, a vazão de enzima e os volumes do tanque e do tubo de retenção.
 

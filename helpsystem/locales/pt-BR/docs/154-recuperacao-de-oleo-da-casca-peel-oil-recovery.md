@@ -12,7 +12,7 @@ O bloco produz o óleo da casca prensado a frio e o d-limoneno a partir da emuls
 
 - **Stripper de d-limoneno:** a purga é aquecida sob pressão até 132 °C e sofre flash até 1 atm. O óleo vai para o vapor com a recuperação do campo (99 % por padrão, a recuperação com 12 lb de vapor por lb de d-limoneno da US 4,113,573 \[17\]), e o d-limoneno flutua sobre o condensado.
 
-#### Resultados {#resultados-28-.unnumbered}
+#### Resultados {#resultados-29-.unnumbered}
 
 O bloco informa o óleo da emulsão, o óleo prensado a frio e a sua recuperação, a alimentação da polidora, a água amarela e o seu óleo, a água de reposição, o lodo, o d-limoneno, a recuperação total, o vapor do flash e a sua razão em relação ao d-limoneno, e as cargas térmicas do stripper, do seu condensador e do resfriador.
 

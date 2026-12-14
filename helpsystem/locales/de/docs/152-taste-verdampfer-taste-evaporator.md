@@ -16,7 +16,7 @@ Der Block ist der thermisch beschleunigte Kurzzeitverdampfer (TASTE) einer Safta
 
 - **Flächen:** Die Fläche jeder Stufe ist ihre Wärme über $U \Delta T$, mit $U = 3039 \exp(-0.0236\,\mathrm{Brix})$ W/(m$^2$ K), angepasst an den Pilot-Fallfilmverdampfer von Prost et al. \[13\] bis 36 Brix, mal einem U-Faktor.
 
-#### Ergebnisse {#ergebnisse-26-.unnumbered}
+#### Ergebnisse {#ergebnisse-27-.unnumbered}
 
 Der Block gibt den Dampf, die Dampfökonomie, die Leistung des Kondensators, den Wärmeverlust, die Wärme des Kondensat-Flashs, die Leistung der Vorwärmer, den Anteil des Ethanols des Zulaufs im Aromastrip und, für jede Stufe, die Temperatur des Safts, den Brix, die Verdampfung, die Wärme und die Fläche aus. Er warnt, wenn die erste Stufe oberhalb der Grenze der Henry-Konstanten von 330 K siedet, wenn die Pasteurisierung außerhalb von 95 bis 98 °C oder 10 bis 30 s liegt und wenn U die Anpassung oberhalb von 36 Brix extrapoliert.
 

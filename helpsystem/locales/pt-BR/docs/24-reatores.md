@@ -1112,7 +1112,7 @@ O DWSIM oferece cinco integradores numéricos para o PFR, que podem ser selecion
 | 1 | Runge–Kutta explícito 4(5) | Para problemas não rígidos |
 | 2 | Adams–Moulton | Preditor–corretor de múltiplos passos |
 | 3 | BDF de Gear | Para sistemas muito rígidos |
-| 4 | Dormand–Prince RK4(5) | Runge–Kutta adaptativo com controle de passo embutido |
+| 4 | OSLO RK4(5) | Runge–Kutta adaptativo com controle de passo embutido |
 
 Tabela 5: Solvers de EDO disponíveis para o PFR.
 

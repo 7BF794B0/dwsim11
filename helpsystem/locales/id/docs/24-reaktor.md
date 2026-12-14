@@ -1112,7 +1112,7 @@ DWSIM menyediakan lima integrator numerik untuk PFR, yang dapat dipilih melalui 
 | 1 | Explicit Runge–Kutta 4(5) | Untuk masalah tidak kaku |
 | 2 | Adams–Moulton | Prediktor–korektor multilangkah |
 | 3 | Gear’s BDF | Untuk sistem yang sangat kaku |
-| 4 | Dormand–Prince RK4(5) | Runge–Kutta adaptif dengan kendali langkah bawaan |
+| 4 | OSLO RK4(5) | Runge–Kutta adaptif dengan kendali langkah bawaan |
 
 Tabel 5: Solver PDB yang tersedia untuk PFR.
 

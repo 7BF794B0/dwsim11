@@ -16,7 +16,7 @@ El bloque es el evaporador de tiempo corto acelerado térmicamente (TASTE) de un
 
 - **Áreas:** el área de cada efecto es su calor dividido por $U \Delta T$, con $U = 3039 \exp(-0.0236\,\mathrm{Brix})$ W/(m$^2$ K) ajustado al evaporador piloto de película descendente de Prost et al. \[13\] hasta 36 Brix, multiplicado por un factor de U.
 
-#### Resultados {#resultados-26-.unnumbered}
+#### Resultados {#resultados-27-.unnumbered}
 
 El bloque informa el vapor, la economía de vapor, la carga del condensador, la pérdida de calor, el calor del flash del condensado, la carga de los precalentadores, la fracción del etanol de la alimentación en la corriente de esencia y, para cada efecto, la temperatura del jugo, el Brix, la evaporación, el calor y el área. Advierte cuando el primer efecto hierve por encima del límite de 330 K de las constantes de Henry, cuando la pasteurización está fuera de 95 a 98 °C o de 10 a 30 s, y cuando U extrapola el ajuste por encima de 36 Brix.
 

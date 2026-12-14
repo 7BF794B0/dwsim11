@@ -1727,7 +1727,7 @@ Depending on the selected mode, the unknowns are resolved as follows:
 
 5.  Rate Shell and Tube exchanger: exchanger geometry information.
 
-###### ***Results*** {#results-1-.unnumbered}
+###### ***Results*** {#results-2-.unnumbered}
 
 The output quantities computed by the heat exchanger depend on the selected mode:
 
@@ -2260,7 +2260,7 @@ The Component Separator is an idealized mass-balance unit operation that partiti
 
 - Specified stream: sets the stream to which the separation specifications will be applied. ”0” corresponds to the Outlet stream 1 (overhead) and ”1” corresponds to the Outlet stream 2 (bottoms).
 
-###### ***Results*** {#results-2-.unnumbered}
+###### ***Results*** {#results-3-.unnumbered}
 
 - Energy imbalance: Difference between enthalpy of outlet and inlet streams. in some cases it can be interpreted as the energy necessary to do the separation.
 
@@ -2278,7 +2278,7 @@ This model implements the ISO 5167 standard for thin-plate orifice flow meters. 
 
 - Correction factor: multiplier for the mass flow rate used in the calculation of the pressure drop across the orifice. Default is 1.
 
-###### ***Results*** {#results-3-.unnumbered}
+###### ***Results*** {#results-4-.unnumbered}
 
 - Orifice pressure drop: Pressure drop across the orifice. This is the value that is read through the tappings.
 

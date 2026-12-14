@@ -16,7 +16,7 @@ Blok ini adalah evaporator waktu singkat berakselerasi termal dari pabrik jus: 2
 
 - **Area** (*Areas*): area setiap efek adalah panasnya dibagi $U \Delta T$, dengan $U = 3039 \exp(-0.0236\,\mathrm{Brix})$ W/(m$^2$ K) yang dicocokkan dengan evaporator falling film pilot Prost dkk. \[13\] hingga 36 Brix, dikali faktor U.
 
-#### Hasil {#hasil-26-.unnumbered}
+#### Hasil {#hasil-27-.unnumbered}
 
 Blok melaporkan uap, ekonomi uap, beban kondensor, kehilangan panas, panas flash kondensat, beban pemanas awal, porsi etanol umpan dalam essence strip, dan, untuk setiap efek, temperatur jus, Brix, penguapan, panas, dan area. Blok memberi peringatan jika efek pertama mendidih di atas batas 330 K konstanta Henry, jika pasteurisasi berada di luar 95 sampai 98 °C atau 10 sampai 30 detik, dan jika U mengekstrapolasi pencocokan di atas 36 Brix.
 

@@ -20,7 +20,7 @@ The block is a direct-fired, co-current rotary drum that dries the wet cake and 
 
 - **Heat loss**, **product bulk density** and **drum fill**.
 
-#### Results {#results-25-.unnumbered}
+#### Results {#results-26-.unnumbered}
 
 The block reports the product flow and moisture, the moisture of the mixed feed, the gas flow and temperatures, the water and volatiles evaporated, the water dew point and relative humidity of the exhaust, the heat of the gas above 25 °C (the burner duty on the lower heating value), the heat per kg of water, the heat loss, the drying rate and time, and the drum volume. It warns when the gas enters above 593 °C, the fire limit of Kingsly et al. \[15\], when the feed is wetter than the 65 to 68 % at which the mix sticks to the flights, and when the exhaust is within 10 K of its dew point.
 

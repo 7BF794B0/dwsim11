@@ -1727,7 +1727,7 @@ Je nach gewähltem Modus werden die Unbekannten wie folgt bestimmt:
 
 5.  Rohrbündelwärmeübertrager nachrechnen: Angaben zur Geometrie des Wärmeübertragers.
 
-###### ***Ergebnisse*** {#ergebnisse-1-.unnumbered}
+###### ***Ergebnisse*** {#ergebnisse-2-.unnumbered}
 
 Die vom Wärmeübertrager berechneten Ausgabegrößen hängen vom gewählten Modus ab:
 
@@ -2260,7 +2260,7 @@ Der Komponententrenner (*Component Separator*) ist eine idealisierte Grundoperat
 
 - Specified stream: legt den Strom fest, auf den die Trennspezifikationen angewendet werden. ”0” entspricht dem Austrittsstrom 1 (Kopf) und ”1” entspricht dem Austrittsstrom 2 (Sumpf).
 
-###### ***Ergebnisse*** {#ergebnisse-2-.unnumbered}
+###### ***Ergebnisse*** {#ergebnisse-3-.unnumbered}
 
 - Energy imbalance: Differenz zwischen der Enthalpie der Austrittsströme und der Eintrittsströme. In manchen Fällen lässt sie sich als die Energie interpretieren, die für die Trennung notwendig ist.
 
@@ -2278,7 +2278,7 @@ Dieses Modell setzt die Norm ISO 5167 für Durchflussmessgeräte mit dünner Ble
 
 - Correction factor: Faktor für den Massenstrom, der bei der Berechnung des Druckverlusts über der Blende verwendet wird. Der Standardwert ist 1.
 
-###### ***Ergebnisse*** {#ergebnisse-3-.unnumbered}
+###### ***Ergebnisse*** {#ergebnisse-4-.unnumbered}
 
 - Orifice pressure drop: Druckverlust über der Blende. Das ist der Wert, der an den Druckentnahmen gelesen wird.
 

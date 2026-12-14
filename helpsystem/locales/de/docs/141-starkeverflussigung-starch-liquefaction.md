@@ -25,7 +25,7 @@ mit der Dosis in KNU(S) je g Trockenfeststoff. Die Konstanten stammen aus den Je
 
 - **Verflüssigungstemperatur** (85 °C), **Temperatur des Jet-Kochers** (105 °C), **Jet-Haltezeit** (5 min) und **Dampfdruck**.
 
-#### Ergebnisse {#ergebnisse-23-.unnumbered}
+#### Ergebnisse {#ergebnisse-24-.unnumbered}
 
 Der Block gibt die DE des Zulaufs, des Hydrolysats und des gesamten gelösten Kohlenhydrats, das Profil von DP1 bis DP4+, die mittlere Kettenlänge, die zugeführte und verflüssigte Stärke, das aufgenommene Wasser, die DE der Kurve und die Zeit, die die Kurve für die geforderte DE braucht, die Gesamtfeststoffe am Ein- und Austritt, die Hydrolysewärme, die Wärmeleistung, den Jet-Dampf, den Enzymstrom und die Volumina des Tanks und des Halterohrs aus.
 

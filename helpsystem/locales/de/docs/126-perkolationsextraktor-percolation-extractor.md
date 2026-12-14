@@ -10,7 +10,7 @@ Die Flocken treten am Miscella-Ende ein und das Lösungsmittel am anderen Ende, 
 
 - **Verweilzeit, Schüttdichte des Bettes und Betttiefe**, für das Bettvolumen und den Durchmesser eines Rotationsextraktors.
 
-#### Ergebnisse {#ergebnisse-21-.unnumbered}
+#### Ergebnisse {#ergebnisse-22-.unnumbered}
 
 Der Block gibt das Öl in der vollen Miscella, die Ölausbeute, das Öl und das Lösungsmittel im Lex, das Restöl im Schrot, das Verhältnis von Lösungsmittel zu Flocken, die idealen Stufen, den Strippfaktor, die Austrittstemperatur, das Bettvolumen und den Durchmesser aus. Die Hinweise listen das Öl in der Miscella jeder Stufe auf. Der Block warnt, wenn das Verhältnis von Lösungsmittel zu Flocken außerhalb von 0.6 bis 1.5 liegt, weil industrielle Extraktoren mit 0.8 bis 1.0 arbeiten.
 

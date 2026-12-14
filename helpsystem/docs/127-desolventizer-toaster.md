@@ -12,7 +12,7 @@ The lex enters at the top and the sparge steam at the bottom, and the indirect s
 
 - **Sizing:** residence time, bulk density of the meal, number of trays, mean meal depth and drive power.
 
-#### Results {#results-22-.unnumbered}
+#### Results {#results-23-.unnumbered}
 
 The block reports the meal moisture and residual solvent, the dome temperature, the water in the vapour, the steam condensed on the meal, the indirect heat and steam, the sparge steam per kg of solvent, the total steam per t of lex, the heat of the sparge steam above liquid water at 25 °C, the tray diameter, the shell height and the drive power. For the base case of Coletto et al. \[16\], the meal leaves with 17.94 % moisture, against about 18 % in the paper. The block stops at the toasting decks, so the drying decks of a modern DT are left to the dryer-cooler.
 

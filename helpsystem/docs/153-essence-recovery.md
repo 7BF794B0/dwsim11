@@ -12,7 +12,7 @@ The block takes the first effect condensate of the evaporator and makes the wate
 
 - **Chiller and decanter:** the distillate is chilled to 4 °C \[14\], and a decanter separates the water phase essence from the essence oil by the liquid-liquid equilibrium of the package. The oil phase takes part of the ethanol, so the block corrects the column until the water phase essence meets the specification.
 
-#### Results {#results-27-.unnumbered}
+#### Results {#results-28-.unnumbered}
 
 The block reports the duties of the reboiler, the condenser and the chiller, the boil-up and the reflux ratio, the top and bottom temperatures, the flows and the fold, the ethanol of the essence and of the stripped water, the recovery of each aroma compound, the acetaldehyde/ethanol and ethyl butyrate/ethanol ratios of the essence, the d-limonene of the essence oil, and the column size.
 

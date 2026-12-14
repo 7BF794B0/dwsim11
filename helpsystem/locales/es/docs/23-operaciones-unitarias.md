@@ -1727,7 +1727,7 @@ Según el modo seleccionado, las incógnitas se resuelven de la siguiente manera
 
 5.  Rate Shell and Tube exchanger: información de la geometría del intercambiador.
 
-###### ***Resultados*** {#resultados-1-.unnumbered}
+###### ***Resultados*** {#resultados-2-.unnumbered}
 
 Las magnitudes de salida que calcula el intercambiador de calor dependen del modo seleccionado:
 
@@ -2260,7 +2260,7 @@ El separador de componentes (*Component Separator*) es una operación unitaria i
 
 - Corriente especificada (*Specified stream*): fija la corriente a la que se aplicarán las especificaciones de separación. ”0” corresponde a la corriente de salida 1 (cabeza) y ”1” corresponde a la corriente de salida 2 (fondo).
 
-###### ***Resultados*** {#resultados-2-.unnumbered}
+###### ***Resultados*** {#resultados-3-.unnumbered}
 
 - Desbalance de energía (*Energy imbalance*): diferencia entre la entalpía de las corrientes de salida y la de las corrientes de entrada. En algunos casos se puede interpretar como la energía necesaria para realizar la separación.
 
@@ -2278,7 +2278,7 @@ Este modelo implementa la norma ISO 5167 para medidores de flujo de placa de ori
 
 - Factor de corrección (*Correction factor*): multiplicador del flujo másico que se usa en el cálculo de la caída de presión a través del orificio. El valor predeterminado es 1.
 
-###### ***Resultados*** {#resultados-3-.unnumbered}
+###### ***Resultados*** {#resultados-4-.unnumbered}
 
 - Caída de presión en el orificio (*Orifice pressure drop*): caída de presión a través del orificio. Es el valor que se lee a través de las tomas.
 

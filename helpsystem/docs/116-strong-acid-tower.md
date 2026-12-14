@@ -12,7 +12,7 @@ The tower is a set of theoretical stages on which the acid coming down and the g
 
 - **Gas superficial velocity** and **packing height per stage**, for the diameter and the height of the packing.
 
-#### Results {#results-20-.unnumbered}
+#### Results {#results-21-.unnumbered}
 
 The tower reports the $\ce{SO3}$ absorbed, the $\ce{SO3}$, $\ce{H2SO4}$ vapour and water left in the gas, the strength and the temperature of the acid in and out, the acid cooler duty (the heat to remove from the outlet acid to bring it back to the acid inlet temperature), the dew point of the gas inlet, the diameter and the packing height. It warns when the gas enters at or below its dew point, where mist forms. The outlet acid is written as $\ce{H2SO4}$ and water (or $\ce{H2SO4}$ and $\ce{SO3}$ for oleum), so the mass fraction of $\ce{H2SO4}$ in the stream is its strength.
 

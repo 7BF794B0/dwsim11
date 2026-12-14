@@ -44,7 +44,7 @@ The data only fix $q_{p,\max}$ times the yeast mass, so the growth rate is zero 
 
 - **Yields** of glycerol, succinic acid and lactic acid.
 
-#### Results {#results-24-.unnumbered}
+#### Results {#results-25-.unnumbered}
 
 The block reports the ethanol of the beer in g/L and % v/v, the glucose, dextrins and glycerol left, the starch left, the ethanol and $\ce{CO2}$ made, the ethanol lost with the vent, the efficiency against the theory, the glucose peak and the time to 1 g/L of glucose, the heat of reaction and its value per kg of ethanol, the heat duty and the fermenter volume. The notes give the sugars and the ethanol every 12 h of the batch.
 

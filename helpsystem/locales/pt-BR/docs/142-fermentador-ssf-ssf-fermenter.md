@@ -44,7 +44,7 @@ Os dados só fixam $q_{p,\max}$ vezes a massa de levedura, por isso a taxa de cr
 
 - **Rendimentos** de glicerol, ácido succínico e ácido lático.
 
-#### Resultados {#resultados-24-.unnumbered}
+#### Resultados {#resultados-25-.unnumbered}
 
 O bloco informa o etanol do vinho em g/L e em % v/v, a glicose, as dextrinas e o glicerol remanescentes, o amido remanescente, o etanol e o $\ce{CO2}$ produzidos, o etanol perdido com o respiro, a eficiência em relação ao teórico, o pico de glicose e o tempo até 1 g/L de glicose, o calor de reação e o seu valor por kg de etanol, a carga térmica e o volume do fermentador. As notas dão os açúcares e o etanol a cada 12 h da batelada.
 

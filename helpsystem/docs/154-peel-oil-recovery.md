@@ -12,7 +12,7 @@ The block makes the cold-pressed peel oil and the d-limonene from the extractor 
 
 - **d-Limonene stripper:** the purge is heated under pressure to 132 °C and flashed to 1 atm. The oil goes to the vapour at the recovery of the field (99 % by default, the recovery at 12 lb of steam per lb of d-limonene of US 4,113,573 \[17\]), and the d-limonene floats off the condensate.
 
-#### Results {#results-28-.unnumbered}
+#### Results {#results-29-.unnumbered}
 
 The block reports the oil of the emulsion, the cold-pressed oil and its recovery, the polisher feed, the yellow water and its oil, the make-up water, the sludge, the d-limonene, the total recovery, the flash vapour and its ratio to the d-limonene, and the duties of the stripper, its condenser and the chiller.
 

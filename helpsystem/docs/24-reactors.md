@@ -1112,7 +1112,7 @@ DWSIM provides five numerical integrators for the PFR, selectable via the solver
 | 1 | Explicit Runge–Kutta 4(5) | For non-stiff problems |
 | 2 | Adams–Moulton | Multi-step predictor–corrector |
 | 3 | Gear’s BDF | For very stiff systems |
-| 4 | Dormand–Prince RK4(5) | Adaptive Runge–Kutta with built-in step control |
+| 4 | OSLO RK4(5) | Adaptive Runge–Kutta with built-in step control |
 
 Table 5: Available ODE solvers for the PFR.
 

@@ -12,7 +12,7 @@ O bloco recebe o condensado do primeiro efeito do evaporador e produz a essênci
 
 - **Resfriador e decantador:** o destilado é resfriado a 4 °C \[14\], e um decantador separa a essência aquosa do óleo de essência pelo equilíbrio líquido-líquido do pacote. A fase oleosa leva parte do etanol, por isso o bloco corrige a coluna até que a essência aquosa atenda à especificação.
 
-#### Resultados {#resultados-27-.unnumbered}
+#### Resultados {#resultados-28-.unnumbered}
 
 O bloco informa as cargas térmicas do refervedor, do condensador e do resfriador, a vazão de vapor do refervedor e a razão de refluxo, as temperaturas de topo e de fundo, as vazões e o fator de concentração, o etanol da essência e da água esgotada, a recuperação de cada componente do aroma, as razões acetaldeído/etanol e butirato de etila/etanol da essência, o d-limoneno do óleo de essência e o tamanho da coluna.
 

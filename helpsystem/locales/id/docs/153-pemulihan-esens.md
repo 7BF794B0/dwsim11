@@ -12,7 +12,7 @@ Blok mengambil kondensat efek pertama dari evaporator dan membuat water phase es
 
 - **Chiller dan dekanter:** distilat didinginkan sampai 4 °C \[14\], dan dekanter memisahkan water phase essence dari minyak esens melalui kesetimbangan cair-cair paket. Fasa minyak mengambil sebagian etanol, sehingga blok mengoreksi kolom sampai water phase essence memenuhi spesifikasi.
 
-#### Hasil {#hasil-27-.unnumbered}
+#### Hasil {#hasil-28-.unnumbered}
 
 Blok melaporkan beban reboiler, kondensor, dan chiller, boil-up dan rasio refluks, temperatur atas dan bawah, laju alir dan lipat, etanol pada esens dan pada air yang di-strip, perolehan setiap senyawa aroma, rasio asetaldehida/etanol dan etil butirat/etanol pada esens, d-limonena pada minyak esens, dan ukuran kolom.
 

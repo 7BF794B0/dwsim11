@@ -12,7 +12,7 @@ El lex entra por la parte superior y el vapor directo por la parte inferior, y e
 
 - **Dimensionamiento (*Sizing*):** tiempo de residencia, densidad aparente de la harina, número de platos, profundidad media de la harina y potencia de accionamiento.
 
-#### Resultados {#resultados-22-.unnumbered}
+#### Resultados {#resultados-23-.unnumbered}
 
 El bloque informa la humedad y el solvente residual de la harina, la temperatura del domo, el agua en los vapores, el vapor condensado sobre la harina, el calor y el vapor indirectos, el vapor directo por kg de solvente, el vapor total por t de lex, el calor del vapor directo por encima del agua líquida a 25 °C, el diámetro de los platos, la altura de la carcasa y la potencia de accionamiento. Para el caso base de Coletto et al. \[16\], la harina sale con 17.94 % de humedad, frente a aproximadamente 18 % en el artículo. El bloque se detiene en los platos de tostado, por lo que los platos de secado de un DT moderno quedan para el secador-enfriador.
 

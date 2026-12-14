@@ -36,7 +36,7 @@ The Pretreatment block converts a lignocellulosic slurry (cellulose + hemicellul
 
 - **Conversion Fractions** (0–1): Cellulose → Glucose, Glucose → HMF, Hemicellulose → Xylose, Xylose → Furfural, Lignin Solubilization, Acetic Acid Yield on Hemi.
 
-###### Results {#results-8-.unnumbered}
+###### Results {#results-9-.unnumbered}
 
 - Mass flows (kg/s) of cellulose and hemicellulose consumed, lignin solubilized, and glucose, xylose, HMF, furfural and acetic acid produced.
 
@@ -207,7 +207,7 @@ The editor is organized in four tabs (Connections, Parameters, Results, Annotati
 
 - **User Kinetics Script**: flowsheet script to evaluate when Kinetic Model is set to UserScript.
 
-###### Results {#results-9-.unnumbered}
+###### Results {#results-10-.unnumbered}
 
 The Results tab reports, after calculation:
 
@@ -316,7 +316,7 @@ Leave Substrate Organic Sulfur at $-1$ to read it from the substrate compound’
 
 Sulfide already dissolved in the feed joins the same pool rather than passing through untouched. In BlackBox, ADM1-Lite and ADM1-Full this balance is stoichiometric: the electron accounting is right, but every sulfate fed is taken to be reduced and there are no population dynamics behind it. The kinetic competition between sulfate-reducing bacteria and methanogens for hydrogen and acetate is the subject of the fourth model, ADM1-S, described at the end of this section.
 
-###### Results {#results-10-.unnumbered}
+###### Results {#results-11-.unnumbered}
 
 - Feed COD, COD removed, substrate consumed, biogas molar flow, CH $_{4}$ and CO $_{2}$ mass flows, CH $_{4}$ mole fraction, specific CH $_{4}$ yield (Nm³/kg COD), sludge production, metabolic heat, net heat duty, outlet temperature.
 
@@ -456,7 +456,7 @@ A sulfate reducer whose population starts at exactly zero stays there, because i
 
 The Centrifuge is a solids/liquid separator typically used as the first downstream step after a bioreactor (cell harvest), or for sludge dewatering downstream of an anaerobic digester. Three technology presets are available: Disk-Stack (continuous clarification), Decanter (high-solids dewatering), and Tubular (high-G small-scale).
 
-###### Model {#model-.unnumbered}
+###### Model {#model-1-.unnumbered}
 
 Each compound is split between a Heavy (concentrate) and Light (clarified) outlet via a per-compound **RecoveryToHeavy** fraction $r_{i}\in[0,1]$ : $\dot{m}_{i,heavy}=r_{i}\,\dot{m}_{i,feed}$ . The recovery defaults are suggested from molecular weight: MW \> 10 kDa → 0.95 (macromolecules/cells to heavy); 1–10 kDa → 0.60 (colloids); smaller → user-default (0.05 by default, i.e. solutes stay in the light phase). Users can override each recovery explicitly per compound. Sigma factor (Σ, equivalent settling area) and bowl speed are reported but not used in the split itself; they serve as sizing/scale-up inputs.
 
@@ -472,7 +472,7 @@ Each compound is split between a Heavy (concentrate) and Light (clarified) outle
 
 - Technology, Bowl Speed (rpm), Sigma Factor Σ (m²), Default Recovery to Heavy, per-compound Recovery table.
 
-###### Results {#results-11-.unnumbered}
+###### Results {#results-12-.unnumbered}
 
 - Feed, Heavy and Light mass flows; Solids Recovery (fraction of compounds with MW \> 10 kDa captured in the heavy phase).
 
@@ -522,7 +522,7 @@ R_{u}=1-\exp\!\bigl(-k_{u}\,P_{a}^{\beta}\,t\bigr)
 
 where $P_{a}$ is the acoustic power density (W/mL), t the total sonication time (s), and k $_{u}$ , β are empirical fitting parameters (defaults 0.008 and 1.2 target bench-scale probe sonication of moderately tough microbial cells). All other plumbing (stream partitioning, MW-based default release, per-compound overrides and biomass routing) is identical to the mechanical modes, so the same Lysate/Debris outlets and the same release table apply.
 
-###### Results {#results-12-.unnumbered}
+###### Results {#results-13-.unnumbered}
 
 - Feed, Lysate and Debris mass flows; intrinsic release R (%): labeled *Hetherington R* for mechanical modes and *Ultrasound R* for sonication; Overall macromolecule release (%).
 
@@ -554,7 +554,7 @@ Suggested σ values are keyed to molecular weight: MW \< 200 Da → σ = 1 (free
 
 - Operating Mode, VCF, Diavolumes, Default σ, Permeate Flux (kg/m²/s), Transmembrane Pressure; per-compound σ table.
 
-###### Results {#results-13-.unnumbered}
+###### Results {#results-14-.unnumbered}
 
 - Feed, Buffer, Retentate and Permeate mass flows; Effective VCF; Required Membrane Area (computed from the flux).
 
@@ -574,7 +574,7 @@ The Chromatography unit models a packed-bed column with Langmuir-style binding. 
 
 - **Chemistry presets**: IonExchange, Affinity, HIC (Hydrophobic Interaction), SizeExclusion, MixedMode.
 
-###### Model {#model-1-.unnumbered}
+###### Model {#model-2-.unnumbered}
 
 Each compound is assigned a **RecoveryToProduct** fraction. MW-based defaults flip with the operating mode: in Bind-Elute, macromolecules bind and elute to product; in Flow-Through, macromolecules bind and stay on the column while the product flows through. A **Dynamic Binding Capacity** (g/L resin) combined with the Column Volume gives the total bindable mass per cycle. The load-ratio = feed macromolecule mass ÷ (DBC × CV) is reported, and the unit flags **Saturated = YES** when this exceeds 1.0, alerting the user that the column capacity has been exceeded and yield calculations will be optimistic.
 
@@ -590,7 +590,7 @@ Each compound is assigned a **RecoveryToProduct** fraction. MW-based defaults fl
 
 - Operating Mode, Chemistry, Column Volume, Dynamic Binding Capacity, Default Recovery to Product, per-compound Recovery table.
 
-###### Results {#results-14-.unnumbered}
+###### Results {#results-15-.unnumbered}
 
 - Feed, Product and Waste mass flows; Target Recovery (%), Load Ratio, Saturated flag.
 
@@ -662,7 +662,7 @@ When the solute carries a list of solid forms (polymorphs), entered in the solid
 
 - Mode, Solubility Source (Correlation or Property Package), Crystal Form, Solute Compound, Solvent Compound, Operating Temperature, Apelblat constants A/B/C, Evaporation Fraction, Antisolvent Solubility Reduction, Mean Crystal Size.
 
-###### Results {#results-15-.unnumbered}
+###### Results {#results-16-.unnumbered}
 
 - C $_{sat}$ at operating T, Solute in Feed, Crystallized mass, Mother Liquor mass, Crystallization Yield (%), Supersaturation ratio of the feed, Crystals in the slurry (wt %), Heat Duty and, with the property package as the solubility source, the mole fraction and the activity coefficient of the solute at saturation and the saturation temperature of the liquor.
 
@@ -672,7 +672,7 @@ When the solute carries a list of solid forms (polymorphs), entered in the solid
 
 The Biogas Upgrader processes a raw biogas stream (typically 50–65 % CH $_{4}$ , 35–50 % CO $_{2}$ , traces of H $_{2}$ S and water) into pipeline-specification Renewable Natural Gas (RNG). Four upgrading technologies are selectable, each preloading typical removal efficiencies and CH $_{4}$ slippage losses: WaterScrubbing, Amine absorption, Pressure-Swing Adsorption (PSA), and MembraneSeparation.
 
-###### Model {#model-2-.unnumbered}
+###### Model {#model-3-.unnumbered}
 
 A two-stage algebraic model splits each compound between an Upgraded-Gas (RNG) and an Off-gas outlet:
 
@@ -696,7 +696,7 @@ A two-stage algebraic model splits each compound between an Upgraded-Gas (RNG) a
 
 - Technology, H $_{2}$ S Removal, CO $_{2}$ Removal, CH $_{4}$ Loss, H $_{2}$ O Removal, Target CH $_{4}$ Purity (reporting only), compound roles for CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 
-###### Results {#results-16-.unnumbered}
+###### Results {#results-17-.unnumbered}
 
 - Feed, Upgraded and Off-gas mass flows; Upgraded CH $_{4}$ mass fraction; CH $_{4}$ recovery (%).
 

@@ -1,173 +1,182 @@
 # Data Regression
 
-![](images/screens64/Regression01.png)
+The Data Regression wizard fits the binary interaction parameters of a property package to measured phase equilibrium data of a pair of compounds. Open it with **File \> New Data Regression Study** or with the **Data Regression** card of the welcome screen in the Classic interface, and with **Tools \> Data Regression** in the Cross-Platform interface. It also opens when you open a regression case file (.dwrsd), and from the interaction parameters of an NRTL or UNIQUAC property package: with the **Regress** button next to a pair in the Cross-Platform interface, and with **Regress this binary** in the context menu of a pair in the Classic interface.
 
+The wizard fits the parameters of the following models:
 
+- NRTL (A12 and A21 in cal/mol and the non-randomness alpha12), UNIQUAC and Wilson (A12 and A21 in cal/mol);
 
-The Data Regression Utility supports regression of experimental binary data for determination of interaction parameters for the following models:
+- Peng-Robinson, Soave-Redlich-Kwong and Lee-Kesler-Plöcker (kij);
 
-- PC-SAFT
+- Peng-Robinson-Stryjek-Vera 2 in the Margules (PRSV2-M) and van Laar (PRSV2-VL) forms (kij and kji).
 
-- Peng-Robinson
+It takes the following kinds of data:
 
-- Peng-Robinson-Stryjek-Vera 2
+- vapor-liquid equilibrium at constant pressure (T-x-y), at constant temperature (P-x-y), or with T and P measured at each point (T-P-x-y);
 
-- Soave-Redlich-Kwong
+- liquid-liquid equilibrium at constant pressure (T-x-x), at constant temperature (P-x-x), or with T and P measured at each point (T-P-x-x);
 
-- UNIQUAC
+- solid-liquid equilibrium of mixtures with a eutectic and of solid solutions (liquidus and solidus temperatures).
 
-- NRTL
+The wizard has eight steps, listed on its left side. Once you have seen a step, you can go back to it with a click on its name. Nothing outside the wizard changes until you click **Finish** on the last step, so you can run the regression, look at the results, go back to the data or the model and run it again as many times as you need.
 
-- Lee-Kesler-Plöcker
+#### Starting Point
 
-The default range of the Lee-Kesler-Plöcker parameter is 0.5 to 4, which covers hydrogen and light gases with heavy hydrocarbons; start from the value the parameter editor shows.
 
-The following data sets are supported:
 
-- VLE Temperature and mole fractions (Txy)
+<a id="fig:regression-start"></a>
+![<span id="fig:regression-start" data-label="fig:regression-start"></span>The starting point of the Data Regression wizard.](images/screens_regression/step1.png)
 
-- VLE Pressure and mole fractions (Pxy)
+*Figure 1: <span id="fig:regression-start" data-label="fig:regression-start"></span>The starting point of the Data Regression wizard.*
 
-- VLE Temperature, Pressure and mole fractions (TPxy)
 
-- LLE Temperature and mole fractions (Txx)
 
-- LLE Pressure and mole fractions (Pxx)
+Pick **New Regression** to start from an empty table, **Open a Saved Case** to continue a regression that you saved before, or **Open an Example** to load one of the examples that come with DWSIM. The examples cover VLE, LLE and SLE data with activity models and equations of state.
 
-- LLE Temperature, Pressure and mole fractions (TPxx)
+The wizard saves cases as text files in the JSON format with the .dwrsd extension. It also opens the binary .dwrsd files of DWSIM 2 to 10 and the .dwrsd2 files of earlier versions of DWSIM 11.
 
-The Data Regression Utility also has some handy additional features like:
+#### Compounds
 
-- Calculation of initial values for the binaries using UNIFAC/MODFAC structure information
 
-- Calculation of missing experimental data using known models/binaries for determination of parameters for other models
 
-- Optimization method selection
+<a id="fig:regression-compounds"></a>
+![<span id="fig:regression-compounds" data-label="fig:regression-compounds"></span>The compounds of the data and the kind of equilibrium.](images/screens_regression/step2.png)
 
-- Objective Function selection (Least Squares of temperature/pressure plus vapor fractions)
+*Figure 2: <span id="fig:regression-compounds" data-label="fig:regression-compounds"></span>The compounds of the data and the kind of equilibrium.*
 
-The Data Regression Utility also supports loading and saving of a regression study/case for later use. Currently, there is no way to export the generated binaries for a simulation or a database - you’ll have to do this manually.
 
-#### Data Regression - How To
 
-In this example we will regress Txy experimental data for determination of UNIQUAC interaction parameters for the 1-Propanol/Water binary.
+Type a title for the regression, and pick the first and the second compound in the two lists. Search a list by name, CAS number or formula. The mole fractions of the data (x1 and y1) are those of the first compound, and A12 is the parameter of the first compound in the second one.
 
-###### Title and Description
+Then pick the kind of equilibrium (VLE, LLE, SLE or solid solution) and what the data keep constant: the pressure, the temperature, or neither when both are measured at each point.
 
-Enter a title and a description for you regression case.
+#### Experimental Data
 
 
 
+<a id="fig:regression-data"></a>
+![<span id="fig:regression-data" data-label="fig:regression-data"></span>The experimental data of the regression.](images/screens_regression/step3.png)
 
-![](images/screens64/Regression002.png)
+*Figure 3: <span id="fig:regression-data" data-label="fig:regression-data"></span>The experimental data of the regression.*
 
 
 
-###### Compound Selection
+When the data keep the pressure or the temperature constant, enter it in the field at the top, in any unit. The table has one row per point and one column per measured value. Pick the units of the temperatures and of the pressures of the table in the lists above it. If you untick a point in the **Use** column, the regression leaves it out, and the point stays in the table.
 
-Select the compounds 1-Propanol and Water on the corresponding combo boxes.
+There are five ways to fill the table:
 
+- **Type the points:** click **Add Row** and type the values of each point.
 
+- **Paste from a spreadsheet:** copy a block of cells in a spreadsheet, click the first cell of the table and press Ctrl+V. The block fills the table from that cell on, and the table gets new rows when the block goes past the last one. **Paste From the Clipboard** does the same with the whole table.
 
+- **Import a file:** pick an XLSX workbook (the wizard reads its first sheet) or a CSV, TSV or TXT file in **Import the points from a file**. When the first row has titles such as T, P, x1, y1 (x1 and x2 for LLE, x1, Liquidus T and Solidus T for SLE), the wizard places each column by its title, and it reads the unit of a title such as `T (K)` or `P / kPa`. When the file doesn’t have titles, the columns go in the order of the table. With **An import replaces the points of the table** ticked, the import takes the place of the points that the table had.
 
-![](images/screens64/Regression003.png)
+- **Search the KDB:** downloads VLE data of the pair from the Korean Thermophysical Properties Data Bank.
 
+- **Search the Local Database:** searches the local phase equilibrium database, which section [Searching for Binary Phase Equilibrium Data](#sub:regression-thermoml) describes.
 
+When a VLE point has a composition and a temperature or a pressure, **Calculate the Missing Values** calculates the empty values of the point (T, P, x1 or y1) with a model and the parameters of its databank: the bubble point from a liquid composition, or the dew point from a vapor composition.
 
-###### Model Selection
+Under the table, the wizard checks the data as you type: it points out mole fractions outside 0 to 1, empty values that the data need, points that repeat an earlier one, and a table with fewer points than the model has parameters. The chart shows the points.
 
-Select UNIQUAC in the combobox for the Thermo Model. In the table below you can input your own initial estimates for the binaries, in order to help the optimizer on finding the values that minimize the difference between calculated and experimental values. You can also use the UNIFAC structure information to estimate initial values through UNIFAC and/or Modified UNIFAC models.
+For T-x-y and P-x-y data, the wizard also runs the area test of Herington. It calculates the activity coefficients from the data with an ideal vapor and the vapor pressures of the compounds, and compares the areas of $\ln(\gamma_{1}/\gamma_{2})$ above and below zero as a function of $x_{1}$ . D is the net area over the total area, in percent. Isobaric data pass the test when $D-J<10$ , where $J=150\,(T_{max}-T_{min})/T_{min}$ , and isothermal data pass when $D<10$ . The data rarely cover x1 from 0 to 1, so take the test as a guide. If the data fail it, check the vapor compositions, or fit the temperatures or the pressures only.
 
-If the ***Use Ideal Vapor Phase Model*** is checked, DWSIM will calculate the vapor phase fugacities using the ideal model ( $\phi=1$ ), otherwise it will do it using the Peng-Robinson EOS.
+#### Model
 
 
 
+<a id="fig:regression-model"></a>
+![<span id="fig:regression-model" data-label="fig:regression-model"></span>The model and its parameters.](images/screens_regression/step4.png)
 
-![](images/screens64/Regression004.png)
+*Figure 4: <span id="fig:regression-model" data-label="fig:regression-model"></span>The model and its parameters.*
 
 
 
-###### Experimental Data Input
+The wizard recommends up to three models for the compounds and the data: activity models (NRTL, UNIQUAC, Wilson) for VLE of polar compounds at low pressure, for LLE and for SLE, and equations of state for hydrocarbons, gases and pressures above 10 bar. Lee-Kesler-Plöcker comes first when a light gas such as hydrogen meets a heavier compound. You can pick any other model in the list. The Wilson model can’t describe two liquid phases, so the wizard doesn’t offer it for LLE data.
 
-In the ’Experimental Data’ section, select your data type (Txy), and the units for Temperature and Pressure. x1, x2 and y1 will always be in mole fractions.
+The table of parameters has the initial value and the limits of each parameter. Tick **Fixed** to keep a parameter at its initial value, for example alpha12 of NRTL at 0.3. A good initial value matters, because two different sets of parameters may describe a few points equally well. The buttons under the table help with it:
 
-Input your experimental data in the table below. If you selected the Txy data type, the pressure only needs to be informed on the first cell of the corresponding column. The same applies for Pxy data, you’ll input all pressures and the temperature only has to be informed on the first cell.
+- **Estimate With UNIFAC** and **Estimate With Modified UNIFAC (Dortmund):** fit the parameters of the activity model to the activity coefficients that UNIFAC predicts from the structure of the compounds.
 
+- **Use the Databank Values:** takes the parameters that the databank of DWSIM has for the pair, when it has them.
 
+- **Reset the Parameters:** goes back to the default values and limits of the model.
 
+With **Ideal vapor** ticked, the fugacity coefficients of the vapor are 1 and all the non-ideality sits in the liquid; unticked, Peng-Robinson calculates the vapor. Use the parameters in the simulation with the same choice. For UNIQUAC and NRTL and data at more than one temperature, **Fit temperature-dependent parameters** fits the parameters at each temperature, and then a parabola $A+B\,T+C\,T^{2}$ to them, with T in K. The result has A, B and C of both parameters.
 
-![](images/screens64/Regression005.png)
+#### Regression Options
 
 
 
-###### Clearing cell and rows
+<a id="fig:regression-options"></a>
+![<span id="fig:regression-options" data-label="fig:regression-options"></span>The options of the regression.](images/screens_regression/step5.png)
 
-DWSIM will only accept the last line as a blank one. If you want to remove data from the table, press the "Del" key after selecting the cells that you want to clear. To remove an entire row, select all cells on the row and press "Shift+Del".
+*Figure 5: <span id="fig:regression-options" data-label="fig:regression-options"></span>The options of the regression.*
 
-###### Calculating missing data
 
-DWSIM can "complete" your experimental data set by using models with known interaction parameters. Say, for example, that you want to add a few data pairs but you only have the liquid phase mole fraction and pressure information. In this case you can use DWSIM to estimate the missing vapor phase mole fraction and temperature.
 
+The regression minimizes the sum of the squared deviations between the values that the model calculates and the measured ones. For VLE data, it can minimize the deviations of the bubble temperature or pressure and of the vapor mole fraction (recommended), of the temperature or pressure only, or of the vapor composition only. For LLE data, it minimizes the deviations of the compositions of both liquids, and for SLE data, those of the liquidus and solidus temperatures. With **Relative deviations** ticked, each deviation is divided by the measured value, so that small values weigh as much as large ones.
 
+The defaults suit most data: IPOPT as optimizer, a tolerance of 1E-5 and 250 iterations. If IPOPT doesn’t move from the initial values, the wizard goes on with Limited Memory BFGS from them and says so in the results. The list of optimizers also has Truncated Newton, Nelder-Mead Simplex Downhill and the stochastic methods of the SwarmOps library.
 
+#### Run
 
-![](images/screens64/Regression009.png)
 
 
+<a id="fig:regression-run"></a>
+![<span id="fig:regression-run" data-label="fig:regression-run"></span>The run of the regression, with the objective function at each evaluation.](images/screens_regression/step6.png)
 
-To estimate the missing data, just select the corresponding cells and click with the right mouse button, selecting the model that you want to use to calculate the values. DWSIM will then fill the selected cells with the calculated data.
+*Figure 6: <span id="fig:regression-run" data-label="fig:regression-run"></span>The run of the regression, with the objective function at each evaluation.*
 
 
 
+Click **Run the Regression**. While it runs, the chart follows the objective function at each evaluation and the best value so far, and the log lists the parameters of each evaluation. You can click **Cancel** at any time; the wizard keeps the best parameters found until then. **Calculate With the Initial Values** calculates the points once with the initial values, without the optimizer, so that you can see how far the model starts from the data.
 
-![](images/screens64/Regression008.png)
+If you change the data, the model or the options after a run, the wizard asks you to run the regression again before you go on.
 
+#### Results
 
 
-###### Regress data
 
-In the "Regression Parameters" section, select the optimization method from the "Method" combobox and the Objective Function from the corresponding combobox. Currently, only the Least Squares obj. function is available. Here, You’ll have the follwing options:
+<a id="fig:regression-results"></a>
+![<span id="fig:regression-results" data-label="fig:regression-results"></span>The results: the parameters, the deviations and the phase diagram.](images/screens_regression/step7.png)
 
-- Least Squares (min T/P): minimizes the difference between calculated and experimental pressures/temperatures ONLY
+*Figure 7: <span id="fig:regression-results" data-label="fig:regression-results"></span>The results: the parameters, the deviations and the phase diagram.*
 
-- Least Squares (min y): minimizes the difference between calculated and experimental vapor phase mole fractions ONLY
 
-- Least Squares (min T/P+y): minimizes the difference between calculated and experimental pressures/temperatures plus vapor phase mole fractions
 
-  
+The summary lists the parameters, and for each measured quantity the average absolute deviation (AAD), the average absolute relative deviation (AARD, in percent, with the temperatures in K) and the largest deviation with its point. It also warns when a parameter ended at one of its limits, when the optimizer used all its iterations, when the model couldn’t calculate some points, and when a deviation is large.
 
+The chart shows the phase diagram with the measured points and the curves of the model, the values that the model calculates against the measured ones, or the relative deviation of each point. For T-x-y, P-x-y and SLE data, the curves of the phase diagram cover the whole range of composition. The table under the chart lists the measured and the calculated values of each point.
 
-![](images/screens64/Regression006.png)
+To improve the fit, go back to the data, the model or the options with the steps on the left, and run again. **Use These Values as the Initial Values** starts the next run from the parameters found.
 
+#### Use the Results
 
 
-Now click on "Run Regression". DWSIM will then run the optimizer in order to find the optimum values for the binaries using the data you provided. DWSIM will tell you when it is done, and after that you can save your regression case for later use.
 
-IMPORTANT: the calculated interaction parameters are not copied to the BIP databases - their values are only "shown" in the results textbox. You’ll have to input them manually on your simulation.
+<a id="fig:regression-use"></a>
+![<span id="fig:regression-use" data-label="fig:regression-use"></span>What Finish does with the parameters.](images/screens_regression/step8.png)
 
+*Figure 8: <span id="fig:regression-use" data-label="fig:regression-use"></span>What Finish does with the parameters.*
 
 
 
-![](images/screens64/Regression009.png)
+Tick what **Finish** does with the parameters:
 
+- **Write the parameters into a property package of the flowsheet:** this shows when a simulation is open and has a package of the model. The wizard writes the parameters of the pair only, and the other pairs keep their values. Solve the flowsheet again to use them.
 
+- **Save the regression case:** saves the compounds, the data, the model, the options and the log in a .dwrsd file.
 
-DWSIM Data Regression files have the ".dwrsd" file extension.
+- **Add the parameters to an interaction parameter database (XML):** a property package can load the parameters of this file in its editor. When the file already has parameters of the same pair and model, the new ones take their place.
 
+- **Export the table of points (CSV):** saves the measured and the calculated values of each point.
 
+When the editor of a property package opened the wizard for a pair, the wizard starts on the compounds of that pair and that model, and Finish sends the parameters back to the editor.
 
+#### Searching for Binary Phase Equilibrium Data {#sub:regression-thermoml}
 
-![](images/screens64/Regression010.png)
+The **Search the Local Database** button of the Experimental Data step searches binary phase equilibrium data sets in an offline copy of the NIST ThermoML archive. The first search asks to download the database (about 94 MB, 800 MB once installed), which goes to `%LOCALAPPDATA%/DWSIM/PhaseEquilibrium`; the searches are offline after that.
 
-
-
-#### Searching for Binary Phase Equilibrium Data
-
-The Data Regression utility includes a built-in search for binary phase-equilibrium experimental datasets, backed by an offline cache of NIST ThermoML mixture data. Open it from the Data Regression window via **Search Online \> Search ThermoML Archive**.
-
-You can query by one or two compound identifiers (name, CAS number or InChIKey), and optionally filter by data type (VLE / LLE / SLE), measurement method (static cell, ebuliometer, headspace GC, DSC, etc.) and temperature or pressure range. Results are ranked by number of experimental points so that the most informative datasets appear first.
-
-Each result shows the component pair, phase-equilibrium type, number of points, T/P ranges, measurement method, and the full Crossref-enriched bibliographic citation (authors, journal, year, DOI). Double-clicking a result loads the full set of experimental points straight into the regression grid: temperature, pressure, liquid-phase mole fractions (x) and, for VLE datasets, vapor-phase mole fractions (y). The grid is then ready for parameter fitting with any of the supported thermodynamic models (PC-SAFT, Peng-Robinson, PRSV2, SRK, UNIQUAC, NRTL, Lee-Kesler-Plöcker).
-
-As with the pure-compound importer, the underlying LiteDB archive is cached locally under` %LOCALAPPDATA%/DWSIM/PhaseEquilibrium` and downloaded on first use. Searches are fully offline after that.
+The search finds the data sets of the pair, filtered by the kind of equilibrium of the wizard, and lists them by number of points, with the kind of equilibrium, the ranges of T and P, the measurement method and the citation (authors, journal, year and DOI). When you pick a data set, its points go into the table: temperature, pressure and liquid mole fractions, and the vapor mole fractions of VLE data.
 

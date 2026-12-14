@@ -10,7 +10,7 @@ The flakes enter at the miscella end and the solvent at the other end, and they 
 
 - **Residence time, bulk density of the bed and bed depth**, for the bed volume and the diameter of a rotary extractor.
 
-#### Results {#results-21-.unnumbered}
+#### Results {#results-22-.unnumbered}
 
 The block reports the oil in the full miscella, the oil recovery, the oil and the solvent in the lex, the residual oil in the meal, the solvent to flakes ratio, the ideal stages, the stripping factor, the outlet temperature, the bed volume and the diameter. The notes list the oil in the miscella of each stage. The block warns when the solvent to flakes ratio is outside 0.6 to 1.5, because industrial extractors run at 0.8 to 1.0.
 

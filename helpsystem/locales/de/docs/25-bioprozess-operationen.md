@@ -36,7 +36,7 @@ Der Block Vorbehandlung wandelt eine lignocellulosehaltige Aufschlämmung (Cellu
 
 - **Umsatzanteile** (0–1): Cellulose → Glucose, Glucose → HMF, Hemicellulose → Xylose, Xylose → Furfural, Ligninlösung (*Lignin Solubilization*), Essigsäureausbeute bezogen auf Hemicellulose.
 
-###### Ergebnisse {#ergebnisse-8-.unnumbered}
+###### Ergebnisse {#ergebnisse-9-.unnumbered}
 
 - Massenströme (kg/s) der verbrauchten Cellulose und Hemicellulose, des gelösten Lignins sowie der erzeugten Glucose, Xylose, HMF, Furfural und Essigsäure.
 
@@ -207,7 +207,7 @@ Der Editor ist in vier Registerkarten gegliedert (Verbindungen, Parameter, Ergeb
 
 - **Benutzer-Kinetikskript**: Fließbildskript, das ausgewertet wird, wenn das Kinetische Modell auf UserScript gesetzt ist.
 
-###### Ergebnisse {#ergebnisse-9-.unnumbered}
+###### Ergebnisse {#ergebnisse-10-.unnumbered}
 
 Die Registerkarte „Ergebnisse“ meldet nach der Berechnung:
 
@@ -316,7 +316,7 @@ Lassen Sie den Organischen Schwefel des Substrats auf $-1$ stehen, um ihn aus de
 
 Bereits im Zulauf gelöstes Sulfid gelangt in denselben Vorrat, statt unverändert durchzulaufen. In BlackBox, ADM1-Lite und ADM1-Full ist diese Bilanz stöchiometrisch: Die Elektronenbilanz stimmt, aber jedes zugeführte Sulfat wird als reduziert angenommen, und es stehen keine Populationsdynamiken dahinter. Die kinetische Konkurrenz zwischen sulfatreduzierenden Bakterien und Methanogenen um Wasserstoff und Acetat ist Gegenstand des vierten Modells, ADM1-S, das am Ende dieses Abschnitts beschrieben wird.
 
-###### Ergebnisse {#ergebnisse-10-.unnumbered}
+###### Ergebnisse {#ergebnisse-11-.unnumbered}
 
 - CSB des Zulaufs (*Feed COD*), abgebauter COD, verbrauchtes Substrat, Biogas-Molenstrom, Massenströme von CH $_{4}$ und CO $_{2}$ , CH $_{4}$ -Stoffmengenanteil, spezifische CH $_{4}$ -Ausbeute (Nm³/kg COD), Schlammproduktion, Stoffwechselwärme, Netto-Wärmeleistung, Austrittstemperatur.
 
@@ -456,7 +456,7 @@ Wenn die Population eines Sulfatreduzierers genau bei null beginnt, bleibt sie d
 
 Die Zentrifuge ist ein Fest-Flüssig-Trenner, der typischerweise als erster nachgeschalteter Schritt nach einem Bioreaktor (Zellernte) oder zur Schlammentwässerung nach einem anaeroben Faulbehälter eingesetzt wird. Es stehen drei Technologievorgaben zur Verfügung: Tellerseparator (kontinuierliche Klärung), Dekanter (Entwässerung bei hohem Feststoffgehalt) und Rohrzentrifuge (hohe G-Zahl, kleiner Maßstab).
 
-###### Modell {#modell-.unnumbered}
+###### Modell {#modell-1-.unnumbered}
 
 Jede Komponente wird über einen Anteil **RecoveryToHeavy** je Komponente $r_{i}\in[0,1]$ auf einen Schwer- (Konzentrat) und einen Leichtaustritt (geklärt) aufgeteilt: $\dot{m}_{i,heavy}=r_{i}\,\dot{m}_{i,feed}$ . Die Standardwerte der Ausbeute werden aus der Molmasse abgeleitet: MW \> 10 kDa → 0.95 (Makromoleküle und Zellen gehen in die Schwerphase); 1–10 kDa → 0.60 (Kolloide); kleiner → benutzerdefinierter Standardwert (standardmäßig 0.05, d. h. gelöste Stoffe bleiben in der Leichtphase). Sie können jede Ausbeute für jede Komponente ausdrücklich überschreiben. Der Sigma-Faktor (Σ, äquivalente Absetzfläche) und die Trommeldrehzahl werden ausgewiesen, gehen aber nicht in die Aufteilung selbst ein; sie dienen als Eingaben für die Auslegung und das Scale-up.
 
@@ -472,7 +472,7 @@ Jede Komponente wird über einen Anteil **RecoveryToHeavy** je Komponente $r_{i}
 
 - Technology, Bowl Speed (rpm), Sigma Factor Σ (m²), Default Recovery to Heavy, Tabelle „Recovery“ je Komponente.
 
-###### Ergebnisse {#ergebnisse-11-.unnumbered}
+###### Ergebnisse {#ergebnisse-12-.unnumbered}
 
 - Massenströme von Zulauf, Schwer- und Leichtphase; Solids Recovery (Anteil der Komponenten mit MW \> 10 kDa, die in der Schwerphase abgeschieden werden).
 
@@ -522,7 +522,7 @@ R_{u}=1-\exp\!\bigl(-k_{u}\,P_{a}^{\beta}\,t\bigr)
 
 Dabei ist $P_{a}$ die akustische Leistungsdichte (W/mL), t die gesamte Beschallungsdauer (s), und k $_{u}$ , β sind empirische Anpassungsparameter (die Standardwerte 0.008 und 1.2 zielen auf die Sonde-Beschallung mäßig widerstandsfähiger mikrobieller Zellen im Labormaßstab). Alle übrigen Abläufe (Aufteilung der Ströme, molmassenbasierte Standardfreisetzung, Überschreibungen je Komponente und Leitung der Biomasse) sind mit den mechanischen Modi identisch, sodass dieselben Austritte „Lysat“ und „Trümmer“ und dieselbe Freisetzungstabelle gelten.
 
-###### Ergebnisse {#ergebnisse-12-.unnumbered}
+###### Ergebnisse {#ergebnisse-13-.unnumbered}
 
 - Massenströme von Zulauf, Lysat und Trümmern; intrinsische Freisetzung R (%): bei den mechanischen Modi als *Hetherington R* und bei der Beschallung als *Ultrasound R* bezeichnet; gesamte Freisetzung der Makromoleküle (%).
 
@@ -554,7 +554,7 @@ Die vorgeschlagenen σ-Werte richten sich nach der Molmasse: MW \< 200 Da → σ
 
 - Betriebsmodus (*Operating Mode*), VCF, Diavolumes, Default σ, Permeate Flux (kg/m²/s), Transmembrandruck (*Transmembrane Pressure*); Tabelle der σ-Werte je Komponente.
 
-###### Ergebnisse {#ergebnisse-13-.unnumbered}
+###### Ergebnisse {#ergebnisse-14-.unnumbered}
 
 - Massenströme von Zulauf, Puffer, Retentat und Permeat; Effective VCF; Required Membrane Area (aus dem Fluss berechnet).
 
@@ -574,7 +574,7 @@ Die Einheit „Chromatographie“ bildet eine Festbettsäule mit Bindung nach La
 
 - **Chemievorgaben**: IonExchange, Affinity, HIC (hydrophobe Interaktion), SizeExclusion, MixedMode.
 
-###### Modell {#modell-1-.unnumbered}
+###### Modell {#modell-2-.unnumbered}
 
 Jeder Komponente wird ein Anteil **RecoveryToProduct** zugewiesen. Die molmassenbasierten Standardwerte kehren sich mit dem Betriebsmodus um: Bei Bind-Elute binden Makromoleküle und eluieren in das Produkt; bei Flow-Through binden Makromoleküle und bleiben auf der Säule, während das Produkt hindurchfließt. Eine **dynamische Bindungskapazität** (g/L Harz) ergibt zusammen mit dem Säulenvolumen die insgesamt bindbare Masse je Zyklus. Das Beladungsverhältnis = Masse der Makromoleküle im Zulauf ÷ (DBC × CV) wird ausgewiesen, und die Einheit setzt **Saturated = YES**, wenn es 1.0 übersteigt. Damit wird der Benutzer darauf hingewiesen, dass die Säulenkapazität überschritten wurde und die Ausbeuteberechnungen zu optimistisch sind.
 
@@ -590,7 +590,7 @@ Jeder Komponente wird ein Anteil **RecoveryToProduct** zugewiesen. Die molmassen
 
 - Betriebsmodus (*Operating Mode*), Chemistry, Column Volume, Dynamic Binding Capacity, Default Recovery to Product, Tabelle „Recovery“ je Komponente.
 
-###### Ergebnisse {#ergebnisse-14-.unnumbered}
+###### Ergebnisse {#ergebnisse-15-.unnumbered}
 
 - Massenströme von Zulauf, Produkt und Abfall; Target Recovery (%), Load Ratio, Kennzeichen Saturated.
 
@@ -662,7 +662,7 @@ Wenn der gelöste Stoff eine Liste fester Formen (Polymorphe) besitzt, die in de
 
 - Mode, Solubility Source (Correlation oder Stoffdatenpaket), Crystal Form, Gelöste Komponente (*Solute Compound*), Lösungsmittelkomponente, Betriebstemperatur, Apelblat-Konstanten A/B/C, Evaporation Fraction, Antisolvent Solubility Reduction, Mean Crystal Size.
 
-###### Ergebnisse {#ergebnisse-15-.unnumbered}
+###### Ergebnisse {#ergebnisse-16-.unnumbered}
 
 - C $_{sat}$ bei der Betriebstemperatur, gelöster Stoff im Zulauf, kristallisierte Masse, Masse der Mutterlauge, Kristallisationsausbeute (%), Übersättigungsverhältnis des Zulaufs, Kristalle in der Suspension (Gew.-%), Wärmeleistung und, wenn das Stoffdatenpaket die Löslichkeitsquelle ist, der Stoffmengenanteil und der Aktivitätskoeffizient des gelösten Stoffs bei Sättigung sowie die Sättigungstemperatur der Lösung.
 
@@ -672,7 +672,7 @@ Wenn der gelöste Stoff eine Liste fester Formen (Polymorphe) besitzt, die in de
 
 Die Biogasaufbereitung (*Biogas Upgrader*) verarbeitet einen Rohbiogasstrom (typischerweise 50–65 % CH $_{4}$ , 35–50 % CO $_{2}$ , Spuren von H $_{2}$ S und Wasser) zu erneuerbarem Erdgas (RNG) in Einspeisequalität. Es stehen vier Aufbereitungstechnologien zur Auswahl, die jeweils typische Abscheidegrade und CH $_{4}$ -Schlupfverluste vorbelegen: WaterScrubbing, Aminabsorption, Druckwechseladsorption (PSA) und MembraneSeparation.
 
-###### Modell {#modell-2-.unnumbered}
+###### Modell {#modell-3-.unnumbered}
 
 Ein zweistufiges algebraisches Modell teilt jede Komponente auf einen Austritt „Aufbereitetes Gas (RNG)“ und einen Austritt „Abgas“ auf:
 
@@ -696,7 +696,7 @@ Ein zweistufiges algebraisches Modell teilt jede Komponente auf einen Austritt �
 
 - Technology, H $_{2}$ S Removal, CO $_{2}$ Removal, CH $_{4}$ Loss, H $_{2}$ O Removal, Target CH $_{4}$ Purity (nur zur Ausgabe), Komponentenrollen für CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 
-###### Ergebnisse {#ergebnisse-16-.unnumbered}
+###### Ergebnisse {#ergebnisse-17-.unnumbered}
 
 - Massenströme von Zulauf, aufbereitetem Gas und Abgas; Massenanteil von CH $_{4}$ im aufbereiteten Gas; CH $_{4}$ -Ausbeute (%).
 

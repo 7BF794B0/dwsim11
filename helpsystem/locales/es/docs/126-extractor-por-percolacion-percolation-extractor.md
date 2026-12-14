@@ -10,7 +10,7 @@ Las hojuelas entran por el extremo de la miscela y el solvente por el otro extre
 
 - **Tiempo de residencia, densidad aparente del lecho y profundidad del lecho**, para el volumen del lecho y el diámetro de un extractor rotativo.
 
-#### Resultados {#resultados-21-.unnumbered}
+#### Resultados {#resultados-22-.unnumbered}
 
 El bloque informa el aceite en la miscela completa, la recuperación de aceite, el aceite y el solvente en el lex, el aceite residual en la harina, la relación solvente/hojuelas, las etapas ideales, el factor de agotamiento, la temperatura de salida, el volumen del lecho y el diámetro. Las notas indican el aceite en la miscela de cada etapa. El bloque advierte cuando la relación solvente/hojuelas está fuera del intervalo de 0.6 a 1.5, porque los extractores industriales operan entre 0.8 y 1.0.
 

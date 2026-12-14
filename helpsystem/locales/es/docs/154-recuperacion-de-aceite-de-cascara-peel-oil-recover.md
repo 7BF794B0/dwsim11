@@ -12,7 +12,7 @@ El bloque produce el aceite de cáscara prensado en frío y el d-limoneno a part
 
 - **Despojador de d-limoneno:** la purga se calienta a presión hasta 132 °C y se expande súbitamente a 1 atm. El aceite pasa al vapor con la recuperación del campo (99 % por defecto, la recuperación con 12 lb de vapor por lb de d-limoneno de US 4,113,573 \[17\]), y el d-limoneno flota sobre el condensado.
 
-#### Resultados {#resultados-28-.unnumbered}
+#### Resultados {#resultados-29-.unnumbered}
 
 El bloque informa el aceite de la emulsión, el aceite prensado en frío y su recuperación, la alimentación de la pulidora, el agua amarilla y su aceite, el agua de reposición, el lodo, el d-limoneno, la recuperación total, el vapor flash y su relación con el d-limoneno, y las cargas del despojador, de su condensador y del enfriador.
 

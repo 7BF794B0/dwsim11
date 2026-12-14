@@ -25,7 +25,7 @@ with the dose in KNU(S) per g of dry solids. The constants come from the jet coo
 
 - **Liquefaction temperature** (85 °C), **jet cooker temperature** (105 °C), **jet hold time** (5 min) and **steam pressure**.
 
-#### Results {#results-23-.unnumbered}
+#### Results {#results-24-.unnumbered}
 
 The block reports the DE of the feed, of the hydrolysate and of all the dissolved carbohydrate, the DP1 to DP4+ profile, the mean chain length, the starch fed and liquefied, the water taken up, the DE of the curve and the time the curve needs for the DE asked for, the total solids in and out, the heat of hydrolysis, the heat duty, the jet steam, the enzyme flow, and the volumes of the tank and the hold tube.
 

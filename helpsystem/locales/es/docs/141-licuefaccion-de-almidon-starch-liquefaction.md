@@ -25,7 +25,7 @@ con la dosis en KNU(S) por g de sólidos secos. Las constantes provienen de los 
 
 - **Temperatura de licuefacción** (85 °C), **temperatura del cocedor a chorro** (105 °C), **tiempo de retención del chorro** (5 min) y **presión del vapor**.
 
-#### Resultados {#resultados-23-.unnumbered}
+#### Resultados {#resultados-24-.unnumbered}
 
 El bloque informa el DE de la alimentación, del hidrolizado y de todos los carbohidratos disueltos, el perfil de DP1 a DP4+, la longitud media de cadena, el almidón alimentado y licuado, el agua consumida, el DE de la curva y el tiempo que la curva necesita para el DE pedido, los sólidos totales de entrada y de salida, el calor de hidrólisis, la carga térmica, el vapor del chorro, el flujo de enzima, y los volúmenes del tanque y del tubo de retención.
 

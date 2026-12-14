@@ -12,7 +12,7 @@ Lex masuk dari atas dan uap sparge dari bawah, dan uap tidak langsung dari jaket
 
 - **Penentuan ukuran** (*Sizing*): waktu tinggal, densitas curah bungkil, jumlah tray, kedalaman rata-rata bungkil, dan daya penggerak.
 
-#### Hasil {#hasil-22-.unnumbered}
+#### Hasil {#hasil-23-.unnumbered}
 
 Blok melaporkan kelembapan bungkil dan pelarut residu, temperatur kubah, air dalam uap, uap yang mengembun pada bungkil, panas dan uap tidak langsung, uap sparge per kg pelarut, total uap per t lex, kalor uap sparge di atas air cair pada 25 °C, diameter tray, tinggi shell, dan daya penggerak. Untuk kasus dasar Coletto dkk. \[16\], bungkil keluar dengan kelembapan 17.94 %, dibandingkan sekitar 18 % dalam makalah. Blok berhenti pada dek pemanggangan, sehingga dek pengeringan DT modern diserahkan kepada pengering-pendingin.
 

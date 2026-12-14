@@ -25,7 +25,7 @@ dengan dosis dalam KNU(S) per g padatan kering. Konstanta berasal dari titik jet
 
 - **Temperatur likuifaksi** (85 °C), **temperatur jet cooker** (105 °C), **waktu tahan jet** (5 menit), dan **tekanan uap**.
 
-#### Hasil {#hasil-23-.unnumbered}
+#### Hasil {#hasil-24-.unnumbered}
 
 Blok melaporkan DE umpan, hidrolisat, dan seluruh karbohidrat terlarut, profil DP1 sampai DP4+, panjang rantai rata-rata, pati yang diumpankan dan dilikuifikasi, air yang terserap, DE dari kurva dan waktu yang diperlukan kurva untuk DE yang diminta, padatan total masuk dan keluar, kalor hidrolisis, beban panas, uap jet, laju alir enzim, serta volume tangki dan tabung penahan.
 

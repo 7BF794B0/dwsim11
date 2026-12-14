@@ -10,7 +10,7 @@ Os flocos entram pela extremidade da miscela e o solvente pela outra extremidade
 
 - **Tempo de residência, massa específica aparente do leito e altura do leito**, para o volume do leito e o diâmetro de um extrator rotativo.
 
-#### Resultados {#resultados-21-.unnumbered}
+#### Resultados {#resultados-22-.unnumbered}
 
 O bloco informa o óleo na miscela concentrada, a recuperação de óleo, o óleo e o solvente no farelo úmido (lex), o óleo residual no farelo, a razão solvente/flocos, os estágios ideais, o fator de esgotamento, a temperatura de saída, o volume do leito e o diâmetro. As notas listam o óleo na miscela de cada estágio. O bloco avisa quando a razão solvente/flocos está fora de 0.6 a 1.5, porque os extratores industriais operam com 0.8 a 1.0.
 

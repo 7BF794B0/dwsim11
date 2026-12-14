@@ -1727,7 +1727,7 @@ Selon le mode sélectionné, les inconnues sont résolues comme suit:
 
 5.  Évaluer un échangeur à calandre et tubes: informations sur la géométrie de l’échangeur.
 
-###### ***Résultats*** {#résultats-1-.unnumbered}
+###### ***Résultats*** {#résultats-2-.unnumbered}
 
 Les grandeurs de sortie calculées par l’échangeur de chaleur dépendent du mode sélectionné:
 
@@ -2260,7 +2260,7 @@ Le séparateur de constituants (*Component Separator*) est une opération unitai
 
 - Courant spécifié: définit le courant auquel les spécifications de séparation seront appliquées. ”0” correspond au courant de sortie 1 (tête) et ”1” correspond au courant de sortie 2 (fond).
 
-###### ***Résultats*** {#résultats-2-.unnumbered}
+###### ***Résultats*** {#résultats-3-.unnumbered}
 
 - Déséquilibre énergétique: différence entre l’enthalpie des courants de sortie et celle des courants d’entrée. Dans certains cas, il peut être interprété comme l’énergie nécessaire pour effectuer la séparation.
 
@@ -2278,7 +2278,7 @@ Ce modèle met en œuvre la norme ISO 5167 pour les débitmètres à plaque à o
 
 - Facteur de correction: multiplicateur du débit massique utilisé dans le calcul de la perte de charge à travers l’orifice. La valeur par défaut est 1.
 
-###### ***Résultats*** {#résultats-3-.unnumbered}
+###### ***Résultats*** {#résultats-4-.unnumbered}
 
 - Perte de charge de l’orifice: perte de charge à travers l’orifice. C’est la valeur lue aux prises.
 

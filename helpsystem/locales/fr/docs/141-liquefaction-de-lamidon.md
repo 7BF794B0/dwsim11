@@ -25,7 +25,7 @@ avec la dose en KNU(S) par g de matières sèches. Les constantes proviennent de
 
 - **Température de liquéfaction** (85 °C), **température du cuiseur à jet** (105 °C), **temps de maintien du jet** (5 min) et **pression de vapeur**.
 
-#### Résultats {#résultats-23-.unnumbered}
+#### Résultats {#résultats-24-.unnumbered}
 
 Le bloc rapporte le DE de l’alimentation, de l’hydrolysat et de tous les glucides dissous, le profil DP1 à DP4+, la longueur moyenne des chaînes, l’amidon alimenté et liquéfié, l’eau absorbée, le DE de la courbe et le temps dont la courbe a besoin pour le DE demandé, les solides totaux à l’entrée et à la sortie, la chaleur d’hydrolyse, la puissance thermique, la vapeur du jet, le débit d’enzyme, et les volumes de la cuve et du tube de maintien.
 

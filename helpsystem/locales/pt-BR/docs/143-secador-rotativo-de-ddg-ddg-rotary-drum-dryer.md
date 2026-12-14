@@ -20,7 +20,7 @@ O bloco é um tambor rotativo de fogo direto e fluxo paralelo que seca a torta �
 
 - **Perda de calor** (*Heat loss*), **densidade aparente do produto** e **fração de enchimento do tambor**.
 
-#### Resultados {#resultados-25-.unnumbered}
+#### Resultados {#resultados-26-.unnumbered}
 
 O bloco informa a vazão e a umidade do produto, a umidade da alimentação misturada, a vazão e as temperaturas do gás, a água e os voláteis evaporados, o ponto de orvalho da água e a umidade relativa da exaustão, o calor do gás acima de 25 °C (a carga do queimador no poder calorífico inferior), o calor por kg de água, a perda de calor, a taxa e o tempo de secagem e o volume do tambor. Ele avisa quando o gás entra acima de 593 °C, o limite de incêndio de Kingsly et al. \[15\], quando a alimentação está mais úmida que os 65 a 68 % em que a mistura gruda nas aletas, e quando a exaustão está a menos de 10 K do seu ponto de orvalho.
 

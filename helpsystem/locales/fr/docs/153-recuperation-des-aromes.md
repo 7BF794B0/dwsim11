@@ -12,7 +12,7 @@ Le bloc prend le condensat du premier effet de l’évaporateur et produit l’e
 
 - **Refroidisseur et décanteur :** le distillat est refroidi à 4 °C \[14\], et un décanteur sépare l’essence de phase aqueuse de l’huile d’essence par l’équilibre liquide-liquide du paquet. La phase huile prend une partie de l’éthanol, de sorte que le bloc corrige la colonne jusqu’à ce que l’essence de phase aqueuse respecte la spécification.
 
-#### Résultats {#résultats-27-.unnumbered}
+#### Résultats {#résultats-28-.unnumbered}
 
 Le bloc rapporte les puissances du rebouilleur, du condenseur et du refroidisseur, le débit de vapeur et le taux de reflux, les températures de tête et de fond, les débits et le facteur de concentration, l’éthanol de l’essence et de l’eau strippée, la récupération de chaque composé d’arôme, les rapports acétaldéhyde/éthanol et butyrate d’éthyle/éthanol de l’essence, le d-limonène de l’huile d’essence, et la taille de la colonne.
 

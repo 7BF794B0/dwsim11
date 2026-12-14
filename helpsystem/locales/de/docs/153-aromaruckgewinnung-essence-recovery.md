@@ -12,7 +12,7 @@ Der Block nimmt das Kondensat der ersten Stufe des Verdampfers auf und erzeugt d
 
 - **Kühler und Dekanter:** Das Destillat wird auf 4 °C gekühlt \[14\], und ein Dekanter trennt die wässrige Aromaphase vom Aromaöl nach dem Flüssig-Flüssig-Gleichgewicht des Pakets. Die Ölphase nimmt einen Teil des Ethanols auf, sodass der Block die Kolonne korrigiert, bis die wässrige Aromaphase die Spezifikation erfüllt.
 
-#### Ergebnisse {#ergebnisse-27-.unnumbered}
+#### Ergebnisse {#ergebnisse-28-.unnumbered}
 
 Der Block gibt die Leistungen des Verdampfers, des Kondensators und des Kühlers, den Dampfstrom und das Rücklaufverhältnis, die Kopf- und Sumpftemperaturen, die Ströme und die Aufkonzentrierung, das Ethanol der Aromaphase und des gestrippten Wassers, die Rückgewinnung jeder Aromakomponente, die Verhältnisse Acetaldehyd/Ethanol und Ethylbutyrat/Ethanol der Aromaphase, das d-Limonen des Aromaöls und die Größe der Kolonne aus.
 

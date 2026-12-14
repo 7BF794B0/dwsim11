@@ -20,7 +20,7 @@ Le bloc est un tambour rotatif à chauffage direct et à co-courant qui sèche l
 
 - **Perte de chaleur**, **masse volumique apparente du produit** et **taux de remplissage du tambour**.
 
-#### Résultats {#résultats-25-.unnumbered}
+#### Résultats {#résultats-26-.unnumbered}
 
 Le bloc rapporte le débit et l’humidité du produit, l’humidité de l’alimentation mélangée, le débit et les températures du gaz, l’eau et les composés volatils évaporés, le point de rosée de l’eau et l’humidité relative de l’échappement, la chaleur du gaz au-dessus de 25 °C (la puissance du brûleur sur le pouvoir calorifique inférieur), la chaleur par kg d’ eau, la perte de chaleur, la vitesse et la durée de séchage, et le volume du tambour. Il avertit lorsque le gaz entre au-dessus de 593 °C, la limite d’inflammation de Kingsly et al. \[15\], lorsque l’alimentation est plus humide que les 65 à 68 % auxquels le mélange colle aux releveurs, et lorsque l’échappement est à moins de 10 K de son point de rosée.
 

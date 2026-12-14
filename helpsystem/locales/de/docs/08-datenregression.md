@@ -1,173 +1,182 @@
 # Datenregression
 
-![](images/screens64/Regression01.png)
+Der Assistent Datenregression (*Data Regression*) passt die binären Wechselwirkungsparameter eines Stoffdatenpakets an gemessene Phasengleichgewichtsdaten eines Komponentenpaars an. Öffnen Sie ihn in der klassischen Oberfläche mit **Datei \> Neue Datenregressionsstudie** (*File \> New Data Regression Study*) oder mit der Karte **Datenregression** des Startbildschirms und in der plattformübergreifenden Oberfläche mit **Extras \> Datenregression** (*Tools \> Data Regression*). Er öffnet sich auch, wenn Sie eine Regressionsfalldatei (.dwrsd) öffnen, und von den Wechselwirkungsparametern eines NRTL- oder UNIQUAC-Stoffdatenpakets aus: in der plattformübergreifenden Oberfläche mit der Schaltfläche **Regressieren** (*Regress*) neben einem Paar und in der klassischen Oberfläche mit **Regress this binary** im Kontextmenü eines Paars.
 
+Der Assistent passt die Parameter der folgenden Modelle an:
 
+- NRTL (A12 und A21 in cal/mol und der Nicht-Zufälligkeitsparameter alpha12), UNIQUAC und Wilson (A12 und A21 in cal/mol);
 
-Das Werkzeug Datenregression (*Data Regression*) unterstützt die Regression experimenteller Binärdaten zur Bestimmung von Wechselwirkungsparametern für die folgenden Modelle:
+- Peng-Robinson, Soave-Redlich-Kwong und Lee-Kesler-Plöcker (kij);
 
-- PC-SAFT
+- Peng-Robinson-Stryjek-Vera 2 in der Margules-Form (PRSV2-M) und in der van-Laar-Form (PRSV2-VL) (kij und kji).
 
-- Peng-Robinson
+Er verarbeitet die folgenden Arten von Daten:
 
-- Peng-Robinson-Stryjek-Vera 2
+- Dampf-Flüssig-Gleichgewicht bei konstantem Druck (T-x-y), bei konstanter Temperatur (P-x-y) oder mit T und P, die an jedem Punkt gemessen wurden (T-P-x-y);
 
-- Soave-Redlich-Kwong
+- Flüssig-Flüssig-Gleichgewicht bei konstantem Druck (T-x-x), bei konstanter Temperatur (P-x-x) oder mit T und P, die an jedem Punkt gemessen wurden (T-P-x-x);
 
-- UNIQUAC
+- Fest-Flüssig-Gleichgewicht von Gemischen mit einem Eutektikum und von Mischkristallen (Liquidus- und Solidustemperaturen).
 
-- NRTL
+Der Assistent hat acht Schritte, die auf seiner linken Seite aufgeführt sind. Sobald Sie einen Schritt gesehen haben, können Sie mit einem Klick auf seinen Namen zu ihm zurückkehren. Außerhalb des Assistenten ändert sich nichts, bis Sie im letzten Schritt auf **Fertig stellen** (*Finish*) klicken, sodass Sie die Regression ausführen, die Ergebnisse ansehen, zu den Daten oder zum Modell zurückkehren und sie so oft wie nötig erneut ausführen können.
 
-- Lee-Kesler-Plöcker
+#### Ausgangspunkt
 
-Der Standardbereich des Lee-Kesler-Plöcker-Parameters ist 0.5 bis 4, was Wasserstoff und leichte Gase mit schweren Kohlenwasserstoffen abdeckt. Beginnen Sie mit dem Wert, den der Parametereditor anzeigt.
 
-Die folgenden Datensätze werden unterstützt:
 
-- VLE Temperatur und Stoffmengenanteile (Txy)
+<a id="fig:regression-start"></a>
+![<span id="fig:regression-start" data-label="fig:regression-start"></span>Der Ausgangspunkt des Assistenten Datenregression (<em>Data Regression</em>).](images/screens_regression/step1.png)
 
-- VLE Druck und Stoffmengenanteile (Pxy)
+*Abbildung 1: <span id="fig:regression-start" data-label="fig:regression-start"></span>Der Ausgangspunkt des Assistenten Datenregression (<em>Data Regression</em>).*
 
-- VLE Temperatur, Druck und Stoffmengenanteile (TPxy)
 
-- LLE Temperatur und Stoffmengenanteile (Txx)
 
-- LLE Druck und Stoffmengenanteile (Pxx)
+Wählen Sie **Neue Regression** (*New Regression*), um mit einer leeren Tabelle zu beginnen, **Gespeicherten Fall öffnen** (*Open a Saved Case*), um eine Regression fortzusetzen, die Sie zuvor gespeichert haben, oder **Beispiel öffnen** (*Open an Example*), um eines der Beispiele zu laden, die mit DWSIM geliefert werden. Die Beispiele umfassen VLE-, LLE- und SLE-Daten mit Aktivitätsmodellen und Zustandsgleichungen.
 
-- LLE Temperatur, Druck und Stoffmengenanteile (TPxx)
+Der Assistent speichert Fälle als Textdateien im JSON-Format mit der Erweiterung .dwrsd. Er öffnet auch die binären .dwrsd-Dateien von DWSIM 2 bis 10 und die .dwrsd2-Dateien früherer Versionen von DWSIM 11.
 
-Das Werkzeug Datenregression (*Data Regression*) bietet außerdem einige nützliche Zusatzfunktionen wie:
+#### Komponenten
 
-- Berechnung von Startwerten für die Binärparameter anhand von UNIFAC/MODFAC-Strukturinformationen
 
-- Berechnung fehlender experimenteller Daten mit bekannten Modellen und Binärparametern, um Parameter für andere Modelle zu bestimmen
 
-- Auswahl des Optimierungsverfahrens
+<a id="fig:regression-compounds"></a>
+![<span id="fig:regression-compounds" data-label="fig:regression-compounds"></span>Die Komponenten der Daten und die Art des Gleichgewichts.](images/screens_regression/step2.png)
 
-- Auswahl der Zielfunktion (kleinste Fehlerquadrate von Temperatur/Druck plus Dampfanteilen)
+*Abbildung 2: <span id="fig:regression-compounds" data-label="fig:regression-compounds"></span>Die Komponenten der Daten und die Art des Gleichgewichts.*
 
-Das Werkzeug Datenregression unterstützt außerdem das Laden und Speichern einer Regressionsstudie beziehungsweise eines Regressionsfalls zur späteren Verwendung. Derzeit gibt es keine Möglichkeit, die erzeugten Binärparameter für eine Simulation oder eine Datenbank zu exportieren, das müssen Sie von Hand erledigen.
 
-#### Datenregression - Anleitung
 
-In diesem Beispiel regressieren wir experimentelle Txy-Daten, um die UNIQUAC-Wechselwirkungsparameter für das Binärsystem 1-Propanol/Wasser zu bestimmen.
+Geben Sie einen Titel für die Regression ein und wählen Sie die erste und die zweite Komponente in den beiden Listen aus. Sie können eine Liste nach Name, CAS-Nummer oder Summenformel durchsuchen. Die Stoffmengenanteile der Daten (x1 und y1) sind die der ersten Komponente, und A12 ist der Parameter der ersten Komponente in der zweiten.
 
-###### Titel und Beschreibung
+Wählen Sie dann die Art des Gleichgewichts (VLE, LLE, SLE oder Mischkristall) und das, was die Daten konstant halten: den Druck, die Temperatur oder keines von beiden, wenn beide an jedem Punkt gemessen werden.
 
-Geben Sie einen Titel und eine Beschreibung für Ihren Regressionsfall ein.
+#### Experimentelle Daten
 
 
 
+<a id="fig:regression-data"></a>
+![<span id="fig:regression-data" data-label="fig:regression-data"></span>Die experimentellen Daten der Regression.](images/screens_regression/step3.png)
 
-![](images/screens64/Regression002.png)
+*Abbildung 3: <span id="fig:regression-data" data-label="fig:regression-data"></span>Die experimentellen Daten der Regression.*
 
 
 
-###### Auswahl der Komponenten
+Wenn die Daten den Druck oder die Temperatur konstant halten, geben Sie diesen Wert in einer beliebigen Einheit in das Feld oben ein. Die Tabelle hat eine Zeile je Punkt und eine Spalte je Messwert. Wählen Sie die Einheiten der Temperaturen und der Drücke der Tabelle in den Listen darüber aus. Wenn Sie das Häkchen eines Punkts in der Spalte **Verwenden** (*Use*) entfernen, lässt die Regression ihn aus, und der Punkt bleibt in der Tabelle.
 
-Wählen Sie in den entsprechenden Kombinationsfeldern die Komponenten 1-Propanol und Wasser aus.
+Es gibt fünf Möglichkeiten, die Tabelle zu füllen:
 
+- **Punkte eingeben:** Klicken Sie auf **Zeile hinzufügen** (*Add Row*) und geben Sie die Werte jedes Punkts ein.
 
+- **Aus einer Tabellenkalkulation einfügen:** Kopieren Sie einen Zellblock in einer Tabellenkalkulation, klicken Sie auf die erste Zelle der Tabelle und drücken Sie Strg+V. Der Block füllt die Tabelle ab dieser Zelle, und die Tabelle erhält neue Zeilen, wenn der Block über die letzte Zeile hinausgeht. **Aus der Zwischenablage einfügen** (*Paste From the Clipboard*) macht dasselbe mit der ganzen Tabelle.
 
+- **Datei importieren:** Wählen Sie in **Punkte aus einer Datei importieren** (*Import the points from a file*) eine XLSX-Arbeitsmappe (der Assistent liest ihr erstes Blatt) oder eine CSV-, TSV- oder TXT-Datei aus. Wenn die erste Zeile Überschriften wie T, P, x1, y1 enthält (x1 und x2 für LLE, x1, Liquidus T und Solidus T für SLE), ordnet der Assistent jede Spalte nach ihrer Überschrift zu, und er liest die Einheit aus einer Überschrift wie `T (K)` oder `P / kPa`. Wenn die Datei keine Überschriften hat, werden die Spalten in der Reihenfolge der Tabelle übernommen. Wenn **Ein Import ersetzt die Punkte der Tabelle** (*An import replaces the points of the table*) angehakt ist, ersetzt der Import die Punkte, die die Tabelle vorher hatte.
 
-![](images/screens64/Regression003.png)
+- **KDB durchsuchen (*Search the KDB*):** lädt VLE-Daten des Paars aus der Korean Thermophysical Properties Data Bank herunter.
 
+- **Lokale Datenbank durchsuchen (*Search the Local Database*):** durchsucht die lokale Datenbank für Phasengleichgewichte, die Abschnitt [Suche nach binären Phasengleichgewichtsdaten](#sub:regression-thermoml) beschreibt.
 
+Wenn ein VLE-Punkt eine Zusammensetzung und eine Temperatur oder einen Druck hat, berechnet **Fehlende Werte berechnen** (*Calculate the Missing Values*) die leeren Werte des Punkts (T, P, x1 oder y1) mit einem Modell und den Parametern aus dessen Datenbank: den Siedepunkt aus einer Flüssigkeitszusammensetzung oder den Taupunkt aus einer Dampfzusammensetzung.
 
-###### Modellauswahl (*Model Selection*)
+Unter der Tabelle prüft der Assistent die Daten während der Eingabe: Er weist auf Stoffmengenanteile außerhalb von 0 bis 1 hin, auf leere Werte, die die Daten benötigen, auf Punkte, die einen früheren Punkt wiederholen, und auf eine Tabelle mit weniger Punkten, als das Modell Parameter hat. Das Diagramm zeigt die Punkte.
 
-Wählen Sie UNIQUAC im Kombinationsfeld für das thermodynamische Modell aus. In der Tabelle darunter können Sie eigene Startschätzwerte für die Binärparameter eingeben, damit der Optimierer die Werte leichter findet, die die Differenz zwischen berechneten und experimentellen Werten minimieren. Sie können auch die UNIFAC-Strukturinformationen verwenden, um Startwerte mit den Modellen UNIFAC und/oder Modified UNIFAC zu schätzen.
+Bei T-x-y- und P-x-y-Daten führt der Assistent außerdem den Flächentest nach Herington durch. Er berechnet die Aktivitätskoeffizienten aus den Daten mit einem idealen Dampf und den Dampfdrücken der Komponenten und vergleicht die Flächen von $\ln(\gamma_{1}/\gamma_{2})$ oberhalb und unterhalb von null als Funktion von $x_{1}$ . D ist die Nettofläche bezogen auf die Gesamtfläche, in Prozent. Isobare Daten bestehen den Test, wenn $D-J<10$ gilt, wobei $J=150\,(T_{max}-T_{min})/T_{min}$ , und isotherme Daten bestehen ihn, wenn $D<10$ gilt. Die Daten decken x1 selten von 0 bis 1 ab, daher sollten Sie den Test als Orientierung betrachten. Wenn die Daten ihn nicht bestehen, prüfen Sie die Dampfzusammensetzungen oder passen Sie nur die Temperaturen oder die Drücke an.
 
-Wenn ***Ideales Dampfphasenmodell verwenden*** (***Use Ideal Vapor Phase Model***) aktiviert ist, berechnet DWSIM die Fugazitäten der Dampfphase mit dem idealen Modell ( $\phi=1$ ), andernfalls mit der Peng-Robinson-Zustandsgleichung.
+#### Modell
 
 
 
+<a id="fig:regression-model"></a>
+![<span id="fig:regression-model" data-label="fig:regression-model"></span>Das Modell und seine Parameter.](images/screens_regression/step4.png)
 
-![](images/screens64/Regression004.png)
+*Abbildung 4: <span id="fig:regression-model" data-label="fig:regression-model"></span>Das Modell und seine Parameter.*
 
 
 
-###### Eingabe der experimentellen Daten (*Experimental Data*)
+Der Assistent empfiehlt bis zu drei Modelle für die Komponenten und die Daten: Aktivitätsmodelle (NRTL, UNIQUAC, Wilson) für VLE polarer Komponenten bei niedrigem Druck, für LLE und für SLE, und Zustandsgleichungen für Kohlenwasserstoffe, Gase und Drücke über 10 bar. Lee-Kesler-Plöcker steht an erster Stelle, wenn ein leichtes Gas wie Wasserstoff auf eine schwerere Komponente trifft. Sie können jedes andere Modell der Liste wählen. Das Wilson-Modell kann keine zwei flüssigen Phasen beschreiben, daher bietet der Assistent es für LLE-Daten nicht an.
 
-Wählen Sie im Abschnitt „Experimentelle Daten“ Ihren Datentyp (Txy) und die Einheiten für Temperatur und Druck aus. x1, x2 und y1 sind immer Stoffmengenanteile.
+Die Parametertabelle enthält den Anfangswert und die Grenzen jedes Parameters. Setzen Sie ein Häkchen bei **Fest** (*Fixed*), um einen Parameter auf seinem Anfangswert zu halten, zum Beispiel alpha12 von NRTL auf 0.3. Ein guter Anfangswert ist wichtig, weil zwei verschiedene Parametersätze einige wenige Punkte gleich gut beschreiben können. Die Schaltflächen unter der Tabelle helfen dabei:
 
-Geben Sie Ihre experimentellen Daten in die Tabelle darunter ein. Wenn Sie den Datentyp Txy gewählt haben, muss der Druck nur in der ersten Zelle der entsprechenden Spalte angegeben werden. Dasselbe gilt für Pxy-Daten: Sie geben alle Drücke ein, und die Temperatur muss nur in der ersten Zelle angegeben werden.
+- **Mit UNIFAC abschätzen (*Estimate With UNIFAC*)** und **Mit Modified UNIFAC (Dortmund) abschätzen (*Estimate With Modified UNIFAC (Dortmund)*):** passen die Parameter des Aktivitätsmodells an die Aktivitätskoeffizienten an, die UNIFAC aus der Struktur der Komponenten vorhersagt.
 
+- **Werte der Datenbank verwenden (*Use the Databank Values*):** übernimmt die Parameter, die die Datenbank von DWSIM für das Paar hat, sofern sie welche hat.
 
+- **Parameter zurücksetzen (*Reset the Parameters*):** kehrt zu den Standardwerten und Grenzen des Modells zurück.
 
+Wenn **Idealer Dampf** (*Ideal vapor*) angehakt ist, sind die Fugazitätskoeffizienten des Dampfes 1, und die gesamte Nichtidealität liegt in der Flüssigkeit; wenn es nicht angehakt ist, berechnet Peng-Robinson den Dampf. Verwenden Sie die Parameter in der Simulation mit derselben Einstellung. Bei UNIQUAC und NRTL und Daten bei mehr als einer Temperatur passt **Temperaturabhängige Parameter anpassen** (*Fit temperature-dependent parameters*) die Parameter bei jeder Temperatur an und dann eine Parabel $A+B\,T+C\,T^{2}$ an diese Werte, mit T in K. Das Ergebnis enthält A, B und C beider Parameter.
 
-![](images/screens64/Regression005.png)
+#### Regressionsoptionen
 
 
 
-###### Zellen und Zeilen leeren
+<a id="fig:regression-options"></a>
+![<span id="fig:regression-options" data-label="fig:regression-options"></span>Die Optionen der Regression.](images/screens_regression/step5.png)
 
-DWSIM akzeptiert nur die letzte Zeile als leere Zeile. Wenn Sie Daten aus der Tabelle entfernen möchten, drücken Sie die Taste „Entf“, nachdem Sie die Zellen ausgewählt haben, die geleert werden sollen. Um eine ganze Zeile zu entfernen, wählen Sie alle Zellen der Zeile aus und drücken Sie „Umschalt+Entf“.
+*Abbildung 5: <span id="fig:regression-options" data-label="fig:regression-options"></span>Die Optionen der Regression.*
 
-###### Fehlende Daten berechnen
 
-DWSIM kann Ihren experimentellen Datensatz mit Modellen, deren Wechselwirkungsparameter bekannt sind, „vervollständigen“. Nehmen wir zum Beispiel an, Sie möchten einige Datenpaare hinzufügen, haben aber nur den Stoffmengenanteil der flüssigen Phase und den Druck. In diesem Fall können Sie mit DWSIM den fehlenden Stoffmengenanteil der Dampfphase und die fehlende Temperatur schätzen.
 
+Die Regression minimiert die Summe der quadrierten Abweichungen zwischen den Werten, die das Modell berechnet, und den gemessenen Werten. Bei VLE-Daten kann sie die Abweichungen der Siedetemperatur oder des Siededrucks und des Stoffmengenanteils im Dampf minimieren (empfohlen), nur die der Temperatur oder des Drucks oder nur die der Dampfzusammensetzung. Bei LLE-Daten minimiert sie die Abweichungen der Zusammensetzungen beider Flüssigkeiten, und bei SLE-Daten die der Liquidus- und Solidustemperaturen. Wenn **Relative Abweichungen** (*Relative deviations*) angehakt ist, wird jede Abweichung durch den Messwert geteilt, damit kleine Werte genauso viel Gewicht haben wie große.
 
+Die Standardeinstellungen passen für die meisten Daten: IPOPT als Optimierer, eine Toleranz von 1E-5 und 250 Iterationen. Wenn IPOPT sich nicht von den Anfangswerten wegbewegt, fährt der Assistent von dort aus mit Limited Memory BFGS fort und meldet dies in den Ergebnissen. Die Liste der Optimierer enthält außerdem Truncated Newton, Nelder-Mead Simplex Downhill und die stochastischen Verfahren der Bibliothek SwarmOps.
 
+#### Ausführen
 
-![](images/screens64/Regression009.png)
 
 
+<a id="fig:regression-run"></a>
+![<span id="fig:regression-run" data-label="fig:regression-run"></span>Die Ausführung der Regression mit der Zielfunktion bei jeder Auswertung.](images/screens_regression/step6.png)
 
-Um die fehlenden Daten zu schätzen, wählen Sie einfach die entsprechenden Zellen aus, klicken mit der rechten Maustaste und wählen das Modell aus, mit dem die Werte berechnet werden sollen. DWSIM füllt die ausgewählten Zellen dann mit den berechneten Daten.
+*Abbildung 6: <span id="fig:regression-run" data-label="fig:regression-run"></span>Die Ausführung der Regression mit der Zielfunktion bei jeder Auswertung.*
 
 
 
+Klicken Sie auf **Regression ausführen** (*Run the Regression*). Während sie läuft, verfolgt das Diagramm die Zielfunktion bei jeder Auswertung und den bisher besten Wert, und das Protokoll listet die Parameter jeder Auswertung auf. Sie können jederzeit auf **Abbrechen** (*Cancel*) klicken; der Assistent behält die besten Parameter, die er bis dahin gefunden hat. **Mit den Anfangswerten berechnen** (*Calculate With the Initial Values*) berechnet die Punkte einmal mit den Anfangswerten, ohne den Optimierer, damit Sie sehen können, wie weit das Modell zu Beginn von den Daten entfernt ist.
 
-![](images/screens64/Regression008.png)
+Wenn Sie nach einer Ausführung die Daten, das Modell oder die Optionen ändern, fordert der Assistent Sie auf, die Regression erneut auszuführen, bevor Sie fortfahren.
 
+#### Ergebnisse
 
 
-###### Daten regressieren
 
-Wählen Sie im Abschnitt „Regressionsparameter“ (*Regression Parameters*) das Optimierungsverfahren im Kombinationsfeld „Methode“ und die Zielfunktion (*Objective Function*) im entsprechenden Kombinationsfeld aus. Derzeit steht nur die Zielfunktion der kleinsten Fehlerquadrate zur Verfügung. Dabei haben Sie die folgenden Optionen:
+<a id="fig:regression-results"></a>
+![<span id="fig:regression-results" data-label="fig:regression-results"></span>Die Ergebnisse: die Parameter, die Abweichungen und das Phasendiagramm.](images/screens_regression/step7.png)
 
-- Least Squares (min T/P): minimiert NUR die Differenz zwischen berechneten und experimentellen Drücken/Temperaturen
+*Abbildung 7: <span id="fig:regression-results" data-label="fig:regression-results"></span>Die Ergebnisse: die Parameter, die Abweichungen und das Phasendiagramm.*
 
-- Least Squares (min y): minimiert NUR die Differenz zwischen berechneten und experimentellen Stoffmengenanteilen der Dampfphase
 
-- Least Squares (min T/P+y): minimiert die Differenz zwischen berechneten und experimentellen Drücken/Temperaturen plus Stoffmengenanteilen der Dampfphase
 
-  
+Die Zusammenfassung listet die Parameter auf und für jede Messgröße die mittlere absolute Abweichung (AAD), die mittlere absolute relative Abweichung (AARD, in Prozent, mit den Temperaturen in K) und die größte Abweichung mit ihrem Punkt. Sie warnt außerdem, wenn ein Parameter an einer seiner Grenzen geendet hat, wenn der Optimierer alle seine Iterationen verbraucht hat, wenn das Modell einige Punkte nicht berechnen konnte und wenn eine Abweichung groß ist.
 
+Das Diagramm zeigt das Phasendiagramm mit den Messpunkten und den Kurven des Modells, die Werte, die das Modell berechnet, gegenüber den gemessenen oder die relative Abweichung jedes Punkts. Bei T-x-y-, P-x-y- und SLE-Daten decken die Kurven des Phasendiagramms den gesamten Zusammensetzungsbereich ab. Die Tabelle unter dem Diagramm listet die gemessenen und die berechneten Werte jedes Punkts auf.
 
-![](images/screens64/Regression006.png)
+Um die Anpassung zu verbessern, kehren Sie mit den Schritten auf der linken Seite zu den Daten, dem Modell oder den Optionen zurück und führen Sie die Regression erneut aus. **Diese Werte als Anfangswerte verwenden** (*Use These Values as the Initial Values*) startet die nächste Ausführung mit den gefundenen Parametern.
 
+#### Ergebnisse verwenden
 
 
-Klicken Sie nun auf „Regression ausführen“ (*Run Regression*). DWSIM führt dann den Optimierer aus, um mit den von Ihnen angegebenen Daten die optimalen Werte für die Binärparameter zu finden. DWSIM teilt Ihnen mit, wann der Vorgang abgeschlossen ist, und danach können Sie Ihren Regressionsfall zur späteren Verwendung speichern.
 
-WICHTIG: Die berechneten Wechselwirkungsparameter werden nicht in die BIP-Datenbanken kopiert, ihre Werte werden nur im Ergebnistextfeld „angezeigt“. Sie müssen sie von Hand in Ihre Simulation eingeben.
+<a id="fig:regression-use"></a>
+![<span id="fig:regression-use" data-label="fig:regression-use"></span>Was Fertig stellen (<em>Finish</em>) mit den Parametern macht.](images/screens_regression/step8.png)
 
+*Abbildung 8: <span id="fig:regression-use" data-label="fig:regression-use"></span>Was Fertig stellen (<em>Finish</em>) mit den Parametern macht.*
 
 
 
-![](images/screens64/Regression009.png)
+Setzen Sie Häkchen bei dem, was **Fertig stellen** mit den Parametern machen soll:
 
+- **Parameter in ein Stoffdatenpaket des Fließbilds schreiben (*Write the parameters into a property package of the flowsheet*):** Diese Option erscheint, wenn eine Simulation geöffnet ist und ein Paket des Modells enthält. Der Assistent schreibt nur die Parameter des Paars, und die anderen Paare behalten ihre Werte. Berechnen Sie das Fließbild erneut, um sie zu verwenden.
 
+- **Regressionsfall speichern (*Save the regression case*):** speichert die Komponenten, die Daten, das Modell, die Optionen und das Protokoll in einer .dwrsd-Datei.
 
-Dateien der DWSIM-Datenregression haben die Dateiendung „.dwrsd“.
+- **Parameter zu einer Datenbank für Wechselwirkungsparameter hinzufügen (XML) (*Add the parameters to an interaction parameter database (XML)*):** Ein Stoffdatenpaket kann die Parameter dieser Datei in seinem Editor laden. Wenn die Datei bereits Parameter desselben Paars und Modells enthält, ersetzen die neuen Parameter diese.
 
+- **Tabelle der Punkte exportieren (CSV) (*Export the table of points (CSV)*):** speichert die gemessenen und die berechneten Werte jedes Punkts.
 
+Wenn der Editor eines Stoffdatenpakets den Assistenten für ein Paar geöffnet hat, beginnt der Assistent mit den Komponenten dieses Paars und mit diesem Modell, und Fertig stellen sendet die Parameter zurück an den Editor.
 
+#### Suche nach binären Phasengleichgewichtsdaten {#sub:regression-thermoml}
 
-![](images/screens64/Regression010.png)
+Die Schaltfläche **Lokale Datenbank durchsuchen** (*Search the Local Database*) des Schritts Experimentelle Daten (*Experimental Data*) durchsucht binäre Phasengleichgewichtsdatensätze in einer Offline-Kopie des NIST-ThermoML-Archivs. Bei der ersten Suche werden Sie gefragt, ob die Datenbank heruntergeladen werden soll (etwa 94 MB, 800 MB nach der Installation); sie wird in `%LOCALAPPDATA%/DWSIM/PhaseEquilibrium` abgelegt, und danach laufen die Suchen offline.
 
-
-
-#### Suche nach Daten zum binären Phasengleichgewicht
-
-Das Werkzeug Datenregression enthält eine eingebaute Suche nach experimentellen Datensätzen zum binären Phasengleichgewicht, die auf einem Offline-Cache der NIST-ThermoML-Gemischdaten beruht. Sie öffnen sie im Fenster Datenregression über **Online suchen \> ThermoML-Archiv durchsuchen**.
-
-Sie können mit einer oder zwei Komponentenkennungen (Name, CAS-Nummer oder InChIKey) suchen und optional nach Datentyp (VLE / LLE / SLE), Messmethode (statische Zelle, Ebulliometer, Headspace-GC, DSC usw.) und Temperatur- oder Druckbereich filtern. Die Ergebnisse werden nach der Anzahl der experimentellen Punkte geordnet, sodass die informativsten Datensätze zuerst erscheinen.
-
-Jedes Ergebnis zeigt das Komponentenpaar, die Art des Phasengleichgewichts, die Anzahl der Punkte, die T/P-Bereiche, die Messmethode und das vollständige, mit Crossref angereicherte bibliografische Zitat (Autoren, Zeitschrift, Jahr, DOI). Ein Doppelklick auf ein Ergebnis lädt den gesamten Satz der experimentellen Punkte direkt in das Regressionsraster: Temperatur, Druck, Stoffmengenanteile der flüssigen Phase (x) und, bei VLE-Datensätzen, Stoffmengenanteile der Dampfphase (y). Das Raster ist dann bereit für die Parameteranpassung mit jedem der unterstützten thermodynamischen Modelle (PC-SAFT, Peng-Robinson, PRSV2, SRK, UNIQUAC, NRTL, Lee-Kesler-Plöcker).
-
-Wie beim Import von Reinstoffen wird das zugrunde liegende LiteDB-Archiv lokal unter` %LOCALAPPDATA%/DWSIM/PhaseEquilibrium` zwischengespeichert und bei der ersten Verwendung heruntergeladen. Danach arbeiten die Suchen vollständig offline.
+Die Suche findet die Datensätze des Paars, gefiltert nach der Art des Gleichgewichts des Assistenten, und listet sie nach Anzahl der Punkte auf, mit der Art des Gleichgewichts, den Bereichen von T und P, der Messmethode und der Quellenangabe (Autoren, Zeitschrift, Jahr und DOI). Wenn Sie einen Datensatz auswählen, gelangen seine Punkte in die Tabelle: Temperatur, Druck und Stoffmengenanteile der Flüssigkeit sowie bei VLE-Daten die Stoffmengenanteile des Dampfes.
 

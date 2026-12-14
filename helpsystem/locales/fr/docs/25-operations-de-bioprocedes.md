@@ -36,7 +36,7 @@ Le bloc de prétraitement convertit une suspension lignocellulosique (cellulose 
 
 - **Fractions de conversion** (0–1) : cellulose → glucose, glucose → HMF, hémicellulose → xylose, xylose → furfural, solubilisation de la lignine, rendement en acide acétique sur l’hémicellulose.
 
-###### Résultats {#résultats-8-.unnumbered}
+###### Résultats {#résultats-9-.unnumbered}
 
 - Débits massiques (kg/s) de cellulose et d’hémicellulose consommées, de lignine solubilisée, et de glucose, de xylose, de HMF, de furfural et d’acide acétique produits.
 
@@ -207,7 +207,7 @@ L’éditeur est organisé en quatre onglets (Connections, Parameters, Results, 
 
 - **Script cinétique utilisateur** : script du schéma de procédé à évaluer lorsque le modèle cinétique est réglé sur UserScript.
 
-###### Résultats {#résultats-9-.unnumbered}
+###### Résultats {#résultats-10-.unnumbered}
 
 L’onglet des résultats indique, après le calcul :
 
@@ -316,7 +316,7 @@ Laissez Substrate Organic Sulfur à $-1$ pour le lire dans la formule élémenta
 
 Le sulfure déjà dissous dans l’alimentation rejoint le même réservoir au lieu de passer sans être touché. Dans BlackBox, ADM1-Lite et ADM1-Full, ce bilan est stœchiométrique : le décompte des électrons est correct, mais tout le sulfate alimenté est supposé être réduit et aucune dynamique de populations ne le sous-tend. La compétition cinétique entre les bactéries sulfato-réductrices et les méthanogènes pour l’hydrogène et l’acétate est l’objet du quatrième modèle, ADM1-S, décrit à la fin de cette section.
 
-###### Résultats {#résultats-10-.unnumbered}
+###### Résultats {#résultats-11-.unnumbered}
 
 - DCO de l’alimentation, DCO éliminée, substrat consommé, débit molaire de biogaz, débits massiques de CH $_{4}$ et de CO $_{2}$ , fraction molaire de CH $_{4}$ , rendement spécifique en CH $_{4}$ (Nm³/kg de DCO), production de boues, chaleur métabolique, puissance thermique nette, température de sortie.
 
@@ -456,7 +456,7 @@ Un réducteur de sulfate dont la population démarre exactement à zéro y reste
 
 La centrifugeuse (*Centrifuge*) est un séparateur solide/liquide généralement utilisé comme première étape en aval d’un bioréacteur (récolte des cellules), ou pour la déshydratation des boues en aval d’un digesteur anaérobie. Trois préréglages technologiques sont disponibles : à assiettes (clarification en continu), décanteur (déshydratation à forte teneur en solides) et tubulaire (forte accélération, petite échelle).
 
-###### Modèle {#modèle-.unnumbered}
+###### Modèle {#modèle-1-.unnumbered}
 
 Chaque composé est réparti entre une sortie lourde (concentré) et une sortie légère (clarifiée) au moyen d’une fraction **RecoveryToHeavy** propre à chaque composé $r_{i}\in[0,1]$ : $\dot{m}_{i,heavy}=r_{i}\,\dot{m}_{i,feed}$ . Les valeurs de récupération par défaut sont proposées à partir de la masse moléculaire : MW \> 10 kDa → 0.95 (macromolécules/cellules vers la phase lourde) ; 1–10 kDa → 0.60 (colloïdes) ; plus petit → valeur par défaut de l’utilisateur (0.05 par défaut, c’est-à-dire que les solutés restent dans la phase légère). Les utilisateurs peuvent modifier explicitement chaque récupération, composé par composé. Le facteur sigma (Σ, surface de décantation équivalente) et la vitesse du bol sont rapportés mais ne sont pas utilisés dans la répartition elle-même ; ils servent de données d’entrée pour le dimensionnement et le changement d’échelle.
 
@@ -472,7 +472,7 @@ Chaque composé est réparti entre une sortie lourde (concentré) et une sortie 
 
 - Technology, Bowl Speed (tr/min), Sigma Factor Σ (m²), Default Recovery to Heavy, tableau Recovery par composé.
 
-###### Résultats {#résultats-11-.unnumbered}
+###### Résultats {#résultats-12-.unnumbered}
 
 - Débits massiques de l’alimentation, de la phase lourde et de la phase légère ; Solids Recovery (fraction des composés de MW \> 10 kDa captés dans la phase lourde).
 
@@ -522,7 +522,7 @@ R_{u}=1-\exp\!\bigl(-k_{u}\,P_{a}^{\beta}\,t\bigr)
 
 où $P_{a}$ est la densité de puissance acoustique (W/mL), t la durée totale de sonication (s), et k $_{u}$ , β sont des paramètres d’ajustement empiriques (les valeurs par défaut de 0.008 et 1.2 visent la sonication à la sonde à l’échelle du banc de cellules microbiennes modérément résistantes). Tout le reste de la mécanique (répartition des courants, libération par défaut fondée sur la masse moléculaire, modifications par composé et acheminement de la biomasse) est identique aux modes mécaniques, de sorte que les mêmes sorties Lysate/Debris et le même tableau de libération s’appliquent.
 
-###### Résultats {#résultats-12-.unnumbered}
+###### Résultats {#résultats-13-.unnumbered}
 
 - Débits massiques de l’alimentation, du lysat et des débris ; libération intrinsèque R (%) : intitulée *Hetherington R* pour les modes mécaniques et *Ultrasound R* pour la sonication ; libération globale des macromolécules (%).
 
@@ -554,7 +554,7 @@ Les valeurs de σ proposées dépendent de la masse moléculaire : MW \< 200 Da 
 
 - Mode de fonctionnement, VCF, Diavolumes, σ par défaut, Permeate Flux (kg/m²/s), Pression transmembranaire ; tableau des σ par composé.
 
-###### Résultats {#résultats-13-.unnumbered}
+###### Résultats {#résultats-14-.unnumbered}
 
 - Débits massiques de l’alimentation, du tampon, du rétentat et du perméat ; VCF effectif ; Required Membrane Area (calculée à partir du flux).
 
@@ -574,7 +574,7 @@ L’unité de chromatographie (*Chromatography*) modélise une colonne à lit fi
 
 - **Préréglages de chimie** : IonExchange, Affinity, HIC (interaction hydrophobe), SizeExclusion, MixedMode.
 
-###### Modèle {#modèle-1-.unnumbered}
+###### Modèle {#modèle-2-.unnumbered}
 
 Une fraction **RecoveryToProduct** est affectée à chaque composé. Les valeurs par défaut fondées sur la masse moléculaire s’inversent selon le mode de fonctionnement : en capture-élution, les macromolécules se lient et sont éluées vers le produit ; en passage direct, les macromolécules se lient et restent sur la colonne tandis que le produit traverse. Une **capacité de liaison dynamique** (g/L de résine), combinée au volume de colonne, donne la masse totale pouvant être liée par cycle. Le rapport de charge = masse de macromolécules de l’alimentation ÷ (DBC × CV) est rapporté, et l’unité signale **Saturated = YES** lorsqu’il dépasse 1.0, ce qui avertit l’utilisateur que la capacité de la colonne est dépassée et que les calculs de rendement seront optimistes.
 
@@ -590,7 +590,7 @@ Une fraction **RecoveryToProduct** est affectée à chaque composé. Les valeurs
 
 - Mode de fonctionnement, Chemistry, Column Volume, Dynamic Binding Capacity, Default Recovery to Product, tableau Recovery par composé.
 
-###### Résultats {#résultats-14-.unnumbered}
+###### Résultats {#résultats-15-.unnumbered}
 
 - Débits massiques de l’alimentation, du produit et du déchet ; Target Recovery (%), Load Ratio, indicateur Saturated.
 
@@ -662,7 +662,7 @@ Lorsque le soluté porte une liste de formes solides (polymorphes), saisie dans 
 
 - Mode, Solubility Source (Correlation ou paquet de propriétés), Crystal Form, composé soluté, composé solvant, température de fonctionnement, constantes d’Apelblat A/B/C, Evaporation Fraction, Antisolvent Solubility Reduction, Mean Crystal Size.
 
-###### Résultats {#résultats-15-.unnumbered}
+###### Résultats {#résultats-16-.unnumbered}
 
 - C $_{sat}$ à la température de fonctionnement, Solute in Feed, masse cristallisée, masse d’eau-mère, rendement de cristallisation (%), rapport de sursaturation de l’alimentation, cristaux dans la suspension (% en masse), puissance thermique et, avec le paquet de propriétés comme source de solubilité, la fraction molaire et le coefficient d’activité du soluté à la saturation ainsi que la température de saturation de la liqueur.
 
@@ -672,7 +672,7 @@ Lorsque le soluté porte une liste de formes solides (polymorphes), saisie dans 
 
 L’épurateur de biogaz (*Biogas Upgrader*) traite un courant de biogaz brut (typiquement 50–65 % de CH $_{4}$ , 35–50 % de CO $_{2}$ , des traces de H $_{2}$ S et d’eau) pour obtenir du gaz naturel renouvelable (RNG) conforme aux spécifications de réseau. Quatre technologies d’épuration sont sélectionnables, chacune préchargeant des rendements d’élimination typiques et des pertes de CH $_{4}$ : WaterScrubbing, absorption aux amines, adsorption modulée en pression (PSA) et MembraneSeparation.
 
-###### Modèle {#modèle-2-.unnumbered}
+###### Modèle {#modèle-3-.unnumbered}
 
 Un modèle algébrique à deux étages répartit chaque composé entre une sortie de gaz épuré (RNG) et une sortie de gaz résiduaire :
 
@@ -696,7 +696,7 @@ Un modèle algébrique à deux étages répartit chaque composé entre une sorti
 
 - Technology, H $_{2}$ S Removal, CO $_{2}$ Removal, CH $_{4}$ Loss, H $_{2}$ O Removal, Target CH $_{4}$ Purity (pour rapport uniquement), rôles de composés pour CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 
-###### Résultats {#résultats-16-.unnumbered}
+###### Résultats {#résultats-17-.unnumbered}
 
 - Débits massiques de l’alimentation, du gaz épuré et du gaz résiduaire ; fraction massique de CH $_{4}$ du gaz épuré ; récupération de CH $_{4}$ (%).
 

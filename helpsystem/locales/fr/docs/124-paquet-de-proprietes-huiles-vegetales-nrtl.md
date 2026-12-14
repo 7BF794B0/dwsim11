@@ -1,6 +1,6 @@
 # Paquet de propriétés Huiles végétales (NRTL)
 
-#### Modèle {#modèle-4-.unnumbered}
+#### Modèle {#modèle-5-.unnumbered}
 
 Le paquet est NRTL avec une vapeur idéale. Il comporte trois couples ajustés :
 

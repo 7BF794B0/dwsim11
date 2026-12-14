@@ -44,7 +44,7 @@ Data hanya menetapkan $q_{p,\max}$ dikali massa ragi, sehingga laju pertumbuhan 
 
 - **Yield** gliserol, asam suksinat, dan asam laktat.
 
-#### Hasil {#hasil-24-.unnumbered}
+#### Hasil {#hasil-25-.unnumbered}
 
 Blok melaporkan etanol dalam beer dalam g/L dan % v/v, glukosa, dekstrin, dan gliserol yang tersisa, pati yang tersisa, etanol dan $\ce{CO2}$ yang dibuat, etanol yang hilang bersama ventilasi, efisiensi terhadap teori, puncak glukosa dan waktu menuju 1 g/L glukosa, kalor reaksi dan nilainya per kg etanol, beban panas, dan volume fermentor. Catatan memberikan gula dan etanol setiap 12 jam dari batch.
 

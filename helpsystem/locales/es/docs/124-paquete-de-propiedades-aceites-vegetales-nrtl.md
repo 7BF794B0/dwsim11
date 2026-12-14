@@ -1,6 +1,6 @@
 # Paquete de propiedades Aceites vegetales (NRTL)
 
-#### Modelo {#modelo-4-.unnumbered}
+#### Modelo {#modelo-5-.unnumbered}
 
 El paquete es NRTL con un vapor ideal. Lleva tres pares ajustados:
 

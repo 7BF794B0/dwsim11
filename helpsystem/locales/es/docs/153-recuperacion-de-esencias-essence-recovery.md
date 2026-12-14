@@ -12,7 +12,7 @@ El bloque toma el condensado del primer efecto del evaporador y produce la esenc
 
 - **Enfriador y decantador:** el destilado se enfría a 4 °C \[14\], y un decantador separa la esencia de fase acuosa del aceite de esencia por el equilibrio líquido-líquido del paquete. La fase oleosa toma una parte del etanol, por lo que el bloque corrige la columna hasta que la esencia de fase acuosa cumple la especificación.
 
-#### Resultados {#resultados-27-.unnumbered}
+#### Resultados {#resultados-28-.unnumbered}
 
 El bloque informa las cargas del rehervidor, del condensador y del enfriador, el vapor de rehervido y la relación de reflujo, las temperaturas de cabeza y de fondo, los flujos y el factor de concentración, el etanol de la esencia y del agua agotada, la recuperación de cada compuesto del aroma, las relaciones acetaldehído/etanol y butirato de etilo/etanol de la esencia, el d-limoneno del aceite de esencia y el tamaño de la columna.
 

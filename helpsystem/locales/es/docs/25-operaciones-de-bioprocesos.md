@@ -36,7 +36,7 @@ El bloque de Pretratamiento (*Pretreatment*) convierte una suspensión lignocelu
 
 - **Conversion Fractions** (0–1): Celulosa → Glucosa, Glucosa → HMF, Hemicelulosa → Xilosa, Xilosa → Furfural, Solubilización de la lignina (*Lignin Solubilization*), Acetic Acid Yield on Hemi.
 
-###### Resultados {#resultados-8-.unnumbered}
+###### Resultados {#resultados-9-.unnumbered}
 
 - Flujos másicos (kg/s) de celulosa y hemicelulosa consumidas, de lignina solubilizada, y de glucosa, xilosa, HMF, furfural y ácido acético producidos.
 
@@ -207,7 +207,7 @@ El editor está organizado en cuatro pestañas: Conexiones (*Connections*), Par�
 
 - **User Kinetics Script**: script del diagrama de flujo que se evalúa cuando el Modelo cinético se configura como UserScript.
 
-###### Resultados {#resultados-9-.unnumbered}
+###### Resultados {#resultados-10-.unnumbered}
 
 La pestaña Resultados informa, después del cálculo:
 
@@ -316,7 +316,7 @@ Deje Substrate Organic Sulfur en $-1$ para que se lea de la fórmula elemental d
 
 El sulfuro ya disuelto en la alimentación se une al mismo conjunto en lugar de pasar sin cambios. En BlackBox, ADM1-Lite y ADM1-Full este balance es estequiométrico: la contabilidad de electrones es correcta, pero se supone que todo el sulfato alimentado se reduce y no hay una dinámica de poblaciones detrás. La competencia cinética entre las bacterias reductoras de sulfato y las metanógenas por el hidrógeno y el acetato es el objeto del cuarto modelo, ADM1-S, que se describe al final de esta sección.
 
-###### Resultados {#resultados-10-.unnumbered}
+###### Resultados {#resultados-11-.unnumbered}
 
 - DQO de la alimentación (*Feed COD*), DQO removida, sustrato consumido, flujo molar de biogás, flujos másicos de CH $_{4}$ y CO $_{2}$ , fracción molar de CH $_{4}$ , rendimiento específico de CH $_{4}$ (Nm³/kg DQO), producción de lodo, calor metabólico, carga térmica neta, temperatura de salida.
 
@@ -456,7 +456,7 @@ Si la población de un reductor de sulfato comienza exactamente en cero, permane
 
 La Centrífuga (*Centrifuge*) es un separador sólido/líquido que se usa típicamente como primera etapa aguas abajo de un biorreactor (cosecha de células) o para la deshidratación de lodos aguas abajo de un digestor anaerobio. Hay tres preajustes de tecnología disponibles: Disk-Stack (clarificación continua), Decanter (deshidratación con alto contenido de sólidos) y Tubular (alta G, pequeña escala).
 
-###### Modelo {#modelo-.unnumbered}
+###### Modelo {#modelo-1-.unnumbered}
 
 Cada compuesto se divide entre una salida pesada (Heavy, concentrado) y una salida ligera (Light, clarificado) mediante una fracción **RecoveryToHeavy** por compuesto $r_{i}\in[0,1]$ : $\dot{m}_{i,heavy}=r_{i}\,\dot{m}_{i,feed}$ . Los valores predeterminados de recuperación se sugieren a partir del peso molecular: MW \> 10 kDa → 0.95 (macromoléculas/células hacia la fase pesada); 1–10 kDa → 0.60 (coloides); menores → valor predeterminado del usuario (0.05 por defecto, es decir, los solutos permanecen en la fase ligera). El usuario puede sustituir explícitamente cada recuperación por compuesto. El factor sigma (Σ, área de sedimentación equivalente) y la velocidad del tambor se informan, pero no se usan en la división en sí; sirven como datos de entrada para el dimensionamiento y el escalamiento.
 
@@ -472,7 +472,7 @@ Cada compuesto se divide entre una salida pesada (Heavy, concentrado) y una sali
 
 - Tecnología (*Technology*), Velocidad del tambor (*Bowl Speed*, rpm), Factor Sigma Σ (*Sigma Factor*, m²), Recuperación predeterminada hacia la fase pesada (*Default Recovery to Heavy*), tabla de recuperación por compuesto.
 
-###### Resultados {#resultados-11-.unnumbered}
+###### Resultados {#resultados-12-.unnumbered}
 
 - Flujos másicos de la alimentación, de la fase pesada y de la fase ligera; recuperación de sólidos (fracción de los compuestos con MW \> 10 kDa capturada en la fase pesada).
 
@@ -522,7 +522,7 @@ R_{u}=1-\exp\!\bigl(-k_{u}\,P_{a}^{\beta}\,t\bigr)
 
 donde $P_{a}$ es la densidad de potencia acústica (W/mL), t el tiempo total de sonicación (s), y k $_{u}$ y β son parámetros empíricos de ajuste (los valores predeterminados 0.008 y 1.2 corresponden a la sonicación con sonda a escala de laboratorio de células microbianas moderadamente resistentes). Todo el resto de la lógica (el reparto entre las corrientes, la liberación predeterminada según el MW, los valores sustituidos por compuesto y el envío de la biomasa) es idéntico a los modos mecánicos, por lo que se aplican las mismas salidas Lisado/Detritos y la misma tabla de liberación.
 
-###### Resultados {#resultados-12-.unnumbered}
+###### Resultados {#resultados-13-.unnumbered}
 
 - Flujos másicos de la alimentación, del lisado y de los detritos; liberación intrínseca R (%), con la etiqueta *Hetherington R* en los modos mecánicos y *Ultrasound R* en la sonicación; liberación global de macromoléculas (%).
 
@@ -554,7 +554,7 @@ Los valores sugeridos de σ dependen del peso molecular: MW \< 200 Da → σ = 1
 
 - Modo de operación (*Operating Mode*), VCF, diavolúmenes, σ predeterminado, flujo de permeado (kg/m²/s), Presión transmembrana (*Transmembrane Pressure*); tabla de σ por compuesto.
 
-###### Resultados {#resultados-13-.unnumbered}
+###### Resultados {#resultados-14-.unnumbered}
 
 - Flujos másicos de alimentación, tampón, retenido y permeado; VCF efectivo; área de membrana requerida (calculada a partir del flujo de permeado).
 
@@ -574,7 +574,7 @@ La unidad Cromatografía (*Chromatography*) modela una columna de lecho empacado
 
 - **Preajustes de química**: IonExchange, Affinity, HIC (interacción hidrofóbica), SizeExclusion, MixedMode.
 
-###### Modelo {#modelo-1-.unnumbered}
+###### Modelo {#modelo-2-.unnumbered}
 
 A cada compuesto se le asigna una fracción **RecoveryToProduct**. Los valores predeterminados basados en el MW se invierten según el modo de operación: en Unión-elución, las macromoléculas se unen y se eluyen hacia el producto; en Flujo directo, las macromoléculas se unen y permanecen en la columna mientras el producto la atraviesa. La **Capacidad dinámica de unión** (*Dynamic Binding Capacity*, g/L de resina), combinada con el volumen de la columna, da la masa total que se puede unir por ciclo. Se informa la relación de carga = masa de macromoléculas en la alimentación ÷ (DBC × CV), y la unidad indica **Saturated = YES** cuando esta relación supera 1.0, para advertir al usuario que se excedió la capacidad de la columna y que los cálculos de rendimiento serán optimistas.
 
@@ -590,7 +590,7 @@ A cada compuesto se le asigna una fracción **RecoveryToProduct**. Los valores p
 
 - Modo de operación (*Operating Mode*), Química (*Chemistry*), Volumen de la columna (*Column Volume*), Capacidad dinámica de unión, Recuperación predeterminada hacia el producto (*Default Recovery to Product*), tabla de recuperación por compuesto.
 
-###### Resultados {#resultados-14-.unnumbered}
+###### Resultados {#resultados-15-.unnumbered}
 
 - Flujos másicos de alimentación, producto y residuo; recuperación del objetivo (%), relación de carga, indicador de saturación.
 
@@ -662,7 +662,7 @@ Cuando el soluto tiene una lista de formas sólidas (polimorfos), ingresada en e
 
 - Modo, Solubility Source (Correlación o Paquete de propiedades), Forma cristalina, Compuesto soluto (*Solute Compound*), Compuesto solvente, Temperatura de operación, constantes de Apelblat A/B/C, Fracción evaporada, Antisolvent Solubility Reduction, Tamaño medio de cristal (*Mean Crystal Size*).
 
-###### Resultados {#resultados-15-.unnumbered}
+###### Resultados {#resultados-16-.unnumbered}
 
 - C $_{sat}$ a la T de operación, soluto en la alimentación, masa cristalizada, masa de licor madre, rendimiento de cristalización (%), relación de sobresaturación de la alimentación, cristales en la suspensión (% en peso), Carga térmica y, cuando el paquete de propiedades es la fuente de solubilidad, la fracción molar y el coeficiente de actividad del soluto en la saturación y la temperatura de saturación del licor.
 
@@ -672,7 +672,7 @@ Cuando el soluto tiene una lista de formas sólidas (polimorfos), ingresada en e
 
 El Mejorador de biogás (*Biogas Upgrader*) procesa una corriente de biogás crudo (típicamente 50–65 % CH $_{4}$ , 35–50 % CO $_{2}$ , trazas de H $_{2}$ S y agua) para obtener gas natural renovable (RNG) con especificación de gasoducto. Se pueden seleccionar cuatro tecnologías de mejoramiento, y cada una de ellas precarga eficiencias de remoción típicas y pérdidas de CH $_{4}$ por deslizamiento: WaterScrubbing, absorción con aminas (Amine), adsorción por oscilación de presión (PSA) y MembraneSeparation.
 
-###### Modelo {#modelo-2-.unnumbered}
+###### Modelo {#modelo-3-.unnumbered}
 
 Un modelo algebraico de dos etapas divide cada compuesto entre una salida de gas mejorado (RNG) y una salida de gas de cola:
 
@@ -696,7 +696,7 @@ Un modelo algebraico de dos etapas divide cada compuesto entre una salida de gas
 
 - Tecnología, remoción de H $_{2}$ S, remoción de CO $_{2}$ , pérdida de CH $_{4}$ , remoción de H $_{2}$ O, pureza objetivo de CH $_{4}$ (solo informativa), roles de los compuestos para CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 
-###### Resultados {#resultados-16-.unnumbered}
+###### Resultados {#resultados-17-.unnumbered}
 
 - Flujos másicos de alimentación, gas mejorado y gas de cola; fracción másica de CH $_{4}$ en el gas mejorado; recuperación de CH $_{4}$ (%).
 

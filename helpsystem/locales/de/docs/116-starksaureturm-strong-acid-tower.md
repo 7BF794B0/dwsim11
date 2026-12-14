@@ -12,7 +12,7 @@ Der Turm besteht aus einer Reihe theoretischer Stufen, auf denen die herabfließ
 
 - **Leerrohrgeschwindigkeit des Gases** und **Packungshöhe je Stufe**, für den Durchmesser und die Höhe der Packung.
 
-#### Ergebnisse {#ergebnisse-20-.unnumbered}
+#### Ergebnisse {#ergebnisse-21-.unnumbered}
 
 Der Turm gibt das absorbierte $\ce{SO3}$, das $\ce{SO3}$, den $\ce{H2SO4}$-Dampf und das Wasser an, die im Gas verbleiben, außerdem die Stärke und die Temperatur der Säure am Ein- und Austritt, die Leistung des Säurekühlers (die Wärme, die der Austrittssäure zu entziehen ist, um sie auf die Eintrittstemperatur der Säure zurückzubringen), den Taupunkt des Gaseintritts, den Durchmesser und die Packungshöhe. Er warnt, wenn das Gas bei oder unterhalb seines Taupunkts eintritt, wo sich Nebel bildet. Die Austrittssäure wird als $\ce{H2SO4}$ und Wasser geschrieben (oder als $\ce{H2SO4}$ und $\ce{SO3}$ bei Oleum), sodass der Massenanteil von $\ce{H2SO4}$ im Strom ihre Stärke ist.
 

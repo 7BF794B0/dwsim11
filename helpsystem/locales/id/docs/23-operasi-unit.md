@@ -1727,7 +1727,7 @@ Bergantung pada mode yang dipilih, besaran yang tidak diketahui diselesaikan seb
 
 5.  Rating penukar Shell and Tube: informasi geometri penukar.
 
-###### ***Hasil*** {#hasil-1-.unnumbered}
+###### ***Hasil*** {#hasil-2-.unnumbered}
 
 Besaran keluaran yang dihitung oleh penukar panas bergantung pada mode yang dipilih:
 
@@ -2260,7 +2260,7 @@ Pemisah Komponen adalah operasi unit neraca massa yang diidealkan, yang membagi 
 
 - Aliran yang ditentukan: menetapkan aliran tempat spesifikasi pemisahan akan diterapkan. ”0” sesuai dengan aliran Keluaran 1 (atas) dan ”1” sesuai dengan aliran Keluaran 2 (bawah).
 
-###### ***Hasil*** {#hasil-2-.unnumbered}
+###### ***Hasil*** {#hasil-3-.unnumbered}
 
 - Ketidakseimbangan energi: Selisih antara entalpi aliran keluaran dan masukan. Pada beberapa kasus, hal ini dapat ditafsirkan sebagai energi yang diperlukan untuk melakukan pemisahan.
 
@@ -2278,7 +2278,7 @@ Model ini mengimplementasikan standar ISO 5167 untuk flow meter pelat orifis tip
 
 - Faktor koreksi: pengali untuk laju alir massa yang digunakan dalam perhitungan penurunan tekanan melintasi orifis. Defaultnya adalah 1.
 
-###### ***Hasil*** {#hasil-3-.unnumbered}
+###### ***Hasil*** {#hasil-4-.unnumbered}
 
 - Penurunan tekanan orifis: Penurunan tekanan melintasi orifis. Ini adalah nilai yang dibaca melalui tapping.
 

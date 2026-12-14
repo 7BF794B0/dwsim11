@@ -44,7 +44,7 @@ Die Daten legen nur $q_{p,\max}$ mal die Hefemasse fest, sodass die Wachstumsges
 
 - **Ausbeuten** von Glycerin, Bernsteinsäure und Milchsäure.
 
-#### Ergebnisse {#ergebnisse-24-.unnumbered}
+#### Ergebnisse {#ergebnisse-25-.unnumbered}
 
 Der Block gibt das Ethanol des Biers in g/L und Vol.-%, die verbleibende Glucose, die Dextrine und das Glycerin, die verbleibende Stärke, das gebildete Ethanol und $\ce{CO2}$, das mit der Entlüftung verlorene Ethanol, den Wirkungsgrad gegenüber der Theorie, das Glucosemaximum und die Zeit bis 1 g/L Glucose, die Reaktionswärme und ihren Wert je kg Ethanol, die Wärmeleistung und das Fermentervolumen aus. Die Hinweise geben die Zucker und das Ethanol alle 12 h der Charge an.
 

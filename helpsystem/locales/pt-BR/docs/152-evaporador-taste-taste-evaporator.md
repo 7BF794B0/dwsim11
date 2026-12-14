@@ -16,7 +16,7 @@ O bloco é o evaporador TASTE (*thermally accelerated short time evaporator*) de
 
 - **Áreas:** a área de cada efeito é o seu calor dividido por $U \Delta T$, com $U = 3039 \exp(-0.0236\,\mathrm{Brix})$ W/(m$^2$ K) ajustado ao evaporador piloto de filme descendente de Prost et al. \[13\] até 36 Brix, vezes um fator de U.
 
-#### Resultados {#resultados-26-.unnumbered}
+#### Resultados {#resultados-27-.unnumbered}
 
 O bloco informa o vapor, a economia de vapor, a carga térmica do condensador, a perda de calor, o calor do flash do condensado, a carga térmica dos pré-aquecedores, a parcela do etanol da alimentação no condensado de essência e, para cada efeito, a temperatura do suco, o Brix, a evaporação, o calor e a área. Ele avisa quando o primeiro efeito ferve acima do limite de 330 K das constantes de Henry, quando a pasteurização está fora de 95 a 98 °C ou de 10 a 30 s, e quando U extrapola o ajuste acima de 36 Brix.
 

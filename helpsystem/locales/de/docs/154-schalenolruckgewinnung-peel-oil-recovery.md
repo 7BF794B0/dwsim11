@@ -12,7 +12,7 @@ Der Block erzeugt aus der Extraktoremulsion das kaltgepresste Schalenöl und das
 
 - **d-Limonen-Stripper:** Der Purge wird unter Druck auf 132 °C erhitzt und auf 1 atm entspannt. Das Öl geht mit der Rückgewinnung des Feldes in den Dampf (standardmäßig 99 %, die Rückgewinnung bei 12 lb Dampf je lb d-Limonen aus US 4,113,573 \[17\]), und das d-Limonen schwimmt auf dem Kondensat auf.
 
-#### Ergebnisse {#ergebnisse-28-.unnumbered}
+#### Ergebnisse {#ergebnisse-29-.unnumbered}
 
 Der Block gibt das Öl der Emulsion, das kaltgepresste Öl und seine Rückgewinnung, den Zulauf des Polierers, das Gelbwasser und sein Öl, das Make-up-Wasser, den Schlamm, das d-Limonen, die Gesamtrückgewinnung, den Flash-Dampf und sein Verhältnis zum d-Limonen sowie die Leistungen des Strippers, seines Kondensators und des Kühlers aus.
 

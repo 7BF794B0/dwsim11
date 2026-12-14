@@ -12,7 +12,7 @@ Das Lex tritt oben ein und der Einblasdampf unten, und der indirekte Dampf der B
 
 - **Dimensionierung:** Verweilzeit, Schüttdichte des Schrots, Anzahl der Böden, mittlere Schrottiefe und Antriebsleistung.
 
-#### Ergebnisse {#ergebnisse-22-.unnumbered}
+#### Ergebnisse {#ergebnisse-23-.unnumbered}
 
 Der Block gibt die Schrotfeuchte und das Restlösungsmittel, die Domtemperatur, das Wasser im Dampf, den auf dem Schrot kondensierten Dampf, die indirekte Wärme und den indirekten Dampf, den Einblasdampf je kg Lösungsmittel, den gesamten Dampf je t Lex, die Wärme des Einblasdampfes über flüssigem Wasser bei 25 °C, den Bodendurchmesser, die Mantelhöhe und die Antriebsleistung aus. Für den Basisfall von Coletto et al. \[16\] verlässt das Schrot den Apparat mit 17.94 % Feuchte, gegenüber etwa 18 % in der Veröffentlichung. Der Block endet bei den Toastböden, sodass die Trockenböden eines modernen DT dem Trockner-Kühler überlassen bleiben.
 

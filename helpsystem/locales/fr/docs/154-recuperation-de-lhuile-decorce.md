@@ -12,7 +12,7 @@ Le bloc produit l’huile d’écorce pressée à froid et le d-limonène à par
 
 - **Stripper de d-limonène :** la purge est chauffée sous pression à 132 °C et soumise à un flash à 1 atm. L’huile passe dans la vapeur à la récupération du champ (99 % par défaut, la récupération à 12 lb de vapeur par lb de d-limonène de US 4,113,573 \[17\]), et le d-limonène flotte à la surface du condensat.
 
-#### Résultats {#résultats-28-.unnumbered}
+#### Résultats {#résultats-29-.unnumbered}
 
 Le bloc rapporte l’huile de l’émulsion, l’huile pressée à froid et sa récupération, l’alimentation du polisseur, l’eau jaune et son huile, l’eau d’appoint, la boue, le d-limonène, la récupération totale, la vapeur de flash et son rapport au d-limonène, ainsi que les puissances du stripper, de son condenseur et du refroidisseur.
 

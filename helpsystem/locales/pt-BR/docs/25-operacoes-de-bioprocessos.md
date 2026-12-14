@@ -36,7 +36,7 @@ O bloco Pré-tratamento (*Pretreatment*) converte uma suspensão lignocelulósic
 
 - **Conversion Fractions** (0–1): Celulose → Glicose, Glicose → HMF, Hemicelulose → Xilose, Xilose → Furfural, Solubilização da Lignina (*Lignin Solubilization*), Acetic Acid Yield on Hemi.
 
-###### Resultados {#resultados-8-.unnumbered}
+###### Resultados {#resultados-9-.unnumbered}
 
 - Vazões mássicas (kg/s) de celulose e hemicelulose consumidas, de lignina solubilizada e de glicose, xilose, HMF, furfural e ácido acético produzidos.
 
@@ -207,7 +207,7 @@ O editor está organizado em quatro abas, Conexões, Parâmetros, Resultados e A
 
 - **User Kinetics Script**: script do fluxograma que é avaliado quando o Modelo Cinético está definido como UserScript.
 
-###### Resultados {#resultados-9-.unnumbered}
+###### Resultados {#resultados-10-.unnumbered}
 
 Após o cálculo, a aba Resultados informa:
 
@@ -316,7 +316,7 @@ Deixe Enxofre Orgânico do Substrato em $-1$ para que o valor seja lido da fórm
 
 O sulfeto já dissolvido na alimentação entra no mesmo conjunto em vez de passar sem alteração. Nos modelos BlackBox, ADM1-Lite e ADM1-Full, esse balanço é estequiométrico: a contabilidade de elétrons está correta, mas todo o sulfato alimentado é considerado reduzido e não há uma dinâmica de populações por trás disso. A competição cinética entre as bactérias redutoras de sulfato e as metanogênicas pelo hidrogênio e pelo acetato é o tema do quarto modelo, o ADM1-S, descrito no final desta seção.
 
-###### Resultados {#resultados-10-.unnumbered}
+###### Resultados {#resultados-11-.unnumbered}
 
 - DQO da Alimentação (*Feed COD*), DQO removida, substrato consumido, vazão molar de biogás, vazões mássicas de CH $_{4}$ e CO $_{2}$ , fração molar de CH $_{4}$ , rendimento específico de CH $_{4}$ (Nm³/kg DQO), produção de lodo, calor metabólico, carga térmica líquida, temperatura de saída.
 
@@ -456,7 +456,7 @@ Se uma população redutora de sulfato começa exatamente em zero, ela permanece
 
 A Centrífuga (*Centrifuge*) é um separador sólido/líquido normalmente usado como a primeira etapa a jusante de um biorreator (colheita de células) ou para o desaguamento de lodo a jusante de um digestor anaeróbio. Há três tecnologias predefinidas: De Discos (*Disk-Stack*) (clarificação contínua), Decantadora (*Decanter*) (desaguamento com alto teor de sólidos) e Tubular (alta força G em pequena escala).
 
-###### Modelo {#modelo-.unnumbered}
+###### Modelo {#modelo-1-.unnumbered}
 
 Cada componente é dividido entre uma saída Pesado (*Heavy*) (concentrado) e uma saída Leve (*Light*) (clarificado) por meio de uma fração **RecoveryToHeavy** por componente $r_{i}\in[0,1]$ : $\dot{m}_{i,heavy}=r_{i}\,\dot{m}_{i,feed}$ . Os valores padrão de recuperação são sugeridos a partir da massa molar: MW \> 10 kDa → 0.95 (macromoléculas e células vão para a fase pesada); 1–10 kDa → 0.60 (coloides); menores → valor padrão do usuário (0.05 por padrão, isto é, os solutos ficam na fase leve). O usuário pode alterar explicitamente a recuperação de cada componente. O fator sigma (Σ, área de sedimentação equivalente) e a rotação do tambor são informados, mas não são usados na divisão em si; eles servem como dados para o dimensionamento e o aumento de escala.
 
@@ -472,7 +472,7 @@ Cada componente é dividido entre uma saída Pesado (*Heavy*) (concentrado) e um
 
 - Tecnologia, Bowl Speed (rpm), Sigma Factor Σ (m²), Default Recovery to Heavy, tabela de recuperação por componente.
 
-###### Resultados {#resultados-11-.unnumbered}
+###### Resultados {#resultados-12-.unnumbered}
 
 - Vazões mássicas da alimentação, da fase pesada e da fase leve; recuperação de sólidos (fração dos componentes com MW \> 10 kDa capturada na fase pesada).
 
@@ -522,7 +522,7 @@ R_{u}=1-\exp\!\bigl(-k_{u}\,P_{a}^{\beta}\,t\bigr)
 
 em que $P_{a}$ é a densidade de potência acústica (W/mL), t é o tempo total de sonicação (s), e k $_{u}$ e β são parâmetros empíricos de ajuste (os valores padrão 0.008 e 1.2 visam a sonicação com sonda em bancada de células microbianas moderadamente resistentes). Todo o resto (divisão das correntes, liberação padrão baseada na massa molar, valores alterados por componente e direcionamento da biomassa) é idêntico aos modos mecânicos, de modo que valem as mesmas saídas Lisado/Detritos e a mesma tabela de liberação.
 
-###### Resultados {#resultados-12-.unnumbered}
+###### Resultados {#resultados-13-.unnumbered}
 
 - Vazões mássicas da alimentação, do lisado e dos detritos; liberação intrínseca R (%), com o rótulo *Hetherington R* nos modos mecânicos e *Ultrasound R* na sonicação; liberação global de macromoléculas (%).
 
@@ -554,7 +554,7 @@ Os valores sugeridos de σ dependem da massa molar: MW \< 200 Da → σ = 1 (pas
 
 - Modo de Operação (*Operating Mode*), VCF, Diavolumes, σ padrão, Permeate Flux (kg/m²/s), Pressão Transmembrana (*Transmembrane Pressure*); tabela de σ por componente.
 
-###### Resultados {#resultados-13-.unnumbered}
+###### Resultados {#resultados-14-.unnumbered}
 
 - Vazões mássicas da alimentação, do tampão, do retentado e do permeado; VCF efetivo; área de membrana necessária (calculada a partir do fluxo).
 
@@ -574,7 +574,7 @@ A unidade Cromatografia (*Chromatography*) modela uma coluna de leito recheado c
 
 - **Químicas predefinidas**: IonExchange, Affinity, HIC (interação hidrofóbica), SizeExclusion, MixedMode.
 
-###### Modelo {#modelo-1-.unnumbered}
+###### Modelo {#modelo-2-.unnumbered}
 
 Cada componente recebe uma fração **RecoveryToProduct**. Os valores padrão baseados na massa molar se invertem com o modo de operação: em Ligação-Eluição, as macromoléculas se ligam e são eluídas para o produto; em Passagem Direta, as macromoléculas se ligam e ficam na coluna enquanto o produto passa. Uma **Dynamic Binding Capacity** (g/L de resina), combinada com o volume da coluna (Column Volume), dá a massa total que pode ser ligada por ciclo. A razão de carga = massa de macromoléculas na alimentação ÷ (DBC × CV) é informada, e a unidade indica **Saturated = YES** quando ela passa de 1.0, para avisar o usuário de que a capacidade da coluna foi ultrapassada e de que os cálculos de rendimento serão otimistas.
 
@@ -590,7 +590,7 @@ Cada componente recebe uma fração **RecoveryToProduct**. Os valores padrão ba
 
 - Modo de Operação (*Operating Mode*), Química, Column Volume, Dynamic Binding Capacity, Default Recovery to Product, tabela de recuperação por componente.
 
-###### Resultados {#resultados-14-.unnumbered}
+###### Resultados {#resultados-15-.unnumbered}
 
 - Vazões mássicas da alimentação, do produto e do resíduo; recuperação do alvo (%), razão de carga, indicador de saturação.
 
@@ -662,7 +662,7 @@ Quando o soluto tem uma lista de formas sólidas (polimorfos), inserida no grupo
 
 - Modo, Solubility Source (Correlação ou Pacote de Propriedades), Forma Cristalina, Componente Soluto (*Solute Compound*), Componente Solvente, Temperatura de Operação, constantes de Apelblat A/B/C, Evaporation Fraction, Antisolvent Solubility Reduction, Mean Crystal Size.
 
-###### Resultados {#resultados-15-.unnumbered}
+###### Resultados {#resultados-16-.unnumbered}
 
 - C $_{sat}$ na T de operação, soluto na alimentação, massa cristalizada, massa de licor-mãe, rendimento de cristalização (%), razão de supersaturação da alimentação, cristais na suspensão (% em massa), Carga Térmica e, quando o pacote de propriedades é a fonte da solubilidade, a fração molar e o coeficiente de atividade do soluto na saturação e a temperatura de saturação do licor.
 
@@ -672,7 +672,7 @@ Quando o soluto tem uma lista de formas sólidas (polimorfos), inserida no grupo
 
 O Purificador de Biogás (*Biogas Upgrader*) processa uma corrente de biogás bruto (normalmente 50–65 % de CH $_{4}$ , 35–50 % de CO $_{2}$ , traços de H $_{2}$ S e água) para produzir gás natural renovável (RNG) com especificação de gasoduto. Há quatro tecnologias de purificação selecionáveis, e cada uma carrega eficiências de remoção e perdas de CH $_{4}$ (slip) típicas: Lavagem com Água (*WaterScrubbing*), absorção com Amina (*Amine*), adsorção por variação de pressão (PSA) e Separação por Membranas (*MembraneSeparation*).
 
-###### Modelo {#modelo-2-.unnumbered}
+###### Modelo {#modelo-3-.unnumbered}
 
 Um modelo algébrico de dois estágios divide cada componente entre uma saída de Gás Purificado (RNG) e uma saída de Gás Residual (*Off-gas*):
 
@@ -696,7 +696,7 @@ Um modelo algébrico de dois estágios divide cada componente entre uma saída d
 
 - Tecnologia, remoção de H $_{2}$ S, remoção de CO $_{2}$ , perda de CH $_{4}$ , remoção de H $_{2}$ O, pureza alvo de CH $_{4}$ (apenas informativa), funções de componentes para CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 
-###### Resultados {#resultados-16-.unnumbered}
+###### Resultados {#resultados-17-.unnumbered}
 
 - Vazões mássicas da alimentação, do gás purificado e do gás residual; fração mássica de CH $_{4}$ no gás purificado; recuperação de CH $_{4}$ (%).
 

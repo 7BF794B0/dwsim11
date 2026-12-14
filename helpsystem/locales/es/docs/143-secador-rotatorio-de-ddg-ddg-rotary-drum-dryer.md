@@ -20,7 +20,7 @@ El bloque es un tambor rotatorio de fuego directo y en cocorriente que seca la t
 
 - **Pérdida de calor** (*Heat loss*), **densidad aparente del producto** y **llenado del tambor**.
 
-#### Resultados {#resultados-25-.unnumbered}
+#### Resultados {#resultados-26-.unnumbered}
 
 El bloque informa el flujo y la humedad del producto, la humedad de la alimentación mezclada, el flujo y las temperaturas del gas, el agua y los volátiles evaporados, el punto de rocío del agua y la humedad relativa de los gases de escape, el calor del gas por encima de 25 °C (la carga del quemador sobre el poder calorífico inferior), el calor por kg de agua, la pérdida de calor, la velocidad y el tiempo de secado, y el volumen del tambor. Advierte cuando el gas entra por encima de 593 °C, el límite de incendio de Kingsly et al. \[15\], cuando la alimentación es más húmeda que el 65 a 68 % con el que la mezcla se pega a los álabes, y cuando los gases de escape están a menos de 10 K de su punto de rocío.
 

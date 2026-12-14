@@ -44,7 +44,7 @@ Los datos solo fijan $q_{p,\max}$ multiplicado por la masa de levadura, por lo q
 
 - **Rendimientos** de glicerol, ácido succínico y ácido láctico.
 
-#### Resultados {#resultados-24-.unnumbered}
+#### Resultados {#resultados-25-.unnumbered}
 
 El bloque informa el etanol del vino en g/L y en % v/v, la glucosa, las dextrinas y el glicerol que quedan, el almidón que queda, el etanol y el $\ce{CO2}$ producidos, el etanol perdido con el venteo, la eficiencia frente a la teórica, el pico de glucosa y el tiempo hasta 1 g/L de glucosa, el calor de reacción y su valor por kg de etanol, la carga térmica y el volumen del fermentador. Las notas dan los azúcares y el etanol cada 12 h del lote.
 

@@ -16,7 +16,7 @@ The block is the thermally accelerated short time evaporator of a juice plant: 2
 
 - **Areas:** the area of each effect is its heat over $U \Delta T$, with $U = 3039 \exp(-0.0236\,\mathrm{Brix})$ W/(m$^2$ K) fitted to the pilot falling film evaporator of Prost et al. \[13\] up to 36 Brix, times a U factor.
 
-#### Results {#results-26-.unnumbered}
+#### Results {#results-27-.unnumbered}
 
 The block reports the steam, the steam economy, the condenser duty, the heat loss, the heat of the condensate flash, the preheater duty, the share of the ethanol of the feed in the essence strip and, for each effect, the juice temperature, the Brix, the evaporation, the heat and the area. It warns when the first effect boils above the 330 K limit of the Henry constants, when the pasteurization is outside 95 to 98 °C or 10 to 30 s, and when U extrapolates the fit above 36 Brix.
 

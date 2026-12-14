@@ -36,7 +36,7 @@ Blok Pretreatment mengubah slurry lignoselulosa (selulosa + hemiselulosa + ligni
 
 - **Fraksi Konversi** (0–1): Selulosa → Glukosa, Glukosa → HMF, Hemiselulosa → Xilosa, Xilosa → Furfural, Solubilisasi Lignin, Acetic Acid Yield on Hemi.
 
-###### Hasil {#hasil-8-.unnumbered}
+###### Hasil {#hasil-9-.unnumbered}
 
 - Laju alir massa (kg/s) selulosa dan hemiselulosa yang terkonsumsi, lignin yang tersolubilisasi, serta glukosa, xilosa, HMF, furfural, dan asam asetat yang dihasilkan.
 
@@ -207,7 +207,7 @@ Editor disusun dalam empat tab (Koneksi, Parameter, Hasil, Anotasi). Parameter m
 
 - **Skrip Kinetika Pengguna**: skrip flowsheet yang dievaluasi ketika Model Kinetika diatur ke UserScript.
 
-###### Hasil {#hasil-9-.unnumbered}
+###### Hasil {#hasil-10-.unnumbered}
 
 Tab Hasil melaporkan, setelah perhitungan:
 
@@ -316,7 +316,7 @@ Biarkan Substrate Organic Sulfur pada $-1$ agar dibaca dari rumus unsur senyawa 
 
 Sulfida yang sudah terlarut dalam umpan bergabung dalam kumpulan yang sama dan tidak melewatinya begitu saja. Pada BlackBox, ADM1-Lite, dan ADM1-Full, neraca ini bersifat stoikiometris: perhitungan elektronnya benar, tetapi setiap sulfat yang diumpankan dianggap tereduksi dan tidak ada dinamika populasi di baliknya. Persaingan kinetik antara bakteri pereduksi sulfat dan metanogen untuk hidrogen dan asetat adalah pokok bahasan model keempat, ADM1-S, yang dijelaskan di akhir bagian ini.
 
-###### Hasil {#hasil-10-.unnumbered}
+###### Hasil {#hasil-11-.unnumbered}
 
 - COD umpan, COD yang disisihkan, substrat yang terkonsumsi, laju alir molar biogas, laju alir massa CH $_{4}$ dan CO $_{2}$ , fraksi mol CH $_{4}$ , perolehan CH $_{4}$ spesifik (Nm³/kg COD), produksi lumpur, kalor metabolik, beban panas bersih, temperatur keluaran.
 
@@ -456,7 +456,7 @@ Pereduksi sulfat yang populasinya dimulai tepat dari nol tetap berada di sana, k
 
 Sentrifus adalah pemisah padat/cair yang biasanya digunakan sebagai langkah hilir pertama setelah bioreaktor (pemanenan sel), atau untuk pengeringan lumpur di hilir digester anaerobik. Tersedia tiga preset teknologi: Disk-Stack (klarifikasi kontinu), Decanter (pengeringan berpadatan tinggi), dan Tubular (skala kecil dengan G tinggi).
 
-###### Model {#model-.unnumbered}
+###### Model {#model-1-.unnumbered}
 
 Setiap senyawa dibagi antara keluaran Heavy (konsentrat) dan Light (terklarifikasi) melalui fraksi **RecoveryToHeavy** per senyawa $r_{i}\in[0,1]$ : $\dot{m}_{i,heavy}=r_{i}\,\dot{m}_{i,feed}$ . Nilai default perolehan disarankan dari bobot molekul: MW \> 10 kDa → 0.95 (makromolekul/sel ke heavy); 1–10 kDa → 0.60 (koloid); lebih kecil → default pengguna (0.05 secara default, yaitu zat terlarut tetap berada di fasa light). Pengguna dapat menimpa setiap perolehan secara eksplisit per senyawa. Faktor sigma (Σ, luas pengendapan ekuivalen) dan kecepatan mangkuk dilaporkan tetapi tidak digunakan dalam pembagian itu sendiri; keduanya berfungsi sebagai masukan penentuan ukuran/peningkatan skala.
 
@@ -472,7 +472,7 @@ Setiap senyawa dibagi antara keluaran Heavy (konsentrat) dan Light (terklarifika
 
 - Teknologi, Kecepatan Mangkuk (rpm), Faktor Sigma Σ (m²), Default Recovery to Heavy, tabel Recovery per senyawa.
 
-###### Hasil {#hasil-11-.unnumbered}
+###### Hasil {#hasil-12-.unnumbered}
 
 - Laju alir massa Umpan, Heavy, dan Light; Solids Recovery (fraksi senyawa dengan MW \> 10 kDa yang tertangkap di fasa heavy).
 
@@ -522,7 +522,7 @@ R_{u}=1-\exp\!\bigl(-k_{u}\,P_{a}^{\beta}\,t\bigr)
 
 dengan $P_{a}$ adalah kerapatan daya akustik (W/mL), t total waktu sonikasi (s), dan k $_{u}$ , β adalah parameter pencocokan empiris (default 0.008 dan 1.2 menargetkan sonikasi probe skala bangku pada sel mikroba yang cukup keras). Seluruh perpipaan lainnya (pembagian aliran, pelepasan default berbasis MW, penimpaan per senyawa, dan pengarahan biomassa) identik dengan mode mekanis, sehingga keluaran Lysate/Debris dan tabel pelepasan yang sama berlaku.
 
-###### Hasil {#hasil-12-.unnumbered}
+###### Hasil {#hasil-13-.unnumbered}
 
 - Laju alir massa Umpan, Lysate, dan Debris; pelepasan intrinsik R (%): berlabel *Hetherington R* untuk mode mekanis dan *Ultrasound R* untuk sonikasi; pelepasan makromolekul Keseluruhan (%).
 
@@ -554,7 +554,7 @@ Nilai σ yang disarankan dikaitkan dengan bobot molekul: MW \< 200 Da → σ = 1
 
 - Mode Operasi, VCF, Diavolume, σ Default, Fluks Permeat (kg/m²/s), Tekanan Transmembran; tabel σ per senyawa.
 
-###### Hasil {#hasil-13-.unnumbered}
+###### Hasil {#hasil-14-.unnumbered}
 
 - Laju alir massa Umpan, Buffer, Retentat, dan Permeat; VCF Efektif; Luas Membran yang Diperlukan (dihitung dari fluks).
 
@@ -574,7 +574,7 @@ Unit Kromatografi memodelkan kolom hamparan terpadatkan dengan pengikatan gaya L
 
 - **Preset kimia**: IonExchange, Affinity, HIC (Hydrophobic Interaction), SizeExclusion, MixedMode.
 
-###### Model {#model-1-.unnumbered}
+###### Model {#model-2-.unnumbered}
 
 Setiap senyawa diberi fraksi **RecoveryToProduct**. Nilai default berbasis MW berbalik menurut mode operasi: pada Bind-Elute, makromolekul terikat dan terelusi ke produk; pada Flow-Through, makromolekul terikat dan tetap berada di kolom sementara produk mengalir melewati. **Dynamic Binding Capacity** (g/L resin) yang dikombinasikan dengan Volume Kolom memberikan total massa yang dapat terikat per siklus. Rasio muat = massa makromolekul umpan ÷ (DBC × CV) dilaporkan, dan unit menandai **Saturated = YES** ketika nilainya melebihi 1.0, memperingatkan pengguna bahwa kapasitas kolom telah terlampaui dan perhitungan perolehan akan terlalu optimistis.
 
@@ -590,7 +590,7 @@ Setiap senyawa diberi fraksi **RecoveryToProduct**. Nilai default berbasis MW be
 
 - Mode Operasi, Kimia, Volume Kolom, Dynamic Binding Capacity, Default Recovery to Product, tabel Recovery per senyawa.
 
-###### Hasil {#hasil-14-.unnumbered}
+###### Hasil {#hasil-15-.unnumbered}
 
 - Laju alir massa Umpan, Produk, dan Limbah; Target Recovery (%), Load Ratio, tanda Saturated.
 
@@ -662,7 +662,7 @@ Ketika zat terlarut membawa daftar bentuk padat (polimorf), yang dimasukkan di g
 
 - Mode, Solubility Source (Correlation atau Paket Properti), Crystal Form, Senyawa Zat Terlarut, Senyawa Pelarut, Suhu Operasi, konstanta Apelblat A/B/C, Evaporation Fraction, Antisolvent Solubility Reduction, Mean Crystal Size.
 
-###### Hasil {#hasil-15-.unnumbered}
+###### Hasil {#hasil-16-.unnumbered}
 
 - C $_{sat}$ pada T operasi, Zat Terlarut dalam Umpan, massa Terkristalisasi, massa Larutan Induk, Perolehan Kristalisasi (%), rasio Lewat jenuh umpan, Kristal dalam slurry (wt %), Beban Panas dan, dengan paket properti sebagai sumber kelarutan, fraksi mol dan koefisien aktivitas zat terlarut pada saturasi serta temperatur saturasi larutan.
 
@@ -672,7 +672,7 @@ Ketika zat terlarut membawa daftar bentuk padat (polimorf), yang dimasukkan di g
 
 Pemurni Biogas memproses aliran biogas mentah (biasanya 50–65 % CH $_{4}$ , 35–50 % CO $_{2}$ , jejak H $_{2}$ S dan air) menjadi Gas Alam Terbarukan (RNG) berspesifikasi pipa. Empat teknologi pemurnian dapat dipilih, masing-masing memuat efisiensi penyisihan tipikal dan kehilangan slippage CH $_{4}$ : WaterScrubbing, absorpsi Amina, Pressure-Swing Adsorption (PSA), dan MembraneSeparation.
 
-###### Model {#model-2-.unnumbered}
+###### Model {#model-3-.unnumbered}
 
 Model aljabar dua tahap membagi setiap senyawa antara keluaran Upgraded-Gas (RNG) dan Off-gas:
 
@@ -696,7 +696,7 @@ Model aljabar dua tahap membagi setiap senyawa antara keluaran Upgraded-Gas (RNG
 
 - Teknologi, Penyisihan H $_{2}$ S, Penyisihan CO $_{2}$ , Kehilangan CH $_{4}$ , Penyisihan H $_{2}$ O, Target Kemurnian CH $_{4}$ (hanya untuk pelaporan), peran senyawa untuk CH $_{4}$ , CO $_{2}$ , H $_{2}$ S, H $_{2}$ O, N $_{2}$ .
 
-###### Hasil {#hasil-16-.unnumbered}
+###### Hasil {#hasil-17-.unnumbered}
 
 - Laju alir massa Umpan, Upgraded, dan Off-gas; fraksi massa CH $_{4}$ Upgraded; perolehan CH $_{4}$ (%).
 

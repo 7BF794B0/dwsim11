@@ -1727,7 +1727,7 @@ Dependendo do modo selecionado, as incógnitas são resolvidas da seguinte forma
 
 5.  Avaliar um trocador Casco e Tubos: informações da geometria do trocador.
 
-###### ***Resultados*** {#resultados-1-.unnumbered}
+###### ***Resultados*** {#resultados-2-.unnumbered}
 
 As grandezas de saída calculadas pelo trocador de calor dependem do modo selecionado:
 
@@ -2260,7 +2260,7 @@ O Separador de Componentes (*Component Separator*) é uma operação unitária i
 
 - Corrente Especificada (*Specified stream*): define a corrente à qual as especificações de separação serão aplicadas. ”0” corresponde à corrente de saída 1 (topo) e ”1” corresponde à corrente de saída 2 (fundo).
 
-###### ***Resultados*** {#resultados-2-.unnumbered}
+###### ***Resultados*** {#resultados-3-.unnumbered}
 
 - Desbalanço de energia (*Energy imbalance*): diferença entre as entalpias das correntes de saída e de entrada. Em alguns casos, ela pode ser interpretada como a energia necessária para fazer a separação.
 
@@ -2278,7 +2278,7 @@ Este modelo implementa a norma ISO 5167 para medidores de vazão de placa de ori
 
 - Fator de Correção (*Correction factor*): multiplicador da vazão mássica usado no cálculo da queda de pressão através do orifício. O padrão é 1.
 
-###### ***Resultados*** {#resultados-3-.unnumbered}
+###### ***Resultados*** {#resultados-4-.unnumbered}
 
 - Queda de Pressão no Orifício (*Orifice pressure drop*): queda de pressão através do orifício. Este é o valor lido pelas tomadas.
 

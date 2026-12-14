@@ -44,7 +44,7 @@ Les données ne fixent que $q_{p,\max}$ multiplié par la masse de levure, de so
 
 - **Rendements** en glycérol, en acide succinique et en acide lactique.
 
-#### Résultats {#résultats-24-.unnumbered}
+#### Résultats {#résultats-25-.unnumbered}
 
 Le bloc rapporte l’éthanol de la bière en g/L et en % v/v, le glucose, les dextrines et le glycérol restants, l’amidon restant, l’éthanol et le $\ce{CO2}$ produits, l’éthanol perdu avec l’évent, l’efficacité par rapport à la théorie, le pic de glucose et le temps jusqu’à 1 g/L de glucose, la chaleur de réaction et sa valeur par kg d’ éthanol, la puissance thermique et le volume du fermenteur. Les notes donnent les sucres et l’éthanol toutes les 12 h du lot.
 

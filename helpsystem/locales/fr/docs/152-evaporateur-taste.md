@@ -16,7 +16,7 @@ Le bloc est l’évaporateur à courte durée et accélération thermique d’un
 
 - **Surfaces** (*Areas*) **:** la surface de chaque effet est sa chaleur divisée par $U \Delta T$, avec $U = 3039 \exp(-0.0236\,\mathrm{Brix})$ W/(m$^2$ K) ajusté sur l’évaporateur pilote à film tombant de Prost et al. \[13\] jusqu’à 36 Brix, multiplié par un facteur U.
 
-#### Résultats {#résultats-26-.unnumbered}
+#### Résultats {#résultats-27-.unnumbered}
 
 Le bloc rapporte la vapeur, l’économie de vapeur, la puissance du condenseur, la perte de chaleur, la chaleur du flash des condensats, la puissance des préchauffeurs, la part de l’éthanol de l’alimentation dans le strip d’essence et, pour chaque effet, la température du jus, le Brix, l’évaporation, la chaleur et la surface. Il avertit lorsque le premier effet bout au-dessus de la limite de 330 K des constantes de Henry, lorsque la pasteurisation est en dehors de 95 à 98 °C ou de 10 à 30 s, et lorsque U extrapole l’ajustement au-dessus de 36 Brix.
 

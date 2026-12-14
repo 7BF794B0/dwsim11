@@ -20,7 +20,7 @@ Blok ini adalah drum putar arus searah dengan pembakaran langsung yang mengering
 
 - **Kehilangan panas**, **densitas curah produk**, dan **pengisian drum**.
 
-#### Hasil {#hasil-25-.unnumbered}
+#### Hasil {#hasil-26-.unnumbered}
 
 Blok melaporkan laju alir dan kelembapan produk, kelembapan umpan campuran, laju alir dan temperatur gas, air dan zat mudah menguap yang diuapkan, titik embun air dan kelembapan relatif gas buang, panas gas di atas 25 °C (beban burner pada nilai kalor bawah), panas per kg air, kehilangan panas, laju dan waktu pengeringan, dan volume drum. Blok memberi peringatan jika gas masuk di atas 593 °C, batas api Kingsly dkk. \[15\], jika umpan lebih basah daripada 65 sampai 68 % yang membuat campuran menempel pada flight, dan jika gas buang berada dalam 10 K dari titik embunnya.
 

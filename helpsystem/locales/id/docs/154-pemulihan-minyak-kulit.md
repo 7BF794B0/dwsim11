@@ -12,7 +12,7 @@ Blok membuat minyak kulit hasil pengepresan dingin dan d-limonena dari emulsi ek
 
 - **Stripper d-limonena:** purge dipanaskan di bawah tekanan sampai 132 °C dan di-flash ke 1 atm. Minyak menuju uap pada perolehan lapangan (99 % secara bawaan, perolehan pada 12 lb uap per lb d-limonena dari US 4,113,573 \[17\]), dan d-limonena mengapung dari kondensat.
 
-#### Hasil {#hasil-28-.unnumbered}
+#### Hasil {#hasil-29-.unnumbered}
 
 Blok melaporkan minyak dari emulsi, minyak hasil pengepresan dingin dan perolehannya, umpan polisher, air kuning dan minyaknya, air make-up, sludge, d-limonena, perolehan total, uap flash dan rasionya terhadap d-limonena, serta beban stripper, kondensornya, dan chiller.
 

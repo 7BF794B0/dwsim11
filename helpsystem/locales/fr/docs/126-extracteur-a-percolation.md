@@ -10,7 +10,7 @@ Les flocons entrent du côté de la miscella et le solvant à l’autre extrémi
 
 - **Temps de séjour, masse volumique apparente du lit et profondeur du lit**, pour le volume du lit et le diamètre d’un extracteur rotatif.
 
-#### Résultats {#résultats-21-.unnumbered}
+#### Résultats {#résultats-22-.unnumbered}
 
 Le bloc rapporte l’huile dans la miscella complète, la récupération d’huile, l’huile et le solvant dans la lex, l’huile résiduelle dans le tourteau, le rapport solvant/flocons, les étages idéaux, le facteur de stripage, la température de sortie, le volume du lit et le diamètre. Les notes listent l’huile dans la miscella de chaque étage. Le bloc avertit lorsque le rapport solvant/flocons est en dehors de 0.6 à 1.5, car les extracteurs industriels fonctionnent à 0.8 à 1.0.
 
