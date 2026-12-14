@@ -313,6 +313,33 @@ Die Tabelle links in der Registerkarte gibt das Risiko am Zaun und an jedem Geb�
 
 
 
+#### Integrität und Inspektion {#sec:pha_integrity}
+
+Die Registerkarte **Integrität** ist eine risikobasierte Inspektion der Anlage nach dem Vorbild von API RP 580 und API RP 581. Sie gliedert die Leitungen und die Ausrüstung in Korrosionskreise, setzt Wanddickenmessstellen darauf und ermittelt aus den Messwerten für jede Messstelle die Korrosionsrate, die Restlebensdauer, das Risiko in einer 5x5-Matrix und das Datum der nächsten Inspektion. **Studie starten** schlägt die Korrosionskreise vor und setzt eine Wanddickenmessstelle auf jede Leitung des 3D-Anlagenmodells und auf jeden Mantel eines Behälters, eines Tanks, einer Kolonne oder eines Wärmeübertragers.
+
+- **Korrosionskreise:** DWSIM prüft jeden Strom auf freies Wasser, CO2, H2S, Sauerstoff und Chloride sowie auf seinen Temperaturbereich (unter 60 °C, 60 bis 260 °C, über 260 °C). Eine Grundoperation übernimmt die Umgebung ihres ersten Eintritts, und zwei Nachbarn teilen sich einen Korrosionskreis, wenn ihre Umgebungen gleich sind. Ein Korrosionskreis erhält Kohlenstoffstahl (kaltzähen Kohlenstoffstahl unter -29 °C oder 304L unter -46 °C) und einen Korrosionszuschlag von 3 mm, oder 1,5 mm, wenn er trocken ist; das Team kann beides ändern. **Korrosionskreise erneut vorschlagen** schlägt die Korrosionskreise aus den Strömen in ihrem aktuellen Zustand vor, und Sie können sie übernehmen oder verwerfen.
+
+- **Schädigungsmechanismen:** Korrosion durch nasses CO2, H2S und Sauerstoff sowie Sulfidspannungsrisskorrosion (NACE MR0175 / ISO 15156) bei Kohlenstoffstählen und niedriglegierten Stählen, chloridinduzierte Spannungsrisskorrosion austenitischer nichtrostender Stähle über 60 °C, Hochtemperatur-Sulfidierung über 260 °C mit H2S, Sprödbruch unterhalb der Grenze des Werkstoffs, eine verminderte zulässige Spannung oberhalb seiner Temperaturgrenze und Erosion oberhalb der Erosionsgeschwindigkeit nach API RP 14E. Die vorhergesagte Rate von Kohlenstoffstahl und niedriglegiertem Stahl stammt aus den CO2-, H2S- und Sauerstoffmodellen der Erweiterung Korrosions- und Belagsanalyse am ungünstigsten Strom des Korrosionskreises, und das Team kann eine eigene Rate für den Korrosionskreis eingeben.
+
+- **Wanddickenmessstellen:** Die Nenndicke einer Leitung ist ihre Wand im 3D-Modell, und die eines Mantels ist die nächste Blechdicke über der erforderlichen Dicke zuzüglich des Korrosionszuschlags. Die erforderliche Dicke folgt der Druckauslegung nach ASME B31.3 für Rohrleitungen und nach ASME VIII UG-27 für Mäntel, beim 1,1-Fachen des Betriebsdrucks, mit einer konstruktiven Mindestdicke von 1,8 mm für Rohrleitungen und 2,5 mm für Mäntel. Die Messwerte enthalten ihr Datum, wer sie gemessen hat und die Methode, und **Messwerte importieren...** liest sie aus einer Textdatei mit einem Messwert pro Zeile (Messstelle; Datum; Dicke in mm; gemessen von; Methode).
+
+- **Raten und Restlebensdauer:** Die Langzeitrate reicht vom ersten Messwert (oder von der Nenndicke und dem Inbetriebnahmedatum) bis zum letzten, und die Kurzzeitrate reicht vom vorletzten Messwert bis zum letzten (API 570). Eine Messstelle übernimmt den größten Wert aus diesen beiden Raten und der Rate ihres Korrosionskreises. Ihre Dicke am Datum der Studie ist der letzte Messwert abzüglich der Rate über die seitdem vergangenen Jahre, und ihre Restlebensdauer ist die Dicke oberhalb der erforderlichen Dicke geteilt durch die Rate.
+
+- **Risiko:** Die Wahrscheinlichkeitskategorie ergibt sich aus der Restlebensdauer (Kategorie 1 ab 20 Jahren, 2 ab 10, 3 ab 5, 4 ab 2 und 5 darunter). Sie steigt um eine Kategorie, wenn Messwerte fehlen oder der letzte Messwert älter als das längste Intervall ist, und sie ist bei einem Rissmechanismus mindestens Kategorie 3. Die Auswirkungskategorie ergibt sich aus der Fläche, in der die Freisetzungen des Anlagenteils in der PrHA im Freien 1 % Letalität erreichen, gewichtet mit ihren Häufigkeiten, von A (bis 100 ft$^2$, 9,3 m$^2$) bis E (über 10000 ft$^2$, 929 m$^2$). Die Summe der beiden Kategorien ergibt die Risikostufe: bis 4 niedrig, 5 und 6 mittel, 7 und 8 mittelhoch und 9 und 10 hoch.
+
+- **Inspektionsplan:** Die nächste Inspektion fällt auf das Datum des letzten Messwerts plus den kleineren Wert aus dem längsten Intervall der Risikostufe (10, 5, 3 und 1 Jahre) und der halben Restlebensdauer (API 510, API 570). Eine Messstelle ohne Messwerte braucht einen Ausgangsmesswert, und für eine Messstelle bei oder unter ihrer erforderlichen Dicke verlangt DWSIM eine Bewertung der Eignung für den weiteren Betrieb (API 579-1) oder eine Reparatur. Die Spalte **Methode** schlägt Ultraschall-Wanddickenmessung bei allgemeiner Abzehrung vor, Ultraschall-Scanning oder Profilradiografie bei örtlicher Abzehrung und die Prüfung der Schweißnähte bei Rissbildung.
+
+
+
+<a id="fig:pha_integrity"></a>
+![Die Wanddickenmessstellen des Beispiels mit ihren Raten, Restlebensdauern, Risiken und nächsten Inspektionen sowie die Messwerte des Mantels von V-100.](images/screens_pha/integrity_points.png)
+
+*Abbildung 13: Die Wanddickenmessstellen des Beispiels mit ihren Raten, Restlebensdauern, Risiken und nächsten Inspektionen sowie die Messwerte des Mantels von V-100.*
+
+
+
+**In 3D anzeigen** zeichnet jeden Korrosionskreis in der Farbe des höchsten Risikos seiner Messstellen und jede Wanddickenmessstelle als Markierung, die der Benutzer an ihre Stelle an der Rohrleitung ziehen kann. Das Fenster „Bericht“ hat den Abschnitt **Integrität und Inspektion**, der KI-Assistent liest und ändert die Studie mit seinen Integritätswerkzeugen, und das Tutorial *Integrität und Inspektion der Anlage* arbeitet das Beispiel durch. Die Grenzen der Kategorien, die Flächen und die Intervalle sind Standardwerte von DWSIM aus öffentlichen Zusammenfassungen von API 580/581, API 510 und API 570, und in der Registerkarte **Einstellungen** der Studie kann das Team eigene Werte festlegen; die Wahrscheinlichkeit ist eine halbquantitative Skala aus der Restlebensdauer und ersetzt nicht die Schadensfaktoren von API 581.
+
 #### Arbeitsschutz {#sec:pha_health}
 
 Unfälle sind seltene Ereignisse. Die Menschen, die die Anlage betreiben, begegnen ihren Einwirkungen aber auch jeden Tag, in kleinen Dosen: dem Lärm der Ventile und der Maschinen, den Dämpfen, die aus den Armaturen und Verbindungen austreten, der Wärme der heißen Ausrüstung und der Anstrengung beim Betätigen der Handventile. Die Gruppe **Arbeitsschutz** (*Occupational health*) des Fensters schätzt diese Expositionen aus demselben Fließbild, demselben 3D-Anlagenmodell und demselben Gelände ab. Die Ergebnisse sind Abschätzungen aus Modellen, die dazu dienen, die Messungen und die Schutzmaßnahmen zu planen, und sie ersetzen nicht die Messungen, die die Normen verlangen.
@@ -352,7 +379,7 @@ Die Registerkarte **Lärm** (*Noise*) berechnet die Schallleistung der Regelvent
 <a id="fig:pha_noise"></a>
 ![Die Registerkarte Lärm (<em>Noise</em>) des Beispiels: die Quellen, die Tagesdosis der Gruppen und der Pegel an den Arbeitsplätzen.](images/screens_pha/pha_17_noise.png)
 
-*Abbildung 13: Die Registerkarte Lärm (<em>Noise</em>) des Beispiels: die Quellen, die Tagesdosis der Gruppen und der Pegel an den Arbeitsplätzen.*
+*Abbildung 14: Die Registerkarte Lärm (<em>Noise</em>) des Beispiels: die Quellen, die Tagesdosis der Gruppen und der Pegel an den Arbeitsplätzen.*
 
 
 
@@ -369,7 +396,7 @@ Die Registerkarte **Wärme** (*Heat*) findet die heißen Oberflächen des 3D-Anl
 <a id="fig:pha_heat"></a>
 ![Die Registerkarte Wärme (<em>Heat</em>) des Beispiels: die heiße Oberfläche, die heißeste Stunde jeder Gruppe und das Klima an den Arbeitsplätzen.](images/screens_pha/pha_19_heat.png)
 
-*Abbildung 14: Die Registerkarte Wärme (<em>Heat</em>) des Beispiels: die heiße Oberfläche, die heißeste Stunde jeder Gruppe und das Klima an den Arbeitsplätzen.*
+*Abbildung 15: Die Registerkarte Wärme (<em>Heat</em>) des Beispiels: die heiße Oberfläche, die heißeste Stunde jeder Gruppe und das Klima an den Arbeitsplätzen.*
 
 
 
@@ -396,7 +423,7 @@ Die Registerkarte **Risikoinventar** (*Risk inventory*) (**PGR-Inventar** (*PGR 
 <a id="fig:pha_pgr"></a>
 ![Das Risikoinventar des Beispiels mit seiner Matrix aus Wahrscheinlichkeit und Schweregrad.](images/screens_pha/pha_21_pgr.png)
 
-*Abbildung 15: Das Risikoinventar des Beispiels mit seiner Matrix aus Wahrscheinlichkeit und Schweregrad.*
+*Abbildung 16: Das Risikoinventar des Beispiels mit seiner Matrix aus Wahrscheinlichkeit und Schweregrad.*
 
 
 
@@ -409,18 +436,18 @@ Eine Risikokarte ist eine Zeichnung der Anlage mit einem Kreis an jedem Ort, an 
 <a id="fig:pha_riskmap"></a>
 ![Die Registerkarte Risikokarte (<em>Risk map</em>) des Beispiels: die 10 Risiken, die DWSIM an 6 Orten vorschlägt.](images/screens_pha/pha_22_risk_map.png)
 
-*Abbildung 16: Die Registerkarte Risikokarte (<em>Risk map</em>) des Beispiels: die 10 Risiken, die DWSIM an 6 Orten vorschlägt.*
+*Abbildung 17: Die Registerkarte Risikokarte (<em>Risk map</em>) des Beispiels: die 10 Risiken, die DWSIM an 6 Orten vorschlägt.*
 
 
 
-**Im Aufstellungsplan zeigen** (*Show on the plot plan*) zeichnet die Kreise unter jedem Ort, und **In 3D anzeigen** (*Show in 3D*) zeichnet für jedes Risiko einen Ring auf den Boden in der Farbe seiner Gruppe (Abbildung [17](#fig:pha_3d_riskmap)). **Plakat speichern...** (*Save the poster...*) schreibt die Karte auf A3-Seiten im Querformat, als PDF oder PNG, mit dem Plan und der Tabelle der Risiken (Abbildung [18](#fig:pha_poster)). **Dokumentformular...** (*Document form...*) neben **Nach Excel exportieren...** wählt das Formular der Arbeitsmappe und des Plakats, Petrobras N-381 oder ISO 7200, und füllt seine Felder aus (Abschnitt [Dokumentformulare](247-zeichnungen-mit-cadcraft.md#sec:document_forms)).
+**Im Aufstellungsplan zeigen** (*Show on the plot plan*) zeichnet die Kreise unter jedem Ort, und **In 3D anzeigen** (*Show in 3D*) zeichnet für jedes Risiko einen Ring auf den Boden in der Farbe seiner Gruppe (Abbildung [18](#fig:pha_3d_riskmap)). **Plakat speichern...** (*Save the poster...*) schreibt die Karte auf A3-Seiten im Querformat, als PDF oder PNG, mit dem Plan und der Tabelle der Risiken (Abbildung [19](#fig:pha_poster)). **Dokumentformular...** (*Document form...*) neben **Nach Excel exportieren...** wählt das Formular der Arbeitsmappe und des Plakats, Petrobras N-381 oder ISO 7200, und füllt seine Felder aus (Abschnitt [Dokumentformulare](247-zeichnungen-mit-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![Die Risikokarte des Beispiels im 3D-Fenster.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Abbildung 17: Die Risikokarte des Beispiels im 3D-Fenster.*
+*Abbildung 18: Die Risikokarte des Beispiels im 3D-Fenster.*
 
 
 
@@ -429,7 +456,7 @@ Eine Risikokarte ist eine Zeichnung der Anlage mit einem Kreis an jedem Ort, an 
 <a id="fig:pha_poster"></a>
 ![Das Plakat der Risikokarte des Beispiels auf einer A3-Seite.](images/screens_pha/pha_22b_poster.png)
 
-*Abbildung 18: Das Plakat der Risikokarte des Beispiels auf einer A3-Seite.*
+*Abbildung 19: Das Plakat der Risikokarte des Beispiels auf einer A3-Seite.*
 
 
 
@@ -454,7 +481,7 @@ Die Schaltflächen unter dem Feld senden eine Anfrage an den KI-Assistenten von 
 <a id="fig:pha_hints"></a>
 ![Der Hinweis zu Hypothese 3 des Beispiels: eine Zeile mit Schweregrad IV ohne eine Empfehlung, die das Inventar isoliert.](images/screens_pha/pha_14_hints.png)
 
-*Abbildung 19: Der Hinweis zu Hypothese 3 des Beispiels: eine Zeile mit Schweregrad IV ohne eine Empfehlung, die das Inventar isoliert.*
+*Abbildung 20: Der Hinweis zu Hypothese 3 des Beispiels: eine Zeile mit Schweregrad IV ohne eine Empfehlung, die das Inventar isoliert.*
 
 
 
@@ -490,7 +517,7 @@ Das Arbeitsblatt hat 28 Unfallhypothesen (Abbildung [10](#fig:pha_worksheet)): 
 
 Die Risikokonturen zählen 172 Szenarien mit einer Häufigkeit (Abbildung [11](#fig:pha_risk)). Das höchste Individualrisiko beträgt $1.7\times10^{-4}$ pro Jahr, an den Elementen, und am Zaun erreicht es $6.9\times10^{-6}$ pro Jahr, was im ALARP-Bereich des Kriteriums für die Öffentlichkeit liegt. Der Kontrollraum hat ein Ortsrisiko von $2.2\times10^{-5}$ und ein Personenrisiko von $5.1\times10^{-6}$ pro Jahr. Die F-N-Kurve reicht bis 6 Todesopfer, durch die Explosionen der Leitungsbrüche im Wetter F, und bleibt im ALARP-Bereich, und der potenzielle Verlust an Menschenleben beträgt $1.9\times10^{-4}$ pro Jahr.
 
-Wenn DWSIM die Arbeitsplätze und Gruppen vorschlägt, fügt es 5 Punkte und die beiden Gruppen hinzu. Die fünf Regelventile sind die einzigen Lärmquellen: PV-200 ist die lauteste mit 89.7 dB(A) Schallleistung, und der höchste Pegel der Karte beträgt 80.1 dB(A) daneben (Abbildung [13](#fig:pha_noise)). Die 17 Emissionsstellen geben insgesamt 0.632 kg/h ab, und die Gruppen atmen 0.076 und 0.078 ppm n-Hexan ein, bei einem NIOSH REL von 50 ppm. V-100 ist die einzige heiße Oberfläche, mit 31.5 °C, und die heißeste Stunde beider Gruppen hat einen WBGT von 22.5 °C bei Grenzwerten von 30.8 und 30.0 °C (Abbildung [14](#fig:pha_heat)). Das einzige Handventil, FV-100, hat sein Handrad 2020 mm über dem Boden, was außer Reichweite ist, daher braucht es eine Plattform, ein Kettenrad oder eine Spindelverlängerung. Das Risikoinventar hat 17 Risiken, die alle niedrig sind außer den Handventilen der Anlagenfahrer vor Ort, die hoch sind (Abbildung [15](#fig:pha_pgr)). Die Risikokarte hat 10 Risiken an 6 Orten: 2 große, 5 mittlere und 3 kleine (Abbildung [16](#fig:pha_riskmap)).
+Wenn DWSIM die Arbeitsplätze und Gruppen vorschlägt, fügt es 5 Punkte und die beiden Gruppen hinzu. Die fünf Regelventile sind die einzigen Lärmquellen: PV-200 ist die lauteste mit 89.7 dB(A) Schallleistung, und der höchste Pegel der Karte beträgt 80.1 dB(A) daneben (Abbildung [14](#fig:pha_noise)). Die 17 Emissionsstellen geben insgesamt 0.632 kg/h ab, und die Gruppen atmen 0.076 und 0.078 ppm n-Hexan ein, bei einem NIOSH REL von 50 ppm. V-100 ist die einzige heiße Oberfläche, mit 31.5 °C, und die heißeste Stunde beider Gruppen hat einen WBGT von 22.5 °C bei Grenzwerten von 30.8 und 30.0 °C (Abbildung [15](#fig:pha_heat)). Das einzige Handventil, FV-100, hat sein Handrad 2020 mm über dem Boden, was außer Reichweite ist, daher braucht es eine Plattform, ein Kettenrad oder eine Spindelverlängerung. Das Risikoinventar hat 17 Risiken, die alle niedrig sind außer den Handventilen der Anlagenfahrer vor Ort, die hoch sind (Abbildung [16](#fig:pha_pgr)). Die Risikokarte hat 10 Risiken an 6 Orten: 2 große, 5 mittlere und 3 kleine (Abbildung [17](#fig:pha_riskmap)).
 
 #### Einschränkungen
 

@@ -313,6 +313,33 @@ The table on the left of the tab gives the risk at the fence and at each buildin
 
 
 
+#### Integrity and inspection {#sec:pha_integrity}
+
+The **Integrity** tab is a risk-based inspection of the plant in the style of API RP 580 and API RP 581. It groups the lines and equipment into corrosion loops, places thickness points on them, and works out from the readings the corrosion rate, the remaining life, the risk on a 5x5 matrix and the date of the next inspection of each point. **Start the study** proposes the loops and a thickness point on each line of the 3D plant model and on each shell of a vessel, tank, column or exchanger.
+
+- **Corrosion loops:** DWSIM reads each stream for free water, CO2, H2S, oxygen and chlorides, and for its temperature band (below 60 °C, 60 to 260 °C, above 260 °C). A unit operation takes the environment of its first inlet, and two neighbours share a loop when their environments are the same. A loop takes carbon steel (low-temperature carbon steel below -29 °C, or 304L below -46 °C) and a corrosion allowance of 3 mm, or 1.5 mm when it is dry; the team changes both. **Propose loops again** proposes the loops from the streams as they are now, to accept or discard.
+
+- **Damage mechanisms:** wet CO2, H2S and oxygen corrosion and sulfide stress cracking (NACE MR0175 / ISO 15156) for carbon and low-alloy steels, chloride stress corrosion cracking of austenitic stainless steels above 60 °C, high-temperature sulfidation above 260 °C with H2S, brittle fracture below the limit of the material, a derated allowable stress above its temperature limit, and erosion above the erosional velocity of API RP 14E. The predicted rate of carbon and low-alloy steel comes from the CO2, H2S and oxygen models of the Corrosion and Scaling extension at the worst stream of the loop, and the team can type its own rate for the loop.
+
+- **Thickness points:** the nominal thickness of a line is its wall in the 3D model, and that of a shell is the plate above the required thickness plus the corrosion allowance. The required thickness follows the pressure design of ASME B31.3 for pipe and ASME VIII UG-27 for shells, at 1.1 times the operating pressure, with a structural minimum of 1.8 mm for pipe and 2.5 mm for shells. The readings carry their date, who took them and the method, and **Import readings...** reads them from a text file with one reading per line (point; date; thickness in mm; taken by; method).
+
+- **Rates and remaining life:** the long-term rate runs from the first reading (or the nominal thickness and the date in service) to the last one, and the short-term rate from the reading before the last one (API 570). A point takes the larger of these and the rate of its loop. Its thickness on the date of the study is the last reading less the rate over the years since then, and its remaining life is the thickness above the required one over the rate.
+
+- **Risk:** the probability category comes from the remaining life (category 1 from 20 years, 2 from 10, 3 from 5, 4 from 2, and 5 below), one category up without readings or with a last reading older than the longest interval, and at least category 3 with a cracking mechanism. The consequence category comes from the area where the releases of the item in the PrHA reach 1 % lethality outdoors, weighted by their frequencies, from A (up to 100 ft$^2$, 9.3 m$^2$) to E (above 10000 ft$^2$, 929 m$^2$). The sum of the two categories gives the risk level: up to 4 is low, 5 and 6 medium, 7 and 8 medium-high, and 9 and 10 high.
+
+- **Inspection plan:** the next inspection is the last reading plus the lesser of the longest interval of the risk level (10, 5, 3 and 1 years) and half the remaining life (API 510, API 570). A point without readings wants a baseline reading, and a point at or below its required thickness asks for a fitness-for-service assessment (API 579-1) or a repair. The **Method** column proposes ultrasonic thickness for general thinning, ultrasonic scanning or profile radiography for local thinning, and the checks of the welds for cracking.
+
+
+
+<a id="fig:pha_integrity"></a>
+![The thickness points of the example with their rates, remaining lives, risk and next inspections, and the readings of the shell of V-100.](images/screens_pha/integrity_points.png)
+
+*Figure 13: The thickness points of the example with their rates, remaining lives, risk and next inspections, and the readings of the shell of V-100.*
+
+
+
+**Show in 3D** draws each loop in the colour of the risk of its worst point and each thickness point as a marker that the user can drag to its place on the pipe. The Report window has the section **Integrity and inspection**, the AI assistant reads and changes the study with its integrity tools, and the tutorial *Integrity and inspection of the plant* works through the example. The bounds of the categories, the areas and the intervals are DWSIM’s defaults, taken from public summaries of API 580/581, API 510 and API 570, and the **Settings** tab of the study lets the team set its own; the probability is a semi-quantitative scale from the remaining life and doesn’t replace the damage factors of API 581.
+
 #### Occupational health {#sec:pha_health}
 
 The accidents are rare events. The people who run the plant also meet its agents every day, in small doses: the noise of the valves and the machines, the vapours that leak from the fittings, the heat of the hot equipment and the effort of working the manual valves. The **Occupational health** group of the window estimates these exposures from the same flowsheet, the same 3D plant model and the same site. The results are estimates from models, which serve to plan the measurements and the controls, and they don’t replace the measurements that the standards ask for.
@@ -352,7 +379,7 @@ The **Noise** tab computes the sound power of the control valves of the flowshee
 <a id="fig:pha_noise"></a>
 ![The Noise tab of the example: the sources, the daily dose of the groups and the level at the work points.](images/screens_pha/pha_17_noise.png)
 
-*Figure 13: The Noise tab of the example: the sources, the daily dose of the groups and the level at the work points.*
+*Figure 14: The Noise tab of the example: the sources, the daily dose of the groups and the level at the work points.*
 
 
 
@@ -369,7 +396,7 @@ The **Heat** tab finds the hot surfaces of the 3D plant model, more than 5 °C 
 <a id="fig:pha_heat"></a>
 ![The Heat tab of the example: the hot surface, the hottest hour of each group and the thermal environment at the work points.](images/screens_pha/pha_19_heat.png)
 
-*Figure 14: The Heat tab of the example: the hot surface, the hottest hour of each group and the thermal environment at the work points.*
+*Figure 15: The Heat tab of the example: the hot surface, the hottest hour of each group and the thermal environment at the work points.*
 
 
 
@@ -396,7 +423,7 @@ The **Risk inventory** tab (**PGR inventory** in the Brazil frame) puts the resu
 <a id="fig:pha_pgr"></a>
 ![The risk inventory of the example, with its matrix of probability and severity.](images/screens_pha/pha_21_pgr.png)
 
-*Figure 15: The risk inventory of the example, with its matrix of probability and severity.*
+*Figure 16: The risk inventory of the example, with its matrix of probability and severity.*
 
 
 
@@ -409,18 +436,18 @@ A risk map is a drawing of the plant with a circle at each place where people me
 <a id="fig:pha_riskmap"></a>
 ![The Risk map tab of the example: the 10 risks that DWSIM proposes at 6 places.](images/screens_pha/pha_22_risk_map.png)
 
-*Figure 16: The Risk map tab of the example: the 10 risks that DWSIM proposes at 6 places.*
+*Figure 17: The Risk map tab of the example: the 10 risks that DWSIM proposes at 6 places.*
 
 
 
-**Show on the plot plan** draws the circles under each place, and **Show in 3D** draws a ring on the ground for each risk in the colour of its group (figure [17](#fig:pha_3d_riskmap)). **Save the poster...** writes the map on A3 landscape pages, as PDF or PNG, with the plan and the table of the risks (figure [18](#fig:pha_poster)). **Document form...**, next to **Export to Excel...**, chooses the form of the workbook and of the poster, Petrobras N-381 or ISO 7200, and fills in its fields (section [Document forms](247-drawings-with-cadcraft.md#sec:document_forms)).
+**Show on the plot plan** draws the circles under each place, and **Show in 3D** draws a ring on the ground for each risk in the colour of its group (figure [18](#fig:pha_3d_riskmap)). **Save the poster...** writes the map on A3 landscape pages, as PDF or PNG, with the plan and the table of the risks (figure [19](#fig:pha_poster)). **Document form...**, next to **Export to Excel...**, chooses the form of the workbook and of the poster, Petrobras N-381 or ISO 7200, and fills in its fields (section [Document forms](247-drawings-with-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![The risk map of the example in the 3D window.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Figure 17: The risk map of the example in the 3D window.*
+*Figure 18: The risk map of the example in the 3D window.*
 
 
 
@@ -429,7 +456,7 @@ A risk map is a drawing of the plant with a circle at each place where people me
 <a id="fig:pha_poster"></a>
 ![The poster of the risk map of the example, on an A3 page.](images/screens_pha/pha_22b_poster.png)
 
-*Figure 18: The poster of the risk map of the example, on an A3 page.*
+*Figure 19: The poster of the risk map of the example, on an A3 page.*
 
 
 
@@ -454,7 +481,7 @@ The buttons under the panel send a request to the DWSIM AI assistant about what 
 <a id="fig:pha_hints"></a>
 ![The hint of hypothesis 3 of the example: a line of severity IV without a recommendation that isolates the inventory.](images/screens_pha/pha_14_hints.png)
 
-*Figure 19: The hint of hypothesis 3 of the example: a line of severity IV without a recommendation that isolates the inventory.*
+*Figure 20: The hint of hypothesis 3 of the example: a line of severity IV without a recommendation that isolates the inventory.*
 
 
 
@@ -490,7 +517,7 @@ The worksheet has 28 accident hypotheses (figure [10](#fig:pha_worksheet)): 7 a
 
 The risk contours count 172 scenarios with a frequency (figure [11](#fig:pha_risk)). The highest individual risk is $1.7\times10^{-4}$ per year, at the items, and the fence reaches $6.9\times10^{-6}$ per year, which is in the ALARP band of the public criterion. The control room has a location risk of $2.2\times10^{-5}$ and a person risk of $5.1\times10^{-6}$ per year. The F-N curve goes up to 6 deaths, from the explosions of the ruptures of the lines in the F weather, and stays in the ALARP band, and the potential loss of life is $1.9\times10^{-4}$ per year.
 
-When DWSIM proposes the work points and groups, it adds 5 points and the two groups. The five control valves are the only noise sources: PV-200 is the loudest, with 89.7 dB(A) of sound power, and the highest level of the map is 80.1 dB(A) next to it (figure [13](#fig:pha_noise)). The 17 emission points leak 0.632 kg/h in all, and the groups breathe 0.076 and 0.078 ppm of n-hexane against the NIOSH REL of 50 ppm. V-100 is the only hot surface, at 31.5 °C, and the hottest hour of both groups has a WBGT of 22.5 °C against limits of 30.8 and 30.0 °C (figure [14](#fig:pha_heat)). The only manual valve, FV-100, has its handwheel 2020 mm above the grade, which is out of reach, so it needs a platform, a chain wheel or an extension stem. The risk inventory has 17 risks, all of them low except the manual valves of the field operators, which are high (figure [15](#fig:pha_pgr)). The risk map has 10 risks at 6 places: 2 large, 5 medium and 3 small (figure [16](#fig:pha_riskmap)).
+When DWSIM proposes the work points and groups, it adds 5 points and the two groups. The five control valves are the only noise sources: PV-200 is the loudest, with 89.7 dB(A) of sound power, and the highest level of the map is 80.1 dB(A) next to it (figure [14](#fig:pha_noise)). The 17 emission points leak 0.632 kg/h in all, and the groups breathe 0.076 and 0.078 ppm of n-hexane against the NIOSH REL of 50 ppm. V-100 is the only hot surface, at 31.5 °C, and the hottest hour of both groups has a WBGT of 22.5 °C against limits of 30.8 and 30.0 °C (figure [15](#fig:pha_heat)). The only manual valve, FV-100, has its handwheel 2020 mm above the grade, which is out of reach, so it needs a platform, a chain wheel or an extension stem. The risk inventory has 17 risks, all of them low except the manual valves of the field operators, which are high (figure [16](#fig:pha_pgr)). The risk map has 10 risks at 6 places: 2 large, 5 medium and 3 small (figure [17](#fig:pha_riskmap)).
 
 #### Limitations
 

@@ -313,6 +313,33 @@ Tabel di sebelah kiri tab memberikan risiko di pagar dan di setiap bangunan: ris
 
 
 
+#### Integritas dan inspeksi {#sec:pha_integrity}
+
+Tab **Integritas** adalah inspeksi berbasis risiko untuk pabrik dengan gaya API RP 580 dan API RP 581. Tab ini mengelompokkan jalur dan peralatan ke dalam loop korosi, menempatkan titik pengukuran ketebalan padanya, dan dari pembacaan menghitung laju korosi, sisa umur, risiko pada matriks 5x5, dan tanggal inspeksi berikutnya untuk setiap titik. **Mulai studi** mengusulkan loop dan sebuah titik pengukuran ketebalan pada setiap jalur model 3D pabrik dan pada setiap shell bejana, tangki, kolom, atau penukar panas.
+
+- **Loop korosi:** DWSIM memeriksa setiap aliran untuk air bebas, CO2, H2S, oksigen, dan klorida, serta rentang suhunya (di bawah 60 °C, 60 sampai 260 °C, di atas 260 °C). Sebuah operasi unit mengambil lingkungan dari inlet pertamanya, dan dua objek yang bersebelahan berada dalam loop yang sama jika lingkungannya sama. Sebuah loop memakai baja karbon (baja karbon suhu rendah di bawah -29 °C, atau 304L di bawah -46 °C) dan toleransi korosi 3 mm, atau 1.5 mm jika loop itu kering; tim dapat mengubah keduanya. **Usulkan loop lagi** mengusulkan loop dari aliran dalam keadaannya saat ini, untuk diterima atau dibuang.
+
+- **Mekanisme kerusakan:** korosi CO2, H2S, dan oksigen basah serta retak tegangan sulfida (NACE MR0175 / ISO 15156) untuk baja karbon dan baja paduan rendah, retak korosi tegangan klorida pada baja tahan karat austenitik di atas 60 °C, sulfidasi suhu tinggi di atas 260 °C dengan H2S, patah getas di bawah batas material, penurunan tegangan izin di atas batas suhunya, dan erosi di atas kecepatan erosional API RP 14E. Laju prediksi untuk baja karbon dan baja paduan rendah berasal dari model CO2, H2S, dan oksigen ekstensi Corrosion and Scaling pada aliran terburuk dari loop, dan tim dapat mengetikkan laju sendiri untuk loop tersebut.
+
+- **Titik pengukuran ketebalan:** ketebalan nominal sebuah jalur adalah dindingnya dalam model 3D, dan ketebalan nominal sebuah shell adalah pelat pertama di atas ketebalan yang diperlukan ditambah toleransi korosi. Ketebalan yang diperlukan mengikuti desain tekanan ASME B31.3 untuk pipa dan ASME VIII UG-27 untuk shell, pada 1.1 kali tekanan operasi, dengan minimum struktural 1.8 mm untuk pipa dan 2.5 mm untuk shell. Setiap pembacaan menyimpan tanggalnya, siapa yang mengambilnya, dan metodenya, dan **Impor pembacaan...** membacanya dari berkas teks dengan satu pembacaan per baris (titik; tanggal; ketebalan dalam mm; diambil oleh; metode).
+
+- **Laju dan sisa umur:** laju jangka panjang dihitung dari pembacaan pertama (atau dari ketebalan nominal dan tanggal mulai beroperasi) sampai pembacaan terakhir, dan laju jangka pendek dihitung dari pembacaan sebelum yang terakhir (API 570). Sebuah titik memakai yang lebih besar antara kedua laju ini dan laju loop-nya. Ketebalannya pada tanggal studi adalah pembacaan terakhir dikurangi laju dikalikan jumlah tahun sejak saat itu, dan sisa umurnya adalah ketebalan di atas ketebalan yang diperlukan dibagi laju.
+
+- **Risiko:** kategori probabilitas berasal dari sisa umur (kategori 1 mulai 20 tahun, 2 mulai 10, 3 mulai 5, 4 mulai 2, dan 5 di bawahnya), naik satu kategori jika titik tidak memiliki pembacaan atau jika pembacaan terakhirnya lebih tua dari interval terpanjang, dan paling sedikit kategori 3 jika ada mekanisme retak. Kategori konsekuensi berasal dari luas area tempat pelepasan item dalam PrHA mencapai letalitas 1 % di luar ruangan, dibobot dengan frekuensinya, dari A (sampai 100 ft$^2$, 9.3 m$^2$) hingga E (di atas 10000 ft$^2$, 929 m$^2$). Jumlah kedua kategori memberikan tingkat risiko: sampai 4 rendah, 5 dan 6 sedang, 7 dan 8 sedang-tinggi, serta 9 dan 10 tinggi.
+
+- **Rencana inspeksi:** inspeksi berikutnya adalah tanggal pembacaan terakhir ditambah yang lebih kecil antara interval terpanjang untuk tingkat risikonya (10, 5, 3, dan 1 tahun) dan setengah sisa umur (API 510, API 570). Titik tanpa pembacaan memerlukan pembacaan dasar, dan titik yang berada pada atau di bawah ketebalan yang diperlukan memerlukan penilaian kelayakan operasi (API 579-1) atau perbaikan. Kolom **Metode** mengusulkan pengukuran ketebalan ultrasonik untuk penipisan umum, pemindaian ultrasonik atau radiografi profil untuk penipisan lokal, dan pemeriksaan las untuk retak.
+
+
+
+<a id="fig:pha_integrity"></a>
+![Titik pengukuran ketebalan pada contoh beserta laju, sisa umur, risiko, dan inspeksi berikutnya, serta pembacaan shell V-100.](images/screens_pha/integrity_points.png)
+
+*Gambar 13: Titik pengukuran ketebalan pada contoh beserta laju, sisa umur, risiko, dan inspeksi berikutnya, serta pembacaan shell V-100.*
+
+
+
+**Tampilkan dalam 3D** menggambar setiap loop dengan warna risiko titik terburuknya dan setiap titik pengukuran ketebalan sebagai penanda yang dapat diseret pengguna ke tempatnya pada pipa. Jendela Laporan memiliki bagian **Integritas dan inspeksi**, asisten AI membaca dan mengubah studi ini dengan alat integritasnya, dan tutorial *Integritas dan inspeksi pabrik* membahas contohnya langkah demi langkah. Batas kategori, luas, dan interval adalah nilai bawaan DWSIM yang diambil dari ringkasan publik API 580/581, API 510, dan API 570, dan tab **Pengaturan** pada studi ini memungkinkan tim menetapkan nilainya sendiri; probabilitas adalah skala semikuantitatif berdasarkan sisa umur dan tidak menggantikan faktor kerusakan API 581.
+
 #### Kesehatan Kerja {#sec:pha_health}
 
 Kecelakaan adalah kejadian yang jarang. Orang-orang yang menjalankan pabrik juga bertemu dengan agen-agennya setiap hari, dalam dosis kecil: kebisingan katup dan mesin, uap yang bocor dari fitting, panas dari peralatan yang panas, dan tenaga untuk mengoperasikan katup manual. Grup **Kesehatan kerja** (*Occupational health*) pada jendela memperkirakan pajanan ini dari flowsheet yang sama, model pabrik 3D yang sama, dan lokasi yang sama. Hasilnya adalah perkiraan dari model, yang berguna untuk merencanakan pengukuran dan pengendalian, dan hasil ini tidak menggantikan pengukuran yang diwajibkan oleh standar.
@@ -352,7 +379,7 @@ Tab **Kebisingan** (*Noise*) menghitung daya bunyi katup kendali pada flowsheet 
 <a id="fig:pha_noise"></a>
 ![Tab Kebisingan pada contoh: sumber, dosis harian kelompok, dan level di titik kerja.](images/screens_pha/pha_17_noise.png)
 
-*Gambar 13: Tab Kebisingan pada contoh: sumber, dosis harian kelompok, dan level di titik kerja.*
+*Gambar 14: Tab Kebisingan pada contoh: sumber, dosis harian kelompok, dan level di titik kerja.*
 
 
 
@@ -369,7 +396,7 @@ Tab **Panas** (*Heat*) menemukan permukaan panas pada model pabrik 3D, yang lebi
 <a id="fig:pha_heat"></a>
 ![Tab Panas pada contoh: permukaan panas, jam terpanas setiap kelompok, dan lingkungan termal di titik kerja.](images/screens_pha/pha_19_heat.png)
 
-*Gambar 14: Tab Panas pada contoh: permukaan panas, jam terpanas setiap kelompok, dan lingkungan termal di titik kerja.*
+*Gambar 15: Tab Panas pada contoh: permukaan panas, jam terpanas setiap kelompok, dan lingkungan termal di titik kerja.*
 
 
 
@@ -396,7 +423,7 @@ Tab **Inventaris risiko** (*Risk inventory*; **Inventaris PGR** pada kerangka Br
 <a id="fig:pha_pgr"></a>
 ![Inventaris risiko pada contoh, dengan matriks probabilitas dan keparahannya.](images/screens_pha/pha_21_pgr.png)
 
-*Gambar 15: Inventaris risiko pada contoh, dengan matriks probabilitas dan keparahannya.*
+*Gambar 16: Inventaris risiko pada contoh, dengan matriks probabilitas dan keparahannya.*
 
 
 
@@ -409,18 +436,18 @@ Peta risiko adalah gambar pabrik dengan lingkaran di setiap tempat orang menghad
 <a id="fig:pha_riskmap"></a>
 ![Tab Peta risiko pada contoh: 10 risiko yang diusulkan DWSIM di 6 tempat.](images/screens_pha/pha_22_risk_map.png)
 
-*Gambar 16: Tab Peta risiko pada contoh: 10 risiko yang diusulkan DWSIM di 6 tempat.*
+*Gambar 17: Tab Peta risiko pada contoh: 10 risiko yang diusulkan DWSIM di 6 tempat.*
 
 
 
-**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar lingkaran di bawah setiap tempat, dan **Tampilkan dalam 3D** (*Show in 3D*) menggambar cincin di permukaan tanah untuk setiap risiko dengan warna kelompoknya (Gambar [17](#fig:pha_3d_riskmap)). **Simpan poster...** (*Save the poster...*) menuliskan peta pada halaman A3 lanskap, sebagai PDF atau PNG, dengan denah dan tabel risiko (Gambar [18](#fig:pha_poster)). **Formulir dokumen...** (*Document form...*), di samping **Ekspor ke Excel...**, memilih formulir buku kerja dan poster, Petrobras N-381 atau ISO 7200, dan mengisi kolom-kolomnya (bagian [Formulir dokumen](247-gambar-dengan-cadcraft.md#sec:document_forms)).
+**Tampilkan di denah tata letak** (*Show on the plot plan*) menggambar lingkaran di bawah setiap tempat, dan **Tampilkan dalam 3D** (*Show in 3D*) menggambar cincin di permukaan tanah untuk setiap risiko dengan warna kelompoknya (Gambar [18](#fig:pha_3d_riskmap)). **Simpan poster...** (*Save the poster...*) menuliskan peta pada halaman A3 lanskap, sebagai PDF atau PNG, dengan denah dan tabel risiko (Gambar [19](#fig:pha_poster)). **Formulir dokumen...** (*Document form...*), di samping **Ekspor ke Excel...**, memilih formulir buku kerja dan poster, Petrobras N-381 atau ISO 7200, dan mengisi kolom-kolomnya (bagian [Formulir dokumen](247-gambar-dengan-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![Peta risiko pada contoh di jendela 3D.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Gambar 17: Peta risiko pada contoh di jendela 3D.*
+*Gambar 18: Peta risiko pada contoh di jendela 3D.*
 
 
 
@@ -429,7 +456,7 @@ Peta risiko adalah gambar pabrik dengan lingkaran di setiap tempat orang menghad
 <a id="fig:pha_poster"></a>
 ![Poster peta risiko pada contoh, pada halaman A3.](images/screens_pha/pha_22b_poster.png)
 
-*Gambar 18: Poster peta risiko pada contoh, pada halaman A3.*
+*Gambar 19: Poster peta risiko pada contoh, pada halaman A3.*
 
 
 
@@ -454,7 +481,7 @@ Tombol di bawah panel mengirim permintaan ke asisten AI DWSIM tentang apa yang d
 <a id="fig:pha_hints"></a>
 ![Petunjuk hipotesis 3 pada contoh: baris dengan keparahan IV tanpa rekomendasi yang mengisolasi inventaris.](images/screens_pha/pha_14_hints.png)
 
-*Gambar 19: Petunjuk hipotesis 3 pada contoh: baris dengan keparahan IV tanpa rekomendasi yang mengisolasi inventaris.*
+*Gambar 20: Petunjuk hipotesis 3 pada contoh: baris dengan keparahan IV tanpa rekomendasi yang mengisolasi inventaris.*
 
 
 
@@ -490,7 +517,7 @@ Lembar kerja memiliki 28 hipotesis kecelakaan (gambar [10](#fig:pha_worksheet))
 
 Kontur risiko menghitung 172 skenario yang memiliki frekuensi (Gambar [11](#fig:pha_risk)). Risiko individu tertinggi adalah $1.7\times10^{-4}$ per tahun, di item, dan di pagar risiko mencapai $6.9\times10^{-6}$ per tahun, yang berada dalam pita ALARP kriteria publik. Ruang kendali memiliki risiko lokasi $2.2\times10^{-5}$ dan risiko orang $5.1\times10^{-6}$ per tahun. Kurva F-N naik sampai 6 kematian, dari ledakan akibat pecahnya jalur pada cuaca F, dan tetap berada dalam pita ALARP, dan potensi kehilangan nyawa adalah $1.9\times10^{-4}$ per tahun.
 
-Ketika DWSIM mengusulkan titik kerja dan kelompok, DWSIM menambahkan 5 titik dan kedua kelompok. Kelima katup kendali adalah satu-satunya sumber kebisingan: PV-200 adalah yang paling bising, dengan daya bunyi 89.7 dB(A), dan level tertinggi pada peta adalah 80.1 dB(A) di dekatnya (Gambar [13](#fig:pha_noise)). Sebanyak 17 titik emisi bocor total 0.632 kg/h, dan kelompok-kelompok menghirup 0.076 dan 0.078 ppm n-heksana terhadap NIOSH REL 50 ppm. V-100 adalah satu-satunya permukaan panas, pada 31.5 °C, dan jam terpanas kedua kelompok memiliki WBGT 22.5 °C terhadap batas 30.8 dan 30.0 °C (Gambar [14](#fig:pha_heat)). Satu-satunya katup manual, FV-100, memiliki roda tangan 2020 mm di atas permukaan tanah, yang berada di luar jangkauan, sehingga katup itu memerlukan platform, roda rantai, atau batang perpanjangan. Inventaris risiko memiliki 17 risiko, dan semuanya rendah kecuali katup manual operator lapangan, yang tinggi (Gambar [15](#fig:pha_pgr)). Peta risiko memiliki 10 risiko di 6 tempat: 2 besar, 5 sedang, dan 3 kecil (Gambar [16](#fig:pha_riskmap)).
+Ketika DWSIM mengusulkan titik kerja dan kelompok, DWSIM menambahkan 5 titik dan kedua kelompok. Kelima katup kendali adalah satu-satunya sumber kebisingan: PV-200 adalah yang paling bising, dengan daya bunyi 89.7 dB(A), dan level tertinggi pada peta adalah 80.1 dB(A) di dekatnya (Gambar [14](#fig:pha_noise)). Sebanyak 17 titik emisi bocor total 0.632 kg/h, dan kelompok-kelompok menghirup 0.076 dan 0.078 ppm n-heksana terhadap NIOSH REL 50 ppm. V-100 adalah satu-satunya permukaan panas, pada 31.5 °C, dan jam terpanas kedua kelompok memiliki WBGT 22.5 °C terhadap batas 30.8 dan 30.0 °C (Gambar [15](#fig:pha_heat)). Satu-satunya katup manual, FV-100, memiliki roda tangan 2020 mm di atas permukaan tanah, yang berada di luar jangkauan, sehingga katup itu memerlukan platform, roda rantai, atau batang perpanjangan. Inventaris risiko memiliki 17 risiko, dan semuanya rendah kecuali katup manual operator lapangan, yang tinggi (Gambar [16](#fig:pha_pgr)). Peta risiko memiliki 10 risiko di 6 tempat: 2 besar, 5 sedang, dan 3 kecil (Gambar [17](#fig:pha_riskmap)).
 
 #### Keterbatasan
 

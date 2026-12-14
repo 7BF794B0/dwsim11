@@ -313,6 +313,33 @@ Le tableau à gauche de l’onglet donne le risque à la clôture et à chaque b
 
 
 
+#### Intégrité et inspection {#sec:pha_integrity}
+
+L’onglet **Intégrité** est une inspection basée sur le risque de l’installation, dans l’esprit de l’API RP 580 et de l’API RP 581. Il regroupe les lignes et les équipements en boucles de corrosion, place des points de mesure d’épaisseur sur eux, et calcule à partir des relevés la vitesse de corrosion, la durée de vie résiduelle, le risque sur une matrice 5x5 et la date de la prochaine inspection de chaque point. **Démarrer l’étude** propose les boucles et un point de mesure d’épaisseur sur chaque ligne du modèle 3D de l’installation et sur chaque virole d’une capacité, d’un réservoir, d’une colonne ou d’un échangeur.
+
+- **Boucles de corrosion :** DWSIM examine dans chaque courant la présence d’eau libre, de CO2, d’H2S, d’oxygène et de chlorures, ainsi que sa plage de température (en dessous de 60 °C, de 60 à 260 °C, au-dessus de 260 °C). Une opération unitaire prend l’environnement de sa première entrée, et deux voisins partagent une boucle lorsque leurs environnements sont identiques. Une boucle reçoit de l’acier au carbone (de l’acier au carbone basse température en dessous de -29 °C, ou du 304L en dessous de -46 °C) et une surépaisseur de corrosion de 3 mm, ou de 1,5 mm lorsqu’elle est sèche ; l’équipe peut modifier les deux. **Proposer de nouveau les boucles** propose les boucles à partir des courants tels qu’ils sont maintenant, et vous pouvez les accepter ou les rejeter.
+
+- **Mécanismes de dégradation :** la corrosion humide par le CO2, l’H2S et l’oxygène et la fissuration sous contrainte par les sulfures (NACE MR0175 / ISO 15156) pour les aciers au carbone et faiblement alliés, la corrosion sous contrainte par les chlorures des aciers inoxydables austénitiques au-dessus de 60 °C, la sulfuration à haute température au-dessus de 260 °C en présence d’H2S, la rupture fragile en dessous de la limite du matériau, une contrainte admissible réduite au-dessus de sa limite de température, et l’érosion au-dessus de la vitesse d’érosion de l’API RP 14E. La vitesse prédite de l’acier au carbone et de l’acier faiblement allié vient des modèles CO2, H2S et oxygène de l’extension Corrosion et entartrage, appliqués au courant le plus défavorable de la boucle, et l’équipe peut saisir sa propre vitesse pour la boucle.
+
+- **Points de mesure d’épaisseur :** l’épaisseur nominale d’une ligne est sa paroi dans le modèle 3D, et celle d’une virole est la tôle immédiatement supérieure à l’épaisseur requise plus la surépaisseur de corrosion. L’épaisseur requise suit le calcul en pression de l’ASME B31.3 pour les tuyauteries et de l’ASME VIII UG-27 pour les viroles, à 1,1 fois la pression de service, avec un minimum structurel de 1,8 mm pour les tuyauteries et de 2,5 mm pour les viroles. Les relevés portent leur date, la personne qui les a faits et la méthode, et **Importer des relevés...** les lit dans un fichier texte qui contient un relevé par ligne (point ; date ; épaisseur en mm ; relevé par ; méthode).
+
+- **Vitesses et durée de vie résiduelle :** la vitesse à long terme va du premier relevé (ou de l’épaisseur nominale et de la date de mise en service) jusqu’au dernier, et la vitesse à court terme va de l’avant-dernier relevé jusqu’au dernier (API 570). Un point prend la plus grande de ces vitesses et de la vitesse de sa boucle. Son épaisseur à la date de l’étude est le dernier relevé moins la vitesse multipliée par les années écoulées depuis, et sa durée de vie résiduelle est l’épaisseur au-dessus de l’épaisseur requise divisée par la vitesse.
+
+- **Risque :** la catégorie de probabilité vient de la durée de vie résiduelle (catégorie 1 à partir de 20 ans, 2 à partir de 10, 3 à partir de 5, 4 à partir de 2, et 5 en dessous). Elle monte d’une catégorie lorsque le point n’a pas de relevés ou lorsque son dernier relevé est plus ancien que l’intervalle maximal, et elle est au moins de 3 lorsqu’il y a un mécanisme de fissuration. La catégorie de conséquence vient de l’aire où les rejets de l’équipement dans l’APR atteignent 1 % de létalité en extérieur, pondérée par leurs fréquences, de A (jusqu’à 100 ft$^2$, 9,3 m$^2$) à E (au-delà de 10000 ft$^2$, 929 m$^2$). La somme des deux catégories donne le niveau de risque : jusqu’à 4, il est faible, à 5 et 6 moyen, à 7 et 8 moyen-élevé, et à 9 et 10 élevé.
+
+- **Plan d’inspection :** la prochaine inspection est la date du dernier relevé plus la plus petite valeur entre l’intervalle maximal du niveau de risque (10, 5, 3 et 1 ans) et la moitié de la durée de vie résiduelle (API 510, API 570). Un point sans relevés demande un relevé de référence, et un point qui est à son épaisseur requise ou en dessous demande une évaluation de l’aptitude au service (API 579-1) ou une réparation. La colonne **Méthode** propose la mesure d’épaisseur par ultrasons pour un amincissement général, le balayage par ultrasons ou la radiographie de profil pour un amincissement localisé, et le contrôle des soudures pour la fissuration.
+
+
+
+<a id="fig:pha_integrity"></a>
+![Les points de mesure d’épaisseur de l’exemple avec leurs vitesses, leurs durées de vie résiduelles, leur risque et leurs prochaines inspections, et les relevés de la virole de V-100.](images/screens_pha/integrity_points.png)
+
+*Figure 13: Les points de mesure d’épaisseur de l’exemple avec leurs vitesses, leurs durées de vie résiduelles, leur risque et leurs prochaines inspections, et les relevés de la virole de V-100.*
+
+
+
+**Afficher en 3D** dessine chaque boucle dans la couleur du risque de son point le plus défavorable, et chaque point de mesure d’épaisseur sous forme d’un repère que l’utilisateur peut faire glisser à sa place sur la tuyauterie. La fenêtre Rapport a la section **Intégrité et inspection**, l’assistant IA lit et modifie l’étude avec ses outils d’intégrité, et le tutoriel *Intégrité et inspection de l’installation* traite l’exemple pas à pas. Les bornes des catégories, les aires et les intervalles sont les valeurs par défaut de DWSIM, tirées de résumés publics de l’API 580/581, de l’API 510 et de l’API 570, et l’onglet **Paramètres** de l’étude permet à l’équipe d’indiquer les siennes ; la probabilité est une échelle semi-quantitative fondée sur la durée de vie résiduelle, et elle ne remplace pas les facteurs de dommage de l’API 581.
+
 #### Santé au travail {#sec:pha_health}
 
 Les accidents sont des événements rares. Les personnes qui conduisent l’installation rencontrent aussi ses agents tous les jours, à petites doses : le bruit des vannes et des machines, les vapeurs qui fuient des raccords, la chaleur des équipements chauds et l’effort de manœuvre des vannes manuelles. Le groupe **Santé au travail** (*Occupational health*) de la fenêtre estime ces expositions à partir du même schéma de procédé, du même modèle 3D de l’installation et du même site. Les résultats sont des estimations issues de modèles, qui servent à planifier les mesurages et les mesures de maîtrise, et ils ne remplacent pas les mesurages qu’exigent les normes.
@@ -352,7 +379,7 @@ L’onglet **Bruit** (*Noise*) calcule la puissance acoustique des vannes de ré
 <a id="fig:pha_noise"></a>
 ![L’onglet Bruit de l’exemple : les sources, la dose journalière des groupes et le niveau aux postes de travail.](images/screens_pha/pha_17_noise.png)
 
-*Figure 13: L’onglet Bruit de l’exemple : les sources, la dose journalière des groupes et le niveau aux postes de travail.*
+*Figure 14: L’onglet Bruit de l’exemple : les sources, la dose journalière des groupes et le niveau aux postes de travail.*
 
 
 
@@ -369,7 +396,7 @@ L’onglet **Chaleur** (*Heat*) trouve les surfaces chaudes du modèle 3D de l�
 <a id="fig:pha_heat"></a>
 ![L’onglet Chaleur de l’exemple : la surface chaude, l’heure la plus chaude de chaque groupe et l’ambiance thermique aux postes de travail.](images/screens_pha/pha_19_heat.png)
 
-*Figure 14: L’onglet Chaleur de l’exemple : la surface chaude, l’heure la plus chaude de chaque groupe et l’ambiance thermique aux postes de travail.*
+*Figure 15: L’onglet Chaleur de l’exemple : la surface chaude, l’heure la plus chaude de chaque groupe et l’ambiance thermique aux postes de travail.*
 
 
 
@@ -396,7 +423,7 @@ L’onglet **Inventaire des risques** (*Risk inventory*) (**Inventaire du PGR** 
 <a id="fig:pha_pgr"></a>
 ![L’inventaire des risques de l’exemple, avec sa matrice de probabilité et de gravité.](images/screens_pha/pha_21_pgr.png)
 
-*Figure 15: L’inventaire des risques de l’exemple, avec sa matrice de probabilité et de gravité.*
+*Figure 16: L’inventaire des risques de l’exemple, avec sa matrice de probabilité et de gravité.*
 
 
 
@@ -409,18 +436,18 @@ Une carte des risques est un dessin de l’installation avec un cercle à chaque
 <a id="fig:pha_riskmap"></a>
 ![L’onglet Carte des risques de l’exemple : les 10 risques que DWSIM propose à 6 endroits.](images/screens_pha/pha_22_risk_map.png)
 
-*Figure 16: L’onglet Carte des risques de l’exemple : les 10 risques que DWSIM propose à 6 endroits.*
+*Figure 17: L’onglet Carte des risques de l’exemple : les 10 risques que DWSIM propose à 6 endroits.*
 
 
 
-**Afficher sur le plan d’implantation** (*Show on the plot plan*) trace les cercles sous chaque endroit, et **Afficher en 3D** (*Show in 3D*) trace un anneau sur le sol pour chaque risque dans la couleur de son groupe (figure [17](#fig:pha_3d_riskmap)). **Enregistrer l’affiche...** (*Save the poster...*) écrit la carte sur des pages A3 au format paysage, en PDF ou en PNG, avec le plan et le tableau des risques (figure [18](#fig:pha_poster)). **Cartouche du document...** (*Document form...*), à côté de **Exporter vers Excel...**, choisit le cartouche du classeur et de l’affiche, Petrobras N-381 ou ISO 7200, et en remplit les champs (section [Cartouches des documents](247-plans-avec-cadcraft.md#sec:document_forms)).
+**Afficher sur le plan d’implantation** (*Show on the plot plan*) trace les cercles sous chaque endroit, et **Afficher en 3D** (*Show in 3D*) trace un anneau sur le sol pour chaque risque dans la couleur de son groupe (figure [18](#fig:pha_3d_riskmap)). **Enregistrer l’affiche...** (*Save the poster...*) écrit la carte sur des pages A3 au format paysage, en PDF ou en PNG, avec le plan et le tableau des risques (figure [19](#fig:pha_poster)). **Cartouche du document...** (*Document form...*), à côté de **Exporter vers Excel...**, choisit le cartouche du classeur et de l’affiche, Petrobras N-381 ou ISO 7200, et en remplit les champs (section [Cartouches des documents](247-plans-avec-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![La carte des risques de l’exemple dans la fenêtre 3D.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Figure 17: La carte des risques de l’exemple dans la fenêtre 3D.*
+*Figure 18: La carte des risques de l’exemple dans la fenêtre 3D.*
 
 
 
@@ -429,7 +456,7 @@ Une carte des risques est un dessin de l’installation avec un cercle à chaque
 <a id="fig:pha_poster"></a>
 ![L’affiche de la carte des risques de l’exemple, sur une page A3.](images/screens_pha/pha_22b_poster.png)
 
-*Figure 18: L’affiche de la carte des risques de l’exemple, sur une page A3.*
+*Figure 19: L’affiche de la carte des risques de l’exemple, sur une page A3.*
 
 
 
@@ -454,7 +481,7 @@ Les boutons sous le panneau envoient une demande à l’assistant IA de DWSIM su
 <a id="fig:pha_hints"></a>
 ![Le conseil de l’hypothèse 3 de l’exemple : une ligne de gravité IV sans recommandation qui isole l’inventaire.](images/screens_pha/pha_14_hints.png)
 
-*Figure 19: Le conseil de l’hypothèse 3 de l’exemple : une ligne de gravité IV sans recommandation qui isole l’inventaire.*
+*Figure 20: Le conseil de l’hypothèse 3 de l’exemple : une ligne de gravité IV sans recommandation qui isole l’inventaire.*
 
 
 
@@ -490,7 +517,7 @@ Le tableau compte 28 hypothèses d’accident (figure [10](#fig:pha_worksheet))
 
 Les contours de risque comptent 172 scénarios qui ont une fréquence (figure [11](#fig:pha_risk)). Le risque individuel le plus élevé est de $1.7\times10^{-4}$ par an, aux équipements, et la clôture atteint $6.9\times10^{-6}$ par an, ce qui se situe dans la zone ALARP du critère du public. La salle de contrôle a un risque du lieu de $2.2\times10^{-5}$ et un risque de la personne de $5.1\times10^{-6}$ par an. La courbe F-N monte jusqu’à 6 décès, à cause des explosions des ruptures des conduites dans la météo F, et reste dans la zone ALARP, et la perte potentielle de vies est de $1.9\times10^{-4}$ par an.
 
-Lorsque DWSIM propose les postes de travail et les groupes, il ajoute 5 points et les deux groupes. Les cinq vannes de régulation sont les seules sources de bruit : PV-200 est la plus bruyante, avec 89.7 dB(A) de puissance acoustique, et le niveau le plus élevé de la carte est de 80.1 dB(A) près d’elle (figure [13](#fig:pha_noise)). Les 17 points d’émission fuient 0.632 kg/h au total, et les groupes respirent 0.076 et 0.078 ppm de n-hexane pour un REL du NIOSH de 50 ppm. V-100 est la seule surface chaude, à 31.5 °C, et l’heure la plus chaude des deux groupes a un WBGT de 22.5 °C pour des limites de 30.8 et 30.0 °C (figure [14](#fig:pha_heat)). La seule vanne manuelle, FV-100, a son volant à 2020 mm au-dessus du sol, ce qui est hors de portée, donc elle a besoin d’une plate-forme, d’une roue à chaîne ou d’une rallonge de tige. L’inventaire des risques contient 17 risques, tous faibles sauf les vannes manuelles des opérateurs extérieurs, dont le risque est élevé (figure [15](#fig:pha_pgr)). La carte des risques contient 10 risques à 6 endroits : 2 grands, 5 moyens et 3 petits (figure [16](#fig:pha_riskmap)).
+Lorsque DWSIM propose les postes de travail et les groupes, il ajoute 5 points et les deux groupes. Les cinq vannes de régulation sont les seules sources de bruit : PV-200 est la plus bruyante, avec 89.7 dB(A) de puissance acoustique, et le niveau le plus élevé de la carte est de 80.1 dB(A) près d’elle (figure [14](#fig:pha_noise)). Les 17 points d’émission fuient 0.632 kg/h au total, et les groupes respirent 0.076 et 0.078 ppm de n-hexane pour un REL du NIOSH de 50 ppm. V-100 est la seule surface chaude, à 31.5 °C, et l’heure la plus chaude des deux groupes a un WBGT de 22.5 °C pour des limites de 30.8 et 30.0 °C (figure [15](#fig:pha_heat)). La seule vanne manuelle, FV-100, a son volant à 2020 mm au-dessus du sol, ce qui est hors de portée, donc elle a besoin d’une plate-forme, d’une roue à chaîne ou d’une rallonge de tige. L’inventaire des risques contient 17 risques, tous faibles sauf les vannes manuelles des opérateurs extérieurs, dont le risque est élevé (figure [16](#fig:pha_pgr)). La carte des risques contient 10 risques à 6 endroits : 2 grands, 5 moyens et 3 petits (figure [17](#fig:pha_riskmap)).
 
 #### Limites
 

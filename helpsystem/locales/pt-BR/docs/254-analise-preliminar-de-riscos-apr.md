@@ -313,6 +313,33 @@ A tabela à esquerda da aba dá o risco na cerca e em cada edificação: o risco
 
 
 
+#### Integridade e inspeção {#sec:pha_integrity}
+
+A aba **Integridade** é uma inspeção baseada em risco da planta no estilo da API RP 580 e da API RP 581. Ela agrupa as linhas e os equipamentos em circuitos de corrosão, coloca pontos de medição de espessura neles e calcula, a partir das leituras, a taxa de corrosão, a vida remanescente, o risco numa matriz 5x5 e a data da próxima inspeção de cada ponto. **Iniciar o estudo** propõe os circuitos e um ponto de medição de espessura em cada linha do modelo 3D da planta e em cada casco de um vaso, tanque, coluna ou trocador.
+
+- **Circuitos de corrosão:** o DWSIM verifica em cada corrente se há água livre, CO2, H2S, oxigênio e cloretos, e qual é a sua faixa de temperatura (abaixo de 60 °C, de 60 a 260 °C, acima de 260 °C). Uma operação unitária assume o ambiente da sua primeira entrada, e dois vizinhos compartilham um circuito quando os seus ambientes são iguais. Um circuito recebe aço carbono (aço carbono para baixa temperatura abaixo de -29 °C, ou 304L abaixo de -46 °C) e uma sobre-espessura de corrosão de 3 mm, ou de 1.5 mm quando ele é seco, e a equipe pode mudar as duas coisas. **Propor os circuitos de novo** propõe os circuitos a partir das correntes como elas estão agora, para que você os aceite ou descarte.
+
+- **Mecanismos de dano:** corrosão por CO2, H2S e oxigênio em meio úmido e trincamento sob tensão por sulfeto (NACE MR0175 / ISO 15156) para aços carbono e de baixa liga, corrosão sob tensão por cloretos de aços inoxidáveis austeníticos acima de 60 °C, sulfetação em alta temperatura acima de 260 °C com H2S, fratura frágil abaixo do limite do material, uma tensão admissível reduzida acima do seu limite de temperatura, e erosão acima da velocidade erosional da API RP 14E. A taxa prevista do aço carbono e do aço de baixa liga vem dos modelos de CO2, H2S e oxigênio da extensão Corrosion and Scaling, na pior corrente do circuito, e a equipe pode digitar a sua própria taxa para o circuito.
+
+- **Pontos de medição de espessura:** a espessura nominal de uma linha é a parede dela no modelo 3D, e a de um casco é a chapa acima da espessura requerida mais a sobre-espessura de corrosão. A espessura requerida segue o projeto à pressão da ASME B31.3 para tubulação e da ASME VIII UG-27 para cascos, a 1.1 vez a pressão de operação, com um mínimo estrutural de 1.8 mm para tubulação e de 2.5 mm para cascos. As leituras levam a sua data, quem as fez e o método, e **Importar leituras...** as lê de um arquivo de texto com uma leitura por linha (ponto; data; espessura em mm; feita por; método).
+
+- **Taxas e vida remanescente:** a taxa de longo prazo vai da primeira leitura (ou da espessura nominal e da data de entrada em serviço) até a última, e a taxa de curto prazo vai da penúltima leitura até a última (API 570). Um ponto usa a maior entre essas taxas e a taxa do seu circuito. A sua espessura na data do estudo é a última leitura menos a taxa multiplicada pelos anos desde então, e a sua vida remanescente é a espessura acima da requerida dividida pela taxa.
+
+- **Risco:** a categoria de probabilidade vem da vida remanescente (categoria 1 a partir de 20 anos, 2 a partir de 10, 3 a partir de 5, 4 a partir de 2, e 5 abaixo disso). Ela sobe uma categoria quando não há leituras ou quando a última leitura é mais antiga que o maior intervalo, e é pelo menos 3 quando há um mecanismo de trincamento. A categoria de consequência vem da área em que os vazamentos do item na APR atingem 1 % de letalidade ao ar livre, ponderada pelas suas frequências, de A (até 100 ft$^2$, 9.3 m$^2$) a E (acima de 10000 ft$^2$, 929 m$^2$). A soma das duas categorias dá o nível de risco: até 4 é baixo, 5 e 6 é médio, 7 e 8 é médio-alto, e 9 e 10 é alto.
+
+- **Plano de inspeção:** a próxima inspeção é a última leitura mais o menor entre o maior intervalo do nível de risco (10, 5, 3 e 1 anos) e a metade da vida remanescente (API 510, API 570). Um ponto sem leituras pede uma leitura de referência, e um ponto que está na espessura requerida ou abaixo dela pede uma avaliação de adequação ao uso (API 579-1) ou um reparo. A coluna **Método** propõe medição de espessura por ultrassom para perda de espessura generalizada, varredura ultrassônica ou radiografia de perfil para perda de espessura localizada, e as verificações das soldas para trincamento.
+
+
+
+<a id="fig:pha_integrity"></a>
+![Os pontos de medição de espessura do exemplo com as suas taxas, vidas remanescentes, risco e próximas inspeções, e as leituras do casco de V-100.](images/screens_pha/integrity_points.png)
+
+*Figura 13: Os pontos de medição de espessura do exemplo com as suas taxas, vidas remanescentes, risco e próximas inspeções, e as leituras do casco de V-100.*
+
+
+
+**Mostrar em 3D** desenha cada circuito na cor do risco do seu pior ponto e cada ponto de medição de espessura como um marcador que o usuário pode arrastar até o seu lugar no tubo. A janela Relatório tem a seção **Integridade e inspeção**, o assistente de IA lê e altera o estudo com as suas ferramentas de integridade, e o tutorial *Integridade e inspeção da planta* percorre o exemplo. Os limites das categorias, as áreas e os intervalos são os valores padrão do DWSIM, tirados de resumos públicos da API 580/581, da API 510 e da API 570, e a aba **Configurações** do estudo permite que a equipe defina os seus; a probabilidade é uma escala semiquantitativa a partir da vida remanescente e não substitui os fatores de dano da API 581.
+
 #### Saúde ocupacional {#sec:pha_health}
 
 Os acidentes são eventos raros. As pessoas que operam a planta também encontram os seus agentes todos os dias, em pequenas doses: o ruído das válvulas e das máquinas, os vapores que vazam dos acessórios, o calor dos equipamentos quentes e o esforço para operar as válvulas manuais. O grupo **Saúde ocupacional** (*Occupational health*) da janela estima essas exposições a partir do mesmo fluxograma, do mesmo modelo 3D da planta e do mesmo terreno. Os resultados são estimativas de modelos, que servem para planejar as medições e os controles, e eles não substituem as medições que as normas exigem.
@@ -352,7 +379,7 @@ A aba **Ruído** (*Noise*) calcula a potência sonora das válvulas de controle 
 <a id="fig:pha_noise"></a>
 ![A aba Ruído (<em>Noise</em>) do exemplo: as fontes, a dose diária dos grupos e o nível nos pontos de trabalho.](images/screens_pha/pha_17_noise.png)
 
-*Figura 13: A aba Ruído (<em>Noise</em>) do exemplo: as fontes, a dose diária dos grupos e o nível nos pontos de trabalho.*
+*Figura 14: A aba Ruído (<em>Noise</em>) do exemplo: as fontes, a dose diária dos grupos e o nível nos pontos de trabalho.*
 
 
 
@@ -369,7 +396,7 @@ A aba **Calor** (*Heat*) encontra as superfícies quentes do modelo 3D da planta
 <a id="fig:pha_heat"></a>
 ![A aba Calor (<em>Heat</em>) do exemplo: a superfície quente, a hora mais quente de cada grupo e o ambiente térmico nos pontos de trabalho.](images/screens_pha/pha_19_heat.png)
 
-*Figura 14: A aba Calor (<em>Heat</em>) do exemplo: a superfície quente, a hora mais quente de cada grupo e o ambiente térmico nos pontos de trabalho.*
+*Figura 15: A aba Calor (<em>Heat</em>) do exemplo: a superfície quente, a hora mais quente de cada grupo e o ambiente térmico nos pontos de trabalho.*
 
 
 
@@ -396,7 +423,7 @@ A aba **Inventário de riscos** (**Inventário do PGR** no referencial do Brasil
 <a id="fig:pha_pgr"></a>
 ![O inventário de riscos do exemplo, com a sua matriz de probabilidade e severidade.](images/screens_pha/pha_21_pgr.png)
 
-*Figura 15: O inventário de riscos do exemplo, com a sua matriz de probabilidade e severidade.*
+*Figura 16: O inventário de riscos do exemplo, com a sua matriz de probabilidade e severidade.*
 
 
 
@@ -409,18 +436,18 @@ Um mapa de riscos é um desenho da planta com um círculo em cada local onde as 
 <a id="fig:pha_riskmap"></a>
 ![A aba Mapa de riscos (<em>Risk map</em>) do exemplo: os 10 riscos que o DWSIM propõe em 6 locais.](images/screens_pha/pha_22_risk_map.png)
 
-*Figura 16: A aba Mapa de riscos (<em>Risk map</em>) do exemplo: os 10 riscos que o DWSIM propõe em 6 locais.*
+*Figura 17: A aba Mapa de riscos (<em>Risk map</em>) do exemplo: os 10 riscos que o DWSIM propõe em 6 locais.*
 
 
 
-**Mostrar na planta de locação** (*Show on the plot plan*) desenha os círculos embaixo de cada local, e **Mostrar em 3D** (*Show in 3D*) desenha um anel no solo para cada risco, na cor do seu grupo (figura [17](#fig:pha_3d_riskmap)). **Salvar o cartaz...** (*Save the poster...*) grava o mapa em páginas A3 em paisagem, como PDF ou PNG, com a planta e a tabela dos riscos (figura [18](#fig:pha_poster)). **Formulário do documento...** (*Document form...*), ao lado de **Exportar para o Excel...**, escolhe o formulário da pasta de trabalho e do cartaz, Petrobras N-381 ou ISO 7200, e preenche os seus campos (seção [Formulários dos documentos](247-desenhos-com-o-cadcraft.md#sec:document_forms)).
+**Mostrar na planta de locação** (*Show on the plot plan*) desenha os círculos embaixo de cada local, e **Mostrar em 3D** (*Show in 3D*) desenha um anel no solo para cada risco, na cor do seu grupo (figura [18](#fig:pha_3d_riskmap)). **Salvar o cartaz...** (*Save the poster...*) grava o mapa em páginas A3 em paisagem, como PDF ou PNG, com a planta e a tabela dos riscos (figura [19](#fig:pha_poster)). **Formulário do documento...** (*Document form...*), ao lado de **Exportar para o Excel...**, escolhe o formulário da pasta de trabalho e do cartaz, Petrobras N-381 ou ISO 7200, e preenche os seus campos (seção [Formulários dos documentos](247-desenhos-com-o-cadcraft.md#sec:document_forms)).
 
 
 
 <a id="fig:pha_3d_riskmap"></a>
 ![O mapa de riscos do exemplo na janela 3D.](images/screens_pha/pha_3d_risk_map.jpg)
 
-*Figura 17: O mapa de riscos do exemplo na janela 3D.*
+*Figura 18: O mapa de riscos do exemplo na janela 3D.*
 
 
 
@@ -429,7 +456,7 @@ Um mapa de riscos é um desenho da planta com um círculo em cada local onde as 
 <a id="fig:pha_poster"></a>
 ![O cartaz do mapa de riscos do exemplo, em uma página A3.](images/screens_pha/pha_22b_poster.png)
 
-*Figura 18: O cartaz do mapa de riscos do exemplo, em uma página A3.*
+*Figura 19: O cartaz do mapa de riscos do exemplo, em uma página A3.*
 
 
 
@@ -454,7 +481,7 @@ Os botões abaixo do painel enviam ao assistente de IA do DWSIM uma solicitaçã
 <a id="fig:pha_hints"></a>
 ![A dica da hipótese 3 do exemplo: uma linha de gravidade IV sem uma recomendação que isole o inventário.](images/screens_pha/pha_14_hints.png)
 
-*Figura 19: A dica da hipótese 3 do exemplo: uma linha de gravidade IV sem uma recomendação que isole o inventário.*
+*Figura 20: A dica da hipótese 3 do exemplo: uma linha de gravidade IV sem uma recomendação que isole o inventário.*
 
 
 
@@ -490,7 +517,7 @@ A planilha tem 28 hipóteses acidentais (figura [10](#fig:pha_worksheet)): 7 s�
 
 Os contornos de risco contam 172 cenários com frequência (figura [11](#fig:pha_risk)). O maior risco individual é $1.7\times10^{-4}$ por ano, nos itens, e a cerca chega a $6.9\times10^{-6}$ por ano, o que fica na faixa ALARP do critério do público. A sala de controle tem um risco do local de $2.2\times10^{-5}$ e um risco da pessoa de $5.1\times10^{-6}$ por ano. A curva F-N vai até 6 mortes, que vêm das explosões das rupturas das linhas na condição meteorológica F, e fica na faixa ALARP, e a perda potencial de vidas é $1.9\times10^{-4}$ por ano.
 
-Quando o DWSIM propõe os pontos de trabalho e os grupos, ele adiciona 5 pontos e os dois grupos. As cinco válvulas de controle são as únicas fontes de ruído: a PV-200 é a mais ruidosa, com 89.7 dB(A) de potência sonora, e o maior nível do mapa é 80.1 dB(A), ao lado dela (figura [13](#fig:pha_noise)). Os 17 pontos de emissão vazam 0.632 kg/h no total, e os grupos respiram 0.076 e 0.078 ppm de n-hexano diante do NIOSH REL de 50 ppm. O V-100 é a única superfície quente, a 31.5 °C, e a hora mais quente dos dois grupos tem um WBGT de 22.5 °C diante de limites de 30.8 e 30.0 °C (figura [14](#fig:pha_heat)). A única válvula manual, FV-100, tem o seu volante 2020 mm acima do solo, o que fica fora de alcance, por isso ela precisa de uma plataforma, de um volante de corrente ou de uma extensão de haste. O inventário de riscos tem 17 riscos, e todos são baixos, exceto as válvulas manuais dos operadores de campo, que são altas (figura [15](#fig:pha_pgr)). O mapa de riscos tem 10 riscos em 6 locais: 2 grandes, 5 médios e 3 pequenos (figura [16](#fig:pha_riskmap)).
+Quando o DWSIM propõe os pontos de trabalho e os grupos, ele adiciona 5 pontos e os dois grupos. As cinco válvulas de controle são as únicas fontes de ruído: a PV-200 é a mais ruidosa, com 89.7 dB(A) de potência sonora, e o maior nível do mapa é 80.1 dB(A), ao lado dela (figura [14](#fig:pha_noise)). Os 17 pontos de emissão vazam 0.632 kg/h no total, e os grupos respiram 0.076 e 0.078 ppm de n-hexano diante do NIOSH REL de 50 ppm. O V-100 é a única superfície quente, a 31.5 °C, e a hora mais quente dos dois grupos tem um WBGT de 22.5 °C diante de limites de 30.8 e 30.0 °C (figura [15](#fig:pha_heat)). A única válvula manual, FV-100, tem o seu volante 2020 mm acima do solo, o que fica fora de alcance, por isso ela precisa de uma plataforma, de um volante de corrente ou de uma extensão de haste. O inventário de riscos tem 17 riscos, e todos são baixos, exceto as válvulas manuais dos operadores de campo, que são altas (figura [16](#fig:pha_pgr)). O mapa de riscos tem 10 riscos em 6 locais: 2 grandes, 5 médios e 3 pequenos (figura [17](#fig:pha_riskmap)).
 
 #### Limitações
 
