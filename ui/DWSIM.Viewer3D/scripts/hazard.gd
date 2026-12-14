@@ -1350,7 +1350,8 @@ var _drag_id := ""
 ## A fixed detector of a fire and gas study ("detector", type "gas", "toxic", "path" or "flame"): a point detector
 ## on its post with the sphere of the reference cloud it sees ("r", mm), an open path as its two heads and the beam to
 ## "end", a flame detector as its head with the cone it sees ("az" and "el" in degrees in DWSIM's frame, "cone" the
-## full angle, "range" in m, drawn up to 12 m). With "movable" and an "id", the user drags it along the ground and the
+## full angle, "range" in m, drawn up to 12 m). Type "point" is a marker of its own without a post (a thickness point
+## of an integrity study, on its line or shell). With "movable" and an "id", the user drags it along the ground and the
 ## window sends "hazard.move" with the id and the new foot.
 func _detector(it: Dictionary) -> void:
 	var first := get_child_count()
@@ -1359,8 +1360,12 @@ func _detector(it: Dictionary) -> void:
 	var c := _color(it, "#1971c2")
 	var body := _steel(c, 0.2)
 	var post := _steel(Color(0.45, 0.47, 0.5), 0.6)
-	_cylinder(foot, at, 0.035, post, 8)
-	match str(it.get("type", "gas")):
+	var type := str(it.get("type", "gas"))
+	if type != "point":
+		_cylinder(foot, at, 0.035, post, 8)
+	match type:
+		"point":
+			_part_sphere(at, 0.14, body)
 		"path":
 			var end := SceneBuilder.vec(it.get("end", it.get("at", [0, 0, 0])))
 			_cylinder(Vector3(end.x, 0.0, end.z), end, 0.035, post, 8)
