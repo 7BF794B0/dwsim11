@@ -543,14 +543,15 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
         /// Writes the plant to a file, in the format of its extension: .glb (glTF 2.0, each item and line a node named by
         /// its tag with its kind and the values of its card as "extras"), .ifc (IFC 4, each item and line an element of
         /// its kind with its triangles and a property set "DWSIM") or .html (a web page with the plant inside and a viewer
-        /// of its own, for any browser). The DWSIM 3D window does it on its own, without a window on the screen. Returns
+        /// of its own, for any browser) or .obj (Wavefront, with its .mtl beside it: the triangles in metres in the plant's
+        /// frame with z up, an object per item, for dispersion and CFD programs). The DWSIM 3D window does it on its own, without a window on the screen. Returns
         /// the full path of the file. The trees, vehicles and people round the plant stay out of the GLB and the web
         /// page unless <paramref name="includeSurroundings"/> is true, because they make the files several times larger.
         /// </summary>
         public string Export(string path, int timeoutSeconds = 300, bool includeSurroundings = false)
         {
             var ext = (Path.GetExtension(path) ?? "").ToLowerInvariant();
-            if (ext != ".glb" && ext != ".ifc" && ext != ".html" && ext != ".htm") throw new Plant3DException("the plant exports to .glb, .ifc or .html files");
+            if (ext != ".glb" && ext != ".ifc" && ext != ".html" && ext != ".htm" && ext != ".obj") throw new Plant3DException("the plant exports to .glb, .ifc, .html or .obj files");
             var full = Path.GetFullPath(path);
             var folder = Path.GetDirectoryName(full);
             if (!string.IsNullOrEmpty(folder)) Directory.CreateDirectory(folder);

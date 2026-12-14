@@ -3007,7 +3007,7 @@ func ask_export(format: String) -> void:
 	dlg.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	dlg.access = FileDialog.ACCESS_FILESYSTEM
 	dlg.use_native_dialog = true
-	var filters := {"glb": tr("3D model (glTF, .glb)"), "ifc": tr("IFC 4 model (.ifc)"), "html": tr("Web page for any browser (.html)")}
+	var filters := {"glb": tr("3D model (glTF, .glb)"), "ifc": tr("IFC 4 model (.ifc)"), "html": tr("Web page for any browser (.html)"), "obj": tr("Obstacles for dispersion programs (OBJ, .obj)")}
 	dlg.filters = PackedStringArray(["*.%s ; %s" % [format, filters.get(format, format)]])
 	var base := scene_name if scene_name != "" else "plant"
 	if scene_file != "":
@@ -3015,11 +3015,11 @@ func ask_export(format: String) -> void:
 		base = scene_file.get_file().get_basename()
 	dlg.current_file = base + "." + format
 	var surroundings_option := tr("Include the trees, vehicles and people around the plant")
-	if format != "ifc":
+	if format != "ifc" and format != "obj":
 		dlg.add_option(surroundings_option, PackedStringArray(), 0)
 	dlg.file_selected.connect(func(path: String):
 		var file := path if path.get_extension().to_lower() == format else path + "." + format
-		exporter.with_surroundings = format != "ifc" and bool(dlg.get_selected_options().get(surroundings_option, 0))
+		exporter.with_surroundings = format != "ifc" and format != "obj" and bool(dlg.get_selected_options().get(surroundings_option, 0))
 		var wrong := exporter.export_to(file)
 		_show_toast(wrong if wrong != "" else tr("The plant was saved to %s.") % file)
 		dlg.queue_free())
@@ -3322,7 +3322,7 @@ func _run_offline() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--rounds":
 			crew.panel.visible = true
-	# "--export=<file>": writes the plant as GLB, IFC or a web page (by the extension) and quits; exit code 3 on failure;
+	# "--export=<file>": writes the plant as GLB, IFC, a web page or OBJ (by the extension) and quits; exit code 3 on failure;
 	# "--export-surroundings" keeps the trees, vehicles and people in the GLB and the web page
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--export-surroundings":

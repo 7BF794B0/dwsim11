@@ -1680,6 +1680,10 @@ msgstr "IFC-4-Modell (.ifc)"
 msgid "Web page for any browser (.html)"
 msgstr "Webseite für jeden Browser (.html)"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Obstacles for dispersion programs (OBJ, .obj)"
+msgstr "Hindernisse für Ausbreitungsprogramme (OBJ, .obj)"
+
 #: scripts/dock.gd
 msgid "Follow a person"
 msgstr "Einer Person folgen"
@@ -3327,8 +3331,8 @@ msgid "other equipment"
 msgstr "sonstige Ausrüstung"
 
 #: scripts/plant_export.gd
-msgid "The plant exports to .glb, .ifc or .html files."
-msgstr "Die Anlage wird in .glb-, .ifc- oder .html-Dateien exportiert."
+msgid "The plant exports to .glb, .ifc, .html or .obj files."
+msgstr "Die Anlage wird als .glb-, .ifc-, .html- oder .obj-Datei exportiert."
 
 #: scripts/plant_export.gd
 msgid "The plant couldn't be written as glTF."
@@ -5328,6 +5332,9 @@ msgstr "geschlossen"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "Breite"
+
+#~ msgid "The plant exports to .glb, .ifc or .html files."
+#~ msgstr "Die Anlage wird in .glb-, .ifc- oder .html-Dateien exportiert."
 
 #~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
 #~ msgstr "Die Anlage hat kein importiertes Modell: Importieren Sie zuerst eines im Umgebungsbereich."

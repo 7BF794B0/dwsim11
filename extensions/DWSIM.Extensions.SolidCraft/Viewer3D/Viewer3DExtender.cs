@@ -179,7 +179,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
 
         public string ID => "c4a81f3e-6b25-4d97-8e0a-2f5b7d913c68";
 
-        public string DisplayText => "Export 3D Plant (GLB, IFC, Web Page)...";
+        public string DisplayText => "Export 3D Plant (GLB, IFC, Web Page, OBJ)...";
 
         public byte[] DisplayImage => PlantModelExtender.Icon();
 
@@ -212,6 +212,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             new FileType { Text = DWSIM.Localization.L10n.T("IFC 4 model"), Extension = "ifc" },
             new FileType { Text = DWSIM.Localization.L10n.T("Web page for any browser, plant only"), Extension = "html" },
             new FileType { Text = DWSIM.Localization.L10n.T("Web page for any browser, with the trees, vehicles and people around the plant"), Extension = "html", Surroundings = true },
+            new FileType { Text = DWSIM.Localization.L10n.T("Obstacles for dispersion programs (OBJ)"), Extension = "obj" },
         };
 
         internal static string SuggestedName(IFlowsheet fs) => PlantModelExtender.ModelName(fs) + ".glb";

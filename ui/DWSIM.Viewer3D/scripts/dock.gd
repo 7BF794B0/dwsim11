@@ -142,6 +142,7 @@ func _groups() -> Array:
 			{"icon": "cube", "text": "3D model (glTF, .glb)", "action": func(): m.ask_export("glb")},
 			{"icon": "building-factory-2", "text": "IFC 4 model (.ifc)", "action": func(): m.ask_export("ifc")},
 			{"icon": "external-link", "text": "Web page for any browser (.html)", "action": func(): m.ask_export("html")},
+			{"icon": "box", "text": "Obstacles for dispersion programs (OBJ, .obj)", "action": func(): m.ask_export("obj")},
 		]},
 		{"id": "follow", "bar": "bottom", "icon": "users", "title": "Follow a person", "key": [KEY_J], "hint": "J",
 			"on": func(): return m.follow != null and m.follow.active},

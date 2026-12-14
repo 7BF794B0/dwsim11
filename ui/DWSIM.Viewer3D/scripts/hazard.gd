@@ -103,6 +103,8 @@ func show_effect(m: Dictionary) -> void:
 				_fireball(it, k)
 			"cloud":
 				_cloud(it)
+			"mesh":
+				_mesh(it)
 			"contour":
 				_outline(_ground_points(it.get("points", [])), _color(it, "#e8590c"), str(it.get("text", "")))
 			"route":
@@ -298,6 +300,40 @@ func _fireball(it: Dictionary, k: int) -> void:
 
 
 # --- clouds ------------------------------------------------------------------------------------
+
+## A surface given as triangles (an isosurface of a run in another program, such as DisperSim 3D): "vertices" as a flat
+## list of x, y, z in mm in the DWSIM frame, "triangles" as a flat list of their indices, drawn see-through.
+func _mesh(it: Dictionary) -> void:
+	var v: Array = it.get("vertices", [])
+	var t: Array = it.get("triangles", [])
+	if v.size() < 9 or t.size() < 3:
+		return
+	var c := _color(it, "#f2c94c")
+	var verts := PackedVector3Array()
+	for i in int(v.size() / 3):
+		var p := SceneBuilder.g(Vector3(float(v[3 * i]), float(v[3 * i + 1]), float(v[3 * i + 2])) * MM)
+		verts.append(p)
+		_keep(p)
+	var idx := PackedInt32Array()
+	for i in t:
+		idx.append(int(i))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = verts
+	arrays[Mesh.ARRAY_INDEX] = idx
+	var am := ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	mat.albedo_color = Color(c.r, c.g, c.b, float(it.get("alpha", 0.35)))
+	var mi := MeshInstance3D.new()
+	mi.mesh = am
+	mi.material_override = mat
+	add_child(mi)
+
 
 func _cloud(it: Dictionary) -> void:
 	var secs: Array = it.get("sections", [])

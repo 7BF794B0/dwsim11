@@ -4336,6 +4336,10 @@ msgid "Web page for any browser, with the trees, vehicles and people around the 
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Obstacles for dispersion programs (OBJ)"
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 #, csharp-format
 msgid "Exporting the 3D plant to {0}..."
 msgstr ""
@@ -4358,7 +4362,7 @@ msgid "Walk the Plant in VR (DWSIM 3D)"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
-msgid "Export 3D Plant (GLB, IFC, Web Page)..."
+msgid "Export 3D Plant (GLB, IFC, Web Page, OBJ)..."
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs

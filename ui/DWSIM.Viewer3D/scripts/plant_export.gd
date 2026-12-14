@@ -11,6 +11,9 @@ extends Node
 ##   rack, the structures and the buildings of the site come as proxies.
 ## - A web page: one HTML file with the GLB inside and a small viewer of its own (web/viewer.html) that turns, pans and
 ##   zooms the plant and shows the card of the clicked item, in any browser, without DWSIM and without the network.
+## - OBJ (Wavefront, with its .mtl beside it): the triangles of the items, the lines and the scenery in metres in the
+##   plant's frame (x east, y north, z up), one object per item named by its tag, a material per colour. Dispersion and
+##   CFD programs (DisperSim 3D among them) read it as obstacles.
 
 const VIEWER := "res://web/viewer.html"
 
@@ -37,8 +40,10 @@ func export_to(path: String) -> String:
 			last_error = _write_ifc(path)
 		"html", "htm":
 			last_error = _write_html(path)
+		"obj":
+			last_error = _write_obj(path)
 		_:
-			last_error = tr("The plant exports to .glb, .ifc or .html files.")
+			last_error = tr("The plant exports to .glb, .ifc, .html or .obj files.")
 	return last_error
 
 
@@ -415,4 +420,75 @@ func _write_ifc(path: String) -> String:
 		return tr("The file %s can't be written.") % path
 	f.store_string("\n".join(head) + "\n" + "\n".join(_lines) + "\nENDSEC;\nEND-ISO-10303-21;\n")
 	f.close()
+	return ""
+
+
+# --- OBJ --------------------------------------------------------------------------------------------------
+
+## The OBJ name of a colour, for its material.
+static func _mat_name(c: Color) -> String:
+	return "c%02x%02x%02x" % [int(round(c.r * 255)), int(round(c.g * 255)), int(round(c.b * 255))]
+
+
+## Writes the plant as a Wavefront OBJ and its .mtl beside it: an object per item, line and part of the scenery, its
+## triangles in the plant's frame in metres (z up), a material per colour.
+func _write_obj(path: String) -> String:
+	var mtl_path := path.get_basename() + ".mtl"
+	var out := PackedStringArray(["# DWSIM 3D: %s" % (str(main.scene_name) if str(main.scene_name) != "" else "plant"),
+		"# metres, x east, y north, z up", "mtllib %s" % mtl_path.get_file()])
+	var colours := {}
+	var base := 1
+	var groups := []
+	for o in _objects():
+		groups.append([_card(o["data"])["tag"], o["node"]])
+	for s in _scenery(false):
+		groups.append([tr(s[0]), s[1]])
+	for g in groups:
+		var by := _triangles(g[1])
+		if by.is_empty():
+			continue
+		out.append("o %s" % _safe(str(g[0])).replace(" ", "_"))
+		# a vertex that triangles share goes out once per object
+		var index := {}
+		for col in by.keys():
+			var tri: PackedVector3Array = by[col]
+			if tri.size() < 3:
+				continue
+			colours[col] = true
+			var faces := PackedStringArray()
+			var ids := PackedInt32Array()
+			for v in tri:
+				var key := "%s %s %s" % [String.num(v.x, 4), String.num(v.y, 4), String.num(v.z, 4)]
+				var id: int = index.get(key, 0)
+				if id == 0:
+					id = base
+					base += 1
+					index[key] = id
+					out.append("v " + key)
+				ids.append(id)
+			for t in int(ids.size() / 3):
+				# a triangle that collapsed to a line or a point after the rounding stays out
+				if ids[3 * t] == ids[3 * t + 1] or ids[3 * t + 1] == ids[3 * t + 2] or ids[3 * t] == ids[3 * t + 2]:
+					continue
+				faces.append("f %d %d %d" % [ids[3 * t], ids[3 * t + 1], ids[3 * t + 2]])
+			out.append("usemtl %s" % _mat_name(col))
+			out.append_array(faces)
+	if base == 1:
+		return tr("The plant doesn't have anything drawn to export.")
+	var mtl := PackedStringArray(["# DWSIM 3D materials"])
+	for col in colours.keys():
+		var c: Color = col
+		mtl.append("newmtl %s" % _mat_name(c))
+		mtl.append("Kd %s %s %s" % [String.num(c.r, 3), String.num(c.g, 3), String.num(c.b, 3)])
+		mtl.append("d 1")
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		return tr("The file %s can't be written.") % path
+	f.store_string("\n".join(out) + "\n")
+	f.close()
+	var m := FileAccess.open(mtl_path, FileAccess.WRITE)
+	if m == null:
+		return tr("The file %s can't be written.") % mtl_path
+	m.store_string("\n".join(mtl) + "\n")
+	m.close()
 	return ""

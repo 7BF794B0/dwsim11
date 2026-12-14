@@ -4339,6 +4339,10 @@ msgid "Web page for any browser, with the trees, vehicles and people around the 
 msgstr "Página web para qualquer navegador, com as árvores, os veículos e as pessoas em volta da planta"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
+msgid "Obstacles for dispersion programs (OBJ)"
+msgstr "Obstáculos para programas de dispersão (OBJ)"
+
+#: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
 #, csharp-format
 msgid "Exporting the 3D plant to {0}..."
 msgstr "Exportando a planta 3D para {0}..."
@@ -4361,12 +4365,15 @@ msgid "Walk the Plant in VR (DWSIM 3D)"
 msgstr "Andar pela Planta em RV (DWSIM 3D)"
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DExtender.cs
-msgid "Export 3D Plant (GLB, IFC, Web Page)..."
-msgstr "Exportar Planta 3D (GLB, IFC, Página Web)..."
+msgid "Export 3D Plant (GLB, IFC, Web Page, OBJ)..."
+msgstr "Exportar Planta 3D (GLB, IFC, Página Web, OBJ)..."
 
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "O DWSIM 3D fechou inesperadamente com Vulkan ou Direct3D, o que acontece com alguns drivers de vídeo. Ele abre de novo com OpenGL, e o DWSIM vai usar OpenGL no DWSIM 3D daqui em diante. Você pode mudar isso nas configurações."
+
+#~ msgid "Export 3D Plant (GLB, IFC, Web Page)..."
+#~ msgstr "Exportar Planta 3D (GLB, IFC, Página Web)..."
 
 #~ msgid "Piping"
 #~ msgstr "Tubulação"

@@ -1679,6 +1679,10 @@ msgstr ""
 msgid "Web page for any browser (.html)"
 msgstr ""
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Obstacles for dispersion programs (OBJ, .obj)"
+msgstr ""
+
 #: scripts/dock.gd
 msgid "Follow a person"
 msgstr ""
@@ -3326,7 +3330,7 @@ msgid "other equipment"
 msgstr ""
 
 #: scripts/plant_export.gd
-msgid "The plant exports to .glb, .ifc or .html files."
+msgid "The plant exports to .glb, .ifc, .html or .obj files."
 msgstr ""
 
 #: scripts/plant_export.gd

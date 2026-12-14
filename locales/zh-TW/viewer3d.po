@@ -1680,6 +1680,10 @@ msgstr "IFC 4 模型（.ifc）"
 msgid "Web page for any browser (.html)"
 msgstr "適用於任何瀏覽器的網頁（.html）"
 
+#: scripts/dock.gd scripts/main.gd
+msgid "Obstacles for dispersion programs (OBJ, .obj)"
+msgstr "用於擴散程式的障礙物（OBJ，.obj）"
+
 #: scripts/dock.gd
 msgid "Follow a person"
 msgstr "跟隨一個人"
@@ -3327,8 +3331,8 @@ msgid "other equipment"
 msgstr "其他設備"
 
 #: scripts/plant_export.gd
-msgid "The plant exports to .glb, .ifc or .html files."
-msgstr "裝置可匯出為 .glb、.ifc 或 .html 檔案。"
+msgid "The plant exports to .glb, .ifc, .html or .obj files."
+msgstr "裝置可匯出為 .glb、.ifc、.html 或 .obj 檔案。"
 
 #: scripts/plant_export.gd
 msgid "The plant couldn't be written as glTF."
@@ -5328,6 +5332,9 @@ msgstr "已關閉"
 #: scripts/layout_editor.gd
 msgid "Width"
 msgstr "寬度"
+
+#~ msgid "The plant exports to .glb, .ifc or .html files."
+#~ msgstr "裝置可匯出為 .glb、.ifc 或 .html 檔案。"
 
 #~ msgid "The plant doesn't have an imported model: import one in the environment panel first."
 #~ msgstr "裝置沒有匯入的模型：請先在環境面板中匯入一個模型。"

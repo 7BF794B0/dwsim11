@@ -70,7 +70,19 @@ namespace DWSIM.FluentAPI.Tests
                 b64 = b64.Substring(0, b64.IndexOf("</script>", StringComparison.Ordinal)).Trim();
                 Assert.That(BitConverter.ToUInt32(Convert.FromBase64String(b64), 0), Is.EqualTo(0x46546C67u), "the GLB inside the page");
 
-                Assert.Throws<Plant3DException>(() => plant.Export(Path.Combine(dir, "plant.obj")));
+                // the obstacles for dispersion programs: an object per item in metres with z up, and its materials beside it
+                var obj = File.ReadAllLines(plant.Export(Path.Combine(dir, "plant.obj")));
+                Assert.That(obj, Does.Contain("mtllib plant.mtl"));
+                Assert.That(obj, Does.Contain("o P-1").And.Contain("o V-1"));
+                Assert.That(obj.Count(l => l.StartsWith("v ")), Is.GreaterThan(100));
+                var faces = obj.Where(l => l.StartsWith("f ")).ToList();
+                var vertices = obj.Count(l => l.StartsWith("v "));
+                Assert.That(faces.Count, Is.GreaterThan(vertices / 3), "the triangles share their vertices");
+                Assert.That(faces.SelectMany(l => l.Split(' ').Skip(1)).Select(int.Parse).All(i => i >= 1 && i <= vertices), "every triangle points at a vertex of the file");
+                Assert.That(File.ReadAllText(Path.Combine(dir, "plant.mtl")), Does.Contain("newmtl ").And.Contain("Kd "));
+                var zs = obj.Where(l => l.StartsWith("v ")).Select(l => double.Parse(l.Split(' ')[3], System.Globalization.CultureInfo.InvariantCulture)).ToList();
+                Assert.That(zs.Min(), Is.GreaterThan(-1.0), "z is up: the plant stands on the ground");
+                Assert.Throws<Plant3DException>(() => plant.Export(Path.Combine(dir, "plant.stl")));
             }
             finally
             {

@@ -71,11 +71,11 @@ namespace DWSIM.Extensions.SolidCraft.Assistant
             });
         }
 
-        /// <summary>{path}: writes the plant to a .glb, .ifc or .html file (see <see cref="Plant3D.Export"/>).</summary>
+        /// <summary>{path}: writes the plant to a .glb, .ifc, .html or .obj file (see <see cref="Plant3D.Export"/>).</summary>
         static string Export(Plant3D plant, JObject p)
         {
             var path = Str(p, "path", null);
-            if (string.IsNullOrWhiteSpace(path)) return Fail("invalid_argument", "Give the path of the file to write (.glb, .ifc or .html).");
+            if (string.IsNullOrWhiteSpace(path)) return Fail("invalid_argument", "Give the path of the file to write (.glb, .ifc, .html or .obj).");
             var full = plant.Export(path, 600, p["surroundings"] != null && p["surroundings"].Type == JTokenType.Boolean && (bool)p["surroundings"]);
             return Json(new JObject { ["success"] = true, ["file"] = full, ["bytes"] = new System.IO.FileInfo(full).Length });
         }
