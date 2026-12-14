@@ -290,6 +290,8 @@ Export the plant in the bottom bar writes the plant to a file for other programs
 
 In a script, Plant3D.Of(fs).Export(path) writes the same files without opening the window, by the extension of the path, and the AI assistant does it with its dwsim_3d_export tool.
 
+The trees, vehicles and people around the plant stay out of the GLB and the web page, because they make the files several times larger. If you want them, tick **Include the trees, vehicles and people around the plant** in the save dialog. The CAD Tools menu of the flowsheet has the same export as **Export 3D Plant (GLB, IFC, Web Page)**, and its save dialog offers each format with or without the surroundings. DWSIM writes the file in the background and tells you in the log when it is ready.
+
 #### Control room, rounds and maintenance
 
 You can build a control room from the Buildings category of the Site menu (see Building the site, below). From time to time an operator or an engineer walks out of it, visits two to four units (the ones in alarm first), stops by each one to write a note about its alarm, its error or its main values, and walks back. Maintenance crews also come out, set cones and tape around a unit, and weld, grind, hammer or tighten bolts there for a while, with sparks and sounds, and a second person keeps fire watch while the welder works. K, or the last row of the Site menu, shows the panel with the latest notes and jobs.

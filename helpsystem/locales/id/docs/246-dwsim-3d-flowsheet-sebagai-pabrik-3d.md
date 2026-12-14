@@ -290,6 +290,8 @@ Ekspor pabrik di bilah bawah menulis pabrik ke sebuah file untuk program lain, a
 
 Dalam skrip, Plant3D.Of(fs).Export(path) menulis file yang sama tanpa membuka jendela, menurut ekstensi path, dan asisten AI melakukannya dengan alat dwsim_3d_export miliknya.
 
+Pohon, kendaraan, dan orang di sekitar pabrik tidak dimasukkan ke dalam GLB dan halaman web, karena membuat berkas beberapa kali lebih besar. Jika Anda menginginkannya, centang **Sertakan pohon, kendaraan, dan orang di sekitar pabrik** di dialog simpan. Menu CAD pada flowsheet memiliki ekspor yang sama sebagai **Ekspor Pabrik 3D (GLB, IFC, Halaman Web)**, dan dialog simpannya menawarkan setiap format dengan atau tanpa lingkungan sekitar. DWSIM menulis berkas di latar belakang dan memberi tahu di log saat berkas siap.
+
 #### Ruang kendali, putaran, dan pemeliharaan
 
 Anda dapat membangun ruang kendali dari kategori Bangunan (*Buildings*) pada menu Lokasi (lihat Membangun lokasi, di bawah). Dari waktu ke waktu seorang operator atau insinyur keluar dari ruang itu, mengunjungi dua sampai empat unit (yang beralarm lebih dahulu), berhenti di setiap unit untuk menulis catatan tentang alarm, kesalahan, atau nilai utamanya, lalu berjalan kembali. Kru pemeliharaan juga keluar, memasang kerucut dan pita di sekitar sebuah unit, dan mengelas, menggerinda, memalu, atau mengencangkan baut di sana untuk beberapa waktu, dengan percikan api dan suara, sementara orang kedua berjaga api selama tukang las bekerja. K, atau baris terakhir menu Lokasi, menampilkan panel berisi catatan dan pekerjaan terbaru.

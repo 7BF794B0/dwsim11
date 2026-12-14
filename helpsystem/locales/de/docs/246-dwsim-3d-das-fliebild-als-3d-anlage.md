@@ -290,6 +290,8 @@ Shift+S oder „Schnittbox“ (Section box) im Menü Ebenen (Layers) schneidet d
 
 In einem Skript schreibt Plant3D.Of(fs).Export(path) dieselben Dateien, ohne das Fenster zu öffnen, wobei die Endung des Pfads das Format bestimmt, und der KI-Assistent erledigt das mit seinem Werkzeug dwsim_3d_export.
 
+Die Bäume, Fahrzeuge und Personen rund um die Anlage bleiben aus dem GLB und der Webseite heraus, weil sie die Dateien um ein Vielfaches größer machen. Wenn Sie sie haben möchten, aktivieren Sie im Speicherdialog **Bäume, Fahrzeuge und Personen rund um die Anlage einschließen**. Das Menü CAD des Fließbilds hat denselben Export unter **3D-Anlage exportieren (GLB, IFC, Webseite)**, und sein Speicherdialog bietet jedes Format mit oder ohne die Umgebung an. DWSIM schreibt die Datei im Hintergrund und meldet im Protokoll, wenn sie fertig ist.
+
 #### Leitstand, Rundgänge und Instandhaltung
 
 Sie können einen Leitstand aus der Kategorie Gebäude (*Buildings*) des Menüs Gelände (*Site*) bauen (siehe Aufbau des Geländes, weiter unten). Von Zeit zu Zeit geht ein Bediener oder ein Ingenieur hinaus, besucht zwei bis vier Einheiten (zuerst die, die im Alarm sind), bleibt bei jeder stehen, um eine Notiz über ihren Alarm, ihren Fehler oder ihre wichtigsten Werte zu schreiben, und geht zurück. Auch Instandhaltungsmannschaften kommen heraus, stellen Leitkegel auf und spannen Absperrband um eine Einheit und schweißen, schleifen, hämmern oder ziehen dort eine Weile Schrauben an, mit Funken und Geräuschen, und eine zweite Person hält Brandwache, während der Schweißer arbeitet. K oder die letzte Zeile des Menüs Gelände zeigt das Feld mit den letzten Notizen und Aufträgen.

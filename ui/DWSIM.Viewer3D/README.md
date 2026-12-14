@@ -641,6 +641,11 @@ for a saved scene and quits (exit code 3 when it fails); the FluentAPI's Plant3D
   and zooms the plant, frames the items and lines, and shows the card of the clicked object from its extras. The web
   folder is in the include filter of the export presets.
 
+The props (trees, vehicles, people) stay out of the GLB and the web page unless PlantExport.with_surroundings is
+on: the save dialog has a checkbox for it, `--export-surroundings` turns it on for `--export`, and Plant3D.Export
+takes includeSurroundings. The CAD Tools menu runs the same export from DWSIM (Plant3DExportExtender), with the
+format and the surroundings chosen in its save dialog.
+
 ## Flyby videos
 
 B plays a flyby in the window (B or Esc stops it): a perspective camera opens on the whole plant,

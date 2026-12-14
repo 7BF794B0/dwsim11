@@ -290,6 +290,8 @@ Exporter l’installation, dans la barre du bas, écrit l’installation dans un
 
 Dans un script, Plant3D.Of(fs).Export(path) écrit les mêmes fichiers sans ouvrir la fenêtre, d’après l’extension du chemin, et l’assistant IA le fait avec son outil dwsim_3d_export.
 
+Les arbres, les véhicules et les personnes autour de l’installation restent hors du GLB et de la page web, car ils rendent les fichiers plusieurs fois plus gros. Si vous les voulez, cochez **Inclure les arbres, les véhicules et les personnes autour de l’installation** dans la boîte de dialogue d’enregistrement. Le menu CAO du schéma de procédé propose le même export sous **Exporter l’installation 3D (GLB, IFC, page web)**, et sa boîte de dialogue d’enregistrement offre chaque format avec ou sans les environs. DWSIM écrit le fichier en arrière-plan et indique dans le journal quand il est prêt.
+
 #### Salle de contrôle, tournées et maintenance
 
 Vous pouvez construire une salle de contrôle à partir de la catégorie Bâtiments du menu Site (voir Construire le site, plus loin). De temps en temps, un opérateur ou un ingénieur en sort, visite de deux à quatre unités (celles en alarme d’abord), s’arrête devant chacune pour écrire une note sur son alarme, son erreur ou ses principales valeurs, puis revient. Des équipes de maintenance sortent aussi, posent des cônes et des rubans autour d’une unité, et y soudent, meulent, martèlent ou serrent des boulons pendant un moment, avec des étincelles et des sons, et une seconde personne assure la surveillance incendie pendant que le soudeur travaille. K, ou la dernière ligne du menu Site, affiche le panneau avec les dernières notes et les derniers travaux.

@@ -290,6 +290,8 @@ Exportar la planta, en la barra inferior, escribe la planta en un archivo para o
 
 En un script, Plant3D.Of(fs).Export(path) escribe los mismos archivos sin abrir la ventana, según la extensión de la ruta, y el asistente de IA lo hace con su herramienta dwsim_3d_export.
 
+Los árboles, los vehículos y las personas alrededor de la planta quedan fuera del GLB y de la página web, porque hacen los archivos varias veces más grandes. Si los quiere, marque **Incluir los árboles, los vehículos y las personas alrededor de la planta** en el cuadro de diálogo de guardar. El menú CAD del diagrama de flujo tiene la misma exportación en **Exportar planta 3D (GLB, IFC, página web)**, y su cuadro de diálogo de guardar ofrece cada formato con o sin los alrededores. DWSIM escribe el archivo en segundo plano y avisa en el registro cuando está listo.
+
 #### Sala de control, rondas y mantenimiento
 
 Usted puede construir una sala de control a partir de la categoría Edificios (*Buildings*) del menú Área de la planta (*Site*) (consulte Construcción del área de la planta, más abajo). De vez en cuando, un operador o un ingeniero sale de ella, visita de dos a cuatro unidades (primero las que están en alarma), se detiene en cada una para escribir una nota sobre su alarma, su error o sus valores principales, y regresa. También salen cuadrillas de mantenimiento, ponen conos y cinta alrededor de una unidad, y sueldan, amolan, martillan o ajustan pernos allí durante un rato, con chispas y sonidos, y una segunda persona hace guardia de incendio mientras el soldador trabaja. K, o la última fila del menú Área de la planta, muestra el panel con las últimas notas y trabajos.
