@@ -1,167 +1,172 @@
 # Compound Creator
 
-#### Introduction
+The Compound Creator makes the compounds that the databanks don’t have: a molecule from its structure or from the properties you know, a compound imported from a source, a copy of a databank compound that you change, a solid, a biomass or a black oil. It is a wizard, the same in the Classic and in the Cross-Platform interfaces, and it replaces the Compound Creator, the Create New Solid, the Biomass and Black Oil compound creators and the compound import windows of earlier versions.
 
-The new Compound Creator Utility is an all-in-one replacement for the User Compound and Hypothetical Creator utilities in DWSIM. It enables usage of experimental data as well as UNIFAC structure information to calculate and/or estimate all constant and temperature-dependent properties for a compound that isn’t available on any of the default databases (DWSIM and ChemSep).
+Open it in one of these ways:
 
+- with the **Compounds and Data** card of the welcome screen;
 
+- with **File \> New Compound Creator Study**, **File \> Compound Creator Wizard** or **Tools \> Compound Creator Wizard** of a simulation in the Classic interface, and with **Tools \> Create Compound** of a simulation in the Cross-Platform interface;
 
+- with the import buttons of the compounds in the simulation settings (Thermo and Chemicals, online sources, local ThermoData database), which open it on that source, and with the items of **Add From Other Sources** on the Compounds step of the New Simulation wizard;
 
-![](images/screens64/Img_v43_030.png)
+- by opening a study file (.dwcsd2, or the binary .dwcsd files of earlier versions), or a compound file (.json) with **File \> Open**.
 
+The steps are listed on the left side of the wizard, and they depend on the kind of compound. Once you have seen a step, you can go back to it with a click on its name. Nothing outside the wizard changes until you click **Finish** on the last step. When the wizard opens over a simulation, Finish can add the compound to it.
 
+#### Starting Point
 
-To open the utility, you can use the Compounds and Data card of the welcome screen or go to File \> New \> Compound Creator Study.
 
-#### Data Input Constant Properties
 
-Enter an unique ID for the compound. It can be any integer number (a random 5-digit integer is ok). Enter a name for the compound.
+<a id="fig:compound-start"></a>
+![<span id="fig:compound-start" data-label="fig:compound-start"></span>The starting point of the Compound Creator.](images/screens_compound/step1.png)
 
-DWSIM makes it easier to calculate most properties if you enter some UNIFAC structure information. With UNIFAC structure info, DWSIM will calculate all properties that have its adjacent checkbox checked. Nothing stops you from entering your own value on these textboxes, but if the checkbox is checked and you change the UNIFAC structure info, DWSIM will update the value with its own calculation.
+*Figure 1: <span id="fig:compound-start" data-label="fig:compound-start"></span>The starting point of the Compound Creator.*
 
 
 
+Pick what you know about the compound:
 
-![](images/screens64/Compcreator0005.png)
+- **From the Structure:** type the SMILES of the molecule or count its groups. The creator estimates the constants and the properties from the groups.
 
+- **From Known Properties:** type the molar weight, the boiling point, the critical point and whatever else you know, and the creator estimates the rest.
 
+- **Import from a Source:** search the local pure compound database, Cheméo or the Thermo and Chemicals libraries, or read a compound from a JSON file.
 
+- **Copy a Databank Compound:** start from a compound of the databanks and change what you need, for example its name or one of its equations.
 
+- **A Solid**, **A Biomass** and **A Black Oil:** the kinds of compound that have a step of their own, described below.
 
+- **Open a Saved Study:** continue a compound that you saved as a study.
 
-![](images/screens64/Compcreator0016.png)
+#### Source
 
 
 
-Property textboxes that have a blue background are not essential, but are required if you’re planning to use your compound in a simulation with PC-SAFT, Chao-Seader and/or Grayson-Streed models, for example.
+<a id="fig:compound-source"></a>
+![<span id="fig:compound-source" data-label="fig:compound-source"></span>The search of a source.](images/screens_compound/source.png)
 
-#### Temperature-dependent Properties
+*Figure 2: <span id="fig:compound-source" data-label="fig:compound-source"></span>The search of a source.*
 
-By default, temperature-dependent properties will be calculated by internal DWSIM routines, but if you have some tabulated data available, you can use it to make DWSIM generate coefficients and use them instead.
 
-For instance, let’s say that you have some liquid density data available. You can input it on the Liquid Density table (just make sure that the current units are the same as yours) and click on "Regress". DWSIM will let you know if anything went wrong during the regression on the textbox below the buttons.
 
+This step shows when you import a compound or copy one. To import, pick the source, type a name, a CAS number or a formula, and click **Search**. Then pick the compound in the results and click **Import the Selected Compound**. To read a JSON file, pick **JSON file** as the source and choose the file. To copy a databank compound, pick it in the list, which you can search by name, CAS number or formula.
 
+The local pure compound database (ThermoData) is an offline cache of the experimental pure compound data of the NIST ThermoML Archive. The first time you use it, download it with **Download the Database**. For the compound you pick, the creator takes the best record of each property (a fit that the source gives, then the record with more points, then the most recent publication), fits a DIPPR-101 vapor pressure equation to the points when there are enough of them, and takes the SMILES from PubChem when the record doesn’t have one.
 
+The values that a source gives are kept as they are, and the creator estimates the others in the next steps. A source that keeps its equation coefficients in its own units (ChemSep or KDB, whose liquid density is in kmol/m3) is converted to the units of a User compound, and the creator warns you when it can’t tell the units of a source.
 
-![](images/screens64/Compcreator0006.png)
+#### Identification
 
+Type the name of the compound and, when you have them, its CAS number, its formula and a comment. The simulation and the property packages know the compound by its name, so the name has to differ from those of the databank compounds. When the compound has groups, the creator writes the formula from them.
 
+#### Structure
 
 
 
+<a id="fig:compound-structure"></a>
+![<span id="fig:compound-structure" data-label="fig:compound-structure"></span>The groups of the structure of the molecule.](images/screens_compound/step3.png)
 
-![](images/screens64/Compcreator0007.png)
+*Figure 3: <span id="fig:compound-structure" data-label="fig:compound-structure"></span>The groups of the structure of the molecule.*
 
 
 
-To view the regressed data, click on "View Regression". You should see your points and a line representing the fitted equation that will be used by DWSIM on your simulations.
+The groups of the molecule give the estimates of the constants and the parameters of the UNIFAC models. Type the SMILES of the molecule and click **Find the Groups in the SMILES**: the creator splits the molecule into the groups of UNIFAC, of the two Modified UNIFAC models (Dortmund and NIST) and of Joback, and reports which of them cover the whole molecule. **Get the Groups from the DDB** reads the UNIFAC and Modified UNIFAC groups of the compound from the Dortmund Data Bank by its CAS number, through the internet.
 
+The tables of the groups show the count of each group, and you can change them or type the groups of a molecule without a SMILES. Pick the table in the **Groups** list, and tick **Show only the groups of the molecule** to hide the others. The Joback table shows the groups that come from the structure, and you can add groups to them. The last table adds atoms that the groups don’t have.
 
+When the molecule has a SMILES, the Joback groups come from it, because the SMILES tells ring carbons apart; otherwise they come from the UNIFAC groups, as in earlier versions. The Joback method covers carbon, hydrogen, oxygen, nitrogen, sulfur and the halogens. With other atoms, the creator doesn’t estimate the constants from the groups, unless you tick **Estimate the constants even when the Joback method doesn’t cover every atom**.
 
+#### Constants
 
-![](images/screens64/Compcreator0008.png)
 
 
+<a id="fig:compound-constants"></a>
+![<span id="fig:compound-constants" data-label="fig:compound-constants"></span>The constants of the compound.](images/screens_compound/step4.png)
 
-#### Importing Data from Online Sources
+*Figure 4: <span id="fig:compound-constants" data-label="fig:compound-constants"></span>The constants of the compound.*
 
-You can import compound data from some online sources like the Cheméo Database. Go to Compound \> Import Data from Online Sources and explore the available options.
 
-After you finish importing data from the online sources, any data previously input on the textboxes will be overriden for the properties you’ve selected.
 
+The table lists the constants of the compound, in the temperature and pressure units that you pick above it. A ticked **Estimate** box means that the creator estimates the value. When you type a value, the box is cleared, the value is kept, and the estimates that depend on it use it. The **Origin** column tells whether a value was estimated, typed or imported (with the name of the source).
 
+The estimates are those of the Joback method for the boiling point, the critical temperature, pressure and compressibility, the melting point, the enthalpy of fusion and the enthalpies and Gibbs energies of formation. The acentric factor comes from the boiling point and the critical point with the Lee-Kesler correlation, and the Chao-Seader parameters come from the same values. The UNIQUAC volume and area parameters are the sums of those of the UNIFAC groups. **Estimate Every Value Again** ticks every box and estimates every value from the groups.
 
+#### Temperature-Dependent Properties
 
-![](images/screens64/Img_v43_030.png)
 
 
+<a id="fig:compound-tdep"></a>
+![<span id="fig:compound-tdep" data-label="fig:compound-tdep"></span>A vapor pressure equation fitted to measured points.](images/screens_compound/step5.png)
 
-#### Importing Pure Compound Data from NIST ThermoML
+*Figure 5: <span id="fig:compound-tdep" data-label="fig:compound-tdep"></span>A vapor pressure equation fitted to measured points.*
 
-DWSIM ships with an offline cache of pure-compound experimental data extracted from the NIST ThermoML Archive. This gives you a fully-populated compound (critical properties, normal boiling and melting points, enthalpy of fusion, ideal-gas heat capacity and vapor-pressure correlations) without needing an internet connection or a Cheméo account.
 
-The importer is launched from two places: the **Local ThermoData Index...** item of the **Add From Other Sources** menu, on the Compounds step of the New Simulation wizard, and **Settings \> General Settings \> Compounds** on an already-loaded simulation.
 
-Type a name, CAS number or InChIKey in the search box and pick a compound from the results list. The importer then:
+Pick a property in the list: the vapor pressure, the ideal gas and liquid heat capacities, the liquid density, viscosity and thermal conductivity, and the solid density and heat capacity. For each one, pick the source of the values:
 
-1.  Gathers every ThermoML record for the selected compound from the local LiteDB cache, across all sources, and picks the best record per property (preferring source-provided fits, then more data points, then the most recent publication).
+- **Estimate:** the engine estimates the property (Lee-Kesler for the vapor pressure, Rackett for the liquid density, Rowlinson-Bondi for the liquid heat capacity), and the creator estimates the ideal gas heat capacity from the Joback groups and the solid density from the liquid density at the melting point.
 
-2.  For properties present only as (T, value) point sets, fits a DIPPR-101 equation for vapor pressure where enough points are available.
+- **Type the coefficients:** pick one of the equations of DWSIM, or write an expression of T, and type the coefficients A to E. The equation returns the property in the units of a User compound (Pa, J/(kmol.K), kg/m3 for the liquid density, kmol/m3 for the solid density, Pa.s, W/(m.K)).
 
-3.  If the record does not carry a SMILES string (common for ThermoML), resolves one from PubChem using the compound’s InChIKey, CAS number or name.
+- **Fit to points:** type or paste the measured points, or import them from a spreadsheet or a text file, and click **Fit the Equation**. The creator fits the equation of DWSIM that suits the property (101 for the vapor pressure and the liquid viscosity, 105 for the liquid density and a polynomial for the others) and shows the mean deviation from the points.
 
-4.  Fragments the SMILES into Joback, UNIFAC and Modified UNIFAC (Dortmund) groups automatically.
+The chart shows the curve of the property and, for a fit, the measured points.
 
-5.  Fills any remaining gaps via an estimator chain: Joback for critical properties, boiling/melting points, formation energetics, heat of fusion and ideal-gas Cp; Lee-Kesler for the acentric factor; Rackett for liquid density. Vapor pressure, when not provided or fitted, falls back at runtime to DWSIM’s built-in Lee-Kesler Pvp correlation.
+#### Solid, Biomass and Black Oil
 
-Experimental values from ThermoML are always prioritized over estimated values. The **Comments** field of the resulting compound is populated with a provenance block listing, per property, whether the value came from a source (with DOI citation), a local curve fit, or which estimator produced it. This lets you audit the origin of every number after the compound is added to your simulation.
 
-The offline bundle is downloaded automatically from a public mirror the first time the importer is used and is stored under` %LOCALAPPDATA%/DWSIM/PureCompound` (or the XDG equivalent on Linux/macOS). Subsequent searches hit the local database only.
 
-#### Creating the Compound
+<a id="fig:compound-blackoil"></a>
+![<span id="fig:compound-blackoil" data-label="fig:compound-blackoil"></span>The data of a black oil.](images/screens_compound/blackoil.png)
 
+*Figure 6: <span id="fig:compound-blackoil" data-label="fig:compound-blackoil"></span>The data of a black oil.*
 
 
 
-![](images/screens64/Img_v43_031.png)
+These three kinds of compound have a step of their own in place of the structure, the constants and the temperature-dependent properties:
 
+- **Solid:** the molar weight, the density, the heat capacity and the enthalpy and Gibbs energy of formation. The compound has a melting point, a boiling point and a critical point far above any process temperature, so it doesn’t melt or vaporize in a process.
 
+- **Biomass:** the elemental formula (C, H, O, N and S), the kind of biomass, the C-mols per mol and the kinetic defaults that the bioreactors start from. The step shows the molar weight, the degree of reduction and the enthalpy of formation that follow from the formula.
 
-If everything is ok, you can save your compound data to a XML database file. Go to Compound \> Export Data to XML Database. The XML database has the advantage of handling multiple compounds in a single file.
+- **Black Oil:** the API gravity of the oil, the specific gravity of the gas, the gas-oil ratio, the water cut, two optional points of the oil viscosity, and the lab PVT points that calibrate the correlations of the Black Oil property package. **Calibrate With the Lab Data** fits the multipliers of Rs, Bo, the bubble point and the oil viscosity.
 
-You can also export your compound to a single JSON file. The JSON file format is very easy to edit if you need to:
+#### Review
 
 
 
+<a id="fig:compound-review"></a>
+![<span id="fig:compound-review" data-label="fig:compound-review"></span>The review of the compound.](images/screens_compound/step6.png)
 
-![](images/screens64/Img_v43_032.png)
+*Figure 7: <span id="fig:compound-review" data-label="fig:compound-review"></span>The review of the compound.*
 
 
 
-You can also save your compound creator data to a file if you think you’ll need to change it later, or use it as a starting point for another compound (File \> Save As):
+The review shows the main values of the compound and where each temperature-dependent property comes from, and lists the checks of the compound: a molar weight that doesn’t match the formula, a critical point that looks copied from another compound, a missing heat capacity, a fit that didn’t succeed, and so on. The checks don’t stop you from going on. To compare the compound with a databank compound, pick one in the list: the chart shows the curves of both, for the property that the previous step shows.
 
+#### Use the Compound
 
 
 
-![](images/screens64/Compcreator0016.png)
+<a id="fig:compound-use"></a>
+![<span id="fig:compound-use" data-label="fig:compound-use"></span>What Finish does with the compound.](images/screens_compound/step7.png)
 
+*Figure 8: <span id="fig:compound-use" data-label="fig:compound-use"></span>What Finish does with the compound.*
 
 
-#### Adding the Compound to a Simulation
 
-##### Loading Compounds from XML Databases
+Pick what Finish does with the compound:
 
-To load your compound into a simulation, go to Settings \> General Settings \> User-Defined Datasets and click on Add User Dataset. Select your XML database file and click Open. Create a new simulation and check if your compound is on the list (it should be the last one):
+- **Add the compound to the simulation:** the compound goes to the compounds of the simulation that the wizard opened over, and to every material stream. If the simulation has a compound with that name, its values are replaced, and the streams keep it.
 
+- **Save the compound as a JSON file:** any simulation can load the file in the compound settings.
 
+- **Add the compound to a user database (XML):** a compound of the same name in the file is replaced.
 
+- **Keep the compound for the next sessions:** DWSIM loads the compound with the databanks every time it starts, from the addcomps folder.
 
-![](images/screens64/Img_v43_034.png)
+- **Save the study:** the study keeps the groups, the points and the choices of the creator, so you can open it again and change the compound.
 
-
-
-##### Loading Compounds from JSON files
-
-You can load a compound from a JSON file directly through the Add From Other Sources menu of the Compounds step of the New Simulation wizard and through the Simulation Settings Panel.
-
-
-
-
-![](images/screens64/Img_v43_001.png)
-
-
-
-##### Remarks
-
-When you add your compound to the simulation, you can use the Pure Compound Property Utility to edit the data, but those changes will be made only for the current simulation. If you need to make perpertual changes, you’ll have to use the Compound Creator Utility to save your compound, or edit the XML or the JSON file directly and reload it.
-
-If you input tabulated liquid density data to create an experimental curve, remember to activate the "Use Experimental Liquid Density Data" option on the Property Package configuration window, otherwise DWSIM will use the Rackett correlation for liquid density estimations.
-
-
-
-
-![](images/screens64/Compcreator0020.png)
-
-
+A biomass and a black oil are kept for the next sessions by default. In earlier versions DWSIM had to restart before it could use them; now Finish also adds them to the open simulation.
 

@@ -64,7 +64,7 @@ In DWSIM, a set of models calculates properties for a black oil fluid so it can 
 
 - Basic Sediments and Water (%)
 
-Black oil fluids are defined and created through the **Compound Creator** tool. If multiple black-oil fluids are added to a simulation, a single fluid is calculated (based on averaged black-oil properties) and used to calculate stream equilibrium conditions and phase properties.
+Black oil fluids are defined and created with the **Compound Creator** (section[§](07-compound-creator.md#sec:compound-creator)), when you pick**A Black Oil** on its first step. If multiple black-oil fluids are added to a simulation, a single fluid is calculated (based on averaged black-oil properties) and used to calculate stream equilibrium conditions and phase properties.
 
 The Black-Oil Property Package is a simplified package for quick process calculations involving the black-oil fluids described above. All properties required by the unit operations are calculated based on the set of four basic properties (SGo, SGg, GOR and BSW), so the results of the calculations cannot be considered precise in any way. They can exhibit errors of several orders of magnitude when compared to real-world data.
 

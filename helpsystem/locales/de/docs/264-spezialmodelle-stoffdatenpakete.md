@@ -64,7 +64,7 @@ In DWSIM berechnet ein Satz von Modellen die Eigenschaften für ein Black-Oil-Fl
 
 - Basisches Sediment und Wasser (%)
 
-Black-Oil-Fluide werden mit dem Werkzeug **Komponenten-Editor** (*Compound Creator*) definiert und erstellt. Wenn einer Simulation mehrere Black-Oil-Fluide hinzugefügt werden, wird ein einzelnes Fluid berechnet (anhand gemittelter Black-Oil-Eigenschaften) und zur Berechnung der Gleichgewichtsbedingungen und Phaseneigenschaften der Ströme verwendet.
+Black-Oil-Fluide werden mit dem **Komponenten-Editor** (*Compound Creator*) definiert und erstellt (Abschnitt[§](07-komponenten-editor.md#sec:compound-creator)), wenn Sie in seinem ersten Schritt **Ein Black Oil** (*A Black Oil*) wählen. Wenn einer Simulation mehrere Black-Oil-Fluide hinzugefügt werden, wird ein einzelnes Fluid (auf der Grundlage gemittelter Black-Oil-Eigenschaften) berechnet und zur Berechnung der Gleichgewichtsbedingungen und der Phaseneigenschaften der Ströme verwendet.
 
 Das Black-Oil-Stoffdatenpaket ist ein vereinfachtes Paket für schnelle Prozessberechnungen mit den oben beschriebenen Black-Oil-Fluiden. Alle Eigenschaften, die die Grundoperationen benötigen, werden aus dem Satz der vier Grundeigenschaften (SGo, SGg, GOR und BSW) berechnet, sodass die Berechnungsergebnisse in keiner Weise als genau gelten können. Sie können im Vergleich zu realen Daten Fehler von mehreren Größenordnungen aufweisen.
 

@@ -1,167 +1,172 @@
 # Créateur de composés
 
-#### Introduction
+Le Créateur de composés (*Compound Creator*) crée les composés que les banques de données n’ont pas: une molécule à partir de sa structure ou des propriétés que vous connaissez, un composé importé d’une source, une copie d’un composé des banques de données que vous modifiez, un solide, une biomasse ou une huile Black Oil. C’est un assistant, identique dans l’interface classique et dans l’interface multiplateforme, et il remplace le Créateur de composés, la fenêtre de création d’un nouveau solide (*Create New Solid*), les créateurs de composés de biomasse et Black Oil et les fenêtres d’importation de composés des versions précédentes.
 
-Le nouvel utilitaire Créateur de composés (*Compound Creator*) remplace à lui seul les utilitaires Composé utilisateur et Créateur d’hypothétiques de DWSIM. Il permet d’utiliser des données expérimentales ainsi que l’information de structure UNIFAC pour calculer et/ou estimer toutes les propriétés constantes et dépendantes de la température d’un constituant qui n’est disponible dans aucune des bases de données par défaut (DWSIM et ChemSep).
+Ouvrez-le de l’une des façons suivantes:
 
+- avec la carte **Constituants et données** (*Compounds and Data*) de l’écran d’accueil;
 
+- avec **Fichier \> Nouvelle étude du créateur de composés** (*File \> New Compound Creator Study*), **Fichier \> Assistant de création de composés** (*File \> Compound Creator Wizard*) ou **Outils \> Assistant de création de composés** (*Tools \> Compound Creator Wizard*) d’une simulation dans l’interface classique, et avec **Outils \> Créer un composé** (*Tools \> Create Compound*) d’une simulation dans l’interface multiplateforme;
 
+- avec les boutons d’importation de composés des paramètres de la simulation (Thermo et Chemicals (*Thermo and Chemicals*), sources en ligne, base de données locale ThermoData), qui l’ouvrent sur cette source, et avec les éléments de **Ajouter depuis d’autres sources** (*Add From Other Sources*) à l’étape Constituants (*Compounds*) de l’assistant Nouvelle simulation (*New Simulation*);
 
-![](images/screens64/Img_v43_030.png)
+- en ouvrant un fichier d’étude (.dwcsd2, ou les fichiers binaires .dwcsd des versions précédentes), ou un fichier de composé (.json) avec **Fichier \> Ouvrir** (*File \> Open*).
 
+Les étapes sont listées sur le côté gauche de l’assistant, et elles dépendent du type de composé. Une fois que vous avez vu une étape, vous pouvez y revenir en cliquant sur son nom. Rien ne change en dehors de l’assistant tant que vous ne cliquez pas sur **Terminer** (*Finish*) à la dernière étape. Lorsque l’assistant s’ouvre sur une simulation, Terminer peut y ajouter le composé.
 
+#### Point de départ
 
-Pour ouvrir l’utilitaire, vous pouvez utiliser la carte Constituants et données (*Compounds and Data*) de l’écran d’accueil ou aller à Fichier \> Nouveau \> Étude du créateur de composés (*File \> New \> Compound Creator Study*).
 
-#### Saisie des propriétés constantes (*Constant Properties*)
 
-Saisissez un identifiant unique pour le constituant. Ce peut être n’importe quel nombre entier (un entier aléatoire de 5 chiffres convient). Saisissez un nom pour le constituant.
+<a id="fig:compound-start"></a>
+![<span id="fig:compound-start" data-label="fig:compound-start"></span>Le point de départ du Créateur de composés (<em>Compound Creator</em>).](images/screens_compound/step1.png)
 
-DWSIM facilite le calcul de la plupart des propriétés si vous saisissez des informations de structure UNIFAC. Avec ces informations, DWSIM calcule toutes les propriétés dont la case à cocher adjacente est cochée. Rien ne vous empêche de saisir votre propre valeur dans ces zones de texte, mais si la case est cochée et que vous modifiez les informations de structure UNIFAC, DWSIM met à jour la valeur avec son propre calcul.
+*Figure 1: <span id="fig:compound-start" data-label="fig:compound-start"></span>Le point de départ du Créateur de composés (<em>Compound Creator</em>).*
 
 
 
+Choisissez ce que vous savez du composé:
 
-![](images/screens64/Compcreator0005.png)
+- **À partir de la structure (*From the Structure*):** saisissez le SMILES de la molécule ou comptez ses groupes. Le créateur estime les constantes et les propriétés à partir des groupes.
 
+- **À partir des propriétés connues (*From Known Properties*):** saisissez la masse molaire, le point d’ébullition, le point critique et tout ce que vous connaissez d’autre, et le créateur estime le reste.
 
+- **Importer depuis une source (*Import from a Source*):** recherchez dans la base de données locale de composés purs, dans Cheméo ou dans les bibliothèques Thermo et Chemicals (*Thermo and Chemicals*), ou lisez un composé depuis un fichier JSON.
 
+- **Copier un composé de la banque de données (*Copy a Databank Compound*):** partez d’un composé des banques de données et modifiez ce dont vous avez besoin, par exemple son nom ou l’une de ses équations.
 
+- **Un solide** (*A Solid*), **Une biomasse** (*A Biomass*) et **Une huile Black Oil (*A Black Oil*):** les types de composés qui ont leur propre étape, décrite ci-dessous.
 
+- **Ouvrir une étude enregistrée (*Open a Saved Study*):** poursuivez un composé que vous avez enregistré comme étude.
 
-![](images/screens64/Compcreator0016.png)
+#### Source
 
 
 
-Les zones de texte de propriétés qui ont un fond bleu ne sont pas essentielles, mais elles sont requises si vous prévoyez d’utiliser votre constituant dans une simulation avec les modèles PC-SAFT, Chao-Seader et/ou Grayson-Streed, par exemple.
+<a id="fig:compound-source"></a>
+![<span id="fig:compound-source" data-label="fig:compound-source"></span>La recherche dans une source.](images/screens_compound/source.png)
 
-#### Propriétés dépendantes de la température
+*Figure 2: <span id="fig:compound-source" data-label="fig:compound-source"></span>La recherche dans une source.*
 
-Par défaut, les propriétés dépendantes de la température sont calculées par les routines internes de DWSIM, mais si vous disposez de données tabulées, vous pouvez les utiliser pour que DWSIM génère des coefficients et les utilise à la place.
 
-Par exemple, supposons que vous disposiez de données de masse volumique du liquide (*Liquid Density*). Vous pouvez les saisir dans le tableau Masse volumique du liquide (en vous assurant que les unités actuelles sont les mêmes que les vôtres) et cliquer sur « Régression » (*Regress*). DWSIM vous signalera si un problème est survenu pendant la régression dans la zone de texte située sous les boutons.
 
+Cette étape apparaît lorsque vous importez un composé ou que vous en copiez un. Pour importer, choisissez la source, saisissez un nom, un numéro CAS ou une formule, puis cliquez sur **Rechercher** (*Search*). Choisissez ensuite le composé dans les résultats et cliquez sur **Importer le composé sélectionné** (*Import the Selected Compound*). Pour lire un fichier JSON, choisissez **Fichier JSON** (*JSON file*) comme source et sélectionnez le fichier. Pour copier un composé des banques de données, choisissez-le dans la liste, dans laquelle vous pouvez rechercher par nom, numéro CAS ou formule.
 
+La base de données locale de composés purs (ThermoData) est un cache hors ligne des données expérimentales de composés purs de la NIST ThermoML Archive. La première fois que vous l’utilisez, téléchargez-la avec **Télécharger la base de données** (*Download the Database*). Pour le composé que vous choisissez, le créateur prend le meilleur enregistrement de chaque propriété (un ajustement que fournit la source, puis l’enregistrement qui a le plus de points, puis la publication la plus récente), ajuste une équation de pression de vapeur DIPPR-101 aux points lorsqu’il y en a assez, et prend le SMILES dans PubChem lorsque l’enregistrement n’en a pas.
 
+Les valeurs que fournit une source sont conservées telles quelles, et le créateur estime les autres dans les étapes suivantes. Si une source conserve les coefficients de ses équations dans ses propres unités (ChemSep ou KDB, dont la masse volumique du liquide est en kmol/m3), ils sont convertis dans les unités d’un composé utilisateur, et le créateur vous avertit lorsqu’il ne peut pas déterminer les unités d’une source.
 
-![](images/screens64/Compcreator0006.png)
+#### Identification
 
+Saisissez le nom du composé et, si vous les avez, son numéro CAS, sa formule et un commentaire. La simulation et les paquets de propriétés connaissent le composé par son nom, donc le nom doit être différent de ceux des composés des banques de données. Lorsque le composé a des groupes, le créateur en déduit la formule.
 
+#### Structure
 
 
 
+<a id="fig:compound-structure"></a>
+![<span id="fig:compound-structure" data-label="fig:compound-structure"></span>Les groupes de la structure de la molécule.](images/screens_compound/step3.png)
 
-![](images/screens64/Compcreator0007.png)
+*Figure 3: <span id="fig:compound-structure" data-label="fig:compound-structure"></span>Les groupes de la structure de la molécule.*
 
 
 
-Pour afficher les données régressées, cliquez sur « Afficher la régression ». Vous devriez voir vos points et une courbe représentant l’équation ajustée que DWSIM utilisera dans vos simulations.
+Les groupes de la molécule donnent les estimations des constantes et les paramètres des modèles UNIFAC. Saisissez le SMILES de la molécule et cliquez sur **Trouver les groupes dans le SMILES** (*Find the Groups in the SMILES*): le créateur décompose la molécule en groupes UNIFAC, en groupes des deux modèles UNIFAC modifiés (Dortmund et NIST) et en groupes de Joback, et indique lesquels de ces modèles couvrent toute la molécule. **Obtenir les groupes depuis la DDB** (*Get the Groups from the DDB*) lit les groupes UNIFAC et UNIFAC modifié du composé dans la Dortmund Data Bank à partir de son numéro CAS, par Internet.
 
+Les tableaux des groupes montrent le nombre de chaque groupe, et vous pouvez les modifier ou saisir les groupes d’une molécule sans SMILES. Choisissez le tableau dans la liste **Groupes** (*Groups*), et cochez **Afficher uniquement les groupes de la molécule** (*Show only the groups of the molecule*) pour masquer les autres. Le tableau Joback montre les groupes qui viennent de la structure, et vous pouvez y ajouter des groupes. Le dernier tableau ajoute les atomes que les groupes n’ont pas.
 
+Lorsque la molécule a un SMILES, les groupes de Joback en sont tirés, parce que le SMILES distingue les carbones de cycle; sinon, ils viennent des groupes UNIFAC, comme dans les versions précédentes. La méthode de Joback couvre le carbone, l’hydrogène, l’oxygène, l’azote, le soufre et les halogènes. Avec d’autres atomes, le créateur n’estime pas les constantes à partir des groupes, sauf si vous cochez **Estimer les constantes même lorsque la méthode de Joback ne couvre pas tous les atomes** (*Estimate the constants even when the Joback method doesn’t cover every atom*).
 
+#### Constantes
 
-![](images/screens64/Compcreator0008.png)
 
 
+<a id="fig:compound-constants"></a>
+![<span id="fig:compound-constants" data-label="fig:compound-constants"></span>Les constantes du composé.](images/screens_compound/step4.png)
 
-#### Importation de données depuis des sources en ligne
+*Figure 4: <span id="fig:compound-constants" data-label="fig:compound-constants"></span>Les constantes du composé.*
 
-Vous pouvez importer des données de constituants depuis certaines sources en ligne, comme la base de données Cheméo. Allez à Constituant \> Importer des données depuis des sources en ligne et explorez les options disponibles.
 
-Une fois l’importation des données depuis les sources en ligne terminée, toutes les données précédemment saisies dans les zones de texte seront écrasées pour les propriétés que vous avez sélectionnées.
 
+Le tableau liste les constantes du composé, dans les unités de température et de pression que vous choisissez au-dessus. Si la case **Estimer** (*Estimate*) est cochée, le créateur estime la valeur. Lorsque vous saisissez une valeur, la case est décochée, la valeur est conservée, et les estimations qui en dépendent l’utilisent. La colonne **Origine** (*Origin*) indique si une valeur a été estimée, saisie ou importée (avec le nom de la source).
 
+Les estimations sont celles de la méthode de Joback pour le point d’ébullition, la température, la pression et la compressibilité critiques, le point de fusion, l’enthalpie de fusion ainsi que les enthalpies et les énergies de Gibbs de formation. Le facteur acentrique est calculé à partir du point d’ébullition et du point critique avec la corrélation de Lee-Kesler, et les paramètres de Chao-Seader sont calculés à partir des mêmes valeurs. Les paramètres de volume et de surface UNIQUAC sont les sommes de ceux des groupes UNIFAC. **Estimer à nouveau toutes les valeurs** (*Estimate Every Value Again*) coche toutes les cases et estime toutes les valeurs à partir des groupes.
 
+#### Propriétés dépendant de la température
 
-![](images/screens64/Img_v43_030.png)
 
 
+<a id="fig:compound-tdep"></a>
+![<span id="fig:compound-tdep" data-label="fig:compound-tdep"></span>Une équation de pression de vapeur ajustée à des points mesurés.](images/screens_compound/step5.png)
 
-#### Importation de données de corps purs depuis NIST ThermoML
+*Figure 5: <span id="fig:compound-tdep" data-label="fig:compound-tdep"></span>Une équation de pression de vapeur ajustée à des points mesurés.*
 
-DWSIM est livré avec un cache hors ligne de données expérimentales de corps purs extraites de l’archive NIST ThermoML. Il vous donne un constituant entièrement renseigné (propriétés critiques, points d’ébullition et de fusion normaux, enthalpie de fusion, capacité calorifique de gaz parfait et corrélations de pression de vapeur) sans avoir besoin d’une connexion Internet ni d’un compte Cheméo.
 
-L’importateur se lance à partir de deux endroits: l’élément **Index local ThermoData...** (*Local ThermoData Index...*) du menu **Ajouter depuis d’autres sources** (*Add From Other Sources*), à l’étape Constituants (*Compounds*) de l’assistant Nouvelle simulation (*New Simulation*), et **Paramètres \> Paramètres généraux \> Constituants** (*Settings \> General Settings \> Compounds*) sur une simulation déjà chargée.
 
-Saisissez un nom, un numéro CAS ou une InChIKey dans la zone de recherche et choisissez un constituant dans la liste de résultats. L’importateur effectue alors les opérations suivantes:
+Choisissez une propriété dans la liste: la pression de vapeur, les capacités calorifiques du gaz parfait et du liquide, la masse volumique, la viscosité et la conductivité thermique du liquide, et la masse volumique et la capacité calorifique du solide. Pour chacune, choisissez la source des valeurs:
 
-1.  Il rassemble tous les enregistrements ThermoML du constituant sélectionné à partir du cache LiteDB local, pour toutes les sources, et choisit le meilleur enregistrement pour chaque propriété (en préférant d’abord les ajustements fournis par la source, puis le plus grand nombre de points, puis la publication la plus récente).
+- **Estimer (*Estimate*):** le moteur estime la propriété (Lee-Kesler pour la pression de vapeur, Rackett pour la masse volumique du liquide, Rowlinson-Bondi pour la capacité calorifique du liquide), et le créateur estime la capacité calorifique du gaz parfait à partir des groupes de Joback et la masse volumique du solide à partir de la masse volumique du liquide au point de fusion.
 
-2.  Pour les propriétés présentes uniquement sous forme d’ensembles de points (T, valeur), il ajuste une équation DIPPR-101 pour la pression de vapeur lorsqu’il y a assez de points.
+- **Saisir les coefficients (*Type the coefficients*):** choisissez l’une des équations de DWSIM, ou écrivez une expression de T, et saisissez les coefficients A à E. L’équation renvoie la propriété dans les unités d’un composé utilisateur (Pa, J/(kmol.K), kg/m3 pour la masse volumique du liquide, kmol/m3 pour la masse volumique du solide, Pa.s, W/(m.K)).
 
-3.  Si l’enregistrement ne comporte pas de chaîne SMILES (cas fréquent avec ThermoML), il en obtient une depuis PubChem avec l’InChIKey, le numéro CAS ou le nom du constituant.
+- **Ajuster aux points (*Fit to points*):** saisissez ou collez les points mesurés, ou importez-les depuis un tableur ou un fichier texte, et cliquez sur **Ajuster l’équation** (*Fit the Equation*). Le créateur ajuste l’équation de DWSIM qui convient à la propriété (101 pour la pression de vapeur et la viscosité du liquide, 105 pour la masse volumique du liquide et un polynôme pour les autres) et affiche l’écart moyen par rapport aux points.
 
-4.  Il fragmente automatiquement la chaîne SMILES en groupes Joback, UNIFAC et UNIFAC modifié (Dortmund).
+Le graphique montre la courbe de la propriété et, pour un ajustement, les points mesurés.
 
-5.  Il comble les lacunes restantes avec une chaîne d’estimateurs: Joback pour les propriétés critiques, les points d’ébullition et de fusion, l’énergétique de formation, la chaleur de fusion et le Cp de gaz parfait; Lee-Kesler pour le facteur acentrique; Rackett pour la masse volumique du liquide. Lorsque la pression de vapeur n’est ni fournie ni ajustée, elle revient à l’exécution à la corrélation Pvp de Lee-Kesler intégrée à DWSIM.
+#### Solide, biomasse et Black Oil
 
-Les valeurs expérimentales de ThermoML sont toujours prioritaires sur les valeurs estimées. Le champ **Commentaires** (*Comments*) du constituant obtenu est rempli avec un bloc de provenance qui indique, pour chaque propriété, si la valeur provient d’une source (avec la citation DOI), d’un ajustement de courbe local ou de quel estimateur l’a produite. Cela vous permet de vérifier l’origine de chaque nombre une fois le constituant ajouté à votre simulation.
 
-Le lot hors ligne est téléchargé automatiquement depuis un miroir public la première fois que l’importateur est utilisé et il est stocké sous` %LOCALAPPDATA%/DWSIM/PureCompound` (ou l’équivalent XDG sous Linux/macOS). Les recherches suivantes n’interrogent que la base de données locale.
 
-#### Création du constituant
+<a id="fig:compound-blackoil"></a>
+![<span id="fig:compound-blackoil" data-label="fig:compound-blackoil"></span>Les données d’une huile Black Oil.](images/screens_compound/blackoil.png)
 
+*Figure 6: <span id="fig:compound-blackoil" data-label="fig:compound-blackoil"></span>Les données d’une huile Black Oil.*
 
 
 
-![](images/screens64/Img_v43_031.png)
+Ces trois types de composés ont leur propre étape à la place de la structure, des constantes et des propriétés dépendant de la température:
 
+- **Solide (*Solid*):** la masse molaire, la masse volumique, la capacité calorifique ainsi que l’enthalpie et l’énergie de Gibbs de formation. Le composé a un point de fusion, un point d’ébullition et un point critique très au-dessus de toute température de procédé, de sorte qu’il ne fond pas et ne se vaporise pas dans un procédé.
 
+- **Biomasse (*Biomass*):** la formule élémentaire (C, H, O, N et S), le type de biomasse, les C-moles par mole et les valeurs cinétiques par défaut dont partent les bioréacteurs. L’étape affiche la masse molaire, le degré de réduction et l’enthalpie de formation qui découlent de la formule.
 
-Si tout est correct, vous pouvez enregistrer les données de votre constituant dans un fichier de base de données XML. Allez à Constituant \> Exporter les données vers une base de données XML (*Export Data to XML Database*). La base de données XML a l’avantage de gérer plusieurs constituants dans un seul fichier.
+- **Black Oil:** la densité API de l’huile, la densité relative du gaz, le rapport gaz-huile, la teneur en eau, deux points facultatifs de la viscosité de l’huile, et les points PVT de laboratoire qui étalonnent les corrélations du paquet de propriétés Black Oil. **Étalonner avec les données de laboratoire** (*Calibrate With the Lab Data*) ajuste les multiplicateurs de Rs, de Bo, du point de bulle et de la viscosité de l’huile.
 
-Vous pouvez aussi exporter votre constituant dans un seul fichier JSON. Le format de fichier JSON est très facile à modifier si vous en avez besoin:
+#### Revue
 
 
 
+<a id="fig:compound-review"></a>
+![<span id="fig:compound-review" data-label="fig:compound-review"></span>La revue du composé.](images/screens_compound/step6.png)
 
-![](images/screens64/Img_v43_032.png)
+*Figure 7: <span id="fig:compound-review" data-label="fig:compound-review"></span>La revue du composé.*
 
 
 
-Vous pouvez aussi enregistrer les données de votre créateur de composés dans un fichier si vous pensez devoir les modifier plus tard, ou les utiliser comme point de départ pour un autre constituant (Fichier \> Enregistrer sous (*File \> Save As*)):
+La revue affiche les principales valeurs du composé et la provenance de chaque propriété dépendant de la température, et liste les vérifications du composé: une masse molaire qui ne correspond pas à la formule, un point critique qui semble copié d’un autre composé, une capacité calorifique manquante, un ajustement qui n’a pas abouti, etc. Les vérifications ne vous empêchent pas de continuer. Pour comparer le composé avec un composé des banques de données, choisissez-en un dans la liste: le graphique montre les courbes des deux, pour la propriété que montre l’étape précédente.
 
+#### Utiliser le composé
 
 
 
-![](images/screens64/Compcreator0016.png)
+<a id="fig:compound-use"></a>
+![<span id="fig:compound-use" data-label="fig:compound-use"></span>Ce que Terminer (<em>Finish</em>) fait du composé.](images/screens_compound/step7.png)
 
+*Figure 8: <span id="fig:compound-use" data-label="fig:compound-use"></span>Ce que Terminer (<em>Finish</em>) fait du composé.*
 
 
-#### Ajout du constituant à une simulation
 
-##### Chargement de constituants depuis des bases de données XML
+Choisissez ce que Terminer fait du composé:
 
-Pour charger votre constituant dans une simulation, allez à Paramètres \> Paramètres généraux (*General Settings*) \> Jeux de données utilisateur et cliquez sur Ajouter un jeu de données utilisateur (*Add User Dataset*). Sélectionnez votre fichier de base de données XML et cliquez sur Ouvrir. Créez une nouvelle simulation et vérifiez que votre constituant figure dans la liste (il devrait être le dernier):
+- **Ajouter le composé à la simulation (*Add the compound to the simulation*):** le composé rejoint les composés de la simulation sur laquelle l’assistant s’est ouvert, ainsi que chaque courant de matière. Si la simulation a un composé de ce nom, ses valeurs sont remplacées, et les courants le conservent.
 
+- **Enregistrer le composé dans un fichier JSON (*Save the compound as a JSON file*):** toute simulation peut charger le fichier dans les paramètres des composés.
 
+- **Ajouter le composé à une base de données utilisateur (XML) (*Add the compound to a user database (XML)*):** si le fichier contient un composé du même nom, il est remplacé.
 
+- **Conserver le composé pour les prochaines sessions (*Keep the compound for the next sessions*):** DWSIM charge le composé avec les banques de données à chaque démarrage, depuis le dossier addcomps.
 
-![](images/screens64/Img_v43_034.png)
+- **Enregistrer l’étude (*Save the study*):** l’étude conserve les groupes, les points et les choix du créateur, de sorte que vous pouvez la rouvrir et modifier le composé.
 
-
-
-##### Chargement de constituants depuis des fichiers JSON
-
-Vous pouvez charger un constituant depuis un fichier JSON directement avec le menu Ajouter depuis d’autres sources (*Add From Other Sources*) de l’étape Constituants (*Compounds*) de l’assistant Nouvelle simulation (*New Simulation*) et avec le panneau Paramètres de la simulation (*Simulation Settings*).
-
-
-
-
-![](images/screens64/Img_v43_001.png)
-
-
-
-##### Remarques
-
-Lorsque vous ajoutez votre constituant à la simulation, vous pouvez utiliser l’utilitaire de propriétés des corps purs pour modifier les données, mais ces modifications ne seront faites que pour la simulation en cours. Si vous avez besoin de modifications permanentes, vous devrez utiliser l’utilitaire Créateur de composés (*Compound Creator*) pour enregistrer votre constituant, ou modifier directement le fichier XML ou JSON et le recharger.
-
-Si vous saisissez des données tabulées de masse volumique du liquide (*Liquid Density*) pour créer une courbe expérimentale, n’oubliez pas d’activer l’option « Utiliser les données expérimentales de masse volumique du liquide » dans la fenêtre de configuration du paquet de propriétés (*Property Package*), sinon DWSIM utilisera la corrélation de Rackett pour estimer la masse volumique du liquide.
-
-
-
-
-![](images/screens64/Compcreator0020.png)
-
-
+Une biomasse et une huile Black Oil sont conservées par défaut pour les prochaines sessions. Dans les versions précédentes, DWSIM devait redémarrer avant de pouvoir les utiliser; désormais, Terminer les ajoute aussi à la simulation ouverte.
 

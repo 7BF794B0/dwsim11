@@ -64,7 +64,7 @@ Dans DWSIM (*In DWSIM*), un ensemble de modèles calcule les propriétés d’un
 
 - Sédiments de base et eau (%)
 
-Les fluides black oil sont définis et créés à l’aide de l’outil **Créateur de composés** (*Compound Creator*). Si plusieurs fluides black-oil sont ajoutés à une simulation, un fluide unique est calculé (d’après des propriétés black-oil moyennées) et utilisé pour calculer les conditions d’équilibre des courants et les propriétés des phases.
+Les fluides Black Oil sont définis et créés avec le **Créateur de composés** (*Compound Creator*) (section[§](07-createur-de-composes.md#sec:compound-creator)), lorsque vous choisissez **Une huile Black Oil** (*A Black Oil*) à sa première étape. Si plusieurs fluides Black Oil sont ajoutés à une simulation, un seul fluide est calculé (à partir des propriétés Black Oil moyennées) et utilisé pour calculer les conditions d’équilibre des courants et les propriétés des phases.
 
 Le paquet de propriétés Black-Oil est un paquet simplifié pour des calculs de procédé rapides faisant intervenir les fluides black-oil décrits ci-dessus. Toutes les propriétés dont les opérations unitaires ont besoin sont calculées à partir de l’ensemble des quatre propriétés de base (SGo, SGg, GOR et BSW), si bien que les résultats des calculs ne peuvent en aucun cas être considérés comme précis. Ils peuvent présenter des erreurs de plusieurs ordres de grandeur par rapport aux données du monde réel.
 

@@ -64,7 +64,7 @@ Di DWSIM, sekumpulan model menghitung properti fluida black oil sehingga dapat d
 
 - Sedimen Dasar dan Air (%)
 
-Fluida black oil didefinisikan dan dibuat melalui alat **Pembuat Senyawa** (*Compound Creator*). Jika beberapa fluida black-oil ditambahkan ke simulasi, satu fluida dihitung (berdasarkan properti black-oil rata-rata) dan dipakai untuk menghitung kondisi kesetimbangan aliran dan properti fasa.
+Fluida black oil didefinisikan dan dibuat dengan **Pembuat Senyawa** (*Compound Creator*, Bagian[§](07-pembuat-senyawa.md#sec:compound-creator)), ketika Anda memilih **Black Oil** pada langkah pertamanya. Jika beberapa fluida black oil ditambahkan ke suatu simulasi, satu fluida tunggal dihitung (berdasarkan rata-rata properti black oil) dan digunakan untuk menghitung kondisi kesetimbangan aliran dan properti fasa.
 
 Paket Properti Black-Oil adalah paket yang disederhanakan untuk perhitungan proses cepat yang melibatkan fluida black-oil yang dijelaskan di atas. Semua properti yang dibutuhkan operasi unit dihitung berdasarkan empat properti dasar (SGo, SGg, GOR, dan BSW), sehingga hasil perhitungan tidak dapat dianggap presisi dalam hal apa pun. Hasilnya dapat menunjukkan kesalahan beberapa orde besaran jika dibandingkan dengan data dunia nyata.
 
