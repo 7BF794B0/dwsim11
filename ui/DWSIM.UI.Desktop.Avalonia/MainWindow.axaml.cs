@@ -287,6 +287,26 @@ public partial class MainWindow : Window
         view.ShowDataRegression(loadFromFile);
     }
 
+    /// <summary>
+    /// Opens the Compound Creator over a new, empty simulation, for the welcome screen and for a study file.
+    /// <paramref name="studyPath"/> opens a study, and <paramref name="start"/> picks a starting point.
+    /// </summary>
+    internal async void OpenCompoundCreator(string? studyPath = null, string? start = null)
+    {
+        var view = AddDocument("");
+        await view.NewWithoutWizardAsync();
+        view.ShowCompoundCreator(studyPath, start);
+        if (!string.IsNullOrEmpty(studyPath))
+        {
+            RecentFilesManager.Add(studyPath);
+            LoadRecentFiles();
+        }
+    }
+
+    /// <summary>True for the files of the Compound Creator, which open the wizard in place of a simulation.</summary>
+    internal static bool IsCompoundStudy(string path) =>
+        path.EndsWith(".dwcsd2", StringComparison.OrdinalIgnoreCase) || path.EndsWith(".dwcsd", StringComparison.OrdinalIgnoreCase);
+
     // -------------------------------------------------------------------------
     // Details panel of the welcome screen
     // -------------------------------------------------------------------------
@@ -943,6 +963,10 @@ public partial class MainWindow : Window
                 {
                     Patterns = new[] { "*.dwxmz", "*.dwxml", "*.xml" }
                 },
+                new FilePickerFileType(L10n.T("Compound Creator Study"))
+                {
+                    Patterns = new[] { "*.dwcsd2", "*.dwcsd" }
+                },
                 FilePickerFileTypes.All
             }
         });
@@ -953,6 +977,11 @@ public partial class MainWindow : Window
 
     public async void OpenFlowsheetFile(string path)
     {
+        if (IsCompoundStudy(path))
+        {
+            OpenCompoundCreator(path);
+            return;
+        }
         await OpenFlowsheetFileAsync(path);
     }
 

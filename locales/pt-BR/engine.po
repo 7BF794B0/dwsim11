@@ -13141,7 +13141,7 @@ msgstr "Use os nomes do banco de dados de componentes, por exemplo Methane ou Ca
 msgid "Add at least one compound."
 msgstr "Adicione pelo menos um componente."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Compound"
 msgstr "Componente"
 
@@ -13381,7 +13381,7 @@ msgstr "O banco de dados de componentes não tem estes componentes: {0}."
 msgid "New Dynamic Simulation"
 msgstr "Nova Simulação Dinâmica"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "Ponto de Partida"
 
@@ -14066,6 +14066,1188 @@ msgstr "A válvula não tem um coeficiente de vazão para aplicar."
 msgid "The wizard couldn't add the valve."
 msgstr "O assistente não conseguiu adicionar a válvula."
 
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound Creator"
+msgstr "Criador de Compostos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick what you know about the compound. The creator estimates what you don't know, and you can change every value later."
+msgstr "Escolha o que você sabe sobre o composto. O criador estima o que você não sabe, e você pode alterar todos os valores depois."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "From the Structure"
+msgstr "A Partir da Estrutura"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the SMILES of the molecule or count its groups. The creator estimates the constants and the properties from the groups."
+msgstr "Digite o SMILES da molécula ou conte os seus grupos. O criador estima as constantes e as propriedades a partir dos grupos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "From Known Properties"
+msgstr "A Partir de Propriedades Conhecidas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the molar weight, the boiling point, the critical point and whatever else you know. The rest is estimated."
+msgstr "Digite a massa molar, o ponto de ebulição, o ponto crítico e tudo o mais que você souber. O restante é estimado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Import from a Source"
+msgstr "Importar de uma Fonte"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Search the local pure compound database, Cheméo or the Thermo and Chemicals libraries, or read a compound from a JSON file."
+msgstr "Busque no banco de dados local de compostos puros, no Cheméo ou nas bibliotecas Thermo e Chemicals, ou leia um composto de um arquivo JSON."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Copy a Databank Compound"
+msgstr "Copiar um Composto do Banco de Dados"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Start from a compound of the databanks and change what you need, for example its name or one of its equations."
+msgstr "Comece a partir de um composto dos bancos de dados e altere o que for necessário, por exemplo o nome ou uma das equações."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A Solid"
+msgstr "Um Sólido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A salt, a mineral or a catalyst that stays solid at any process temperature."
+msgstr "Um sal, um mineral ou um catalisador que permanece sólido em qualquer temperatura de processo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A Biomass"
+msgstr "Uma Biomassa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A biomass of a given elemental formula, for bioreactors and fermentations."
+msgstr "Uma biomassa de fórmula elementar definida, para biorreatores e fermentações."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A Black Oil"
+msgstr "Um Black Oil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "An oil described by its API gravity, its gas-oil ratio and its water cut, for the Black Oil property package."
+msgstr "Um óleo descrito pelo grau API, pela razão gás-óleo e pelo corte de água, para o pacote de propriedades Black Oil."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Open a Saved Study"
+msgstr "Abrir um Estudo Salvo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Continue a compound that you saved as a Compound Creator study."
+msgstr "Continue um composto que você salvou como estudo do Criador de Compostos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Study file"
+msgstr "Arquivo do estudo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound Creator Study"
+msgstr "Estudo do Criador de Compostos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick the file of the study."
+msgstr "Escolha o arquivo do estudo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Source"
+msgstr "Fonte"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Search a source and import the compound. The steps that follow show what the source gave, and the creator estimates what it didn't."
+msgstr "Busque em uma fonte e importe o composto. As etapas seguintes mostram o que a fonte forneceu, e o criador estima o que ela não forneceu."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Local pure compound database (ThermoData)"
+msgstr "Banco de dados local de compostos puros (ThermoData)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Cheméo (online)"
+msgstr "Cheméo (online)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Thermo and Chemicals libraries (Python)"
+msgstr "Bibliotecas Thermo e Chemicals (Python)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "JSON file"
+msgstr "Arquivo JSON"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound file"
+msgstr "Arquivo do composto"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "JSON File"
+msgstr "Arquivo JSON"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Name, CAS number or formula"
+msgstr "Nome, número CAS ou fórmula"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "For example: limonene"
+msgstr "Por exemplo: limoneno"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Search"
+msgstr "Buscar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Download the Database"
+msgstr "Baixar o Banco de Dados"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Results"
+msgstr "Resultados"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Name"
+msgstr "Nome"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Identifier"
+msgstr "Identificador"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Import the Selected Compound"
+msgstr "Importar o Composto Selecionado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound to copy"
+msgstr "Composto a copiar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the compounds"
+msgstr "Buscar componentes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "CAS Number"
+msgstr "Número CAS"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Formula"
+msgstr "Fórmula"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Database"
+msgstr "Banco de Dados"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick the compound to copy."
+msgstr "Escolha o composto a copiar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Import a compound before you go on."
+msgstr "Importe um composto antes de continuar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Identification"
+msgstr "Identificação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Name the compound. The name is how the simulation and the property packages know it, so it has to differ from the names of the databank compounds."
+msgstr "Dê um nome ao composto. A simulação e os pacotes de propriedades identificam o composto pelo nome, por isso ele precisa ser diferente dos nomes dos compostos dos bancos de dados."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the name of the compound."
+msgstr "Digite o nome do composto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "CAS number"
+msgstr "Número CAS"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Optional"
+msgstr "Opcional"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "When the compound has groups, the creator writes the formula from them."
+msgstr "Quando o composto tem grupos, o criador escreve a fórmula a partir deles."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Comments"
+msgstr "Comentários"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Structure"
+msgstr "Estrutura"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The groups of the molecule give the estimates of the constants and the UNIFAC parameters. Type the SMILES and find its groups, or count the groups in the tables."
+msgstr "Os grupos da molécula fornecem as estimativas das constantes e os parâmetros UNIFAC. Digite o SMILES e encontre os seus grupos, ou conte os grupos nas tabelas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "SMILES"
+msgstr "SMILES"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "For example: CCO for ethanol"
+msgstr "Por exemplo: CCO para o etanol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Find the Groups in the SMILES"
+msgstr "Encontrar os Grupos no SMILES"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Get the Groups from the DDB"
+msgstr "Obter os Grupos do DDB"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Groups"
+msgstr "Grupos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "UNIFAC"
+msgstr "UNIFAC"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Modified UNIFAC (Dortmund)"
+msgstr "UNIFAC Modificado (Dortmund)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Modified UNIFAC (NIST)"
+msgstr "UNIFAC Modificado (NIST)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Joback"
+msgstr "Joback"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Atoms outside the groups"
+msgstr "Átomos fora dos grupos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Show only the groups of the molecule"
+msgstr "Mostrar apenas os grupos da molécula"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimate the constants even when the Joback method doesn't cover every atom"
+msgstr "Estimar as constantes mesmo quando o método de Joback não cobre todos os átomos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Joback has groups for C, H, O, N, S and the halogens. With other atoms, the estimates leave them out."
+msgstr "O método de Joback tem grupos para C, H, O, N, S e os halogênios. Quando a molécula tem outros átomos, as estimativas os deixam de fora."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Constants"
+msgstr "Constantes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Tick Estimate to let the creator estimate a value, or type the value you know. A value that you type is kept, and the estimates that depend on it use it."
+msgstr "Marque Estimar para que o criador estime um valor, ou digite o valor que você conhece. Um valor que você digita é mantido, e as estimativas que dependem dele o utilizam."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimate"
+msgstr "Estimar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Property"
+msgstr "Propriedade"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+msgid "Value"
+msgstr "Valor"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Unit"
+msgstr "Unidade"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Origin"
+msgstr "Origem"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimate Every Value Again"
+msgstr "Estimar Todos os Valores Novamente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The compound needs a molar weight: give it groups, or type it."
+msgstr "O composto precisa de uma massa molar: defina os seus grupos ou digite a massa molar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature-Dependent Properties"
+msgstr "Propriedades Dependentes da Temperatura"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "For each property, let the engine estimate it, type the coefficients of an equation, or fit an equation to measured points."
+msgstr "Para cada propriedade, deixe que o motor de cálculo a estime, digite os coeficientes de uma equação ou ajuste uma equação a pontos medidos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Source of the values"
+msgstr "Fonte dos valores"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the coefficients"
+msgstr "Digitar os coeficientes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Fit to points"
+msgstr "Ajustar a pontos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Equation"
+msgstr "Equação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "An expression of T that you write"
+msgstr "Uma expressão em T escrita por você"
+
+#. a valve characteristic that the user wrote as an expression of the opening.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/LogicalBlocks/Spec.vb
+msgid "Expression"
+msgstr "Expressão"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Write the property as a function of T in K, with A to E as the coefficients, for example A + B*T. The result is in the units of the equations of a User compound."
+msgstr "Escreva a propriedade como uma função de T em K, com A a E como coeficientes, por exemplo A + B*T. O resultado fica nas unidades das equações de um composto do Usuário."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Coefficients"
+msgstr "Coeficientes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Measured points"
+msgstr "Pontos medidos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Import the points from a file"
+msgstr "Importar os pontos de um arquivo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Spreadsheet or text file"
+msgstr "Planilha ou arquivo de texto"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Fit the Equation"
+msgstr "Ajustar a Equação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Clear the Points"
+msgstr "Limpar os Pontos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Review"
+msgstr "Revisão"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Check the compound before you use it. The list shows what the creator found odd, but it doesn't stop you from going on."
+msgstr "Verifique o composto antes de usá-lo. A lista mostra o que o criador achou estranho, mas isso não impede que você continue."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Checks"
+msgstr "Verificações"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Message"
+msgstr "Mensagem"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compare with a databank compound"
+msgstr "Comparar com um composto do banco de dados"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Use the Compound"
+msgstr "Usar o Composto"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick what Finish does with the compound."
+msgstr "Escolha o que Concluir faz com o composto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Add the compound to the simulation"
+msgstr "Adicionar o composto à simulação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The compound goes to the compounds of the simulation and to every material stream. If the simulation has a compound with that name, its values are replaced."
+msgstr "O composto entra nos componentes da simulação e em todas as correntes de matéria. Se a simulação já tiver um composto com esse nome, os valores dele serão substituídos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Save the compound as a JSON file"
+msgstr "Salvar o composto como um arquivo JSON"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Any simulation can load the file in the compound settings."
+msgstr "Qualquer simulação pode carregar o arquivo nas configurações de componentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Add the compound to a user database (XML)"
+msgstr "Adicionar o composto a um banco de dados do usuário (XML)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A compound of the same name in the file is replaced."
+msgstr "Se o arquivo tiver um composto com o mesmo nome, ele será substituído."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Database file"
+msgstr "Arquivo do banco de dados"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "XML File"
+msgstr "Arquivo XML"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Keep the compound for the next sessions"
+msgstr "Manter o composto para as próximas sessões"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "DWSIM loads the compound with the databanks every time it starts, so you can pick it in any new simulation."
+msgstr "O DWSIM carrega o composto junto com os bancos de dados toda vez que é iniciado, então você pode escolhê-lo em qualquer nova simulação."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Save the study"
+msgstr "Salvar o estudo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The study keeps the groups, the points and the choices of the creator, so you can open it again and change the compound."
+msgstr "O estudo guarda os grupos, os pontos e as escolhas feitas no criador, para que você possa abri-lo novamente e alterar o composto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick the file of the compound."
+msgstr "Escolha o arquivo do composto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the database file."
+msgstr "Escolha o arquivo do banco de dados."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick at least one thing for Finish to do with the compound."
+msgstr "Escolha pelo menos uma ação para Concluir executar com o composto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Done"
+msgstr "Concluído"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish did the following:"
+msgstr "Ao concluir, foi feito o seguinte:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Close the Compound Creator without keeping the compound? It isn't saved anywhere yet."
+msgstr "Fechar o Criador de Compostos sem manter o composto? Ele ainda não foi salvo em nenhum lugar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature unit"
+msgstr "Unidade de temperatura"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pressure unit"
+msgstr "Unidade de pressão"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The study couldn't be read: {0}"
+msgstr "Não foi possível ler o estudo: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Searching for {0}..."
+msgstr "Buscando {0}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The local pure compound database isn't installed. Download it with the button above, or pick another source."
+msgstr "O banco de dados local de compostos puros não está instalado. Baixe-o com o botão acima ou escolha outra fonte."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The source didn't find anything for {0}. Try another name, the CAS number or another source."
+msgstr "A fonte não encontrou nada para {0}. Tente outro nome, o número CAS ou outra fonte."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The search was cancelled."
+msgstr "A busca foi cancelada."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The search failed: {0}"
+msgstr "A busca falhou: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Downloading the database: {0:N1} of {1:N1} MB"
+msgstr "Baixando o banco de dados: {0:N1} de {1:N1} MB"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Downloading the database: {0:N1} MB"
+msgstr "Baixando o banco de dados: {0:N1} MB"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The database is installed at {0}."
+msgstr "O banco de dados está instalado em {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The download was cancelled."
+msgstr "O download foi cancelado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The download failed: {0}"
+msgstr "O download falhou: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Importing {0}..."
+msgstr "Importando {0}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "ThermoData"
+msgstr "ThermoData"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Thermo and Chemicals"
+msgstr "Thermo e Chemicals"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The source didn't return the data of {0}."
+msgstr "A fonte não retornou os dados de {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The import was cancelled."
+msgstr "A importação foi cancelada."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The import failed: {0}"
+msgstr "A importação falhou: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The file doesn't contain a compound."
+msgstr "O arquivo não contém um composto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The file couldn't be read: {0}"
+msgstr "Não foi possível ler o arquivo: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} (copy)"
+msgstr "{0} (cópia)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} came from {1}. The next steps show its values; the creator estimates the ones it doesn't have."
+msgstr "{0} veio de {1}. As próximas etapas mostram os seus valores, e o criador estima os valores que faltam."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} came from {1}. That source keeps its coefficients in its own units, so check the temperature-dependent properties."
+msgstr "{0} veio de {1}. Essa fonte guarda os seus coeficientes nas suas próprias unidades, por isso verifique as propriedades dependentes da temperatura."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The name can't have any of the characters that a file name can't have."
+msgstr "O nome não pode ter nenhum dos caracteres que não são permitidos em um nome de arquivo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "A databank compound is already named {0}. Pick another name."
+msgstr "Já existe um composto do banco de dados com o nome {0}. Escolha outro nome."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The group methods don't cover these atoms of the SMILES: {0}. Count the groups in the tables, or type the constants."
+msgstr "Os métodos de grupos não cobrem estes átomos do SMILES: {0}. Conte os grupos nas tabelas ou digite as constantes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The SMILES couldn't be read. Check it, or count the groups in the tables."
+msgstr "Não foi possível ler o SMILES. Verifique-o ou conte os grupos nas tabelas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The groups of the SMILES cover the whole molecule for: {0}."
+msgstr "Os grupos do SMILES cobrem a molécula inteira para: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The Joback groups come from the UNIFAC groups."
+msgstr "Os grupos Joback vêm dos grupos UNIFAC."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Searching the DDB for {0}..."
+msgstr "Buscando {0} no DDB..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The DDB doesn't have the structure of {0}."
+msgstr "O DDB não tem a estrutura de {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The DDB gave the groups of: {0}."
+msgstr "O DDB forneceu os grupos de: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The DDB couldn't be read: {0}"
+msgstr "Não foi possível ler o DDB: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Formula from the groups: {0}. Molar weight: {1} kg/kmol."
+msgstr "Fórmula a partir dos grupos: {0}. Massa molar: {1} kg/kmol."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The structure has atoms or groups that the Joback method doesn't cover, so the constants won't be estimated from the groups."
+msgstr "A estrutura tem átomos ou grupos que o método de Joback não cobre, por isso as constantes não serão estimadas a partir dos grupos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The compound doesn't have groups yet."
+msgstr "O composto ainda não tem grupos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Element"
+msgstr "Elemento"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Count"
+msgstr "Quantidade"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Kind of group"
+msgstr "Tipo de grupo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Group"
+msgstr "Grupo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "From the structure"
+msgstr "Da estrutura"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Added"
+msgstr "Adicionado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Main group"
+msgstr "Grupo principal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Example"
+msgstr "Exemplo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Solid"
+msgstr "Sólido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A solid compound has a melting point, a boiling point and a critical point far above any process temperature, so it doesn't melt or vaporize in a process. Give it the values that the energy balances use."
+msgstr "Um composto sólido tem um ponto de fusão, um ponto de ebulição e um ponto crítico muito acima de qualquer temperatura de processo, por isso ele não funde nem vaporiza em um processo. Informe os valores que os balanços de energia usam."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Molar weight"
+msgstr "Massa molar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the molar weight."
+msgstr "Digite a massa molar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The molar weight has to be positive."
+msgstr "A massa molar precisa ser positiva."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Density"
+msgstr "Massa específica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the density."
+msgstr "Digite a massa específica."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The density has to be positive."
+msgstr "A massa específica precisa ser positiva."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Heat capacity"
+msgstr "Capacidade calorífica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the heat capacity."
+msgstr "Digite a capacidade calorífica."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The heat capacity has to be positive."
+msgstr "A capacidade calorífica precisa ser positiva."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Enthalpy of formation"
+msgstr "Entalpia de formação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Leave zero when the solid doesn't take part in a reaction."
+msgstr "Deixe em zero quando o sólido não participar de nenhuma reação."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Gibbs energy of formation"
+msgstr "Energia de Gibbs de formação"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Biomass"
+msgstr "Biomassa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Give the elemental formula of one mol of the biomass and the kinetic defaults that the bioreactors start from. The creator works out the molar weight, the degree of reduction and the enthalpy of formation."
+msgstr "Informe a fórmula elementar de um mol da biomassa e os valores cinéticos padrão a partir dos quais os biorreatores começam. O criador calcula a massa molar, o grau de redução e a entalpia de formação."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Elemental formula (C, H, O, N, S)"
+msgstr "Fórmula elementar (C, H, O, N, S)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The subscripts may be integers or decimals, as in CH1.8O0.5N0.2. Sulfur is optional."
+msgstr "Os índices podem ser inteiros ou decimais, como em CH1.8O0.5N0.2. O enxofre é opcional."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the elemental formula."
+msgstr "Digite a fórmula elementar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Kind of biomass"
+msgstr "Tipo de biomassa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The bioreactors use it to pick sensible kinetic defaults."
+msgstr "Os biorreatores o usam para escolher valores cinéticos padrão adequados."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "C-mols per mol"
+msgstr "C-mols por mol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "1 when the formula is already written per C-mol; 10 or 100 let you write integer subscripts."
+msgstr "1 quando a fórmula já está escrita por C-mol; 10 ou 100 permitem escrever índices inteiros."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The C-mols per mol have to be positive."
+msgstr "O número de C-mols por mol precisa ser positivo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Maximum specific growth rate (1/h)"
+msgstr "Taxa específica máxima de crescimento (1/h)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Half-saturation constant Ks (g/L)"
+msgstr "Constante de meia saturação Ks (g/L)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Biomass yield on substrate (g/g)"
+msgstr "Rendimento de biomassa em relação ao substrato (g/g)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Product yield on substrate (g/g)"
+msgstr "Rendimento de produto em relação ao substrato (g/g)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Maintenance (g/g/h)"
+msgstr "Manutenção (g/g/h)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Death rate (1/h)"
+msgstr "Taxa de morte (1/h)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The formula has to have carbon."
+msgstr "A fórmula precisa ter carbono."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Molar weight: {0} g/mol"
+msgstr "Massa molar: {0} g/mol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Degree of reduction: {0}"
+msgstr "Grau de redução: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Formula per C-mol: {0}"
+msgstr "Fórmula por C-mol: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Enthalpy of formation: {0} kJ/kg"
+msgstr "Entalpia de formação: {0} kJ/kg"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Black Oil"
+msgstr "Black Oil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Give the data of the field. The Black Oil property package calculates every property of the oil, the gas and the water from them, with the Standing and Beggs-Robinson correlations."
+msgstr "Informe os dados do campo. O pacote de propriedades Black Oil calcula todas as propriedades do óleo, do gás e da água a partir deles, com as correlações de Standing e de Beggs-Robinson."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Oil gravity (API)"
+msgstr "Densidade do óleo (API)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the API gravity of the oil."
+msgstr "Digite o grau API do óleo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The API gravity has to be positive."
+msgstr "O grau API precisa ser positivo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Gas specific gravity (air = 1)"
+msgstr "Densidade relativa do gás (ar = 1)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Associated gas is typically between 0.65 and 0.85."
+msgstr "O gás associado fica tipicamente entre 0,65 e 0,85."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The gas specific gravity has to be positive."
+msgstr "A densidade relativa do gás precisa ser positiva."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Gas-oil ratio (m3 of gas per m3 of oil, standard)"
+msgstr "Razão gás-óleo (m3 de gás por m3 de óleo, nas condições padrão)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The gas-oil ratio can't be negative."
+msgstr "A razão gás-óleo não pode ser negativa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Water cut, BSW (%)"
+msgstr "Corte de água, BSW (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The water cut has to be between 0 and 100 %."
+msgstr "O corte de água precisa estar entre 0 e 100 %."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Oil viscosity at temperature 1 (optional)"
+msgstr "Viscosidade do óleo na temperatura 1 (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Leave the viscosities at zero to use the correlation of Beggs and Robinson. Two points at different temperatures fit the viscosity curve."
+msgstr "Deixe as viscosidades em zero para usar a correlação de Beggs e Robinson. Se você informar dois pontos em temperaturas diferentes, eles ajustam a curva de viscosidade."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature 1"
+msgstr "Temperatura 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Oil viscosity at temperature 2 (optional)"
+msgstr "Viscosidade do óleo na temperatura 2 (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature 2"
+msgstr "Temperatura 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Lab PVT points (optional)"
+msgstr "Pontos de PVT de laboratório (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "One point per line: P (bar), T (°C), Rs (m3/m3), Bo (m3/m3) and the oil viscosity (cP), split by spaces. Write - for a value that wasn't measured."
+msgstr "Um ponto por linha: P (bar), T (°C), Rs (m3/m3), Bo (m3/m3) e a viscosidade do óleo (cP), separados por espaços. Escreva - para um valor que não foi medido."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Measured bubble point (optional)"
+msgstr "Ponto de bolha medido (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Reservoir temperature"
+msgstr "Temperatura do reservatório"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Calibrate With the Lab Data"
+msgstr "Calibrar com os Dados de Laboratório"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of Rs"
+msgstr "Multiplicador de Rs"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The multipliers correct the correlations to match the lab data; 1 leaves a correlation as it is."
+msgstr "Os multiplicadores corrigem as correlações para reproduzir os dados de laboratório; 1 mantém a correlação como está."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of Bo"
+msgstr "Multiplicador de Bo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of the bubble point"
+msgstr "Multiplicador do ponto de bolha"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of the oil viscosity"
+msgstr "Multiplicador da viscosidade do óleo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The calibration used {0} points of Rs, {1} of Bo and {2} of the viscosity."
+msgstr "A calibração usou {0} pontos de Rs, {1} de Bo e {2} de viscosidade."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The bubble point matches the measured one."
+msgstr "O ponto de bolha coincide com o medido."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The calibration failed: {0}"
+msgstr "A calibração falhou: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Oil specific gravity: {0}"
+msgstr "Densidade relativa do óleo: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Dead oil molar weight: {0} g/mol"
+msgstr "Massa molar do óleo morto: {0} g/mol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Normal boiling point: {0} K"
+msgstr "Ponto de ebulição normal: {0} K"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Normal boiling point"
+msgstr "Ponto de ebulição normal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Critical temperature"
+msgstr "Temperatura crítica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Critical pressure"
+msgstr "Pressão crítica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Critical compressibility"
+msgstr "Compressibilidade crítica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Rackett compressibility"
+msgstr "Compressibilidade de Rackett"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Acentric factor"
+msgstr "Fator acêntrico"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Ideal gas enthalpy of formation at 25 °C"
+msgstr "Entalpia de formação do gás ideal a 25 °C"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Ideal gas Gibbs energy of formation at 25 °C"
+msgstr "Energia de Gibbs de formação do gás ideal a 25 °C"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Melting point"
+msgstr "Ponto de fusão"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Enthalpy of fusion"
+msgstr "Entalpia de fusão"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Chao-Seader acentric factor"
+msgstr "Fator acêntrico de Chao-Seader"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Chao-Seader solubility parameter"
+msgstr "Parâmetro de solubilidade de Chao-Seader"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Chao-Seader liquid molar volume"
+msgstr "Volume molar do líquido de Chao-Seader"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "UNIQUAC volume parameter (r)"
+msgstr "Parâmetro de volume UNIQUAC (r)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "UNIQUAC area parameter (q)"
+msgstr "Parâmetro de área UNIQUAC (q)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Peng-Robinson volume translation"
+msgstr "Translação de volume de Peng-Robinson"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "SRK volume translation"
+msgstr "Translação de volume SRK"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Dipole moment"
+msgstr "Momento dipolar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimated"
+msgstr "Estimado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Not estimated"
+msgstr "Não estimado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Typed"
+msgstr "Digitado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The boiling point is above the critical temperature. Check both values."
+msgstr "O ponto de ebulição está acima da temperatura crítica. Verifique os dois valores."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The critical pressure is very low. Check that it is in the unit of the table."
+msgstr "A pressão crítica está muito baixa. Verifique se ela está na unidade da tabela."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The acentric factor and the Chao-Seader parameters follow from the boiling point and the critical point, so they change when you change those values."
+msgstr "O fator acêntrico e os parâmetros de Chao-Seader decorrem do ponto de ebulição e do ponto crítico, por isso eles mudam quando você altera esses valores."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature"
+msgstr "Temperatura"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The creator estimates the ideal gas heat capacity from the Joback groups."
+msgstr "O criador estima a capacidade calorífica do gás ideal a partir dos grupos Joback."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Without groups, the engine takes a constant ideal gas heat capacity. Give the compound groups or type the coefficients."
+msgstr "Quando o composto não tem grupos, o motor de cálculo usa uma capacidade calorífica do gás ideal constante. Defina os grupos do composto ou digite os coeficientes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The creator estimates the solid density from the liquid density at the melting point."
+msgstr "O criador estima a massa específica do sólido a partir da massa específica do líquido no ponto de fusão."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Pick the equation of the {0}, or let the engine estimate it."
+msgstr "Escolha a equação de {0} ou deixe que o motor de cálculo estime a propriedade."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Enter at least {0} points of the {1}, or let the engine estimate it."
+msgstr "Informe pelo menos {0} pontos de {1} ou deixe que o motor de cálculo estime a propriedade."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The property can't be calculated yet. Give the compound its constants first."
+msgstr "A propriedade ainda não pode ser calculada. Informe primeiro as constantes do composto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Temperature ({0})"
+msgstr "Temperatura ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The compound couldn't be built: {0}"
+msgstr "Não foi possível montar o composto: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The checks didn't find anything odd."
+msgstr "As verificações não encontraram nada estranho."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Name: {0}"
+msgstr "Nome: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Formula: {0}"
+msgstr "Fórmula: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Molar weight: {0} kg/kmol"
+msgstr "Massa molar: {0} kg/kmol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Normal boiling point: {0} {1}"
+msgstr "Ponto de ebulição normal: {0} {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Critical point: {0} {1}, {2} {3}"
+msgstr "Ponto crítico: {0} {1}, {2} {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Acentric factor: {0}"
+msgstr "Fator acêntrico: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "estimated by the engine"
+msgstr "estimada pelo motor de cálculo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "equation {0}, fitted to {1} points"
+msgstr "equação {0}, ajustada a {1} pontos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "equation {0}, estimated"
+msgstr "equação {0}, estimada"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "equation {0}"
+msgstr "equação {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick a compound to compare the curves of the property shown in the previous step."
+msgstr "Escolha um composto para comparar as curvas da propriedade mostrada na etapa anterior."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} is in the simulation."
+msgstr "{0} está na simulação."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The compound was saved to {0}."
+msgstr "O composto foi salvo em {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The compound was added to the database {0}."
+msgstr "O composto foi adicionado ao banco de dados {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "DWSIM will load the compound every time it starts, from {0}."
+msgstr "O DWSIM carregará o composto de {0} toda vez que for iniciado."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The study was saved to {0}."
+msgstr "O estudo foi salvo em {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Finish couldn't complete: {0}"
+msgstr "Não foi possível concluir: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The source found {0} compound. Pick it and import it."
+msgid_plural "The source found {0} compounds. Pick one and import it."
+msgstr[0] "A fonte encontrou {0} composto. Escolha-o e importe-o."
+msgstr[1] "A fonte encontrou {0} compostos. Escolha um e importe-o."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The file gave {0} point, in {1} and {2}."
+msgid_plural "The file gave {0} points, in {1} and {2}."
+msgstr[0] "O arquivo forneceu {0} ponto, em {1} e {2}."
+msgstr[1] "O arquivo forneceu {0} pontos, em {1} e {2}."
+
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Data Regression"
 msgstr "Regressão de Dados"
@@ -14109,10 +15291,6 @@ msgstr "Caso de Regressão"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the file of the case."
 msgstr "Escolha o arquivo do caso."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Example"
-msgstr "Exemplo"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Search the examples"
@@ -14159,14 +15337,6 @@ msgstr "Primeiro componente"
 msgid "Second compound"
 msgstr "Segundo componente"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Name"
-msgstr "Nome"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Search the compounds"
-msgstr "Buscar componentes"
-
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the first compound."
 msgstr "Escolha o primeiro componente."
@@ -14174,18 +15344,6 @@ msgstr "Escolha o primeiro componente."
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the second compound."
 msgstr "Escolha o segundo componente."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "CAS Number"
-msgstr "Número CAS"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Formula"
-msgstr "Fórmula"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Database"
-msgstr "Banco de Dados"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Kind of equilibrium"
@@ -14266,10 +15424,6 @@ msgstr "Ajustar as temperaturas liquidus"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Fit the solidus temperatures"
 msgstr "Ajustar as temperaturas solidus"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Import the points from a file"
-msgstr "Importar os pontos de um arquivo"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Spreadsheet or Text File"
@@ -14496,10 +15650,6 @@ msgid "The regression didn't find any parameters. Check the data and the initial
 msgstr "A regressão não encontrou nenhum parâmetro. Verifique os dados e os valores iniciais e execute-a novamente."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Results"
-msgstr "Resultados"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Compare the model with the data. To improve the fit, go back to the data, the model or the options with the steps on the left, and run again."
 msgstr "Compare o modelo com os dados. Para melhorar o ajuste, volte aos dados, ao modelo ou às opções pelas etapas à esquerda e execute novamente."
 
@@ -14562,14 +15712,6 @@ msgid "A property package can load the parameters of this file in its editor. Pa
 msgstr "Um pacote de propriedades pode carregar os parâmetros deste arquivo no seu editor. Os parâmetros do mesmo par e modelo no arquivo são substituídos."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Database file"
-msgstr "Arquivo do banco de dados"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "XML File"
-msgstr "Arquivo XML"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Export the table of points (CSV)"
 msgstr "Exportar a tabela de pontos (CSV)"
 
@@ -14586,20 +15728,8 @@ msgid "Pick the property package that takes the parameters."
 msgstr "Escolha o pacote de propriedades que recebe os parâmetros."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Pick the database file."
-msgstr "Escolha o arquivo do banco de dados."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the CSV file."
 msgstr "Escolha o arquivo CSV."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Done"
-msgstr "Concluído"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Finish did the following:"
-msgstr "Ao concluir, foi feito o seguinte:"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Close the Data Regression without keeping the result? The parameters aren't saved anywhere yet."
@@ -14983,10 +16113,6 @@ msgstr "Cada avaliação"
 msgid "Best so far"
 msgstr "Melhor até agora"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Temperature"
-msgstr "Temperatura"
-
 #. the dynamic specification of a stream that holds its pressure.
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
 msgid "Pressure"
@@ -15201,11 +16327,6 @@ msgid "The table of points is in {0}."
 msgstr "A tabela de pontos está em {0}."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-#, csharp-format
-msgid "Finish couldn't complete: {0}"
-msgstr "Não foi possível concluir: {0}"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Finish didn't keep the parameters anywhere. They are in the summary of the results above."
 msgstr "Ao concluir, os parâmetros não foram guardados em nenhum lugar. Eles estão no resumo dos resultados acima."
 
@@ -15379,14 +16500,6 @@ msgstr "O que está errado"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Setting"
 msgstr "Configuração"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
-msgid "Value"
-msgstr "Valor"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "Unit"
-msgstr "Unidade"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Tick All"
@@ -15567,11 +16680,6 @@ msgstr "Igual porcentagem"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Quick opening"
 msgstr "Abertura rápida"
-
-#. a valve characteristic that the user wrote as an expression of the opening.
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/LogicalBlocks/Spec.vb
-msgid "Expression"
-msgstr "Expressão"
 
 #. a valve characteristic that the user entered as a table of opening and flow coefficient.
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
@@ -16022,10 +17130,6 @@ msgstr "Reação"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Kind"
 msgstr "Tipo"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Equation"
-msgstr "Equação"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Property Package"
@@ -19510,10 +20614,6 @@ msgid "'{0}' is not a number."
 msgstr "'{0}' não é um número."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Identification"
-msgstr "Identificação"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Who this compound is. The name is the key the simulation uses everywhere, so it cannot be changed here; the CAS number, formula and structure identify the substance and feed the elemental balance."
 msgstr "A identidade deste composto. O nome é a chave que a simulação usa em todos os lugares, então não pode ser alterado aqui; o número CAS, a fórmula e a estrutura identificam a substância e alimentam o balanço elementar."
 
@@ -19614,20 +20714,12 @@ msgid "The database the compound is currently listed under. It is set automatica
 msgstr "O banco de dados em que o composto está listado atualmente. Ele é definido automaticamente quando um composto é importado ou salvo no banco de dados do usuário."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "CAS number"
-msgstr "Número CAS"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The Chemical Abstracts registry number, the unambiguous identifier of a substance. Used for searching and for matching the compound in external databases. Pseudo-compounds can leave it blank or use a made-up value."
 msgstr "O número de registro do Chemical Abstracts, o identificador inequívoco de uma substância. É usado para pesquisa e para encontrar o composto em bancos de dados externos. Pseudocompostos podem deixá-lo em branco ou usar um valor inventado."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The molecular formula, for example C2H6O. Fractional subscripts are allowed for lumped pseudo-compounds (C14.08H27.75O11.67N1S0.33). Changing the formula rebuilds the element list, which is what elemental balances, Gibbs reactors and the formula check use. Keep it consistent with the molecular weight."
 msgstr "A fórmula molecular, por exemplo C2H6O. Índices fracionários são permitidos para pseudocompostos agrupados (C14.08H27.75O11.67N1S0.33). Quando a fórmula é alterada, a lista de elementos é reconstruída, e é essa lista que os balanços elementares, os reatores de Gibbs e a verificação da fórmula usam. Mantenha-a coerente com a massa molar."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "SMILES"
-msgstr "SMILES"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "A text description of the molecular structure. Optional; it lets DWSIM fragment the molecule into functional groups for UNIFAC-type models and the Joback estimation method."
@@ -19650,10 +20742,6 @@ msgid "The molecular structure as a Mol-file text block, when available. Optiona
 msgstr "A estrutura molecular como um bloco de texto de arquivo Mol, quando disponível. Opcional."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Comments"
-msgstr "Comentários"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Free text saved with the compound: where the data came from, what was estimated, what to double-check. Import tools write their provenance notes here."
 msgstr "Texto livre salvo com o composto: de onde vieram os dados, o que foi estimado, o que conferir. As ferramentas de importação escrevem aqui suas notas de procedência."
 
@@ -19674,16 +20762,8 @@ msgid "Mass of one kmol of the compound. DWSIM uses it to convert between mass a
 msgstr "Massa de um kmol do composto. O DWSIM a usa para converter entre vazões e composições mássicas e molares, e para converter equações de propriedades por mol em valores por massa. Um valor errado aqui distorce silenciosamente todos os balanços de massa, portanto mantenha-o coerente com a fórmula."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Critical temperature"
-msgstr "Temperatura crítica"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Temperature above which the compound cannot be liquefied by pressure alone. Cubic equations of state (Peng-Robinson, SRK) are built from it, and so are the estimates DWSIM uses when vapor pressure, liquid density or viscosity are missing. For a non-volatile pseudo-compound a high value keeps it in the liquid."
 msgstr "Temperatura acima da qual o composto não pode ser liquefeito apenas por pressão. As equações de estado cúbicas (Peng-Robinson, SRK) são construídas a partir dela, assim como as estimativas que o DWSIM usa quando faltam a pressão de vapor, a densidade do líquido ou a viscosidade. Para um pseudocomposto não volátil, um valor alto o mantém no líquido."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Critical pressure"
-msgstr "Pressão crítica"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Pressure at the critical point, stored in Pa. Needed by every equation of state and by the vapor-pressure and liquid-density estimates. A value below 100000 usually means it was typed in bar or kPa by mistake."
@@ -19706,16 +20786,8 @@ msgid "Zc = Pc.Vc/(R.Tc), dimensionless. Typical values lie between 0.2 and 0.35
 msgstr "Zc = Pc.Vc/(R.Tc), adimensional. Os valores típicos ficam entre 0.2 e 0.35; um valor muito fora dessa faixa indica que uma das três constantes críticas está errada."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Acentric factor"
-msgstr "Fator acêntrico"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Pitzer's acentric factor, dimensionless, a measure of how non-spherical the molecule is. Equations of state use it in their temperature function, and the Lee-Kesler vapor-pressure estimate and the Rackett liquid-density estimate depend on it when the dedicated equations are missing. Values above about 0.8 are outside where those estimates are reliable."
 msgstr "Fator acêntrico de Pitzer, adimensional, uma medida de quão não esférica é a molécula. As equações de estado o usam em sua função de temperatura, e a estimativa de pressão de vapor de Lee-Kesler e a estimativa de densidade do líquido de Rackett dependem dele quando faltam as equações específicas. Valores acima de cerca de 0.8 estão fora da faixa em que essas estimativas são confiáveis."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Normal boiling point"
-msgstr "Ponto de ebulição normal"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Boiling temperature at 1 atm. Used by thermal-conductivity and other estimation methods and as a sanity anchor for the vapor-pressure curve. It must be below the critical temperature."
@@ -19728,10 +20800,6 @@ msgstr "Parâmetro de Rackett (ZRA)"
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The Rackett compressibility used to estimate saturated liquid density when a liquid-density equation isn't set. Leave it at zero to let DWSIM derive it from the acentric factor (ZRA = 0.29056 - 0.08775 w)."
 msgstr "A compressibilidade de Rackett usada para estimar a densidade do líquido saturado quando não há uma equação de densidade do líquido definida. Deixe-a em zero para que o DWSIM a calcule a partir do fator acêntrico (ZRA = 0.29056 - 0.08775 w)."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Dipole moment"
-msgstr "Momento dipolar"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Electric dipole moment in C.m. Read by a few transport-property correlations; zero is fine for most purposes."
@@ -19778,16 +20846,8 @@ msgid "Marks the compound as a solid for property packages that track a solid ph
 msgstr "Marca o composto como sólido para os pacotes de propriedades que consideram uma fase sólida. Isso por si só não remove o composto do equilíbrio líquido-vapor: para evitar que um inerte evapore, atribua a ele também uma temperatura crítica alta."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Melting point"
-msgstr "Ponto de fusão"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Normal melting (fusion) temperature. Used by solid-liquid equilibrium and as the lower end of liquid-property ranges. Must be below the boiling point."
 msgstr "Temperatura normal de fusão. Usada pelo equilíbrio sólido-líquido e como limite inferior das faixas de propriedades do líquido. Deve ser menor que o ponto de ebulição."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Enthalpy of fusion"
-msgstr "Entalpia de fusão"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Heat absorbed on melting at the melting point, in kJ/mol (note: per mol, not per kg). Needed for solid-liquid equilibrium and for the enthalpy of a solid phase."
@@ -19842,10 +20902,6 @@ msgid "Peneloux-type volume shift for the Peng-Robinson equation of state, dimen
 msgstr "Deslocamento de volume do tipo Peneloux para a equação de estado de Peng-Robinson, adimensional. Melhora as densidades do líquido obtidas pela EOS; zero o desativa."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "SRK volume translation"
-msgstr "Translação de volume SRK"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Volume shift for the Soave-Redlich-Kwong equation of state, dimensionless. Zero disables it."
 msgstr "Deslocamento de volume para a equação de estado de Soave-Redlich-Kwong, adimensional. Zero o desativa."
 
@@ -19866,24 +20922,12 @@ msgid "Relative van der Waals surface area of the molecule, the second UNIQUAC s
 msgstr "Área superficial relativa de van der Waals da molécula, o segundo parâmetro de tamanho do UNIQUAC."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Chao-Seader acentric factor"
-msgstr "Fator acêntrico de Chao-Seader"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Acentric factor as tabulated for the Chao-Seader and Grayson-Streed models. Only those two packages read it."
 msgstr "Fator acêntrico tabelado para os modelos de Chao-Seader e Grayson-Streed. Apenas esses dois pacotes o leem."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Chao-Seader solubility parameter"
-msgstr "Parâmetro de solubilidade de Chao-Seader"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Hildebrand solubility parameter in (cal/mL)^0.5 for the Chao-Seader and Grayson-Streed models."
 msgstr "Parâmetro de solubilidade de Hildebrand em (cal/mL)^0.5 para os modelos de Chao-Seader e Grayson-Streed."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Chao-Seader liquid molar volume"
-msgstr "Volume molar do líquido de Chao-Seader"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Liquid molar volume in mL/mol for the Chao-Seader and Grayson-Streed models."
@@ -27536,6 +28580,12 @@ msgstr "[Somente modo legado] Sobrescreve a temperatura de separação. Para hab
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Somente modo legado] Se a temperatura de separação for sobrescrita, informe o valor desejado."
+
+#~ msgid "The local pure compound database isn't installed. Download it with the button above (about 100 MB), or pick another source."
+#~ msgstr "O banco de dados local de compostos puros não está instalado. Baixe-o com o botão acima (cerca de 100 MB) ou escolha outra fonte."
+
+#~ msgid "Downloading the database..."
+#~ msgstr "Baixando o banco de dados..."
 
 #~ msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
 #~ msgstr "O assistente não cria uma malha para a interface entre os dois líquidos. Adicione uma manualmente se o líquido pesado for drenado por uma válvula."

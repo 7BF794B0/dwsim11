@@ -177,7 +177,16 @@ Namespace CompoundEditing
         ''' </summary>
         Public Function ImportJsonCompound(flowsheet As IFlowsheet, jsonPath As String) As ICompoundConstantProperties
 
-            Dim cp = LoadJson(jsonPath)
+            Return ImportCompound(flowsheet, LoadJson(jsonPath))
+
+        End Function
+
+        ''' <summary>
+        ''' Brings a compound into the simulation, as <see cref="ImportJsonCompound"/> does with a JSON file: if a compound
+        ''' with that name is already selected, its live instance is updated in place; otherwise the compound is added to
+        ''' the available list, selected, and given to every material stream. Returns the instance that the simulation uses.
+        ''' </summary>
+        Public Function ImportCompound(flowsheet As IFlowsheet, cp As ICompoundConstantProperties) As ICompoundConstantProperties
 
             Dim live = FindLive(flowsheet, cp.Name)
             If live IsNot Nothing Then

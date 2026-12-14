@@ -13142,7 +13142,7 @@ msgstr "请使用组分数据库中的名称，例如 Methane 或 Carbon dioxide
 msgid "Add at least one compound."
 msgstr "请至少添加一个组分。"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Compound"
 msgstr "组分"
 
@@ -13382,7 +13382,7 @@ msgstr "组分数据库中没有以下组分：{0}。"
 msgid "New Dynamic Simulation"
 msgstr "新建动态模拟"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "起点"
 
@@ -14065,6 +14065,1186 @@ msgstr "该阀门没有可应用的流量系数。"
 msgid "The wizard couldn't add the valve."
 msgstr "向导无法添加阀门。"
 
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound Creator"
+msgstr "化合物创建器"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick what you know about the compound. The creator estimates what you don't know, and you can change every value later."
+msgstr "选择您对该化合物已知的信息。创建器会估算您不知道的部分，之后您可以修改每一个值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "From the Structure"
+msgstr "根据结构"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the SMILES of the molecule or count its groups. The creator estimates the constants and the properties from the groups."
+msgstr "输入分子的 SMILES 或统计其基团数。创建器根据基团估算常数和性质。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "From Known Properties"
+msgstr "根据已知性质"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the molar weight, the boiling point, the critical point and whatever else you know. The rest is estimated."
+msgstr "输入摩尔质量、沸点、临界点以及其他已知数据，其余数据将被估算。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Import from a Source"
+msgstr "从数据源导入"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Search the local pure compound database, Cheméo or the Thermo and Chemicals libraries, or read a compound from a JSON file."
+msgstr "搜索本地纯组分数据库、Cheméo 或 Thermo 和 Chemicals 库，或从 JSON 文件读取化合物。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Copy a Databank Compound"
+msgstr "复制数据库中的化合物"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Start from a compound of the databanks and change what you need, for example its name or one of its equations."
+msgstr "以数据库中的化合物为起点，修改所需内容，例如其名称或某个方程。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A Solid"
+msgstr "固体"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A salt, a mineral or a catalyst that stays solid at any process temperature."
+msgstr "在任何工艺温度下都保持为固体的盐、矿物或催化剂。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A Biomass"
+msgstr "生物质"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A biomass of a given elemental formula, for bioreactors and fermentations."
+msgstr "具有给定元素组成式的生物质，用于生物反应器和发酵。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A Black Oil"
+msgstr "黑油"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "An oil described by its API gravity, its gas-oil ratio and its water cut, for the Black Oil property package."
+msgstr "以 API 重度、气油比和含水率描述的原油，用于 Black Oil 物性包。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Open a Saved Study"
+msgstr "打开已保存的研究"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Continue a compound that you saved as a Compound Creator study."
+msgstr "继续编辑您保存为化合物创建器研究的化合物。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Study file"
+msgstr "研究文件"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound Creator Study"
+msgstr "化合物创建器研究"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick the file of the study."
+msgstr "请选择研究文件。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Source"
+msgstr "来源"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Search a source and import the compound. The steps that follow show what the source gave, and the creator estimates what it didn't."
+msgstr "搜索数据源并导入化合物。后续步骤会显示数据源提供的数据，创建器会估算数据源未提供的数据。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Local pure compound database (ThermoData)"
+msgstr "本地纯组分数据库（ThermoData）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Cheméo (online)"
+msgstr "Cheméo（在线）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Thermo and Chemicals libraries (Python)"
+msgstr "Thermo 和 Chemicals 库（Python）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "JSON file"
+msgstr "JSON 文件"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound file"
+msgstr "化合物文件"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "JSON File"
+msgstr "JSON 文件"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Name, CAS number or formula"
+msgstr "名称、CAS 号或分子式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "For example: limonene"
+msgstr "例如：limonene"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Search"
+msgstr "搜索"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Download the Database"
+msgstr "下载数据库"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Results"
+msgstr "结果"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Name"
+msgstr "名称"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Identifier"
+msgstr "标识符"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Import the Selected Compound"
+msgstr "导入所选化合物"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound to copy"
+msgstr "要复制的化合物"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the compounds"
+msgstr "搜索组分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "CAS Number"
+msgstr "CAS 号"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Formula"
+msgstr "分子式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Database"
+msgstr "数据库"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick the compound to copy."
+msgstr "请选择要复制的化合物。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Import a compound before you go on."
+msgstr "请先导入化合物再继续。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Identification"
+msgstr "标识"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Name the compound. The name is how the simulation and the property packages know it, so it has to differ from the names of the databank compounds."
+msgstr "为化合物命名。模拟和物性包通过名称识别该化合物，因此名称必须与数据库中化合物的名称不同。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the name of the compound."
+msgstr "请输入化合物名称。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "CAS number"
+msgstr "CAS 号"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Optional"
+msgstr "可选"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "When the compound has groups, the creator writes the formula from them."
+msgstr "如果化合物有基团，创建器会根据基团写出分子式。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Comments"
+msgstr "注释"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Structure"
+msgstr "结构"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The groups of the molecule give the estimates of the constants and the UNIFAC parameters. Type the SMILES and find its groups, or count the groups in the tables."
+msgstr "常数和 UNIFAC 参数根据分子的基团估算。请输入 SMILES 并查找其基团，或在表格中统计基团数。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "SMILES"
+msgstr "SMILES"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "For example: CCO for ethanol"
+msgstr "例如：乙醇为 CCO"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Find the Groups in the SMILES"
+msgstr "从 SMILES 中查找基团"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Get the Groups from the DDB"
+msgstr "从 DDB 获取基团"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Groups"
+msgstr "基团"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "UNIFAC"
+msgstr "UNIFAC"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Modified UNIFAC (Dortmund)"
+msgstr "修正 UNIFAC (Dortmund)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Modified UNIFAC (NIST)"
+msgstr "修正 UNIFAC (NIST)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Joback"
+msgstr "Joback"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Atoms outside the groups"
+msgstr "基团以外的原子"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Show only the groups of the molecule"
+msgstr "仅显示分子中的基团"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimate the constants even when the Joback method doesn't cover every atom"
+msgstr "即使 Joback 方法未覆盖所有原子，也估算常数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Joback has groups for C, H, O, N, S and the halogens. With other atoms, the estimates leave them out."
+msgstr "Joback 有用于 C、H、O、N、S 和卤素的基团。如果有其他原子，估算时会忽略这些原子。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Constants"
+msgstr "常数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Tick Estimate to let the creator estimate a value, or type the value you know. A value that you type is kept, and the estimates that depend on it use it."
+msgstr "勾选“估算”可让创建器估算某个值，也可以输入已知值。您输入的值会被保留，依赖该值的估算也会使用它。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimate"
+msgstr "估算"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Property"
+msgstr "性质"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+msgid "Value"
+msgstr "值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Unit"
+msgstr "单位"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Origin"
+msgstr "来源"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimate Every Value Again"
+msgstr "重新估算所有值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The compound needs a molar weight: give it groups, or type it."
+msgstr "化合物需要摩尔质量：请为其指定基团，或直接输入摩尔质量。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature-Dependent Properties"
+msgstr "温度相关性质"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "For each property, let the engine estimate it, type the coefficients of an equation, or fit an equation to measured points."
+msgstr "对于每个性质，可以由计算引擎估算，也可以输入方程的系数，或将方程拟合到实测点。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Source of the values"
+msgstr "数值来源"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the coefficients"
+msgstr "输入系数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Fit to points"
+msgstr "拟合数据点"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Equation"
+msgstr "方程"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "An expression of T that you write"
+msgstr "自行编写的 T 的表达式"
+
+#. a valve characteristic that the user wrote as an expression of the opening.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/LogicalBlocks/Spec.vb
+msgid "Expression"
+msgstr "表达式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Write the property as a function of T in K, with A to E as the coefficients, for example A + B*T. The result is in the units of the equations of a User compound."
+msgstr "将该性质写成 T（单位为 K）的函数，以 A 到 E 为系数，例如 A + B*T。结果采用用户组分方程的单位。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Coefficients"
+msgstr "系数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Measured points"
+msgstr "实测点"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Import the points from a file"
+msgstr "从文件导入数据点"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Spreadsheet or text file"
+msgstr "电子表格或文本文件"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Fit the Equation"
+msgstr "拟合方程"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Clear the Points"
+msgstr "清除数据点"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Review"
+msgstr "检查"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Check the compound before you use it. The list shows what the creator found odd, but it doesn't stop you from going on."
+msgstr "使用前请检查化合物。列表显示创建器发现的异常之处，但不会阻止您继续。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Checks"
+msgstr "检查项"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Message"
+msgstr "消息"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compare with a databank compound"
+msgstr "与数据库中的化合物比较"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Use the Compound"
+msgstr "使用化合物"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick what Finish does with the compound."
+msgstr "请选择“完成”对化合物执行的操作。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Add the compound to the simulation"
+msgstr "将化合物添加到模拟"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The compound goes to the compounds of the simulation and to every material stream. If the simulation has a compound with that name, its values are replaced."
+msgstr "化合物将加入模拟的组分和每个物流。如果模拟中已有同名化合物，其数值将被替换。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Save the compound as a JSON file"
+msgstr "将化合物保存为 JSON 文件"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Any simulation can load the file in the compound settings."
+msgstr "任何模拟都可以在组分设置中加载该文件。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Add the compound to a user database (XML)"
+msgstr "将化合物添加到用户数据库（XML）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A compound of the same name in the file is replaced."
+msgstr "文件中的同名化合物将被替换。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Database file"
+msgstr "数据库文件"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "XML File"
+msgstr "XML 文件"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Keep the compound for the next sessions"
+msgstr "在以后的会话中保留该化合物"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "DWSIM loads the compound with the databanks every time it starts, so you can pick it in any new simulation."
+msgstr "DWSIM 每次启动时都会随数据库一起加载该化合物，因此您可以在任何新模拟中选择它。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Save the study"
+msgstr "保存研究"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The study keeps the groups, the points and the choices of the creator, so you can open it again and change the compound."
+msgstr "研究会保存基团、数据点和创建器中的选项，以便您再次打开研究并修改化合物。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick the file of the compound."
+msgstr "请选择化合物文件。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the database file."
+msgstr "请选择数据库文件。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick at least one thing for Finish to do with the compound."
+msgstr "请至少选择一项“完成”对化合物执行的操作。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Done"
+msgstr "完成"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish did the following:"
+msgstr "“完成”执行了以下操作："
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Close the Compound Creator without keeping the compound? It isn't saved anywhere yet."
+msgstr "是否关闭化合物创建器而不保留该化合物？该化合物尚未保存到任何位置。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature unit"
+msgstr "温度单位"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pressure unit"
+msgstr "压力单位"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The study couldn't be read: {0}"
+msgstr "无法读取研究：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Searching for {0}..."
+msgstr "正在搜索 {0}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The local pure compound database isn't installed. Download it with the button above, or pick another source."
+msgstr "本地纯组分数据库尚未安装。请使用上方的按钮下载，或选择其他数据源。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The source didn't find anything for {0}. Try another name, the CAS number or another source."
+msgstr "数据源未找到与 {0} 相关的结果。请尝试其他名称、CAS 号或其他数据源。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The search was cancelled."
+msgstr "搜索已取消。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The search failed: {0}"
+msgstr "搜索失败：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Downloading the database: {0:N1} of {1:N1} MB"
+msgstr "正在下载数据库：{0:N1} MB / {1:N1} MB"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Downloading the database: {0:N1} MB"
+msgstr "正在下载数据库：{0:N1} MB"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The database is installed at {0}."
+msgstr "数据库已安装到 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The download was cancelled."
+msgstr "下载已取消。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The download failed: {0}"
+msgstr "下载失败：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Importing {0}..."
+msgstr "正在导入 {0}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "ThermoData"
+msgstr "ThermoData"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Thermo and Chemicals"
+msgstr "Thermo 和 Chemicals"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The source didn't return the data of {0}."
+msgstr "数据源未返回 {0} 的数据。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The import was cancelled."
+msgstr "导入已取消。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The import failed: {0}"
+msgstr "导入失败：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The file doesn't contain a compound."
+msgstr "该文件不包含化合物。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The file couldn't be read: {0}"
+msgstr "无法读取文件：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} (copy)"
+msgstr "{0}（副本）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} came from {1}. The next steps show its values; the creator estimates the ones it doesn't have."
+msgstr "{0} 来自 {1}。后续步骤会显示其数值，创建器会估算缺少的数值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} came from {1}. That source keeps its coefficients in its own units, so check the temperature-dependent properties."
+msgstr "{0} 来自 {1}。该数据源的系数采用其自身的单位，因此请检查温度相关性质。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The name can't have any of the characters that a file name can't have."
+msgstr "名称不能包含文件名中不允许使用的字符。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "A databank compound is already named {0}. Pick another name."
+msgstr "数据库中已有名为 {0} 的化合物。请选择其他名称。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The group methods don't cover these atoms of the SMILES: {0}. Count the groups in the tables, or type the constants."
+msgstr "基团方法未覆盖 SMILES 中的以下原子：{0}。请在表格中统计基团数，或直接输入常数。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The SMILES couldn't be read. Check it, or count the groups in the tables."
+msgstr "无法读取该 SMILES。请检查 SMILES，或在表格中统计基团数。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The groups of the SMILES cover the whole molecule for: {0}."
+msgstr "对于以下方法，SMILES 的基团覆盖了整个分子：{0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The Joback groups come from the UNIFAC groups."
+msgstr "Joback 基团由 UNIFAC 基团得出。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Searching the DDB for {0}..."
+msgstr "正在 DDB 中搜索 {0}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The DDB doesn't have the structure of {0}."
+msgstr "DDB 中没有 {0} 的结构。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The DDB gave the groups of: {0}."
+msgstr "DDB 提供了以下方法的基团：{0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The DDB couldn't be read: {0}"
+msgstr "无法读取 DDB：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Formula from the groups: {0}. Molar weight: {1} kg/kmol."
+msgstr "由基团得出的分子式：{0}。摩尔质量：{1} kg/kmol。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The structure has atoms or groups that the Joback method doesn't cover, so the constants won't be estimated from the groups."
+msgstr "该结构含有 Joback 方法未覆盖的原子或基团，因此不会根据基团估算常数。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The compound doesn't have groups yet."
+msgstr "该化合物还没有基团。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Element"
+msgstr "元素"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Count"
+msgstr "数量"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Kind of group"
+msgstr "基团类型"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Group"
+msgstr "基团"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "From the structure"
+msgstr "来自结构"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Added"
+msgstr "已添加"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Main group"
+msgstr "主基团"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Example"
+msgstr "示例"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Solid"
+msgstr "固体"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A solid compound has a melting point, a boiling point and a critical point far above any process temperature, so it doesn't melt or vaporize in a process. Give it the values that the energy balances use."
+msgstr "固体化合物的熔点、沸点和临界点远高于任何工艺温度，因此在工艺过程中不会熔化或汽化。请为其输入能量衡算所用的数值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Molar weight"
+msgstr "摩尔质量"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the molar weight."
+msgstr "请输入摩尔质量。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The molar weight has to be positive."
+msgstr "摩尔质量必须为正值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Density"
+msgstr "密度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the density."
+msgstr "请输入密度。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The density has to be positive."
+msgstr "密度必须为正值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Heat capacity"
+msgstr "热容"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the heat capacity."
+msgstr "请输入热容。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The heat capacity has to be positive."
+msgstr "热容必须为正值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Enthalpy of formation"
+msgstr "生成焓"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Leave zero when the solid doesn't take part in a reaction."
+msgstr "如果该固体不参与反应，请保留为零。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Gibbs energy of formation"
+msgstr "吉布斯生成能"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Biomass"
+msgstr "生物质"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Give the elemental formula of one mol of the biomass and the kinetic defaults that the bioreactors start from. The creator works out the molar weight, the degree of reduction and the enthalpy of formation."
+msgstr "请输入 1 mol 生物质的元素组成式，以及生物反应器使用的默认动力学参数。创建器会计算摩尔质量、还原度和生成焓。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Elemental formula (C, H, O, N, S)"
+msgstr "元素组成式（C、H、O、N、S）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The subscripts may be integers or decimals, as in CH1.8O0.5N0.2. Sulfur is optional."
+msgstr "下标可以是整数或小数，例如 CH1.8O0.5N0.2。硫为可选项。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the elemental formula."
+msgstr "请输入元素组成式。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Kind of biomass"
+msgstr "生物质类型"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The bioreactors use it to pick sensible kinetic defaults."
+msgstr "生物反应器据此选择合适的默认动力学参数。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "C-mols per mol"
+msgstr "每摩尔的 C-mol 数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "1 when the formula is already written per C-mol; 10 or 100 let you write integer subscripts."
+msgstr "如果分子式已按每 C-mol 写出，则为 1；取 10 或 100 时可以使用整数下标。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The C-mols per mol have to be positive."
+msgstr "每摩尔的 C-mol 数必须为正值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Maximum specific growth rate (1/h)"
+msgstr "最大比生长速率（1/h）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Half-saturation constant Ks (g/L)"
+msgstr "半饱和常数 Ks（g/L）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Biomass yield on substrate (g/g)"
+msgstr "基于底物的生物质产率（g/g）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Product yield on substrate (g/g)"
+msgstr "基于底物的产品产率（g/g）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Maintenance (g/g/h)"
+msgstr "维持系数（g/g/h）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Death rate (1/h)"
+msgstr "死亡速率（1/h）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The formula has to have carbon."
+msgstr "分子式中必须含有碳。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Molar weight: {0} g/mol"
+msgstr "摩尔质量：{0} g/mol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Degree of reduction: {0}"
+msgstr "还原度：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Formula per C-mol: {0}"
+msgstr "每 C-mol 的分子式：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Enthalpy of formation: {0} kJ/kg"
+msgstr "生成焓：{0} kJ/kg"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Black Oil"
+msgstr "黑油"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Give the data of the field. The Black Oil property package calculates every property of the oil, the gas and the water from them, with the Standing and Beggs-Robinson correlations."
+msgstr "请输入油田数据。Black Oil 物性包根据这些数据，使用 Standing 和 Beggs-Robinson 关联式计算原油、气体和水的所有性质。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Oil gravity (API)"
+msgstr "原油重度（API）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the API gravity of the oil."
+msgstr "请输入原油的 API 重度。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The API gravity has to be positive."
+msgstr "API 重度必须为正值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Gas specific gravity (air = 1)"
+msgstr "气体相对密度（空气 = 1）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Associated gas is typically between 0.65 and 0.85."
+msgstr "伴生气的相对密度通常在 0.65 到 0.85 之间。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The gas specific gravity has to be positive."
+msgstr "气体相对密度必须为正值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Gas-oil ratio (m3 of gas per m3 of oil, standard)"
+msgstr "气油比（标准状态下每 m3 原油对应的气体 m3 数）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The gas-oil ratio can't be negative."
+msgstr "气油比不能为负值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Water cut, BSW (%)"
+msgstr "含水率，BSW（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The water cut has to be between 0 and 100 %."
+msgstr "含水率必须在 0 到 100 % 之间。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Oil viscosity at temperature 1 (optional)"
+msgstr "温度 1 下的原油黏度（可选）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Leave the viscosities at zero to use the correlation of Beggs and Robinson. Two points at different temperatures fit the viscosity curve."
+msgstr "如果将黏度保留为零，将使用 Beggs-Robinson 关联式。两个不同温度下的数据点用于拟合黏度曲线。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature 1"
+msgstr "温度 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Oil viscosity at temperature 2 (optional)"
+msgstr "温度 2 下的原油黏度（可选）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature 2"
+msgstr "温度 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Lab PVT points (optional)"
+msgstr "实验室 PVT 数据点（可选）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "One point per line: P (bar), T (°C), Rs (m3/m3), Bo (m3/m3) and the oil viscosity (cP), split by spaces. Write - for a value that wasn't measured."
+msgstr "每行一个数据点：P (bar)、T (°C)、Rs (m3/m3)、Bo (m3/m3) 和原油黏度 (cP)，以空格分隔。未测量的值请写 -。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Measured bubble point (optional)"
+msgstr "实测泡点（可选）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Reservoir temperature"
+msgstr "油藏温度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Calibrate With the Lab Data"
+msgstr "用实验室数据校准"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of Rs"
+msgstr "Rs 乘数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The multipliers correct the correlations to match the lab data; 1 leaves a correlation as it is."
+msgstr "乘数用于修正关联式以匹配实验室数据；取 1 时关联式保持不变。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of Bo"
+msgstr "Bo 乘数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of the bubble point"
+msgstr "泡点乘数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of the oil viscosity"
+msgstr "原油黏度乘数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The calibration used {0} points of Rs, {1} of Bo and {2} of the viscosity."
+msgstr "校准使用了 {0} 个 Rs 数据点、{1} 个 Bo 数据点和 {2} 个黏度数据点。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The bubble point matches the measured one."
+msgstr "泡点与实测值一致。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The calibration failed: {0}"
+msgstr "校准失败：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Oil specific gravity: {0}"
+msgstr "原油相对密度：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Dead oil molar weight: {0} g/mol"
+msgstr "脱气原油摩尔质量：{0} g/mol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Normal boiling point: {0} K"
+msgstr "正常沸点：{0} K"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Normal boiling point"
+msgstr "正常沸点"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Critical temperature"
+msgstr "临界温度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Critical pressure"
+msgstr "临界压力"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Critical compressibility"
+msgstr "临界压缩因子"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Rackett compressibility"
+msgstr "Rackett 压缩因子"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Acentric factor"
+msgstr "偏心因子"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Ideal gas enthalpy of formation at 25 °C"
+msgstr "25 °C 下理想气体的生成焓"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Ideal gas Gibbs energy of formation at 25 °C"
+msgstr "25 °C 下理想气体的吉布斯生成能"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Melting point"
+msgstr "熔点"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Enthalpy of fusion"
+msgstr "熔化焓"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Chao-Seader acentric factor"
+msgstr "Chao-Seader偏心因子"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Chao-Seader solubility parameter"
+msgstr "Chao-Seader溶解度参数"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Chao-Seader liquid molar volume"
+msgstr "Chao-Seader液体摩尔体积"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "UNIQUAC volume parameter (r)"
+msgstr "UNIQUAC 体积参数（r）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "UNIQUAC area parameter (q)"
+msgstr "UNIQUAC 面积参数（q）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Peng-Robinson volume translation"
+msgstr "Peng-Robinson 体积平移"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "SRK volume translation"
+msgstr "SRK体积平移"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Dipole moment"
+msgstr "偶极矩"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimated"
+msgstr "估算值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Not estimated"
+msgstr "未估算"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Typed"
+msgstr "输入值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The boiling point is above the critical temperature. Check both values."
+msgstr "沸点高于临界温度。请检查这两个值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The critical pressure is very low. Check that it is in the unit of the table."
+msgstr "临界压力非常低。请检查其单位是否与表格中的单位一致。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The acentric factor and the Chao-Seader parameters follow from the boiling point and the critical point, so they change when you change those values."
+msgstr "偏心因子和 Chao-Seader 参数由沸点和临界点计算得出，因此修改这些值时它们也会随之改变。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature"
+msgstr "温度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The creator estimates the ideal gas heat capacity from the Joback groups."
+msgstr "创建器根据 Joback 基团估算理想气体热容。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Without groups, the engine takes a constant ideal gas heat capacity. Give the compound groups or type the coefficients."
+msgstr "如果没有基团，计算引擎将采用恒定的理想气体热容。请为化合物指定基团或输入系数。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The creator estimates the solid density from the liquid density at the melting point."
+msgstr "创建器根据熔点下的液体密度估算固体密度。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Pick the equation of the {0}, or let the engine estimate it."
+msgstr "请选择{0}的方程，或由计算引擎估算。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Enter at least {0} points of the {1}, or let the engine estimate it."
+msgstr "请至少输入 {0} 个{1}数据点，或由计算引擎估算。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The property can't be calculated yet. Give the compound its constants first."
+msgstr "暂时无法计算该性质。请先为化合物输入常数。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Temperature ({0})"
+msgstr "温度（{0}）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The compound couldn't be built: {0}"
+msgstr "无法创建化合物：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The checks didn't find anything odd."
+msgstr "检查未发现任何异常。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Name: {0}"
+msgstr "名称：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Formula: {0}"
+msgstr "分子式：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Molar weight: {0} kg/kmol"
+msgstr "摩尔质量：{0} kg/kmol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Normal boiling point: {0} {1}"
+msgstr "正常沸点：{0} {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Critical point: {0} {1}, {2} {3}"
+msgstr "临界点：{0} {1}，{2} {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Acentric factor: {0}"
+msgstr "偏心因子：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "estimated by the engine"
+msgstr "由计算引擎估算"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "equation {0}, fitted to {1} points"
+msgstr "方程 {0}，拟合 {1} 个数据点"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "equation {0}, estimated"
+msgstr "方程 {0}，估算"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "equation {0}"
+msgstr "方程 {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick a compound to compare the curves of the property shown in the previous step."
+msgstr "请选择一个化合物，以比较上一步所示性质的曲线。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} is in the simulation."
+msgstr "{0} 已加入模拟。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The compound was saved to {0}."
+msgstr "化合物已保存到 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The compound was added to the database {0}."
+msgstr "化合物已添加到数据库 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "DWSIM will load the compound every time it starts, from {0}."
+msgstr "DWSIM 每次启动时都会从 {0} 加载该化合物。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The study was saved to {0}."
+msgstr "研究已保存到 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Finish couldn't complete: {0}"
+msgstr "“完成”未能执行完毕：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The source found {0} compound. Pick it and import it."
+msgid_plural "The source found {0} compounds. Pick one and import it."
+msgstr[0] "数据源找到 {0} 个化合物。请选择并导入。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The file gave {0} point, in {1} and {2}."
+msgid_plural "The file gave {0} points, in {1} and {2}."
+msgstr[0] "文件提供了 {0} 个数据点，单位为 {1} 和 {2}。"
+
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Data Regression"
 msgstr "数据回归"
@@ -14108,10 +15288,6 @@ msgstr "回归案例"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the file of the case."
 msgstr "请选择案例文件。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Example"
-msgstr "示例"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Search the examples"
@@ -14158,14 +15334,6 @@ msgstr "第一个组分"
 msgid "Second compound"
 msgstr "第二个组分"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Name"
-msgstr "名称"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Search the compounds"
-msgstr "搜索组分"
-
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the first compound."
 msgstr "请选择第一个组分。"
@@ -14173,18 +15341,6 @@ msgstr "请选择第一个组分。"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the second compound."
 msgstr "请选择第二个组分。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "CAS Number"
-msgstr "CAS 号"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Formula"
-msgstr "分子式"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Database"
-msgstr "数据库"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Kind of equilibrium"
@@ -14265,10 +15421,6 @@ msgstr "拟合液相线温度"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Fit the solidus temperatures"
 msgstr "拟合固相线温度"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Import the points from a file"
-msgstr "从文件导入数据点"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Spreadsheet or Text File"
@@ -14495,10 +15647,6 @@ msgid "The regression didn't find any parameters. Check the data and the initial
 msgstr "回归没有找到任何参数。请检查数据和初始值，然后重新运行。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Results"
-msgstr "结果"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Compare the model with the data. To improve the fit, go back to the data, the model or the options with the steps on the left, and run again."
 msgstr "将模型与数据进行比较。如果要改进拟合，请通过左侧的步骤返回数据、模型或选项，然后重新运行。"
 
@@ -14560,14 +15708,6 @@ msgid "A property package can load the parameters of this file in its editor. Pa
 msgstr "物性包可以在其编辑器中加载此文件中的参数。文件中同一组分对和同一模型的参数将被替换。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Database file"
-msgstr "数据库文件"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "XML File"
-msgstr "XML 文件"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Export the table of points (CSV)"
 msgstr "导出数据点表格 (CSV)"
 
@@ -14584,20 +15724,8 @@ msgid "Pick the property package that takes the parameters."
 msgstr "请选择接收参数的物性包。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Pick the database file."
-msgstr "请选择数据库文件。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the CSV file."
 msgstr "请选择 CSV 文件。"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Done"
-msgstr "完成"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Finish did the following:"
-msgstr "“完成”执行了以下操作："
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Close the Data Regression without keeping the result? The parameters aren't saved anywhere yet."
@@ -14981,10 +16109,6 @@ msgstr "每次评估"
 msgid "Best so far"
 msgstr "当前最佳"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Temperature"
-msgstr "温度"
-
 #. the dynamic specification of a stream that holds its pressure.
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
 msgid "Pressure"
@@ -15199,11 +16323,6 @@ msgid "The table of points is in {0}."
 msgstr "数据点表格已保存到 {0}。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-#, csharp-format
-msgid "Finish couldn't complete: {0}"
-msgstr "“完成”未能执行完毕：{0}"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Finish didn't keep the parameters anywhere. They are in the summary of the results above."
 msgstr "“完成”没有将参数保存到任何位置。参数列在上方的结果摘要中。"
 
@@ -15372,14 +16491,6 @@ msgstr "问题所在"
 msgid "Setting"
 msgstr "设置"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
-msgid "Value"
-msgstr "值"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "Unit"
-msgstr "单位"
-
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Tick All"
 msgstr "全部勾选"
@@ -15546,11 +16657,6 @@ msgstr "等百分比"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Quick opening"
 msgstr "快开"
-
-#. a valve characteristic that the user wrote as an expression of the opening.
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/LogicalBlocks/Spec.vb
-msgid "Expression"
-msgstr "表达式"
 
 #. a valve characteristic that the user entered as a table of opening and flow coefficient.
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
@@ -16001,10 +17107,6 @@ msgstr "反应"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Kind"
 msgstr "类型"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Equation"
-msgstr "方程"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Property Package"
@@ -19484,10 +20586,6 @@ msgid "'{0}' is not a number."
 msgstr "'{0}' 不是数值。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Identification"
-msgstr "标识"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Who this compound is. The name is the key the simulation uses everywhere, so it cannot be changed here; the CAS number, formula and structure identify the substance and feed the elemental balance."
 msgstr "此化合物的身份信息。名称是模拟中各处使用的键，因此不能在此处修改；CAS 号、化学式和结构用于识别该物质，并用于元素衡算。"
 
@@ -19588,20 +20686,12 @@ msgid "The database the compound is currently listed under. It is set automatica
 msgstr "化合物当前所属的数据库。在导入化合物或将其保存到用户数据库时会自动设置。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "CAS number"
-msgstr "CAS 号"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The Chemical Abstracts registry number, the unambiguous identifier of a substance. Used for searching and for matching the compound in external databases. Pseudo-compounds can leave it blank or use a made-up value."
 msgstr "化学文摘社（Chemical Abstracts）登记号，是物质的唯一标识符。用于搜索以及在外部数据库中匹配该化合物。虚拟组分可以留空或使用自编的值。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The molecular formula, for example C2H6O. Fractional subscripts are allowed for lumped pseudo-compounds (C14.08H27.75O11.67N1S0.33). Changing the formula rebuilds the element list, which is what elemental balances, Gibbs reactors and the formula check use. Keep it consistent with the molecular weight."
 msgstr "分子式，例如 C2H6O。对于集总虚拟组分，允许使用小数下标（C14.08H27.75O11.67N1S0.33）。修改化学式时会重建元素列表，而元素衡算、吉布斯反应器和化学式检查使用的正是该列表。请使其与分子量保持一致。"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "SMILES"
-msgstr "SMILES"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "A text description of the molecular structure. Optional; it lets DWSIM fragment the molecule into functional groups for UNIFAC-type models and the Joback estimation method."
@@ -19624,10 +20714,6 @@ msgid "The molecular structure as a Mol-file text block, when available. Optiona
 msgstr "以 Mol 文件文本块形式表示的分子结构（如有）。可选。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Comments"
-msgstr "注释"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Free text saved with the compound: where the data came from, what was estimated, what to double-check. Import tools write their provenance notes here."
 msgstr "与化合物一起保存的自由文本：数据来源、哪些数据是估算的、哪些需要复核。导入工具会在此处写入其来源说明。"
 
@@ -19648,16 +20734,8 @@ msgid "Mass of one kmol of the compound. DWSIM uses it to convert between mass a
 msgstr "1 kmol该化合物的质量。DWSIM用它在质量与摩尔流量及组成之间换算，并把按摩尔计的物性方程换算为按质量计的值。此处的错误值会悄无声息地扭曲所有质量衡算，因此请保持它与分子式一致。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Critical temperature"
-msgstr "临界温度"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Temperature above which the compound cannot be liquefied by pressure alone. Cubic equations of state (Peng-Robinson, SRK) are built from it, and so are the estimates DWSIM uses when vapor pressure, liquid density or viscosity are missing. For a non-volatile pseudo-compound a high value keeps it in the liquid."
 msgstr "高于此温度时，化合物无法仅靠加压液化。立方型状态方程（Peng-Robinson、SRK）以它为基础，DWSIM在缺少蒸气压、液体密度或黏度时所用的估算也以它为基础。对于不挥发的虚拟化合物，较高的值可使其保持在液相中。"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Critical pressure"
-msgstr "临界压力"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Pressure at the critical point, stored in Pa. Needed by every equation of state and by the vapor-pressure and liquid-density estimates. A value below 100000 usually means it was typed in bar or kPa by mistake."
@@ -19680,16 +20758,8 @@ msgid "Zc = Pc.Vc/(R.Tc), dimensionless. Typical values lie between 0.2 and 0.35
 msgstr "Zc = Pc.Vc/(R.Tc)，无量纲。典型值在0.2到0.35之间；远超出该范围的值表示三个临界常数之一有误。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Acentric factor"
-msgstr "偏心因子"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Pitzer's acentric factor, dimensionless, a measure of how non-spherical the molecule is. Equations of state use it in their temperature function, and the Lee-Kesler vapor-pressure estimate and the Rackett liquid-density estimate depend on it when the dedicated equations are missing. Values above about 0.8 are outside where those estimates are reliable."
 msgstr "Pitzer偏心因子，无量纲，衡量分子偏离球形的程度。状态方程在其温度函数中使用它；在缺少专用方程时，Lee-Kesler蒸气压估算和Rackett液体密度估算都依赖它。大于约0.8的值超出了这些估算的可靠范围。"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Normal boiling point"
-msgstr "正常沸点"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Boiling temperature at 1 atm. Used by thermal-conductivity and other estimation methods and as a sanity anchor for the vapor-pressure curve. It must be below the critical temperature."
@@ -19702,10 +20772,6 @@ msgstr "Rackett参数（ZRA）"
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The Rackett compressibility used to estimate saturated liquid density when a liquid-density equation isn't set. Leave it at zero to let DWSIM derive it from the acentric factor (ZRA = 0.29056 - 0.08775 w)."
 msgstr "未设置液体密度方程时用于估算饱和液体密度的Rackett压缩因子。保持为零即可由DWSIM根据偏心因子推算（ZRA = 0.29056 - 0.08775 w）。"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Dipole moment"
-msgstr "偶极矩"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Electric dipole moment in C.m. Read by a few transport-property correlations; zero is fine for most purposes."
@@ -19752,16 +20818,8 @@ msgid "Marks the compound as a solid for property packages that track a solid ph
 msgstr "对于考虑固相的物性包，将该化合物标记为固体。这本身不会将化合物从汽液平衡中移除：要使惰性组分不汽化，还需为其设置较高的临界温度。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Melting point"
-msgstr "熔点"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Normal melting (fusion) temperature. Used by solid-liquid equilibrium and as the lower end of liquid-property ranges. Must be below the boiling point."
 msgstr "正常熔化温度。用于固液平衡，并作为液体性质适用范围的下限。必须低于沸点。"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Enthalpy of fusion"
-msgstr "熔化焓"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Heat absorbed on melting at the melting point, in kJ/mol (note: per mol, not per kg). Needed for solid-liquid equilibrium and for the enthalpy of a solid phase."
@@ -19816,10 +20874,6 @@ msgid "Peneloux-type volume shift for the Peng-Robinson equation of state, dimen
 msgstr "Peng-Robinson状态方程的Peneloux型体积平移，无量纲。可改善由EOS得到的液体密度；为零时禁用。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "SRK volume translation"
-msgstr "SRK体积平移"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Volume shift for the Soave-Redlich-Kwong equation of state, dimensionless. Zero disables it."
 msgstr "Soave-Redlich-Kwong状态方程的体积平移，无量纲。为零时禁用。"
 
@@ -19840,24 +20894,12 @@ msgid "Relative van der Waals surface area of the molecule, the second UNIQUAC s
 msgstr "分子的相对van der Waals表面积，即UNIQUAC的第二个尺寸参数。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Chao-Seader acentric factor"
-msgstr "Chao-Seader偏心因子"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Acentric factor as tabulated for the Chao-Seader and Grayson-Streed models. Only those two packages read it."
 msgstr "为Chao-Seader和Grayson-Streed模型列表给出的偏心因子。只有这两个物性包读取它。"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Chao-Seader solubility parameter"
-msgstr "Chao-Seader溶解度参数"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Hildebrand solubility parameter in (cal/mL)^0.5 for the Chao-Seader and Grayson-Streed models."
 msgstr "用于Chao-Seader和Grayson-Streed模型的Hildebrand溶解度参数，单位(cal/mL)^0.5。"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Chao-Seader liquid molar volume"
-msgstr "Chao-Seader液体摩尔体积"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Liquid molar volume in mL/mol for the Chao-Seader and Grayson-Streed models."
@@ -27510,6 +28552,12 @@ msgstr "[仅限旧版模式] 覆盖分离温度。启用此设置需要将一个
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[仅限旧版模式] 如果覆盖了分离温度，请输入所需的值。"
+
+#~ msgid "The local pure compound database isn't installed. Download it with the button above (about 100 MB), or pick another source."
+#~ msgstr "本地纯组分数据库尚未安装。请使用上方的按钮下载（约 100 MB），或选择其他数据源。"
+
+#~ msgid "Downloading the database..."
+#~ msgstr "正在下载数据库..."
 
 #~ msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
 #~ msgstr "向导不会为两种液体之间的界面创建回路。如果重液通过阀门排出，请手动添加一个回路。"

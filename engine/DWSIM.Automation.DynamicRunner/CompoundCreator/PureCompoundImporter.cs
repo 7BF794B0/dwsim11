@@ -10,7 +10,7 @@ using DWSIM.PureCompoundData.Fragmentation;
 using DWSIM.PureCompoundData.Index;
 using ConstantProperties = DWSIM.Thermodynamics.BaseClasses.ConstantProperties;
 
-namespace DWSIM.UI.Desktop.Editors
+namespace DWSIM.Automation.DynamicRunner.CompoundCreator
 {
 
     /// <summary>
@@ -355,13 +355,13 @@ namespace DWSIM.UI.Desktop.Editors
             {
                 var map = GroupIdMap.Unifac();
                 unifacComplete = unifac.Groups.Keys.All(map.ContainsKey);
-                AddGroups(new Dictionary<string, int>(unifac.Groups), map, cp.UNIFACGroups);
+                AddGroups(unifac.Groups.ToDictionary(kv => kv.Key, kv => kv.Value), map, cp.UNIFACGroups);
                 if (cp.UNIFACGroups.Count > 0) estimated.Add("UNIFAC groups");
             }
             var dortmund = SmilesFragmenter.Fragment(cp.SMILES, GroupDefinitions.Dortmund);
             if (dortmund != null && dortmund.IsComplete && dortmund.Groups.Count > 0)
             {
-                var groups = new Dictionary<string, int>(dortmund.Groups);
+                var groups = dortmund.Groups.ToDictionary(kv => kv.Key, kv => kv.Value);
                 AddGroups(groups, GroupIdMap.Dortmund(), cp.MODFACGroups);
                 AddGroups(groups, GroupIdMap.NistMfac(), cp.NISTMODFACGroups);
                 if (cp.MODFACGroups.Count > 0) estimated.Add("Modified UNIFAC groups");
@@ -420,7 +420,7 @@ namespace DWSIM.UI.Desktop.Editors
         /// The fragmenter's Joback group names in the order of Joback and Reid's table, which is
         /// the order of the IDs (1 to 41) of the engine's Joback groups.
         /// </summary>
-        private static readonly string[] JobackGroupOrder =
+        internal static readonly string[] JobackGroupOrder =
         {
             "-CH3", "-CH2-", ">CH-", ">C<", "=CH2", "=CH-", "=C<", "=C=", "CH", "C",
             "ring-CH2-", "ring>CH-", "ring>C<", "ring=CH-", "ring=C<",
@@ -437,7 +437,7 @@ namespace DWSIM.UI.Desktop.Editors
             for (int i = 0; i < setters.Length && i < values.Length; i++) setters[i](values[i]);
         }
 
-        private static void AddGroups(Dictionary<string, int> groups,
+        internal static void AddGroups(Dictionary<string, int> groups,
                                       Dictionary<string, string> map,
                                       System.Collections.SortedList target)
         {

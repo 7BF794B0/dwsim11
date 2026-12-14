@@ -13142,7 +13142,7 @@ msgstr "Gunakan nama dari basis data senyawa, misalnya Methane atau Carbon dioxi
 msgid "Add at least one compound."
 msgstr "Tambahkan minimal satu senyawa."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Compound"
 msgstr "Senyawa"
 
@@ -13382,7 +13382,7 @@ msgstr "Basis data senyawa tidak memiliki senyawa berikut: {0}."
 msgid "New Dynamic Simulation"
 msgstr "Simulasi Dinamis Baru"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "Titik Awal"
 
@@ -14065,6 +14065,1186 @@ msgstr "Katup tidak memiliki koefisien aliran yang dapat diterapkan."
 msgid "The wizard couldn't add the valve."
 msgstr "Asisten tidak dapat menambahkan katup."
 
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound Creator"
+msgstr "Pembuat Senyawa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick what you know about the compound. The creator estimates what you don't know, and you can change every value later."
+msgstr "Pilih apa yang Anda ketahui tentang senyawa. Pembuat Senyawa memperkirakan apa yang tidak Anda ketahui, dan Anda dapat mengubah setiap nilai nanti."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "From the Structure"
+msgstr "Dari Struktur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the SMILES of the molecule or count its groups. The creator estimates the constants and the properties from the groups."
+msgstr "Ketik SMILES molekul atau hitung gugusnya. Pembuat Senyawa memperkirakan konstanta dan properti dari gugus tersebut."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "From Known Properties"
+msgstr "Dari Properti yang Diketahui"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the molar weight, the boiling point, the critical point and whatever else you know. The rest is estimated."
+msgstr "Ketik massa molar, titik didih, titik kritis, dan data lain yang Anda ketahui. Sisanya akan diperkirakan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Import from a Source"
+msgstr "Impor dari Sumber"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Search the local pure compound database, Cheméo or the Thermo and Chemicals libraries, or read a compound from a JSON file."
+msgstr "Cari di basis data senyawa murni lokal, Cheméo, atau pustaka Thermo dan Chemicals, atau baca senyawa dari berkas JSON."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Copy a Databank Compound"
+msgstr "Salin Senyawa dari Bank Data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Start from a compound of the databanks and change what you need, for example its name or one of its equations."
+msgstr "Mulailah dari sebuah senyawa di bank data dan ubah apa yang Anda perlukan, misalnya namanya atau salah satu persamaannya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A Solid"
+msgstr "Padatan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A salt, a mineral or a catalyst that stays solid at any process temperature."
+msgstr "Garam, mineral, atau katalis yang tetap padat pada suhu proses berapa pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A Biomass"
+msgstr "Biomassa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A biomass of a given elemental formula, for bioreactors and fermentations."
+msgstr "Biomassa dengan rumus unsur tertentu, untuk bioreaktor dan fermentasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A Black Oil"
+msgstr "Black Oil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "An oil described by its API gravity, its gas-oil ratio and its water cut, for the Black Oil property package."
+msgstr "Minyak yang dijelaskan dengan gravitasi API, rasio gas-minyak, dan water cut, untuk paket properti Black Oil."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Open a Saved Study"
+msgstr "Buka Studi yang Tersimpan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Continue a compound that you saved as a Compound Creator study."
+msgstr "Lanjutkan senyawa yang Anda simpan sebagai studi Pembuat Senyawa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Study file"
+msgstr "Berkas studi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound Creator Study"
+msgstr "Studi Pembuat Senyawa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick the file of the study."
+msgstr "Pilih berkas studi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Source"
+msgstr "Sumber"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Search a source and import the compound. The steps that follow show what the source gave, and the creator estimates what it didn't."
+msgstr "Cari di suatu sumber dan impor senyawanya. Langkah-langkah berikutnya menunjukkan apa yang diberikan sumber, dan Pembuat Senyawa memperkirakan apa yang tidak diberikannya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Local pure compound database (ThermoData)"
+msgstr "Basis data senyawa murni lokal (ThermoData)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Cheméo (online)"
+msgstr "Cheméo (daring)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Thermo and Chemicals libraries (Python)"
+msgstr "Pustaka Thermo dan Chemicals (Python)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "JSON file"
+msgstr "Berkas JSON"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound file"
+msgstr "Berkas senyawa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "JSON File"
+msgstr "Berkas JSON"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Name, CAS number or formula"
+msgstr "Nama, nomor CAS, atau rumus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "For example: limonene"
+msgstr "Contoh: limonena"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Search"
+msgstr "Cari"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Download the Database"
+msgstr "Unduh Basis Data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Results"
+msgstr "Hasil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Name"
+msgstr "Nama"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Identifier"
+msgstr "Pengenal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Import the Selected Compound"
+msgstr "Impor Senyawa yang Dipilih"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compound to copy"
+msgstr "Senyawa yang akan disalin"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Search the compounds"
+msgstr "Cari senyawa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "CAS Number"
+msgstr "Nomor CAS"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Formula"
+msgstr "Rumus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Database"
+msgstr "Basis Data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick the compound to copy."
+msgstr "Pilih senyawa yang akan disalin."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Import a compound before you go on."
+msgstr "Impor sebuah senyawa sebelum Anda melanjutkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Identification"
+msgstr "Identifikasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Name the compound. The name is how the simulation and the property packages know it, so it has to differ from the names of the databank compounds."
+msgstr "Beri nama senyawa. Simulasi dan paket properti mengenali senyawa dari namanya, sehingga nama itu harus berbeda dari nama senyawa di bank data."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the name of the compound."
+msgstr "Ketik nama senyawa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "CAS number"
+msgstr "Nomor CAS"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Optional"
+msgstr "Opsional"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "When the compound has groups, the creator writes the formula from them."
+msgstr "Jika senyawa memiliki gugus, Pembuat Senyawa menyusun rumusnya dari gugus tersebut."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Comments"
+msgstr "Komentar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Structure"
+msgstr "Struktur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The groups of the molecule give the estimates of the constants and the UNIFAC parameters. Type the SMILES and find its groups, or count the groups in the tables."
+msgstr "Gugus molekul menghasilkan perkiraan konstanta dan parameter UNIFAC. Ketik SMILES dan temukan gugusnya, atau hitung gugus di tabel."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "SMILES"
+msgstr "SMILES"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "For example: CCO for ethanol"
+msgstr "Contoh: CCO untuk etanol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Find the Groups in the SMILES"
+msgstr "Temukan Gugus dalam SMILES"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Get the Groups from the DDB"
+msgstr "Ambil Gugus dari DDB"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Groups"
+msgstr "Gugus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "UNIFAC"
+msgstr "UNIFAC"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Modified UNIFAC (Dortmund)"
+msgstr "UNIFAC Termodifikasi (Dortmund)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Modified UNIFAC (NIST)"
+msgstr "UNIFAC Termodifikasi (NIST)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Joback"
+msgstr "Joback"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Atoms outside the groups"
+msgstr "Atom di luar gugus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Show only the groups of the molecule"
+msgstr "Tampilkan hanya gugus molekul"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimate the constants even when the Joback method doesn't cover every atom"
+msgstr "Perkirakan konstanta meskipun metode Joback tidak mencakup setiap atom"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Joback has groups for C, H, O, N, S and the halogens. With other atoms, the estimates leave them out."
+msgstr "Joback memiliki gugus untuk C, H, O, N, S, dan halogen. Jika ada atom lain, perkiraan tidak memperhitungkannya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Constants"
+msgstr "Konstanta"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Tick Estimate to let the creator estimate a value, or type the value you know. A value that you type is kept, and the estimates that depend on it use it."
+msgstr "Centang Perkirakan agar Pembuat Senyawa memperkirakan suatu nilai, atau ketik nilai yang Anda ketahui. Nilai yang Anda ketik akan dipertahankan, dan perkiraan yang bergantung padanya akan menggunakannya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimate"
+msgstr "Perkirakan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Property"
+msgstr "Properti"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+msgid "Value"
+msgstr "Nilai"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Unit"
+msgstr "Satuan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Origin"
+msgstr "Asal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimate Every Value Again"
+msgstr "Perkirakan Ulang Semua Nilai"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The compound needs a molar weight: give it groups, or type it."
+msgstr "Senyawa memerlukan massa molar: berikan gugusnya, atau ketik nilainya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature-Dependent Properties"
+msgstr "Properti yang Bergantung pada Suhu"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "For each property, let the engine estimate it, type the coefficients of an equation, or fit an equation to measured points."
+msgstr "Untuk setiap properti, biarkan mesin perhitungan memperkirakannya, ketik koefisien suatu persamaan, atau cocokkan persamaan dengan titik terukur."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Source of the values"
+msgstr "Sumber nilai"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the coefficients"
+msgstr "Ketik koefisien"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Fit to points"
+msgstr "Cocokkan dengan titik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Equation"
+msgstr "Persamaan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "An expression of T that you write"
+msgstr "Ekspresi T yang Anda tulis"
+
+#. a valve characteristic that the user wrote as an expression of the opening.
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/LogicalBlocks/Spec.vb
+msgid "Expression"
+msgstr "Ekspresi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Write the property as a function of T in K, with A to E as the coefficients, for example A + B*T. The result is in the units of the equations of a User compound."
+msgstr "Tulis properti sebagai fungsi T dalam K, dengan A sampai E sebagai koefisien, misalnya A + B*T. Hasilnya dalam satuan persamaan senyawa pengguna (User)."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Coefficients"
+msgstr "Koefisien"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Measured points"
+msgstr "Titik terukur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Import the points from a file"
+msgstr "Impor titik-titik dari berkas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Spreadsheet or text file"
+msgstr "Berkas spreadsheet atau teks"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Fit the Equation"
+msgstr "Cocokkan Persamaan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Clear the Points"
+msgstr "Hapus Titik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Review"
+msgstr "Tinjau"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Check the compound before you use it. The list shows what the creator found odd, but it doesn't stop you from going on."
+msgstr "Periksa senyawa sebelum Anda menggunakannya. Daftar ini menunjukkan hal-hal yang dianggap janggal oleh Pembuat Senyawa, tetapi daftar ini tidak menghalangi Anda untuk melanjutkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Checks"
+msgstr "Pemeriksaan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Message"
+msgstr "Pesan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Compare with a databank compound"
+msgstr "Bandingkan dengan senyawa bank data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Use the Compound"
+msgstr "Gunakan Senyawa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick what Finish does with the compound."
+msgstr "Pilih tindakan yang dilakukan tombol Selesai terhadap senyawa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Add the compound to the simulation"
+msgstr "Tambahkan senyawa ke simulasi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The compound goes to the compounds of the simulation and to every material stream. If the simulation has a compound with that name, its values are replaced."
+msgstr "Senyawa ditambahkan ke daftar senyawa simulasi dan ke setiap aliran material. Jika simulasi sudah memiliki senyawa dengan nama tersebut, nilainya akan diganti."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Save the compound as a JSON file"
+msgstr "Simpan senyawa sebagai berkas JSON"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Any simulation can load the file in the compound settings."
+msgstr "Simulasi mana pun dapat memuat berkas ini di pengaturan senyawa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Add the compound to a user database (XML)"
+msgstr "Tambahkan senyawa ke basis data pengguna (XML)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A compound of the same name in the file is replaced."
+msgstr "Jika berkas sudah memiliki senyawa dengan nama yang sama, senyawa tersebut akan diganti."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Database file"
+msgstr "Berkas basis data"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "XML File"
+msgstr "Berkas XML"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Keep the compound for the next sessions"
+msgstr "Simpan senyawa untuk sesi berikutnya"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "DWSIM loads the compound with the databanks every time it starts, so you can pick it in any new simulation."
+msgstr "DWSIM memuat senyawa bersama bank data setiap kali dijalankan, sehingga Anda dapat memilihnya di simulasi baru mana pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Save the study"
+msgstr "Simpan studi"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The study keeps the groups, the points and the choices of the creator, so you can open it again and change the compound."
+msgstr "Studi menyimpan gugus, titik, dan pilihan di Pembuat Senyawa, sehingga Anda dapat membukanya kembali dan mengubah senyawa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick the file of the compound."
+msgstr "Pilih berkas senyawa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Pick the database file."
+msgstr "Pilih berkas basis data."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick at least one thing for Finish to do with the compound."
+msgstr "Pilih setidaknya satu tindakan yang dilakukan tombol Selesai terhadap senyawa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Done"
+msgstr "Selesai"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Finish did the following:"
+msgstr "Tombol Selesai melakukan hal berikut:"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Close the Compound Creator without keeping the compound? It isn't saved anywhere yet."
+msgstr "Tutup Pembuat Senyawa tanpa menyimpan senyawa? Senyawa ini belum disimpan di mana pun."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature unit"
+msgstr "Satuan suhu"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pressure unit"
+msgstr "Satuan tekanan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The study couldn't be read: {0}"
+msgstr "Studi tidak dapat dibaca: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Searching for {0}..."
+msgstr "Mencari {0}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The local pure compound database isn't installed. Download it with the button above, or pick another source."
+msgstr "Basis data senyawa murni lokal belum terpasang. Unduh basis data dengan tombol di atas, atau pilih sumber lain."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The source didn't find anything for {0}. Try another name, the CAS number or another source."
+msgstr "Sumber tidak menemukan apa pun untuk {0}. Coba nama lain, nomor CAS, atau sumber lain."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The search was cancelled."
+msgstr "Pencarian dibatalkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The search failed: {0}"
+msgstr "Pencarian gagal: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Downloading the database: {0:N1} of {1:N1} MB"
+msgstr "Mengunduh basis data: {0:N1} dari {1:N1} MB"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Downloading the database: {0:N1} MB"
+msgstr "Mengunduh basis data: {0:N1} MB"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The database is installed at {0}."
+msgstr "Basis data terpasang di {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The download was cancelled."
+msgstr "Unduhan dibatalkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The download failed: {0}"
+msgstr "Unduhan gagal: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Importing {0}..."
+msgstr "Mengimpor {0}..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "ThermoData"
+msgstr "ThermoData"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Thermo and Chemicals"
+msgstr "Thermo dan Chemicals"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The source didn't return the data of {0}."
+msgstr "Sumber tidak mengembalikan data {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The import was cancelled."
+msgstr "Impor dibatalkan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The import failed: {0}"
+msgstr "Impor gagal: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The file doesn't contain a compound."
+msgstr "Berkas tidak berisi senyawa."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The file couldn't be read: {0}"
+msgstr "Berkas tidak dapat dibaca: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} (copy)"
+msgstr "{0} (salinan)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} came from {1}. The next steps show its values; the creator estimates the ones it doesn't have."
+msgstr "{0} berasal dari {1}. Langkah berikutnya menampilkan nilai-nilainya; Pembuat Senyawa memperkirakan nilai yang tidak dimilikinya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} came from {1}. That source keeps its coefficients in its own units, so check the temperature-dependent properties."
+msgstr "{0} berasal dari {1}. Sumber tersebut menyimpan koefisiennya dalam satuannya sendiri, jadi periksa properti yang bergantung pada suhu."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The name can't have any of the characters that a file name can't have."
+msgstr "Nama tidak boleh berisi karakter yang tidak diizinkan dalam nama berkas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "A databank compound is already named {0}. Pick another name."
+msgstr "Sudah ada senyawa bank data yang bernama {0}. Pilih nama lain."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The group methods don't cover these atoms of the SMILES: {0}. Count the groups in the tables, or type the constants."
+msgstr "Metode gugus tidak mencakup atom-atom SMILES berikut: {0}. Hitung gugus di tabel, atau ketik konstantanya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The SMILES couldn't be read. Check it, or count the groups in the tables."
+msgstr "SMILES tidak dapat dibaca. Periksa kembali, atau hitung gugus di tabel."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The groups of the SMILES cover the whole molecule for: {0}."
+msgstr "Gugus dari SMILES mencakup seluruh molekul untuk: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The Joback groups come from the UNIFAC groups."
+msgstr "Gugus Joback diturunkan dari gugus UNIFAC."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Searching the DDB for {0}..."
+msgstr "Mencari {0} di DDB..."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The DDB doesn't have the structure of {0}."
+msgstr "DDB tidak memiliki struktur {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The DDB gave the groups of: {0}."
+msgstr "DDB memberikan gugus untuk: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The DDB couldn't be read: {0}"
+msgstr "DDB tidak dapat dibaca: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Formula from the groups: {0}. Molar weight: {1} kg/kmol."
+msgstr "Rumus dari gugus: {0}. Massa molar: {1} kg/kmol."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The structure has atoms or groups that the Joback method doesn't cover, so the constants won't be estimated from the groups."
+msgstr "Struktur memiliki atom atau gugus yang tidak dicakup metode Joback, sehingga konstanta tidak akan diperkirakan dari gugus."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The compound doesn't have groups yet."
+msgstr "Senyawa belum memiliki gugus."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Element"
+msgstr "Unsur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Count"
+msgstr "Jumlah"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Kind of group"
+msgstr "Jenis gugus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Group"
+msgstr "Gugus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "From the structure"
+msgstr "Dari struktur"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Added"
+msgstr "Ditambahkan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Main group"
+msgstr "Gugus utama"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Example"
+msgstr "Contoh"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Solid"
+msgstr "Padatan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "A solid compound has a melting point, a boiling point and a critical point far above any process temperature, so it doesn't melt or vaporize in a process. Give it the values that the energy balances use."
+msgstr "Senyawa padat memiliki titik leleh, titik didih, dan titik kritis yang jauh di atas suhu proses mana pun, sehingga senyawa ini tidak meleleh atau menguap dalam proses. Berikan nilai-nilai yang digunakan neraca energi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Molar weight"
+msgstr "Massa molar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the molar weight."
+msgstr "Ketik massa molar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The molar weight has to be positive."
+msgstr "Massa molar harus positif."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Density"
+msgstr "Densitas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the density."
+msgstr "Ketik densitas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The density has to be positive."
+msgstr "Densitas harus positif."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Heat capacity"
+msgstr "Kapasitas panas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the heat capacity."
+msgstr "Ketik kapasitas panas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The heat capacity has to be positive."
+msgstr "Kapasitas panas harus positif."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Enthalpy of formation"
+msgstr "Entalpi pembentukan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Leave zero when the solid doesn't take part in a reaction."
+msgstr "Biarkan nol jika padatan tidak ikut serta dalam reaksi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Gibbs energy of formation"
+msgstr "Energi Gibbs pembentukan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Biomass"
+msgstr "Biomassa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Give the elemental formula of one mol of the biomass and the kinetic defaults that the bioreactors start from. The creator works out the molar weight, the degree of reduction and the enthalpy of formation."
+msgstr "Berikan rumus unsur untuk satu mol biomassa dan nilai bawaan kinetika yang menjadi titik awal bioreaktor. Pembuat Senyawa menghitung massa molar, derajat reduksi, dan entalpi pembentukan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Elemental formula (C, H, O, N, S)"
+msgstr "Rumus unsur (C, H, O, N, S)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The subscripts may be integers or decimals, as in CH1.8O0.5N0.2. Sulfur is optional."
+msgstr "Subskrip dapat berupa bilangan bulat atau desimal, seperti pada CH1.8O0.5N0.2. Belerang bersifat opsional."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the elemental formula."
+msgstr "Ketik rumus unsur."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Kind of biomass"
+msgstr "Jenis biomassa"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The bioreactors use it to pick sensible kinetic defaults."
+msgstr "Bioreaktor menggunakannya untuk memilih nilai bawaan kinetika yang wajar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "C-mols per mol"
+msgstr "C-mol per mol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "1 when the formula is already written per C-mol; 10 or 100 let you write integer subscripts."
+msgstr "Isi 1 jika rumus sudah ditulis per C-mol; nilai 10 atau 100 memungkinkan Anda menulis subskrip bilangan bulat."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The C-mols per mol have to be positive."
+msgstr "C-mol per mol harus positif."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Maximum specific growth rate (1/h)"
+msgstr "Laju pertumbuhan spesifik maksimum (1/h)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Half-saturation constant Ks (g/L)"
+msgstr "Konstanta setengah jenuh Ks (g/L)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Biomass yield on substrate (g/g)"
+msgstr "Rendemen biomassa terhadap substrat (g/g)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Product yield on substrate (g/g)"
+msgstr "Rendemen produk terhadap substrat (g/g)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Maintenance (g/g/h)"
+msgstr "Pemeliharaan (g/g/h)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Death rate (1/h)"
+msgstr "Laju kematian (1/h)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The formula has to have carbon."
+msgstr "Rumus harus mengandung karbon."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Molar weight: {0} g/mol"
+msgstr "Massa molar: {0} g/mol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Degree of reduction: {0}"
+msgstr "Derajat reduksi: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Formula per C-mol: {0}"
+msgstr "Rumus per C-mol: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Enthalpy of formation: {0} kJ/kg"
+msgstr "Entalpi pembentukan: {0} kJ/kg"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Black Oil"
+msgstr "Black Oil"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Give the data of the field. The Black Oil property package calculates every property of the oil, the gas and the water from them, with the Standing and Beggs-Robinson correlations."
+msgstr "Berikan data lapangan. Paket properti Black Oil menghitung setiap properti minyak, gas, dan air dari data tersebut dengan korelasi Standing dan Beggs-Robinson."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Oil gravity (API)"
+msgstr "Gravitasi minyak (API)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Type the API gravity of the oil."
+msgstr "Ketik gravitasi API minyak."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The API gravity has to be positive."
+msgstr "Gravitasi API harus positif."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Gas specific gravity (air = 1)"
+msgstr "Specific gravity gas (udara = 1)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Associated gas is typically between 0.65 and 0.85."
+msgstr "Gas ikutan biasanya bernilai antara 0,65 dan 0,85."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The gas specific gravity has to be positive."
+msgstr "Specific gravity gas harus positif."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Gas-oil ratio (m3 of gas per m3 of oil, standard)"
+msgstr "Rasio gas-minyak (m3 gas per m3 minyak, standar)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The gas-oil ratio can't be negative."
+msgstr "Rasio gas-minyak tidak boleh negatif."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Water cut, BSW (%)"
+msgstr "Water cut, BSW (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The water cut has to be between 0 and 100 %."
+msgstr "Water cut harus antara 0 dan 100 %."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Oil viscosity at temperature 1 (optional)"
+msgstr "Viskositas minyak pada suhu 1 (opsional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Leave the viscosities at zero to use the correlation of Beggs and Robinson. Two points at different temperatures fit the viscosity curve."
+msgstr "Biarkan viskositas bernilai nol untuk menggunakan korelasi Beggs dan Robinson. Jika ada dua titik pada suhu yang berbeda, keduanya digunakan untuk mencocokkan kurva viskositas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature 1"
+msgstr "Suhu 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Oil viscosity at temperature 2 (optional)"
+msgstr "Viskositas minyak pada suhu 2 (opsional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Temperature 2"
+msgstr "Suhu 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Lab PVT points (optional)"
+msgstr "Titik PVT laboratorium (opsional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "One point per line: P (bar), T (°C), Rs (m3/m3), Bo (m3/m3) and the oil viscosity (cP), split by spaces. Write - for a value that wasn't measured."
+msgstr "Satu titik per baris: P (bar), T (°C), Rs (m3/m3), Bo (m3/m3), dan viskositas minyak (cP), dipisahkan dengan spasi. Tulis - untuk nilai yang tidak diukur."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Measured bubble point (optional)"
+msgstr "Titik gelembung terukur (opsional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Reservoir temperature"
+msgstr "Suhu reservoir"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Calibrate With the Lab Data"
+msgstr "Kalibrasi dengan Data Laboratorium"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of Rs"
+msgstr "Pengali Rs"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The multipliers correct the correlations to match the lab data; 1 leaves a correlation as it is."
+msgstr "Pengali mengoreksi korelasi agar sesuai dengan data laboratorium; nilai 1 membiarkan korelasi apa adanya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of Bo"
+msgstr "Pengali Bo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of the bubble point"
+msgstr "Pengali titik gelembung"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Multiplier of the oil viscosity"
+msgstr "Pengali viskositas minyak"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The calibration used {0} points of Rs, {1} of Bo and {2} of the viscosity."
+msgstr "Kalibrasi menggunakan {0} titik Rs, {1} titik Bo, dan {2} titik viskositas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The bubble point matches the measured one."
+msgstr "Titik gelembung sesuai dengan nilai terukur."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The calibration failed: {0}"
+msgstr "Kalibrasi gagal: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Oil specific gravity: {0}"
+msgstr "Specific gravity minyak: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Dead oil molar weight: {0} g/mol"
+msgstr "Massa molar minyak mati: {0} g/mol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Normal boiling point: {0} K"
+msgstr "Titik didih normal: {0} K"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Normal boiling point"
+msgstr "Titik didih normal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Critical temperature"
+msgstr "Suhu kritis"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Critical pressure"
+msgstr "Tekanan kritis"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Critical compressibility"
+msgstr "Kompresibilitas kritis"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Rackett compressibility"
+msgstr "Kompresibilitas Rackett"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Acentric factor"
+msgstr "Faktor asentrik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Ideal gas enthalpy of formation at 25 °C"
+msgstr "Entalpi pembentukan gas ideal pada 25 °C"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Ideal gas Gibbs energy of formation at 25 °C"
+msgstr "Energi Gibbs pembentukan gas ideal pada 25 °C"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Melting point"
+msgstr "Titik leleh"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Enthalpy of fusion"
+msgstr "Entalpi peleburan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Chao-Seader acentric factor"
+msgstr "Faktor asentrik Chao-Seader"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Chao-Seader solubility parameter"
+msgstr "Parameter kelarutan Chao-Seader"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Chao-Seader liquid molar volume"
+msgstr "Volume molar cairan Chao-Seader"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "UNIQUAC volume parameter (r)"
+msgstr "Parameter volume UNIQUAC (r)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "UNIQUAC area parameter (q)"
+msgstr "Parameter luas UNIQUAC (q)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Peng-Robinson volume translation"
+msgstr "Translasi volume Peng-Robinson"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "SRK volume translation"
+msgstr "Translasi volume SRK"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+msgid "Dipole moment"
+msgstr "Momen dipol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Estimated"
+msgstr "Diperkirakan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Not estimated"
+msgstr "Tidak diperkirakan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Typed"
+msgstr "Diketik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The boiling point is above the critical temperature. Check both values."
+msgstr "Titik didih berada di atas suhu kritis. Periksa kedua nilai tersebut."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The critical pressure is very low. Check that it is in the unit of the table."
+msgstr "Tekanan kritis sangat rendah. Pastikan nilainya dalam satuan tabel."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The acentric factor and the Chao-Seader parameters follow from the boiling point and the critical point, so they change when you change those values."
+msgstr "Faktor asentrik dan parameter Chao-Seader diturunkan dari titik didih dan titik kritis, sehingga keduanya berubah saat Anda mengubah nilai-nilai tersebut."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+msgid "Temperature"
+msgstr "Suhu"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The creator estimates the ideal gas heat capacity from the Joback groups."
+msgstr "Pembuat Senyawa memperkirakan kapasitas panas gas ideal dari gugus Joback."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Without groups, the engine takes a constant ideal gas heat capacity. Give the compound groups or type the coefficients."
+msgstr "Jika senyawa tidak memiliki gugus, mesin perhitungan menggunakan kapasitas panas gas ideal yang konstan. Berikan gugus untuk senyawa atau ketik koefisiennya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The creator estimates the solid density from the liquid density at the melting point."
+msgstr "Pembuat Senyawa memperkirakan densitas padatan dari densitas cairan pada titik leleh."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Pick the equation of the {0}, or let the engine estimate it."
+msgstr "Pilih persamaan untuk {0}, atau biarkan mesin perhitungan memperkirakannya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Enter at least {0} points of the {1}, or let the engine estimate it."
+msgstr "Masukkan setidaknya {0} titik untuk {1}, atau biarkan mesin perhitungan memperkirakannya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The property can't be calculated yet. Give the compound its constants first."
+msgstr "Properti ini belum dapat dihitung. Berikan konstanta senyawa terlebih dahulu."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Temperature ({0})"
+msgstr "Suhu ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The compound couldn't be built: {0}"
+msgstr "Senyawa tidak dapat dibuat: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "The checks didn't find anything odd."
+msgstr "Pemeriksaan tidak menemukan hal yang janggal."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Name: {0}"
+msgstr "Nama: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Formula: {0}"
+msgstr "Rumus: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Molar weight: {0} kg/kmol"
+msgstr "Massa molar: {0} kg/kmol"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Normal boiling point: {0} {1}"
+msgstr "Titik didih normal: {0} {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Critical point: {0} {1}, {2} {3}"
+msgstr "Titik kritis: {0} {1}, {2} {3}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "Acentric factor: {0}"
+msgstr "Faktor asentrik: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "estimated by the engine"
+msgstr "diperkirakan oleh mesin perhitungan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "equation {0}, fitted to {1} points"
+msgstr "persamaan {0}, dicocokkan dengan {1} titik"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "equation {0}, estimated"
+msgstr "persamaan {0}, diperkirakan"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "equation {0}"
+msgstr "persamaan {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Pick a compound to compare the curves of the property shown in the previous step."
+msgstr "Pilih senyawa untuk membandingkan kurva properti yang ditampilkan pada langkah sebelumnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "{0} is in the simulation."
+msgstr "{0} sudah berada di simulasi."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The compound was saved to {0}."
+msgstr "Senyawa disimpan ke {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The compound was added to the database {0}."
+msgstr "Senyawa ditambahkan ke basis data {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "DWSIM will load the compound every time it starts, from {0}."
+msgstr "DWSIM akan memuat senyawa dari {0} setiap kali dijalankan."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The study was saved to {0}."
+msgstr "Studi disimpan ke {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#, csharp-format
+msgid "Finish couldn't complete: {0}"
+msgstr "Tombol Selesai tidak dapat menyelesaikan prosesnya: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The source found {0} compound. Pick it and import it."
+msgid_plural "The source found {0} compounds. Pick one and import it."
+msgstr[0] "Sumber menemukan {0} senyawa. Pilih senyawa yang diinginkan dan impor."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#, csharp-format
+msgid "The file gave {0} point, in {1} and {2}."
+msgid_plural "The file gave {0} points, in {1} and {2}."
+msgstr[0] "Berkas memberikan {0} titik, dalam {1} dan {2}."
+
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Data Regression"
 msgstr "Regresi Data"
@@ -14108,10 +15288,6 @@ msgstr "Kasus Regresi"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the file of the case."
 msgstr "Pilih berkas kasus."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Example"
-msgstr "Contoh"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Search the examples"
@@ -14158,14 +15334,6 @@ msgstr "Senyawa pertama"
 msgid "Second compound"
 msgstr "Senyawa kedua"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Name"
-msgstr "Nama"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Search the compounds"
-msgstr "Cari senyawa"
-
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the first compound."
 msgstr "Pilih senyawa pertama."
@@ -14173,18 +15341,6 @@ msgstr "Pilih senyawa pertama."
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the second compound."
 msgstr "Pilih senyawa kedua."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "CAS Number"
-msgstr "Nomor CAS"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Formula"
-msgstr "Rumus"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Database"
-msgstr "Basis Data"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Kind of equilibrium"
@@ -14265,10 +15421,6 @@ msgstr "Cocokkan suhu liquidus"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Fit the solidus temperatures"
 msgstr "Cocokkan suhu solidus"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Import the points from a file"
-msgstr "Impor titik-titik dari berkas"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Spreadsheet or Text File"
@@ -14495,10 +15647,6 @@ msgid "The regression didn't find any parameters. Check the data and the initial
 msgstr "Regresi tidak menemukan parameter apa pun. Periksa data dan nilai awal, lalu jalankan lagi."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Results"
-msgstr "Hasil"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Compare the model with the data. To improve the fit, go back to the data, the model or the options with the steps on the left, and run again."
 msgstr "Bandingkan model dengan data. Untuk memperbaiki kecocokan, kembali ke data, model, atau opsi melalui langkah-langkah di sebelah kiri, lalu jalankan lagi."
 
@@ -14560,14 +15708,6 @@ msgid "A property package can load the parameters of this file in its editor. Pa
 msgstr "Paket properti dapat memuat parameter dari berkas ini di editornya. Parameter dengan pasangan dan model yang sama di dalam berkas akan digantikan."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Database file"
-msgstr "Berkas basis data"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "XML File"
-msgstr "Berkas XML"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Export the table of points (CSV)"
 msgstr "Ekspor tabel titik (CSV)"
 
@@ -14584,20 +15724,8 @@ msgid "Pick the property package that takes the parameters."
 msgstr "Pilih paket properti yang menerima parameter."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Pick the database file."
-msgstr "Pilih berkas basis data."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Pick the CSV file."
 msgstr "Pilih berkas CSV."
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Done"
-msgstr "Selesai"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Finish did the following:"
-msgstr "Tombol Selesai melakukan hal berikut:"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Close the Data Regression without keeping the result? The parameters aren't saved anywhere yet."
@@ -14981,10 +16109,6 @@ msgstr "Setiap evaluasi"
 msgid "Best so far"
 msgstr "Terbaik sejauh ini"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-msgid "Temperature"
-msgstr "Suhu"
-
 #. the dynamic specification of a stream that holds its pressure.
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
 msgid "Pressure"
@@ -15199,11 +16323,6 @@ msgid "The table of points is in {0}."
 msgstr "Tabel titik disimpan di {0}."
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
-#, csharp-format
-msgid "Finish couldn't complete: {0}"
-msgstr "Tombol Selesai tidak dapat menyelesaikan prosesnya: {0}"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 msgid "Finish didn't keep the parameters anywhere. They are in the summary of the results above."
 msgstr "Tombol Selesai tidak menyimpan parameter di mana pun. Parameter tersebut tercantum dalam ringkasan hasil di atas."
 
@@ -15372,14 +16491,6 @@ msgstr "Apa yang salah"
 msgid "Setting"
 msgstr "Pengaturan"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
-msgid "Value"
-msgstr "Nilai"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "Unit"
-msgstr "Satuan"
-
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "Tick All"
 msgstr "Centang Semua"
@@ -15546,11 +16657,6 @@ msgstr "Persentase sama"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Quick opening"
 msgstr "Bukaan cepat"
-
-#. a valve characteristic that the user wrote as an expression of the opening.
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/LogicalBlocks/Spec.vb
-msgid "Expression"
-msgstr "Ekspresi"
 
 #. a valve characteristic that the user entered as a table of opening and flow coefficient.
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
@@ -16001,10 +17107,6 @@ msgstr "Reaksi"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Kind"
 msgstr "Jenis"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Equation"
-msgstr "Persamaan"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Property Package"
@@ -19484,10 +20586,6 @@ msgid "'{0}' is not a number."
 msgstr "'{0}' bukan angka."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Identification"
-msgstr "Identifikasi"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Who this compound is. The name is the key the simulation uses everywhere, so it cannot be changed here; the CAS number, formula and structure identify the substance and feed the elemental balance."
 msgstr "Identitas senyawa ini. Nama adalah kunci yang digunakan simulasi di mana-mana, sehingga tidak dapat diubah di sini; nomor CAS, rumus, dan struktur mengidentifikasi zat dan digunakan dalam neraca unsur."
 
@@ -19588,20 +20686,12 @@ msgid "The database the compound is currently listed under. It is set automatica
 msgstr "Basis data tempat senyawa saat ini tercantum. Nilai ini ditetapkan otomatis saat senyawa diimpor atau disimpan ke basis data pengguna."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "CAS number"
-msgstr "Nomor CAS"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The Chemical Abstracts registry number, the unambiguous identifier of a substance. Used for searching and for matching the compound in external databases. Pseudo-compounds can leave it blank or use a made-up value."
 msgstr "Nomor registrasi Chemical Abstracts, pengenal yang tidak ambigu untuk suatu zat. Digunakan untuk pencarian dan pencocokan senyawa di basis data eksternal. Pseudokomponen dapat mengosongkannya atau menggunakan nilai buatan."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The molecular formula, for example C2H6O. Fractional subscripts are allowed for lumped pseudo-compounds (C14.08H27.75O11.67N1S0.33). Changing the formula rebuilds the element list, which is what elemental balances, Gibbs reactors and the formula check use. Keep it consistent with the molecular weight."
 msgstr "Rumus molekul, misalnya C2H6O. Subskrip pecahan diperbolehkan untuk pseudokomponen gabungan (C14.08H27.75O11.67N1S0.33). Jika rumus diubah, daftar unsur disusun ulang, dan daftar inilah yang digunakan oleh neraca unsur, reaktor Gibbs, dan pemeriksaan rumus. Jaga agar tetap konsisten dengan berat molekul."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "SMILES"
-msgstr "SMILES"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "A text description of the molecular structure. Optional; it lets DWSIM fragment the molecule into functional groups for UNIFAC-type models and the Joback estimation method."
@@ -19624,10 +20714,6 @@ msgid "The molecular structure as a Mol-file text block, when available. Optiona
 msgstr "Struktur molekul sebagai blok teks berkas Mol, jika tersedia. Opsional."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Comments"
-msgstr "Komentar"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Free text saved with the compound: where the data came from, what was estimated, what to double-check. Import tools write their provenance notes here."
 msgstr "Teks bebas yang disimpan bersama senyawa: asal data, apa yang diestimasi, apa yang perlu diperiksa ulang. Alat impor menulis catatan asal datanya di sini."
 
@@ -19648,16 +20734,8 @@ msgid "Mass of one kmol of the compound. DWSIM uses it to convert between mass a
 msgstr "Massa satu kmol senyawa. DWSIM menggunakannya untuk mengonversi antara laju alir dan komposisi massa dan molar, serta untuk mengubah persamaan properti per mol menjadi nilai per massa. Nilai yang salah di sini diam-diam mendistorsi setiap neraca massa, jadi jaga agar konsisten dengan rumus."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Critical temperature"
-msgstr "Suhu kritis"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Temperature above which the compound cannot be liquefied by pressure alone. Cubic equations of state (Peng-Robinson, SRK) are built from it, and so are the estimates DWSIM uses when vapor pressure, liquid density or viscosity are missing. For a non-volatile pseudo-compound a high value keeps it in the liquid."
 msgstr "Suhu di atas mana senyawa tidak dapat dicairkan hanya dengan tekanan. Persamaan keadaan kubik (Peng-Robinson, SRK) dibangun darinya, begitu pula estimasi yang digunakan DWSIM saat tekanan uap, densitas cairan, atau viskositas tidak tersedia. Untuk pseudokomponen yang tidak mudah menguap, nilai yang tinggi membuatnya tetap dalam fasa cair."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Critical pressure"
-msgstr "Tekanan kritis"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Pressure at the critical point, stored in Pa. Needed by every equation of state and by the vapor-pressure and liquid-density estimates. A value below 100000 usually means it was typed in bar or kPa by mistake."
@@ -19680,16 +20758,8 @@ msgid "Zc = Pc.Vc/(R.Tc), dimensionless. Typical values lie between 0.2 and 0.35
 msgstr "Zc = Pc.Vc/(R.Tc), tanpa dimensi. Nilai umum berada antara 0.2 dan 0.35; nilai yang jauh di luar rentang tersebut berarti salah satu dari ketiga konstanta kritis tidak tepat."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Acentric factor"
-msgstr "Faktor asentrik"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Pitzer's acentric factor, dimensionless, a measure of how non-spherical the molecule is. Equations of state use it in their temperature function, and the Lee-Kesler vapor-pressure estimate and the Rackett liquid-density estimate depend on it when the dedicated equations are missing. Values above about 0.8 are outside where those estimates are reliable."
 msgstr "Faktor asentrik Pitzer, tanpa dimensi, ukuran seberapa tidak bulat molekul tersebut. Persamaan keadaan menggunakannya dalam fungsi suhunya, dan estimasi tekanan uap Lee-Kesler serta estimasi densitas cairan Rackett bergantung padanya jika persamaan khusus tidak tersedia. Nilai di atas sekitar 0.8 berada di luar rentang keandalan estimasi tersebut."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Normal boiling point"
-msgstr "Titik didih normal"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Boiling temperature at 1 atm. Used by thermal-conductivity and other estimation methods and as a sanity anchor for the vapor-pressure curve. It must be below the critical temperature."
@@ -19702,10 +20772,6 @@ msgstr "Parameter Rackett (ZRA)"
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "The Rackett compressibility used to estimate saturated liquid density when a liquid-density equation isn't set. Leave it at zero to let DWSIM derive it from the acentric factor (ZRA = 0.29056 - 0.08775 w)."
 msgstr "Kompresibilitas Rackett yang digunakan untuk mengestimasi densitas cairan jenuh jika persamaan densitas cairan tidak ditetapkan. Biarkan nol agar DWSIM menurunkannya dari faktor asentrik (ZRA = 0.29056 - 0.08775 w)."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Dipole moment"
-msgstr "Momen dipol"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Electric dipole moment in C.m. Read by a few transport-property correlations; zero is fine for most purposes."
@@ -19752,16 +20818,8 @@ msgid "Marks the compound as a solid for property packages that track a solid ph
 msgstr "Menandai senyawa sebagai padatan untuk paket properti yang memperhitungkan fasa padat. Penanda ini saja tidak mengeluarkan senyawa dari kesetimbangan uap-cair: agar senyawa inert tidak menguap, berikan juga suhu kritis yang tinggi."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Melting point"
-msgstr "Titik leleh"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Normal melting (fusion) temperature. Used by solid-liquid equilibrium and as the lower end of liquid-property ranges. Must be below the boiling point."
 msgstr "Suhu leleh (fusi) normal. Digunakan oleh kesetimbangan padat-cair dan sebagai batas bawah rentang properti cairan. Nilainya harus di bawah titik didih."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Enthalpy of fusion"
-msgstr "Entalpi peleburan"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Heat absorbed on melting at the melting point, in kJ/mol (note: per mol, not per kg). Needed for solid-liquid equilibrium and for the enthalpy of a solid phase."
@@ -19816,10 +20874,6 @@ msgid "Peneloux-type volume shift for the Peng-Robinson equation of state, dimen
 msgstr "Pergeseran volume jenis Peneloux untuk persamaan keadaan Peng-Robinson, tanpa dimensi. Memperbaiki densitas cairan dari EOS; nol menonaktifkannya."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "SRK volume translation"
-msgstr "Translasi volume SRK"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Volume shift for the Soave-Redlich-Kwong equation of state, dimensionless. Zero disables it."
 msgstr "Pergeseran volume untuk persamaan keadaan Soave-Redlich-Kwong, tanpa dimensi. Nol menonaktifkannya."
 
@@ -19840,24 +20894,12 @@ msgid "Relative van der Waals surface area of the molecule, the second UNIQUAC s
 msgstr "Luas permukaan van der Waals relatif molekul, parameter ukuran UNIQUAC yang kedua."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Chao-Seader acentric factor"
-msgstr "Faktor asentrik Chao-Seader"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Acentric factor as tabulated for the Chao-Seader and Grayson-Streed models. Only those two packages read it."
 msgstr "Faktor asentrik sebagaimana ditabulasikan untuk model Chao-Seader dan Grayson-Streed. Hanya kedua paket tersebut yang membacanya."
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Chao-Seader solubility parameter"
-msgstr "Parameter kelarutan Chao-Seader"
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Hildebrand solubility parameter in (cal/mL)^0.5 for the Chao-Seader and Grayson-Streed models."
 msgstr "Parameter kelarutan Hildebrand dalam (cal/mL)^0.5 untuk model Chao-Seader dan Grayson-Streed."
-
-#: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
-msgid "Chao-Seader liquid molar volume"
-msgstr "Volume molar cairan Chao-Seader"
 
 #: engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Liquid molar volume in mL/mol for the Chao-Seader and Grayson-Streed models."
@@ -27510,6 +28552,12 @@ msgstr "[Hanya mode lama] Menimpa suhu pemisahan. Untuk mengaktifkan pengaturan 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Hanya mode lama] Jika suhu pemisahan ditimpa, masukkan nilai yang diinginkan."
+
+#~ msgid "The local pure compound database isn't installed. Download it with the button above (about 100 MB), or pick another source."
+#~ msgstr "Basis data senyawa murni lokal belum terpasang. Unduh basis data dengan tombol di atas (sekitar 100 MB), atau pilih sumber lain."
+
+#~ msgid "Downloading the database..."
+#~ msgstr "Mengunduh basis data..."
 
 #~ msgid "The wizard doesn't build a loop for the interface between the two liquids. Add one by hand if the heavy liquid drains through a valve."
 #~ msgstr "Asisten tidak membuat loop untuk antarmuka di antara kedua cairan. Tambahkan loop secara manual jika cairan berat dikeluarkan melalui katup."

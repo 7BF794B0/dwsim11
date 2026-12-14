@@ -92,15 +92,15 @@ internal sealed class NewSimulationActions : IWizardActionHost
                 }
                 break;
             case NewSimulationWizard.Actions.ImportThermo:
-                await new CompoundImportChEDLWindow(_flowsheet).ShowDialog(owner);
+                await CompoundCreatorActions.RunAsync(owner, _flowsheet, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartSource, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.SourceThermo);
                 s.CompoundsChanged();
                 break;
             case NewSimulationWizard.Actions.ImportOnline:
-                await new CompoundImportOnlineWindow(_flowsheet).ShowDialog(owner);
+                await CompoundCreatorActions.RunAsync(owner, _flowsheet, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartSource, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.SourceChemeo);
                 s.CompoundsChanged();
                 break;
             case NewSimulationWizard.Actions.ImportThermoData:
-                await new CompoundImportThermoDataWindow(_flowsheet).ShowDialog(owner);
+                await CompoundCreatorActions.RunAsync(owner, _flowsheet, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartSource, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.SourceThermoData);
                 s.CompoundsChanged();
                 break;
             case NewSimulationWizard.Actions.Petroleum:
@@ -109,7 +109,7 @@ internal sealed class NewSimulationActions : IWizardActionHost
                 s.CompoundsChanged();
                 break;
             case NewSimulationWizard.Actions.Unifac:
-                await new CompoundCreatorWindow(_flowsheet).ShowDialog(owner);
+                await CompoundCreatorActions.RunAsync(owner, _flowsheet, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartStructure);
                 s.CompoundsChanged();
                 break;
             case NewSimulationWizard.Actions.ImportJson:

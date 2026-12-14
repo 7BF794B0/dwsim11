@@ -1188,7 +1188,7 @@ msgstr "Les modifications s'affichent sur le schéma de procédé au fur et à m
 msgid "Reset to defaults"
 msgstr "Rétablir les valeurs par défaut"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AppearanceEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundDiffWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DatabaseManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LLEEnvelopeWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/NewSimulationActions.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/UnitSystemEditorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AppearanceEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundDiffWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DatabaseManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LLEEnvelopeWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/NewSimulationActions.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/UnitSystemEditorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Close"
 msgstr "Fermer"
 
@@ -1205,11 +1205,11 @@ msgstr "Propriétés globales"
 msgid "Distillation curves"
 msgstr "Courbes de distillation"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Yes"
 msgstr "Oui"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "No"
 msgstr "Non"
 
@@ -1277,7 +1277,7 @@ msgstr "Contaminants"
 msgid "The assay doesn't declare any. An assay reports its light ends apart from the curve, and they are added in the distillation curve characterization tool."
 msgstr "L'analyse n'en déclare aucune. Une analyse indique ses fractions légères séparément de la courbe, et elles sont ajoutées dans l'outil de caractérisation par courbe de distillation."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Name"
 msgstr "Nom"
 
@@ -1363,7 +1363,7 @@ msgstr "Récupérer les copies de sauvegarde"
 msgid "Recover"
 msgstr "Récupérer"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs
 msgid "File"
 msgstr "Fichier"
 
@@ -1587,341 +1587,6 @@ msgstr "Échec du calcul."
 msgid "Copied to the clipboard."
 msgstr "Copié dans le presse-papiers."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Per C-mol, referenced to CO2 / H2O / NH3 / SO4 (Roels-Heijnen): 4 + H/C - 2 O/C - 3 N/C + 6 S/C. Carbohydrate is about 4.00, yeast and bacteria about 4.2, lipid-rich biomass above 5."
-msgstr "Par C-mol, rapporté à CO2 / H2O / NH3 / SO4 (Roels-Heijnen): 4 + H/C - 2 O/C - 3 N/C + 6 S/C. Les glucides sont à environ 4,00, les levures et les bactéries à environ 4,2, et la biomasse riche en lipides au-dessus de 5."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-#, csharp-format
-msgid "Saved to {0}. Restart DWSIM to load the new compound."
-msgstr "Enregistré dans {0}. Redémarrez DWSIM pour charger le nouveau composé."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-#, csharp-format
-msgid "Biomass compound saved to {0}."
-msgstr "Composé de biomasse enregistré dans {0}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-#, csharp-format
-msgid "Could not save: {0}"
-msgstr "Impossible d'enregistrer: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Identification"
-msgstr "Identification"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Derived Properties"
-msgstr "Propriétés dérivées"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Kinetic Defaults"
-msgstr "Paramètres cinétiques par défaut"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
-msgid "Output"
-msgstr "Sortie"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Unique name for the pseudo-compound, also the default JSON file name. Avoid spaces and characters that are invalid in a file name."
-msgstr "Nom unique du pseudo-composé, qui est aussi le nom par défaut du fichier JSON. Évitez les espaces et les caractères non valides dans un nom de fichier."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Overall elemental composition of one mol of biomass. Subscripts may be integers or decimals (C1H1.8O0.5N0.2S0.01). Sulfur is optional."
-msgstr "Composition élémentaire globale d'une mole de biomasse. Les indices peuvent être entiers ou décimaux (C1H1.8O0.5N0.2S0.01). Le soufre est facultatif."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Category tag stored in ExtraProperties. The Bioreactor editor uses it to pre-select sensible kinetic defaults."
-msgstr "Étiquette de catégorie stockée dans ExtraProperties. L'éditeur du bioréacteur l'utilise pour présélectionner des paramètres cinétiques par défaut adaptés."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Scaling factor for the formula: 1 means it is already written per C-mol (CH1.8O0.5N0.2); 10 or 100 allow integer coefficients."
-msgstr "Facteur d'échelle de la formule: 1 signifie qu'elle est déjà écrite par C-mol (CH1.8O0.5N0.2); 10 ou 100 permettent des coefficients entiers."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Maximum specific growth rate. E. coli about 0.6-1.0, S. cerevisiae 0.3-0.5, CHO 0.03-0.06."
-msgstr "Taux de croissance spécifique maximal. E. coli environ 0,6-1,0, S. cerevisiae 0,3-0,5, CHO 0,03-0,06."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Half-saturation substrate concentration for the Monod / Contois / Moser / Haldane models."
-msgstr "Concentration de substrat à demi-saturation pour les modèles de Monod / Contois / Moser / Haldane."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Biomass-on-substrate yield. Aerobic glucose fermentation is typically 0.40-0.55."
-msgstr "Rendement en biomasse par rapport au substrat. La fermentation aérobie du glucose donne typiquement 0,40-0,55."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Product-on-substrate yield. Leave at zero when there isn't a primary extracellular product."
-msgstr "Rendement en produit par rapport au substrat. Laissez zéro s'il n'y a pas de produit extracellulaire principal."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Substrate consumed for non-growth activities per g cell per hour."
-msgstr "Substrat consommé pour les activités hors croissance, par g de cellules et par heure."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "First-order endogenous decay. The net specific rate is mu minus this value."
-msgstr "Décroissance endogène du premier ordre. Le taux spécifique net est mu moins cette valeur."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Full path of the compound JSON. It defaults to the application's addcomps folder; DWSIM has to be restarted to pick up a new compound."
-msgstr "Chemin complet du fichier JSON du composé. Par défaut, il s'agit du dossier addcomps de l'application; DWSIM doit être redémarré pour prendre en compte un nouveau composé."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Elemental Formula (C,H,O,N,S)"
-msgstr "Formule élémentaire (C,H,O,N,S)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Biomass Type"
-msgstr "Type de biomasse"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "C-mols per mol"
-msgstr "C-mol par mol"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Molar Weight (g/mol)"
-msgstr "Masse molaire (g/mol)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Degree of Reduction"
-msgstr "Degré de réduction"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Per C-mol Formula"
-msgstr "Formule par C-mol"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Enthalpy of Formation (kJ/kg)"
-msgstr "Enthalpie de formation (kJ/kg)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "mu_max (1/h)"
-msgstr "mu_max (1/h)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Ks (g/L)"
-msgstr "Ks (g/L)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Y_XS (g/g)"
-msgstr "Y_XS (g/g)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Y_PS (g/g)"
-msgstr "Y_PS (g/g)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Maintenance (g/g/h)"
-msgstr "Maintenance (g/g/h)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Death Rate (1/h)"
-msgstr "Taux de mortalité (1/h)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Comments"
-msgstr "Commentaires"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Biomass_Custom"
-msgstr "Biomass_Custom"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "C100H180O50N20S0.5"
-msgstr "C100H180O50N20S0.5"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "User-created biomass compound."
-msgstr "Composé de biomasse créé par l'utilisateur."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Biomass Compound Creator"
-msgstr "Créateur de composés de biomasse"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs
-msgid "Compute"
-msgstr "Calculer"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
-msgid "Browse..."
-msgstr "Parcourir..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Save Biomass Compound JSON"
-msgstr "Enregistrer le JSON du composé de biomasse"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BiomassCompoundCreatorWindow.cs
-msgid "Invalid formula: it doesn't contain carbon."
-msgstr "Formule non valide: elle ne contient pas de carbone."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CapeOpenPropertyPackagePanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
-#, csharp-format
-msgid "Error: {0}"
-msgstr "Erreur: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-#, csharp-format
-msgid "Calibration error: {0}"
-msgstr "Erreur d'étalonnage: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-#, csharp-format
-msgid "Saved to {0}. Restart DWSIM and select the Black Oil property package to use it."
-msgstr "Enregistré dans {0}. Redémarrez DWSIM et sélectionnez le paquet de propriétés Black Oil pour l'utiliser."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-#, csharp-format
-msgid "Black-oil compound saved to {0}."
-msgstr "Composé black-oil enregistré dans {0}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Black Oil Properties"
-msgstr "Propriétés Black Oil"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Oil Viscosity (optional)"
-msgstr "Viscosité de l'huile (facultatif)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Lab-PVT Calibration (optional)"
-msgstr "Étalonnage sur PVT de laboratoire (facultatif)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Stock-tank oil gravity in degrees API. Oil specific gravity = 141.5 / (API + 131.5). Light > 31.1, medium 22.3-31.1, heavy < 22.3."
-msgstr "Densité de l'huile en conditions de stockage, en degrés API. Densité relative de l'huile = 141,5 / (API + 131,5). Légère > 31,1, moyenne 22,3-31,1, lourde < 22,3."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Produced-gas specific gravity relative to air. Typical associated gas 0.65-0.85."
-msgstr "Densité relative du gaz produit par rapport à l'air. Gaz associé typique: 0,65-0,85."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Solution / producing gas-oil ratio at standard conditions, m3 gas per m3 stock-tank oil."
-msgstr "Rapport gaz-huile de dissolution / de production aux conditions standard, en m3 de gaz par m3 d'huile de stockage."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Basic sediment & water: water volume fraction of the produced liquid, 0-100 %. Blended as IAPWS water by the PP."
-msgstr "Eau et sédiments (BSW): fraction volumique d'eau dans le liquide produit, 0-100 %. Le paquet de propriétés la mélange comme eau IAPWS."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Optional measured oil kinematic viscosity (centistokes) at temperature 1. Leave 0 to use the Beggs-Robinson correlation."
-msgstr "Viscosité cinématique mesurée de l'huile (centistokes) à la température 1, facultative. Laissez 0 pour utiliser la corrélation de Beggs-Robinson."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Optional second viscosity point for Twu interpolation. Requires both points non-zero at different temperatures."
-msgstr "Second point de viscosité facultatif pour l'interpolation de Twu. Les deux points doivent être non nuls et à des températures différentes."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "One measured PVT point per line, whitespace-separated: P[bar]  T[°C]  Rs[m³/m³]  Bo[m³/m³]  Visc[cP]. Use - for a value you did not measure."
-msgstr "Un point PVT mesuré par ligne, valeurs séparées par des espaces: P[bar]  T[°C]  Rs[m³/m³]  Bo[m³/m³]  Visc[cP]. Utilisez - pour une valeur que vous n'avez pas mesurée."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "The multipliers (1 = uncalibrated) correct the Standing / Beggs-Robinson correlations to match the lab data; Calibrate fits them from the points above, and they are editable and saved with the compound."
-msgstr "Les multiplicateurs (1 = non étalonné) corrigent les corrélations de Standing / Beggs-Robinson pour reproduire les données de laboratoire; Étalonner les ajuste à partir des points ci-dessus, et ils sont modifiables et enregistrés avec le composé."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Full path of the compound JSON. Defaults to the application's addcomps folder; DWSIM has to be restarted to pick up a new compound."
-msgstr "Chemin complet du fichier JSON du composé. Par défaut, il s'agit du dossier addcomps de l'application; DWSIM doit être redémarré pour prendre en compte un nouveau composé."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Oil Gravity (°API)"
-msgstr "Densité de l'huile (°API)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Gas Specific Gravity (air=1)"
-msgstr "Densité relative du gaz (air=1)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "GOR (m³/m³ STD)"
-msgstr "GOR (m³/m³ STD)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "BSW / Water Cut (%)"
-msgstr "BSW / teneur en eau (%)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Oil Specific Gravity"
-msgstr "Densité relative de l'huile"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Normal Boiling Point (K)"
-msgstr "Point d'ébullition normal (K)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Viscosity 1 (cSt)"
-msgstr "Viscosité 1 (cSt)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Temperature 1 (°C)"
-msgstr "Température 1 (°C)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Viscosity 2 (cSt)"
-msgstr "Viscosité 2 (cSt)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Temperature 2 (°C)"
-msgstr "Température 2 (°C)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Lab points"
-msgstr "Points de laboratoire"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Measured Bubble Point (bar)"
-msgstr "Point de bulle mesuré (bar)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Reservoir Temperature (°C)"
-msgstr "Température du réservoir (°C)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Rs multiplier"
-msgstr "Multiplicateur Rs"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Bo multiplier"
-msgstr "Multiplicateur Bo"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Pb multiplier"
-msgstr "Multiplicateur Pb"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Oil viscosity multiplier"
-msgstr "Multiplicateur de la viscosité de l'huile"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Calibration"
-msgstr "Étalonnage"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "BlackOil_Custom"
-msgstr "BlackOil_Custom"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "User-created black-oil compound."
-msgstr "Composé black-oil créé par l'utilisateur."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "not calibrated"
-msgstr "non étalonné"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Black Oil Compound Creator"
-msgstr "Créateur de composés Black Oil"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Calibrate from Lab PVT"
-msgstr "Étalonner sur PVT de laboratoire"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Save Black Oil Compound JSON"
-msgstr "Enregistrer le JSON du composé Black Oil"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BlackOilCompoundCreatorWindow.cs
-msgid "Enter at least one lab point (P, T, Rs/Bo/Visc) or a measured bubble point."
-msgstr "Saisissez au moins un point de laboratoire (P, T, Rs/Bo/Visc) ou un point de bulle mesuré."
-
 #: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
 #, csharp-format
 msgid "{0} pseudocompound(s) estimated."
@@ -2134,6 +1799,11 @@ msgstr "Sélectionnez l'un des {0} paquet(s) de propriétés proposé(s) par « 
 msgid "Property package '{0}' selected."
 msgstr "Paquet de propriétés « {0} » sélectionné."
 
+#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenPropertyPackagePanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "Error: {0}"
+msgstr "Erreur: {0}"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenPropertyPackagePanel.cs
 msgid "Edit manager settings"
 msgstr "Modifier les paramètres du gestionnaire"
@@ -2187,7 +1857,7 @@ msgstr "Version CAPE-OPEN: {0}"
 msgid "Vendor: {0}"
 msgstr "Fournisseur: {0}"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenSelectorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ItemOrderWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/PIDTuningWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SpreadsheetToolbar.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -2949,118 +2619,6 @@ msgstr "Impossible d'écrire le fichier à cet emplacement."
 msgid "Export the column internals rating"
 msgstr "Exporter la vérification des internes de colonne"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Compound Creator"
-msgstr "Créateur de composés"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Save to User Database..."
-msgstr "Enregistrer dans la base de données utilisateur..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Add to Flowsheet"
-msgstr "Ajouter au schéma de procédé"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "CAS Number"
-msgstr "Numéro CAS"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Formula"
-msgstr "Formule"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "SMILES (optional)"
-msgstr "SMILES (facultatif)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Essential Thermodynamic Constants"
-msgstr "Constantes thermodynamiques essentielles"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Molecular Weight (g/mol)"
-msgstr "Masse molaire (g/mol)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Critical Temperature (K)"
-msgstr "Température critique (K)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Critical Pressure (Pa)"
-msgstr "Pression critique (Pa)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Critical Volume (m³/kmol)"
-msgstr "Volume critique (m³/kmol)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Acentric Factor (ω)"
-msgstr "Facteur acentrique (ω)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Liquid Density at 15 °C (kg/m³)"
-msgstr "Masse volumique du liquide à 15 °C (kg/m³)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Standard Enthalpy of Formation (kJ/kg)"
-msgstr "Enthalpie standard de formation (kJ/kg)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml
-msgid "Fill in at least Name, MW, Tc, Pc and Acentric Factor. With a SMILES, the ideal gas heat capacity, the formation properties left empty and the UNIFAC groups are estimated from the structure."
-msgstr "Renseignez au moins le nom, MW, Tc, Pc et le facteur acentrique. Avec un SMILES, la capacité calorifique du gaz parfait, les propriétés de formation laissées vides et les groupes UNIFAC sont estimés à partir de la structure."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-#, csharp-format
-msgid "A compound called '{0}' already exists. Choose another name."
-msgstr "Un composé nommé « {0} » existe déjà. Choisissez un autre nom."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-#, csharp-format
-msgid "'{0}' already holds a compound called '{1}'."
-msgstr "« {0} » contient déjà un composé nommé « {1} »."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-#, csharp-format
-msgid "Could not save the compound: {0}"
-msgstr "Impossible d'enregistrer le composé: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-#, csharp-format
-msgid "The critical volume gives a critical compressibility of {0:G3}, where 0.2 to 0.4 is expected. The field is in m³/kmol: 1 cm³/mol is 0.001 m³/kmol."
-msgstr "Le volume critique donne un facteur de compressibilité critique de {0:G3}, alors que 0,2 à 0,4 est attendu. Le champ est en m³/kmol: 1 cm³/mol vaut 0,001 m³/kmol."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-msgid "Save to User Database (new or existing file)"
-msgstr "Enregistrer dans la base de données utilisateur (fichier nouveau ou existant)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-msgid "Name is required."
-msgstr "Le nom est obligatoire."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-msgid "Molecular Weight must be > 0."
-msgstr "La masse molaire doit être > 0."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-msgid "Critical Temperature must be > 0."
-msgstr "La température critique doit être > 0."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-msgid "Critical Pressure must be > 0."
-msgstr "La pression critique doit être > 0."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-msgid "Acentric Factor must be numeric."
-msgstr "Le facteur acentrique doit être numérique."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-msgid "The normal boiling point must be below the critical temperature."
-msgstr "Le point d'ébullition normal doit être inférieur à la température critique."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundCreatorWindow.axaml.cs
-msgid "The critical pressure is below 1 atm: enter the normal boiling point."
-msgstr "La pression critique est inférieure à 1 atm: saisissez le point d'ébullition normal."
-
 #: ui/DWSIM.UI.Desktop.Avalonia/CompoundDiffWindow.cs
 #, csharp-format
 msgid "Compare compound: {0} vs {1}"
@@ -3123,199 +2681,9 @@ msgstr "Reprendre"
 msgid "X"
 msgstr "X"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs
-msgid "Data from the ChEDL Thermo Python library (https://github.com/CalebBell/thermo). The first search initializes the Python environment and may take a while."
-msgstr "Données issues de la bibliothèque Python ChEDL Thermo (https://github.com/CalebBell/thermo). La première recherche initialise l'environnement Python et peut prendre un certain temps."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-#, csharp-format
-msgid "'{0}' downloaded. Review the data and add it to the simulation."
-msgstr "« {0} » téléchargé. Vérifiez les données et ajoutez-le à la simulation."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-msgid "Compound name, formula or CAS number"
-msgstr "Nom, formule ou numéro CAS du composé"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs
-msgid "Import Compound from ChEDL Thermo/Chemicals"
-msgstr "Importer un composé depuis ChEDL Thermo/Chemicals"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "Search"
-msgstr "Rechercher"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-msgid "Get Compound Data"
-msgstr "Obtenir les données du composé"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs
-msgid "Query match"
-msgstr "Correspondance de la requête"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs
-msgid "Import as"
-msgstr "Importer en tant que"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "Add to Simulation"
-msgstr "Ajouter à la simulation"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "Export to JSON"
-msgstr "Exporter en JSON"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-msgid "Enter the name of the compound to look for."
-msgstr "Saisissez le nom du composé à rechercher."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs
-msgid "Looking the compound up, please wait..."
-msgstr "Recherche du composé, veuillez patienter..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs
-msgid "The search text didn't match any compound."
-msgstr "Le texte de recherche ne correspond à aucun composé."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs
-msgid "Compound found. Get its data to review what the library holds for it."
-msgstr "Composé trouvé. Obtenez ses données pour examiner ce que la bibliothèque contient à son sujet."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-msgid "Downloading the compound data, please wait..."
-msgstr "Téléchargement des données du composé, veuillez patienter..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportChEDLWindow.cs
-msgid "The library doesn't have data for this compound."
-msgstr "La bibliothèque ne dispose pas de données pour ce composé."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-#, csharp-format
-msgid "Error getting data from Cheméo: {0}"
-msgstr "Erreur lors de l'obtention des données de Cheméo: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-msgid "Could not find matching compounds for the given search text."
-msgstr "Impossible de trouver des composés correspondant au texte de recherche indiqué."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-#, csharp-format
-msgid "{0} compound(s) found. Select one and get its data."
-msgstr "{0} composé(s) trouvé(s). Sélectionnez-en un et obtenez ses données."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-msgid "Import Compound from Online Database"
-msgstr "Importer un composé depuis une base de données en ligne"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-msgid "Data provided by Cheméo (https://www.chemeo.com/)"
-msgstr "Données fournies par Cheméo (https://www.chemeo.com/)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-msgid "Searching Cheméo, please wait..."
-msgstr "Recherche dans Cheméo, veuillez patienter..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportOnlineWindow.cs
-msgid "Could not find data for this compound."
-msgstr "Impossible de trouver des données pour ce composé."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportSupport.cs
-msgid "Export Compound to JSON"
-msgstr "Exporter le composé en JSON"
-
 #: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportSupport.cs
 msgid "Available"
 msgstr "Disponible"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "Database: {0}"
-msgstr "Base de données: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "The local pure-compound database is not installed.{0}{0}Download the pre-built database now?{0}{0}Destination: {1}"
-msgstr "La base de données locale des composés purs n'est pas installée.{0}{0}Télécharger maintenant la base de données précompilée ?{0}{0}Destination: {1}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "Downloading the database: {0:N1} of {1:N1} MB"
-msgstr "Téléchargement de la base de données: {0:N1} sur {1:N1} MB"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "Downloading the database: {0:N1} MB"
-msgstr "Téléchargement de la base de données: {0:N1} MB"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "Database installed at {0}"
-msgstr "Base de données installée dans {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
-#, csharp-format
-msgid "Download failed: {0}"
-msgstr "Échec du téléchargement: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "Error searching the local index: {0}"
-msgstr "Erreur lors de la recherche dans l'index local: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "'{0}' didn't match any compounds."
-msgstr "'{0}' ne correspond à aucun composé."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "{0} compound(s) found."
-msgstr "{0} composé(s) trouvé(s)."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "Error loading properties: {0}"
-msgstr "Erreur lors du chargement des propriétés: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-#, csharp-format
-msgid "{0}: {1} record(s) in the index."
-msgstr "{0}: {1} enregistrement(s) dans l'index."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "Download pure-compound database"
-msgstr "Télécharger la base de données des composés purs"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "CAS number, compound name or InChIKey"
-msgstr "Numéro CAS, nom du composé ou InChIKey"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "Import Compound from ThermoData"
-msgstr "Importer un composé depuis ThermoData"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "The local database is not installed, so there isn't anything to search."
-msgstr "La base de données locale n'est pas installée, il n'y a donc rien à rechercher."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "Downloading the database, please wait..."
-msgstr "Téléchargement de la base de données, veuillez patienter..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "Enter a CAS number, compound name or InChIKey."
-msgstr "Saisissez un numéro CAS, un nom de composé ou un InChIKey."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "Searching the local index..."
-msgstr "Recherche dans l'index local..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "Collecting the records and estimating the missing properties..."
-msgstr "Collecte des enregistrements et estimation des propriétés manquantes..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundImportThermoDataWindow.cs
-msgid "The index doesn't have records for this compound."
-msgstr "L'index ne contient pas d'enregistrements pour ce composé."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs
 #, csharp-format
@@ -3501,6 +2869,10 @@ msgstr "Propriétés du composé"
 #: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Compound"
 msgstr "Composé"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs
+msgid "Compute"
+msgstr "Calculer"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs
 msgid "Linked JSON file:"
@@ -6593,6 +5965,10 @@ msgid "Could not download the case: {0}"
 msgstr "Impossible de télécharger le cas: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
+msgid "Compound Creator Study"
+msgstr "Étude du créateur de composés"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 msgid "Install Update"
 msgstr "Installer la mise à jour"
 
@@ -9153,6 +8529,11 @@ msgstr "Destination: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
 #, csharp-format
+msgid "Download failed: {0}"
+msgstr "Échec du téléchargement: {0}"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs
+#, csharp-format
 msgid "{0} downloaded (total size unknown)"
 msgstr "{0} téléchargés (taille totale inconnue)"
 
@@ -9264,6 +8645,10 @@ msgstr "Inclure cette section"
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
 msgid "Start on a new page"
 msgstr "Commencer sur une nouvelle page"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "Search"
+msgstr "Rechercher"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs
 msgid "Page 0 of 0"
@@ -9543,6 +8928,10 @@ msgstr "Événement:"
 msgid "Scripts"
 msgstr "Scripts"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
+msgid "Output"
+msgstr "Sortie"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs
 #, csharp-format
 msgid "Script{0}"
@@ -9810,6 +9199,14 @@ msgstr "Ajouté"
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs
 msgid "Tag"
 msgstr "Étiquette"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
+msgid "CAS Number"
+msgstr "Numéro CAS"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
+msgid "Formula"
+msgstr "Formule"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Database"
@@ -10683,24 +10080,16 @@ msgid "Create New Compound with Wizard"
 msgstr "Créer un nouveau constituant avec l'assistant"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Enter the structure and the data of a compound, and estimate the properties that are missing."
-msgstr "Saisissez la structure et les données d'un constituant, et estimez les propriétés manquantes."
+msgid "Make a compound from its structure, from the properties you know or from a source, or make a solid, a biomass or a black oil."
+msgstr "Créez un composé à partir de sa structure, des propriétés que vous connaissez ou d'une source, ou créez un solide, une biomasse ou une huile Black Oil."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Quick Create New Solid"
-msgstr "Création rapide d'un solide"
+msgid "Open a Compound Creator Study"
+msgstr "Ouvrir une étude du créateur de composés"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Create a solid or a biomass compound from its composition."
-msgstr "Créez un solide ou un constituant de biomasse à partir de sa composition."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Quick Create New Black Oil"
-msgstr "Création rapide d'un Black Oil"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Create a black oil fluid from the gas and oil properties of a well test."
-msgstr "Créez un fluide black oil à partir des propriétés du gaz et de l'huile d'un essai de puits."
+msgid "Continue a compound that you saved as a Compound Creator study."
+msgstr "Reprenez un composé que vous avez enregistré comme étude du créateur de composés."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Create New Data Regression Study"
@@ -10737,6 +10126,10 @@ msgstr "Suivant"
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "Finish"
 msgstr "Terminer"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+msgid "Browse..."
+msgstr "Parcourir..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs
 msgid "All Files"
@@ -15391,6 +14784,479 @@ msgstr "Copier en [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "Étape {0} sur {1} - {2}"
+
+#~ msgid "Per C-mol, referenced to CO2 / H2O / NH3 / SO4 (Roels-Heijnen): 4 + H/C - 2 O/C - 3 N/C + 6 S/C. Carbohydrate is about 4.00, yeast and bacteria about 4.2, lipid-rich biomass above 5."
+#~ msgstr "Par C-mol, rapporté à CO2 / H2O / NH3 / SO4 (Roels-Heijnen): 4 + H/C - 2 O/C - 3 N/C + 6 S/C. Les glucides sont à environ 4,00, les levures et les bactéries à environ 4,2, et la biomasse riche en lipides au-dessus de 5."
+
+#, csharp-format
+#~ msgid "Saved to {0}. Restart DWSIM to load the new compound."
+#~ msgstr "Enregistré dans {0}. Redémarrez DWSIM pour charger le nouveau composé."
+
+#, csharp-format
+#~ msgid "Biomass compound saved to {0}."
+#~ msgstr "Composé de biomasse enregistré dans {0}."
+
+#, csharp-format
+#~ msgid "Could not save: {0}"
+#~ msgstr "Impossible d'enregistrer: {0}"
+
+#~ msgid "Identification"
+#~ msgstr "Identification"
+
+#~ msgid "Derived Properties"
+#~ msgstr "Propriétés dérivées"
+
+#~ msgid "Kinetic Defaults"
+#~ msgstr "Paramètres cinétiques par défaut"
+
+#~ msgid "Unique name for the pseudo-compound, also the default JSON file name. Avoid spaces and characters that are invalid in a file name."
+#~ msgstr "Nom unique du pseudo-composé, qui est aussi le nom par défaut du fichier JSON. Évitez les espaces et les caractères non valides dans un nom de fichier."
+
+#~ msgid "Overall elemental composition of one mol of biomass. Subscripts may be integers or decimals (C1H1.8O0.5N0.2S0.01). Sulfur is optional."
+#~ msgstr "Composition élémentaire globale d'une mole de biomasse. Les indices peuvent être entiers ou décimaux (C1H1.8O0.5N0.2S0.01). Le soufre est facultatif."
+
+#~ msgid "Category tag stored in ExtraProperties. The Bioreactor editor uses it to pre-select sensible kinetic defaults."
+#~ msgstr "Étiquette de catégorie stockée dans ExtraProperties. L'éditeur du bioréacteur l'utilise pour présélectionner des paramètres cinétiques par défaut adaptés."
+
+#~ msgid "Scaling factor for the formula: 1 means it is already written per C-mol (CH1.8O0.5N0.2); 10 or 100 allow integer coefficients."
+#~ msgstr "Facteur d'échelle de la formule: 1 signifie qu'elle est déjà écrite par C-mol (CH1.8O0.5N0.2); 10 ou 100 permettent des coefficients entiers."
+
+#~ msgid "Maximum specific growth rate. E. coli about 0.6-1.0, S. cerevisiae 0.3-0.5, CHO 0.03-0.06."
+#~ msgstr "Taux de croissance spécifique maximal. E. coli environ 0,6-1,0, S. cerevisiae 0,3-0,5, CHO 0,03-0,06."
+
+#~ msgid "Half-saturation substrate concentration for the Monod / Contois / Moser / Haldane models."
+#~ msgstr "Concentration de substrat à demi-saturation pour les modèles de Monod / Contois / Moser / Haldane."
+
+#~ msgid "Biomass-on-substrate yield. Aerobic glucose fermentation is typically 0.40-0.55."
+#~ msgstr "Rendement en biomasse par rapport au substrat. La fermentation aérobie du glucose donne typiquement 0,40-0,55."
+
+#~ msgid "Product-on-substrate yield. Leave at zero when there isn't a primary extracellular product."
+#~ msgstr "Rendement en produit par rapport au substrat. Laissez zéro s'il n'y a pas de produit extracellulaire principal."
+
+#~ msgid "Substrate consumed for non-growth activities per g cell per hour."
+#~ msgstr "Substrat consommé pour les activités hors croissance, par g de cellules et par heure."
+
+#~ msgid "First-order endogenous decay. The net specific rate is mu minus this value."
+#~ msgstr "Décroissance endogène du premier ordre. Le taux spécifique net est mu moins cette valeur."
+
+#~ msgid "Full path of the compound JSON. It defaults to the application's addcomps folder; DWSIM has to be restarted to pick up a new compound."
+#~ msgstr "Chemin complet du fichier JSON du composé. Par défaut, il s'agit du dossier addcomps de l'application; DWSIM doit être redémarré pour prendre en compte un nouveau composé."
+
+#~ msgid "Elemental Formula (C,H,O,N,S)"
+#~ msgstr "Formule élémentaire (C,H,O,N,S)"
+
+#~ msgid "Biomass Type"
+#~ msgstr "Type de biomasse"
+
+#~ msgid "C-mols per mol"
+#~ msgstr "C-mol par mol"
+
+#~ msgid "Molar Weight (g/mol)"
+#~ msgstr "Masse molaire (g/mol)"
+
+#~ msgid "Degree of Reduction"
+#~ msgstr "Degré de réduction"
+
+#~ msgid "Per C-mol Formula"
+#~ msgstr "Formule par C-mol"
+
+#~ msgid "Enthalpy of Formation (kJ/kg)"
+#~ msgstr "Enthalpie de formation (kJ/kg)"
+
+#~ msgid "mu_max (1/h)"
+#~ msgstr "mu_max (1/h)"
+
+#~ msgid "Ks (g/L)"
+#~ msgstr "Ks (g/L)"
+
+#~ msgid "Y_XS (g/g)"
+#~ msgstr "Y_XS (g/g)"
+
+#~ msgid "Y_PS (g/g)"
+#~ msgstr "Y_PS (g/g)"
+
+#~ msgid "Maintenance (g/g/h)"
+#~ msgstr "Maintenance (g/g/h)"
+
+#~ msgid "Death Rate (1/h)"
+#~ msgstr "Taux de mortalité (1/h)"
+
+#~ msgid "Comments"
+#~ msgstr "Commentaires"
+
+#~ msgid "Biomass_Custom"
+#~ msgstr "Biomass_Custom"
+
+#~ msgid "C100H180O50N20S0.5"
+#~ msgstr "C100H180O50N20S0.5"
+
+#~ msgid "User-created biomass compound."
+#~ msgstr "Composé de biomasse créé par l'utilisateur."
+
+#~ msgid "Biomass Compound Creator"
+#~ msgstr "Créateur de composés de biomasse"
+
+#~ msgid "Save Biomass Compound JSON"
+#~ msgstr "Enregistrer le JSON du composé de biomasse"
+
+#~ msgid "Invalid formula: it doesn't contain carbon."
+#~ msgstr "Formule non valide: elle ne contient pas de carbone."
+
+#, csharp-format
+#~ msgid "Calibration error: {0}"
+#~ msgstr "Erreur d'étalonnage: {0}"
+
+#, csharp-format
+#~ msgid "Saved to {0}. Restart DWSIM and select the Black Oil property package to use it."
+#~ msgstr "Enregistré dans {0}. Redémarrez DWSIM et sélectionnez le paquet de propriétés Black Oil pour l'utiliser."
+
+#, csharp-format
+#~ msgid "Black-oil compound saved to {0}."
+#~ msgstr "Composé black-oil enregistré dans {0}."
+
+#~ msgid "Black Oil Properties"
+#~ msgstr "Propriétés Black Oil"
+
+#~ msgid "Oil Viscosity (optional)"
+#~ msgstr "Viscosité de l'huile (facultatif)"
+
+#~ msgid "Lab-PVT Calibration (optional)"
+#~ msgstr "Étalonnage sur PVT de laboratoire (facultatif)"
+
+#~ msgid "Stock-tank oil gravity in degrees API. Oil specific gravity = 141.5 / (API + 131.5). Light > 31.1, medium 22.3-31.1, heavy < 22.3."
+#~ msgstr "Densité de l'huile en conditions de stockage, en degrés API. Densité relative de l'huile = 141,5 / (API + 131,5). Légère > 31,1, moyenne 22,3-31,1, lourde < 22,3."
+
+#~ msgid "Produced-gas specific gravity relative to air. Typical associated gas 0.65-0.85."
+#~ msgstr "Densité relative du gaz produit par rapport à l'air. Gaz associé typique: 0,65-0,85."
+
+#~ msgid "Solution / producing gas-oil ratio at standard conditions, m3 gas per m3 stock-tank oil."
+#~ msgstr "Rapport gaz-huile de dissolution / de production aux conditions standard, en m3 de gaz par m3 d'huile de stockage."
+
+#~ msgid "Basic sediment & water: water volume fraction of the produced liquid, 0-100 %. Blended as IAPWS water by the PP."
+#~ msgstr "Eau et sédiments (BSW): fraction volumique d'eau dans le liquide produit, 0-100 %. Le paquet de propriétés la mélange comme eau IAPWS."
+
+#~ msgid "Optional measured oil kinematic viscosity (centistokes) at temperature 1. Leave 0 to use the Beggs-Robinson correlation."
+#~ msgstr "Viscosité cinématique mesurée de l'huile (centistokes) à la température 1, facultative. Laissez 0 pour utiliser la corrélation de Beggs-Robinson."
+
+#~ msgid "Optional second viscosity point for Twu interpolation. Requires both points non-zero at different temperatures."
+#~ msgstr "Second point de viscosité facultatif pour l'interpolation de Twu. Les deux points doivent être non nuls et à des températures différentes."
+
+#~ msgid "One measured PVT point per line, whitespace-separated: P[bar]  T[°C]  Rs[m³/m³]  Bo[m³/m³]  Visc[cP]. Use - for a value you did not measure."
+#~ msgstr "Un point PVT mesuré par ligne, valeurs séparées par des espaces: P[bar]  T[°C]  Rs[m³/m³]  Bo[m³/m³]  Visc[cP]. Utilisez - pour une valeur que vous n'avez pas mesurée."
+
+#~ msgid "The multipliers (1 = uncalibrated) correct the Standing / Beggs-Robinson correlations to match the lab data; Calibrate fits them from the points above, and they are editable and saved with the compound."
+#~ msgstr "Les multiplicateurs (1 = non étalonné) corrigent les corrélations de Standing / Beggs-Robinson pour reproduire les données de laboratoire; Étalonner les ajuste à partir des points ci-dessus, et ils sont modifiables et enregistrés avec le composé."
+
+#~ msgid "Full path of the compound JSON. Defaults to the application's addcomps folder; DWSIM has to be restarted to pick up a new compound."
+#~ msgstr "Chemin complet du fichier JSON du composé. Par défaut, il s'agit du dossier addcomps de l'application; DWSIM doit être redémarré pour prendre en compte un nouveau composé."
+
+#~ msgid "Oil Gravity (°API)"
+#~ msgstr "Densité de l'huile (°API)"
+
+#~ msgid "Gas Specific Gravity (air=1)"
+#~ msgstr "Densité relative du gaz (air=1)"
+
+#~ msgid "GOR (m³/m³ STD)"
+#~ msgstr "GOR (m³/m³ STD)"
+
+#~ msgid "BSW / Water Cut (%)"
+#~ msgstr "BSW / teneur en eau (%)"
+
+#~ msgid "Oil Specific Gravity"
+#~ msgstr "Densité relative de l'huile"
+
+#~ msgid "Normal Boiling Point (K)"
+#~ msgstr "Point d'ébullition normal (K)"
+
+#~ msgid "Viscosity 1 (cSt)"
+#~ msgstr "Viscosité 1 (cSt)"
+
+#~ msgid "Temperature 1 (°C)"
+#~ msgstr "Température 1 (°C)"
+
+#~ msgid "Viscosity 2 (cSt)"
+#~ msgstr "Viscosité 2 (cSt)"
+
+#~ msgid "Temperature 2 (°C)"
+#~ msgstr "Température 2 (°C)"
+
+#~ msgid "Lab points"
+#~ msgstr "Points de laboratoire"
+
+#~ msgid "Measured Bubble Point (bar)"
+#~ msgstr "Point de bulle mesuré (bar)"
+
+#~ msgid "Reservoir Temperature (°C)"
+#~ msgstr "Température du réservoir (°C)"
+
+#~ msgid "Rs multiplier"
+#~ msgstr "Multiplicateur Rs"
+
+#~ msgid "Bo multiplier"
+#~ msgstr "Multiplicateur Bo"
+
+#~ msgid "Pb multiplier"
+#~ msgstr "Multiplicateur Pb"
+
+#~ msgid "Oil viscosity multiplier"
+#~ msgstr "Multiplicateur de la viscosité de l'huile"
+
+#~ msgid "Calibration"
+#~ msgstr "Étalonnage"
+
+#~ msgid "BlackOil_Custom"
+#~ msgstr "BlackOil_Custom"
+
+#~ msgid "User-created black-oil compound."
+#~ msgstr "Composé black-oil créé par l'utilisateur."
+
+#~ msgid "not calibrated"
+#~ msgstr "non étalonné"
+
+#~ msgid "Black Oil Compound Creator"
+#~ msgstr "Créateur de composés Black Oil"
+
+#~ msgid "Calibrate from Lab PVT"
+#~ msgstr "Étalonner sur PVT de laboratoire"
+
+#~ msgid "Save Black Oil Compound JSON"
+#~ msgstr "Enregistrer le JSON du composé Black Oil"
+
+#~ msgid "Enter at least one lab point (P, T, Rs/Bo/Visc) or a measured bubble point."
+#~ msgstr "Saisissez au moins un point de laboratoire (P, T, Rs/Bo/Visc) ou un point de bulle mesuré."
+
+#~ msgid "Compound Creator"
+#~ msgstr "Créateur de composés"
+
+#~ msgid "Save to User Database..."
+#~ msgstr "Enregistrer dans la base de données utilisateur..."
+
+#~ msgid "Add to Flowsheet"
+#~ msgstr "Ajouter au schéma de procédé"
+
+#~ msgid "SMILES (optional)"
+#~ msgstr "SMILES (facultatif)"
+
+#~ msgid "Essential Thermodynamic Constants"
+#~ msgstr "Constantes thermodynamiques essentielles"
+
+#~ msgid "Molecular Weight (g/mol)"
+#~ msgstr "Masse molaire (g/mol)"
+
+#~ msgid "Critical Temperature (K)"
+#~ msgstr "Température critique (K)"
+
+#~ msgid "Critical Pressure (Pa)"
+#~ msgstr "Pression critique (Pa)"
+
+#~ msgid "Critical Volume (m³/kmol)"
+#~ msgstr "Volume critique (m³/kmol)"
+
+#~ msgid "Acentric Factor (ω)"
+#~ msgstr "Facteur acentrique (ω)"
+
+#~ msgid "Liquid Density at 15 °C (kg/m³)"
+#~ msgstr "Masse volumique du liquide à 15 °C (kg/m³)"
+
+#~ msgid "Standard Enthalpy of Formation (kJ/kg)"
+#~ msgstr "Enthalpie standard de formation (kJ/kg)"
+
+#~ msgid "Fill in at least Name, MW, Tc, Pc and Acentric Factor. With a SMILES, the ideal gas heat capacity, the formation properties left empty and the UNIFAC groups are estimated from the structure."
+#~ msgstr "Renseignez au moins le nom, MW, Tc, Pc et le facteur acentrique. Avec un SMILES, la capacité calorifique du gaz parfait, les propriétés de formation laissées vides et les groupes UNIFAC sont estimés à partir de la structure."
+
+#, csharp-format
+#~ msgid "A compound called '{0}' already exists. Choose another name."
+#~ msgstr "Un composé nommé « {0} » existe déjà. Choisissez un autre nom."
+
+#, csharp-format
+#~ msgid "'{0}' already holds a compound called '{1}'."
+#~ msgstr "« {0} » contient déjà un composé nommé « {1} »."
+
+#, csharp-format
+#~ msgid "Could not save the compound: {0}"
+#~ msgstr "Impossible d'enregistrer le composé: {0}"
+
+#, csharp-format
+#~ msgid "The critical volume gives a critical compressibility of {0:G3}, where 0.2 to 0.4 is expected. The field is in m³/kmol: 1 cm³/mol is 0.001 m³/kmol."
+#~ msgstr "Le volume critique donne un facteur de compressibilité critique de {0:G3}, alors que 0,2 à 0,4 est attendu. Le champ est en m³/kmol: 1 cm³/mol vaut 0,001 m³/kmol."
+
+#~ msgid "Save to User Database (new or existing file)"
+#~ msgstr "Enregistrer dans la base de données utilisateur (fichier nouveau ou existant)"
+
+#~ msgid "Name is required."
+#~ msgstr "Le nom est obligatoire."
+
+#~ msgid "Molecular Weight must be > 0."
+#~ msgstr "La masse molaire doit être > 0."
+
+#~ msgid "Critical Temperature must be > 0."
+#~ msgstr "La température critique doit être > 0."
+
+#~ msgid "Critical Pressure must be > 0."
+#~ msgstr "La pression critique doit être > 0."
+
+#~ msgid "Acentric Factor must be numeric."
+#~ msgstr "Le facteur acentrique doit être numérique."
+
+#~ msgid "The normal boiling point must be below the critical temperature."
+#~ msgstr "Le point d'ébullition normal doit être inférieur à la température critique."
+
+#~ msgid "The critical pressure is below 1 atm: enter the normal boiling point."
+#~ msgstr "La pression critique est inférieure à 1 atm: saisissez le point d'ébullition normal."
+
+#~ msgid "Data from the ChEDL Thermo Python library (https://github.com/CalebBell/thermo). The first search initializes the Python environment and may take a while."
+#~ msgstr "Données issues de la bibliothèque Python ChEDL Thermo (https://github.com/CalebBell/thermo). La première recherche initialise l'environnement Python et peut prendre un certain temps."
+
+#, csharp-format
+#~ msgid "'{0}' downloaded. Review the data and add it to the simulation."
+#~ msgstr "« {0} » téléchargé. Vérifiez les données et ajoutez-le à la simulation."
+
+#~ msgid "Compound name, formula or CAS number"
+#~ msgstr "Nom, formule ou numéro CAS du composé"
+
+#~ msgid "Import Compound from ChEDL Thermo/Chemicals"
+#~ msgstr "Importer un composé depuis ChEDL Thermo/Chemicals"
+
+#~ msgid "Get Compound Data"
+#~ msgstr "Obtenir les données du composé"
+
+#~ msgid "Query match"
+#~ msgstr "Correspondance de la requête"
+
+#~ msgid "Import as"
+#~ msgstr "Importer en tant que"
+
+#~ msgid "Add to Simulation"
+#~ msgstr "Ajouter à la simulation"
+
+#~ msgid "Export to JSON"
+#~ msgstr "Exporter en JSON"
+
+#~ msgid "Enter the name of the compound to look for."
+#~ msgstr "Saisissez le nom du composé à rechercher."
+
+#~ msgid "Looking the compound up, please wait..."
+#~ msgstr "Recherche du composé, veuillez patienter..."
+
+#~ msgid "The search text didn't match any compound."
+#~ msgstr "Le texte de recherche ne correspond à aucun composé."
+
+#~ msgid "Compound found. Get its data to review what the library holds for it."
+#~ msgstr "Composé trouvé. Obtenez ses données pour examiner ce que la bibliothèque contient à son sujet."
+
+#~ msgid "Downloading the compound data, please wait..."
+#~ msgstr "Téléchargement des données du composé, veuillez patienter..."
+
+#~ msgid "The library doesn't have data for this compound."
+#~ msgstr "La bibliothèque ne dispose pas de données pour ce composé."
+
+#, csharp-format
+#~ msgid "Error getting data from Cheméo: {0}"
+#~ msgstr "Erreur lors de l'obtention des données de Cheméo: {0}"
+
+#~ msgid "Could not find matching compounds for the given search text."
+#~ msgstr "Impossible de trouver des composés correspondant au texte de recherche indiqué."
+
+#, csharp-format
+#~ msgid "{0} compound(s) found. Select one and get its data."
+#~ msgstr "{0} composé(s) trouvé(s). Sélectionnez-en un et obtenez ses données."
+
+#~ msgid "Import Compound from Online Database"
+#~ msgstr "Importer un composé depuis une base de données en ligne"
+
+#~ msgid "Data provided by Cheméo (https://www.chemeo.com/)"
+#~ msgstr "Données fournies par Cheméo (https://www.chemeo.com/)"
+
+#~ msgid "Searching Cheméo, please wait..."
+#~ msgstr "Recherche dans Cheméo, veuillez patienter..."
+
+#~ msgid "Could not find data for this compound."
+#~ msgstr "Impossible de trouver des données pour ce composé."
+
+#~ msgid "Export Compound to JSON"
+#~ msgstr "Exporter le composé en JSON"
+
+#, csharp-format
+#~ msgid "Database: {0}"
+#~ msgstr "Base de données: {0}"
+
+#, csharp-format
+#~ msgid "The local pure-compound database is not installed.{0}{0}Download the pre-built database now?{0}{0}Destination: {1}"
+#~ msgstr "La base de données locale des composés purs n'est pas installée.{0}{0}Télécharger maintenant la base de données précompilée ?{0}{0}Destination: {1}"
+
+#, csharp-format
+#~ msgid "Downloading the database: {0:N1} of {1:N1} MB"
+#~ msgstr "Téléchargement de la base de données: {0:N1} sur {1:N1} MB"
+
+#, csharp-format
+#~ msgid "Downloading the database: {0:N1} MB"
+#~ msgstr "Téléchargement de la base de données: {0:N1} MB"
+
+#, csharp-format
+#~ msgid "Database installed at {0}"
+#~ msgstr "Base de données installée dans {0}"
+
+#, csharp-format
+#~ msgid "Error searching the local index: {0}"
+#~ msgstr "Erreur lors de la recherche dans l'index local: {0}"
+
+#, csharp-format
+#~ msgid "'{0}' didn't match any compounds."
+#~ msgstr "'{0}' ne correspond à aucun composé."
+
+#, csharp-format
+#~ msgid "{0} compound(s) found."
+#~ msgstr "{0} composé(s) trouvé(s)."
+
+#, csharp-format
+#~ msgid "Error loading properties: {0}"
+#~ msgstr "Erreur lors du chargement des propriétés: {0}"
+
+#, csharp-format
+#~ msgid "{0}: {1} record(s) in the index."
+#~ msgstr "{0}: {1} enregistrement(s) dans l'index."
+
+#~ msgid "Download pure-compound database"
+#~ msgstr "Télécharger la base de données des composés purs"
+
+#~ msgid "CAS number, compound name or InChIKey"
+#~ msgstr "Numéro CAS, nom du composé ou InChIKey"
+
+#~ msgid "Import Compound from ThermoData"
+#~ msgstr "Importer un composé depuis ThermoData"
+
+#~ msgid "The local database is not installed, so there isn't anything to search."
+#~ msgstr "La base de données locale n'est pas installée, il n'y a donc rien à rechercher."
+
+#~ msgid "Downloading the database, please wait..."
+#~ msgstr "Téléchargement de la base de données, veuillez patienter..."
+
+#~ msgid "Enter a CAS number, compound name or InChIKey."
+#~ msgstr "Saisissez un numéro CAS, un nom de composé ou un InChIKey."
+
+#~ msgid "Searching the local index..."
+#~ msgstr "Recherche dans l'index local..."
+
+#~ msgid "Collecting the records and estimating the missing properties..."
+#~ msgstr "Collecte des enregistrements et estimation des propriétés manquantes..."
+
+#~ msgid "The index doesn't have records for this compound."
+#~ msgstr "L'index ne contient pas d'enregistrements pour ce composé."
+
+#~ msgid "Enter the structure and the data of a compound, and estimate the properties that are missing."
+#~ msgstr "Saisissez la structure et les données d'un constituant, et estimez les propriétés manquantes."
+
+#~ msgid "Quick Create New Solid"
+#~ msgstr "Création rapide d'un solide"
+
+#~ msgid "Create a solid or a biomass compound from its composition."
+#~ msgstr "Créez un solide ou un constituant de biomasse à partir de sa composition."
+
+#~ msgid "Quick Create New Black Oil"
+#~ msgstr "Création rapide d'un Black Oil"
+
+#~ msgid "Create a black oil fluid from the gas and oil properties of a well test."
+#~ msgstr "Créez un fluide black oil à partir des propriétés du gaz et de l'huile d'un essai de puits."
 
 #, csharp-format
 #~ msgid "Iteration #{0}, Exception: {1}\n"

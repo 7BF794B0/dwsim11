@@ -96,6 +96,17 @@ public partial class FlowsheetView : UserControl
         }
     }
 
+    /// <summary>
+    /// Opens the Compound Creator over this simulation. <paramref name="studyPath"/> opens a study, and
+    /// <paramref name="start"/> picks a starting point.
+    /// </summary>
+    public void ShowCompoundCreator(string? studyPath = null, string? start = null)
+    {
+        if (_flowsheet == null) return;
+
+        _ = CompoundCreatorActions.ShowAsync(HostWindow, _flowsheet, studyPath, start);
+    }
+
     /// <summary>Opens the data regression tool over this simulation, for the welcome screen.</summary>
     public void ShowDataRegression(bool loadFromFile)
     {
@@ -2378,10 +2389,13 @@ public partial class FlowsheetView : UserControl
         MenuCreateCompound.Click += (_, _) =>
         {
             if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-            new CompoundCreatorWindow(_flowsheet).Show();
+            ShowCompoundCreator();
         };
         MenuBiomassCompound.Click += (_, _) =>
-            new BiomassCompoundCreatorWindow(_flowsheet).Show(HostWindow);
+        {
+            if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
+            ShowCompoundCreator(start: DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartBiomass);
+        };
         MenuDataRegression.Click += (_, _) =>
         {
             if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }

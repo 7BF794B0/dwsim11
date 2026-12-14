@@ -729,6 +729,10 @@ internal sealed class WelcomeWizardWindow : Window
         "home" => "M3,11 L12,3 L21,11 M5,9 L5,21 L19,21 L19,9",
         "recent" => "M12,3 A9,9 0 1 1 11.99,3 Z M12,7 L12,12 L15.5,14",
         "learn" => "M3,5 C6,4 9,4 12,6 C15,4 18,4 21,5 L21,19 C18,18 15,18 12,20 C9,18 6,18 3,19 Z M12,6 L12,20",
+        "molecule" => "M12,3 A3,3 0 1 1 11.99,3 Z M6,15 A3,3 0 1 1 5.99,15 Z M18,15 A3,3 0 1 1 17.99,15 Z M10.6,8.6 L7.4,15.4 M13.4,8.6 L16.6,15.4 M9,18 L15,18",
+        "import" => AvaloniaWelcomeHandlers.Glyph.Import,
+        "leaf" => "M5,19 C5,9 11,4 20,4 C20,13 15,19 5,19 Z M5,19 L13,11",
+        "drop" => AvaloniaWelcomeHandlers.Glyph.Drop,
         _ => "M15,2 L5,2 L5,22 L19,22 L19,6 Z M15,2 L15,6 L19,6"
     };
 
@@ -1643,7 +1647,8 @@ internal sealed class WelcomeWizardWindow : Window
             };
             box.TextChanged += (_, _) =>
             {
-                if (_refreshing) return;
+                // the box also raises the event when it gets its first text, which isn't an edit
+                if (_refreshing || (box.Text ?? "") == row.Cells[i]) return;
                 row.Cells[i] = box.Text ?? "";
                 Sync(row, i);
             };

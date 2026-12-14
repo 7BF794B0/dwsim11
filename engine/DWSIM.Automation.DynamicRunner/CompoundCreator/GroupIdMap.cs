@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace DWSIM.UI.Desktop.Editors
+namespace DWSIM.Automation.DynamicRunner.CompoundCreator
 {
 
     /// <summary>
@@ -26,6 +26,33 @@ namespace DWSIM.UI.Desktop.Editors
         public static Dictionary<string, string> Dortmund() { return _modfac.Value; }
 
         public static Dictionary<string, string> NistMfac() { return _nistmfac.Value; }
+
+        /// <summary>
+        /// Adds the names of the fragmenter that differ from DWSIM's ("OH (P)" for "OH", for example), by the number of the
+        /// subgroup in the fragmenter's table, when DWSIM has a subgroup with that number.
+        /// </summary>
+        private static void AddFragmenterNames(Dictionary<string, string> map, string infoResource)
+        {
+            var ids = new HashSet<string>(map.Values);
+            var assembly = typeof(DWSIM.PureCompoundData.Fragmentation.GroupDefinitions).Assembly;
+            using (var stream = assembly.GetManifestResourceStream(infoResource))
+            {
+                if (stream == null) return;
+                using (var reader = new StreamReader(stream))
+                {
+                    reader.ReadLine(); // header: group|subgroup_number|main_group|R|Q
+                    string line;
+                    while ((line = reader.ReadLine()) != null)
+                    {
+                        var parts = line.Split('|');
+                        if (parts.Length < 2) continue;
+                        var name = parts[0].Trim();
+                        var number = parts[1].Trim();
+                        if (name.Length > 0 && !map.ContainsKey(name) && ids.Contains(number)) map[name] = number;
+                    }
+                }
+            }
+        }
 
         private static Stream ThermoStream(string name)
         {
@@ -60,6 +87,7 @@ namespace DWSIM.UI.Desktop.Editors
                 }
             }
 
+            AddFragmenterNames(map, "DWSIM.PureCompoundData.Fragmentation.Assets.ugropy.unifac.unifac_info.csv");
             return map;
         }
 
@@ -90,6 +118,7 @@ namespace DWSIM.UI.Desktop.Editors
                 }
             }
 
+            AddFragmenterNames(map, "DWSIM.PureCompoundData.Fragmentation.Assets.ugropy.dortmund.dortmund_info.csv");
             return map;
         }
 
@@ -127,6 +156,7 @@ namespace DWSIM.UI.Desktop.Editors
                 }
             }
 
+            AddFragmenterNames(map, "DWSIM.PureCompoundData.Fragmentation.Assets.ugropy.dortmund.dortmund_info.csv");
             return map;
         }
 

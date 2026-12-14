@@ -303,9 +303,10 @@ public partial class SimulationSettingsWindow : Window
     }
 
     /// <summary>Runs one of the import windows and picks up whatever it added.</summary>
-    private async System.Threading.Tasks.Task ImportFromAsync(Window window)
+    /// <summary>Opens the Compound Creator on a starting point and a source, and shows the compound it added.</summary>
+    private async System.Threading.Tasks.Task CreateCompoundAsync(string? start, string? source)
     {
-        await window.ShowDialog(this);
+        await CompoundCreatorActions.RunAsync(this, _flowsheet, start, source);
         PopulateCompounds();
         BuildKeyCompoundList(PanelKeyFeeds, Options.Metadata.KeyCompounds);
         BuildKeyCompoundList(PanelKeyReactants, Options.Metadata.KeyReactants);
@@ -931,11 +932,11 @@ public partial class SimulationSettingsWindow : Window
         {
             if (GridCompounds.SelectedItem is CompoundRow row) row.Added = !row.Added;
         };
-        BtnCreateCompound.Click += async (_, _) => await ImportFromAsync(new CompoundCreatorWindow(_flowsheet));
+        BtnCreateCompound.Click += async (_, _) => await CreateCompoundAsync(null, null);
         BtnImportJson.Click += (_, _) => ImportCompoundFromJson();
-        BtnImportThermoData.Click += async (_, _) => await ImportFromAsync(new CompoundImportThermoDataWindow(_flowsheet));
-        BtnImportOnline.Click += async (_, _) => await ImportFromAsync(new CompoundImportOnlineWindow(_flowsheet));
-        BtnImportChEDL.Click += async (_, _) => await ImportFromAsync(new CompoundImportChEDLWindow(_flowsheet));
+        BtnImportThermoData.Click += async (_, _) => await CreateCompoundAsync(DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartSource, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.SourceThermoData);
+        BtnImportOnline.Click += async (_, _) => await CreateCompoundAsync(DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartSource, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.SourceChemeo);
+        BtnImportChEDL.Click += async (_, _) => await CreateCompoundAsync(DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartSource, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.SourceThermo);
 
         BtnBulkC7.Click += (_, _) => new BulkPseudocompoundsWindow(_flowsheet).Show(this);
         BtnAssayManager.Click += (_, _) => new AssayManagerWindow(_flowsheet).Show(this);

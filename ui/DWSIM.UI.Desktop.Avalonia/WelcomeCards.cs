@@ -191,11 +191,9 @@ internal static class AvaloniaWelcomeHandlers
             var choice = await WelcomeChooser.ShowAsync(w, L10n.T("Compounds and Data"),
                 L10n.T("What do you want to create or manage?"),
                 new WelcomeChooser.Option(Glyph.Flask, L10n.T("Create New Compound with Wizard"),
-                    L10n.T("Enter the structure and the data of a compound, and estimate the properties that are missing.")),
-                new WelcomeChooser.Option(Glyph.Solid, L10n.T("Quick Create New Solid"),
-                    L10n.T("Create a solid or a biomass compound from its composition.")),
-                new WelcomeChooser.Option(Glyph.Drop, L10n.T("Quick Create New Black Oil"),
-                    L10n.T("Create a black oil fluid from the gas and oil properties of a well test.")),
+                    L10n.T("Make a compound from its structure, from the properties you know or from a source, or make a solid, a biomass or a black oil.")),
+                new WelcomeChooser.Option(Glyph.Open, L10n.T("Open a Compound Creator Study"),
+                    L10n.T("Continue a compound that you saved as a Compound Creator study.")),
                 new WelcomeChooser.Option(Glyph.Chart, L10n.T("Create New Data Regression Study"),
                     L10n.T("Fit interaction parameters to experimental phase equilibrium data.")),
                 new WelcomeChooser.Option(Glyph.Open, L10n.T("Load Study from File"),
@@ -204,12 +202,11 @@ internal static class AvaloniaWelcomeHandlers
                     L10n.T("Add, edit or remove the compounds of your own databases.")));
             switch (choice)
             {
-                case 0: new CompoundCreatorWindow().Show(w); break;
-                case 1: new BiomassCompoundCreatorWindow().Show(w); break;
-                case 2: new BlackOilCompoundCreatorWindow().Show(w); break;
-                case 3: w.OpenRegression(loadFromFile: false); break;
-                case 4: w.OpenRegression(loadFromFile: true); break;
-                case 5: await new DatabaseManagerWindow().ShowDialog(w); break;
+                case 0: w.OpenCompoundCreator(); break;
+                case 1: w.OpenCompoundCreator(start: DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartOpen); break;
+                case 2: w.OpenRegression(loadFromFile: false); break;
+                case 3: w.OpenRegression(loadFromFile: true); break;
+                case 4: await new DatabaseManagerWindow().ShowDialog(w); break;
             }
         }));
     }
