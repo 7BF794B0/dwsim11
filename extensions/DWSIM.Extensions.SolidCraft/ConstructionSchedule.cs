@@ -163,8 +163,8 @@ namespace DWSIM.Extensions.SolidCraft
 
     /// <summary>
     /// The construction sequence (4D) of the 3D plant that DWSIM proposes: six stages over the construction period, with
-    /// the equipment set largest first and the lines piped after the equipment they join; the team changes the dates of any
-    /// item. When the flowsheet has a TEA analysis, the equipment prices and the rest of the capital give the cost by date.
+    /// the equipment set largest first, the lines piped after the equipment they join, and the valves and instruments
+    /// fitted in the second half of the piping; the team changes the dates of any item. When the flowsheet has a TEA analysis, the equipment prices and the rest of the capital give the cost by date.
     /// </summary>
     public static class ConstructionSchedule
     {
@@ -186,7 +186,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case "site": return L10n.T("Site preparation and foundations");
                 case "structures": return L10n.T("Steel structures and pipe racks");
                 case "equipment": return L10n.T("Equipment setting");
-                case "piping": return L10n.T("Piping");
+                case "piping": return L10n.T("Piping and instruments");
                 case "insulation": return L10n.T("Insulation and painting");
                 case "commissioning": return L10n.T("Commissioning");
                 default: return key;
@@ -258,8 +258,17 @@ namespace DWSIM.Extensions.SolidCraft
             }
             Func<string, ConstructionSpan> stage = k => plan.Stages.First(x => x.Key == k);
 
-            // the equipment, largest first, and the lines after the equipment they join
-            var equipment = (model?.Equipment ?? new List<EquipmentItem>()).Where(e => e.Visible && e.Name != null).OrderByDescending(Size).ThenBy(e => e.Tag, StringComparer.Ordinal).ToList();
+            // the equipment, largest first; the lines after the equipment they join, and the valves and instruments last
+            Func<EquipmentItem, bool> minor = e =>
+            {
+                if (e.IsInstrument) return true;
+                ISimulationObject so;
+                return fs != null && fs.SimulationObjects.TryGetValue(e.Name, out so) && so.GraphicObject != null
+                    && so.GraphicObject.ObjectType == DWSIM.Interfaces.Enums.GraphicObjects.ObjectType.Valve;
+            };
+            var all = (model?.Equipment ?? new List<EquipmentItem>()).Where(e => e.Visible && e.Name != null).ToList();
+            var equipment = all.Where(e => !minor(e)).OrderByDescending(Size).ThenBy(e => e.Tag, StringComparer.Ordinal).ToList();
+            var fittings = all.Where(minor).OrderBy(e => e.IsInstrument ? 1 : 0).ThenBy(e => e.Tag, StringComparer.Ordinal).ToList();
             var order = new Dictionary<string, int>();
             for (var i = 0; i < equipment.Count; i++)
             {
@@ -274,7 +283,10 @@ namespace DWSIM.Extensions.SolidCraft
                 .OrderBy(r => Math.Max(r.From != null && order.TryGetValue(r.From, out ix) ? ix : -1, r.To != null && order.TryGetValue(r.To, out ix) ? ix : -1))
                 .ThenBy(r => r.Tag ?? r.Name, StringComparer.Ordinal).ToList();
             var lineTasks = lines.Select(r => new ConstructionTask { Id = r.Name, Tag = r.Tag ?? r.Name, Kind = "line", Stage = "piping" }).ToList();
-            Spread(lineTasks, stage("piping").Start, stage("piping").End);
+            var pipe = stage("piping");
+            Spread(lineTasks, pipe.Start, pipe.Start + 0.75 * (pipe.End - pipe.Start));
+            var fitTasks = fittings.Select(e => new ConstructionTask { Id = e.Name, Tag = e.Tag ?? e.Name, Kind = "equipment", Stage = "piping" }).ToList();
+            Spread(fitTasks, pipe.Start + 0.5 * (pipe.End - pipe.Start), pipe.End);
             var groups = new[]
             {
                 new ConstructionTask { Id = "group:site", Tag = L10n.T("Site and buildings"), Kind = "group", Stage = "site" },
@@ -285,6 +297,7 @@ namespace DWSIM.Extensions.SolidCraft
             plan.Tasks.AddRange(groups);
             plan.Tasks.AddRange(eqTasks);
             plan.Tasks.AddRange(lineTasks);
+            plan.Tasks.AddRange(fitTasks);
 
             // what the team set
             foreach (var t in plan.Tasks)

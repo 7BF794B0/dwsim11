@@ -443,7 +443,7 @@ msgid "Equipment setting"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
-msgid "Piping"
+msgid "Piping and instruments"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs

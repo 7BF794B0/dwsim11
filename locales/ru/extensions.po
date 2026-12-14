@@ -446,8 +446,8 @@ msgid "Equipment setting"
 msgstr "Монтаж оборудования"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
-msgid "Piping"
-msgstr "Трубопроводы"
+msgid "Piping and instruments"
+msgstr "Трубопроводы и КИП"
 
 #: extensions/DWSIM.Extensions.SolidCraft/ConstructionSchedule.cs
 msgid "Insulation and painting"
@@ -4386,6 +4386,9 @@ msgstr "Экспортировать 3D-установку (GLB, IFC, веб-с�
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D неожиданно закрылся при работе с Vulkan или Direct3D, что случается с некоторыми графическими драйверами. Он снова открывается с OpenGL, и с этого момента DWSIM будет использовать OpenGL для DWSIM 3D. Это можно изменить в настройках."
+
+#~ msgid "Piping"
+#~ msgstr "Трубопроводы"
 
 #~ msgid "Effluent treatment"
 #~ msgstr "Очистные сооружения"

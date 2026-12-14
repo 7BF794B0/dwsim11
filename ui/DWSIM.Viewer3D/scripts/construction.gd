@@ -3,8 +3,8 @@ extends Node3D
 ## The construction sequence (4D) of the plant (Shift+C, or "Construction sequence" in the Layers menu). While it is on,
 ## the window asks DWSIM for the sequence ("construction.basis"; the answer is "construction.info": the start, the
 ## days, the stages and the days of each item) and shows the plant on the date of the slider: the items finished are
-## drawn as usual, the items under construction have a translucent orange box round them, and the items that haven't
-## started are hidden. The site, the racks and access structures and the insulation follow the days of their stage.
+## drawn as usual, the equipment under construction has a translucent orange box round it, a line under construction is
+## tinted orange, and the items that haven't started are hidden. The site, the racks and access structures and the insulation follow the days of their stage.
 ## Play runs the date forward. The panel shows the date, the stage, the share of the items finished and, when the
 ## flowsheet has a TEA analysis, the cost to date; its table changes the stage, the start and the length of an item
 ## ("construction.edit"), which is a step of the undo.
@@ -39,6 +39,9 @@ var _box_mat: StandardMaterial3D
 var _was := {}
 ## The boxes round the items under construction, by id.
 var _boxes := {}
+## The lines tinted as under construction: id -> true.
+var _tinted := {}
+var _line_mat: StandardMaterial3D
 
 
 func _init(owner_main: Node3D) -> void:
@@ -51,6 +54,10 @@ func _ready() -> void:
 	_box_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_box_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_box_mat.albedo_color = BUILDING
+	_line_mat = StandardMaterial3D.new()
+	_line_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_line_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_line_mat.albedo_color = Color(1.0, 0.55, 0.05, 0.75)
 	_build_panel()
 	set_process(false)
 
@@ -173,6 +180,7 @@ func _apply() -> void:
 	if not on:
 		return
 	var keep := {}
+	var tint := {}
 	for t in info.get("tasks", []):
 		var st := state_of(t, day)
 		var id := str(t.get("id", ""))
@@ -182,15 +190,34 @@ func _apply() -> void:
 			if not _was.has(n):
 				_was[n] = n.visible
 			n.visible = bool(_was[n]) and st > 0
-		if st == 1 and str(t.get("kind", "")) != "group":
+		if st == 1 and str(t.get("kind", "")) == "line":
+			tint[id] = true
+			_tint_line(id, true)
+		elif st == 1 and str(t.get("kind", "")) != "group":
 			keep[id] = true
 			_box(id, t)
+	for id in _tinted.keys():
+		if not tint.has(id):
+			_tint_line(id, false)
+	_tinted = tint
 	for id in _boxes.keys():
 		if not keep.has(id):
 			if is_instance_valid(_boxes[id]):
 				_boxes[id].queue_free()
 			_boxes.erase(id)
 	_fill_status()
+
+
+## Tints a line under construction orange, or gives it back the tint of the selection.
+func _tint_line(id: String, on_: bool) -> void:
+	var e = main.entries.get(id)
+	if not (e is Dictionary) or e.get("node") == null or not is_instance_valid(e["node"]):
+		return
+	if not on_:
+		main._tint(id, main.selected.has(id))
+		return
+	for mi in (e["node"] as Node).find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).material_overlay = _line_mat
 
 
 ## The translucent box round an item under construction.
@@ -225,6 +252,9 @@ func _restore() -> void:
 		if n != null and is_instance_valid(n):
 			n.visible = bool(_was[n])
 	_was.clear()
+	for id in _tinted.keys():
+		_tint_line(id, false)
+	_tinted.clear()
 	for id in _boxes.keys():
 		if is_instance_valid(_boxes[id]):
 			_boxes[id].queue_free()
