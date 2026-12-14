@@ -292,6 +292,35 @@ En un script, Plant3D.Of(fs).Export(path) escribe los mismos archivos sin abrir 
 
 Los árboles, los vehículos y las personas alrededor de la planta quedan fuera del GLB y de la página web, porque hacen los archivos varias veces más grandes. Si los quiere, marque **Incluir los árboles, los vehículos y las personas alrededor de la planta** en el cuadro de diálogo de guardar. El menú CAD del diagrama de flujo tiene la misma exportación en **Exportar planta 3D (GLB, IFC, página web)**, y su cuadro de diálogo de guardar ofrece cada formato con o sin los alrededores. DWSIM escribe el archivo en segundo plano y avisa en el registro cuando está listo.
 
+#### Secuencia de construcción (4D)
+
+Shift+C, o **Secuencia de construcción (4D)** en el menú Capas, muestra la planta en una fecha de su construcción. DWSIM propone la secuencia en seis etapas a lo largo del período de construcción, que es el período del análisis tecnoeconómico (TEA) cuando el diagrama de flujo tiene uno, y si no, 24 meses.
+
+- **Preparación del terreno y cimentaciones:** desde el inicio hasta el 20 % del período: el área de la planta, sus edificios y sus elementos decorativos.
+
+- **Estructuras metálicas y racks de tuberías:** del 12 % al 40 %: los racks de tuberías y las estructuras de acceso.
+
+- **Montaje de los equipos:** del 30 % al 62 %: los equipos uno tras otro, primero los más grandes.
+
+- **Tuberías e instrumentos:** del 45 % al 82 %: las líneas después de los equipos que unen, y luego las válvulas de control y los instrumentos.
+
+- **Aislamiento y pintura:** del 72 % al 92 %: el aislamiento.
+
+- **Puesta en marcha:** del 90 % hasta el final.
+
+El control deslizante del panel elige el día, y **Reproducir** lo hace avanzar a una semana, un mes o tres meses por segundo. Un elemento terminado se muestra como de costumbre, un equipo en construcción tiene una caja naranja translúcida a su alrededor, una línea en construcción es naranja, y un elemento que todavía no ha empezado está oculto. El panel muestra la fecha, la etapa, la fracción de los equipos y las líneas terminados y, cuando el diagrama de flujo tiene un análisis TEA, el costo a la fecha. El costo reparte el precio de compra de cada equipo entre sus días, y el resto del capital entre las demás etapas según su duración. La tabla del panel cambia la etapa, el inicio y la duración de un elemento, y **Volver a las fechas de DWSIM** y **Reiniciar la secuencia** devuelven a DWSIM un elemento o toda la secuencia; cada cambio es un paso de deshacer. El inicio y la duración de la construcción están en la parte superior del panel.
+
+
+
+
+![La planta de separación en dos etapas el primer día de su segundo año de construcción: V-200 se está montando y tres líneas se están tendiendo.](images/screens_3d/construction.jpg)
+
+*La planta de separación en dos etapas el primer día de su segundo año de construcción: V-200 se está montando y tres líneas se están tendiendo.*
+
+
+
+En un script, Plant3D.Of(fs).Construction da el plan con sus fechas y su costo, y cambia el inicio, la duración, una etapa o un elemento; el asistente de IA hace lo mismo con sus herramientas de construcción.
+
 #### Sala de control, rondas y mantenimiento
 
 Usted puede construir una sala de control a partir de la categoría Edificios (*Buildings*) del menú Área de la planta (*Site*) (consulte Construcción del área de la planta, más abajo). De vez en cuando, un operador o un ingeniero sale de ella, visita de dos a cuatro unidades (primero las que están en alarma), se detiene en cada una para escribir una nota sobre su alarma, su error o sus valores principales, y regresa. También salen cuadrillas de mantenimiento, ponen conos y cinta alrededor de una unidad, y sueldan, amolan, martillan o ajustan pernos allí durante un rato, con chispas y sonidos, y una segunda persona hace guardia de incendio mientras el soldador trabaja. K, o la última fila del menú Área de la planta, muestra el panel con las últimas notas y trabajos.

@@ -292,6 +292,35 @@ In einem Skript schreibt Plant3D.Of(fs).Export(path) dieselben Dateien, ohne das
 
 Die Bäume, Fahrzeuge und Personen rund um die Anlage bleiben aus dem GLB und der Webseite heraus, weil sie die Dateien um ein Vielfaches größer machen. Wenn Sie sie haben möchten, aktivieren Sie im Speicherdialog **Bäume, Fahrzeuge und Personen rund um die Anlage einschließen**. Das Menü CAD des Fließbilds hat denselben Export unter **3D-Anlage exportieren (GLB, IFC, Webseite)**, und sein Speicherdialog bietet jedes Format mit oder ohne die Umgebung an. DWSIM schreibt die Datei im Hintergrund und meldet im Protokoll, wenn sie fertig ist.
 
+#### Bauablauf (4D)
+
+Shift+C oder **Bauablauf (4D)** im Menü Ebenen (Layers) zeigt die Anlage an einem Datum ihres Baus. DWSIM schlägt den Ablauf in sechs Phasen über den Bauzeitraum vor. Der Bauzeitraum ist der Zeitraum der Techno-ökonomischen Analyse (TEA), wenn das Fließbild eine hat, und sonst 24 Monate.
+
+- **Baustellenvorbereitung und Fundamente:** Vom Beginn bis 20 % des Zeitraums entstehen das Gelände, seine Gebäude und seine Ausstattungsobjekte.
+
+- **Stahlbau und Rohrbrücken:** Von 12 % bis 40 % entstehen die Rohrbrücken und die Zugangskonstruktionen.
+
+- **Aufstellung der Apparate:** Von 30 % bis 62 % werden die Apparate nacheinander aufgestellt, die größten zuerst.
+
+- **Rohrleitungen und Instrumente:** Von 45 % bis 82 % entstehen die Leitungen, jeweils nach den Apparaten, die sie verbinden, und danach die Regelventile und die Instrumente.
+
+- **Isolierung und Anstrich:** Von 72 % bis 92 % wird die Isolierung angebracht.
+
+- **Inbetriebnahme:** Diese Phase reicht von 90 % bis zum Ende.
+
+Der Schieberegler des Felds wählt den Tag, und **Abspielen** lässt ihn mit einer Woche, einem Monat oder drei Monaten pro Sekunde vorwärtslaufen. Ein fertiges Element wird wie gewohnt angezeigt, ein Apparat im Bau hat eine durchscheinende orange Box um sich, eine Leitung im Bau ist orange, und ein Element, dessen Bau noch nicht begonnen hat, ist ausgeblendet. Das Feld zeigt das Datum, die Phase, den Anteil der fertigen Apparate und Leitungen und, wenn das Fließbild eine TEA hat, die bis zu diesem Datum angefallenen Kosten. Dabei verteilt DWSIM den Kaufpreis jedes Apparats auf seine Tage und das übrige Kapital nach ihrer Dauer auf die anderen Phasen. Die Tabelle des Felds ändert die Phase, den Beginn und die Dauer eines Elements, und **Zurück zu den Daten von DWSIM** und **Bauablauf zurücksetzen** geben ein Element oder den ganzen Ablauf an DWSIM zurück; jede Änderung ist ein Schritt, den Sie rückgängig machen können. Der Beginn und die Dauer des Baus stehen oben im Feld.
+
+
+
+
+![Die zweistufige Trennanlage am ersten Tag ihres zweiten Baujahrs: V-200 wird gerade aufgestellt, und drei Leitungen werden gerade verlegt.](images/screens_3d/construction.jpg)
+
+*Die zweistufige Trennanlage am ersten Tag ihres zweiten Baujahrs: V-200 wird gerade aufgestellt, und drei Leitungen werden gerade verlegt.*
+
+
+
+In einem Skript liefert Plant3D.Of(fs).Construction den Plan mit seinen Daten und Kosten und ändert den Beginn, die Dauer, eine Phase oder ein Element; der KI-Assistent erledigt dasselbe mit seinen Werkzeugen für den Bauablauf.
+
 #### Leitstand, Rundgänge und Instandhaltung
 
 Sie können einen Leitstand aus der Kategorie Gebäude (*Buildings*) des Menüs Gelände (*Site*) bauen (siehe Aufbau des Geländes, weiter unten). Von Zeit zu Zeit geht ein Bediener oder ein Ingenieur hinaus, besucht zwei bis vier Einheiten (zuerst die, die im Alarm sind), bleibt bei jeder stehen, um eine Notiz über ihren Alarm, ihren Fehler oder ihre wichtigsten Werte zu schreiben, und geht zurück. Auch Instandhaltungsmannschaften kommen heraus, stellen Leitkegel auf und spannen Absperrband um eine Einheit und schweißen, schleifen, hämmern oder ziehen dort eine Weile Schrauben an, mit Funken und Geräuschen, und eine zweite Person hält Brandwache, während der Schweißer arbeitet. K oder die letzte Zeile des Menüs Gelände zeigt das Feld mit den letzten Notizen und Aufträgen.

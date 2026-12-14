@@ -292,6 +292,35 @@ Dans un script, Plant3D.Of(fs).Export(path) écrit les mêmes fichiers sans ouvr
 
 Les arbres, les véhicules et les personnes autour de l’installation restent hors du GLB et de la page web, car ils rendent les fichiers plusieurs fois plus gros. Si vous les voulez, cochez **Inclure les arbres, les véhicules et les personnes autour de l’installation** dans la boîte de dialogue d’enregistrement. Le menu CAO du schéma de procédé propose le même export sous **Exporter l’installation 3D (GLB, IFC, page web)**, et sa boîte de dialogue d’enregistrement offre chaque format avec ou sans les environs. DWSIM écrit le fichier en arrière-plan et indique dans le journal quand il est prêt.
 
+#### Séquence de construction (4D)
+
+Shift+C, ou **Séquence de construction (4D)** dans le menu Calques, montre l’installation à une date de sa construction. DWSIM propose la séquence en six étapes sur la durée de la construction : la durée de l’analyse technico-économique (TEA) lorsque le schéma de procédé en a une, sinon 24 mois.
+
+- **Préparation du site et fondations :** du début jusqu’à 20 % de la durée, pour le site, ses bâtiments et ses éléments de décor.
+
+- **Charpente métallique et racks de tuyauterie :** de 12 % à 40 %, pour les racks de tuyauterie et les structures d’accès.
+
+- **Pose des équipements :** de 30 % à 62 %, pour les équipements, l’un après l’autre, en commençant par les plus grands.
+
+- **Tuyauterie et instruments :** de 45 % à 82 %, pour les lignes, après les équipements qu’elles relient, puis les vannes de régulation et les instruments.
+
+- **Calorifugeage et peinture :** de 72 % à 92 %, pour le calorifuge.
+
+- **Mise en service :** de 90 % jusqu’à la fin.
+
+Le curseur du panneau choisit le jour, et **Lecture** le fait avancer à une semaine, un mois ou trois mois par seconde. Un équipement ou une ligne terminé s’affiche normalement, un équipement en construction est entouré d’une boîte orange translucide, une ligne en construction est orange, et un élément qui n’a pas commencé est masqué. Le panneau affiche la date, l’étape, la part des équipements et des lignes terminés et, lorsque le schéma de procédé a une analyse TEA, le coût à date. Le coût répartit le prix d’achat de chaque équipement sur ses jours, et le reste de l’investissement sur les autres étapes selon leur durée. La table du panneau modifie l’étape, le début et la durée d’un élément, et **Revenir aux dates de DWSIM** et **Réinitialiser la séquence** rendent un élément ou toute la séquence à DWSIM ; chaque modification peut être annulée séparément. Le début et la durée de la construction se trouvent en haut du panneau.
+
+
+
+
+![L’installation de séparation à deux étages le premier jour de sa deuxième année de construction : V-200 est en cours de pose et trois lignes sont en cours de montage.](images/screens_3d/construction.jpg)
+
+*L’installation de séparation à deux étages le premier jour de sa deuxième année de construction : V-200 est en cours de pose et trois lignes sont en cours de montage.*
+
+
+
+Dans un script, Plant3D.Of(fs).Construction donne le planning avec ses dates et son coût, et modifie le début, la durée, une étape ou un élément ; l’assistant IA fait de même avec ses outils de construction.
+
 #### Salle de contrôle, tournées et maintenance
 
 Vous pouvez construire une salle de contrôle à partir de la catégorie Bâtiments du menu Site (voir Construire le site, plus loin). De temps en temps, un opérateur ou un ingénieur en sort, visite de deux à quatre unités (celles en alarme d’abord), s’arrête devant chacune pour écrire une note sur son alarme, son erreur ou ses principales valeurs, puis revient. Des équipes de maintenance sortent aussi, posent des cônes et des rubans autour d’une unité, et y soudent, meulent, martèlent ou serrent des boulons pendant un moment, avec des étincelles et des sons, et une seconde personne assure la surveillance incendie pendant que le soudeur travaille. K, ou la dernière ligne du menu Site, affiche le panneau avec les dernières notes et les derniers travaux.

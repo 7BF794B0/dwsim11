@@ -292,6 +292,35 @@ In a script, Plant3D.Of(fs).Export(path) writes the same files without opening t
 
 The trees, vehicles and people around the plant stay out of the GLB and the web page, because they make the files several times larger. If you want them, tick **Include the trees, vehicles and people around the plant** in the save dialog. The CAD Tools menu of the flowsheet has the same export as **Export 3D Plant (GLB, IFC, Web Page)**, and its save dialog offers each format with or without the surroundings. DWSIM writes the file in the background and tells you in the log when it is ready.
 
+#### Construction sequence (4D)
+
+Shift+C, or **Construction sequence (4D)** in the Layers menu, shows the plant on a date of its construction. DWSIM proposes the sequence in six stages over the construction period: the period of the techno-economic analysis (TEA) when the flowsheet has one, else 24 months.
+
+- **Site preparation and foundations:** from the start to 20 % of the period: the site, its buildings and its props.
+
+- **Steel structures and pipe racks:** from 12 % to 40 %: the pipe racks and the access structures.
+
+- **Equipment setting:** from 30 % to 62 %: the equipment one after another, largest first.
+
+- **Piping and instruments:** from 45 % to 82 %: the lines after the equipment they join, then the control valves and the instruments.
+
+- **Insulation and painting:** from 72 % to 92 %: the insulation.
+
+- **Commissioning:** from 90 % to the end.
+
+The slider of the panel picks the day, and **Play** runs it forward at a week, a month or three months a second. An item that is finished shows as usual, an equipment under construction has a translucent orange box round it, a line under construction is orange, and an item that hasn’t started is hidden. The panel shows the date, the stage, the share of the equipment and lines finished and, when the flowsheet has a TEA analysis, the cost to date. The cost spreads the purchased price of each equipment over its days and the rest of the capital over the other stages by their length. The table of the panel changes the stage, the start and the length of an item, and **Back to DWSIM’s dates** and **Reset the sequence** give an item or the whole sequence back to DWSIM; each change is a step of the undo. The start and the length of the construction are at the top of the panel.
+
+
+
+
+![The two-stage separation plant on the first day of its second year of construction: V-200 is being set and three lines are being piped.](images/screens_3d/construction.jpg)
+
+*The two-stage separation plant on the first day of its second year of construction: V-200 is being set and three lines are being piped.*
+
+
+
+In a script, Plant3D.Of(fs).Construction gives the plan with its dates and cost, and changes the start, the length, a stage or an item; the AI assistant does the same with its construction tools.
+
 #### Control room, rounds and maintenance
 
 You can build a control room from the Buildings category of the Site menu (see Building the site, below). From time to time an operator or an engineer walks out of it, visits two to four units (the ones in alarm first), stops by each one to write a note about its alarm, its error or its main values, and walks back. Maintenance crews also come out, set cones and tape around a unit, and weld, grind, hammer or tighten bolts there for a while, with sparks and sounds, and a second person keeps fire watch while the welder works. K, or the last row of the Site menu, shows the panel with the latest notes and jobs.

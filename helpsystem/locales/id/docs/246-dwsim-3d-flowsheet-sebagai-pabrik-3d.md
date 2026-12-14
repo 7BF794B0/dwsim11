@@ -292,6 +292,35 @@ Dalam skrip, Plant3D.Of(fs).Export(path) menulis file yang sama tanpa membuka je
 
 Pohon, kendaraan, dan orang di sekitar pabrik tidak dimasukkan ke dalam GLB dan halaman web, karena membuat berkas beberapa kali lebih besar. Jika Anda menginginkannya, centang **Sertakan pohon, kendaraan, dan orang di sekitar pabrik** di dialog simpan. Menu CAD pada flowsheet memiliki ekspor yang sama sebagai **Ekspor Pabrik 3D (GLB, IFC, Halaman Web)**, dan dialog simpannya menawarkan setiap format dengan atau tanpa lingkungan sekitar. DWSIM menulis berkas di latar belakang dan memberi tahu di log saat berkas siap.
 
+#### Urutan konstruksi (4D)
+
+Tombol Shift+C, atau **Urutan konstruksi (4D)** di menu Lapisan, menampilkan pabrik pada suatu tanggal selama konstruksinya. DWSIM mengusulkan urutan dalam enam tahap selama periode konstruksi: periode dari analisis tekno-ekonomi (TEA) jika flowsheet memilikinya, atau 24 bulan jika tidak.
+
+- **Persiapan lahan dan fondasi:** dari awal sampai 20 % periode: lokasi, bangunannya, dan properti pelengkapnya.
+
+- **Struktur baja dan rak pipa:** dari 12 % sampai 40 %: rak pipa dan struktur akses.
+
+- **Pemasangan peralatan:** dari 30 % sampai 62 %: peralatan satu per satu, dimulai dari yang terbesar.
+
+- **Perpipaan dan instrumen:** dari 45 % sampai 82 %: jalur setelah peralatan yang dihubungkannya, lalu katup kendali dan instrumen.
+
+- **Insulasi dan pengecatan:** dari 72 % sampai 92 %: insulasi.
+
+- **Komisioning:** dari 90 % sampai akhir.
+
+Slider pada panel memilih hari, dan **Putar** menjalankannya maju dengan kecepatan satu minggu, satu bulan, atau tiga bulan per detik. Item yang sudah selesai tampil seperti biasa, peralatan yang sedang dibangun dikelilingi kotak oranye yang tembus pandang, jalur yang sedang dibangun berwarna oranye, dan item yang belum dimulai disembunyikan. Panel menampilkan tanggal, tahap, porsi peralatan dan jalur yang sudah selesai, dan jika flowsheet memiliki analisis TEA, panel juga menampilkan biaya sampai tanggal itu. Perhitungan biaya menyebarkan harga beli setiap peralatan ke hari-hari pembangunannya, dan sisa modal ke tahap-tahap lain menurut panjangnya. Tabel pada panel mengubah tahap, awal, dan durasi sebuah item, sedangkan **Kembali ke tanggal DWSIM** dan **Atur ulang urutan** mengembalikan sebuah item atau seluruh urutan ke nilai DWSIM; setiap perubahan menjadi satu langkah undo. Awal dan durasi konstruksi berada di bagian atas panel.
+
+
+
+
+![Pabrik pemisahan dua tahap pada hari pertama tahun kedua konstruksinya: V-200 sedang dipasang dan tiga jalur sedang dipasangi pipa.](images/screens_3d/construction.jpg)
+
+*Pabrik pemisahan dua tahap pada hari pertama tahun kedua konstruksinya: V-200 sedang dipasang dan tiga jalur sedang dipasangi pipa.*
+
+
+
+Dalam skrip, Plant3D.Of(fs).Construction memberikan rencana beserta tanggal dan biayanya, serta mengubah awal, durasi, sebuah tahap, atau sebuah item; asisten AI melakukan hal yang sama dengan alat konstruksinya.
+
 #### Ruang kendali, putaran, dan pemeliharaan
 
 Anda dapat membangun ruang kendali dari kategori Bangunan (*Buildings*) pada menu Lokasi (lihat Membangun lokasi, di bawah). Dari waktu ke waktu seorang operator atau insinyur keluar dari ruang itu, mengunjungi dua sampai empat unit (yang beralarm lebih dahulu), berhenti di setiap unit untuk menulis catatan tentang alarm, kesalahan, atau nilai utamanya, lalu berjalan kembali. Kru pemeliharaan juga keluar, memasang kerucut dan pita di sekitar sebuah unit, dan mengelas, menggerinda, memalu, atau mengencangkan baut di sana untuk beberapa waktu, dengan percikan api dan suara, sementara orang kedua berjaga api selama tukang las bekerja. K, atau baris terakhir menu Lokasi, menampilkan panel berisi catatan dan pekerjaan terbaru.
