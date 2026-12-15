@@ -1,4 +1,4 @@
-'    Petroleum Fractions Property Calculation Routines 
+﻿'    Petroleum Fractions Property Calculation Routines 
 '    Copyright 2009 Daniel Wagner O. de Medeiros
 '
 '    This file is part of DWSIM.
@@ -57,6 +57,14 @@ Namespace Utilities.PetroleumCharacterization.Methods
         ''' <param name="d15">Specific Gravity of the fraction at 15,6/15,6 �C.</param>
         ''' <returns>Critical Temperature of the fraction, K.</returns>
         ''' <remarks>Recommended for molecular weights higher than 300.</remarks>
+        ' Riazi (2005), Eq. 2.68: Pc in bar from Tb (K) and SG, times 1e5 for Pa.
+        Public Shared Function Pc_Riazi(ByVal PEMe As Double, ByVal d15 As Double) As Double
+            Dim t1, t2 As Double
+            t1 = -0.0135 * PEMe - 0.3129 * d15 + 0.009174 * PEMe * d15
+            t2 = 695750.0 * Exp(t1) * PEMe ^ 0.6791 * d15 ^ -0.6807
+            Return t2
+        End Function
+
         Public Shared Function Tc_Riazi(ByVal PEMe As Double, ByVal d15 As Double) As Double
             Dim t1, t2 As Double
             t1 = -0.00069 * PEMe - 1.4442 * d15 + 0.000491 * PEMe * d15
@@ -83,7 +91,7 @@ Namespace Utilities.PetroleumCharacterization.Methods
         ''' <returns>Critical Pressure of the fraction, Pa.</returns>
         ''' <remarks>Recommended for molecular weights between 70 and 300.</remarks>
         Public Shared Function Pc_LeeKesler(ByVal PEMe As Double, ByVal d15 As Double) As Double
-            Return 1000000.0 * 0.986923 * Exp(5.689 - 0.0566 / d15 - (0.43639 + 4.1216 / d15 + 0.21343 / d15 ^ 2) * 0.001 * PEMe + (0.47579 + 1.182 / d15 + 0.15302 / d15 ^ 2) * 0.000001 * PEMe ^ 2 - (2.4505 + 9.9099 / d15 ^ 2) * 0.0000000001 * PEMe ^ 3)
+            Return 100000.0 * Exp(5.689 - 0.0566 / d15 - (0.43639 + 4.1216 / d15 + 0.21343 / d15 ^ 2) * 0.001 * PEMe + (0.47579 + 1.182 / d15 + 0.15302 / d15 ^ 2) * 0.000001 * PEMe ^ 2 - (2.4505 + 9.9099 / d15 ^ 2) * 0.0000000001 * PEMe ^ 3)
         End Function
 
         ''' <summary>
@@ -202,7 +210,7 @@ Namespace Utilities.PetroleumCharacterization.Methods
         ''' <remarks>For light and medium fractions (PEMe 36~560 �C, d15 0.9688~0.63).</remarks>
         Public Shared Function MW_Riazi(ByVal PEMe As Double, ByVal d15 As Double) As Double
             Dim t1 As Double
-            t1 = 0.0002097 * PEMe - 7.78 * d15 + 0.00208476 * PEMe * d15
+            t1 = 0.0002097 * PEMe - 7.78712 * d15 + 0.00208476 * PEMe * d15
             Return 42.965 * Exp(t1) * PEMe ^ 1.26007 * d15 ^ 4.98308
         End Function
 
@@ -229,7 +237,7 @@ Namespace Utilities.PetroleumCharacterization.Methods
             Dim t1, t2, t3 As Double
             t1 = -12272.6 + 9486.4 * d15 + (8.3741 - 5.9917 * d15) * PEMe
             t2 = (1 - 0.77084 * d15 - 0.02058 * d15 ^ 2) * (0.7465 - 222.466 / PEMe) * 10000000.0 / PEMe
-            t3 = (1 - 0.80882 * d15 - 0.02226 * d15 ^ 2) * (0.3228 - 17.335 / PEMe) * 1000000000000.0 / PEMe ^ 3
+            t3 = (1 - 0.80882 * d15 + 0.02226 * d15 ^ 2) * (0.3228 - 17.335 / PEMe) * 1000000000000.0 / PEMe ^ 3
             Return t1 + t2 + t3
         End Function
 
@@ -269,7 +277,7 @@ Namespace Utilities.PetroleumCharacterization.Methods
             Dim Kw, API, v1 As Double
             Kw = (1.8 * PEMe) ^ (1 / 3) / d15
             API = 141.5 / d15 - 131.5
-            v1 = 10 ^ (4.39371 - 1.94733 * Kw + 0.12769 * Kw ^ 2 + 0.00032629 * API ^ 2 - 0.0118246 * Kw * API + (0.171617 * Kw ^ 2 + 10.9943 * API + 0.0950663 * API ^ 2 - 0.860218 * Kw * API) / (API + 50.3642 - 4.78231 * Kw))
+            v1 = 10 ^ (4.39371 - 1.94733 * Kw + 0.12769 * Kw ^ 2 + 0.00032629 * API ^ 2 - 0.0118246 * Kw * API + (0.171617 * Kw ^ 2 + 10.9943 * API + 0.0950663 * API ^ 2 - 0.869218 * Kw * API) / (API + 50.3642 - 4.78231 * Kw))
             'v1 = cSt
             Return v1 * 0.000001
 
@@ -555,7 +563,7 @@ Namespace Utilities.PetroleumCharacterization.Methods
 
             Dim TbR As Double = Tb * 1.8
             Dim TcR As Double = TbR / (0.533272 + 0.000191017 * TbR _
-                                       + 0.000000779681 * TbR ^ 2 _
+                                       + 0.0000000779681 * TbR ^ 2 _
                                        - 0.0000000000284376 * TbR ^ 3 _
                                        + 0.959468E+28 / TbR ^ 13)
 

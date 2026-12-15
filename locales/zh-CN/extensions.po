@@ -2271,10 +2271,6 @@ msgstr "将数据表放入"
 msgid "Operating case"
 msgstr "操作工况"
 
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs
-msgid "Make"
-msgstr "执行"
-
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.Designer.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.Designer.cs
 msgid "What"
 msgstr "内容"
@@ -2286,10 +2282,6 @@ msgstr "当前"
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs
 msgid "From the sheet"
 msgstr "来自数据表"
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DataSheetImportWizard.Designer.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/IsometricImportWizard.Designer.cs
-msgid "Where"
-msgstr "位置"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DocumentFormDialog.Designer.cs
 msgid "Form of the reports"
@@ -4338,6 +4330,12 @@ msgstr "导出 3D 装置（GLB、IFC、网页、OBJ）..."
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D 在使用 Vulkan 或 Direct3D 时意外关闭，某些显卡驱动程序会出现这种情况。它将使用 OpenGL 重新打开，从现在起 DWSIM 将为 DWSIM 3D 使用 OpenGL。您可以在设置中更改此项。"
+
+#~ msgid "Make"
+#~ msgstr "执行"
+
+#~ msgid "Where"
+#~ msgstr "位置"
 
 #~ msgid "T"
 #~ msgstr "T"

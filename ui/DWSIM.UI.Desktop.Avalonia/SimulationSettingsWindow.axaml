@@ -28,11 +28,11 @@
               <TextBlock Classes="groupHeader" Text="Petroleum Fractions" />
               <WrapPanel>
                 <Button Name="BtnBulkC7" Classes="panel" Margin="0,0,8,4"
-                        Content="Start Bulk C7+ Petroleum Characterization Utility" />
+                        Content="Characterize a Plus Fraction (C7+)" />
                 <Button Name="BtnAssayManager" Classes="panel" Margin="0,0,8,4"
-                        Content="Open Assay Manager" />
+                        Content="Start From a Saved Assay" />
                 <Button Name="BtnDistCurves" Classes="panel" Margin="0,0,8,4"
-                        Content="Start Distillation Curves Petroleum Characterization Utility" />
+                        Content="Characterize a Distillation Curve" />
               </WrapPanel>
             </StackPanel>
           </Border>

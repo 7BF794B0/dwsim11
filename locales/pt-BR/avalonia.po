@@ -411,7 +411,7 @@ msgstr "Corrente de Energia"
 msgid "Defined Curves"
 msgstr "Curvas Definidas"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ShortcutColumnEditor.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ShortcutColumnEditor.cs
 msgid "Total"
 msgstr "Total"
 
@@ -1187,158 +1187,9 @@ msgstr "As alterações aparecem no fluxograma à medida que você as faz. Se vo
 msgid "Reset to defaults"
 msgstr "Restaurar padrões"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AppearanceEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundDiffWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DatabaseManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LLEEnvelopeWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/NewSimulationActions.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/UnitSystemEditorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AppearanceEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundDiffWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DatabaseManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LLEEnvelopeWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/NewSimulationActions.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/UnitSystemEditorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Close"
 msgstr "Fechar"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay '{0}' selected."
-msgstr "Ensaio '{0}' selecionado."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Bulk properties"
-msgstr "Propriedades globais"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Distillation curves"
-msgstr "Curvas de destilação"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
-msgid "Yes"
-msgstr "Sim"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
-msgid "No"
-msgstr "Não"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "{0} % of the crude"
-msgstr "{0} % do petróleo"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Curve updated: {0} point(s)."
-msgstr "Curva atualizada: {0} ponto(s)."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay cloned as '{0}'."
-msgstr "Ensaio clonado como '{0}'."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay '{0}' removed."
-msgstr "Ensaio '{0}' removido."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay '{0}' imported."
-msgstr "Ensaio '{0}' importado."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Import failed: {0}"
-msgstr "Falha na importação: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay exported to {0}."
-msgstr "Ensaio exportado para {0}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
-#, csharp-format
-msgid "Export failed: {0}"
-msgstr "Falha na exportação: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Assay Information"
-msgstr "Informações do Ensaio"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Bulk Properties"
-msgstr "Propriedades Globais"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Curve Setup"
-msgstr "Configuração da Curva"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Light Ends"
-msgstr "Frações Leves"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Contaminants"
-msgstr "Contaminantes"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "The assay doesn't declare any. An assay reports its light ends apart from the curve, and they are added in the distillation curve characterization tool."
-msgstr "O ensaio não declara nenhuma. Um ensaio informa as suas frações leves separadamente da curva, e elas são adicionadas na ferramenta de caracterização por curva de destilação."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "Name"
-msgstr "Nome"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Distillation Method"
-msgstr "Método de Destilação"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Curve Basis"
-msgstr "Base da Curva"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Has Molar Weight Curve"
-msgstr "Possui Curva de Massa Molar"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Has Specific Gravity Curve"
-msgstr "Possui Curva de Densidade Relativa"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Has Viscosity Curves"
-msgstr "Possui Curvas de Viscosidade"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "Type"
-msgstr "Tipo"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
-msgid "Basis"
-msgstr "Base"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Included in the curve"
-msgstr "Incluído na curva"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Petroleum Assay Manager"
-msgstr "Gerenciador de Ensaios de Petróleo"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Distillation Curve"
-msgstr "Curva de Destilação"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "This simulation doesn't have petroleum assays yet."
-msgstr "Esta simulação ainda não tem ensaios de petróleo."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Import Assay"
-msgstr "Importar Ensaio"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "This is a legacy binary assay file. Open it in the Windows interface and export it again from this manager to get a portable file."
-msgstr "Este é um arquivo de ensaio binário legado. Abra-o na interface do Windows e exporte-o novamente a partir deste gerenciador para obter um arquivo portável."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Select an assay first."
-msgstr "Selecione um ensaio primeiro."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Export Assay"
-msgstr "Exportar Ensaio"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/AvaloniaFlowsheet.cs
 #, csharp-format
@@ -1586,176 +1437,6 @@ msgstr "Falha no cálculo."
 msgid "Copied to the clipboard."
 msgstr "Copiado para a área de transferência."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} pseudocompound(s) estimated."
-msgstr "{0} pseudocomponente(s) estimado(s)."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Enter a name on at least one row."
-msgstr "Informe um nome em pelo menos uma linha."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} row(s) pasted."
-msgstr "{0} linha(s) colada(s)."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} compound(s) added to the simulation."
-msgstr "{0} componente(s) adicionado(s) à simulação."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "Failed to add the compounds: {0}"
-msgstr "Falha ao adicionar os componentes: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "Compounds exported to {0}."
-msgstr "Componentes exportados para {0}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} JSON file(s) written to {1}."
-msgstr "{0} arquivo(s) JSON gravado(s) em {1}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Estimation Methods"
-msgstr "Métodos de Estimativa"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Actions"
-msgstr "Ações"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Used for the columns left blank in the table. Enter at least one of MW, NBP or SG on each row."
-msgstr "Usados para as colunas deixadas em branco na tabela. Informe pelo menos um entre MW, NBP ou SG em cada linha."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Blank cells are filled by the correlations above and written back to the table. Contaminant columns are optional and stored as compound extra properties."
-msgstr "As células em branco são preenchidas pelas correlações acima e gravadas de volta na tabela. As colunas de contaminantes são opcionais e são armazenadas como propriedades extras do componente."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Molecular Weight"
-msgstr "Massa Molar"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Critical Temperature"
-msgstr "Temperatura Crítica"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Critical Pressure"
-msgstr "Pressão Crítica"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Acentric Factor"
-msgstr "Fator Acêntrico"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Add 10 Empty Rows"
-msgstr "Adicionar 10 Linhas Vazias"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Paste Table from Clipboard"
-msgstr "Colar Tabela da Área de Transferência"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Estimate Properties"
-msgstr "Estimar Propriedades"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Add Compounds to Simulation"
-msgstr "Adicionar Componentes à Simulação"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Export to XML Database..."
-msgstr "Exportar para Banco de Dados XML..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Export to JSON Files..."
-msgstr "Exportar para Arquivos JSON..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "MW"
-msgstr "MW"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "SG"
-msgstr "SG"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "AF"
-msgstr "AF"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "xP"
-msgstr "xP"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "xN"
-msgstr "xN"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "xA"
-msgstr "xA"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "S wt%"
-msgstr "S wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "N wt%"
-msgstr "N wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "MercS wt%"
-msgstr "MercS wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Ni ppm"
-msgstr "Ni ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "V ppm"
-msgstr "V ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Fe ppm"
-msgstr "Fe ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Na ppm"
-msgstr "Na ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "CCR wt%"
-msgstr "CCR wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Asph wt%"
-msgstr "Asph wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "TAN"
-msgstr "TAN"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Bulk Add Pseudocompounds"
-msgstr "Adicionar Pseudocomponentes em Lote"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
-msgid "The clipboard doesn't have any text."
-msgstr "A área de transferência não contém texto."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Export Pseudocompounds to XML Database"
-msgstr "Exportar Pseudocomponentes para Banco de Dados XML"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Select the folder for the JSON compound files"
-msgstr "Selecione a pasta dos arquivos JSON de componentes"
-
 #: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenPropertyPackagePanel.cs
 msgid "Select the CAPE-OPEN Property Package Manager (CAPE-OPEN 1.1) or Thermo System (CAPE-OPEN 1.0), then the property package it should deliver. The flowsheet compounds and phases are matched to the package's below."
 msgstr "Selecione o Property Package Manager (CAPE-OPEN 1.1) ou o Thermo System (CAPE-OPEN 1.0) CAPE-OPEN e, em seguida, o pacote de propriedades que ele deve fornecer. Os componentes e as fases do fluxograma são associados aos do pacote abaixo."
@@ -1924,7 +1605,7 @@ msgstr "Índice de Refração"
 msgid "Cetane Index"
 msgstr "Índice de Cetano"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs
 msgid "Specific Gravity"
 msgstr "Densidade Relativa"
 
@@ -2414,6 +2095,10 @@ msgstr "Difusividade no líquido (m2/s, 0 = estimar)"
 msgid "Vapour diffusivity (m2/s, 0 = estimate)"
 msgstr "Difusividade no vapor (m2/s, 0 = estimar)"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "Name"
+msgstr "Nome"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
 msgid "First stage"
 msgstr "Primeiro estágio"
@@ -2897,6 +2582,14 @@ msgstr "Vincular a um arquivo JSON de componente"
 msgid "Save compound to JSON"
 msgstr "Salvar componente em JSON"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+msgid "Yes"
+msgstr "Sim"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+msgid "No"
+msgstr "Não"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/Controls/ObjectEditorContainer.cs
 msgid "Full editor will be available in Phase 3. Implement PopulateEditorPanel with AvaloniaEditorPanel as the container."
 msgstr "O editor completo estará disponível na Fase 3. Implemente PopulateEditorPanel com AvaloniaEditorPanel como contêiner."
@@ -2973,6 +2666,10 @@ msgstr "Banco de dados removido da lista. O arquivo no disco foi mantido."
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 msgid "Pick the two compounds first."
 msgstr "Escolha os dois componentes primeiro."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FluidCharacterizationActions.cs
+msgid "The clipboard doesn't have any text."
+msgstr "A área de transferência não contém texto."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 #, csharp-format
@@ -3331,275 +3028,6 @@ msgstr "Salvar o caso de despressurização"
 msgid "Export the depressurization results"
 msgstr "Exportar os resultados da despressurização"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Current Temperature units: {0}"
-msgstr "Unidades de Temperatura atuais: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Current Kinematic Viscosity units: {0}"
-msgstr "Unidades de Viscosidade Cinemática atuais: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Error reading the light ends: {0}"
-msgstr "Erro ao ler as frações leves: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Error parsing curve data: {0}"
-msgstr "Erro ao interpretar os dados da curva: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Error parsing pseudo compound cuts: {0}"
-msgstr "Erro ao interpretar os cortes de pseudocomponentes: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Characterization failed: {0}"
-msgstr "A caracterização falhou: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Material stream '{0}' added with {1} generated compound(s)."
-msgstr "Corrente de matéria '{0}' adicionada com {1} componente(s) gerado(s)."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Failed to add the generated compounds: {0}"
-msgstr "Falha ao adicionar os componentes gerados: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "The assay could not be stored with the simulation: {0}"
-msgstr "Não foi possível armazenar o ensaio com a simulação: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Property Methods"
-msgstr "Métodos de Propriedades"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Setup Curves"
-msgstr "Configurar Curvas"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Bulk Sample Data"
-msgstr "Dados Globais da Amostra"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Contaminants & PNA Analysis"
-msgstr "Contaminantes e Análise PNA"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Curve Data"
-msgstr "Dados da Curva"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Pseudo Compounds"
-msgstr "Pseudocomponentes"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter the name of the assay. It will be used to identify the Material Stream on the flowsheet and the associated compounds as well."
-msgstr "Informe o nome do ensaio. Ele será usado para identificar a Corrente de Matéria no fluxograma e também os componentes associados."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Select the methods to calculate compound properties."
-msgstr "Selecione os métodos para calcular as propriedades dos componentes."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Leave it unchanged if not available."
-msgstr "Deixe inalterado se não estiver disponível."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Optional bulk contaminant and PNA composition data attached to the generated assay."
-msgstr "Dados opcionais de contaminantes globais e de composição PNA anexados ao ensaio gerado."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "The compounds an assay reports apart from the curve: methane through the pentanes, each with its fraction of the whole crude. They are a few per cent and they set the front end of the flash. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty if the assay doesn't report any."
-msgstr "Os componentes que um ensaio informa separadamente da curva: do metano aos pentanos, cada um com a sua fração no petróleo bruto total. Eles somam poucos por cento e definem a parte inicial do flash. Adicione uma linha por componente, com a sua porcentagem ao lado; um componente que ainda não está na simulação é adicionado quando a caracterização é executada. Deixe a lista vazia se o ensaio não informar nenhum."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "The volume basis counts each light end with its liquid density at 15.6 C, which for the lightest of them is the pseudo-liquid density the assay itself is written with."
-msgstr "A base volumétrica considera cada fração leve com a sua densidade do líquido a 15,6 C, que, para as mais leves delas, é a densidade de pseudolíquido com que o próprio ensaio é escrito."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Leave this off for an ordinary assay, where the curve is run on what is left after the light ends are stripped off. Turning it on cuts the pseudocomponents above the light ends instead of over the whole curve, and then both have to be given on the same basis."
-msgstr "Deixe esta opção desativada para um ensaio comum, em que a curva é levantada com o que resta depois que as frações leves são removidas. Ao ativá-la, os pseudocomponentes são cortados acima das frações leves em vez de ao longo da curva inteira, e então ambas devem ser informadas na mesma base."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter curve data in the field below, separating the column values with spaces. Values should be input without thousands separator. First column is the curve basis data, following columns should contain the data according to the curve selection above."
-msgstr "Informe os dados da curva no campo abaixo, separando os valores das colunas com espaços. Os valores devem ser digitados sem separador de milhares. A primeira coluna contém os dados da base da curva, e as colunas seguintes devem conter os dados de acordo com a seleção de curva acima."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Select the method to be used for generation of pseudo compounds (petroleum fractions)."
-msgstr "Selecione o método a ser usado para a geração de pseudocomponentes (frações de petróleo)."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter the number of pseudo compounds in the field below if you selected the first option in the selector above, or the cut temperatures in the current temperature units, separated by spaces and without thousands separator. Do not include the maximum and minimum temperatures on the list."
-msgstr "Informe o número de pseudocomponentes no campo abaixo se você selecionou a primeira opção no seletor acima, ou as temperaturas de corte nas unidades de temperatura atuais, separadas por espaços e sem separador de milhares. Não inclua as temperaturas máxima e mínima na lista."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs
-msgid "Molar Weight"
-msgstr "Massa Molar"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Total Sulfur (wt %)"
-msgstr "Enxofre Total (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Total Nitrogen (wt %)"
-msgstr "Nitrogênio Total (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Nickel (wppm)"
-msgstr "Níquel (wppm)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Vanadium (wppm)"
-msgstr "Vanádio (wppm)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Asphaltenes (wt %)"
-msgstr "Asfaltenos (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Water / BSW (vol %)"
-msgstr "Água / BSW (vol %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Paraffins (wt %)"
-msgstr "Parafinas (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Naphthenes (wt %)"
-msgstr "Naftenos (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Aromatics (wt %)"
-msgstr "Aromáticos (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Assay Name"
-msgstr "Nome do Ensaio"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Boiling Point Curve Type"
-msgstr "Tipo de Curva de Ponto de Ebulição"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "TBP, ASTM D2892"
-msgstr "PEV (TBP), ASTM D2892"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "ASTM D86"
-msgstr "ASTM D86"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "ASTM D1160"
-msgstr "ASTM D1160"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "ASTM D2887"
-msgstr "ASTM D2887"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Liquid Volume (%)"
-msgstr "Volume de Líquido (%)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Molar (%)"
-msgstr "Molar (%)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Mass (%)"
-msgstr "Mássica (%)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Light Ends Basis"
-msgstr "Base das Frações Leves"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Decimal Separator"
-msgstr "Separador Decimal"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Dot (.)"
-msgstr "Ponto (.)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Comma (,)"
-msgstr "Vírgula (,)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Pseudo Cut Type"
-msgstr "Tipo de Corte de Pseudocomponentes"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Defined Number"
-msgstr "Número Definido"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Defined Cut Temperatures"
-msgstr "Temperaturas de Corte Definidas"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Adjust Acentric Factors to match Normal Boiling Temperatures"
-msgstr "Ajustar Fatores Acêntricos para reproduzir as Temperaturas Normais de Ebulição"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Adjust Rackett Parameters to match Specific Gravities"
-msgstr "Ajustar Parâmetros de Rackett para reproduzir as Densidades Relativas"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Kinematic Viscosity @ 100 F"
-msgstr "Viscosidade Cinemática @ 100 F"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Kinematic Viscosity @ 210 F"
-msgstr "Viscosidade Cinemática @ 210 F"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "The distillation curve already includes the light ends"
-msgstr "A curva de destilação já inclui as frações leves"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Distillation Curve Characterization"
-msgstr "Caracterização por Curva de Destilação"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Characterize Assay and Create Compounds"
-msgstr "Caracterizar Ensaio e Criar Componentes"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter at least two curve points."
-msgstr "Informe pelo menos dois pontos da curva."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Generating compounds, please wait..."
-msgstr "Gerando componentes, aguarde..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Characterization discarded."
-msgstr "Caracterização descartada."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Assay Quality Check"
-msgstr "Verificação de Qualidade do Ensaio"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Add Compounds"
-msgstr "Adicionar Componentes"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Discard"
-msgstr "Descartar"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Export Generated Compounds to XML Database (Cancel to skip)"
-msgstr "Exportar Componentes Gerados para Banco de Dados XML (Cancelar para pular)"
-
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsIntegratorPanel.cs
 msgid "Dynamic Mode is inactive. Enable it from the Dynamics menu and try again."
 msgstr "O Modo Dinâmico está inativo. Ative-o no menu Dinâmica e tente novamente."
@@ -3636,6 +3064,10 @@ msgstr "Ver Resultados"
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsIntegratorPanel.cs
 msgid "Schedule:"
 msgstr "Cronograma:"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "Type"
+msgstr "Tipo"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/MarkdownReportWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/IndicatorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Object"
@@ -4293,24 +3725,8 @@ msgid "Create _Biomass Compound..."
 msgstr "Criar Composto de _Biomassa..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Petroleum C7+ C_haracterization..."
-msgstr "Caracteri_zação de Petróleo C7+..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "_Distillation Curve Characterization..."
-msgstr "Caracterização por Curva de _Destilação..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Bulk Add Pseudo_compounds..."
-msgstr "Adicionar Pseudo_componentes em Lote..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Petroleum _Assay Manager..."
-msgstr "Gerenciador de _Ensaios de Petróleo..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Pol_ymer Characterization..."
-msgstr "Caracterização de Pol_ímeros..."
+msgid "Fluid C_haracterization..."
+msgstr "Caracteri_zação de Fluidos..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "_Pure Compound Properties..."
@@ -5279,6 +4695,11 @@ msgstr "Não foi possível escrever os resultados do integrador: {0}"
 #, csharp-format
 msgid "Flowsheet exported to {0}."
 msgstr "Fluxograma exportado para {0}."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "Export failed: {0}"
+msgstr "Falha na exportação: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
@@ -6782,99 +6203,6 @@ msgstr "Selecione pelo menos um pacote de propriedades."
 msgid "Tracing the diagrams..."
 msgstr "Traçando os diagramas..."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Average NBP ({0})"
-msgstr "NBP Médio ({0})"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Normal Boiling Point ({0})"
-msgstr "Ponto de Ebulição Normal ({0})"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Error reading the defined composition: {0}"
-msgstr "Erro ao ler a composição definida: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "The defined composition could not be combined with the pseudocompounds: {0}"
-msgstr "Não foi possível combinar a composição definida com os pseudocomponentes: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Material stream '{0}' added with {1} generated compound(s) and {2} defined compound(s) taking {3:N2} mol % of the fluid."
-msgstr "Corrente de matéria '{0}' adicionada com {1} componente(s) gerado(s) e {2} componente(s) definido(s), que ocupam {3:N2} mol % do fluido."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Assay Identification"
-msgstr "Identificação do Ensaio"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Assay Properties"
-msgstr "Propriedades do Ensaio"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Initial Values for Property Distribution"
-msgstr "Valores Iniciais para a Distribuição de Propriedades"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Defined Composition"
-msgstr "Composição Definida"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Select the methods used to calculate the compound properties."
-msgstr "Selecione os métodos usados para calcular as propriedades dos componentes."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Define at least one of the three properties below so a property distribution can be calculated. Leave a value at zero if it is not available."
-msgstr "Defina pelo menos uma das três propriedades abaixo para que uma distribuição de propriedades possa ser calculada. Deixe um valor em zero se ele não estiver disponível."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Molar weight of the lightest compound in the assay."
-msgstr "Massa molar do componente mais leve do ensaio."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Specific gravity of the lightest compound in the assay."
-msgstr "Densidade relativa do componente mais leve do ensaio."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Normal boiling point of the lightest compound in the assay."
-msgstr "Ponto de ebulição normal do componente mais leve do ensaio."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Optional bulk contaminant and PNA composition data attached to the generated assay. Used by downstream refinery models; it does not affect C7+ pseudocompound generation."
-msgstr "Dados opcionais de contaminantes globais e de composição PNA anexados ao ensaio gerado. São usados pelos modelos de refino a jusante; não afetam a geração de pseudocomponentes C7+."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "What the analysis of the fluid reports compound by compound before the plus fraction takes over: the inerts and the light hydrocarbons, each with its fraction of the whole fluid. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty to characterize the plus fraction on its own, as before."
-msgstr "O que a análise do fluido informa componente a componente antes de a fração plus assumir: os inertes e os hidrocarbonetos leves, cada um com sua fração no fluido total. Adicione uma linha por componente, com sua porcentagem ao lado; um componente que ainda não está na simulação é adicionado quando a caracterização é executada. Deixe a lista vazia para caracterizar a fração plus sozinha, como antes."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Every compound here has to be lighter than the plus fraction: the molar weight above is where that fraction starts. The pseudocomponents then take what the defined composition leaves, in the proportions the distribution gave them."
-msgstr "Todo componente aqui precisa ser mais leve que a fração plus: a massa molar acima é onde essa fração começa. Os pseudocomponentes então ficam com o que a composição definida deixa, nas proporções que a distribuição lhes deu."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Number of pseudocompounds that together represent the assay. They are added to the simulation, and a material stream is created holding the distributed amounts."
-msgstr "Número de pseudocomponentes que, juntos, representam o ensaio. Eles são adicionados à simulação, e é criada uma corrente de matéria com as quantidades distribuídas."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Number of Compounds"
-msgstr "Número de Componentes"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Composition Basis"
-msgstr "Base da Composição"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Petroleum C7+ Characterization"
-msgstr "Caracterização de Petróleo C7+"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Define at least one assay property (molar weight, specific gravity or average NBP)."
-msgstr "Defina pelo menos uma propriedade do ensaio (massa molar, densidade relativa ou NBP médio)."
-
 #: ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml
 msgid "Phase Envelope"
 msgstr "Envelope de Fases"
@@ -7231,168 +6559,6 @@ msgstr "Aplicar as Propostas Marcadas"
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
 msgid "Default"
 msgstr "Padrão"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "{0} cuts  |  Mn = {1:N0}, Mw = {2:N0} g/mol (target Mw = {3:N0}){4}"
-msgstr "{0} cortes  |  Mn = {1:N0}, Mw = {2:N0} g/mol (Mw alvo = {3:N0}){4}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Could not characterize: {0}"
-msgstr "Não foi possível caracterizar: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Copolymer '{0}' added ({1:F0}% B, Mn={2:N0})."
-msgstr "Copolímero '{0}' adicionado ({1:F0}% B, Mn={2:N0})."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Could not add copolymer: {0}"
-msgstr "Não foi possível adicionar o copolímero: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "{0} cut(s) added to the simulation."
-msgstr "{0} corte(s) adicionado(s) à simulação."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Could not add cuts: {0}"
-msgstr "Não foi possível adicionar os cortes: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Polymer Characterization"
-msgstr "Caracterização de Polímeros"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Distribution"
-msgstr "Distribuição"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Copolymer (PC-SAFT)"
-msgstr "Copolímero (PC-SAFT)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Cuts a polymer into pseudo-components along a molar-mass distribution (Schulz-Zimm or log-normal) so a polydisperse polymer can be modelled as a mixture of cuts of the same chemistry. A log-normal target needs enough cuts to reach the polydispersity (two cuts reach at most Mw/Mn = 2)."
-msgstr "Divide um polímero em pseudocomponentes ao longo de uma distribuição de massa molar (Schulz-Zimm ou log-normal), para que um polímero polidisperso possa ser modelado como uma mistura de cortes da mesma química. Um alvo log-normal precisa de cortes suficientes para atingir a polidispersidade (dois cortes atingem no máximo Mw/Mn = 2)."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Each cut shares the base polymer CAS, so the equation of state reuses its parameters and only the molar mass (segment number) differs. The cut mole fractions are the polymer's relative distribution; set the feed with them once the cuts are added."
-msgstr "Cada corte compartilha o CAS do polímero base, de modo que a equação de estado reutiliza seus parâmetros e apenas a massa molar (número de segmentos) difere. As frações molares dos cortes são a distribuição relativa do polímero; defina a alimentação com elas depois que os cortes forem adicionados."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Define a random or alternating copolymer of two repeat units. PC-SAFT models it at the segment level, reusing the two homopolymers' parameters. Add a PC-SAFT property package to the flowsheet first."
-msgstr "Defina um copolímero aleatório ou alternado de duas unidades repetitivas. O PC-SAFT o modela no nível dos segmentos, reutilizando os parâmetros dos dois homopolímeros. Adicione primeiro um pacote de propriedades PC-SAFT ao fluxograma."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Number-average Mn (g/mol)"
-msgstr "Mn médio numérico (g/mol)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Polydispersity Mw / Mn"
-msgstr "Polidispersidade Mw / Mn"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mass % of B"
-msgstr "% mássica de B"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Copolymer Mn (g/mol)"
-msgstr "Mn do copolímero (g/mol)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Number of cuts"
-msgstr "Número de cortes"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Base polymer"
-msgstr "Polímero base"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Repeat unit A"
-msgstr "Unidade repetitiva A"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Repeat unit B"
-msgstr "Unidade repetitiva B"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Sequence"
-msgstr "Sequência"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Random"
-msgstr "Aleatório"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Alternating"
-msgstr "Alternado"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Preview Cuts"
-msgstr "Visualizar Cortes"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Add Cuts to Simulation"
-msgstr "Adicionar Cortes à Simulação"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Add Copolymer to Simulation"
-msgstr "Adicionar Copolímero à Simulação"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Pseudo-component"
-msgstr "Pseudocomponente"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Molar mass (g/mol)"
-msgstr "Massa molar (g/mol)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mole fraction"
-msgstr "Fração molar"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mass fraction"
-msgstr "Fração mássica"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Select a base polymer."
-msgstr "Selecione um polímero base."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mn must be positive and the polydispersity greater than one."
-msgstr "Mn deve ser positivo e a polidispersidade, maior que um."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "The base compound is not editable."
-msgstr "O componente base não é editável."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Select both repeat units."
-msgstr "Selecione as duas unidades repetitivas."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Choose two different repeat units."
-msgstr "Escolha duas unidades repetitivas diferentes."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mn must be positive."
-msgstr "Mn deve ser positivo."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mass % of B must be between 0 and 100."
-msgstr "A % mássica de B deve estar entre 0 e 100."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Repeat units not found."
-msgstr "Unidades repetitivas não encontradas."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Add a PC-SAFT property package to the flowsheet first, then build the copolymer."
-msgstr "Adicione primeiro um pacote de propriedades PC-SAFT ao fluxograma e então construa o copolímero."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml
 msgid "General Settings"
@@ -8295,6 +7461,10 @@ msgstr "Fase"
 msgid "Conversion [%, f(T)] = (T in K)"
 msgstr "Conversão [%, f(T)] = (T em K)"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Basis"
+msgstr "Base"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs
 msgid "Tmin (K)"
 msgstr "Tmin (K)"
@@ -8447,6 +7617,10 @@ msgstr "Ordem"
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs
 msgid "Add Reaction ▾"
 msgstr "Adicionar Reação ▾"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs
+msgid "Molar Weight"
+msgstr "Massa Molar"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs
 msgid "ΔHf (kJ/kg)"
@@ -9144,16 +8318,16 @@ msgid "Petroleum Fractions"
 msgstr "Frações de Petróleo"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Start Bulk C7+ Petroleum Characterization Utility"
-msgstr "Iniciar o Utilitário de Caracterização de Petróleo C7+ (Bulk)"
+msgid "Characterize a Plus Fraction (C7+)"
+msgstr "Caracterizar uma Fração Plus (C7+)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Open Assay Manager"
-msgstr "Abrir o Gerenciador de Ensaios"
+msgid "Start From a Saved Assay"
+msgstr "Começar por um Ensaio Salvo"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Start Distillation Curves Petroleum Characterization Utility"
-msgstr "Iniciar o Utilitário de Caracterização de Petróleo por Curvas de Destilação"
+msgid "Characterize a Distillation Curve"
+msgstr "Caracterizar uma Curva de Destilação"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Filter by name, CAS number, formula or database"
@@ -13941,6 +13115,10 @@ msgid "ODE Solver Volume Step (0.00 to 1.00)"
 msgstr "Passo de Volume do Solver de EDO (0.00 a 1.00)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Number of cuts"
+msgstr "Número de cortes"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Monomer"
 msgstr "Monômero"
 
@@ -14159,6 +13337,10 @@ msgstr "Copolímero"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Gel Effect"
 msgstr "Efeito Gel"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Distribution"
+msgstr "Distribuição"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Dimensions"
@@ -14783,6 +13965,640 @@ msgstr "Copiar como [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "Etapa {0} de {1} - {2}"
+
+#, csharp-format
+#~ msgid "Assay '{0}' selected."
+#~ msgstr "Ensaio '{0}' selecionado."
+
+#~ msgid "Bulk properties"
+#~ msgstr "Propriedades globais"
+
+#~ msgid "Distillation curves"
+#~ msgstr "Curvas de destilação"
+
+#, csharp-format
+#~ msgid "{0} % of the crude"
+#~ msgstr "{0} % do petróleo"
+
+#, csharp-format
+#~ msgid "Curve updated: {0} point(s)."
+#~ msgstr "Curva atualizada: {0} ponto(s)."
+
+#, csharp-format
+#~ msgid "Assay cloned as '{0}'."
+#~ msgstr "Ensaio clonado como '{0}'."
+
+#, csharp-format
+#~ msgid "Assay '{0}' removed."
+#~ msgstr "Ensaio '{0}' removido."
+
+#, csharp-format
+#~ msgid "Assay '{0}' imported."
+#~ msgstr "Ensaio '{0}' importado."
+
+#, csharp-format
+#~ msgid "Import failed: {0}"
+#~ msgstr "Falha na importação: {0}"
+
+#, csharp-format
+#~ msgid "Assay exported to {0}."
+#~ msgstr "Ensaio exportado para {0}."
+
+#~ msgid "Assay Information"
+#~ msgstr "Informações do Ensaio"
+
+#~ msgid "Bulk Properties"
+#~ msgstr "Propriedades Globais"
+
+#~ msgid "Curve Setup"
+#~ msgstr "Configuração da Curva"
+
+#~ msgid "Light Ends"
+#~ msgstr "Frações Leves"
+
+#~ msgid "Contaminants"
+#~ msgstr "Contaminantes"
+
+#~ msgid "The assay doesn't declare any. An assay reports its light ends apart from the curve, and they are added in the distillation curve characterization tool."
+#~ msgstr "O ensaio não declara nenhuma. Um ensaio informa as suas frações leves separadamente da curva, e elas são adicionadas na ferramenta de caracterização por curva de destilação."
+
+#~ msgid "Distillation Method"
+#~ msgstr "Método de Destilação"
+
+#~ msgid "Curve Basis"
+#~ msgstr "Base da Curva"
+
+#~ msgid "Has Molar Weight Curve"
+#~ msgstr "Possui Curva de Massa Molar"
+
+#~ msgid "Has Specific Gravity Curve"
+#~ msgstr "Possui Curva de Densidade Relativa"
+
+#~ msgid "Has Viscosity Curves"
+#~ msgstr "Possui Curvas de Viscosidade"
+
+#~ msgid "Included in the curve"
+#~ msgstr "Incluído na curva"
+
+#~ msgid "Petroleum Assay Manager"
+#~ msgstr "Gerenciador de Ensaios de Petróleo"
+
+#~ msgid "Distillation Curve"
+#~ msgstr "Curva de Destilação"
+
+#~ msgid "This simulation doesn't have petroleum assays yet."
+#~ msgstr "Esta simulação ainda não tem ensaios de petróleo."
+
+#~ msgid "Import Assay"
+#~ msgstr "Importar Ensaio"
+
+#~ msgid "This is a legacy binary assay file. Open it in the Windows interface and export it again from this manager to get a portable file."
+#~ msgstr "Este é um arquivo de ensaio binário legado. Abra-o na interface do Windows e exporte-o novamente a partir deste gerenciador para obter um arquivo portável."
+
+#~ msgid "Select an assay first."
+#~ msgstr "Selecione um ensaio primeiro."
+
+#~ msgid "Export Assay"
+#~ msgstr "Exportar Ensaio"
+
+#, csharp-format
+#~ msgid "{0} pseudocompound(s) estimated."
+#~ msgstr "{0} pseudocomponente(s) estimado(s)."
+
+#~ msgid "Enter a name on at least one row."
+#~ msgstr "Informe um nome em pelo menos uma linha."
+
+#, csharp-format
+#~ msgid "{0} row(s) pasted."
+#~ msgstr "{0} linha(s) colada(s)."
+
+#, csharp-format
+#~ msgid "{0} compound(s) added to the simulation."
+#~ msgstr "{0} componente(s) adicionado(s) à simulação."
+
+#, csharp-format
+#~ msgid "Failed to add the compounds: {0}"
+#~ msgstr "Falha ao adicionar os componentes: {0}"
+
+#, csharp-format
+#~ msgid "Compounds exported to {0}."
+#~ msgstr "Componentes exportados para {0}."
+
+#, csharp-format
+#~ msgid "{0} JSON file(s) written to {1}."
+#~ msgstr "{0} arquivo(s) JSON gravado(s) em {1}."
+
+#~ msgid "Estimation Methods"
+#~ msgstr "Métodos de Estimativa"
+
+#~ msgid "Actions"
+#~ msgstr "Ações"
+
+#~ msgid "Used for the columns left blank in the table. Enter at least one of MW, NBP or SG on each row."
+#~ msgstr "Usados para as colunas deixadas em branco na tabela. Informe pelo menos um entre MW, NBP ou SG em cada linha."
+
+#~ msgid "Blank cells are filled by the correlations above and written back to the table. Contaminant columns are optional and stored as compound extra properties."
+#~ msgstr "As células em branco são preenchidas pelas correlações acima e gravadas de volta na tabela. As colunas de contaminantes são opcionais e são armazenadas como propriedades extras do componente."
+
+#~ msgid "Molecular Weight"
+#~ msgstr "Massa Molar"
+
+#~ msgid "Critical Temperature"
+#~ msgstr "Temperatura Crítica"
+
+#~ msgid "Critical Pressure"
+#~ msgstr "Pressão Crítica"
+
+#~ msgid "Acentric Factor"
+#~ msgstr "Fator Acêntrico"
+
+#~ msgid "Add 10 Empty Rows"
+#~ msgstr "Adicionar 10 Linhas Vazias"
+
+#~ msgid "Paste Table from Clipboard"
+#~ msgstr "Colar Tabela da Área de Transferência"
+
+#~ msgid "Estimate Properties"
+#~ msgstr "Estimar Propriedades"
+
+#~ msgid "Add Compounds to Simulation"
+#~ msgstr "Adicionar Componentes à Simulação"
+
+#~ msgid "Export to XML Database..."
+#~ msgstr "Exportar para Banco de Dados XML..."
+
+#~ msgid "Export to JSON Files..."
+#~ msgstr "Exportar para Arquivos JSON..."
+
+#~ msgid "MW"
+#~ msgstr "MW"
+
+#~ msgid "SG"
+#~ msgstr "SG"
+
+#~ msgid "AF"
+#~ msgstr "AF"
+
+#~ msgid "xP"
+#~ msgstr "xP"
+
+#~ msgid "xN"
+#~ msgstr "xN"
+
+#~ msgid "xA"
+#~ msgstr "xA"
+
+#~ msgid "S wt%"
+#~ msgstr "S wt%"
+
+#~ msgid "N wt%"
+#~ msgstr "N wt%"
+
+#~ msgid "MercS wt%"
+#~ msgstr "MercS wt%"
+
+#~ msgid "Ni ppm"
+#~ msgstr "Ni ppm"
+
+#~ msgid "V ppm"
+#~ msgstr "V ppm"
+
+#~ msgid "Fe ppm"
+#~ msgstr "Fe ppm"
+
+#~ msgid "Na ppm"
+#~ msgstr "Na ppm"
+
+#~ msgid "CCR wt%"
+#~ msgstr "CCR wt%"
+
+#~ msgid "Asph wt%"
+#~ msgstr "Asph wt%"
+
+#~ msgid "TAN"
+#~ msgstr "TAN"
+
+#~ msgid "Bulk Add Pseudocompounds"
+#~ msgstr "Adicionar Pseudocomponentes em Lote"
+
+#~ msgid "Export Pseudocompounds to XML Database"
+#~ msgstr "Exportar Pseudocomponentes para Banco de Dados XML"
+
+#~ msgid "Select the folder for the JSON compound files"
+#~ msgstr "Selecione a pasta dos arquivos JSON de componentes"
+
+#, csharp-format
+#~ msgid "Current Temperature units: {0}"
+#~ msgstr "Unidades de Temperatura atuais: {0}"
+
+#, csharp-format
+#~ msgid "Current Kinematic Viscosity units: {0}"
+#~ msgstr "Unidades de Viscosidade Cinemática atuais: {0}"
+
+#, csharp-format
+#~ msgid "Error reading the light ends: {0}"
+#~ msgstr "Erro ao ler as frações leves: {0}"
+
+#, csharp-format
+#~ msgid "Error parsing curve data: {0}"
+#~ msgstr "Erro ao interpretar os dados da curva: {0}"
+
+#, csharp-format
+#~ msgid "Error parsing pseudo compound cuts: {0}"
+#~ msgstr "Erro ao interpretar os cortes de pseudocomponentes: {0}"
+
+#, csharp-format
+#~ msgid "Characterization failed: {0}"
+#~ msgstr "A caracterização falhou: {0}"
+
+#, csharp-format
+#~ msgid "Material stream '{0}' added with {1} generated compound(s)."
+#~ msgstr "Corrente de matéria '{0}' adicionada com {1} componente(s) gerado(s)."
+
+#, csharp-format
+#~ msgid "Failed to add the generated compounds: {0}"
+#~ msgstr "Falha ao adicionar os componentes gerados: {0}"
+
+#, csharp-format
+#~ msgid "The assay could not be stored with the simulation: {0}"
+#~ msgstr "Não foi possível armazenar o ensaio com a simulação: {0}"
+
+#~ msgid "Property Methods"
+#~ msgstr "Métodos de Propriedades"
+
+#~ msgid "Setup Curves"
+#~ msgstr "Configurar Curvas"
+
+#~ msgid "Bulk Sample Data"
+#~ msgstr "Dados Globais da Amostra"
+
+#~ msgid "Contaminants & PNA Analysis"
+#~ msgstr "Contaminantes e Análise PNA"
+
+#~ msgid "Curve Data"
+#~ msgstr "Dados da Curva"
+
+#~ msgid "Pseudo Compounds"
+#~ msgstr "Pseudocomponentes"
+
+#~ msgid "Enter the name of the assay. It will be used to identify the Material Stream on the flowsheet and the associated compounds as well."
+#~ msgstr "Informe o nome do ensaio. Ele será usado para identificar a Corrente de Matéria no fluxograma e também os componentes associados."
+
+#~ msgid "Select the methods to calculate compound properties."
+#~ msgstr "Selecione os métodos para calcular as propriedades dos componentes."
+
+#~ msgid "Leave it unchanged if not available."
+#~ msgstr "Deixe inalterado se não estiver disponível."
+
+#~ msgid "Optional bulk contaminant and PNA composition data attached to the generated assay."
+#~ msgstr "Dados opcionais de contaminantes globais e de composição PNA anexados ao ensaio gerado."
+
+#~ msgid "The compounds an assay reports apart from the curve: methane through the pentanes, each with its fraction of the whole crude. They are a few per cent and they set the front end of the flash. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty if the assay doesn't report any."
+#~ msgstr "Os componentes que um ensaio informa separadamente da curva: do metano aos pentanos, cada um com a sua fração no petróleo bruto total. Eles somam poucos por cento e definem a parte inicial do flash. Adicione uma linha por componente, com a sua porcentagem ao lado; um componente que ainda não está na simulação é adicionado quando a caracterização é executada. Deixe a lista vazia se o ensaio não informar nenhum."
+
+#~ msgid "The volume basis counts each light end with its liquid density at 15.6 C, which for the lightest of them is the pseudo-liquid density the assay itself is written with."
+#~ msgstr "A base volumétrica considera cada fração leve com a sua densidade do líquido a 15,6 C, que, para as mais leves delas, é a densidade de pseudolíquido com que o próprio ensaio é escrito."
+
+#~ msgid "Leave this off for an ordinary assay, where the curve is run on what is left after the light ends are stripped off. Turning it on cuts the pseudocomponents above the light ends instead of over the whole curve, and then both have to be given on the same basis."
+#~ msgstr "Deixe esta opção desativada para um ensaio comum, em que a curva é levantada com o que resta depois que as frações leves são removidas. Ao ativá-la, os pseudocomponentes são cortados acima das frações leves em vez de ao longo da curva inteira, e então ambas devem ser informadas na mesma base."
+
+#~ msgid "Enter curve data in the field below, separating the column values with spaces. Values should be input without thousands separator. First column is the curve basis data, following columns should contain the data according to the curve selection above."
+#~ msgstr "Informe os dados da curva no campo abaixo, separando os valores das colunas com espaços. Os valores devem ser digitados sem separador de milhares. A primeira coluna contém os dados da base da curva, e as colunas seguintes devem conter os dados de acordo com a seleção de curva acima."
+
+#~ msgid "Select the method to be used for generation of pseudo compounds (petroleum fractions)."
+#~ msgstr "Selecione o método a ser usado para a geração de pseudocomponentes (frações de petróleo)."
+
+#~ msgid "Enter the number of pseudo compounds in the field below if you selected the first option in the selector above, or the cut temperatures in the current temperature units, separated by spaces and without thousands separator. Do not include the maximum and minimum temperatures on the list."
+#~ msgstr "Informe o número de pseudocomponentes no campo abaixo se você selecionou a primeira opção no seletor acima, ou as temperaturas de corte nas unidades de temperatura atuais, separadas por espaços e sem separador de milhares. Não inclua as temperaturas máxima e mínima na lista."
+
+#~ msgid "Total Sulfur (wt %)"
+#~ msgstr "Enxofre Total (wt %)"
+
+#~ msgid "Total Nitrogen (wt %)"
+#~ msgstr "Nitrogênio Total (wt %)"
+
+#~ msgid "Nickel (wppm)"
+#~ msgstr "Níquel (wppm)"
+
+#~ msgid "Vanadium (wppm)"
+#~ msgstr "Vanádio (wppm)"
+
+#~ msgid "Asphaltenes (wt %)"
+#~ msgstr "Asfaltenos (wt %)"
+
+#~ msgid "Water / BSW (vol %)"
+#~ msgstr "Água / BSW (vol %)"
+
+#~ msgid "Paraffins (wt %)"
+#~ msgstr "Parafinas (wt %)"
+
+#~ msgid "Naphthenes (wt %)"
+#~ msgstr "Naftenos (wt %)"
+
+#~ msgid "Aromatics (wt %)"
+#~ msgstr "Aromáticos (wt %)"
+
+#~ msgid "Assay Name"
+#~ msgstr "Nome do Ensaio"
+
+#~ msgid "Boiling Point Curve Type"
+#~ msgstr "Tipo de Curva de Ponto de Ebulição"
+
+#~ msgid "TBP, ASTM D2892"
+#~ msgstr "PEV (TBP), ASTM D2892"
+
+#~ msgid "ASTM D86"
+#~ msgstr "ASTM D86"
+
+#~ msgid "ASTM D1160"
+#~ msgstr "ASTM D1160"
+
+#~ msgid "ASTM D2887"
+#~ msgstr "ASTM D2887"
+
+#~ msgid "Liquid Volume (%)"
+#~ msgstr "Volume de Líquido (%)"
+
+#~ msgid "Molar (%)"
+#~ msgstr "Molar (%)"
+
+#~ msgid "Mass (%)"
+#~ msgstr "Mássica (%)"
+
+#~ msgid "Light Ends Basis"
+#~ msgstr "Base das Frações Leves"
+
+#~ msgid "Decimal Separator"
+#~ msgstr "Separador Decimal"
+
+#~ msgid "Dot (.)"
+#~ msgstr "Ponto (.)"
+
+#~ msgid "Comma (,)"
+#~ msgstr "Vírgula (,)"
+
+#~ msgid "Pseudo Cut Type"
+#~ msgstr "Tipo de Corte de Pseudocomponentes"
+
+#~ msgid "Defined Number"
+#~ msgstr "Número Definido"
+
+#~ msgid "Defined Cut Temperatures"
+#~ msgstr "Temperaturas de Corte Definidas"
+
+#~ msgid "Adjust Acentric Factors to match Normal Boiling Temperatures"
+#~ msgstr "Ajustar Fatores Acêntricos para reproduzir as Temperaturas Normais de Ebulição"
+
+#~ msgid "Adjust Rackett Parameters to match Specific Gravities"
+#~ msgstr "Ajustar Parâmetros de Rackett para reproduzir as Densidades Relativas"
+
+#~ msgid "Kinematic Viscosity @ 100 F"
+#~ msgstr "Viscosidade Cinemática @ 100 F"
+
+#~ msgid "Kinematic Viscosity @ 210 F"
+#~ msgstr "Viscosidade Cinemática @ 210 F"
+
+#~ msgid "The distillation curve already includes the light ends"
+#~ msgstr "A curva de destilação já inclui as frações leves"
+
+#~ msgid "Distillation Curve Characterization"
+#~ msgstr "Caracterização por Curva de Destilação"
+
+#~ msgid "Characterize Assay and Create Compounds"
+#~ msgstr "Caracterizar Ensaio e Criar Componentes"
+
+#~ msgid "Enter at least two curve points."
+#~ msgstr "Informe pelo menos dois pontos da curva."
+
+#~ msgid "Generating compounds, please wait..."
+#~ msgstr "Gerando componentes, aguarde..."
+
+#~ msgid "Characterization discarded."
+#~ msgstr "Caracterização descartada."
+
+#~ msgid "Assay Quality Check"
+#~ msgstr "Verificação de Qualidade do Ensaio"
+
+#~ msgid "Add Compounds"
+#~ msgstr "Adicionar Componentes"
+
+#~ msgid "Discard"
+#~ msgstr "Descartar"
+
+#~ msgid "Export Generated Compounds to XML Database (Cancel to skip)"
+#~ msgstr "Exportar Componentes Gerados para Banco de Dados XML (Cancelar para pular)"
+
+#~ msgid "Petroleum C7+ C_haracterization..."
+#~ msgstr "Caracteri_zação de Petróleo C7+..."
+
+#~ msgid "_Distillation Curve Characterization..."
+#~ msgstr "Caracterização por Curva de _Destilação..."
+
+#~ msgid "Bulk Add Pseudo_compounds..."
+#~ msgstr "Adicionar Pseudo_componentes em Lote..."
+
+#~ msgid "Petroleum _Assay Manager..."
+#~ msgstr "Gerenciador de _Ensaios de Petróleo..."
+
+#~ msgid "Pol_ymer Characterization..."
+#~ msgstr "Caracterização de Pol_ímeros..."
+
+#, csharp-format
+#~ msgid "Average NBP ({0})"
+#~ msgstr "NBP Médio ({0})"
+
+#, csharp-format
+#~ msgid "Normal Boiling Point ({0})"
+#~ msgstr "Ponto de Ebulição Normal ({0})"
+
+#, csharp-format
+#~ msgid "Error reading the defined composition: {0}"
+#~ msgstr "Erro ao ler a composição definida: {0}"
+
+#, csharp-format
+#~ msgid "The defined composition could not be combined with the pseudocompounds: {0}"
+#~ msgstr "Não foi possível combinar a composição definida com os pseudocomponentes: {0}"
+
+#, csharp-format
+#~ msgid "Material stream '{0}' added with {1} generated compound(s) and {2} defined compound(s) taking {3:N2} mol % of the fluid."
+#~ msgstr "Corrente de matéria '{0}' adicionada com {1} componente(s) gerado(s) e {2} componente(s) definido(s), que ocupam {3:N2} mol % do fluido."
+
+#~ msgid "Assay Identification"
+#~ msgstr "Identificação do Ensaio"
+
+#~ msgid "Assay Properties"
+#~ msgstr "Propriedades do Ensaio"
+
+#~ msgid "Initial Values for Property Distribution"
+#~ msgstr "Valores Iniciais para a Distribuição de Propriedades"
+
+#~ msgid "Defined Composition"
+#~ msgstr "Composição Definida"
+
+#~ msgid "Select the methods used to calculate the compound properties."
+#~ msgstr "Selecione os métodos usados para calcular as propriedades dos componentes."
+
+#~ msgid "Define at least one of the three properties below so a property distribution can be calculated. Leave a value at zero if it is not available."
+#~ msgstr "Defina pelo menos uma das três propriedades abaixo para que uma distribuição de propriedades possa ser calculada. Deixe um valor em zero se ele não estiver disponível."
+
+#~ msgid "Molar weight of the lightest compound in the assay."
+#~ msgstr "Massa molar do componente mais leve do ensaio."
+
+#~ msgid "Specific gravity of the lightest compound in the assay."
+#~ msgstr "Densidade relativa do componente mais leve do ensaio."
+
+#~ msgid "Normal boiling point of the lightest compound in the assay."
+#~ msgstr "Ponto de ebulição normal do componente mais leve do ensaio."
+
+#~ msgid "Optional bulk contaminant and PNA composition data attached to the generated assay. Used by downstream refinery models; it does not affect C7+ pseudocompound generation."
+#~ msgstr "Dados opcionais de contaminantes globais e de composição PNA anexados ao ensaio gerado. São usados pelos modelos de refino a jusante; não afetam a geração de pseudocomponentes C7+."
+
+#~ msgid "What the analysis of the fluid reports compound by compound before the plus fraction takes over: the inerts and the light hydrocarbons, each with its fraction of the whole fluid. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty to characterize the plus fraction on its own, as before."
+#~ msgstr "O que a análise do fluido informa componente a componente antes de a fração plus assumir: os inertes e os hidrocarbonetos leves, cada um com sua fração no fluido total. Adicione uma linha por componente, com sua porcentagem ao lado; um componente que ainda não está na simulação é adicionado quando a caracterização é executada. Deixe a lista vazia para caracterizar a fração plus sozinha, como antes."
+
+#~ msgid "Every compound here has to be lighter than the plus fraction: the molar weight above is where that fraction starts. The pseudocomponents then take what the defined composition leaves, in the proportions the distribution gave them."
+#~ msgstr "Todo componente aqui precisa ser mais leve que a fração plus: a massa molar acima é onde essa fração começa. Os pseudocomponentes então ficam com o que a composição definida deixa, nas proporções que a distribuição lhes deu."
+
+#~ msgid "Number of pseudocompounds that together represent the assay. They are added to the simulation, and a material stream is created holding the distributed amounts."
+#~ msgstr "Número de pseudocomponentes que, juntos, representam o ensaio. Eles são adicionados à simulação, e é criada uma corrente de matéria com as quantidades distribuídas."
+
+#~ msgid "Number of Compounds"
+#~ msgstr "Número de Componentes"
+
+#~ msgid "Composition Basis"
+#~ msgstr "Base da Composição"
+
+#~ msgid "Petroleum C7+ Characterization"
+#~ msgstr "Caracterização de Petróleo C7+"
+
+#~ msgid "Define at least one assay property (molar weight, specific gravity or average NBP)."
+#~ msgstr "Defina pelo menos uma propriedade do ensaio (massa molar, densidade relativa ou NBP médio)."
+
+#, csharp-format
+#~ msgid "{0} cuts  |  Mn = {1:N0}, Mw = {2:N0} g/mol (target Mw = {3:N0}){4}"
+#~ msgstr "{0} cortes  |  Mn = {1:N0}, Mw = {2:N0} g/mol (Mw alvo = {3:N0}){4}"
+
+#, csharp-format
+#~ msgid "Could not characterize: {0}"
+#~ msgstr "Não foi possível caracterizar: {0}"
+
+#, csharp-format
+#~ msgid "Copolymer '{0}' added ({1:F0}% B, Mn={2:N0})."
+#~ msgstr "Copolímero '{0}' adicionado ({1:F0}% B, Mn={2:N0})."
+
+#, csharp-format
+#~ msgid "Could not add copolymer: {0}"
+#~ msgstr "Não foi possível adicionar o copolímero: {0}"
+
+#, csharp-format
+#~ msgid "{0} cut(s) added to the simulation."
+#~ msgstr "{0} corte(s) adicionado(s) à simulação."
+
+#, csharp-format
+#~ msgid "Could not add cuts: {0}"
+#~ msgstr "Não foi possível adicionar os cortes: {0}"
+
+#~ msgid "Polymer Characterization"
+#~ msgstr "Caracterização de Polímeros"
+
+#~ msgid "Copolymer (PC-SAFT)"
+#~ msgstr "Copolímero (PC-SAFT)"
+
+#~ msgid "Cuts a polymer into pseudo-components along a molar-mass distribution (Schulz-Zimm or log-normal) so a polydisperse polymer can be modelled as a mixture of cuts of the same chemistry. A log-normal target needs enough cuts to reach the polydispersity (two cuts reach at most Mw/Mn = 2)."
+#~ msgstr "Divide um polímero em pseudocomponentes ao longo de uma distribuição de massa molar (Schulz-Zimm ou log-normal), para que um polímero polidisperso possa ser modelado como uma mistura de cortes da mesma química. Um alvo log-normal precisa de cortes suficientes para atingir a polidispersidade (dois cortes atingem no máximo Mw/Mn = 2)."
+
+#~ msgid "Each cut shares the base polymer CAS, so the equation of state reuses its parameters and only the molar mass (segment number) differs. The cut mole fractions are the polymer's relative distribution; set the feed with them once the cuts are added."
+#~ msgstr "Cada corte compartilha o CAS do polímero base, de modo que a equação de estado reutiliza seus parâmetros e apenas a massa molar (número de segmentos) difere. As frações molares dos cortes são a distribuição relativa do polímero; defina a alimentação com elas depois que os cortes forem adicionados."
+
+#~ msgid "Define a random or alternating copolymer of two repeat units. PC-SAFT models it at the segment level, reusing the two homopolymers' parameters. Add a PC-SAFT property package to the flowsheet first."
+#~ msgstr "Defina um copolímero aleatório ou alternado de duas unidades repetitivas. O PC-SAFT o modela no nível dos segmentos, reutilizando os parâmetros dos dois homopolímeros. Adicione primeiro um pacote de propriedades PC-SAFT ao fluxograma."
+
+#~ msgid "Number-average Mn (g/mol)"
+#~ msgstr "Mn médio numérico (g/mol)"
+
+#~ msgid "Polydispersity Mw / Mn"
+#~ msgstr "Polidispersidade Mw / Mn"
+
+#~ msgid "Mass % of B"
+#~ msgstr "% mássica de B"
+
+#~ msgid "Copolymer Mn (g/mol)"
+#~ msgstr "Mn do copolímero (g/mol)"
+
+#~ msgid "Base polymer"
+#~ msgstr "Polímero base"
+
+#~ msgid "Repeat unit A"
+#~ msgstr "Unidade repetitiva A"
+
+#~ msgid "Repeat unit B"
+#~ msgstr "Unidade repetitiva B"
+
+#~ msgid "Sequence"
+#~ msgstr "Sequência"
+
+#~ msgid "Random"
+#~ msgstr "Aleatório"
+
+#~ msgid "Alternating"
+#~ msgstr "Alternado"
+
+#~ msgid "Preview Cuts"
+#~ msgstr "Visualizar Cortes"
+
+#~ msgid "Add Cuts to Simulation"
+#~ msgstr "Adicionar Cortes à Simulação"
+
+#~ msgid "Add Copolymer to Simulation"
+#~ msgstr "Adicionar Copolímero à Simulação"
+
+#~ msgid "Pseudo-component"
+#~ msgstr "Pseudocomponente"
+
+#~ msgid "Molar mass (g/mol)"
+#~ msgstr "Massa molar (g/mol)"
+
+#~ msgid "Mole fraction"
+#~ msgstr "Fração molar"
+
+#~ msgid "Mass fraction"
+#~ msgstr "Fração mássica"
+
+#~ msgid "Select a base polymer."
+#~ msgstr "Selecione um polímero base."
+
+#~ msgid "Mn must be positive and the polydispersity greater than one."
+#~ msgstr "Mn deve ser positivo e a polidispersidade, maior que um."
+
+#~ msgid "The base compound is not editable."
+#~ msgstr "O componente base não é editável."
+
+#~ msgid "Select both repeat units."
+#~ msgstr "Selecione as duas unidades repetitivas."
+
+#~ msgid "Choose two different repeat units."
+#~ msgstr "Escolha duas unidades repetitivas diferentes."
+
+#~ msgid "Mn must be positive."
+#~ msgstr "Mn deve ser positivo."
+
+#~ msgid "Mass % of B must be between 0 and 100."
+#~ msgstr "A % mássica de B deve estar entre 0 e 100."
+
+#~ msgid "Repeat units not found."
+#~ msgstr "Unidades repetitivas não encontradas."
+
+#~ msgid "Add a PC-SAFT property package to the flowsheet first, then build the copolymer."
+#~ msgstr "Adicione primeiro um pacote de propriedades PC-SAFT ao fluxograma e então construa o copolímero."
+
+#~ msgid "Start Bulk C7+ Petroleum Characterization Utility"
+#~ msgstr "Iniciar o Utilitário de Caracterização de Petróleo C7+ (Bulk)"
+
+#~ msgid "Open Assay Manager"
+#~ msgstr "Abrir o Gerenciador de Ensaios"
+
+#~ msgid "Start Distillation Curves Petroleum Characterization Utility"
+#~ msgstr "Iniciar o Utilitário de Caracterização de Petróleo por Curvas de Destilação"
 
 #~ msgid "Per C-mol, referenced to CO2 / H2O / NH3 / SO4 (Roels-Heijnen): 4 + H/C - 2 O/C - 3 N/C + 6 S/C. Carbohydrate is about 4.00, yeast and bacteria about 4.2, lipid-rich biomass above 5."
 #~ msgstr "Por C-mol, com referência a CO2 / H2O / NH3 / SO4 (Roels-Heijnen): 4 + H/C - 2 O/C - 3 N/C + 6 S/C. Carboidratos ficam em torno de 4,00, leveduras e bactérias em torno de 4,2, e biomassa rica em lipídios fica acima de 5."

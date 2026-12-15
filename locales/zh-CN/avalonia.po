@@ -412,7 +412,7 @@ msgstr "能流"
 msgid "Defined Curves"
 msgstr "已定义曲线"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ShortcutColumnEditor.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ShortcutColumnEditor.cs
 msgid "Total"
 msgstr "全部"
 
@@ -1188,158 +1188,9 @@ msgstr "更改会在您进行时显示在流程图上。关闭此窗口后使用
 msgid "Reset to defaults"
 msgstr "恢复默认值"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AppearanceEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundDiffWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DatabaseManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LLEEnvelopeWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/NewSimulationActions.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/UnitSystemEditorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AppearanceEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundDiffWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DatabaseManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LLEEnvelopeWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/NewSimulationActions.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/UnitSystemEditorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Close"
 msgstr "关闭"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay '{0}' selected."
-msgstr "已选择油品评价“{0}”。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Bulk properties"
-msgstr "整体性质"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Distillation curves"
-msgstr "蒸馏曲线"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
-msgid "Yes"
-msgstr "是"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
-msgid "No"
-msgstr "否"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "{0} % of the crude"
-msgstr "占原油 {0} %"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Curve updated: {0} point(s)."
-msgstr "曲线已更新：{0} 个点。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay cloned as '{0}'."
-msgstr "油品评价已克隆为“{0}”。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay '{0}' removed."
-msgstr "已删除油品评价“{0}”。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay '{0}' imported."
-msgstr "已导入油品评价“{0}”。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Import failed: {0}"
-msgstr "导入失败：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay exported to {0}."
-msgstr "油品评价已导出到 {0}。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
-#, csharp-format
-msgid "Export failed: {0}"
-msgstr "导出失败：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Assay Information"
-msgstr "油品评价信息"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Bulk Properties"
-msgstr "整体性质"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Curve Setup"
-msgstr "曲线设置"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Light Ends"
-msgstr "轻端组分"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Contaminants"
-msgstr "污染物"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "The assay doesn't declare any. An assay reports its light ends apart from the curve, and they are added in the distillation curve characterization tool."
-msgstr "该油品评价未声明任何轻端组分。油品评价会将轻端组分与曲线分开报告，并在蒸馏曲线表征工具中添加。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "Name"
-msgstr "名称"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Distillation Method"
-msgstr "蒸馏方法"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Curve Basis"
-msgstr "曲线基准"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Has Molar Weight Curve"
-msgstr "有摩尔质量曲线"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Has Specific Gravity Curve"
-msgstr "有相对密度曲线"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Has Viscosity Curves"
-msgstr "有粘度曲线"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "Type"
-msgstr "类型"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
-msgid "Basis"
-msgstr "基准"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Included in the curve"
-msgstr "包含在曲线中"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Petroleum Assay Manager"
-msgstr "石油评价管理器"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Distillation Curve"
-msgstr "蒸馏曲线"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "This simulation doesn't have petroleum assays yet."
-msgstr "此模拟尚无石油评价。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Import Assay"
-msgstr "导入油品评价"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "This is a legacy binary assay file. Open it in the Windows interface and export it again from this manager to get a portable file."
-msgstr "这是旧版二进制油品评价文件。请在 Windows 界面中打开它，然后从此管理器重新导出，以获得可移植的文件。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Select an assay first."
-msgstr "请先选择一个油品评价。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Export Assay"
-msgstr "导出油品评价"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/AvaloniaFlowsheet.cs
 #, csharp-format
@@ -1587,176 +1438,6 @@ msgstr "计算失败。"
 msgid "Copied to the clipboard."
 msgstr "已复制到剪贴板。"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} pseudocompound(s) estimated."
-msgstr "已估算 {0} 个虚拟组分。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Enter a name on at least one row."
-msgstr "请至少在一行中输入名称。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} row(s) pasted."
-msgstr "已粘贴 {0} 行。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} compound(s) added to the simulation."
-msgstr "已将 {0} 个组分添加到模拟中。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "Failed to add the compounds: {0}"
-msgstr "添加组分失败：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "Compounds exported to {0}."
-msgstr "组分已导出到 {0}。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} JSON file(s) written to {1}."
-msgstr "已将 {0} 个 JSON 文件写入 {1}。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Estimation Methods"
-msgstr "估算方法"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Actions"
-msgstr "操作"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Used for the columns left blank in the table. Enter at least one of MW, NBP or SG on each row."
-msgstr "用于表中留空的列。请在每一行至少输入 MW、NBP 或 SG 之一。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Blank cells are filled by the correlations above and written back to the table. Contaminant columns are optional and stored as compound extra properties."
-msgstr "空白单元格由上述关联式填充，并写回表中。杂质列是可选的，作为组分的附加属性存储。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Molecular Weight"
-msgstr "分子量"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Critical Temperature"
-msgstr "临界温度"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Critical Pressure"
-msgstr "临界压力"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Acentric Factor"
-msgstr "偏心因子"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Add 10 Empty Rows"
-msgstr "添加 10 个空行"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Paste Table from Clipboard"
-msgstr "从剪贴板粘贴表格"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Estimate Properties"
-msgstr "估算性质"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Add Compounds to Simulation"
-msgstr "将组分添加到模拟"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Export to XML Database..."
-msgstr "导出到 XML 数据库..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Export to JSON Files..."
-msgstr "导出为 JSON 文件..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "MW"
-msgstr "MW"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "SG"
-msgstr "SG"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "AF"
-msgstr "AF"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "xP"
-msgstr "xP"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "xN"
-msgstr "xN"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "xA"
-msgstr "xA"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "S wt%"
-msgstr "S wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "N wt%"
-msgstr "N wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "MercS wt%"
-msgstr "MercS wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Ni ppm"
-msgstr "Ni ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "V ppm"
-msgstr "V ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Fe ppm"
-msgstr "Fe ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Na ppm"
-msgstr "Na ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "CCR wt%"
-msgstr "CCR wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Asph wt%"
-msgstr "Asph wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "TAN"
-msgstr "TAN"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Bulk Add Pseudocompounds"
-msgstr "批量添加虚拟组分"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
-msgid "The clipboard doesn't have any text."
-msgstr "剪贴板中没有文本。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Export Pseudocompounds to XML Database"
-msgstr "将虚拟组分导出到 XML 数据库"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Select the folder for the JSON compound files"
-msgstr "选择 JSON 组分文件所在的文件夹"
-
 #: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenPropertyPackagePanel.cs
 msgid "Select the CAPE-OPEN Property Package Manager (CAPE-OPEN 1.1) or Thermo System (CAPE-OPEN 1.0), then the property package it should deliver. The flowsheet compounds and phases are matched to the package's below."
 msgstr "请选择 CAPE-OPEN Property Package Manager (CAPE-OPEN 1.1) 或 Thermo System (CAPE-OPEN 1.0)，然后选择它应提供的物性包。流程图的组分和相将与下面物性包中的组分和相进行匹配。"
@@ -1925,7 +1606,7 @@ msgstr "折射率"
 msgid "Cetane Index"
 msgstr "十六烷指数"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs
 msgid "Specific Gravity"
 msgstr "相对密度"
 
@@ -2415,6 +2096,10 @@ msgstr "液相扩散系数 (m2/s，0 = 估算)"
 msgid "Vapour diffusivity (m2/s, 0 = estimate)"
 msgstr "气相扩散系数 (m2/s，0 = 估算)"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "Name"
+msgstr "名称"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
 msgid "First stage"
 msgstr "起始级"
@@ -2897,6 +2582,14 @@ msgstr "链接到化合物 JSON 文件"
 msgid "Save compound to JSON"
 msgstr "将化合物保存为 JSON"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+msgid "Yes"
+msgstr "是"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+msgid "No"
+msgstr "否"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/Controls/ObjectEditorContainer.cs
 msgid "Full editor will be available in Phase 3. Implement PopulateEditorPanel with AvaloniaEditorPanel as the container."
 msgstr "完整的编辑器将在第 3 阶段提供。请以 AvaloniaEditorPanel 作为容器来实现 PopulateEditorPanel。"
@@ -2973,6 +2666,10 @@ msgstr "数据库已从列表中移除。磁盘上的文件保持不变。"
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 msgid "Pick the two compounds first."
 msgstr "请先选择两个组分。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FluidCharacterizationActions.cs
+msgid "The clipboard doesn't have any text."
+msgstr "剪贴板中没有文本。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 #, csharp-format
@@ -3331,275 +3028,6 @@ msgstr "保存泄压案例"
 msgid "Export the depressurization results"
 msgstr "导出泄压结果"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Current Temperature units: {0}"
-msgstr "当前温度单位：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Current Kinematic Viscosity units: {0}"
-msgstr "当前运动粘度单位：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Error reading the light ends: {0}"
-msgstr "读取轻组分时出错：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Error parsing curve data: {0}"
-msgstr "解析曲线数据时出错：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Error parsing pseudo compound cuts: {0}"
-msgstr "解析虚拟组分切割点时出错：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Characterization failed: {0}"
-msgstr "表征失败：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Material stream '{0}' added with {1} generated compound(s)."
-msgstr "已添加物流'{0}'，包含 {1} 个生成的组分。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Failed to add the generated compounds: {0}"
-msgstr "添加生成的组分失败：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "The assay could not be stored with the simulation: {0}"
-msgstr "无法将评价数据与模拟一起存储：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Property Methods"
-msgstr "性质方法"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Setup Curves"
-msgstr "设置曲线"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Bulk Sample Data"
-msgstr "样品整体数据"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Contaminants & PNA Analysis"
-msgstr "杂质与 PNA 分析"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Curve Data"
-msgstr "曲线数据"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Pseudo Compounds"
-msgstr "虚拟组分"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter the name of the assay. It will be used to identify the Material Stream on the flowsheet and the associated compounds as well."
-msgstr "输入评价数据的名称。它将用于在流程图上标识物流以及相关的组分。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Select the methods to calculate compound properties."
-msgstr "选择计算组分性质的方法。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Leave it unchanged if not available."
-msgstr "如果没有该数据，请保持不变。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Optional bulk contaminant and PNA composition data attached to the generated assay."
-msgstr "附加到所生成评价数据的可选整体杂质和 PNA 组成数据。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "The compounds an assay reports apart from the curve: methane through the pentanes, each with its fraction of the whole crude. They are a few per cent and they set the front end of the flash. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty if the assay doesn't report any."
-msgstr "评价数据在曲线之外单独给出的组分：从甲烷到戊烷，每个组分各占整个原油的一定分数。它们只占百分之几，却决定了闪蒸的前端。每个组分添加一行，并在旁边填写其百分数；模拟中尚不存在的组分会在运行表征时添加。如果评价数据没有给出任何此类组分，请将列表留空。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "The volume basis counts each light end with its liquid density at 15.6 C, which for the lightest of them is the pseudo-liquid density the assay itself is written with."
-msgstr "体积基准按 15.6 C 时的液体密度计算每个轻组分，其中最轻的那些组分采用评价数据本身所使用的虚拟液体密度。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Leave this off for an ordinary assay, where the curve is run on what is left after the light ends are stripped off. Turning it on cuts the pseudocomponents above the light ends instead of over the whole curve, and then both have to be given on the same basis."
-msgstr "对于普通评价数据请保持关闭，此时曲线是针对脱除轻组分后剩余的部分测得的。启用后，虚拟组分在轻组分以上而不是在整条曲线上切割，并且两者必须按相同的基准给出。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter curve data in the field below, separating the column values with spaces. Values should be input without thousands separator. First column is the curve basis data, following columns should contain the data according to the curve selection above."
-msgstr "在下面的字段中输入曲线数据，各列的值用空格分隔。输入的值不要带千位分隔符。第一列是曲线的基准数据，后续各列应包含与上面所选曲线对应的数据。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Select the method to be used for generation of pseudo compounds (petroleum fractions)."
-msgstr "选择用于生成虚拟组分（石油馏分）的方法。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter the number of pseudo compounds in the field below if you selected the first option in the selector above, or the cut temperatures in the current temperature units, separated by spaces and without thousands separator. Do not include the maximum and minimum temperatures on the list."
-msgstr "如果您在上面的选择器中选择了第一个选项，请在下面的字段中输入虚拟组分的数量；否则输入以当前温度单位表示的切割温度，用空格分隔且不带千位分隔符。列表中不要包含最高和最低温度。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs
-msgid "Molar Weight"
-msgstr "摩尔质量"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Total Sulfur (wt %)"
-msgstr "总硫（质量 %）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Total Nitrogen (wt %)"
-msgstr "总氮（质量 %）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Nickel (wppm)"
-msgstr "镍（质量 ppm）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Vanadium (wppm)"
-msgstr "钒（质量 ppm）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Asphaltenes (wt %)"
-msgstr "沥青质（质量 %）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Water / BSW (vol %)"
-msgstr "水 / BSW（体积 %）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Paraffins (wt %)"
-msgstr "烷烃（质量 %）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Naphthenes (wt %)"
-msgstr "环烷烃（质量 %）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Aromatics (wt %)"
-msgstr "芳烃（质量 %）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Assay Name"
-msgstr "评价数据名称"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Boiling Point Curve Type"
-msgstr "沸点曲线类型"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "TBP, ASTM D2892"
-msgstr "TBP，ASTM D2892"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "ASTM D86"
-msgstr "ASTM D86"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "ASTM D1160"
-msgstr "ASTM D1160"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "ASTM D2887"
-msgstr "ASTM D2887"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Liquid Volume (%)"
-msgstr "液体体积（%）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Molar (%)"
-msgstr "摩尔（%）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Mass (%)"
-msgstr "质量（%）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Light Ends Basis"
-msgstr "轻组分基准"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Decimal Separator"
-msgstr "小数点分隔符"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Dot (.)"
-msgstr "句点 (.)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Comma (,)"
-msgstr "逗号 (,)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Pseudo Cut Type"
-msgstr "虚拟组分切割类型"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Defined Number"
-msgstr "指定数量"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Defined Cut Temperatures"
-msgstr "指定切割温度"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Adjust Acentric Factors to match Normal Boiling Temperatures"
-msgstr "调整偏心因子以匹配正常沸点"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Adjust Rackett Parameters to match Specific Gravities"
-msgstr "调整 Rackett 参数以匹配相对密度"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Kinematic Viscosity @ 100 F"
-msgstr "运动粘度 @ 100 F"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Kinematic Viscosity @ 210 F"
-msgstr "运动粘度 @ 210 F"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "The distillation curve already includes the light ends"
-msgstr "蒸馏曲线已包含轻组分"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Distillation Curve Characterization"
-msgstr "蒸馏曲线表征"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Characterize Assay and Create Compounds"
-msgstr "表征评价数据并创建组分"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter at least two curve points."
-msgstr "请至少输入两个曲线点。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Generating compounds, please wait..."
-msgstr "正在生成组分，请稍候..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Characterization discarded."
-msgstr "表征已放弃。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Assay Quality Check"
-msgstr "评价数据质量检查"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Add Compounds"
-msgstr "添加组分"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Discard"
-msgstr "放弃"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Export Generated Compounds to XML Database (Cancel to skip)"
-msgstr "将生成的组分导出到 XML 数据库（取消则跳过）"
-
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsIntegratorPanel.cs
 msgid "Dynamic Mode is inactive. Enable it from the Dynamics menu and try again."
 msgstr "动态模式未启用。请在“动态”菜单中启用后重试。"
@@ -3636,6 +3064,10 @@ msgstr "查看结果"
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsIntegratorPanel.cs
 msgid "Schedule:"
 msgstr "时间表："
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "Type"
+msgstr "类型"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/MarkdownReportWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/IndicatorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Object"
@@ -4293,24 +3725,8 @@ msgid "Create _Biomass Compound..."
 msgstr "创建生物质组分(_B)..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Petroleum C7+ C_haracterization..."
-msgstr "石油 C7+ 表征(_H)..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "_Distillation Curve Characterization..."
-msgstr "蒸馏曲线表征(_D)..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Bulk Add Pseudo_compounds..."
-msgstr "批量添加虚拟组分(_C)..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Petroleum _Assay Manager..."
-msgstr "石油评价数据管理器(_A)..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Pol_ymer Characterization..."
-msgstr "聚合物表征(_Y)..."
+msgid "Fluid C_haracterization..."
+msgstr "流体表征(_H)..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "_Pure Compound Properties..."
@@ -5279,6 +4695,11 @@ msgstr "无法写入积分器结果：{0}"
 #, csharp-format
 msgid "Flowsheet exported to {0}."
 msgstr "流程图已导出到{0}。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "Export failed: {0}"
+msgstr "导出失败：{0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
@@ -6781,99 +6202,6 @@ msgstr "请至少选择一个物性包。"
 msgid "Tracing the diagrams..."
 msgstr "正在绘制图表..."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Average NBP ({0})"
-msgstr "平均NBP（{0}）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Normal Boiling Point ({0})"
-msgstr "正常沸点（{0}）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Error reading the defined composition: {0}"
-msgstr "读取已定义组成时出错：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "The defined composition could not be combined with the pseudocompounds: {0}"
-msgstr "无法将已定义组成与虚拟组分合并：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Material stream '{0}' added with {1} generated compound(s) and {2} defined compound(s) taking {3:N2} mol % of the fluid."
-msgstr "已添加物流'{0}'，包含{1}个生成的组分和{2}个已定义的组分，后者占流体的{3:N2} mol %。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Assay Identification"
-msgstr "油样标识"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Assay Properties"
-msgstr "油样性质"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Initial Values for Property Distribution"
-msgstr "性质分布的初始值"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Defined Composition"
-msgstr "已定义组成"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Select the methods used to calculate the compound properties."
-msgstr "选择用于计算组分性质的方法。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Define at least one of the three properties below so a property distribution can be calculated. Leave a value at zero if it is not available."
-msgstr "请至少定义下列三个性质之一，以便计算性质分布。如果某个值不可用，请保持为零。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Molar weight of the lightest compound in the assay."
-msgstr "油样中最轻组分的摩尔质量。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Specific gravity of the lightest compound in the assay."
-msgstr "油样中最轻组分的相对密度。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Normal boiling point of the lightest compound in the assay."
-msgstr "油样中最轻组分的正常沸点。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Optional bulk contaminant and PNA composition data attached to the generated assay. Used by downstream refinery models; it does not affect C7+ pseudocompound generation."
-msgstr "附加到所生成油样的可选总体污染物和PNA组成数据。下游炼油模型会使用这些数据；它们不会影响C7+虚拟组分的生成。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "What the analysis of the fluid reports compound by compound before the plus fraction takes over: the inerts and the light hydrocarbons, each with its fraction of the whole fluid. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty to characterize the plus fraction on its own, as before."
-msgstr "流体分析在Plus馏分接管之前逐个组分报告的内容：惰性组分和轻烃，每个都带有其占整个流体的分数。每个组分添加一行，并在旁边填写其百分数；如果某个组分尚不在模拟中，则会在执行表征时添加。将列表留空，则像以前一样单独对Plus馏分进行表征。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Every compound here has to be lighter than the plus fraction: the molar weight above is where that fraction starts. The pseudocomponents then take what the defined composition leaves, in the proportions the distribution gave them."
-msgstr "此处的每个组分都必须比Plus馏分更轻：上面的摩尔质量是该馏分的起点。然后，虚拟组分取走已定义组成所剩余的部分，其比例由分布给出。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Number of pseudocompounds that together represent the assay. They are added to the simulation, and a material stream is created holding the distributed amounts."
-msgstr "共同代表该油样的虚拟组分数量。它们会被添加到模拟中，并创建一条包含分配后各量的物流。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Number of Compounds"
-msgstr "组分数"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Composition Basis"
-msgstr "组成基准"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Petroleum C7+ Characterization"
-msgstr "石油C7+表征"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Define at least one assay property (molar weight, specific gravity or average NBP)."
-msgstr "请至少定义一个油样性质（摩尔质量、相对密度或平均NBP）。"
-
 #: ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml
 msgid "Phase Envelope"
 msgstr "相包络线"
@@ -7227,168 +6555,6 @@ msgstr "应用勾选的建议"
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
 msgid "Default"
 msgstr "默认"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "{0} cuts  |  Mn = {1:N0}, Mw = {2:N0} g/mol (target Mw = {3:N0}){4}"
-msgstr "{0}个切割段  |  Mn = {1:N0}，Mw = {2:N0} g/mol（目标Mw = {3:N0}）{4}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Could not characterize: {0}"
-msgstr "无法进行表征：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Copolymer '{0}' added ({1:F0}% B, Mn={2:N0})."
-msgstr "已添加共聚物'{0}'（B占{1:F0}%，Mn={2:N0}）。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Could not add copolymer: {0}"
-msgstr "无法添加共聚物：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "{0} cut(s) added to the simulation."
-msgstr "已向模拟添加{0}个切割段。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Could not add cuts: {0}"
-msgstr "无法添加切割段：{0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Polymer Characterization"
-msgstr "聚合物表征"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Distribution"
-msgstr "分布"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Copolymer (PC-SAFT)"
-msgstr "共聚物（PC-SAFT）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Cuts a polymer into pseudo-components along a molar-mass distribution (Schulz-Zimm or log-normal) so a polydisperse polymer can be modelled as a mixture of cuts of the same chemistry. A log-normal target needs enough cuts to reach the polydispersity (two cuts reach at most Mw/Mn = 2)."
-msgstr "沿摩尔质量分布（Schulz-Zimm或对数正态）将聚合物切分为虚拟组分，从而可将多分散聚合物建模为化学组成相同的各切割段的混合物。对数正态目标需要足够多的切割段才能达到所需的多分散性（两个切割段最多只能达到Mw/Mn = 2）。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Each cut shares the base polymer CAS, so the equation of state reuses its parameters and only the molar mass (segment number) differs. The cut mole fractions are the polymer's relative distribution; set the feed with them once the cuts are added."
-msgstr "每个切割段与基础聚合物共用同一个CAS号，因此状态方程会重用其参数，只有摩尔质量（链段数）不同。各切割段的摩尔分数就是聚合物的相对分布；添加切割段后，请用它们来设定进料。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Define a random or alternating copolymer of two repeat units. PC-SAFT models it at the segment level, reusing the two homopolymers' parameters. Add a PC-SAFT property package to the flowsheet first."
-msgstr "定义由两种重复单元组成的无规或交替共聚物。PC-SAFT在链段层面对其建模，并重用两种均聚物的参数。请先向流程图添加PC-SAFT物性包。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Number-average Mn (g/mol)"
-msgstr "数均Mn（g/mol）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Polydispersity Mw / Mn"
-msgstr "多分散性Mw / Mn"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mass % of B"
-msgstr "B的质量%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Copolymer Mn (g/mol)"
-msgstr "共聚物Mn（g/mol）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Number of cuts"
-msgstr "切割段数"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Base polymer"
-msgstr "基础聚合物"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Repeat unit A"
-msgstr "重复单元A"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Repeat unit B"
-msgstr "重复单元B"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Sequence"
-msgstr "序列"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Random"
-msgstr "无规"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Alternating"
-msgstr "交替"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Preview Cuts"
-msgstr "预览切割段"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Add Cuts to Simulation"
-msgstr "将切割段添加到模拟"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Add Copolymer to Simulation"
-msgstr "将共聚物添加到模拟"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Pseudo-component"
-msgstr "虚拟组分"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Molar mass (g/mol)"
-msgstr "摩尔质量（g/mol）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mole fraction"
-msgstr "摩尔分数"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mass fraction"
-msgstr "质量分数"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Select a base polymer."
-msgstr "请选择基础聚合物。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mn must be positive and the polydispersity greater than one."
-msgstr "Mn必须为正，多分散性必须大于1。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "The base compound is not editable."
-msgstr "基础组分不可编辑。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Select both repeat units."
-msgstr "请选择两个重复单元。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Choose two different repeat units."
-msgstr "请选择两个不同的重复单元。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mn must be positive."
-msgstr "Mn必须为正。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mass % of B must be between 0 and 100."
-msgstr "B的质量%必须在0到100之间。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Repeat units not found."
-msgstr "未找到重复单元。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Add a PC-SAFT property package to the flowsheet first, then build the copolymer."
-msgstr "请先向流程图添加PC-SAFT物性包，然后再构建共聚物。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml
 msgid "General Settings"
@@ -8291,6 +7457,10 @@ msgstr "相"
 msgid "Conversion [%, f(T)] = (T in K)"
 msgstr "转化率[%, f(T)] =（T以K为单位）"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Basis"
+msgstr "基准"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs
 msgid "Tmin (K)"
 msgstr "Tmin（K）"
@@ -8443,6 +7613,10 @@ msgstr "顺序"
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs
 msgid "Add Reaction ▾"
 msgstr "添加反应▾"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs
+msgid "Molar Weight"
+msgstr "摩尔质量"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs
 msgid "ΔHf (kJ/kg)"
@@ -9140,16 +8314,16 @@ msgid "Petroleum Fractions"
 msgstr "石油馏分"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Start Bulk C7+ Petroleum Characterization Utility"
-msgstr "启动 C7+ 石油整体表征工具"
+msgid "Characterize a Plus Fraction (C7+)"
+msgstr "表征 Plus 馏分（C7+）"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Open Assay Manager"
-msgstr "打开原油评价管理器"
+msgid "Start From a Saved Assay"
+msgstr "从已保存的评价数据开始"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Start Distillation Curves Petroleum Characterization Utility"
-msgstr "启动基于蒸馏曲线的石油表征工具"
+msgid "Characterize a Distillation Curve"
+msgstr "表征蒸馏曲线"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Filter by name, CAS number, formula or database"
@@ -13935,6 +13109,10 @@ msgid "ODE Solver Volume Step (0.00 to 1.00)"
 msgstr "ODE 求解器体积步长（0.00 至 1.00）"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Number of cuts"
+msgstr "切割段数"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Monomer"
 msgstr "单体"
 
@@ -14153,6 +13331,10 @@ msgstr "共聚物"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Gel Effect"
 msgstr "凝胶效应"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Distribution"
+msgstr "分布"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Dimensions"
@@ -14777,6 +13959,640 @@ msgstr "复制为 [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "第 {0} 步，共 {1} 步 - {2}"
+
+#, csharp-format
+#~ msgid "Assay '{0}' selected."
+#~ msgstr "已选择油品评价“{0}”。"
+
+#~ msgid "Bulk properties"
+#~ msgstr "整体性质"
+
+#~ msgid "Distillation curves"
+#~ msgstr "蒸馏曲线"
+
+#, csharp-format
+#~ msgid "{0} % of the crude"
+#~ msgstr "占原油 {0} %"
+
+#, csharp-format
+#~ msgid "Curve updated: {0} point(s)."
+#~ msgstr "曲线已更新：{0} 个点。"
+
+#, csharp-format
+#~ msgid "Assay cloned as '{0}'."
+#~ msgstr "油品评价已克隆为“{0}”。"
+
+#, csharp-format
+#~ msgid "Assay '{0}' removed."
+#~ msgstr "已删除油品评价“{0}”。"
+
+#, csharp-format
+#~ msgid "Assay '{0}' imported."
+#~ msgstr "已导入油品评价“{0}”。"
+
+#, csharp-format
+#~ msgid "Import failed: {0}"
+#~ msgstr "导入失败：{0}"
+
+#, csharp-format
+#~ msgid "Assay exported to {0}."
+#~ msgstr "油品评价已导出到 {0}。"
+
+#~ msgid "Assay Information"
+#~ msgstr "油品评价信息"
+
+#~ msgid "Bulk Properties"
+#~ msgstr "整体性质"
+
+#~ msgid "Curve Setup"
+#~ msgstr "曲线设置"
+
+#~ msgid "Light Ends"
+#~ msgstr "轻端组分"
+
+#~ msgid "Contaminants"
+#~ msgstr "污染物"
+
+#~ msgid "The assay doesn't declare any. An assay reports its light ends apart from the curve, and they are added in the distillation curve characterization tool."
+#~ msgstr "该油品评价未声明任何轻端组分。油品评价会将轻端组分与曲线分开报告，并在蒸馏曲线表征工具中添加。"
+
+#~ msgid "Distillation Method"
+#~ msgstr "蒸馏方法"
+
+#~ msgid "Curve Basis"
+#~ msgstr "曲线基准"
+
+#~ msgid "Has Molar Weight Curve"
+#~ msgstr "有摩尔质量曲线"
+
+#~ msgid "Has Specific Gravity Curve"
+#~ msgstr "有相对密度曲线"
+
+#~ msgid "Has Viscosity Curves"
+#~ msgstr "有粘度曲线"
+
+#~ msgid "Included in the curve"
+#~ msgstr "包含在曲线中"
+
+#~ msgid "Petroleum Assay Manager"
+#~ msgstr "石油评价管理器"
+
+#~ msgid "Distillation Curve"
+#~ msgstr "蒸馏曲线"
+
+#~ msgid "This simulation doesn't have petroleum assays yet."
+#~ msgstr "此模拟尚无石油评价。"
+
+#~ msgid "Import Assay"
+#~ msgstr "导入油品评价"
+
+#~ msgid "This is a legacy binary assay file. Open it in the Windows interface and export it again from this manager to get a portable file."
+#~ msgstr "这是旧版二进制油品评价文件。请在 Windows 界面中打开它，然后从此管理器重新导出，以获得可移植的文件。"
+
+#~ msgid "Select an assay first."
+#~ msgstr "请先选择一个油品评价。"
+
+#~ msgid "Export Assay"
+#~ msgstr "导出油品评价"
+
+#, csharp-format
+#~ msgid "{0} pseudocompound(s) estimated."
+#~ msgstr "已估算 {0} 个虚拟组分。"
+
+#~ msgid "Enter a name on at least one row."
+#~ msgstr "请至少在一行中输入名称。"
+
+#, csharp-format
+#~ msgid "{0} row(s) pasted."
+#~ msgstr "已粘贴 {0} 行。"
+
+#, csharp-format
+#~ msgid "{0} compound(s) added to the simulation."
+#~ msgstr "已将 {0} 个组分添加到模拟中。"
+
+#, csharp-format
+#~ msgid "Failed to add the compounds: {0}"
+#~ msgstr "添加组分失败：{0}"
+
+#, csharp-format
+#~ msgid "Compounds exported to {0}."
+#~ msgstr "组分已导出到 {0}。"
+
+#, csharp-format
+#~ msgid "{0} JSON file(s) written to {1}."
+#~ msgstr "已将 {0} 个 JSON 文件写入 {1}。"
+
+#~ msgid "Estimation Methods"
+#~ msgstr "估算方法"
+
+#~ msgid "Actions"
+#~ msgstr "操作"
+
+#~ msgid "Used for the columns left blank in the table. Enter at least one of MW, NBP or SG on each row."
+#~ msgstr "用于表中留空的列。请在每一行至少输入 MW、NBP 或 SG 之一。"
+
+#~ msgid "Blank cells are filled by the correlations above and written back to the table. Contaminant columns are optional and stored as compound extra properties."
+#~ msgstr "空白单元格由上述关联式填充，并写回表中。杂质列是可选的，作为组分的附加属性存储。"
+
+#~ msgid "Molecular Weight"
+#~ msgstr "分子量"
+
+#~ msgid "Critical Temperature"
+#~ msgstr "临界温度"
+
+#~ msgid "Critical Pressure"
+#~ msgstr "临界压力"
+
+#~ msgid "Acentric Factor"
+#~ msgstr "偏心因子"
+
+#~ msgid "Add 10 Empty Rows"
+#~ msgstr "添加 10 个空行"
+
+#~ msgid "Paste Table from Clipboard"
+#~ msgstr "从剪贴板粘贴表格"
+
+#~ msgid "Estimate Properties"
+#~ msgstr "估算性质"
+
+#~ msgid "Add Compounds to Simulation"
+#~ msgstr "将组分添加到模拟"
+
+#~ msgid "Export to XML Database..."
+#~ msgstr "导出到 XML 数据库..."
+
+#~ msgid "Export to JSON Files..."
+#~ msgstr "导出为 JSON 文件..."
+
+#~ msgid "MW"
+#~ msgstr "MW"
+
+#~ msgid "SG"
+#~ msgstr "SG"
+
+#~ msgid "AF"
+#~ msgstr "AF"
+
+#~ msgid "xP"
+#~ msgstr "xP"
+
+#~ msgid "xN"
+#~ msgstr "xN"
+
+#~ msgid "xA"
+#~ msgstr "xA"
+
+#~ msgid "S wt%"
+#~ msgstr "S wt%"
+
+#~ msgid "N wt%"
+#~ msgstr "N wt%"
+
+#~ msgid "MercS wt%"
+#~ msgstr "MercS wt%"
+
+#~ msgid "Ni ppm"
+#~ msgstr "Ni ppm"
+
+#~ msgid "V ppm"
+#~ msgstr "V ppm"
+
+#~ msgid "Fe ppm"
+#~ msgstr "Fe ppm"
+
+#~ msgid "Na ppm"
+#~ msgstr "Na ppm"
+
+#~ msgid "CCR wt%"
+#~ msgstr "CCR wt%"
+
+#~ msgid "Asph wt%"
+#~ msgstr "Asph wt%"
+
+#~ msgid "TAN"
+#~ msgstr "TAN"
+
+#~ msgid "Bulk Add Pseudocompounds"
+#~ msgstr "批量添加虚拟组分"
+
+#~ msgid "Export Pseudocompounds to XML Database"
+#~ msgstr "将虚拟组分导出到 XML 数据库"
+
+#~ msgid "Select the folder for the JSON compound files"
+#~ msgstr "选择 JSON 组分文件所在的文件夹"
+
+#, csharp-format
+#~ msgid "Current Temperature units: {0}"
+#~ msgstr "当前温度单位：{0}"
+
+#, csharp-format
+#~ msgid "Current Kinematic Viscosity units: {0}"
+#~ msgstr "当前运动粘度单位：{0}"
+
+#, csharp-format
+#~ msgid "Error reading the light ends: {0}"
+#~ msgstr "读取轻组分时出错：{0}"
+
+#, csharp-format
+#~ msgid "Error parsing curve data: {0}"
+#~ msgstr "解析曲线数据时出错：{0}"
+
+#, csharp-format
+#~ msgid "Error parsing pseudo compound cuts: {0}"
+#~ msgstr "解析虚拟组分切割点时出错：{0}"
+
+#, csharp-format
+#~ msgid "Characterization failed: {0}"
+#~ msgstr "表征失败：{0}"
+
+#, csharp-format
+#~ msgid "Material stream '{0}' added with {1} generated compound(s)."
+#~ msgstr "已添加物流'{0}'，包含 {1} 个生成的组分。"
+
+#, csharp-format
+#~ msgid "Failed to add the generated compounds: {0}"
+#~ msgstr "添加生成的组分失败：{0}"
+
+#, csharp-format
+#~ msgid "The assay could not be stored with the simulation: {0}"
+#~ msgstr "无法将评价数据与模拟一起存储：{0}"
+
+#~ msgid "Property Methods"
+#~ msgstr "性质方法"
+
+#~ msgid "Setup Curves"
+#~ msgstr "设置曲线"
+
+#~ msgid "Bulk Sample Data"
+#~ msgstr "样品整体数据"
+
+#~ msgid "Contaminants & PNA Analysis"
+#~ msgstr "杂质与 PNA 分析"
+
+#~ msgid "Curve Data"
+#~ msgstr "曲线数据"
+
+#~ msgid "Pseudo Compounds"
+#~ msgstr "虚拟组分"
+
+#~ msgid "Enter the name of the assay. It will be used to identify the Material Stream on the flowsheet and the associated compounds as well."
+#~ msgstr "输入评价数据的名称。它将用于在流程图上标识物流以及相关的组分。"
+
+#~ msgid "Select the methods to calculate compound properties."
+#~ msgstr "选择计算组分性质的方法。"
+
+#~ msgid "Leave it unchanged if not available."
+#~ msgstr "如果没有该数据，请保持不变。"
+
+#~ msgid "Optional bulk contaminant and PNA composition data attached to the generated assay."
+#~ msgstr "附加到所生成评价数据的可选整体杂质和 PNA 组成数据。"
+
+#~ msgid "The compounds an assay reports apart from the curve: methane through the pentanes, each with its fraction of the whole crude. They are a few per cent and they set the front end of the flash. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty if the assay doesn't report any."
+#~ msgstr "评价数据在曲线之外单独给出的组分：从甲烷到戊烷，每个组分各占整个原油的一定分数。它们只占百分之几，却决定了闪蒸的前端。每个组分添加一行，并在旁边填写其百分数；模拟中尚不存在的组分会在运行表征时添加。如果评价数据没有给出任何此类组分，请将列表留空。"
+
+#~ msgid "The volume basis counts each light end with its liquid density at 15.6 C, which for the lightest of them is the pseudo-liquid density the assay itself is written with."
+#~ msgstr "体积基准按 15.6 C 时的液体密度计算每个轻组分，其中最轻的那些组分采用评价数据本身所使用的虚拟液体密度。"
+
+#~ msgid "Leave this off for an ordinary assay, where the curve is run on what is left after the light ends are stripped off. Turning it on cuts the pseudocomponents above the light ends instead of over the whole curve, and then both have to be given on the same basis."
+#~ msgstr "对于普通评价数据请保持关闭，此时曲线是针对脱除轻组分后剩余的部分测得的。启用后，虚拟组分在轻组分以上而不是在整条曲线上切割，并且两者必须按相同的基准给出。"
+
+#~ msgid "Enter curve data in the field below, separating the column values with spaces. Values should be input without thousands separator. First column is the curve basis data, following columns should contain the data according to the curve selection above."
+#~ msgstr "在下面的字段中输入曲线数据，各列的值用空格分隔。输入的值不要带千位分隔符。第一列是曲线的基准数据，后续各列应包含与上面所选曲线对应的数据。"
+
+#~ msgid "Select the method to be used for generation of pseudo compounds (petroleum fractions)."
+#~ msgstr "选择用于生成虚拟组分（石油馏分）的方法。"
+
+#~ msgid "Enter the number of pseudo compounds in the field below if you selected the first option in the selector above, or the cut temperatures in the current temperature units, separated by spaces and without thousands separator. Do not include the maximum and minimum temperatures on the list."
+#~ msgstr "如果您在上面的选择器中选择了第一个选项，请在下面的字段中输入虚拟组分的数量；否则输入以当前温度单位表示的切割温度，用空格分隔且不带千位分隔符。列表中不要包含最高和最低温度。"
+
+#~ msgid "Total Sulfur (wt %)"
+#~ msgstr "总硫（质量 %）"
+
+#~ msgid "Total Nitrogen (wt %)"
+#~ msgstr "总氮（质量 %）"
+
+#~ msgid "Nickel (wppm)"
+#~ msgstr "镍（质量 ppm）"
+
+#~ msgid "Vanadium (wppm)"
+#~ msgstr "钒（质量 ppm）"
+
+#~ msgid "Asphaltenes (wt %)"
+#~ msgstr "沥青质（质量 %）"
+
+#~ msgid "Water / BSW (vol %)"
+#~ msgstr "水 / BSW（体积 %）"
+
+#~ msgid "Paraffins (wt %)"
+#~ msgstr "烷烃（质量 %）"
+
+#~ msgid "Naphthenes (wt %)"
+#~ msgstr "环烷烃（质量 %）"
+
+#~ msgid "Aromatics (wt %)"
+#~ msgstr "芳烃（质量 %）"
+
+#~ msgid "Assay Name"
+#~ msgstr "评价数据名称"
+
+#~ msgid "Boiling Point Curve Type"
+#~ msgstr "沸点曲线类型"
+
+#~ msgid "TBP, ASTM D2892"
+#~ msgstr "TBP，ASTM D2892"
+
+#~ msgid "ASTM D86"
+#~ msgstr "ASTM D86"
+
+#~ msgid "ASTM D1160"
+#~ msgstr "ASTM D1160"
+
+#~ msgid "ASTM D2887"
+#~ msgstr "ASTM D2887"
+
+#~ msgid "Liquid Volume (%)"
+#~ msgstr "液体体积（%）"
+
+#~ msgid "Molar (%)"
+#~ msgstr "摩尔（%）"
+
+#~ msgid "Mass (%)"
+#~ msgstr "质量（%）"
+
+#~ msgid "Light Ends Basis"
+#~ msgstr "轻组分基准"
+
+#~ msgid "Decimal Separator"
+#~ msgstr "小数点分隔符"
+
+#~ msgid "Dot (.)"
+#~ msgstr "句点 (.)"
+
+#~ msgid "Comma (,)"
+#~ msgstr "逗号 (,)"
+
+#~ msgid "Pseudo Cut Type"
+#~ msgstr "虚拟组分切割类型"
+
+#~ msgid "Defined Number"
+#~ msgstr "指定数量"
+
+#~ msgid "Defined Cut Temperatures"
+#~ msgstr "指定切割温度"
+
+#~ msgid "Adjust Acentric Factors to match Normal Boiling Temperatures"
+#~ msgstr "调整偏心因子以匹配正常沸点"
+
+#~ msgid "Adjust Rackett Parameters to match Specific Gravities"
+#~ msgstr "调整 Rackett 参数以匹配相对密度"
+
+#~ msgid "Kinematic Viscosity @ 100 F"
+#~ msgstr "运动粘度 @ 100 F"
+
+#~ msgid "Kinematic Viscosity @ 210 F"
+#~ msgstr "运动粘度 @ 210 F"
+
+#~ msgid "The distillation curve already includes the light ends"
+#~ msgstr "蒸馏曲线已包含轻组分"
+
+#~ msgid "Distillation Curve Characterization"
+#~ msgstr "蒸馏曲线表征"
+
+#~ msgid "Characterize Assay and Create Compounds"
+#~ msgstr "表征评价数据并创建组分"
+
+#~ msgid "Enter at least two curve points."
+#~ msgstr "请至少输入两个曲线点。"
+
+#~ msgid "Generating compounds, please wait..."
+#~ msgstr "正在生成组分，请稍候..."
+
+#~ msgid "Characterization discarded."
+#~ msgstr "表征已放弃。"
+
+#~ msgid "Assay Quality Check"
+#~ msgstr "评价数据质量检查"
+
+#~ msgid "Add Compounds"
+#~ msgstr "添加组分"
+
+#~ msgid "Discard"
+#~ msgstr "放弃"
+
+#~ msgid "Export Generated Compounds to XML Database (Cancel to skip)"
+#~ msgstr "将生成的组分导出到 XML 数据库（取消则跳过）"
+
+#~ msgid "Petroleum C7+ C_haracterization..."
+#~ msgstr "石油 C7+ 表征(_H)..."
+
+#~ msgid "_Distillation Curve Characterization..."
+#~ msgstr "蒸馏曲线表征(_D)..."
+
+#~ msgid "Bulk Add Pseudo_compounds..."
+#~ msgstr "批量添加虚拟组分(_C)..."
+
+#~ msgid "Petroleum _Assay Manager..."
+#~ msgstr "石油评价数据管理器(_A)..."
+
+#~ msgid "Pol_ymer Characterization..."
+#~ msgstr "聚合物表征(_Y)..."
+
+#, csharp-format
+#~ msgid "Average NBP ({0})"
+#~ msgstr "平均NBP（{0}）"
+
+#, csharp-format
+#~ msgid "Normal Boiling Point ({0})"
+#~ msgstr "正常沸点（{0}）"
+
+#, csharp-format
+#~ msgid "Error reading the defined composition: {0}"
+#~ msgstr "读取已定义组成时出错：{0}"
+
+#, csharp-format
+#~ msgid "The defined composition could not be combined with the pseudocompounds: {0}"
+#~ msgstr "无法将已定义组成与虚拟组分合并：{0}"
+
+#, csharp-format
+#~ msgid "Material stream '{0}' added with {1} generated compound(s) and {2} defined compound(s) taking {3:N2} mol % of the fluid."
+#~ msgstr "已添加物流'{0}'，包含{1}个生成的组分和{2}个已定义的组分，后者占流体的{3:N2} mol %。"
+
+#~ msgid "Assay Identification"
+#~ msgstr "油样标识"
+
+#~ msgid "Assay Properties"
+#~ msgstr "油样性质"
+
+#~ msgid "Initial Values for Property Distribution"
+#~ msgstr "性质分布的初始值"
+
+#~ msgid "Defined Composition"
+#~ msgstr "已定义组成"
+
+#~ msgid "Select the methods used to calculate the compound properties."
+#~ msgstr "选择用于计算组分性质的方法。"
+
+#~ msgid "Define at least one of the three properties below so a property distribution can be calculated. Leave a value at zero if it is not available."
+#~ msgstr "请至少定义下列三个性质之一，以便计算性质分布。如果某个值不可用，请保持为零。"
+
+#~ msgid "Molar weight of the lightest compound in the assay."
+#~ msgstr "油样中最轻组分的摩尔质量。"
+
+#~ msgid "Specific gravity of the lightest compound in the assay."
+#~ msgstr "油样中最轻组分的相对密度。"
+
+#~ msgid "Normal boiling point of the lightest compound in the assay."
+#~ msgstr "油样中最轻组分的正常沸点。"
+
+#~ msgid "Optional bulk contaminant and PNA composition data attached to the generated assay. Used by downstream refinery models; it does not affect C7+ pseudocompound generation."
+#~ msgstr "附加到所生成油样的可选总体污染物和PNA组成数据。下游炼油模型会使用这些数据；它们不会影响C7+虚拟组分的生成。"
+
+#~ msgid "What the analysis of the fluid reports compound by compound before the plus fraction takes over: the inerts and the light hydrocarbons, each with its fraction of the whole fluid. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty to characterize the plus fraction on its own, as before."
+#~ msgstr "流体分析在Plus馏分接管之前逐个组分报告的内容：惰性组分和轻烃，每个都带有其占整个流体的分数。每个组分添加一行，并在旁边填写其百分数；如果某个组分尚不在模拟中，则会在执行表征时添加。将列表留空，则像以前一样单独对Plus馏分进行表征。"
+
+#~ msgid "Every compound here has to be lighter than the plus fraction: the molar weight above is where that fraction starts. The pseudocomponents then take what the defined composition leaves, in the proportions the distribution gave them."
+#~ msgstr "此处的每个组分都必须比Plus馏分更轻：上面的摩尔质量是该馏分的起点。然后，虚拟组分取走已定义组成所剩余的部分，其比例由分布给出。"
+
+#~ msgid "Number of pseudocompounds that together represent the assay. They are added to the simulation, and a material stream is created holding the distributed amounts."
+#~ msgstr "共同代表该油样的虚拟组分数量。它们会被添加到模拟中，并创建一条包含分配后各量的物流。"
+
+#~ msgid "Number of Compounds"
+#~ msgstr "组分数"
+
+#~ msgid "Composition Basis"
+#~ msgstr "组成基准"
+
+#~ msgid "Petroleum C7+ Characterization"
+#~ msgstr "石油C7+表征"
+
+#~ msgid "Define at least one assay property (molar weight, specific gravity or average NBP)."
+#~ msgstr "请至少定义一个油样性质（摩尔质量、相对密度或平均NBP）。"
+
+#, csharp-format
+#~ msgid "{0} cuts  |  Mn = {1:N0}, Mw = {2:N0} g/mol (target Mw = {3:N0}){4}"
+#~ msgstr "{0}个切割段  |  Mn = {1:N0}，Mw = {2:N0} g/mol（目标Mw = {3:N0}）{4}"
+
+#, csharp-format
+#~ msgid "Could not characterize: {0}"
+#~ msgstr "无法进行表征：{0}"
+
+#, csharp-format
+#~ msgid "Copolymer '{0}' added ({1:F0}% B, Mn={2:N0})."
+#~ msgstr "已添加共聚物'{0}'（B占{1:F0}%，Mn={2:N0}）。"
+
+#, csharp-format
+#~ msgid "Could not add copolymer: {0}"
+#~ msgstr "无法添加共聚物：{0}"
+
+#, csharp-format
+#~ msgid "{0} cut(s) added to the simulation."
+#~ msgstr "已向模拟添加{0}个切割段。"
+
+#, csharp-format
+#~ msgid "Could not add cuts: {0}"
+#~ msgstr "无法添加切割段：{0}"
+
+#~ msgid "Polymer Characterization"
+#~ msgstr "聚合物表征"
+
+#~ msgid "Copolymer (PC-SAFT)"
+#~ msgstr "共聚物（PC-SAFT）"
+
+#~ msgid "Cuts a polymer into pseudo-components along a molar-mass distribution (Schulz-Zimm or log-normal) so a polydisperse polymer can be modelled as a mixture of cuts of the same chemistry. A log-normal target needs enough cuts to reach the polydispersity (two cuts reach at most Mw/Mn = 2)."
+#~ msgstr "沿摩尔质量分布（Schulz-Zimm或对数正态）将聚合物切分为虚拟组分，从而可将多分散聚合物建模为化学组成相同的各切割段的混合物。对数正态目标需要足够多的切割段才能达到所需的多分散性（两个切割段最多只能达到Mw/Mn = 2）。"
+
+#~ msgid "Each cut shares the base polymer CAS, so the equation of state reuses its parameters and only the molar mass (segment number) differs. The cut mole fractions are the polymer's relative distribution; set the feed with them once the cuts are added."
+#~ msgstr "每个切割段与基础聚合物共用同一个CAS号，因此状态方程会重用其参数，只有摩尔质量（链段数）不同。各切割段的摩尔分数就是聚合物的相对分布；添加切割段后，请用它们来设定进料。"
+
+#~ msgid "Define a random or alternating copolymer of two repeat units. PC-SAFT models it at the segment level, reusing the two homopolymers' parameters. Add a PC-SAFT property package to the flowsheet first."
+#~ msgstr "定义由两种重复单元组成的无规或交替共聚物。PC-SAFT在链段层面对其建模，并重用两种均聚物的参数。请先向流程图添加PC-SAFT物性包。"
+
+#~ msgid "Number-average Mn (g/mol)"
+#~ msgstr "数均Mn（g/mol）"
+
+#~ msgid "Polydispersity Mw / Mn"
+#~ msgstr "多分散性Mw / Mn"
+
+#~ msgid "Mass % of B"
+#~ msgstr "B的质量%"
+
+#~ msgid "Copolymer Mn (g/mol)"
+#~ msgstr "共聚物Mn（g/mol）"
+
+#~ msgid "Base polymer"
+#~ msgstr "基础聚合物"
+
+#~ msgid "Repeat unit A"
+#~ msgstr "重复单元A"
+
+#~ msgid "Repeat unit B"
+#~ msgstr "重复单元B"
+
+#~ msgid "Sequence"
+#~ msgstr "序列"
+
+#~ msgid "Random"
+#~ msgstr "无规"
+
+#~ msgid "Alternating"
+#~ msgstr "交替"
+
+#~ msgid "Preview Cuts"
+#~ msgstr "预览切割段"
+
+#~ msgid "Add Cuts to Simulation"
+#~ msgstr "将切割段添加到模拟"
+
+#~ msgid "Add Copolymer to Simulation"
+#~ msgstr "将共聚物添加到模拟"
+
+#~ msgid "Pseudo-component"
+#~ msgstr "虚拟组分"
+
+#~ msgid "Molar mass (g/mol)"
+#~ msgstr "摩尔质量（g/mol）"
+
+#~ msgid "Mole fraction"
+#~ msgstr "摩尔分数"
+
+#~ msgid "Mass fraction"
+#~ msgstr "质量分数"
+
+#~ msgid "Select a base polymer."
+#~ msgstr "请选择基础聚合物。"
+
+#~ msgid "Mn must be positive and the polydispersity greater than one."
+#~ msgstr "Mn必须为正，多分散性必须大于1。"
+
+#~ msgid "The base compound is not editable."
+#~ msgstr "基础组分不可编辑。"
+
+#~ msgid "Select both repeat units."
+#~ msgstr "请选择两个重复单元。"
+
+#~ msgid "Choose two different repeat units."
+#~ msgstr "请选择两个不同的重复单元。"
+
+#~ msgid "Mn must be positive."
+#~ msgstr "Mn必须为正。"
+
+#~ msgid "Mass % of B must be between 0 and 100."
+#~ msgstr "B的质量%必须在0到100之间。"
+
+#~ msgid "Repeat units not found."
+#~ msgstr "未找到重复单元。"
+
+#~ msgid "Add a PC-SAFT property package to the flowsheet first, then build the copolymer."
+#~ msgstr "请先向流程图添加PC-SAFT物性包，然后再构建共聚物。"
+
+#~ msgid "Start Bulk C7+ Petroleum Characterization Utility"
+#~ msgstr "启动 C7+ 石油整体表征工具"
+
+#~ msgid "Open Assay Manager"
+#~ msgstr "打开原油评价管理器"
+
+#~ msgid "Start Distillation Curves Petroleum Characterization Utility"
+#~ msgstr "启动基于蒸馏曲线的石油表征工具"
 
 #~ msgid "Per C-mol, referenced to CO2 / H2O / NH3 / SO4 (Roels-Heijnen): 4 + H/C - 2 O/C - 3 N/C + 6 S/C. Carbohydrate is about 4.00, yeast and bacteria about 4.2, lipid-rich biomass above 5."
 #~ msgstr "每 C-mol，以 CO2 / H2O / NH3 / SO4 为参考（Roels-Heijnen）：4 + H/C - 2 O/C - 3 N/C + 6 S/C。碳水化合物约为 4.00，酵母和细菌约为 4.2，富含脂质的生物质高于 5。"

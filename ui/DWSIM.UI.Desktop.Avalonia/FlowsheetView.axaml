@@ -59,11 +59,7 @@
         <MenuItem Header="Create C_ompound..."       Name="MenuCreateCompound" />
         <MenuItem Header="Create _Biomass Compound..." Name="MenuBiomassCompound" />
         <Separator />
-        <MenuItem Header="Petroleum C7+ C_haracterization..." Name="MenuPetroleumChar" />
-        <MenuItem Header="_Distillation Curve Characterization..." Name="MenuDistCurve" />
-        <MenuItem Header="Bulk Add Pseudo_compounds..." Name="MenuBulkPseudos" />
-        <MenuItem Header="Petroleum _Assay Manager..."  Name="MenuAssayManager" />
-        <MenuItem Header="Pol_ymer Characterization..." Name="MenuPolymerChar" />
+        <MenuItem Header="Fluid C_haracterization..." Name="MenuFluidChar" />
         <MenuItem Header="_Pure Compound Properties..." Name="MenuPureComp" />
         <Separator />
         <MenuItem Header="_Reaction Manager..."      Name="MenuReactions" />

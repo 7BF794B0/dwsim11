@@ -938,9 +938,9 @@ public partial class SimulationSettingsWindow : Window
         BtnImportOnline.Click += async (_, _) => await CreateCompoundAsync(DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartSource, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.SourceChemeo);
         BtnImportChEDL.Click += async (_, _) => await CreateCompoundAsync(DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartSource, DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.SourceThermo);
 
-        BtnBulkC7.Click += (_, _) => new BulkPseudocompoundsWindow(_flowsheet).Show(this);
-        BtnAssayManager.Click += (_, _) => new AssayManagerWindow(_flowsheet).Show(this);
-        BtnDistCurves.Click += (_, _) => new DistillationCurveWindow(_flowsheet).Show(this);
+        BtnBulkC7.Click += async (_, _) => { await FluidCharacterizationActions.RunAsync(this, _flowsheet, DWSIM.Automation.DynamicRunner.Wizards.FluidCharacterizationWizard.StartBulk); PopulateCompounds(); };
+        BtnAssayManager.Click += async (_, _) => { await FluidCharacterizationActions.RunAsync(this, _flowsheet, DWSIM.Automation.DynamicRunner.Wizards.FluidCharacterizationWizard.StartAssay); PopulateCompounds(); };
+        BtnDistCurves.Click += async (_, _) => { await FluidCharacterizationActions.RunAsync(this, _flowsheet, DWSIM.Automation.DynamicRunner.Wizards.FluidCharacterizationWizard.StartCurve); PopulateCompounds(); };
 
         // ---- Thermodynamics ----
         // Add a package only on a deliberate pick from the open dropdown, not on SelectionChanged:

@@ -71,6 +71,7 @@ internal sealed class NewSimulationActions : IWizardActionHost
         NewSimulationWizard.Actions.ImportJson,
         NewSimulationWizard.Actions.ImportThermoData,
         NewSimulationWizard.Actions.Petroleum,
+        NewSimulationWizard.Actions.DistillationCurves,
         NewSimulationWizard.Actions.Unifac,
         NewSimulationWizard.Actions.ConfigurePackage,
         NewSimulationWizard.Actions.EditUnits,
@@ -105,7 +106,12 @@ internal sealed class NewSimulationActions : IWizardActionHost
                 break;
             case NewSimulationWizard.Actions.Petroleum:
                 if (_flowsheet.PropertyPackages.Count == 0) s.AddPackage("Peng-Robinson (PR)");
-                await new BulkPseudocompoundsWindow(_flowsheet).ShowDialog(owner);
+                await FluidCharacterizationActions.RunAsync(owner, _flowsheet, DWSIM.Automation.DynamicRunner.Wizards.FluidCharacterizationWizard.StartBulk);
+                s.CompoundsChanged();
+                break;
+            case NewSimulationWizard.Actions.DistillationCurves:
+                if (_flowsheet.PropertyPackages.Count == 0) s.AddPackage("Peng-Robinson (PR)");
+                await FluidCharacterizationActions.RunAsync(owner, _flowsheet, DWSIM.Automation.DynamicRunner.Wizards.FluidCharacterizationWizard.StartCurve);
                 s.CompoundsChanged();
                 break;
             case NewSimulationWizard.Actions.Unifac:

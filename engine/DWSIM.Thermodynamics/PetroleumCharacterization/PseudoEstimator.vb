@@ -1,4 +1,4 @@
-'    Bulk Pseudocompound Property Estimator
+﻿'    Bulk Pseudocompound Property Estimator
 '    Copyright 2025 Daniel Wagner O. de Medeiros
 '
 '    This file is part of DWSIM.
@@ -157,53 +157,6 @@ Namespace Utilities.PetroleumCharacterization
 
             comp.IsPF = 1
 
-            Dim tc, pc, af As Double
-
-            If input.Tc.HasValue Then
-                tc = input.Tc.Value
-            Else
-                Select Case TcMethod
-                    Case "Riazi (2005)"
-                        tc = PropertyMethods.Tc_Riazi(tb, sg)
-                    Case "Lee-Kesler (1976)"
-                        tc = PropertyMethods.Tc_LeeKesler(tb, sg)
-                    Case "Farah (2006)"
-                        tc = PropertyMethods.Tc_Farah(comp.PF_vA.GetValueOrDefault, comp.PF_vB.GetValueOrDefault, tb, sg)
-                    Case Else
-                        tc = PropertyMethods.Tc_RiaziDaubert(tb, sg)
-                End Select
-            End If
-
-            If input.Pc.HasValue Then
-                pc = input.Pc.Value
-            Else
-                Select Case PcMethod
-                    Case "Riazi (2005)"
-                        pc = PropertyMethods.Pc_Riazi(tb, sg)
-                    Case "Lee-Kesler (1976)"
-                        pc = PropertyMethods.Pc_LeeKesler(tb, sg)
-                    Case "Farah (2006)"
-                        pc = PropertyMethods.Pc_Farah(comp.PF_vA.GetValueOrDefault, comp.PF_vB.GetValueOrDefault, tb, sg)
-                    Case Else
-                        pc = PropertyMethods.Pc_RiaziDaubert(tb, sg)
-                End Select
-            End If
-
-            If input.AF.HasValue Then
-                af = input.AF.Value
-            Else
-                Select Case AFMethod
-                    Case "Korsten (2000)"
-                        af = PropertyMethods.AcentricFactor_Korsten(tc, pc, tb)
-                    Case Else
-                        af = PropertyMethods.AcentricFactor_LeeKesler(tc, pc, tb)
-                End Select
-            End If
-
-            comp.Critical_Temperature = tc
-            comp.Critical_Pressure = pc
-            comp.Acentric_Factor = af
-
             If input.xP.HasValue OrElse input.xN.HasValue OrElse input.xA.HasValue Then
                 Dim p = input.xP.GetValueOrDefault
                 Dim n = input.xN.GetValueOrDefault
@@ -216,6 +169,11 @@ Namespace Utilities.PetroleumCharacterization
                 End If
             End If
 
+            Methods.PseudoBuilder.FinalizeCompoundProperties(comp, TcMethod, PcMethod, AFMethod, input.Tc, input.Pc, input.AF)
+            comp.Name = input.Name
+
+            Dim tc = comp.Critical_Temperature, pc = comp.Critical_Pressure, af = comp.Acentric_Factor
+
             If input.Contaminants IsNot Nothing Then
                 For ck = 0 To Math.Min(input.Contaminants.Length, ContaminantKeys.Length) - 1
                     If Not input.Contaminants(ck).HasValue Then Continue For
@@ -224,28 +182,6 @@ Namespace Utilities.PetroleumCharacterization
                     d(ContaminantKeys(ck)) = input.Contaminants(ck).Value
                 Next
             End If
-
-            comp.PF_Watson_K = (1.8 * tb) ^ (1 / 3) / sg
-            comp.Critical_Compressibility = prop.Zc1(af)
-            comp.Critical_Volume = 8314 * comp.Critical_Compressibility * tc / pc
-            comp.Z_Rackett = prop.Zc1(af)
-            If comp.Z_Rackett < 0 Then comp.Z_Rackett = 0.2
-
-            Dim gl As New Utilities.PetroleumCharacterization.Methods.GL
-            Dim tmp = gl.calculate_Hf_Sf(sg, mw, tb)
-
-            comp.Formula = "C" & CDbl(tmp(2)).ToString("N2") & "H" & CDbl(tmp(3)).ToString("N2")
-            comp.IG_Enthalpy_of_Formation_25C = tmp(0)
-            comp.IG_Entropy_of_Formation_25C = tmp(1)
-            comp.IG_Gibbs_Energy_of_Formation_25C = tmp(0) - 298.15 * tmp(1)
-
-            Dim hyp As New Utilities.Hypos.Methods.HYP
-
-            comp.HVap_A = hyp.DHvb_Vetere(tc, pc, tb) / mw
-
-            comp.Chao_Seader_Acentricity = af
-            comp.Chao_Seader_Solubility_Parameter = ((comp.HVap_A * mw - 8.314 * tb) * 238.846 * prop.liq_dens_rackett(tb, tc, pc, af, mw) / mw / 1000000.0) ^ 0.5
-            comp.Chao_Seader_Liquid_Molar_Volume = 1 / prop.liq_dens_rackett(tb, tc, pc, af, mw) * mw / 1000 * 1000000.0
 
             comp.ID = New Random(index).Next(1000000)
 

@@ -24,7 +24,10 @@ Namespace Utilities.PetroleumCharacterization.Methods
         Public Shared Sub FinalizeCompoundProperties(cprop As ConstantProperties,
                                                      tcMethod As String,
                                                      pcMethod As String,
-                                                     afMethod As String)
+                                                     afMethod As String,
+                                                     Optional tcGiven As Double? = Nothing,
+                                                     Optional pcGiven As Double? = Nothing,
+                                                     Optional afGiven As Double? = Nothing)
 
             Dim gl As New Utilities.PetroleumCharacterization.Methods.GL
             Dim hyp As New Utilities.Hypos.Methods.HYP
@@ -55,7 +58,7 @@ Namespace Utilities.PetroleumCharacterization.Methods
                     Case "Lee-Kesler (1976)"
                         .Critical_Temperature = PropertyMethods.Tc_LeeKesler(.NBP, .PF_SG)
                     Case "Farah (2006)"
-                        .Critical_Temperature = PropertyMethods.Tc_Farah(.PF_vA, .PF_vB, .NBP, .PF_SG)
+                        .Critical_Temperature = PropertyMethods.Tc_Farah(.PF_vA, .PF_vB, .PF_SG, .NBP)
                     Case "Twu (1984)"
                         .Critical_Temperature = PropertyMethods.Tc_Twu(.NBP, .PF_SG)
                     Case "PNA-Weighted (Riazi)"
@@ -68,6 +71,8 @@ Namespace Utilities.PetroleumCharacterization.Methods
                 Select Case pcMethod
                     Case "Riazi-Daubert (1985)"
                         .Critical_Pressure = PropertyMethods.Pc_RiaziDaubert(.NBP, .PF_SG)
+                    Case "Riazi (2005)"
+                        .Critical_Pressure = PropertyMethods.Pc_Riazi(.NBP, .PF_SG)
                     Case "Lee-Kesler (1976)"
                         .Critical_Pressure = PropertyMethods.Pc_LeeKesler(.NBP, .PF_SG)
                     Case "Farah (2006)"
@@ -89,6 +94,19 @@ Namespace Utilities.PetroleumCharacterization.Methods
                     Case Else
                         .Acentric_Factor = PropertyMethods.AcentricFactor_LeeKesler(.Critical_Temperature, .Critical_Pressure, .NBP)
                 End Select
+
+                If tcGiven.HasValue Then .Critical_Temperature = tcGiven.Value
+                If pcGiven.HasValue Then .Critical_Pressure = pcGiven.Value
+                If afGiven.HasValue Then
+                    .Acentric_Factor = afGiven.Value
+                ElseIf tcGiven.HasValue OrElse pcGiven.HasValue Then
+                    Select Case afMethod
+                        Case "Korsten (2000)"
+                            .Acentric_Factor = PropertyMethods.AcentricFactor_Korsten(.Critical_Temperature, .Critical_Pressure, .NBP)
+                        Case Else
+                            .Acentric_Factor = PropertyMethods.AcentricFactor_LeeKesler(.Critical_Temperature, .Critical_Pressure, .NBP)
+                    End Select
+                End If
 
                 .PF_Watson_K = (1.8 * .NBP.GetValueOrDefault) ^ (1 / 3) / .PF_SG.GetValueOrDefault
 
@@ -146,7 +164,7 @@ Namespace Utilities.PetroleumCharacterization.Methods
             Dim pp As PropertyPackages.PropertyPackage
             Dim fzra, fw, fprvs, fsrkvs As Double
 
-            If flowsheet.PropertyPackages.Count > 0 Then
+            If flowsheet IsNot Nothing AndAlso flowsheet.PropertyPackages.Count > 0 Then
                 pp = CType(flowsheet.PropertyPackages.Values.First(), PropertyPackages.PropertyPackage)
             Else
                 pp = New PropertyPackages.PengRobinsonPropertyPackage()

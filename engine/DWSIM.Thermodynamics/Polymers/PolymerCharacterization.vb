@@ -1,3 +1,6 @@
+Imports System.Collections
+Imports System.Linq
+Imports DWSIM.Localization
 Imports DotNumerics.LinearAlgebra
 
 Namespace Polymers
@@ -276,6 +279,66 @@ Namespace Polymers
                 cuts.Add(c)
             Next
             Return cuts
+
+        End Function
+
+        ''' <summary>
+        ''' Builds a copolymer of two repeat units as one compound: a clone of the first unit at the copolymer's
+        ''' number-average molar mass, with a CAS of its own. The PC-SAFT packages of the flowsheet learn its
+        ''' composition and sequence through <see cref="RegisterCopolymer"/>.
+        ''' </summary>
+        ''' <param name="massFractionB">Mass fraction of the second unit, between 0 and 1.</param>
+        ''' <param name="alternating">True for an alternating sequence, False for a random one.</param>
+        Public Shared Function BuildCopolymer(unitA As BaseClasses.ConstantProperties, unitB As BaseClasses.ConstantProperties,
+                                              massFractionB As Double, Mn As Double, alternating As Boolean,
+                                              ByRef composition As String) As BaseClasses.ConstantProperties
+
+            If massFractionB <= 0.0 OrElse massFractionB >= 1.0 Then Throw New ArgumentException(L10n.T("Mass % of B must be between 0 and 100."))
+            If Mn <= 0.0 Then Throw New ArgumentException(L10n.T("Enter a valid copolymer Mn."))
+            If unitA.Name = unitB.Name Then Throw New ArgumentException(L10n.T("Choose two different repeat units."))
+
+            Dim ci = Globalization.CultureInfo.InvariantCulture
+            composition = String.Format("{0}:{1};{2}:{3}", unitA.CAS_Number, (1.0 - massFractionB).ToString(ci), unitB.CAS_Number, massFractionB.ToString(ci))
+
+            Dim cp = DirectCast(unitA.Clone(), BaseClasses.ConstantProperties)
+            ' the repeat-unit polymer's heat capacity is per kmol at its own Mn: SetMolarMass keeps it per kg
+            SetMolarMass(cp, Mn)
+            cp.Name = String.Format("Poly({0}-co-{1})", unitA.Name, unitB.Name)
+            cp.CAS_Number = "COPO-" & Guid.NewGuid().ToString("N").Substring(0, 8)
+            cp.OriginalDB = "User"
+            cp.CurrentDB = "User"
+            If String.IsNullOrEmpty(cp.Formula) OrElse Not cp.Formula.TrimEnd().EndsWith("n") Then cp.Formula = "(copolymer)n"
+            Return cp
+
+        End Function
+
+        ''' <summary>
+        ''' Gives a copolymer's parameters to every PC-SAFT package of the flowsheet, so that it reads the
+        ''' segments of the two repeat units. Returns how many packages took it.
+        ''' </summary>
+        Public Shared Function RegisterCopolymer(flowsheet As Interfaces.IFlowsheet, copolymer As Interfaces.ICompoundConstantProperties,
+                                                 composition As String, alternating As Boolean) As Integer
+
+            Dim n = 0
+            For Each pk In flowsheet.PropertyPackages.Values
+                Dim t = pk.GetType()
+                If t.Name <> "PCSAFT2PropertyPackage" AndAlso (t.BaseType Is Nothing OrElse t.BaseType.Name <> "PCSAFT2PropertyPackage") Then Continue For
+                Dim prop = t.GetProperty("CompoundParameters")
+                If prop Is Nothing Then Continue For
+                Dim dict = TryCast(prop.GetValue(pk), IDictionary)
+                If dict Is Nothing Then Continue For
+                Dim paramType = t.Assembly.GetTypes().FirstOrDefault(Function(x) x.Name = "PCSParam")
+                If paramType Is Nothing Then Continue For
+                Dim p = Activator.CreateInstance(paramType)
+                paramType.GetField("casno").SetValue(p, copolymer.CAS_Number)
+                paramType.GetField("compound").SetValue(p, copolymer.Name)
+                paramType.GetField("mw").SetValue(p, copolymer.Molar_Weight)
+                paramType.GetField("copolymer").SetValue(p, composition)
+                paramType.GetField("coseq").SetValue(p, If(alternating, "alternating", "random"))
+                dict(copolymer.CAS_Number) = p
+                n += 1
+            Next
+            Return n
 
         End Function
 

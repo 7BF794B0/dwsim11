@@ -13142,11 +13142,11 @@ msgstr "請使用組分資料庫中的名稱，例如 Methane 或 Carbon dioxide
 msgid "Add at least one compound."
 msgstr "請至少新增一個組分。"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Compound"
 msgstr "組分"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Mole fraction"
 msgstr "摩爾分數"
 
@@ -13382,7 +13382,7 @@ msgstr "組分資料庫中沒有以下組分：{0}。"
 msgid "New Dynamic Simulation"
 msgstr "新建動態模擬"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "起點"
 
@@ -14201,7 +14201,7 @@ msgstr "下載資料庫"
 msgid "Results"
 msgstr "結果"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Name"
 msgstr "名稱"
 
@@ -14341,11 +14341,11 @@ msgstr "估算"
 msgid "Property"
 msgstr "性質"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
 msgid "Value"
 msgstr "值"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Unit"
 msgstr "單位"
 
@@ -14406,7 +14406,7 @@ msgstr "係數"
 msgid "Measured points"
 msgstr "實測點"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Import the points from a file"
 msgstr "從檔案匯入資料點"
 
@@ -14422,7 +14422,7 @@ msgstr "擬合方程"
 msgid "Clear the Points"
 msgstr "清除資料點"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Review"
 msgstr "檢查"
 
@@ -14474,7 +14474,7 @@ msgstr "將化合物新增到使用者資料庫（XML）"
 msgid "A compound of the same name in the file is replaced."
 msgstr "檔案中的同名化合物將被替換。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Database file"
 msgstr "資料庫檔案"
 
@@ -14502,7 +14502,7 @@ msgstr "研究會儲存基團、資料點和建立器中的選項，以便您再
 msgid "Pick the file of the compound."
 msgstr "請選擇化合物檔案。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Pick the database file."
 msgstr "請選擇資料庫檔案。"
 
@@ -14510,11 +14510,11 @@ msgstr "請選擇資料庫檔案。"
 msgid "Pick at least one thing for Finish to do with the compound."
 msgstr "請至少選擇一項「完成」對化合物執行的操作。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Done"
 msgstr "完成"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Finish did the following:"
 msgstr "「完成」執行了以下操作："
 
@@ -14713,7 +14713,7 @@ msgstr "固體"
 msgid "A solid compound has a melting point, a boiling point and a critical point far above any process temperature, so it doesn't melt or vaporize in a process. Give it the values that the energy balances use."
 msgstr "固體化合物的熔點、沸點和臨界點遠高於任何工藝溫度，因此在工藝過程中不會熔化或汽化。請為其輸入能量衡算所用的數值。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Molar weight"
 msgstr "摩爾質量"
 
@@ -14990,11 +14990,11 @@ msgstr "正常沸點：{0} K"
 msgid "Normal boiling point"
 msgstr "正常沸點"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Critical temperature"
 msgstr "臨界溫度"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Critical pressure"
 msgstr "臨界壓力"
 
@@ -15006,7 +15006,7 @@ msgstr "臨界壓縮因子"
 msgid "Rackett compressibility"
 msgstr "Rackett 壓縮因子"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Acentric factor"
 msgstr "偏心因子"
 
@@ -15082,7 +15082,7 @@ msgstr "臨界壓力非常低。請檢查其單位是否與表格中的單位一
 msgid "The acentric factor and the Chao-Seader parameters follow from the boiling point and the critical point, so they change when you change those values."
 msgstr "偏心因子和 Chao-Seader 參數由沸點和臨界點計算得出，因此修改這些值時它們也會隨之改變。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Temperature"
 msgstr "溫度"
 
@@ -15112,7 +15112,7 @@ msgstr "請至少輸入 {0} 個{1}資料點，或由計算引擎估算。"
 msgid "The property can't be calculated yet. Give the compound its constants first."
 msgstr "暫時無法計算該性質。請先為化合物輸入常數。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 #, csharp-format
 msgid "Temperature ({0})"
 msgstr "溫度（{0}）"
@@ -15204,7 +15204,7 @@ msgstr "DWSIM 每次啟動時都會從 {0} 載入該化合物。"
 msgid "The study was saved to {0}."
 msgstr "研究已儲存到 {0}。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 #, csharp-format
 msgid "Finish couldn't complete: {0}"
 msgstr "「完成」未能執行完畢：{0}"
@@ -15398,7 +15398,7 @@ msgstr "擬合液相線溫度"
 msgid "Fit the solidus temperatures"
 msgstr "擬合固相線溫度"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Spreadsheet or Text File"
 msgstr "電子表格或文本檔案"
 
@@ -15415,7 +15415,7 @@ msgstr "無法匯入 {0}：{1}"
 msgid "An import replaces the points of the table"
 msgstr "匯入會替換表格中的資料點"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Paste From the Clipboard"
 msgstr "從剪貼簿貼上"
 
@@ -15431,7 +15431,7 @@ msgstr "搜尋本地資料庫..."
 msgid "Use All Points"
 msgstr "使用所有資料點"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Clear the Table"
 msgstr "清空表格"
 
@@ -15810,7 +15810,7 @@ msgstr "x1 和 y1 是 {0} 在液相和氣相中的摩爾分數。可以用 Ctrl+
 msgid "the first compound"
 msgstr "第一個組分"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "the clipboard"
 msgstr "剪貼簿"
 
@@ -15819,7 +15819,7 @@ msgstr "剪貼簿"
 msgid "The columns of {0} weren't recognized. Name them T, P, x1 and y1, or put them in the order of the table."
 msgstr "無法識別 {0} 的列。請將它們命名為 T、P、x1 和 y1，或者按表格的順序排列。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 #, csharp-format
 msgid "{0} doesn't have any number in the recognized columns."
 msgstr "{0} 中已識別的列裡沒有任何數字。"
@@ -16086,7 +16086,7 @@ msgid "Best so far"
 msgstr "當前最佳"
 
 #. the dynamic specification of a stream that holds its pressure.
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
 msgid "Pressure"
 msgstr "壓力"
 
@@ -16696,7 +16696,7 @@ msgstr "在動態模式下，閥門依據其兩側的壓力計算流量，因此
 msgid "Valve"
 msgstr "閥門"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Mass flow"
 msgstr "質量流量"
 
@@ -16927,6 +16927,809 @@ msgstr "正在按穩態求解模擬..."
 msgid "{0}: starts from the current state, because the stored state {1} comes from before the changes"
 msgstr "{0}：從目前狀態開始，因為儲存的狀態 {1} 來自變更之前"
 
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Fluid Characterization"
+msgstr "流體表徵"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Sulfur"
+msgstr "硫"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Nitrogen"
+msgstr "氮氣"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Mercaptan sulfur"
+msgstr "硫醇硫"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Nickel"
+msgstr "鎳"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Vanadium"
+msgstr "釩"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Iron"
+msgstr "鐵"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Sodium"
+msgstr "鈉"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Conradson carbon residue"
+msgstr "康氏殘炭"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Asphaltenes (n-C7)"
+msgstr "瀝青質（n-C7）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Total acid number"
+msgstr "總酸值"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick what you know about the fluid. The wizard makes the pseudocomponents from it, and you review them before anything goes into the simulation."
+msgstr "選擇您已知的流體資料。嚮導會據此生成虛擬組分，在向模擬新增任何內容之前，您可以先檢查這些虛擬組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Bulk Properties of a Plus Fraction"
+msgstr "Plus 餾分的整體性質"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give the molar weight, the specific gravity or the boiling point of a C7+ fraction. The wizard splits it into pseudocomponents with gamma distributions."
+msgstr "給出 C7+ 餾分的摩爾質量、相對密度或沸點。嚮導會按 gamma 分佈將其拆分為虛擬組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Distillation Curve"
+msgstr "蒸餾曲線"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type, paste or import a TBP, ASTM D86, D1160, D2887 or EFV curve. The wizard cuts it into pseudocomponents."
+msgstr "輸入、貼上或匯入 TBP、ASTM D86、D1160、D2887 或 EFV 曲線。嚮導會將其切割為虛擬組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Table of Pseudocomponents"
+msgstr "虛擬組分表"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type or paste one row per pseudocomponent with what you know of it (MW, NBP, SG, the critical point). The correlations fill in the rest."
+msgstr "每個虛擬組分輸入或貼上一行，填寫已知的資料（MW、NBP、SG、臨界點）。其餘資料由關聯式補全。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Saved Assay"
+msgstr "已儲存的評價資料"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Start from an assay saved in the simulation or in a file, and change it if you need to."
+msgstr "從模擬或檔案中儲存的評價資料開始，並按需修改。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Polymer"
+msgstr "聚合物"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Split a polymer into cuts along its molar mass distribution, or build a copolymer of two repeat units for PC-SAFT."
+msgstr "沿摩爾質量分佈將聚合物拆分為切割段，或為 PC-SAFT 構建由兩種重複單元組成的共聚物。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Open a simulation first."
+msgstr "請先開啟一個模擬。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Close the wizard without keeping the pseudocomponents? They aren't in the simulation yet."
+msgstr "要關閉嚮導而不保留虛擬組分嗎？它們尚未新增到模擬中。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick an assay of the simulation, or open an assay file. The next steps show its data, and you can change it before the characterization."
+msgstr "選擇模擬中的評價資料，或開啟評價資料檔案。後續步驟會顯示其資料，您可以在表徵之前進行修改。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Assay"
+msgstr "評價資料"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick an assay."
+msgstr "請選擇評價資料。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Kind"
+msgstr "類型"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Where"
+msgstr "位置"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Open an assay file"
+msgstr "開啟評價資料檔案"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Petroleum Assay"
+msgstr "石油評價資料"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Delete the Assay From the Simulation"
+msgstr "從模擬中刪除評價資料"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "(no name)"
+msgstr "（無名稱）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Distillation curve"
+msgstr "蒸餾曲線"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Bulk properties"
+msgstr "整體性質"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "This simulation"
+msgstr "本模擬"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "This simulation doesn't have any assay. Open an assay file, or go back and start from the bulk properties or from a curve."
+msgstr "本模擬中沒有任何評價資料。請開啟評價資料檔案，或返回上一步，從整體性質或曲線開始。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "Bulk properties: MW {0}, SG {1}."
+msgstr "整體性質：MW {0}，SG {1}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Bulk Properties"
+msgstr "整體性質"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give at least one of the molar weight, the specific gravity and the average boiling point of the plus fraction. The viscosities are optional."
+msgstr "請至少給出 Plus 餾分的摩爾質量、相對密度和平均沸點中的一項。黏度為可選項。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Specific gravity (60 F/60 F)"
+msgstr "相對密度（60 F/60 F）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The specific gravity has to be between 0.3 and 1.5."
+msgstr "相對密度必須在 0.3 到 1.5 之間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Average normal boiling point"
+msgstr "平均正常沸點"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Kinematic viscosity at the first temperature (optional)"
+msgstr "第一溫度下的運動黏度（可選）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "First temperature"
+msgstr "第一溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Kinematic viscosity at the second temperature (optional)"
+msgstr "第二溫度下的運動黏度（可選）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Second temperature"
+msgstr "第二溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Number of pseudocomponents"
+msgstr "虛擬組分數"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The number of pseudocomponents has to be between 1 and 100."
+msgstr "虛擬組分數必須在 1 到 100 之間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give the number of pseudocomponents."
+msgstr "請給出虛擬組分數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distribution starts at the molar weight"
+msgstr "分佈起始摩爾質量"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The lightest compound the plus fraction can hold. 80 to 90 suits a C7+ fraction."
+msgstr "Plus 餾分可包含的最輕組分。對於 C7+ 餾分，80 到 90 較為合適。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distribution starts at the specific gravity"
+msgstr "分佈起始相對密度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distribution starts at the boiling point"
+msgstr "分佈起始沸點"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "PNA analysis of the fraction (optional)"
+msgstr "餾分的 PNA 分析（可選）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Paraffins (%)"
+msgstr "烷烴（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Naphthenes (%)"
+msgstr "環烷烴（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Aromatics (%)"
+msgstr "芳烴（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Give at least one of the molar weight, the specific gravity and the boiling point of the fraction."
+msgstr "請至少給出餾分的摩爾質量、相對密度和沸點中的一項。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The molar weight has to be above the molar weight the distribution starts at."
+msgstr "摩爾質量必須高於分佈起始摩爾質量。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The specific gravity has to be above the specific gravity the distribution starts at."
+msgstr "相對密度必須高於分佈起始相對密度。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The boiling point has to be above the boiling point the distribution starts at."
+msgstr "沸點必須高於分佈起始沸點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type, paste or import the curve. The temperature column is required; the molar weight, the specific gravity, the viscosities and the PNA analysis of the points are optional."
+msgstr "輸入、貼上或匯入曲線。溫度列為必填項；各點的摩爾質量、相對密度、黏度和 PNA 分析為可選項。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Curve"
+msgstr "曲線"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "TBP (ASTM D2892)"
+msgstr "TBP（ASTM D2892）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "ASTM D86"
+msgstr "ASTM D86"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "ASTM D1160 (10 mmHg)"
+msgstr "ASTM D1160（10 mmHg）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Simulated distillation (ASTM D2887)"
+msgstr "模擬蒸餾（ASTM D2887）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Equilibrium flash vaporization (EFV)"
+msgstr "平衡閃蒸汽化（EFV）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distilled fraction is on the"
+msgstr "餾出分數的基準為"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "liquid volume basis"
+msgstr "液體體積基準"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "mole basis"
+msgstr "摩爾基準"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "mass basis"
+msgstr "質量基準"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type, paste or import the points of the curve."
+msgstr "輸入、貼上或匯入曲線上的點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Distilled (%)"
+msgstr "餾出（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "SG"
+msgstr "SG"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Viscosity 1"
+msgstr "黏度 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Viscosity 2"
+msgstr "黏度 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "P (%)"
+msgstr "P（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "N (%)"
+msgstr "N（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "A (%)"
+msgstr "A（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The SG column holds the density at 20 C (d20) instead of SG 60/60 F"
+msgstr "SG 列為 20 C 下的密度（d20），而不是 SG 60/60 F"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Temperature of viscosity 1"
+msgstr "黏度 1 的溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Temperature of viscosity 2"
+msgstr "黏度 2 的溫度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Watson K of the sample"
+msgstr "樣品的 Watson K"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Brings the D1160 curve from 10 mmHg to atmospheric pressure."
+msgstr "將 D1160 曲線從 10 mmHg 換算到常壓。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Molar weight of the sample (optional)"
+msgstr "樣品的摩爾質量（可選）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The molar weights of the cuts are scaled so that the sample has this molar weight."
+msgstr "按比例調整各切割段的摩爾質量，使樣品具有該摩爾質量。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "API gravity of the sample (optional)"
+msgstr "樣品的 API 重度（可選）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The specific gravities of the cuts are scaled so that the sample has this gravity. The EFV curve also needs it to convert to D86."
+msgstr "按比例調整各切割段的相對密度，使樣品具有該重度。將 EFV 曲線換算為 D86 時也需要該值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The curve shows up here once the table has points."
+msgstr "表格中有資料點後，曲線將顯示在此處。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "The distillation curve needs at least three points."
+msgstr "蒸餾曲線至少需要三個點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distilled fractions have to go up from one point to the next."
+msgstr "餾出分數必須逐點遞增。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The curve has to cover the distilled fractions from 10 % or less to 90 % or more."
+msgstr "曲線必須覆蓋從 10 % 或更低到 90 % 或更高的餾出分數。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pseudocomponents"
+msgstr "虛擬組分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "One row per pseudocomponent. Each row needs at least one of MW, NBP and SG; the correlations estimate what the row leaves empty, and the values it gives are kept."
+msgstr "每個虛擬組分一行。每行至少需要 MW、NBP 和 SG 中的一項；關聯式會估算該行留空的資料，並保留該行已給出的值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type, paste or import the pseudocomponents."
+msgstr "輸入、貼上或匯入虛擬組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Mole fraction (optional)"
+msgstr "摩爾分數（可選）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "NBP"
+msgstr "NBP"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Tc"
+msgstr "Tc"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pc"
+msgstr "Pc"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Import the pseudocomponents from a file"
+msgstr "從檔案匯入虛擬組分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give at least one pseudocomponent."
+msgstr "請至少給出一個虛擬組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/PseudoEstimator.vb
+#, csharp-format
+msgid "Row {0} ('{1}'): provide at least one of MW, NBP or SG."
+msgstr "第{0}行（'{1}'）：請至少提供MW、NBP或SG中的一個。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Light Ends and Contaminants"
+msgstr "輕組分和雜質"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The real compounds the analysis reports one by one (inerts, methane to the pentanes) and the contaminants of the whole fluid. Both are optional."
+msgstr "分析中逐一給出的真實組分（惰性組分、甲烷至戊烷）以及整個流體中的雜質。兩者均為可選項。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Light ends"
+msgstr "輕組分"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Fraction of the fluid (%)"
+msgstr "佔流體的分數（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The fractions are on the"
+msgstr "分數的基準為"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The curve covers the light ends (it was run on the whole crude)"
+msgstr "曲線已包含輕組分（曲線針對整個原油測定）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The cuts then start where the light ends stop, so that their share isn't counted twice. The light ends have to be on the basis of the curve."
+msgstr "這樣切割段將從輕組分結束處開始，避免其份額被重複計算。輕組分必須採用與曲線相同的基準。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Contaminants of the whole fluid (optional)"
+msgstr "整個流體中的雜質（可選）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Contaminant"
+msgstr "雜質"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The light ends add up to {0:N2} %, which leaves nothing for the pseudocomponents."
+msgstr "輕組分合計為 {0:N2} %，沒有給虛擬組分留下任何份額。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "The light ends are on the {0} basis and the curve is on the {1} basis. To cut the pseudocomponents above the light ends, give the light ends on the basis of the curve."
+msgstr "輕組分採用 {0} 基準，而曲線採用 {1} 基準。若要在輕組分之上切割虛擬組分，請按曲線的基準給出輕組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Cuts"
+msgstr "切割段"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The wizard converts the curve to a TBP curve, fits a polynomial through it and cuts it. Each cut becomes one pseudocomponent at its middle boiling point."
+msgstr "嚮導將曲線換算為 TBP 曲線，用多項式擬合，然後進行切割。每個切割段以其中間沸點成為一個虛擬組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Cut the curve"
+msgstr "曲線切割方式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "into a number of cuts"
+msgstr "按切割段數"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "at given temperatures"
+msgstr "在給定溫度處"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Number of cuts"
+msgstr "切割段數"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The number of cuts has to be between 1 and 100."
+msgstr "切割段數必須在 1 到 100 之間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "Cut temperatures ({0}, TBP), one per line or separated by semicolons"
+msgstr "切割溫度（{0}，TBP），每行一個或以分號分隔"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give at least one cut temperature."
+msgstr "請至少給出一個切割溫度。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "TBP ({0})"
+msgstr "TBP（{0}）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The fitted curve and the cuts show up here."
+msgstr "擬合曲線和切割段將顯示在此處。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "TBP from the curve"
+msgstr "由曲線得到的 TBP"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Fitted TBP"
+msgstr "擬合的 TBP"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Correlations"
+msgstr "關聯式"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The correlations that estimate the properties of the pseudocomponents. The ones already picked suit most petroleum fractions."
+msgstr "用於估算虛擬組分性質的關聯式。預設選中的關聯式適用於大多數石油餾分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Specific gravity of the cuts (when the curve doesn't give it)"
+msgstr "切割段的相對密度（曲線未給出時）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Viscosity of the cuts (when the curve doesn't give it)"
+msgstr "切割段的黏度（曲線未給出時）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Adjust the acentric factors so that the property package reproduces the boiling points"
+msgstr "調整偏心因子，使物性包能重現沸點"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Adjust the Rackett parameters so that the property package reproduces the specific gravities"
+msgstr "調整 Rackett 參數，使物性包能重現相對密度"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Farah (2006) needs the viscosities of the cuts, which the bulk characterization estimates. Pick it only when you gave the viscosities of the fraction."
+msgstr "Farah (2006) 需要各切割段的黏度，而整體表徵只能估算這些黏度。僅當您給出了餾分的黏度時才選擇它。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The Farah correlations read the critical point off the viscosities of the cuts. Use them when the viscosities are measured."
+msgstr "Farah 關聯式根據各切割段的黏度求取臨界點。當黏度為實測值時請使用這些關聯式。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Cuts of the same chemistry share the parameters of the base polymer; only the molar mass, and with it the segment number of PC-SAFT, changes from cut to cut."
+msgstr "化學組成相同的切割段共用基礎聚合物的參數；各切割段之間只有摩爾質量不同，PC-SAFT 的鏈節數也隨之變化。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Make"
+msgstr "生成"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "cuts of a molar mass distribution"
+msgstr "摩爾質量分佈的切割段"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "a copolymer of two repeat units"
+msgstr "由兩種重複單元組成的共聚物"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick a compound."
+msgstr "請選擇一個組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Base polymer"
+msgstr "基礎聚合物"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Number-average molar mass (Mn)"
+msgstr "數均摩爾質量（Mn）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Polydispersity (Mw/Mn)"
+msgstr "多分散性（Mw/Mn）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The polydispersity must be greater than one."
+msgstr "多分散性必須大於 1。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The number of cuts has to be between 1 and 30."
+msgstr "切割段數必須在 1 到 30 之間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Distribution"
+msgstr "分佈"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Schulz-Zimm"
+msgstr "Schulz-Zimm"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "log-normal"
+msgstr "對數正態"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Repeat unit A"
+msgstr "重複單元 A"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Repeat unit B"
+msgstr "重複單元 B"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Mass fraction of B (%)"
+msgstr "B 的質量分數（%）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/Polymers/PolymerCharacterization.vb
+msgid "Mass % of B must be between 0 and 100."
+msgstr "B 的質量百分數必須在 0 到 100 之間。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Number-average molar mass of the copolymer (Mn)"
+msgstr "共聚物的數均摩爾質量（Mn）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Sequence"
+msgstr "序列"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "random"
+msgstr "無規"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "alternating"
+msgstr "交替"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The databanks don't have a polymer (a compound whose formula ends in n). Add one with the Compound Creator first."
+msgstr "資料庫中沒有聚合物（分子式以 n 結尾的化合物）。請先用化合物建立器新增一個。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The copolymer needs a PC-SAFT property package in the simulation; Finish gives it the composition and the sequence."
+msgstr "共聚物需要模擬中有 PC-SAFT 物性包；「完成」會將組成和序列寫入該物性包。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/Polymers/PolymerCharacterization.vb
+msgid "Choose two different repeat units."
+msgstr "請選擇兩種不同的重複單元。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Add a PC-SAFT property package to the flowsheet first, then build the copolymer."
+msgstr "請先向流程圖新增 PC-SAFT 物性包，再構建共聚物。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The pseudocomponents the wizard made. Go back to any step to change the data or the correlations; nothing is in the simulation until Finish."
+msgstr "嚮導生成的虛擬組分。您可以返回任一步驟修改資料或關聯式；在單擊「完成」之前，不會向模擬新增任何內容。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "NBP ({0})"
+msgstr "NBP（{0}）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The characterization didn't make any pseudocomponent."
+msgstr "表徵未生成任何虛擬組分。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/GenerateCompounds.vb
+msgid "Invalid characterization, please try different parameters/settings and try again."
+msgstr "表徵無效，請嘗試不同的參數/設定後重試。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The characterization failed: {0}"
+msgstr "表徵失敗：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} cuts  |  Mn = {1:N0}, Mw = {2:N0} g/mol (target Mw = {3:N0}){4}"
+msgstr "{0} 個切割段  |  Mn = {1:N0}，Mw = {2:N0} g/mol（目標 Mw = {3:N0}）{4}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Use the Result"
+msgstr "使用結果"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick what Finish does with the pseudocomponents."
+msgstr "選擇「完成」對虛擬組分執行的操作。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Add the pseudocomponents to the simulation"
+msgstr "將虛擬組分新增到模擬"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Add a material stream with the fluid"
+msgstr "新增含該流體的物流"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Stream name"
+msgstr "物流名稱"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give the name of the stream."
+msgstr "請給出物流名稱。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Save the assay in the simulation"
+msgstr "將評價資料儲存在模擬中"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Assay name"
+msgstr "評價資料名稱"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Save the assay to a file"
+msgstr "將評價資料儲存到檔案"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Assay file"
+msgstr "評價資料檔案"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Add the pseudocomponents to a compound database (XML)"
+msgstr "將虛擬組分新增到組分資料庫（XML）"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Compound Database"
+msgstr "組分資料庫"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The simulation already has an object named {0}."
+msgstr "模擬中已有名為 {0} 的物件。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick the assay file."
+msgstr "請選擇評價資料檔案。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick at least one thing for Finish to do with the pseudocomponents."
+msgstr "請至少為「完成」選擇一項對虛擬組分的操作。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The light ends are in the simulation: {0}."
+msgstr "輕組分已新增到模擬中：{0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The stream {0} carries the fluid."
+msgstr "物流 {0} 攜帶該流體。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The assay {0} is saved in the simulation."
+msgstr "評價資料 {0} 已儲存在模擬中。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The assay was saved to {0}."
+msgstr "評價資料已儲存到 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The pseudocomponents were added to the database {0}."
+msgstr "虛擬組分已新增到資料庫 {0}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "Copolymer '{0}' added ({1:F0}% B, Mn={2:N0})."
+msgstr "已新增共聚物「{0}」（{1:F0}% B，Mn={2:N0}）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} cut(s) added to the simulation."
+msgstr "已向模擬新增 {0} 個切割段。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "A distillation curve with {0} point."
+msgid_plural "A distillation curve with {0} points."
+msgstr[0] "蒸餾曲線，含 {0} 個點。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} row imported from {1}."
+msgid_plural "{0} rows imported from {1}."
+msgstr[0] "已從 {1} 匯入 {0} 行。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} cut, from {1} to {2} {3}."
+msgid_plural "{0} cuts, from {1} to {2} {3}."
+msgstr[0] "{0} 個切割段，從 {1} 到 {2} {3}。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} pseudocomponent is in the simulation."
+msgid_plural "{0} pseudocomponents are in the simulation."
+msgstr[0] "已有 {0} 個虛擬組分新增到模擬中。"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} PC-SAFT property package reads its segments."
+msgid_plural "{0} PC-SAFT property packages read its segments."
+msgstr[0] "有 {0} 個 PC-SAFT 物性包讀取其鏈節。"
+
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
 msgstr "新建模擬"
@@ -17079,10 +17882,6 @@ msgstr "新增"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Reaction"
 msgstr "反應"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Kind"
-msgstr "類型"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Property Package"
@@ -18355,10 +19154,6 @@ msgstr "蒸汽與凝結水"
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Fuel gas"
 msgstr "燃料氣"
-
-#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
-msgid "Nitrogen"
-msgstr "氮氣"
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Instrument air"
@@ -22017,13 +22812,45 @@ msgstr "如果閃蒸規定為T/VF或P/VF，請輸入物流的氣相摩爾分數�
 msgid "Unsupported Phase"
 msgstr "不支援的相"
 
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "The number of pseudocomponents has to be at least one."
+msgstr "虛擬組分數必須至少為 1。"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Specified value for Specific Gravity is less than the minimum value. Check inputs."
+msgstr "指定的相對密度值小於最小值。請檢查輸入。"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Specified value for Molar Weight is less than the minimum value. Check inputs."
+msgstr "指定的摩爾質量值小於最小值。請檢查輸入。"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Specified value for Boiling Temperature is less than the minimum value. Check inputs."
+msgstr "指定的沸騰溫度值小於最小值。請檢查輸入。"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "The light ends take {0:N2} % of the crude, which is past the top of the distillation curve."
+msgstr "輕組分佔原油的 {0:N2} %，超出了蒸餾曲線的頂端。"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "'{0}' is not in the compound database. Check the spelling against the compound list."
+msgstr "「{0}」不在組分資料庫中。請對照組分列表檢查拼寫。"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "The liquid density of '{0}' at 15.6 C could not be computed ({1}), and the volume basis needs it. Give the composition on the mole or the mass basis instead."
+msgstr "無法計算「{0}」在 15.6 C 下的液體密度（{1}），而體積基準需要該值。請改為按摩爾或質量基準給出組成。"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "The liquid density of '{0}' at 15.6 C came out as {1:G4}, and the volume basis needs a real one. Give the composition on the mole or the mass basis instead."
+msgstr "「{0}」在 15.6 C 下的液體密度計算結果為 {1:G4}，而體積基準需要一個有效值。請改為按摩爾或質量基準給出組成。"
+
 #: engine/DWSIM.Thermodynamics/PetroleumCharacterization/GenerateCompounds.vb
 msgid "Invalid input data. You must provide at least one assay property."
 msgstr "輸入資料無效。必須至少提供一個評價性質。"
-
-#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/GenerateCompounds.vb
-msgid "Invalid characterization, please try different parameters/settings and try again."
-msgstr "表徵無效，請嘗試不同的參數/設定後重試。"
 
 #: engine/DWSIM.Thermodynamics/PetroleumCharacterization/PseudoBuilder.vb
 #, csharp-format
@@ -22035,10 +22862,9 @@ msgstr "擬合{0}的偏心因子時出錯：{1}"
 msgid "Error fitting the Rackett parameter of {0}: {1}"
 msgstr "擬合{0}的Rackett參數時出錯：{1}"
 
-#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/PseudoEstimator.vb
-#, csharp-format
-msgid "Row {0} ('{1}'): provide at least one of MW, NBP or SG."
-msgstr "第{0}行（'{1}'）：請至少提供MW、NBP或SG中的一個。"
+#: engine/DWSIM.Thermodynamics/Polymers/PolymerCharacterization.vb
+msgid "Enter a valid copolymer Mn."
+msgstr "請輸入有效的共聚物 Mn。"
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/Base/PropertyPackage.vb
 #, csharp-format

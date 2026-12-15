@@ -1829,7 +1829,7 @@ public partial class FlowsheetView : UserControl
         IconHelper.Set(MenuFlowsheetCheck, "✅");  // check mark button
         IconHelper.Set(MenuInspector,      "\U0001F50E"); // magnifying glass right
         IconHelper.Set(MenuCreateCompound, "\U0001F9EA"); // test tube
-        IconHelper.Set(MenuPolymerChar,    "\U0001F9EC"); // dna (polymer chains)
+        IconHelper.Set(MenuFluidChar,      "\U0001F6E2"); // oil drum (fluid characterization)
         IconHelper.Set(MenuScripts,        "\U0001F4DC"); // scroll
         IconHelper.Set(MenuReactions,      "⚗");     // alembic
         IconHelper.Set(MenuUOExtManager,   "\U0001F50C"); // plug
@@ -2237,30 +2237,10 @@ public partial class FlowsheetView : UserControl
             if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
             new UnitSystemEditorWindow(_flowsheet).Show(HostWindow);
         };
-        MenuPetroleumChar.Click += (_, _) =>
+        MenuFluidChar.Click += async (_, _) =>
         {
             if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-            new PetroleumCharacterizationWindow(_flowsheet).Show(HostWindow);
-        };
-        MenuDistCurve.Click += (_, _) =>
-        {
-            if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-            new DistillationCurveWindow(_flowsheet).Show(HostWindow);
-        };
-        MenuAssayManager.Click += (_, _) =>
-        {
-            if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-            new AssayManagerWindow(_flowsheet).Show(HostWindow);
-        };
-        MenuPolymerChar.Click += (_, _) =>
-        {
-            if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-            new PolymerCharacterizationWindow(_flowsheet).Show(HostWindow);
-        };
-        MenuBulkPseudos.Click += (_, _) =>
-        {
-            if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-            new BulkPseudocompoundsWindow(_flowsheet).Show(HostWindow);
+            if (HostWindow is Window owner) await FluidCharacterizationActions.ShowAsync(owner, _flowsheet);
         };
         MenuUtilLLE.Click += (_, _) =>
         {

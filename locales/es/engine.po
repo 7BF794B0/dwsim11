@@ -13142,11 +13142,11 @@ msgstr "Use los nombres de la base de datos de compuestos, por ejemplo Methane o
 msgid "Add at least one compound."
 msgstr "Agregue al menos un compuesto."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Compound"
 msgstr "Compuesto"
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Mole fraction"
 msgstr "Fracción molar"
 
@@ -13382,7 +13382,7 @@ msgstr "La base de datos de compuestos no tiene estos compuestos: {0}."
 msgid "New Dynamic Simulation"
 msgstr "Nueva simulación dinámica"
 
-#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Starting Point"
 msgstr "Punto de partida"
 
@@ -14203,7 +14203,7 @@ msgstr "Descargar la base de datos"
 msgid "Results"
 msgstr "Resultados"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Name"
 msgstr "Nombre"
 
@@ -14343,11 +14343,11 @@ msgstr "Estimar"
 msgid "Property"
 msgstr "Propiedad"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
 msgid "Value"
 msgstr "Valor"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Unit"
 msgstr "Unidad"
 
@@ -14408,7 +14408,7 @@ msgstr "Coeficientes"
 msgid "Measured points"
 msgstr "Puntos medidos"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Import the points from a file"
 msgstr "Importar los puntos desde un archivo"
 
@@ -14424,7 +14424,7 @@ msgstr "Ajustar la ecuación"
 msgid "Clear the Points"
 msgstr "Borrar los puntos"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Review"
 msgstr "Revisar"
 
@@ -14476,7 +14476,7 @@ msgstr "Agregar el compuesto a una base de datos del usuario (XML)"
 msgid "A compound of the same name in the file is replaced."
 msgstr "Si el archivo tiene un compuesto con el mismo nombre, se reemplaza."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Database file"
 msgstr "Archivo de la base de datos"
 
@@ -14504,7 +14504,7 @@ msgstr "El estudio conserva los grupos, los puntos y las elecciones del creador,
 msgid "Pick the file of the compound."
 msgstr "Seleccione el archivo del compuesto."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Pick the database file."
 msgstr "Seleccione el archivo de la base de datos."
 
@@ -14512,11 +14512,11 @@ msgstr "Seleccione el archivo de la base de datos."
 msgid "Pick at least one thing for Finish to do with the compound."
 msgstr "Seleccione al menos una acción que Finalizar deba realizar con el compuesto."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Done"
 msgstr "Listo"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Finish did the following:"
 msgstr "Finalizar hizo lo siguiente:"
 
@@ -14715,7 +14715,7 @@ msgstr "Sólido"
 msgid "A solid compound has a melting point, a boiling point and a critical point far above any process temperature, so it doesn't melt or vaporize in a process. Give it the values that the energy balances use."
 msgstr "Un compuesto sólido tiene un punto de fusión, un punto de ebullición y un punto crítico muy por encima de cualquier temperatura del proceso, por lo que no se funde ni se vaporiza en un proceso. Asígnele los valores que usan los balances de energía."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Molar weight"
 msgstr "Masa molar"
 
@@ -14992,11 +14992,11 @@ msgstr "Punto de ebullición normal: {0} K"
 msgid "Normal boiling point"
 msgstr "Punto de ebullición normal"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Critical temperature"
 msgstr "Temperatura crítica"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Critical pressure"
 msgstr "Presión crítica"
 
@@ -15008,7 +15008,7 @@ msgstr "Compresibilidad crítica"
 msgid "Rackett compressibility"
 msgstr "Compresibilidad de Rackett"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/HelperClasses/CompoundEditing/CompoundPropertyDescriptors.vb
 msgid "Acentric factor"
 msgstr "Factor acéntrico"
 
@@ -15084,7 +15084,7 @@ msgstr "La presión crítica es muy baja. Verifique que esté en la unidad de la
 msgid "The acentric factor and the Chao-Seader parameters follow from the boiling point and the critical point, so they change when you change those values."
 msgstr "El factor acéntrico y los parámetros de Chao-Seader se derivan del punto de ebullición y del punto crítico, por lo que cambian cuando usted cambia esos valores."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Temperature"
 msgstr "Temperatura"
 
@@ -15114,7 +15114,7 @@ msgstr "Introduzca al menos {0} puntos de {1}, o deje que el motor estime la pro
 msgid "The property can't be calculated yet. Give the compound its constants first."
 msgstr "Todavía no se puede calcular la propiedad. Asigne primero las constantes al compuesto."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 #, csharp-format
 msgid "Temperature ({0})"
 msgstr "Temperatura ({0})"
@@ -15206,7 +15206,7 @@ msgstr "DWSIM cargará el compuesto desde {0} cada vez que se inicie."
 msgid "The study was saved to {0}."
 msgstr "El estudio se guardó en {0}."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 #, csharp-format
 msgid "Finish couldn't complete: {0}"
 msgstr "Finalizar no pudo completarse: {0}"
@@ -15402,7 +15402,7 @@ msgstr "Ajustar las temperaturas de liquidus"
 msgid "Fit the solidus temperatures"
 msgstr "Ajustar las temperaturas de solidus"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Spreadsheet or Text File"
 msgstr "Hoja de cálculo o archivo de texto"
 
@@ -15419,7 +15419,7 @@ msgstr "No se pudo importar {0}: {1}"
 msgid "An import replaces the points of the table"
 msgstr "Una importación reemplaza los puntos de la tabla"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Paste From the Clipboard"
 msgstr "Pegar desde el portapapeles"
 
@@ -15435,7 +15435,7 @@ msgstr "Buscar en la base de datos local..."
 msgid "Use All Points"
 msgstr "Usar todos los puntos"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Clear the Table"
 msgstr "Vaciar la tabla"
 
@@ -15815,7 +15815,7 @@ msgstr "x1 e y1 son las fracciones molares de {0} en el líquido y en el vapor. 
 msgid "the first compound"
 msgstr "el primer componente"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "the clipboard"
 msgstr "el portapapeles"
 
@@ -15824,7 +15824,7 @@ msgstr "el portapapeles"
 msgid "The columns of {0} weren't recognized. Name them T, P, x1 and y1, or put them in the order of the table."
 msgstr "No se reconocieron las columnas de {0}. Nómbrelas T, P, x1 e y1, o colóquelas en el orden de la tabla."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 #, csharp-format
 msgid "{0} doesn't have any number in the recognized columns."
 msgstr "{0} no tiene ningún número en las columnas reconocidas."
@@ -16091,7 +16091,7 @@ msgid "Best so far"
 msgstr "Mejor hasta ahora"
 
 #. the dynamic specification of a stream that holds its pressure.
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
 msgid "Pressure"
 msgstr "Presión"
 
@@ -16720,7 +16720,7 @@ msgstr "En modo dinámico, una válvula calcula su flujo a partir de las presion
 msgid "Valve"
 msgstr "Válvula"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Mass flow"
 msgstr "Caudal másico"
 
@@ -16951,6 +16951,814 @@ msgstr "Resolviendo la simulación en estado estacionario..."
 msgid "{0}: starts from the current state, because the stored state {1} comes from before the changes"
 msgstr "{0}: parte del estado actual, porque el estado almacenado {1} es de antes de los cambios"
 
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Fluid Characterization"
+msgstr "Caracterización de fluidos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Sulfur"
+msgstr "Azufre"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
+msgid "Nitrogen"
+msgstr "Nitrógeno"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Mercaptan sulfur"
+msgstr "Azufre mercaptánico"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Nickel"
+msgstr "Níquel"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Vanadium"
+msgstr "Vanadio"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Iron"
+msgstr "Hierro"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Sodium"
+msgstr "Sodio"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Conradson carbon residue"
+msgstr "Residuo de carbono Conradson"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Asphaltenes (n-C7)"
+msgstr "Asfaltenos (n-C7)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Total acid number"
+msgstr "Número de acidez total"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick what you know about the fluid. The wizard makes the pseudocomponents from it, and you review them before anything goes into the simulation."
+msgstr "Elija lo que sabe del fluido. El asistente crea los pseudocomponentes a partir de esos datos, y usted los revisa antes de que algo entre en la simulación."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Bulk Properties of a Plus Fraction"
+msgstr "Propiedades globales de una fracción plus"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give the molar weight, the specific gravity or the boiling point of a C7+ fraction. The wizard splits it into pseudocomponents with gamma distributions."
+msgstr "Indique la masa molar, la gravedad específica o el punto de ebullición de una fracción C7+. El asistente la divide en pseudocomponentes con distribuciones gamma."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Distillation Curve"
+msgstr "Curva de destilación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type, paste or import a TBP, ASTM D86, D1160, D2887 or EFV curve. The wizard cuts it into pseudocomponents."
+msgstr "Escriba, pegue o importe una curva TBP, ASTM D86, D1160, D2887 o EFV. El asistente la corta en pseudocomponentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Table of Pseudocomponents"
+msgstr "Tabla de pseudocomponentes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type or paste one row per pseudocomponent with what you know of it (MW, NBP, SG, the critical point). The correlations fill in the rest."
+msgstr "Escriba o pegue una fila por pseudocomponente con lo que sabe de él (MW, NBP, SG, el punto crítico). Las correlaciones completan el resto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Saved Assay"
+msgstr "Ensayo guardado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Start from an assay saved in the simulation or in a file, and change it if you need to."
+msgstr "Parta de un ensayo guardado en la simulación o en un archivo, y modifíquelo si lo necesita."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Polymer"
+msgstr "Polímero"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Split a polymer into cuts along its molar mass distribution, or build a copolymer of two repeat units for PC-SAFT."
+msgstr "Divida un polímero en cortes a lo largo de su distribución de masas molares, o construya un copolímero de dos unidades repetitivas para PC-SAFT."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Open a simulation first."
+msgstr "Abra primero una simulación."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Close the wizard without keeping the pseudocomponents? They aren't in the simulation yet."
+msgstr "¿Cerrar el asistente sin conservar los pseudocomponentes? Todavía no están en la simulación."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick an assay of the simulation, or open an assay file. The next steps show its data, and you can change it before the characterization."
+msgstr "Elija un ensayo de la simulación o abra un archivo de ensayo. Los pasos siguientes muestran sus datos, y puede modificarlo antes de la caracterización."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Assay"
+msgstr "Ensayo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick an assay."
+msgstr "Elija un ensayo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+msgid "Kind"
+msgstr "Tipo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Where"
+msgstr "Ubicación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Open an assay file"
+msgstr "Abrir un archivo de ensayo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Petroleum Assay"
+msgstr "Ensayo de petróleo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Delete the Assay From the Simulation"
+msgstr "Eliminar el ensayo de la simulación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "(no name)"
+msgstr "(sin nombre)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Distillation curve"
+msgstr "Curva de destilación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Bulk properties"
+msgstr "Propiedades globales"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "This simulation"
+msgstr "Esta simulación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "This simulation doesn't have any assay. Open an assay file, or go back and start from the bulk properties or from a curve."
+msgstr "Esta simulación no tiene ningún ensayo. Abra un archivo de ensayo, o vuelva atrás y parta de las propiedades globales o de una curva."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "Bulk properties: MW {0}, SG {1}."
+msgstr "Propiedades globales: MW {0}, SG {1}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Bulk Properties"
+msgstr "Propiedades globales"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give at least one of the molar weight, the specific gravity and the average boiling point of the plus fraction. The viscosities are optional."
+msgstr "Indique al menos una de estas propiedades de la fracción plus: la masa molar, la gravedad específica o el punto de ebullición medio. Las viscosidades son opcionales."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Specific gravity (60 F/60 F)"
+msgstr "Gravedad específica (60 F/60 F)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The specific gravity has to be between 0.3 and 1.5."
+msgstr "La gravedad específica debe estar entre 0.3 y 1.5."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Average normal boiling point"
+msgstr "Punto de ebullición normal medio"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Kinematic viscosity at the first temperature (optional)"
+msgstr "Viscosidad cinemática a la primera temperatura (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "First temperature"
+msgstr "Primera temperatura"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Kinematic viscosity at the second temperature (optional)"
+msgstr "Viscosidad cinemática a la segunda temperatura (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Second temperature"
+msgstr "Segunda temperatura"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Number of pseudocomponents"
+msgstr "Número de pseudocomponentes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The number of pseudocomponents has to be between 1 and 100."
+msgstr "El número de pseudocomponentes debe estar entre 1 y 100."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give the number of pseudocomponents."
+msgstr "Indique el número de pseudocomponentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distribution starts at the molar weight"
+msgstr "La distribución empieza en la masa molar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The lightest compound the plus fraction can hold. 80 to 90 suits a C7+ fraction."
+msgstr "Es el compuesto más ligero que puede contener la fracción plus. Un valor de 80 a 90 es adecuado para una fracción C7+."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distribution starts at the specific gravity"
+msgstr "La distribución empieza en la gravedad específica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distribution starts at the boiling point"
+msgstr "La distribución empieza en el punto de ebullición"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "PNA analysis of the fraction (optional)"
+msgstr "Análisis PNA de la fracción (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Paraffins (%)"
+msgstr "Parafinas (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Naphthenes (%)"
+msgstr "Naftenos (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Aromatics (%)"
+msgstr "Aromáticos (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Give at least one of the molar weight, the specific gravity and the boiling point of the fraction."
+msgstr "Indique al menos una de estas propiedades de la fracción: la masa molar, la gravedad específica o el punto de ebullición."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The molar weight has to be above the molar weight the distribution starts at."
+msgstr "La masa molar debe ser mayor que la masa molar en la que empieza la distribución."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The specific gravity has to be above the specific gravity the distribution starts at."
+msgstr "La gravedad específica debe ser mayor que la gravedad específica en la que empieza la distribución."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The boiling point has to be above the boiling point the distribution starts at."
+msgstr "El punto de ebullición debe ser mayor que el punto de ebullición en el que empieza la distribución."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type, paste or import the curve. The temperature column is required; the molar weight, the specific gravity, the viscosities and the PNA analysis of the points are optional."
+msgstr "Escriba, pegue o importe la curva. La columna de temperatura es obligatoria; la masa molar, la gravedad específica, las viscosidades y el análisis PNA de los puntos son opcionales."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Curve"
+msgstr "Curva"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "TBP (ASTM D2892)"
+msgstr "TBP (ASTM D2892)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "ASTM D86"
+msgstr "ASTM D86"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "ASTM D1160 (10 mmHg)"
+msgstr "ASTM D1160 (10 mmHg)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Simulated distillation (ASTM D2887)"
+msgstr "Destilación simulada (ASTM D2887)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Equilibrium flash vaporization (EFV)"
+msgstr "Vaporización flash de equilibrio (EFV)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distilled fraction is on the"
+msgstr "La fracción destilada se expresa en"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "liquid volume basis"
+msgstr "base de volumen líquido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "mole basis"
+msgstr "base molar"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "mass basis"
+msgstr "base másica"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type, paste or import the points of the curve."
+msgstr "Escriba, pegue o importe los puntos de la curva."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Distilled (%)"
+msgstr "Destilado (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "SG"
+msgstr "SG"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Viscosity 1"
+msgstr "Viscosidad 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Viscosity 2"
+msgstr "Viscosidad 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "P (%)"
+msgstr "P (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "N (%)"
+msgstr "N (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "A (%)"
+msgstr "A (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The SG column holds the density at 20 C (d20) instead of SG 60/60 F"
+msgstr "La columna SG contiene la densidad a 20 C (d20) en lugar de la SG 60/60 F"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Temperature of viscosity 1"
+msgstr "Temperatura de la viscosidad 1"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Temperature of viscosity 2"
+msgstr "Temperatura de la viscosidad 2"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Watson K of the sample"
+msgstr "K de Watson de la muestra"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Brings the D1160 curve from 10 mmHg to atmospheric pressure."
+msgstr "Convierte la curva D1160 de 10 mmHg a la presión atmosférica."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Molar weight of the sample (optional)"
+msgstr "Masa molar de la muestra (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The molar weights of the cuts are scaled so that the sample has this molar weight."
+msgstr "Las masas molares de los cortes se escalan para que la muestra tenga esta masa molar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "API gravity of the sample (optional)"
+msgstr "Gravedad API de la muestra (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The specific gravities of the cuts are scaled so that the sample has this gravity. The EFV curve also needs it to convert to D86."
+msgstr "Las gravedades específicas de los cortes se escalan para que la muestra tenga esta gravedad. La curva EFV también la necesita para convertirse a D86."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The curve shows up here once the table has points."
+msgstr "La curva aparece aquí cuando la tabla tiene puntos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "The distillation curve needs at least three points."
+msgstr "La curva de destilación necesita al menos tres puntos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The distilled fractions have to go up from one point to the next."
+msgstr "Las fracciones destiladas deben aumentar de un punto al siguiente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The curve has to cover the distilled fractions from 10 % or less to 90 % or more."
+msgstr "La curva debe cubrir las fracciones destiladas desde 10 % o menos hasta 90 % o más."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pseudocomponents"
+msgstr "Pseudocomponentes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "One row per pseudocomponent. Each row needs at least one of MW, NBP and SG; the correlations estimate what the row leaves empty, and the values it gives are kept."
+msgstr "Una fila por pseudocomponente. Cada fila necesita al menos uno de MW, NBP y SG; las correlaciones estiman lo que la fila deja vacío, y se conservan los valores que la fila indica."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Type, paste or import the pseudocomponents."
+msgstr "Escriba, pegue o importe los pseudocomponentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Mole fraction (optional)"
+msgstr "Fracción molar (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "NBP"
+msgstr "NBP"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Tc"
+msgstr "Tc"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pc"
+msgstr "Pc"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Import the pseudocomponents from a file"
+msgstr "Importar los pseudocomponentes desde un archivo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give at least one pseudocomponent."
+msgstr "Indique al menos un pseudocomponente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/PseudoEstimator.vb
+#, csharp-format
+msgid "Row {0} ('{1}'): provide at least one of MW, NBP or SG."
+msgstr "Fila {0} ('{1}'): proporcione al menos uno de MW, NBP o SG."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Light Ends and Contaminants"
+msgstr "Fracciones ligeras y contaminantes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The real compounds the analysis reports one by one (inerts, methane to the pentanes) and the contaminants of the whole fluid. Both are optional."
+msgstr "Los compuestos reales que el análisis informa uno por uno (inertes, de metano a pentanos) y los contaminantes de todo el fluido. Ambos son opcionales."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Light ends"
+msgstr "Fracciones ligeras"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Fraction of the fluid (%)"
+msgstr "Fracción del fluido (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The fractions are on the"
+msgstr "Las fracciones se expresan en"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The curve covers the light ends (it was run on the whole crude)"
+msgstr "La curva incluye las fracciones ligeras (se obtuvo con el crudo completo)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The cuts then start where the light ends stop, so that their share isn't counted twice. The light ends have to be on the basis of the curve."
+msgstr "En ese caso, los cortes empiezan donde terminan las fracciones ligeras, para que su parte no se cuente dos veces. Las fracciones ligeras deben estar en la misma base que la curva."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Contaminants of the whole fluid (optional)"
+msgstr "Contaminantes de todo el fluido (opcional)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Contaminant"
+msgstr "Contaminante"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The light ends add up to {0:N2} %, which leaves nothing for the pseudocomponents."
+msgstr "Las fracciones ligeras suman {0:N2} %, por lo que no queda nada para los pseudocomponentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "The light ends are on the {0} basis and the curve is on the {1} basis. To cut the pseudocomponents above the light ends, give the light ends on the basis of the curve."
+msgstr "Las fracciones ligeras están en base {0} y la curva está en base {1}. Para cortar los pseudocomponentes por encima de las fracciones ligeras, indique las fracciones ligeras en la base de la curva."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Cuts"
+msgstr "Cortes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The wizard converts the curve to a TBP curve, fits a polynomial through it and cuts it. Each cut becomes one pseudocomponent at its middle boiling point."
+msgstr "El asistente convierte la curva en una curva TBP, le ajusta un polinomio y la corta. Cada corte se convierte en un pseudocomponente en su punto de ebullición medio."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Cut the curve"
+msgstr "Cortar la curva"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "into a number of cuts"
+msgstr "en un número de cortes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "at given temperatures"
+msgstr "a temperaturas dadas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Number of cuts"
+msgstr "Número de cortes"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The number of cuts has to be between 1 and 100."
+msgstr "El número de cortes debe estar entre 1 y 100."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "Cut temperatures ({0}, TBP), one per line or separated by semicolons"
+msgstr "Temperaturas de corte ({0}, TBP), una por línea o separadas por punto y coma"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give at least one cut temperature."
+msgstr "Indique al menos una temperatura de corte."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "TBP ({0})"
+msgstr "TBP ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The fitted curve and the cuts show up here."
+msgstr "La curva ajustada y los cortes aparecen aquí."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "TBP from the curve"
+msgstr "TBP de la curva"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Fitted TBP"
+msgstr "TBP ajustada"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Correlations"
+msgstr "Correlaciones"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The correlations that estimate the properties of the pseudocomponents. The ones already picked suit most petroleum fractions."
+msgstr "Las correlaciones que estiman las propiedades de los pseudocomponentes. Las que ya están seleccionadas son adecuadas para la mayoría de las fracciones de petróleo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Specific gravity of the cuts (when the curve doesn't give it)"
+msgstr "Gravedad específica de los cortes (cuando la curva no la indica)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Viscosity of the cuts (when the curve doesn't give it)"
+msgstr "Viscosidad de los cortes (cuando la curva no la indica)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Adjust the acentric factors so that the property package reproduces the boiling points"
+msgstr "Ajustar los factores acéntricos para que el paquete de propiedades reproduzca los puntos de ebullición"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Adjust the Rackett parameters so that the property package reproduces the specific gravities"
+msgstr "Ajustar los parámetros de Rackett para que el paquete de propiedades reproduzca las gravedades específicas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Farah (2006) needs the viscosities of the cuts, which the bulk characterization estimates. Pick it only when you gave the viscosities of the fraction."
+msgstr "Farah (2006) necesita las viscosidades de los cortes, que la caracterización global estima. Selecciónela solo si indicó las viscosidades de la fracción."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The Farah correlations read the critical point off the viscosities of the cuts. Use them when the viscosities are measured."
+msgstr "Las correlaciones de Farah obtienen el punto crítico a partir de las viscosidades de los cortes. Úselas cuando las viscosidades sean medidas."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Cuts of the same chemistry share the parameters of the base polymer; only the molar mass, and with it the segment number of PC-SAFT, changes from cut to cut."
+msgstr "Los cortes de la misma química comparten los parámetros del polímero base; de un corte a otro solo cambia la masa molar y, con ella, el número de segmentos de PC-SAFT."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Make"
+msgstr "Crear"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "cuts of a molar mass distribution"
+msgstr "cortes de una distribución de masas molares"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "a copolymer of two repeat units"
+msgstr "un copolímero de dos unidades repetitivas"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick a compound."
+msgstr "Elija un compuesto."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Base polymer"
+msgstr "Polímero base"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Number-average molar mass (Mn)"
+msgstr "Masa molar promedio en número (Mn)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Polydispersity (Mw/Mn)"
+msgstr "Polidispersidad (Mw/Mn)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The polydispersity must be greater than one."
+msgstr "La polidispersidad debe ser mayor que uno."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The number of cuts has to be between 1 and 30."
+msgstr "El número de cortes debe estar entre 1 y 30."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Distribution"
+msgstr "Distribución"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Schulz-Zimm"
+msgstr "Schulz-Zimm"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "log-normal"
+msgstr "log-normal"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Repeat unit A"
+msgstr "Unidad repetitiva A"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Repeat unit B"
+msgstr "Unidad repetitiva B"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Mass fraction of B (%)"
+msgstr "Fracción másica de B (%)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/Polymers/PolymerCharacterization.vb
+msgid "Mass % of B must be between 0 and 100."
+msgstr "El % másico de B debe estar entre 0 y 100."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Number-average molar mass of the copolymer (Mn)"
+msgstr "Masa molar promedio en número del copolímero (Mn)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Sequence"
+msgstr "Secuencia"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "random"
+msgstr "aleatoria"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "alternating"
+msgstr "alternada"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The databanks don't have a polymer (a compound whose formula ends in n). Add one with the Compound Creator first."
+msgstr "Los bancos de datos no tienen ningún polímero (un compuesto cuya fórmula termina en n). Agregue primero uno con el Creador de compuestos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The copolymer needs a PC-SAFT property package in the simulation; Finish gives it the composition and the sequence."
+msgstr "El copolímero necesita un paquete de propiedades PC-SAFT en la simulación; Finalizar le asigna la composición y la secuencia."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/Polymers/PolymerCharacterization.vb
+msgid "Choose two different repeat units."
+msgstr "Elija dos unidades repetitivas diferentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Add a PC-SAFT property package to the flowsheet first, then build the copolymer."
+msgstr "Agregue primero un paquete de propiedades PC-SAFT al diagrama de flujo y luego construya el copolímero."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The pseudocomponents the wizard made. Go back to any step to change the data or the correlations; nothing is in the simulation until Finish."
+msgstr "Los pseudocomponentes que creó el asistente. Vuelva a cualquier paso para cambiar los datos o las correlaciones; nada entra en la simulación hasta que haga clic en Finalizar."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "NBP ({0})"
+msgstr "NBP ({0})"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "The characterization didn't make any pseudocomponent."
+msgstr "La caracterización no creó ningún pseudocomponente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Thermodynamics/PetroleumCharacterization/GenerateCompounds.vb
+msgid "Invalid characterization, please try different parameters/settings and try again."
+msgstr "Caracterización no válida; pruebe con otros parámetros/configuraciones e inténtelo de nuevo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The characterization failed: {0}"
+msgstr "La caracterización falló: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} cuts  |  Mn = {1:N0}, Mw = {2:N0} g/mol (target Mw = {3:N0}){4}"
+msgstr "{0} cortes  |  Mn = {1:N0}, Mw = {2:N0} g/mol (Mw objetivo = {3:N0}){4}"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Use the Result"
+msgstr "Usar el resultado"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick what Finish does with the pseudocomponents."
+msgstr "Elija lo que hace Finalizar con los pseudocomponentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Add the pseudocomponents to the simulation"
+msgstr "Agregar los pseudocomponentes a la simulación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Add a material stream with the fluid"
+msgstr "Agregar una corriente de materia con el fluido"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Stream name"
+msgstr "Nombre de la corriente"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Give the name of the stream."
+msgstr "Indique el nombre de la corriente."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Save the assay in the simulation"
+msgstr "Guardar el ensayo en la simulación"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Assay name"
+msgstr "Nombre del ensayo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Save the assay to a file"
+msgstr "Guardar el ensayo en un archivo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Assay file"
+msgstr "Archivo de ensayo"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Add the pseudocomponents to a compound database (XML)"
+msgstr "Agregar los pseudocomponentes a una base de datos de compuestos (XML)"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Compound Database"
+msgstr "Base de datos de compuestos"
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The simulation already has an object named {0}."
+msgstr "La simulación ya tiene un objeto llamado {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick the assay file."
+msgstr "Elija el archivo de ensayo."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+msgid "Pick at least one thing for Finish to do with the pseudocomponents."
+msgstr "Elija al menos una acción que Finalizar deba realizar con los pseudocomponentes."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The light ends are in the simulation: {0}."
+msgstr "Las fracciones ligeras están en la simulación: {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The stream {0} carries the fluid."
+msgstr "La corriente {0} contiene el fluido."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The assay {0} is saved in the simulation."
+msgstr "El ensayo {0} está guardado en la simulación."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The assay was saved to {0}."
+msgstr "El ensayo se guardó en {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "The pseudocomponents were added to the database {0}."
+msgstr "Los pseudocomponentes se agregaron a la base de datos {0}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "Copolymer '{0}' added ({1:F0}% B, Mn={2:N0})."
+msgstr "Copolímero '{0}' agregado ({1:F0}% B, Mn={2:N0})."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} cut(s) added to the simulation."
+msgstr "{0} corte(s) agregado(s) a la simulación."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "A distillation curve with {0} point."
+msgid_plural "A distillation curve with {0} points."
+msgstr[0] "Una curva de destilación con {0} punto."
+msgstr[1] "Una curva de destilación con {0} puntos."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} row imported from {1}."
+msgid_plural "{0} rows imported from {1}."
+msgstr[0] "{0} fila importada de {1}."
+msgstr[1] "{0} filas importadas de {1}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} cut, from {1} to {2} {3}."
+msgid_plural "{0} cuts, from {1} to {2} {3}."
+msgstr[0] "{0} corte, de {1} a {2} {3}."
+msgstr[1] "{0} cortes, de {1} a {2} {3}."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} pseudocomponent is in the simulation."
+msgid_plural "{0} pseudocomponents are in the simulation."
+msgstr[0] "{0} pseudocomponente está en la simulación."
+msgstr[1] "{0} pseudocomponentes están en la simulación."
+
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#, csharp-format
+msgid "{0} PC-SAFT property package reads its segments."
+msgid_plural "{0} PC-SAFT property packages read its segments."
+msgstr[0] "{0} paquete de propiedades PC-SAFT lee sus segmentos."
+msgstr[1] "{0} paquetes de propiedades PC-SAFT leen sus segmentos."
+
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
 msgid "New Simulation"
 msgstr "Nueva simulación"
@@ -17103,10 +17911,6 @@ msgstr "Agregar"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Reaction"
 msgstr "Reacción"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
-msgid "Kind"
-msgstr "Tipo"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Property Package"
@@ -18384,10 +19188,6 @@ msgstr "Vapor y condensado"
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Fuel gas"
 msgstr "Gas combustible"
-
-#: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
-msgid "Nitrogen"
-msgstr "Nitrógeno"
 
 #: engine/DWSIM.SharedClasses/PlantSystems/PlantSystems.vb
 msgid "Instrument air"
@@ -22046,13 +22846,45 @@ msgstr "Si la especificación de flash es T/VF o P/VF, introduzca la fracción m
 msgid "Unsupported Phase"
 msgstr "Fase no compatible"
 
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "The number of pseudocomponents has to be at least one."
+msgstr "El número de pseudocomponentes debe ser al menos uno."
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Specified value for Specific Gravity is less than the minimum value. Check inputs."
+msgstr "El valor especificado de la gravedad específica es menor que el valor mínimo. Verifique los datos de entrada."
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Specified value for Molar Weight is less than the minimum value. Check inputs."
+msgstr "El valor especificado de la masa molar es menor que el valor mínimo. Verifique los datos de entrada."
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Specified value for Boiling Temperature is less than the minimum value. Check inputs."
+msgstr "El valor especificado de la temperatura de ebullición es menor que el valor mínimo. Verifique los datos de entrada."
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "The light ends take {0:N2} % of the crude, which is past the top of the distillation curve."
+msgstr "Las fracciones ligeras representan {0:N2} % del crudo, lo que supera el extremo superior de la curva de destilación."
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "'{0}' is not in the compound database. Check the spelling against the compound list."
+msgstr "'{0}' no está en la base de datos de compuestos. Compare la ortografía con la lista de compuestos."
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "The liquid density of '{0}' at 15.6 C could not be computed ({1}), and the volume basis needs it. Give the composition on the mole or the mass basis instead."
+msgstr "No se pudo calcular la densidad del líquido de '{0}' a 15.6 C ({1}), y la base de volumen la necesita. Indique la composición en base molar o en base másica."
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+#, csharp-format
+msgid "The liquid density of '{0}' at 15.6 C came out as {1:G4}, and the volume basis needs a real one. Give the composition on the mole or the mass basis instead."
+msgstr "La densidad del líquido de '{0}' a 15.6 C resultó {1:G4}, y la base de volumen necesita un valor real. Indique la composición en base molar o en base másica."
+
 #: engine/DWSIM.Thermodynamics/PetroleumCharacterization/GenerateCompounds.vb
 msgid "Invalid input data. You must provide at least one assay property."
 msgstr "Datos de entrada no válidos. Debe proporcionar al menos una propiedad del ensayo."
-
-#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/GenerateCompounds.vb
-msgid "Invalid characterization, please try different parameters/settings and try again."
-msgstr "Caracterización no válida; pruebe con otros parámetros/configuraciones e inténtelo de nuevo."
 
 #: engine/DWSIM.Thermodynamics/PetroleumCharacterization/PseudoBuilder.vb
 #, csharp-format
@@ -22064,10 +22896,9 @@ msgstr "Error al ajustar el factor acéntrico de {0}: {1}"
 msgid "Error fitting the Rackett parameter of {0}: {1}"
 msgstr "Error al ajustar el parámetro de Rackett de {0}: {1}"
 
-#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/PseudoEstimator.vb
-#, csharp-format
-msgid "Row {0} ('{1}'): provide at least one of MW, NBP or SG."
-msgstr "Fila {0} ('{1}'): proporcione al menos uno de MW, NBP o SG."
+#: engine/DWSIM.Thermodynamics/Polymers/PolymerCharacterization.vb
+msgid "Enter a valid copolymer Mn."
+msgstr "Ingrese un Mn válido para el copolímero."
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/Base/PropertyPackage.vb
 #, csharp-format

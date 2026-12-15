@@ -1079,3 +1079,52 @@ Public Class WizardChartField
     End Function
 
 End Class
+
+''' <summary>
+''' A starting point that an extension adds to a wizard, with steps of its own. The wizard shows it next to its own
+''' starting points; when the user picks it, the wizard shows its steps and calls <see cref="Finish"/>.
+''' </summary>
+Public Interface IWizardStartingPoint
+
+    ''' <summary>The value of the starting point, unique in the wizard.</summary>
+    ReadOnly Property Id As String
+
+    ReadOnly Property Title As String
+
+    ReadOnly Property Description As String
+
+    ''' <summary>The icon of the tile (one of the glyph names of the wizards), or empty.</summary>
+    ReadOnly Property Icon As String
+
+    ''' <summary>Adds the steps of the starting point; they have to be visible only while <paramref name="isActive"/> is True.</summary>
+    Sub AddSteps(wizard As WelcomeWizard, flowsheet As IFlowsheet, isActive As Func(Of Boolean))
+
+    ''' <summary>Does what the steps ask for, and returns one line per thing it did.</summary>
+    Function Finish(wizard As WelcomeWizard, flowsheet As IFlowsheet) As IEnumerable(Of String)
+
+End Interface
+
+''' <summary>The starting points that extensions registered, by the key of the wizard they belong to.</summary>
+Public NotInheritable Class WizardStartingPoints
+
+    Private Shared ReadOnly Items As New Dictionary(Of String, List(Of IWizardStartingPoint))(StringComparer.OrdinalIgnoreCase)
+
+    ''' <summary>Registers a starting point; a second one with the same id replaces the first.</summary>
+    Public Shared Sub Register(wizardKey As String, point As IWizardStartingPoint)
+        SyncLock Items
+            If Not Items.ContainsKey(wizardKey) Then Items(wizardKey) = New List(Of IWizardStartingPoint)
+            Items(wizardKey).RemoveAll(Function(p) p.Id = point.Id)
+            Items(wizardKey).Add(point)
+        End SyncLock
+    End Sub
+
+    ''' <summary>The starting points registered for a wizard.</summary>
+    Public Shared Function [Of](wizardKey As String) As List(Of IWizardStartingPoint)
+        SyncLock Items
+            Dim list As List(Of IWizardStartingPoint) = Nothing
+            If Items.TryGetValue(wizardKey, list) Then Return New List(Of IWizardStartingPoint)(list)
+            Return New List(Of IWizardStartingPoint)()
+        End SyncLock
+    End Function
+
+End Class

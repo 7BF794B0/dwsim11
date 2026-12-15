@@ -1,4 +1,4 @@
-'    Petroleum Distillation Curve Conversion Routines 
+﻿'    Petroleum Distillation Curve Conversion Routines 
 '    Copyright 2009 Daniel Wagner O. de Medeiros
 '
 '    This file is part of DWSIM.
@@ -328,6 +328,22 @@ Namespace Utilities.PetroleumCharacterization.Methods
                 efv(i) = D86EFV_a(i) * Td86(i) ^ D86EFV_b(i) * SG ^ D86EFV_c(i)
             Next
             Return efv
+
+        End Function
+
+        ''' <summary>
+        ''' Converts an EFV curve to an ASTM D86 curve, inverting <see cref="ASTMD86ToEFV_RiaziDaubert"/> point by point.
+        ''' </summary>
+        ''' <param name="Tefv">EFV temperatures at 0, 10, 30, 50, 70, 90 and 100 vol% vaporized, in K.</param>
+        ''' <param name="SG">Specific gravity 60F/60F.</param>
+        ''' <returns>D86 temperatures at the same points, in K.</returns>
+        Public Shared Function EFVToASTMD86_RiaziDaubert(Tefv As Double(), SG As Double) As Double()
+
+            Dim d86(6) As Double
+            For i = 0 To 6
+                d86(i) = (Tefv(i) / (D86EFV_a(i) * SG ^ D86EFV_c(i))) ^ (1 / D86EFV_b(i))
+            Next
+            Return d86
 
         End Function
 

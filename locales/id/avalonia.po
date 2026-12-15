@@ -412,7 +412,7 @@ msgstr "Aliran Energi"
 msgid "Defined Curves"
 msgstr "Kurva Terdefinisi"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ShortcutColumnEditor.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ShortcutColumnEditor.cs
 msgid "Total"
 msgstr "Total"
 
@@ -1188,158 +1188,9 @@ msgstr "Perubahan langsung tampil di diagram alir saat Anda membuatnya. Jika And
 msgid "Reset to defaults"
 msgstr "Kembalikan ke Default"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/AppearanceEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundDiffWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DatabaseManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LLEEnvelopeWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/NewSimulationActions.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/UnitSystemEditorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/AppearanceEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BackupRecoveryWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundDiffWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DatabaseManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetAppearanceWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LLEEnvelopeWindow.cs ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/NewSimulationActions.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/RegressionSearchDialogs.cs ui/DWSIM.UI.Desktop.Avalonia/SensitivityAnalysisWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/UnitSystemEditorWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Close"
 msgstr "Tutup"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay '{0}' selected."
-msgstr "Assay '{0}' dipilih."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Bulk properties"
-msgstr "Properti bulk"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Distillation curves"
-msgstr "Kurva distilasi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
-msgid "Yes"
-msgstr "Ya"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
-msgid "No"
-msgstr "Tidak"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "{0} % of the crude"
-msgstr "{0} % dari minyak mentah"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Curve updated: {0} point(s)."
-msgstr "Kurva diperbarui: {0} titik."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay cloned as '{0}'."
-msgstr "Assay dikloning sebagai '{0}'."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay '{0}' removed."
-msgstr "Assay '{0}' dihapus."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay '{0}' imported."
-msgstr "Assay '{0}' diimpor."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Import failed: {0}"
-msgstr "Impor gagal: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-#, csharp-format
-msgid "Assay exported to {0}."
-msgstr "Assay diekspor ke {0}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
-#, csharp-format
-msgid "Export failed: {0}"
-msgstr "Ekspor gagal: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Assay Information"
-msgstr "Informasi Assay"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Bulk Properties"
-msgstr "Properti Bulk"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Curve Setup"
-msgstr "Pengaturan Kurva"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Light Ends"
-msgstr "Fraksi Ringan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Contaminants"
-msgstr "Kontaminan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "The assay doesn't declare any. An assay reports its light ends apart from the curve, and they are added in the distillation curve characterization tool."
-msgstr "Assay ini tidak mendeklarasikan fraksi ringan apa pun. Assay melaporkan fraksi ringannya terpisah dari kurva, dan fraksi tersebut ditambahkan di alat karakterisasi kurva distilasi."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "Name"
-msgstr "Nama"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Distillation Method"
-msgstr "Metode Distilasi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Curve Basis"
-msgstr "Basis Kurva"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Has Molar Weight Curve"
-msgstr "Memiliki Kurva Massa Molar"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Has Specific Gravity Curve"
-msgstr "Memiliki Kurva Specific Gravity"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Has Viscosity Curves"
-msgstr "Memiliki Kurva Viskositas"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "Type"
-msgstr "Tipe"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
-msgid "Basis"
-msgstr "Basis"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Included in the curve"
-msgstr "Termasuk dalam kurva"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Petroleum Assay Manager"
-msgstr "Pengelola Assay Minyak Bumi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Distillation Curve"
-msgstr "Kurva Distilasi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "This simulation doesn't have petroleum assays yet."
-msgstr "Simulasi ini belum memiliki assay minyak bumi."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Import Assay"
-msgstr "Impor Assay"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "This is a legacy binary assay file. Open it in the Windows interface and export it again from this manager to get a portable file."
-msgstr "Ini adalah berkas assay biner lama. Buka berkas ini di antarmuka Windows dan ekspor lagi dari pengelola ini untuk mendapatkan berkas portabel."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Select an assay first."
-msgstr "Pilih assay terlebih dahulu."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/AssayManagerWindow.cs
-msgid "Export Assay"
-msgstr "Ekspor Assay"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/AvaloniaFlowsheet.cs
 #, csharp-format
@@ -1587,176 +1438,6 @@ msgstr "Perhitungan gagal."
 msgid "Copied to the clipboard."
 msgstr "Disalin ke papan klip."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} pseudocompound(s) estimated."
-msgstr "{0} pseudokomponen diestimasi."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Enter a name on at least one row."
-msgstr "Masukkan nama pada setidaknya satu baris."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} row(s) pasted."
-msgstr "{0} baris ditempel."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} compound(s) added to the simulation."
-msgstr "{0} senyawa ditambahkan ke simulasi."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "Failed to add the compounds: {0}"
-msgstr "Gagal menambahkan senyawa: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "Compounds exported to {0}."
-msgstr "Senyawa diekspor ke {0}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-#, csharp-format
-msgid "{0} JSON file(s) written to {1}."
-msgstr "{0} berkas JSON ditulis ke {1}."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Estimation Methods"
-msgstr "Metode Estimasi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Actions"
-msgstr "Tindakan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Used for the columns left blank in the table. Enter at least one of MW, NBP or SG on each row."
-msgstr "Digunakan untuk kolom yang dibiarkan kosong di tabel. Masukkan setidaknya salah satu dari MW, NBP, atau SG pada setiap baris."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Blank cells are filled by the correlations above and written back to the table. Contaminant columns are optional and stored as compound extra properties."
-msgstr "Sel kosong diisi oleh korelasi di atas dan ditulis kembali ke tabel. Kolom kontaminan bersifat opsional dan disimpan sebagai properti tambahan senyawa."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Molecular Weight"
-msgstr "Berat Molekul"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Critical Temperature"
-msgstr "Suhu Kritis"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Critical Pressure"
-msgstr "Tekanan Kritis"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Acentric Factor"
-msgstr "Faktor Asentrik"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Add 10 Empty Rows"
-msgstr "Tambah 10 Baris Kosong"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Paste Table from Clipboard"
-msgstr "Tempel Tabel dari Papan Klip"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Estimate Properties"
-msgstr "Estimasi Properti"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Add Compounds to Simulation"
-msgstr "Tambahkan Senyawa ke Simulasi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Export to XML Database..."
-msgstr "Ekspor ke Basis Data XML..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Export to JSON Files..."
-msgstr "Ekspor ke Berkas JSON..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "MW"
-msgstr "MW"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "SG"
-msgstr "SG"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "AF"
-msgstr "AF"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "xP"
-msgstr "xP"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "xN"
-msgstr "xN"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "xA"
-msgstr "xA"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "S wt%"
-msgstr "S wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "N wt%"
-msgstr "N wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "MercS wt%"
-msgstr "MercS wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Ni ppm"
-msgstr "Ni ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "V ppm"
-msgstr "V ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Fe ppm"
-msgstr "Fe ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Na ppm"
-msgstr "Na ppm"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "CCR wt%"
-msgstr "CCR wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Asph wt%"
-msgstr "Asph wt%"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "TAN"
-msgstr "TAN"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Bulk Add Pseudocompounds"
-msgstr "Tambah Pseudokomponen Massal"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
-msgid "The clipboard doesn't have any text."
-msgstr "Papan klip tidak berisi teks."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Export Pseudocompounds to XML Database"
-msgstr "Ekspor Pseudokomponen ke Basis Data XML"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/BulkPseudocompoundsWindow.cs
-msgid "Select the folder for the JSON compound files"
-msgstr "Pilih folder untuk berkas JSON senyawa"
-
 #: ui/DWSIM.UI.Desktop.Avalonia/CapeOpenPropertyPackagePanel.cs
 msgid "Select the CAPE-OPEN Property Package Manager (CAPE-OPEN 1.1) or Thermo System (CAPE-OPEN 1.0), then the property package it should deliver. The flowsheet compounds and phases are matched to the package's below."
 msgstr "Pilih Property Package Manager (CAPE-OPEN 1.1) atau Thermo System (CAPE-OPEN 1.0), lalu paket properti yang harus disediakannya. Senyawa dan fasa diagram alir dicocokkan dengan senyawa dan fasa paket di bawah."
@@ -1925,7 +1606,7 @@ msgstr "Indeks Bias"
 msgid "Cetane Index"
 msgstr "Indeks Setana"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColdFlowPropertiesWindow.cs
 msgid "Specific Gravity"
 msgstr "Specific Gravity"
 
@@ -2415,6 +2096,10 @@ msgstr "Difusivitas cairan (m2/s, 0 = estimasi)"
 msgid "Vapour diffusivity (m2/s, 0 = estimate)"
 msgstr "Difusivitas uap (m2/s, 0 = estimasi)"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "Name"
+msgstr "Nama"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs
 msgid "First stage"
 msgstr "Tahap pertama"
@@ -2897,6 +2582,14 @@ msgstr "Tautkan ke berkas JSON senyawa"
 msgid "Save compound to JSON"
 msgstr "Simpan senyawa ke JSON"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+msgid "Yes"
+msgstr "Ya"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+msgid "No"
+msgstr "Tidak"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/Controls/ObjectEditorContainer.cs
 msgid "Full editor will be available in Phase 3. Implement PopulateEditorPanel with AvaloniaEditorPanel as the container."
 msgstr "Editor lengkap akan tersedia pada Fase 3. Implementasikan PopulateEditorPanel dengan AvaloniaEditorPanel sebagai kontainer."
@@ -2973,6 +2666,10 @@ msgstr "Basis data dihapus dari daftar. Berkas di disk tidak diubah."
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 msgid "Pick the two compounds first."
 msgstr "Pilih kedua senyawa terlebih dahulu."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FluidCharacterizationActions.cs
+msgid "The clipboard doesn't have any text."
+msgstr "Papan klip tidak berisi teks."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
 #, csharp-format
@@ -3331,275 +3028,6 @@ msgstr "Simpan kasus depresurisasi"
 msgid "Export the depressurization results"
 msgstr "Ekspor hasil depresurisasi"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Current Temperature units: {0}"
-msgstr "Satuan Suhu saat ini: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Current Kinematic Viscosity units: {0}"
-msgstr "Satuan Viskositas Kinematik saat ini: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Error reading the light ends: {0}"
-msgstr "Kesalahan saat membaca fraksi ringan: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Error parsing curve data: {0}"
-msgstr "Kesalahan saat mengurai data kurva: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "Error parsing pseudo compound cuts: {0}"
-msgstr "Kesalahan saat mengurai potongan pseudokomponen: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Characterization failed: {0}"
-msgstr "Karakterisasi gagal: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Material stream '{0}' added with {1} generated compound(s)."
-msgstr "Aliran material '{0}' ditambahkan dengan {1} senyawa yang dihasilkan."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Failed to add the generated compounds: {0}"
-msgstr "Gagal menambahkan senyawa yang dihasilkan: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-#, csharp-format
-msgid "The assay could not be stored with the simulation: {0}"
-msgstr "Assay tidak dapat disimpan bersama simulasi: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Property Methods"
-msgstr "Metode Properti"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Setup Curves"
-msgstr "Atur Kurva"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Bulk Sample Data"
-msgstr "Data Sampel Keseluruhan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Contaminants & PNA Analysis"
-msgstr "Kontaminan dan Analisis PNA"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Curve Data"
-msgstr "Data Kurva"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Pseudo Compounds"
-msgstr "Pseudokomponen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter the name of the assay. It will be used to identify the Material Stream on the flowsheet and the associated compounds as well."
-msgstr "Masukkan nama assay. Nama ini akan digunakan untuk mengidentifikasi Aliran Material pada diagram alir serta senyawa terkait."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Select the methods to calculate compound properties."
-msgstr "Pilih metode untuk menghitung properti senyawa."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Leave it unchanged if not available."
-msgstr "Biarkan tidak berubah jika tidak tersedia."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Optional bulk contaminant and PNA composition data attached to the generated assay."
-msgstr "Data opsional kontaminan keseluruhan dan komposisi PNA yang dilampirkan pada assay yang dihasilkan."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "The compounds an assay reports apart from the curve: methane through the pentanes, each with its fraction of the whole crude. They are a few per cent and they set the front end of the flash. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty if the assay doesn't report any."
-msgstr "Senyawa yang dilaporkan assay secara terpisah dari kurva: metana sampai pentana, masing-masing dengan fraksinya terhadap seluruh minyak mentah. Jumlahnya hanya beberapa persen dan menentukan bagian awal flash. Tambahkan satu baris per senyawa, dengan persentasenya di sebelahnya; jika senyawa belum ada dalam simulasi, senyawa itu akan ditambahkan saat karakterisasi dijalankan. Biarkan daftar kosong jika assay tidak melaporkannya."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "The volume basis counts each light end with its liquid density at 15.6 C, which for the lightest of them is the pseudo-liquid density the assay itself is written with."
-msgstr "Basis volume menghitung setiap fraksi ringan dengan densitas cairnya pada 15,6 C; untuk fraksi yang paling ringan, nilai ini adalah densitas pseudo-cairan yang digunakan dalam assay itu sendiri."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Leave this off for an ordinary assay, where the curve is run on what is left after the light ends are stripped off. Turning it on cuts the pseudocomponents above the light ends instead of over the whole curve, and then both have to be given on the same basis."
-msgstr "Biarkan opsi ini nonaktif untuk assay biasa, di mana kurva diambil dari sisa setelah fraksi ringan dipisahkan. Jika opsi ini diaktifkan, pseudokomponen dipotong di atas fraksi ringan alih-alih di sepanjang seluruh kurva, dan keduanya harus diberikan pada basis yang sama."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter curve data in the field below, separating the column values with spaces. Values should be input without thousands separator. First column is the curve basis data, following columns should contain the data according to the curve selection above."
-msgstr "Masukkan data kurva pada isian di bawah, dengan memisahkan nilai kolom menggunakan spasi. Nilai harus dimasukkan tanpa pemisah ribuan. Kolom pertama berisi data basis kurva, dan kolom berikutnya harus berisi data sesuai dengan pilihan kurva di atas."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Select the method to be used for generation of pseudo compounds (petroleum fractions)."
-msgstr "Pilih metode yang akan digunakan untuk menghasilkan pseudokomponen (fraksi minyak bumi)."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter the number of pseudo compounds in the field below if you selected the first option in the selector above, or the cut temperatures in the current temperature units, separated by spaces and without thousands separator. Do not include the maximum and minimum temperatures on the list."
-msgstr "Jika Anda memilih opsi pertama pada pemilih di atas, masukkan jumlah pseudokomponen pada isian di bawah; jika tidak, masukkan suhu potong dalam satuan suhu saat ini, dipisahkan dengan spasi dan tanpa pemisah ribuan. Jangan sertakan suhu maksimum dan minimum dalam daftar."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs
-msgid "Molar Weight"
-msgstr "Massa Molar"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Total Sulfur (wt %)"
-msgstr "Sulfur Total (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Total Nitrogen (wt %)"
-msgstr "Nitrogen Total (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Nickel (wppm)"
-msgstr "Nikel (wppm)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Vanadium (wppm)"
-msgstr "Vanadium (wppm)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Asphaltenes (wt %)"
-msgstr "Aspalten (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Water / BSW (vol %)"
-msgstr "Air / BSW (vol %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Paraffins (wt %)"
-msgstr "Parafin (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Naphthenes (wt %)"
-msgstr "Naftena (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Aromatics (wt %)"
-msgstr "Aromatik (wt %)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Assay Name"
-msgstr "Nama Assay"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Boiling Point Curve Type"
-msgstr "Jenis Kurva Titik Didih"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "TBP, ASTM D2892"
-msgstr "TBP, ASTM D2892"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "ASTM D86"
-msgstr "ASTM D86"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "ASTM D1160"
-msgstr "ASTM D1160"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "ASTM D2887"
-msgstr "ASTM D2887"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Liquid Volume (%)"
-msgstr "Volume Cairan (%)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Molar (%)"
-msgstr "Molar (%)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Mass (%)"
-msgstr "Massa (%)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Light Ends Basis"
-msgstr "Basis Fraksi Ringan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Decimal Separator"
-msgstr "Pemisah Desimal"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Dot (.)"
-msgstr "Titik (.)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Comma (,)"
-msgstr "Koma (,)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Pseudo Cut Type"
-msgstr "Jenis Potongan Pseudokomponen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Defined Number"
-msgstr "Jumlah Ditentukan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Defined Cut Temperatures"
-msgstr "Suhu Potong Ditentukan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Adjust Acentric Factors to match Normal Boiling Temperatures"
-msgstr "Sesuaikan Faktor Asentrik dengan Suhu Didih Normal"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Adjust Rackett Parameters to match Specific Gravities"
-msgstr "Sesuaikan Parameter Rackett dengan Berat Jenis"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Kinematic Viscosity @ 100 F"
-msgstr "Viskositas Kinematik @ 100 F"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Kinematic Viscosity @ 210 F"
-msgstr "Viskositas Kinematik @ 210 F"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "The distillation curve already includes the light ends"
-msgstr "Kurva distilasi sudah mencakup fraksi ringan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Distillation Curve Characterization"
-msgstr "Karakterisasi Kurva Distilasi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Characterize Assay and Create Compounds"
-msgstr "Karakterisasi Assay dan Buat Senyawa"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Enter at least two curve points."
-msgstr "Masukkan setidaknya dua titik kurva."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Generating compounds, please wait..."
-msgstr "Menghasilkan senyawa, harap tunggu..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Characterization discarded."
-msgstr "Karakterisasi dibuang."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Assay Quality Check"
-msgstr "Pemeriksaan Kualitas Assay"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Add Compounds"
-msgstr "Tambah Senyawa"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs
-msgid "Discard"
-msgstr "Buang"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DistillationCurveWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Export Generated Compounds to XML Database (Cancel to skip)"
-msgstr "Ekspor Senyawa yang Dihasilkan ke Basis Data XML (Batal untuk melewati)"
-
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsIntegratorPanel.cs
 msgid "Dynamic Mode is inactive. Enable it from the Dynamics menu and try again."
 msgstr "Mode Dinamis tidak aktif. Aktifkan dari menu Dinamika dan coba lagi."
@@ -3636,6 +3064,10 @@ msgstr "Lihat Hasil"
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsIntegratorPanel.cs
 msgid "Schedule:"
 msgstr "Jadwal:"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "Type"
+msgstr "Tipe"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/ExplainResultWindow.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/MarkdownReportWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertySelectorDialog.cs ui/DWSIM.UI.Desktop.Avalonia/WatchPanelControl.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/IndicatorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Object"
@@ -4293,24 +3725,8 @@ msgid "Create _Biomass Compound..."
 msgstr "Buat Senyawa _Biomassa..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Petroleum C7+ C_haracterization..."
-msgstr "Karakterisasi _Minyak Bumi C7+..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "_Distillation Curve Characterization..."
-msgstr "Karakterisasi Kurva _Distilasi..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Bulk Add Pseudo_compounds..."
-msgstr "Tambah _Pseudokomponen Massal..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Petroleum _Assay Manager..."
-msgstr "Manajer _Assay Minyak Bumi..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Pol_ymer Characterization..."
-msgstr "Karakterisasi Pol_imer..."
+msgid "Fluid C_haracterization..."
+msgstr "Karakterisasi _Fluida..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "_Pure Compound Properties..."
@@ -5279,6 +4695,11 @@ msgstr "Tidak dapat menulis hasil integrator: {0}"
 #, csharp-format
 msgid "Flowsheet exported to {0}."
 msgstr "Diagram alir diekspor ke {0}."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
+msgid "Export failed: {0}"
+msgstr "Ekspor gagal: {0}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
@@ -6781,99 +6202,6 @@ msgstr "Pilih setidaknya satu paket properti."
 msgid "Tracing the diagrams..."
 msgstr "Menggambar diagram..."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Average NBP ({0})"
-msgstr "NBP Rata-rata ({0})"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Normal Boiling Point ({0})"
-msgstr "Titik Didih Normal ({0})"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Error reading the defined composition: {0}"
-msgstr "Kesalahan membaca komposisi yang ditentukan: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "The defined composition could not be combined with the pseudocompounds: {0}"
-msgstr "Komposisi yang ditentukan tidak dapat digabungkan dengan pseudokomponen: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-#, csharp-format
-msgid "Material stream '{0}' added with {1} generated compound(s) and {2} defined compound(s) taking {3:N2} mol % of the fluid."
-msgstr "Aliran material '{0}' ditambahkan dengan {1} komponen hasil pembangkitan dan {2} komponen yang ditentukan, yang mencakup {3:N2} mol % fluida."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Assay Identification"
-msgstr "Identifikasi Assay"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Assay Properties"
-msgstr "Properti Assay"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Initial Values for Property Distribution"
-msgstr "Nilai Awal untuk Distribusi Properti"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Defined Composition"
-msgstr "Komposisi yang Ditentukan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Select the methods used to calculate the compound properties."
-msgstr "Pilih metode yang digunakan untuk menghitung properti komponen."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Define at least one of the three properties below so a property distribution can be calculated. Leave a value at zero if it is not available."
-msgstr "Tentukan setidaknya satu dari tiga properti di bawah agar distribusi properti dapat dihitung. Biarkan nilai nol jika nilai tersebut tidak tersedia."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Molar weight of the lightest compound in the assay."
-msgstr "Massa molar komponen paling ringan dalam assay."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Specific gravity of the lightest compound in the assay."
-msgstr "Berat jenis komponen paling ringan dalam assay."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Normal boiling point of the lightest compound in the assay."
-msgstr "Titik didih normal komponen paling ringan dalam assay."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Optional bulk contaminant and PNA composition data attached to the generated assay. Used by downstream refinery models; it does not affect C7+ pseudocompound generation."
-msgstr "Data opsional kontaminan total dan komposisi PNA yang dilampirkan pada assay yang dihasilkan. Data ini digunakan oleh model kilang di hilir dan tidak memengaruhi pembangkitan pseudokomponen C7+."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "What the analysis of the fluid reports compound by compound before the plus fraction takes over: the inerts and the light hydrocarbons, each with its fraction of the whole fluid. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty to characterize the plus fraction on its own, as before."
-msgstr "Hasil analisis fluida per komponen sebelum fraksi plus mengambil alih: gas inert dan hidrokarbon ringan, masing-masing dengan fraksinya dalam keseluruhan fluida. Tambahkan satu baris per komponen, dengan persentasenya di sebelahnya; jika suatu komponen belum ada dalam simulasi, komponen tersebut ditambahkan saat karakterisasi dijalankan. Biarkan daftar kosong untuk mengarakterisasi fraksi plus saja, seperti sebelumnya."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Every compound here has to be lighter than the plus fraction: the molar weight above is where that fraction starts. The pseudocomponents then take what the defined composition leaves, in the proportions the distribution gave them."
-msgstr "Setiap komponen di sini harus lebih ringan daripada fraksi plus: massa molar di atas menandai awal fraksi tersebut. Pseudokomponen kemudian mengambil sisa dari komposisi yang ditentukan, dengan proporsi yang diberikan oleh distribusi."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Number of pseudocompounds that together represent the assay. They are added to the simulation, and a material stream is created holding the distributed amounts."
-msgstr "Jumlah pseudokomponen yang bersama-sama mewakili assay. Pseudokomponen ditambahkan ke simulasi, dan aliran material yang memuat jumlah terdistribusi dibuat."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Number of Compounds"
-msgstr "Jumlah Komponen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Composition Basis"
-msgstr "Basis Komposisi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Petroleum C7+ Characterization"
-msgstr "Karakterisasi Minyak Bumi C7+"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PetroleumCharacterizationWindow.cs
-msgid "Define at least one assay property (molar weight, specific gravity or average NBP)."
-msgstr "Tentukan setidaknya satu properti assay (massa molar, berat jenis, atau NBP rata-rata)."
-
 #: ui/DWSIM.UI.Desktop.Avalonia/PhaseEnvelopeWindow.axaml
 msgid "Phase Envelope"
 msgstr "Selubung Fasa"
@@ -7227,168 +6555,6 @@ msgstr "Terapkan Usulan yang Dicentang"
 #: ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
 msgid "Default"
 msgstr "Bawaan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "{0} cuts  |  Mn = {1:N0}, Mw = {2:N0} g/mol (target Mw = {3:N0}){4}"
-msgstr "{0} potongan  |  Mn = {1:N0}, Mw = {2:N0} g/mol (Mw target = {3:N0}){4}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Could not characterize: {0}"
-msgstr "Tidak dapat mengarakterisasi: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Copolymer '{0}' added ({1:F0}% B, Mn={2:N0})."
-msgstr "Kopolimer '{0}' ditambahkan ({1:F0}% B, Mn={2:N0})."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Could not add copolymer: {0}"
-msgstr "Tidak dapat menambahkan kopolimer: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "{0} cut(s) added to the simulation."
-msgstr "{0} potongan ditambahkan ke simulasi."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-#, csharp-format
-msgid "Could not add cuts: {0}"
-msgstr "Tidak dapat menambahkan potongan: {0}"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Polymer Characterization"
-msgstr "Karakterisasi Polimer"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Distribution"
-msgstr "Distribusi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Copolymer (PC-SAFT)"
-msgstr "Kopolimer (PC-SAFT)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Cuts a polymer into pseudo-components along a molar-mass distribution (Schulz-Zimm or log-normal) so a polydisperse polymer can be modelled as a mixture of cuts of the same chemistry. A log-normal target needs enough cuts to reach the polydispersity (two cuts reach at most Mw/Mn = 2)."
-msgstr "Membagi polimer menjadi pseudokomponen sepanjang distribusi massa molar (Schulz-Zimm atau log-normal) sehingga polimer polidispers dapat dimodelkan sebagai campuran potongan dengan kimia yang sama. Target log-normal memerlukan potongan yang cukup untuk mencapai polidispersitas (dua potongan mencapai paling tinggi Mw/Mn = 2)."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Each cut shares the base polymer CAS, so the equation of state reuses its parameters and only the molar mass (segment number) differs. The cut mole fractions are the polymer's relative distribution; set the feed with them once the cuts are added."
-msgstr "Setiap potongan memakai CAS polimer dasar, sehingga persamaan keadaan menggunakan kembali parameternya dan hanya massa molar (jumlah segmen) yang berbeda. Fraksi mol potongan merupakan distribusi relatif polimer; setelah potongan ditambahkan, atur umpan dengan fraksi tersebut."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Define a random or alternating copolymer of two repeat units. PC-SAFT models it at the segment level, reusing the two homopolymers' parameters. Add a PC-SAFT property package to the flowsheet first."
-msgstr "Tentukan kopolimer acak atau berselang-seling dari dua unit ulang. PC-SAFT memodelkannya pada tingkat segmen dan menggunakan kembali parameter kedua homopolimer. Tambahkan paket properti PC-SAFT ke diagram alir terlebih dahulu."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Number-average Mn (g/mol)"
-msgstr "Mn rata-rata jumlah (g/mol)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Polydispersity Mw / Mn"
-msgstr "Polidispersitas Mw / Mn"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mass % of B"
-msgstr "% massa B"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Copolymer Mn (g/mol)"
-msgstr "Mn kopolimer (g/mol)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Number of cuts"
-msgstr "Jumlah potongan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Base polymer"
-msgstr "Polimer dasar"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Repeat unit A"
-msgstr "Unit ulang A"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Repeat unit B"
-msgstr "Unit ulang B"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Sequence"
-msgstr "Urutan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Random"
-msgstr "Acak"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Alternating"
-msgstr "Berselang-seling"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Preview Cuts"
-msgstr "Pratinjau Potongan"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Add Cuts to Simulation"
-msgstr "Tambahkan Potongan ke Simulasi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Add Copolymer to Simulation"
-msgstr "Tambahkan Kopolimer ke Simulasi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Pseudo-component"
-msgstr "Pseudokomponen"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Molar mass (g/mol)"
-msgstr "Massa molar (g/mol)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mole fraction"
-msgstr "Fraksi mol"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mass fraction"
-msgstr "Fraksi massa"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Select a base polymer."
-msgstr "Pilih polimer dasar."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mn must be positive and the polydispersity greater than one."
-msgstr "Mn harus positif dan polidispersitas harus lebih besar dari satu."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "The base compound is not editable."
-msgstr "Komponen dasar tidak dapat diedit."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Select both repeat units."
-msgstr "Pilih kedua unit ulang."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Choose two different repeat units."
-msgstr "Pilih dua unit ulang yang berbeda."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mn must be positive."
-msgstr "Mn harus positif."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Mass % of B must be between 0 and 100."
-msgstr "% massa B harus antara 0 dan 100."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Repeat units not found."
-msgstr "Unit ulang tidak ditemukan."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PolymerCharacterizationWindow.cs
-msgid "Add a PC-SAFT property package to the flowsheet first, then build the copolymer."
-msgstr "Tambahkan paket properti PC-SAFT ke diagram alir terlebih dahulu, lalu buat kopolimer."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml
 msgid "General Settings"
@@ -8291,6 +7457,10 @@ msgstr "Fasa"
 msgid "Conversion [%, f(T)] = (T in K)"
 msgstr "Konversi [%, f(T)] = (T dalam K)"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Basis"
+msgstr "Basis"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs
 msgid "Tmin (K)"
 msgstr "Tmin (K)"
@@ -8443,6 +7613,10 @@ msgstr "Urutan"
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs
 msgid "Add Reaction ▾"
 msgstr "Tambah Reaksi ▾"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs
+msgid "Molar Weight"
+msgstr "Massa Molar"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs
 msgid "ΔHf (kJ/kg)"
@@ -9140,16 +8314,16 @@ msgid "Petroleum Fractions"
 msgstr "Fraksi Minyak Bumi"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Start Bulk C7+ Petroleum Characterization Utility"
-msgstr "Mulai Utilitas Karakterisasi Minyak Bumi C7+ (Bulk)"
+msgid "Characterize a Plus Fraction (C7+)"
+msgstr "Karakterisasi Fraksi Plus (C7+)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Open Assay Manager"
-msgstr "Buka Pengelola Assay"
+msgid "Start From a Saved Assay"
+msgstr "Mulai dari Assay Tersimpan"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
-msgid "Start Distillation Curves Petroleum Characterization Utility"
-msgstr "Mulai Utilitas Karakterisasi Minyak Bumi dari Kurva Distilasi"
+msgid "Characterize a Distillation Curve"
+msgstr "Karakterisasi Kurva Distilasi"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml
 msgid "Filter by name, CAS number, formula or database"
@@ -13935,6 +13109,10 @@ msgid "ODE Solver Volume Step (0.00 to 1.00)"
 msgstr "Langkah Volume Solver ODE (0.00 hingga 1.00)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Number of cuts"
+msgstr "Jumlah potongan"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Monomer"
 msgstr "Monomer"
 
@@ -14153,6 +13331,10 @@ msgstr "Kopolimer"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Gel Effect"
 msgstr "Efek Gel"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Distribution"
+msgstr "Distribusi"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Dimensions"
@@ -14777,6 +13959,640 @@ msgstr "Salin sebagai [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "Langkah {0} dari {1} - {2}"
+
+#, csharp-format
+#~ msgid "Assay '{0}' selected."
+#~ msgstr "Assay '{0}' dipilih."
+
+#~ msgid "Bulk properties"
+#~ msgstr "Properti bulk"
+
+#~ msgid "Distillation curves"
+#~ msgstr "Kurva distilasi"
+
+#, csharp-format
+#~ msgid "{0} % of the crude"
+#~ msgstr "{0} % dari minyak mentah"
+
+#, csharp-format
+#~ msgid "Curve updated: {0} point(s)."
+#~ msgstr "Kurva diperbarui: {0} titik."
+
+#, csharp-format
+#~ msgid "Assay cloned as '{0}'."
+#~ msgstr "Assay dikloning sebagai '{0}'."
+
+#, csharp-format
+#~ msgid "Assay '{0}' removed."
+#~ msgstr "Assay '{0}' dihapus."
+
+#, csharp-format
+#~ msgid "Assay '{0}' imported."
+#~ msgstr "Assay '{0}' diimpor."
+
+#, csharp-format
+#~ msgid "Import failed: {0}"
+#~ msgstr "Impor gagal: {0}"
+
+#, csharp-format
+#~ msgid "Assay exported to {0}."
+#~ msgstr "Assay diekspor ke {0}."
+
+#~ msgid "Assay Information"
+#~ msgstr "Informasi Assay"
+
+#~ msgid "Bulk Properties"
+#~ msgstr "Properti Bulk"
+
+#~ msgid "Curve Setup"
+#~ msgstr "Pengaturan Kurva"
+
+#~ msgid "Light Ends"
+#~ msgstr "Fraksi Ringan"
+
+#~ msgid "Contaminants"
+#~ msgstr "Kontaminan"
+
+#~ msgid "The assay doesn't declare any. An assay reports its light ends apart from the curve, and they are added in the distillation curve characterization tool."
+#~ msgstr "Assay ini tidak mendeklarasikan fraksi ringan apa pun. Assay melaporkan fraksi ringannya terpisah dari kurva, dan fraksi tersebut ditambahkan di alat karakterisasi kurva distilasi."
+
+#~ msgid "Distillation Method"
+#~ msgstr "Metode Distilasi"
+
+#~ msgid "Curve Basis"
+#~ msgstr "Basis Kurva"
+
+#~ msgid "Has Molar Weight Curve"
+#~ msgstr "Memiliki Kurva Massa Molar"
+
+#~ msgid "Has Specific Gravity Curve"
+#~ msgstr "Memiliki Kurva Specific Gravity"
+
+#~ msgid "Has Viscosity Curves"
+#~ msgstr "Memiliki Kurva Viskositas"
+
+#~ msgid "Included in the curve"
+#~ msgstr "Termasuk dalam kurva"
+
+#~ msgid "Petroleum Assay Manager"
+#~ msgstr "Pengelola Assay Minyak Bumi"
+
+#~ msgid "Distillation Curve"
+#~ msgstr "Kurva Distilasi"
+
+#~ msgid "This simulation doesn't have petroleum assays yet."
+#~ msgstr "Simulasi ini belum memiliki assay minyak bumi."
+
+#~ msgid "Import Assay"
+#~ msgstr "Impor Assay"
+
+#~ msgid "This is a legacy binary assay file. Open it in the Windows interface and export it again from this manager to get a portable file."
+#~ msgstr "Ini adalah berkas assay biner lama. Buka berkas ini di antarmuka Windows dan ekspor lagi dari pengelola ini untuk mendapatkan berkas portabel."
+
+#~ msgid "Select an assay first."
+#~ msgstr "Pilih assay terlebih dahulu."
+
+#~ msgid "Export Assay"
+#~ msgstr "Ekspor Assay"
+
+#, csharp-format
+#~ msgid "{0} pseudocompound(s) estimated."
+#~ msgstr "{0} pseudokomponen diestimasi."
+
+#~ msgid "Enter a name on at least one row."
+#~ msgstr "Masukkan nama pada setidaknya satu baris."
+
+#, csharp-format
+#~ msgid "{0} row(s) pasted."
+#~ msgstr "{0} baris ditempel."
+
+#, csharp-format
+#~ msgid "{0} compound(s) added to the simulation."
+#~ msgstr "{0} senyawa ditambahkan ke simulasi."
+
+#, csharp-format
+#~ msgid "Failed to add the compounds: {0}"
+#~ msgstr "Gagal menambahkan senyawa: {0}"
+
+#, csharp-format
+#~ msgid "Compounds exported to {0}."
+#~ msgstr "Senyawa diekspor ke {0}."
+
+#, csharp-format
+#~ msgid "{0} JSON file(s) written to {1}."
+#~ msgstr "{0} berkas JSON ditulis ke {1}."
+
+#~ msgid "Estimation Methods"
+#~ msgstr "Metode Estimasi"
+
+#~ msgid "Actions"
+#~ msgstr "Tindakan"
+
+#~ msgid "Used for the columns left blank in the table. Enter at least one of MW, NBP or SG on each row."
+#~ msgstr "Digunakan untuk kolom yang dibiarkan kosong di tabel. Masukkan setidaknya salah satu dari MW, NBP, atau SG pada setiap baris."
+
+#~ msgid "Blank cells are filled by the correlations above and written back to the table. Contaminant columns are optional and stored as compound extra properties."
+#~ msgstr "Sel kosong diisi oleh korelasi di atas dan ditulis kembali ke tabel. Kolom kontaminan bersifat opsional dan disimpan sebagai properti tambahan senyawa."
+
+#~ msgid "Molecular Weight"
+#~ msgstr "Berat Molekul"
+
+#~ msgid "Critical Temperature"
+#~ msgstr "Suhu Kritis"
+
+#~ msgid "Critical Pressure"
+#~ msgstr "Tekanan Kritis"
+
+#~ msgid "Acentric Factor"
+#~ msgstr "Faktor Asentrik"
+
+#~ msgid "Add 10 Empty Rows"
+#~ msgstr "Tambah 10 Baris Kosong"
+
+#~ msgid "Paste Table from Clipboard"
+#~ msgstr "Tempel Tabel dari Papan Klip"
+
+#~ msgid "Estimate Properties"
+#~ msgstr "Estimasi Properti"
+
+#~ msgid "Add Compounds to Simulation"
+#~ msgstr "Tambahkan Senyawa ke Simulasi"
+
+#~ msgid "Export to XML Database..."
+#~ msgstr "Ekspor ke Basis Data XML..."
+
+#~ msgid "Export to JSON Files..."
+#~ msgstr "Ekspor ke Berkas JSON..."
+
+#~ msgid "MW"
+#~ msgstr "MW"
+
+#~ msgid "SG"
+#~ msgstr "SG"
+
+#~ msgid "AF"
+#~ msgstr "AF"
+
+#~ msgid "xP"
+#~ msgstr "xP"
+
+#~ msgid "xN"
+#~ msgstr "xN"
+
+#~ msgid "xA"
+#~ msgstr "xA"
+
+#~ msgid "S wt%"
+#~ msgstr "S wt%"
+
+#~ msgid "N wt%"
+#~ msgstr "N wt%"
+
+#~ msgid "MercS wt%"
+#~ msgstr "MercS wt%"
+
+#~ msgid "Ni ppm"
+#~ msgstr "Ni ppm"
+
+#~ msgid "V ppm"
+#~ msgstr "V ppm"
+
+#~ msgid "Fe ppm"
+#~ msgstr "Fe ppm"
+
+#~ msgid "Na ppm"
+#~ msgstr "Na ppm"
+
+#~ msgid "CCR wt%"
+#~ msgstr "CCR wt%"
+
+#~ msgid "Asph wt%"
+#~ msgstr "Asph wt%"
+
+#~ msgid "TAN"
+#~ msgstr "TAN"
+
+#~ msgid "Bulk Add Pseudocompounds"
+#~ msgstr "Tambah Pseudokomponen Massal"
+
+#~ msgid "Export Pseudocompounds to XML Database"
+#~ msgstr "Ekspor Pseudokomponen ke Basis Data XML"
+
+#~ msgid "Select the folder for the JSON compound files"
+#~ msgstr "Pilih folder untuk berkas JSON senyawa"
+
+#, csharp-format
+#~ msgid "Current Temperature units: {0}"
+#~ msgstr "Satuan Suhu saat ini: {0}"
+
+#, csharp-format
+#~ msgid "Current Kinematic Viscosity units: {0}"
+#~ msgstr "Satuan Viskositas Kinematik saat ini: {0}"
+
+#, csharp-format
+#~ msgid "Error reading the light ends: {0}"
+#~ msgstr "Kesalahan saat membaca fraksi ringan: {0}"
+
+#, csharp-format
+#~ msgid "Error parsing curve data: {0}"
+#~ msgstr "Kesalahan saat mengurai data kurva: {0}"
+
+#, csharp-format
+#~ msgid "Error parsing pseudo compound cuts: {0}"
+#~ msgstr "Kesalahan saat mengurai potongan pseudokomponen: {0}"
+
+#, csharp-format
+#~ msgid "Characterization failed: {0}"
+#~ msgstr "Karakterisasi gagal: {0}"
+
+#, csharp-format
+#~ msgid "Material stream '{0}' added with {1} generated compound(s)."
+#~ msgstr "Aliran material '{0}' ditambahkan dengan {1} senyawa yang dihasilkan."
+
+#, csharp-format
+#~ msgid "Failed to add the generated compounds: {0}"
+#~ msgstr "Gagal menambahkan senyawa yang dihasilkan: {0}"
+
+#, csharp-format
+#~ msgid "The assay could not be stored with the simulation: {0}"
+#~ msgstr "Assay tidak dapat disimpan bersama simulasi: {0}"
+
+#~ msgid "Property Methods"
+#~ msgstr "Metode Properti"
+
+#~ msgid "Setup Curves"
+#~ msgstr "Atur Kurva"
+
+#~ msgid "Bulk Sample Data"
+#~ msgstr "Data Sampel Keseluruhan"
+
+#~ msgid "Contaminants & PNA Analysis"
+#~ msgstr "Kontaminan dan Analisis PNA"
+
+#~ msgid "Curve Data"
+#~ msgstr "Data Kurva"
+
+#~ msgid "Pseudo Compounds"
+#~ msgstr "Pseudokomponen"
+
+#~ msgid "Enter the name of the assay. It will be used to identify the Material Stream on the flowsheet and the associated compounds as well."
+#~ msgstr "Masukkan nama assay. Nama ini akan digunakan untuk mengidentifikasi Aliran Material pada diagram alir serta senyawa terkait."
+
+#~ msgid "Select the methods to calculate compound properties."
+#~ msgstr "Pilih metode untuk menghitung properti senyawa."
+
+#~ msgid "Leave it unchanged if not available."
+#~ msgstr "Biarkan tidak berubah jika tidak tersedia."
+
+#~ msgid "Optional bulk contaminant and PNA composition data attached to the generated assay."
+#~ msgstr "Data opsional kontaminan keseluruhan dan komposisi PNA yang dilampirkan pada assay yang dihasilkan."
+
+#~ msgid "The compounds an assay reports apart from the curve: methane through the pentanes, each with its fraction of the whole crude. They are a few per cent and they set the front end of the flash. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty if the assay doesn't report any."
+#~ msgstr "Senyawa yang dilaporkan assay secara terpisah dari kurva: metana sampai pentana, masing-masing dengan fraksinya terhadap seluruh minyak mentah. Jumlahnya hanya beberapa persen dan menentukan bagian awal flash. Tambahkan satu baris per senyawa, dengan persentasenya di sebelahnya; jika senyawa belum ada dalam simulasi, senyawa itu akan ditambahkan saat karakterisasi dijalankan. Biarkan daftar kosong jika assay tidak melaporkannya."
+
+#~ msgid "The volume basis counts each light end with its liquid density at 15.6 C, which for the lightest of them is the pseudo-liquid density the assay itself is written with."
+#~ msgstr "Basis volume menghitung setiap fraksi ringan dengan densitas cairnya pada 15,6 C; untuk fraksi yang paling ringan, nilai ini adalah densitas pseudo-cairan yang digunakan dalam assay itu sendiri."
+
+#~ msgid "Leave this off for an ordinary assay, where the curve is run on what is left after the light ends are stripped off. Turning it on cuts the pseudocomponents above the light ends instead of over the whole curve, and then both have to be given on the same basis."
+#~ msgstr "Biarkan opsi ini nonaktif untuk assay biasa, di mana kurva diambil dari sisa setelah fraksi ringan dipisahkan. Jika opsi ini diaktifkan, pseudokomponen dipotong di atas fraksi ringan alih-alih di sepanjang seluruh kurva, dan keduanya harus diberikan pada basis yang sama."
+
+#~ msgid "Enter curve data in the field below, separating the column values with spaces. Values should be input without thousands separator. First column is the curve basis data, following columns should contain the data according to the curve selection above."
+#~ msgstr "Masukkan data kurva pada isian di bawah, dengan memisahkan nilai kolom menggunakan spasi. Nilai harus dimasukkan tanpa pemisah ribuan. Kolom pertama berisi data basis kurva, dan kolom berikutnya harus berisi data sesuai dengan pilihan kurva di atas."
+
+#~ msgid "Select the method to be used for generation of pseudo compounds (petroleum fractions)."
+#~ msgstr "Pilih metode yang akan digunakan untuk menghasilkan pseudokomponen (fraksi minyak bumi)."
+
+#~ msgid "Enter the number of pseudo compounds in the field below if you selected the first option in the selector above, or the cut temperatures in the current temperature units, separated by spaces and without thousands separator. Do not include the maximum and minimum temperatures on the list."
+#~ msgstr "Jika Anda memilih opsi pertama pada pemilih di atas, masukkan jumlah pseudokomponen pada isian di bawah; jika tidak, masukkan suhu potong dalam satuan suhu saat ini, dipisahkan dengan spasi dan tanpa pemisah ribuan. Jangan sertakan suhu maksimum dan minimum dalam daftar."
+
+#~ msgid "Total Sulfur (wt %)"
+#~ msgstr "Sulfur Total (wt %)"
+
+#~ msgid "Total Nitrogen (wt %)"
+#~ msgstr "Nitrogen Total (wt %)"
+
+#~ msgid "Nickel (wppm)"
+#~ msgstr "Nikel (wppm)"
+
+#~ msgid "Vanadium (wppm)"
+#~ msgstr "Vanadium (wppm)"
+
+#~ msgid "Asphaltenes (wt %)"
+#~ msgstr "Aspalten (wt %)"
+
+#~ msgid "Water / BSW (vol %)"
+#~ msgstr "Air / BSW (vol %)"
+
+#~ msgid "Paraffins (wt %)"
+#~ msgstr "Parafin (wt %)"
+
+#~ msgid "Naphthenes (wt %)"
+#~ msgstr "Naftena (wt %)"
+
+#~ msgid "Aromatics (wt %)"
+#~ msgstr "Aromatik (wt %)"
+
+#~ msgid "Assay Name"
+#~ msgstr "Nama Assay"
+
+#~ msgid "Boiling Point Curve Type"
+#~ msgstr "Jenis Kurva Titik Didih"
+
+#~ msgid "TBP, ASTM D2892"
+#~ msgstr "TBP, ASTM D2892"
+
+#~ msgid "ASTM D86"
+#~ msgstr "ASTM D86"
+
+#~ msgid "ASTM D1160"
+#~ msgstr "ASTM D1160"
+
+#~ msgid "ASTM D2887"
+#~ msgstr "ASTM D2887"
+
+#~ msgid "Liquid Volume (%)"
+#~ msgstr "Volume Cairan (%)"
+
+#~ msgid "Molar (%)"
+#~ msgstr "Molar (%)"
+
+#~ msgid "Mass (%)"
+#~ msgstr "Massa (%)"
+
+#~ msgid "Light Ends Basis"
+#~ msgstr "Basis Fraksi Ringan"
+
+#~ msgid "Decimal Separator"
+#~ msgstr "Pemisah Desimal"
+
+#~ msgid "Dot (.)"
+#~ msgstr "Titik (.)"
+
+#~ msgid "Comma (,)"
+#~ msgstr "Koma (,)"
+
+#~ msgid "Pseudo Cut Type"
+#~ msgstr "Jenis Potongan Pseudokomponen"
+
+#~ msgid "Defined Number"
+#~ msgstr "Jumlah Ditentukan"
+
+#~ msgid "Defined Cut Temperatures"
+#~ msgstr "Suhu Potong Ditentukan"
+
+#~ msgid "Adjust Acentric Factors to match Normal Boiling Temperatures"
+#~ msgstr "Sesuaikan Faktor Asentrik dengan Suhu Didih Normal"
+
+#~ msgid "Adjust Rackett Parameters to match Specific Gravities"
+#~ msgstr "Sesuaikan Parameter Rackett dengan Berat Jenis"
+
+#~ msgid "Kinematic Viscosity @ 100 F"
+#~ msgstr "Viskositas Kinematik @ 100 F"
+
+#~ msgid "Kinematic Viscosity @ 210 F"
+#~ msgstr "Viskositas Kinematik @ 210 F"
+
+#~ msgid "The distillation curve already includes the light ends"
+#~ msgstr "Kurva distilasi sudah mencakup fraksi ringan"
+
+#~ msgid "Distillation Curve Characterization"
+#~ msgstr "Karakterisasi Kurva Distilasi"
+
+#~ msgid "Characterize Assay and Create Compounds"
+#~ msgstr "Karakterisasi Assay dan Buat Senyawa"
+
+#~ msgid "Enter at least two curve points."
+#~ msgstr "Masukkan setidaknya dua titik kurva."
+
+#~ msgid "Generating compounds, please wait..."
+#~ msgstr "Menghasilkan senyawa, harap tunggu..."
+
+#~ msgid "Characterization discarded."
+#~ msgstr "Karakterisasi dibuang."
+
+#~ msgid "Assay Quality Check"
+#~ msgstr "Pemeriksaan Kualitas Assay"
+
+#~ msgid "Add Compounds"
+#~ msgstr "Tambah Senyawa"
+
+#~ msgid "Discard"
+#~ msgstr "Buang"
+
+#~ msgid "Export Generated Compounds to XML Database (Cancel to skip)"
+#~ msgstr "Ekspor Senyawa yang Dihasilkan ke Basis Data XML (Batal untuk melewati)"
+
+#~ msgid "Petroleum C7+ C_haracterization..."
+#~ msgstr "Karakterisasi _Minyak Bumi C7+..."
+
+#~ msgid "_Distillation Curve Characterization..."
+#~ msgstr "Karakterisasi Kurva _Distilasi..."
+
+#~ msgid "Bulk Add Pseudo_compounds..."
+#~ msgstr "Tambah _Pseudokomponen Massal..."
+
+#~ msgid "Petroleum _Assay Manager..."
+#~ msgstr "Manajer _Assay Minyak Bumi..."
+
+#~ msgid "Pol_ymer Characterization..."
+#~ msgstr "Karakterisasi Pol_imer..."
+
+#, csharp-format
+#~ msgid "Average NBP ({0})"
+#~ msgstr "NBP Rata-rata ({0})"
+
+#, csharp-format
+#~ msgid "Normal Boiling Point ({0})"
+#~ msgstr "Titik Didih Normal ({0})"
+
+#, csharp-format
+#~ msgid "Error reading the defined composition: {0}"
+#~ msgstr "Kesalahan membaca komposisi yang ditentukan: {0}"
+
+#, csharp-format
+#~ msgid "The defined composition could not be combined with the pseudocompounds: {0}"
+#~ msgstr "Komposisi yang ditentukan tidak dapat digabungkan dengan pseudokomponen: {0}"
+
+#, csharp-format
+#~ msgid "Material stream '{0}' added with {1} generated compound(s) and {2} defined compound(s) taking {3:N2} mol % of the fluid."
+#~ msgstr "Aliran material '{0}' ditambahkan dengan {1} komponen hasil pembangkitan dan {2} komponen yang ditentukan, yang mencakup {3:N2} mol % fluida."
+
+#~ msgid "Assay Identification"
+#~ msgstr "Identifikasi Assay"
+
+#~ msgid "Assay Properties"
+#~ msgstr "Properti Assay"
+
+#~ msgid "Initial Values for Property Distribution"
+#~ msgstr "Nilai Awal untuk Distribusi Properti"
+
+#~ msgid "Defined Composition"
+#~ msgstr "Komposisi yang Ditentukan"
+
+#~ msgid "Select the methods used to calculate the compound properties."
+#~ msgstr "Pilih metode yang digunakan untuk menghitung properti komponen."
+
+#~ msgid "Define at least one of the three properties below so a property distribution can be calculated. Leave a value at zero if it is not available."
+#~ msgstr "Tentukan setidaknya satu dari tiga properti di bawah agar distribusi properti dapat dihitung. Biarkan nilai nol jika nilai tersebut tidak tersedia."
+
+#~ msgid "Molar weight of the lightest compound in the assay."
+#~ msgstr "Massa molar komponen paling ringan dalam assay."
+
+#~ msgid "Specific gravity of the lightest compound in the assay."
+#~ msgstr "Berat jenis komponen paling ringan dalam assay."
+
+#~ msgid "Normal boiling point of the lightest compound in the assay."
+#~ msgstr "Titik didih normal komponen paling ringan dalam assay."
+
+#~ msgid "Optional bulk contaminant and PNA composition data attached to the generated assay. Used by downstream refinery models; it does not affect C7+ pseudocompound generation."
+#~ msgstr "Data opsional kontaminan total dan komposisi PNA yang dilampirkan pada assay yang dihasilkan. Data ini digunakan oleh model kilang di hilir dan tidak memengaruhi pembangkitan pseudokomponen C7+."
+
+#~ msgid "What the analysis of the fluid reports compound by compound before the plus fraction takes over: the inerts and the light hydrocarbons, each with its fraction of the whole fluid. Add one row per compound, with its percentage beside it; a compound that is not in the simulation yet is added when the characterization runs. Leave the list empty to characterize the plus fraction on its own, as before."
+#~ msgstr "Hasil analisis fluida per komponen sebelum fraksi plus mengambil alih: gas inert dan hidrokarbon ringan, masing-masing dengan fraksinya dalam keseluruhan fluida. Tambahkan satu baris per komponen, dengan persentasenya di sebelahnya; jika suatu komponen belum ada dalam simulasi, komponen tersebut ditambahkan saat karakterisasi dijalankan. Biarkan daftar kosong untuk mengarakterisasi fraksi plus saja, seperti sebelumnya."
+
+#~ msgid "Every compound here has to be lighter than the plus fraction: the molar weight above is where that fraction starts. The pseudocomponents then take what the defined composition leaves, in the proportions the distribution gave them."
+#~ msgstr "Setiap komponen di sini harus lebih ringan daripada fraksi plus: massa molar di atas menandai awal fraksi tersebut. Pseudokomponen kemudian mengambil sisa dari komposisi yang ditentukan, dengan proporsi yang diberikan oleh distribusi."
+
+#~ msgid "Number of pseudocompounds that together represent the assay. They are added to the simulation, and a material stream is created holding the distributed amounts."
+#~ msgstr "Jumlah pseudokomponen yang bersama-sama mewakili assay. Pseudokomponen ditambahkan ke simulasi, dan aliran material yang memuat jumlah terdistribusi dibuat."
+
+#~ msgid "Number of Compounds"
+#~ msgstr "Jumlah Komponen"
+
+#~ msgid "Composition Basis"
+#~ msgstr "Basis Komposisi"
+
+#~ msgid "Petroleum C7+ Characterization"
+#~ msgstr "Karakterisasi Minyak Bumi C7+"
+
+#~ msgid "Define at least one assay property (molar weight, specific gravity or average NBP)."
+#~ msgstr "Tentukan setidaknya satu properti assay (massa molar, berat jenis, atau NBP rata-rata)."
+
+#, csharp-format
+#~ msgid "{0} cuts  |  Mn = {1:N0}, Mw = {2:N0} g/mol (target Mw = {3:N0}){4}"
+#~ msgstr "{0} potongan  |  Mn = {1:N0}, Mw = {2:N0} g/mol (Mw target = {3:N0}){4}"
+
+#, csharp-format
+#~ msgid "Could not characterize: {0}"
+#~ msgstr "Tidak dapat mengarakterisasi: {0}"
+
+#, csharp-format
+#~ msgid "Copolymer '{0}' added ({1:F0}% B, Mn={2:N0})."
+#~ msgstr "Kopolimer '{0}' ditambahkan ({1:F0}% B, Mn={2:N0})."
+
+#, csharp-format
+#~ msgid "Could not add copolymer: {0}"
+#~ msgstr "Tidak dapat menambahkan kopolimer: {0}"
+
+#, csharp-format
+#~ msgid "{0} cut(s) added to the simulation."
+#~ msgstr "{0} potongan ditambahkan ke simulasi."
+
+#, csharp-format
+#~ msgid "Could not add cuts: {0}"
+#~ msgstr "Tidak dapat menambahkan potongan: {0}"
+
+#~ msgid "Polymer Characterization"
+#~ msgstr "Karakterisasi Polimer"
+
+#~ msgid "Copolymer (PC-SAFT)"
+#~ msgstr "Kopolimer (PC-SAFT)"
+
+#~ msgid "Cuts a polymer into pseudo-components along a molar-mass distribution (Schulz-Zimm or log-normal) so a polydisperse polymer can be modelled as a mixture of cuts of the same chemistry. A log-normal target needs enough cuts to reach the polydispersity (two cuts reach at most Mw/Mn = 2)."
+#~ msgstr "Membagi polimer menjadi pseudokomponen sepanjang distribusi massa molar (Schulz-Zimm atau log-normal) sehingga polimer polidispers dapat dimodelkan sebagai campuran potongan dengan kimia yang sama. Target log-normal memerlukan potongan yang cukup untuk mencapai polidispersitas (dua potongan mencapai paling tinggi Mw/Mn = 2)."
+
+#~ msgid "Each cut shares the base polymer CAS, so the equation of state reuses its parameters and only the molar mass (segment number) differs. The cut mole fractions are the polymer's relative distribution; set the feed with them once the cuts are added."
+#~ msgstr "Setiap potongan memakai CAS polimer dasar, sehingga persamaan keadaan menggunakan kembali parameternya dan hanya massa molar (jumlah segmen) yang berbeda. Fraksi mol potongan merupakan distribusi relatif polimer; setelah potongan ditambahkan, atur umpan dengan fraksi tersebut."
+
+#~ msgid "Define a random or alternating copolymer of two repeat units. PC-SAFT models it at the segment level, reusing the two homopolymers' parameters. Add a PC-SAFT property package to the flowsheet first."
+#~ msgstr "Tentukan kopolimer acak atau berselang-seling dari dua unit ulang. PC-SAFT memodelkannya pada tingkat segmen dan menggunakan kembali parameter kedua homopolimer. Tambahkan paket properti PC-SAFT ke diagram alir terlebih dahulu."
+
+#~ msgid "Number-average Mn (g/mol)"
+#~ msgstr "Mn rata-rata jumlah (g/mol)"
+
+#~ msgid "Polydispersity Mw / Mn"
+#~ msgstr "Polidispersitas Mw / Mn"
+
+#~ msgid "Mass % of B"
+#~ msgstr "% massa B"
+
+#~ msgid "Copolymer Mn (g/mol)"
+#~ msgstr "Mn kopolimer (g/mol)"
+
+#~ msgid "Base polymer"
+#~ msgstr "Polimer dasar"
+
+#~ msgid "Repeat unit A"
+#~ msgstr "Unit ulang A"
+
+#~ msgid "Repeat unit B"
+#~ msgstr "Unit ulang B"
+
+#~ msgid "Sequence"
+#~ msgstr "Urutan"
+
+#~ msgid "Random"
+#~ msgstr "Acak"
+
+#~ msgid "Alternating"
+#~ msgstr "Berselang-seling"
+
+#~ msgid "Preview Cuts"
+#~ msgstr "Pratinjau Potongan"
+
+#~ msgid "Add Cuts to Simulation"
+#~ msgstr "Tambahkan Potongan ke Simulasi"
+
+#~ msgid "Add Copolymer to Simulation"
+#~ msgstr "Tambahkan Kopolimer ke Simulasi"
+
+#~ msgid "Pseudo-component"
+#~ msgstr "Pseudokomponen"
+
+#~ msgid "Molar mass (g/mol)"
+#~ msgstr "Massa molar (g/mol)"
+
+#~ msgid "Mole fraction"
+#~ msgstr "Fraksi mol"
+
+#~ msgid "Mass fraction"
+#~ msgstr "Fraksi massa"
+
+#~ msgid "Select a base polymer."
+#~ msgstr "Pilih polimer dasar."
+
+#~ msgid "Mn must be positive and the polydispersity greater than one."
+#~ msgstr "Mn harus positif dan polidispersitas harus lebih besar dari satu."
+
+#~ msgid "The base compound is not editable."
+#~ msgstr "Komponen dasar tidak dapat diedit."
+
+#~ msgid "Select both repeat units."
+#~ msgstr "Pilih kedua unit ulang."
+
+#~ msgid "Choose two different repeat units."
+#~ msgstr "Pilih dua unit ulang yang berbeda."
+
+#~ msgid "Mn must be positive."
+#~ msgstr "Mn harus positif."
+
+#~ msgid "Mass % of B must be between 0 and 100."
+#~ msgstr "% massa B harus antara 0 dan 100."
+
+#~ msgid "Repeat units not found."
+#~ msgstr "Unit ulang tidak ditemukan."
+
+#~ msgid "Add a PC-SAFT property package to the flowsheet first, then build the copolymer."
+#~ msgstr "Tambahkan paket properti PC-SAFT ke diagram alir terlebih dahulu, lalu buat kopolimer."
+
+#~ msgid "Start Bulk C7+ Petroleum Characterization Utility"
+#~ msgstr "Mulai Utilitas Karakterisasi Minyak Bumi C7+ (Bulk)"
+
+#~ msgid "Open Assay Manager"
+#~ msgstr "Buka Pengelola Assay"
+
+#~ msgid "Start Distillation Curves Petroleum Characterization Utility"
+#~ msgstr "Mulai Utilitas Karakterisasi Minyak Bumi dari Kurva Distilasi"
 
 #~ msgid "Per C-mol, referenced to CO2 / H2O / NH3 / SO4 (Roels-Heijnen): 4 + H/C - 2 O/C - 3 N/C + 6 S/C. Carbohydrate is about 4.00, yeast and bacteria about 4.2, lipid-rich biomass above 5."
 #~ msgstr "Per C-mol, dengan acuan CO2 / H2O / NH3 / SO4 (Roels-Heijnen): 4 + H/C - 2 O/C - 3 N/C + 6 S/C. Karbohidrat sekitar 4,00, ragi dan bakteri sekitar 4,2, dan biomassa kaya lipid di atas 5."
