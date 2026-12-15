@@ -68,296 +68,297 @@ nav:
   - Antarmuka Pengguna Klasik (Antarmuka Klasik):
     - Layar Selamat Datang: 05-layar-selamat-datang.md
     - Simulasi: 06-simulasi.md
-    - Pembuat Senyawa: 07-pembuat-senyawa.md
-    - Regresi Data: 08-regresi-data.md
-    - Pengaturan Umum: 09-pengaturan-umum.md
+    - Karakterisasi Fluida: 07-karakterisasi-fluida.md
+    - Pembuat Senyawa: 08-pembuat-senyawa.md
+    - Regresi Data: 09-regresi-data.md
+    - Pengaturan Umum: 10-pengaturan-umum.md
   - Antarmuka Pengguna Lintas Platform (CPUI):
-    - Ikhtisar: 10-antarmuka-pengguna-lintas-platform-cpui.md
-    - Antarmuka Utama: 11-antarmuka-utama.md
-    - Mengonfigurasi Simulasi: 12-mengonfigurasi-simulasi.md
-    - Pemodelan Proses (Pembuatan Diagram Alir): 13-pemodelan-proses-pembuatan-diagram-alir.md
+    - Ikhtisar: 11-antarmuka-pengguna-lintas-platform-cpui.md
+    - Antarmuka Utama: 12-antarmuka-utama.md
+    - Mengonfigurasi Simulasi: 13-mengonfigurasi-simulasi.md
+    - Pemodelan Proses (Pembuatan Diagram Alir): 14-pemodelan-proses-pembuatan-diagram-alir.md
   - Fitur AI:
-    - Analisis Diagram Alir Berbasis AI: 15-analisis-diagram-alir-berbasis-ai.md
-    - Asisten AI: 16-asisten-ai.md
+    - Analisis Diagram Alir Berbasis AI: 16-analisis-diagram-alir-berbasis-ai.md
+    - Asisten AI: 17-asisten-ai.md
   - Analisis Siklus Hidup dan Tekno-Ekonomi:
-    - Analisis Tekno-Ekonomi (TEA): 18-analisis-tekno-ekonomi-tea.md
-    - Penilaian Siklus Hidup (LCA): 19-penilaian-siklus-hidup-lca.md
-    - Integrasi TEA/LCA: 20-integrasi-tea-lca.md
+    - Analisis Tekno-Ekonomi (TEA): 19-analisis-tekno-ekonomi-tea.md
+    - Penilaian Siklus Hidup (LCA): 20-penilaian-siklus-hidup-lca.md
+    - Integrasi TEA/LCA: 21-integrasi-tea-lca.md
   - Model Operasi Unit:
-    - Aliran: 22-aliran.md
-    - Operasi Unit: 23-operasi-unit.md
-    - Reaktor: 24-reaktor.md
-    - Operasi Bioproses: 25-operasi-bioproses.md
-    - Operasi Unit Pengilangan (Refining): 26-operasi-unit-pengilangan-refining.md
-    - Operasi Logika: 27-operasi-logika.md
-    - Solver Flowsheet Simultan: 28-solver-flowsheet-simultan.md
+    - Aliran: 23-aliran.md
+    - Operasi Unit: 24-operasi-unit.md
+    - Reaktor: 25-reaktor.md
+    - Operasi Bioproses: 26-operasi-bioproses.md
+    - Operasi Unit Pengilangan (Refining): 27-operasi-unit-pengilangan-refining.md
+    - Operasi Logika: 28-operasi-logika.md
+    - Solver Flowsheet Simultan: 29-solver-flowsheet-simultan.md
   - Pemodelan dan Simulasi Dinamis:
-    - Pendahuluan: 30-pendahuluan.md
-    - Struktur dan Konfigurasi Simulasi Dinamis: 31-struktur-dan-konfigurasi-simulasi-dinamis.md
-    - Blok Flowsheet Simulasi Dinamis: 32-blok-flowsheet-simulasi-dinamis.md
-    - Properti Dinamis (Dynamic Properties) Operasi Unit: 33-properti-dinamis-dynamic-properties-operasi-unit.md
-    - Alat Simulasi Dinamis: 34-alat-simulasi-dinamis.md
-    - Operasi Unit yang Didukung: 35-operasi-unit-yang-didukung.md
-    - Simulator Pelatihan Operator (OTS): 36-simulator-pelatihan-operator-ots.md
+    - Pendahuluan: 31-pendahuluan.md
+    - Struktur dan Konfigurasi Simulasi Dinamis: 32-struktur-dan-konfigurasi-simulasi-dinamis.md
+    - Blok Flowsheet Simulasi Dinamis: 33-blok-flowsheet-simulasi-dinamis.md
+    - Properti Dinamis (Dynamic Properties) Operasi Unit: 34-properti-dinamis-dynamic-properties-operasi-unit.md
+    - Alat Simulasi Dinamis: 35-alat-simulasi-dinamis.md
+    - Operasi Unit yang Didukung: 36-operasi-unit-yang-didukung.md
+    - Simulator Pelatihan Operator (OTS): 37-simulator-pelatihan-operator-ots.md
   - Mengimpor Simulasi dari Simulator Proses Lain:
-    - Ikhtisar: 38-ikhtisar.md
-    - Wisaya Impor: 39-wisaya-impor.md
-    - Apa yang Dikonversi: 40-apa-yang-dikonversi.md
-    - Keterbatasan: 41-keterbatasan.md
+    - Ikhtisar: 39-ikhtisar.md
+    - Wisaya Impor: 40-wisaya-impor.md
+    - Apa yang Dikonversi: 41-apa-yang-dikonversi.md
+    - Keterbatasan: 42-keterbatasan.md
   - Kopling Reservoir:
-    - Ikhtisar: 43-ikhtisar.md
-    - Jendela: 44-jendela.md
-    - Batasan: 45-batasan.md
+    - Ikhtisar: 44-ikhtisar.md
+    - Jendela: 45-jendela.md
+    - Batasan: 46-batasan.md
   - Analisis PVT:
-    - Ikhtisar: 47-ikhtisar.md
-    - Jendela: 48-jendela.md
-    - Karakterisasi Fraksi Berat: 49-karakterisasi-fraksi-berat.md
-    - Kesetimbangan Fasa: 50-kesetimbangan-fasa.md
-    - Viskositas: 51-viskositas.md
-    - Tekanan Miscibility Minimum: 52-tekanan-miscibility-minimum.md
-    - Regresi: 53-regresi.md
-    - Mengirim Fluida ke Flowsheet: 54-mengirim-fluida-ke-flowsheet.md
-    - Ekspor: 55-ekspor.md
-    - Verifikasi: 56-verifikasi.md
-    - Keterbatasan: 57-keterbatasan.md
-    - Referensi: 58-referensi.md
+    - Ikhtisar: 48-ikhtisar.md
+    - Jendela: 49-jendela.md
+    - Karakterisasi Fraksi Berat: 50-karakterisasi-fraksi-berat.md
+    - Kesetimbangan Fasa: 51-kesetimbangan-fasa.md
+    - Viskositas: 52-viskositas.md
+    - Tekanan Miscibility Minimum: 53-tekanan-miscibility-minimum.md
+    - Regresi: 54-regresi.md
+    - Mengirim Fluida ke Flowsheet: 55-mengirim-fluida-ke-flowsheet.md
+    - Ekspor: 56-ekspor.md
+    - Verifikasi: 57-verifikasi.md
+    - Keterbatasan: 58-keterbatasan.md
+    - Referensi: 59-referensi.md
   - Kelarutan dan Penyaringan Pelarut:
-    - Ikhtisar: 60-ikhtisar.md
-    - Cara Kelarutan Dihitung: 61-cara-kelarutan-dihitung.md
-    - Jendela: 62-jendela.md
-    - Hasil: 63-hasil.md
-    - Kelas ICH Q3C: 64-kelas-ich-q3c.md
-    - Kelarutan Terukur: 65-kelarutan-terukur.md
-    - Mencocokkan NRTL dengan Titik Terukur: 66-mencocokkan-nrtl-dengan-titik-terukur.md
-    - Bentuk Padat: 67-bentuk-padat.md
-    - Catatan dan Batasan: 68-catatan-dan-batasan.md
+    - Ikhtisar: 61-ikhtisar.md
+    - Cara Kelarutan Dihitung: 62-cara-kelarutan-dihitung.md
+    - Jendela: 63-jendela.md
+    - Hasil: 64-hasil.md
+    - Kelas ICH Q3C: 65-kelas-ich-q3c.md
+    - Kelarutan Terukur: 66-kelarutan-terukur.md
+    - Mencocokkan NRTL dengan Titik Terukur: 67-mencocokkan-nrtl-dengan-titik-terukur.md
+    - Bentuk Padat: 68-bentuk-padat.md
+    - Catatan dan Batasan: 69-catatan-dan-batasan.md
   - Paket Properti COSMO-SAC:
-    - Ikhtisar: 70-ikhtisar.md
-    - Model dan Data: 71-model-dan-data.md
-    - Senyawa dan Profil: 72-senyawa-dan-profil.md
-    - Apa yang Diharapkan: 73-apa-yang-diharapkan.md
-    - Catatan dan Batasan: 74-catatan-dan-batasan.md
-    - Referensi: 75-referensi.md
+    - Ikhtisar: 71-ikhtisar.md
+    - Model dan Data: 72-model-dan-data.md
+    - Senyawa dan Profil: 73-senyawa-dan-profil.md
+    - Apa yang Diharapkan: 74-apa-yang-diharapkan.md
+    - Catatan dan Batasan: 75-catatan-dan-batasan.md
+    - Referensi: 76-referensi.md
   - Paket Properti Larutan Gula:
-    - Ikhtisar: 77-ikhtisar.md
-    - Senyawa: 78-senyawa.md
-    - Model Aktivitas: 79-model-aktivitas.md
-    - Properti Fisik: 80-properti-fisik.md
-    - Apa yang Diharapkan: 81-apa-yang-diharapkan.md
-    - Analisis Aliran Gula: 82-analisis-aliran-gula.md
-    - Membangun Pabrik Gula: 83-membangun-pabrik-gula.md
-    - Catatan dan Batasan: 84-catatan-dan-batasan.md
-    - Referensi: 85-referensi.md
+    - Ikhtisar: 78-ikhtisar.md
+    - Senyawa: 79-senyawa.md
+    - Model Aktivitas: 80-model-aktivitas.md
+    - Properti Fisik: 81-properti-fisik.md
+    - Apa yang Diharapkan: 82-apa-yang-diharapkan.md
+    - Analisis Aliran Gula: 83-analisis-aliran-gula.md
+    - Membangun Pabrik Gula: 84-membangun-pabrik-gula.md
+    - Catatan dan Batasan: 85-catatan-dan-batasan.md
+    - Referensi: 86-referensi.md
   - "Pulp dan Kertas: Paket Lindi Kraft dan Operasi Unit Pabrik Kraft":
-    - Ikhtisar: 87-ikhtisar.md
-    - Senyawa: 88-senyawa.md
-    - Paket Properti Kraft Liquors: 89-paket-properti-kraft-liquors.md
-    - Analisis Aliran Pulp: 90-analisis-aliran-pulp.md
-    - Digester Kraft: 91-digester-kraft.md
-    - Pencuci Pulp: 92-pencuci-pulp.md
-    - Tahap Pemutihan: 93-tahap-pemutihan.md
-    - Rangkaian Evaporator: 94-rangkaian-evaporator.md
-    - Ketel Pemulihan: 95-ketel-pemulihan.md
-    - Kaustisizer dan Tanur Kapur: 96-kaustisizer-dan-tanur-kapur.md
-    - Membangun Pabrik Kraft: 97-membangun-pabrik-kraft.md
-    - Catatan dan Batasan: 98-catatan-dan-batasan.md
-    - Referensi: 99-referensi.md
+    - Ikhtisar: 88-ikhtisar.md
+    - Senyawa: 89-senyawa.md
+    - Paket Properti Kraft Liquors: 90-paket-properti-kraft-liquors.md
+    - Analisis Aliran Pulp: 91-analisis-aliran-pulp.md
+    - Digester Kraft: 92-digester-kraft.md
+    - Pencuci Pulp: 93-pencuci-pulp.md
+    - Tahap Pemutihan: 94-tahap-pemutihan.md
+    - Rangkaian Evaporator: 95-rangkaian-evaporator.md
+    - Ketel Pemulihan: 96-ketel-pemulihan.md
+    - Kaustisizer dan Tanur Kapur: 97-kaustisizer-dan-tanur-kapur.md
+    - Membangun Pabrik Kraft: 98-membangun-pabrik-kraft.md
+    - Catatan dan Batasan: 99-catatan-dan-batasan.md
+    - Referensi: 100-referensi.md
   - "Alumina: Paket Lindi Bayer dan Operasi Unit Kilang Bayer":
-    - Ikhtisar: 101-ikhtisar.md
-    - Senyawa: 102-senyawa.md
-    - Paket Properti Bayer Liquors: 103-paket-properti-bayer-liquors.md
-    - Analisis Aliran Bayer: 104-analisis-aliran-bayer.md
-    - Digester Bauksit: 105-digester-bauksit.md
-    - Pengendap Lumpur dan Rangkaian Pencuci Lumpur: 106-pengendap-lumpur-dan-rangkaian-pencuci-lumpur.md
-    - Rangkaian Presipitator: 107-rangkaian-presipitator.md
-    - Kalsiner Hidrat: 108-kalsiner-hidrat.md
-    - "Evaporator Liquor, Kaustisizer Bayer, dan Penghilangan Oksalat": 109-evaporator-liquor-kaustisizer-bayer-dan-penghilang.md
-    - Membangun Kilang: 110-membangun-kilang.md
-    - Catatan dan Batasan: 111-catatan-dan-batasan.md
-    - Referensi: 112-referensi.md
+    - Ikhtisar: 102-ikhtisar.md
+    - Senyawa: 103-senyawa.md
+    - Paket Properti Bayer Liquors: 104-paket-properti-bayer-liquors.md
+    - Analisis Aliran Bayer: 105-analisis-aliran-bayer.md
+    - Digester Bauksit: 106-digester-bauksit.md
+    - Pengendap Lumpur dan Rangkaian Pencuci Lumpur: 107-pengendap-lumpur-dan-rangkaian-pencuci-lumpur.md
+    - Rangkaian Presipitator: 108-rangkaian-presipitator.md
+    - Kalsiner Hidrat: 109-kalsiner-hidrat.md
+    - "Evaporator Liquor, Kaustisizer Bayer, dan Penghilangan Oksalat": 110-evaporator-liquor-kaustisizer-bayer-dan-penghilang.md
+    - Membangun Kilang: 111-membangun-kilang.md
+    - Catatan dan Batasan: 112-catatan-dan-batasan.md
+    - Referensi: 113-referensi.md
   - "Asam Sulfat: Paket H2O-H2SO4-SO3 dan Operasi Unit Pabrik Kontak":
-    - Ikhtisar: 114-ikhtisar.md
-    - Paket Properti Asam Sulfat (H2O-H2SO4-SO3): 115-paket-properti-asam-sulfat-h2o-h2so4-so3.md
-    - Menara Asam Kuat: 116-menara-asam-kuat.md
-    - Unggun Konverter SO2: 117-unggun-konverter-so2.md
-    - Membangun Pabrik: 118-membangun-pabrik.md
-    - Catatan dan Batasan: 119-catatan-dan-batasan.md
-    - Referensi: 120-referensi.md
+    - Ikhtisar: 115-ikhtisar.md
+    - Paket Properti Asam Sulfat (H2O-H2SO4-SO3): 116-paket-properti-asam-sulfat-h2o-h2so4-so3.md
+    - Menara Asam Kuat: 117-menara-asam-kuat.md
+    - Unggun Konverter SO2: 118-unggun-konverter-so2.md
+    - Membangun Pabrik: 119-membangun-pabrik.md
+    - Catatan dan Batasan: 120-catatan-dan-batasan.md
+    - Referensi: 121-referensi.md
   - "Kedelai: Paket Minyak Nabati dan Operasi Unit Penggilingan dan Pemurnian":
-    - Ikhtisar: 122-ikhtisar.md
-    - Senyawa: 123-senyawa.md
-    - Paket Properti Minyak Nabati (NRTL): 124-paket-properti-minyak-nabati-nrtl.md
-    - Analisis Aliran Kedelai: 125-analisis-aliran-kedelai.md
-    - Ekstraktor Perkolasi: 126-ekstraktor-perkolasi.md
-    - Desolventizer-Toaster: 127-desolventizer-toaster.md
-    - Pengering-Pendingin Bungkil: 128-pengering-pendingin-bungkil.md
-    - Degummer Minyak: 129-degummer-minyak.md
-    - Penetral Kaustik: 130-penetral-kaustik.md
-    - Pemucat Minyak: 131-pemucat-minyak.md
-    - Deodorizer Minyak: 132-deodorizer-minyak.md
-    - Membangun Pabrik: 133-membangun-pabrik.md
-    - Catatan dan Batasan: 134-catatan-dan-batasan.md
-    - Referensi: 135-referensi.md
+    - Ikhtisar: 123-ikhtisar.md
+    - Senyawa: 124-senyawa.md
+    - Paket Properti Minyak Nabati (NRTL): 125-paket-properti-minyak-nabati-nrtl.md
+    - Analisis Aliran Kedelai: 126-analisis-aliran-kedelai.md
+    - Ekstraktor Perkolasi: 127-ekstraktor-perkolasi.md
+    - Desolventizer-Toaster: 128-desolventizer-toaster.md
+    - Pengering-Pendingin Bungkil: 129-pengering-pendingin-bungkil.md
+    - Degummer Minyak: 130-degummer-minyak.md
+    - Penetral Kaustik: 131-penetral-kaustik.md
+    - Pemucat Minyak: 132-pemucat-minyak.md
+    - Deodorizer Minyak: 133-deodorizer-minyak.md
+    - Membangun Pabrik: 134-membangun-pabrik.md
+    - Catatan dan Batasan: 135-catatan-dan-batasan.md
+    - Referensi: 136-referensi.md
   - "Etanol Jagung: Aliran Jagung, Analisis Aliran Jagung, dan Operasi Unit Dry-Grind":
-    - Ikhtisar: 137-ikhtisar.md
-    - Senyawa: 138-senyawa.md
-    - Aliran Jagung dalam Paket Sugar Solutions: 139-aliran-jagung-dalam-paket-sugar-solutions.md
-    - Analisis Aliran Jagung: 140-analisis-aliran-jagung.md
-    - Likuifaksi Pati: 141-likuifaksi-pati.md
-    - Fermentor SSF: 142-fermentor-ssf.md
-    - Pengering Drum Putar DDG: 143-pengering-drum-putar-ddg.md
-    - Membangun Pabrik: 144-membangun-pabrik.md
-    - Catatan dan Batasan: 145-catatan-dan-batasan.md
-    - Referensi: 146-referensi.md
+    - Ikhtisar: 138-ikhtisar.md
+    - Senyawa: 139-senyawa.md
+    - Aliran Jagung dalam Paket Sugar Solutions: 140-aliran-jagung-dalam-paket-sugar-solutions.md
+    - Analisis Aliran Jagung: 141-analisis-aliran-jagung.md
+    - Likuifaksi Pati: 142-likuifaksi-pati.md
+    - Fermentor SSF: 143-fermentor-ssf.md
+    - Pengering Drum Putar DDG: 144-pengering-drum-putar-ddg.md
+    - Membangun Pabrik: 145-membangun-pabrik.md
+    - Catatan dan Batasan: 146-catatan-dan-batasan.md
+    - Referensi: 147-referensi.md
   - "Jus Jeruk: Aliran Jus, Analisis Aliran Jus Jeruk, dan Operasi Unit Pabrik Jus":
-    - Ikhtisar: 148-ikhtisar.md
-    - Senyawa: 149-senyawa.md
-    - Aliran Jus dalam Paket Sugar Solutions: 150-aliran-jus-dalam-paket-sugar-solutions.md
-    - Analisis Aliran Jus Jeruk: 151-analisis-aliran-jus-jeruk.md
-    - Evaporator TASTE: 152-evaporator-taste.md
-    - Pemulihan Esens: 153-pemulihan-esens.md
-    - Pemulihan Minyak Kulit: 154-pemulihan-minyak-kulit.md
-    - Membangun Pabrik: 155-membangun-pabrik.md
-    - Catatan dan Batasan: 156-catatan-dan-batasan.md
-    - Referensi: 157-referensi.md
+    - Ikhtisar: 149-ikhtisar.md
+    - Senyawa: 150-senyawa.md
+    - Aliran Jus dalam Paket Sugar Solutions: 151-aliran-jus-dalam-paket-sugar-solutions.md
+    - Analisis Aliran Jus Jeruk: 152-analisis-aliran-jus-jeruk.md
+    - Evaporator TASTE: 153-evaporator-taste.md
+    - Pemulihan Esens: 154-pemulihan-esens.md
+    - Pemulihan Minyak Kulit: 155-pemulihan-minyak-kulit.md
+    - Membangun Pabrik: 156-membangun-pabrik.md
+    - Catatan dan Batasan: 157-catatan-dan-batasan.md
+    - Referensi: 158-referensi.md
   - "Etilena Hijau: Reaktor Dehidrasi Etanol dan Menara Pencucian Kaustik":
-    - Ikhtisar: 159-ikhtisar.md
-    - Reaktor Dehidrasi Etanol: 160-reaktor-dehidrasi-etanol.md
-    - Menara Pencucian Kaustik: 161-menara-pencucian-kaustik.md
-    - Pabrik Etilena Hijau: 162-pabrik-etilena-hijau.md
-    - Catatan dan Batasan: 163-catatan-dan-batasan.md
-    - Referensi: 164-referensi.md
+    - Ikhtisar: 160-ikhtisar.md
+    - Reaktor Dehidrasi Etanol: 161-reaktor-dehidrasi-etanol.md
+    - Menara Pencucian Kaustik: 162-menara-pencucian-kaustik.md
+    - Pabrik Etilena Hijau: 163-pabrik-etilena-hijau.md
+    - Catatan dan Batasan: 164-catatan-dan-batasan.md
+    - Referensi: 165-referensi.md
   - "Pupuk: Urea, Asam Fosfat, dan Amonium Nitrat":
-    - Ikhtisar: 166-ikhtisar.md
-    - Paket properti urea: 167-paket-properti-urea.md
-    - Reaktor Urea: 168-reaktor-urea.md
-    - Stripper Urea: 169-stripper-urea.md
-    - Menara Prilling: 170-menara-prilling.md
-    - Pabrik Urea: 171-pabrik-urea.md
-    - Paket Asam Fosfat (H3PO4-H2O): 172-paket-asam-fosfat-h3po4-h2o.md
-    - Digester Asam Fosfat: 173-digester-asam-fosfat.md
-    - Filter Fosfogipsum: 174-filter-fosfogipsum.md
-    - Pabrik Asam Fosfat: 175-pabrik-asam-fosfat.md
-    - Paket Amonium Nitrat (NH4NO3-H2O): 176-paket-amonium-nitrat-nh4no3-h2o.md
-    - Netralisator AN: 177-netralisator-an.md
-    - Catatan dan Batasan: 178-catatan-dan-batasan.md
-    - Referensi: 179-referensi.md
+    - Ikhtisar: 167-ikhtisar.md
+    - Paket properti urea: 168-paket-properti-urea.md
+    - Reaktor Urea: 169-reaktor-urea.md
+    - Stripper Urea: 170-stripper-urea.md
+    - Menara Prilling: 171-menara-prilling.md
+    - Pabrik Urea: 172-pabrik-urea.md
+    - Paket Asam Fosfat (H3PO4-H2O): 173-paket-asam-fosfat-h3po4-h2o.md
+    - Digester Asam Fosfat: 174-digester-asam-fosfat.md
+    - Filter Fosfogipsum: 175-filter-fosfogipsum.md
+    - Pabrik Asam Fosfat: 176-pabrik-asam-fosfat.md
+    - Paket Amonium Nitrat (NH4NO3-H2O): 177-paket-amonium-nitrat-nh4no3-h2o.md
+    - Netralisator AN: 178-netralisator-an.md
+    - Catatan dan Batasan: 179-catatan-dan-batasan.md
+    - Referensi: 180-referensi.md
   - "Klor-Alkali: Elektrolisis Membran, Brine, dan Produk":
-    - Ikhtisar: 181-ikhtisar.md
-    - Paket Klor-Alkali (NaCl-NaOH-H2O): 182-paket-klor-alkali-nacl-naoh-h2o.md
-    - Elektroliser Membran: 183-elektroliser-membran.md
-    - Loop Brine: 184-loop-brine.md
-    - "Rangkaian Evaporator: Titik Didih dari Paket": 185-rangkaian-evaporator-titik-didih-dari-paket.md
-    - Pabrik Klor-Alkali: 186-pabrik-klor-alkali.md
-    - Catatan dan Batasan: 187-catatan-dan-batasan.md
-    - Referensi: 188-referensi.md
+    - Ikhtisar: 182-ikhtisar.md
+    - Paket Klor-Alkali (NaCl-NaOH-H2O): 183-paket-klor-alkali-nacl-naoh-h2o.md
+    - Elektroliser Membran: 184-elektroliser-membran.md
+    - Loop Brine: 185-loop-brine.md
+    - "Rangkaian Evaporator: Titik Didih dari Paket": 186-rangkaian-evaporator-titik-didih-dari-paket.md
+    - Pabrik Klor-Alkali: 187-pabrik-klor-alkali.md
+    - Catatan dan Batasan: 188-catatan-dan-batasan.md
+    - Referensi: 189-referensi.md
   - "Semen dan Kapur: Lini Kiln, Klinker, dan Kiln Kapur":
-    - Ikhtisar: 190-ikhtisar.md
-    - Prapemanas Siklon: 191-prapemanas-siklon.md
-    - Kalsiner: 192-kalsiner.md
-    - Kiln Putar: 193-kiln-putar.md
-    - Pendingin Grate: 194-pendingin-grate.md
-    - Pemeriksaan pada Kiln Acuan CEMCAP: 195-pemeriksaan-pada-kiln-acuan-cemcap.md
-    - Tanur Kapur untuk Batu Kapur dan Dolomit: 196-tanur-kapur-untuk-batu-kapur-dan-dolomit.md
-    - Pabrik Klinker Semen: 197-pabrik-klinker-semen.md
-    - Catatan dan Batasan: 198-catatan-dan-batasan.md
-    - Referensi: 199-referensi.md
+    - Ikhtisar: 191-ikhtisar.md
+    - Prapemanas Siklon: 192-prapemanas-siklon.md
+    - Kalsiner: 193-kalsiner.md
+    - Kiln Putar: 194-kiln-putar.md
+    - Pendingin Grate: 195-pendingin-grate.md
+    - Pemeriksaan pada Kiln Acuan CEMCAP: 196-pemeriksaan-pada-kiln-acuan-cemcap.md
+    - Tanur Kapur untuk Batu Kapur dan Dolomit: 197-tanur-kapur-untuk-batu-kapur-dan-dolomit.md
+    - Pabrik Klinker Semen: 198-pabrik-klinker-semen.md
+    - Catatan dan Batasan: 199-catatan-dan-batasan.md
+    - Referensi: 200-referensi.md
   - "Pengolahan Air Limbah: Rute Perkotaan, Anaerobik, dan Industri":
-    - Ikhtisar: 201-ikhtisar.md
-    - Karakterisasi Influen: 202-karakterisasi-influen.md
-    - Bioreaktor Lumpur Aktif: 203-bioreaktor-lumpur-aktif.md
-    - "Klarifier, Lini Lumpur, dan Digester": 204-klarifier-lini-lumpur-dan-digester.md
-    - Reaktor UASB dan Pengolahan Lanjutan: 205-reaktor-uasb-dan-pengolahan-lanjutan.md
-    - Pengolahan Awal Industri: 206-pengolahan-awal-industri.md
-    - Pemolesan dan Disinfeksi: 207-pemolesan-dan-disinfeksi.md
-    - ASM3 dan Model Dinitrogen Monoksida: 208-asm3-dan-model-dinitrogen-monoksida.md
-    - Deamonifikasi Aliran Samping: 209-deamonifikasi-aliran-samping.md
-    - "Reaktor Biofilm, Bioreaktor Membran, dan Parit Oksidasi": 210-reaktor-biofilm-bioreaktor-membran-dan-parit-oksid.md
-    - Sequencing Batch Reactor dan Lumpur Granular Aerobik: 211-sequencing-batch-reactor-dan-lumpur-granular-aerob.md
-    - Fisika-Kimia Seluruh Pabrik: 212-fisika-kimia-seluruh-pabrik.md
-    - Pemanfaatan Biogas: 213-pemanfaatan-biogas.md
-    - Mode Dinamis: 214-mode-dinamis.md
-    - Instrumentasi dan Kendali: 215-instrumentasi-dan-kendali.md
-    - Influen Dinamis: 216-influen-dinamis.md
-    - Perancangan Instalasi Lumpur Aktif: 217-perancangan-instalasi-lumpur-aktif.md
-    - Ketidakpastian dan Kalibrasi: 218-ketidakpastian-dan-kalibrasi.md
-    - Verifikasi: 219-verifikasi.md
-    - Instalasi pada Pustaka Kasus (Case Library): 220-instalasi-pada-pustaka-kasus-case-library.md
-    - Analisis Tekno-Ekonomi dan Penilaian Siklus Hidup: 221-analisis-tekno-ekonomi-dan-penilaian-siklus-hidup.md
-    - Keterbatasan: 222-keterbatasan.md
-    - Kembaran Digital: 223-kembaran-digital.md
+    - Ikhtisar: 202-ikhtisar.md
+    - Karakterisasi Influen: 203-karakterisasi-influen.md
+    - Bioreaktor Lumpur Aktif: 204-bioreaktor-lumpur-aktif.md
+    - "Klarifier, Lini Lumpur, dan Digester": 205-klarifier-lini-lumpur-dan-digester.md
+    - Reaktor UASB dan Pengolahan Lanjutan: 206-reaktor-uasb-dan-pengolahan-lanjutan.md
+    - Pengolahan Awal Industri: 207-pengolahan-awal-industri.md
+    - Pemolesan dan Disinfeksi: 208-pemolesan-dan-disinfeksi.md
+    - ASM3 dan Model Dinitrogen Monoksida: 209-asm3-dan-model-dinitrogen-monoksida.md
+    - Deamonifikasi Aliran Samping: 210-deamonifikasi-aliran-samping.md
+    - "Reaktor Biofilm, Bioreaktor Membran, dan Parit Oksidasi": 211-reaktor-biofilm-bioreaktor-membran-dan-parit-oksid.md
+    - Sequencing Batch Reactor dan Lumpur Granular Aerobik: 212-sequencing-batch-reactor-dan-lumpur-granular-aerob.md
+    - Fisika-Kimia Seluruh Pabrik: 213-fisika-kimia-seluruh-pabrik.md
+    - Pemanfaatan Biogas: 214-pemanfaatan-biogas.md
+    - Mode Dinamis: 215-mode-dinamis.md
+    - Instrumentasi dan Kendali: 216-instrumentasi-dan-kendali.md
+    - Influen Dinamis: 217-influen-dinamis.md
+    - Perancangan Instalasi Lumpur Aktif: 218-perancangan-instalasi-lumpur-aktif.md
+    - Ketidakpastian dan Kalibrasi: 219-ketidakpastian-dan-kalibrasi.md
+    - Verifikasi: 220-verifikasi.md
+    - Instalasi pada Pustaka Kasus (Case Library): 221-instalasi-pada-pustaka-kasus-case-library.md
+    - Analisis Tekno-Ekonomi dan Penilaian Siklus Hidup: 222-analisis-tekno-ekonomi-dan-penilaian-siklus-hidup.md
+    - Keterbatasan: 223-keterbatasan.md
+    - Kembaran Digital: 224-kembaran-digital.md
   - Liofilisator:
-    - Ikhtisar: 225-ikhtisar.md
-    - Koneksi: 226-koneksi.md
-    - Model: 227-model.md
-    - Parameter: 228-parameter.md
-    - Hasil: 229-hasil.md
-    - Verifikasi: 230-verifikasi.md
-    - Batasan Model: 231-batasan-model.md
-    - Referensi: 232-referensi.md
+    - Ikhtisar: 226-ikhtisar.md
+    - Koneksi: 227-koneksi.md
+    - Model: 228-model.md
+    - Parameter: 229-parameter.md
+    - Hasil: 230-hasil.md
+    - Verifikasi: 231-verifikasi.md
+    - Batasan Model: 232-batasan-model.md
+    - Referensi: 233-referensi.md
   - Pengering Kontak:
-    - Ikhtisar: 234-ikhtisar.md
-    - Koneksi: 235-koneksi.md
-    - Pelarut dan Padatan: 236-pelarut-dan-padatan.md
-    - Model: 237-model.md
-    - Parameter: 238-parameter.md
-    - Hasil: 239-hasil.md
-    - Verifikasi: 240-verifikasi.md
-    - Batasan Model: 241-batasan-model.md
-    - Referensi: 242-referensi.md
+    - Ikhtisar: 235-ikhtisar.md
+    - Koneksi: 236-koneksi.md
+    - Pelarut dan Padatan: 237-pelarut-dan-padatan.md
+    - Model: 238-model.md
+    - Parameter: 239-parameter.md
+    - Hasil: 240-hasil.md
+    - Verifikasi: 241-verifikasi.md
+    - Batasan Model: 242-batasan-model.md
+    - Referensi: 243-referensi.md
   - "Alat CAD: Model 3D Pabrik dan Gambar":
-    - Ikhtisar: 244-ikhtisar.md
-    - Model 3D Pabrik: 245-model-3d-pabrik.md
-    - "DWSIM 3D: Flowsheet sebagai Pabrik 3D": 246-dwsim-3d-flowsheet-sebagai-pabrik-3d.md
-    - Gambar dengan CADCraft: 247-gambar-dengan-cadcraft.md
-    - Mengimpor Dokumen dengan Asisten AI: 248-mengimpor-dokumen-dengan-asisten-ai.md
-    - Model DEXPI: 249-model-dexpi.md
-    - Alat CAD dari Skrip: 250-alat-cad-dari-skrip.md
-    - Sistem Pabrik dan Sistem Pendukung: 251-sistem-pabrik-dan-sistem-pendukung.md
-    - Catatan dan Batasan: 252-catatan-dan-batasan.md
+    - Ikhtisar: 245-ikhtisar.md
+    - Model 3D Pabrik: 246-model-3d-pabrik.md
+    - "DWSIM 3D: Flowsheet sebagai Pabrik 3D": 247-dwsim-3d-flowsheet-sebagai-pabrik-3d.md
+    - Gambar dengan CADCraft: 248-gambar-dengan-cadcraft.md
+    - Mengimpor Dokumen dengan Asisten AI: 249-mengimpor-dokumen-dengan-asisten-ai.md
+    - Model DEXPI: 250-model-dexpi.md
+    - Alat CAD dari Skrip: 251-alat-cad-dari-skrip.md
+    - Sistem Pabrik dan Sistem Pendukung: 252-sistem-pabrik-dan-sistem-pendukung.md
+    - Catatan dan Batasan: 253-catatan-dan-batasan.md
   - Keselamatan Proses:
-    - Ikhtisar: 253-keselamatan-proses.md
-    - Analisis Bahaya Awal (PrHA): 254-analisis-bahaya-awal-prha.md
-    - Studi HAZOP: 255-studi-hazop.md
-    - Studi LOPA: 256-studi-lopa.md
-    - Manajemen Perubahan: 257-manajemen-perubahan.md
+    - Ikhtisar: 254-keselamatan-proses.md
+    - Analisis Bahaya Awal (PrHA): 255-analisis-bahaya-awal-prha.md
+    - Studi HAZOP: 256-studi-hazop.md
+    - Studi LOPA: 257-studi-lopa.md
+    - Manajemen Perubahan: 258-manajemen-perubahan.md
   - "Dasar Teknis: Metode dan Prosedur":
-    - Pendahuluan: 259-pendahuluan.md
-    - Properti Termodinamika: 260-properti-termodinamika.md
-    - Properti Transpor: 261-properti-transpor.md
-    - Properti Termal: 262-properti-termal.md
-    - Properti Larutan Berair: 263-properti-larutan-berair.md
-    - Model Khusus / Paket Properti: 264-model-khusus-paket-properti.md
-    - Reaksi: 265-reaksi.md
-    - Metode Estimasi Properti: 266-metode-estimasi-properti.md
-    - Properti Lainnya: 267-properti-lainnya.md
-    - "Monitor Korosi & Pengerakan": 268-monitor-korosi-pengerakan.md
+    - Pendahuluan: 260-pendahuluan.md
+    - Properti Termodinamika: 261-properti-termodinamika.md
+    - Properti Transpor: 262-properti-transpor.md
+    - Properti Termal: 263-properti-termal.md
+    - Properti Larutan Berair: 264-properti-larutan-berair.md
+    - Model Khusus / Paket Properti: 265-model-khusus-paket-properti.md
+    - Reaksi: 266-reaksi.md
+    - Metode Estimasi Properti: 267-metode-estimasi-properti.md
+    - Properti Lainnya: 268-properti-lainnya.md
+    - "Monitor Korosi & Pengerakan": 269-monitor-korosi-pengerakan.md
   - Tutorial Cara Pakai:
-    - Reformasi Metana dengan Uap: 270-reformasi-metana-dengan-uap.md
-    - Distilasi Variasi Tekanan: 271-distilasi-variasi-tekanan.md
-    - Pengendalian Diagram Alir dengan Skrip Python: 272-pengendalian-diagram-alir-dengan-skrip-python.md
-    - Tutorial Simulasi Dinamis Dasar: 273-tutorial-simulasi-dinamis-dasar.md
+    - Reformasi Metana dengan Uap: 271-reformasi-metana-dengan-uap.md
+    - Distilasi Variasi Tekanan: 272-distilasi-variasi-tekanan.md
+    - Pengendalian Diagram Alir dengan Skrip Python: 273-pengendalian-diagram-alir-dengan-skrip-python.md
+    - Tutorial Simulasi Dinamis Dasar: 274-tutorial-simulasi-dinamis-dasar.md
   - Topik Lanjutan:
-    - Pembuatan Skrip Python: 275-pembuatan-skrip-python.md
-    - Kustomisasi Model: 276-kustomisasi-model.md
-    - Menimpa Properti Hasil Perhitungan: 277-menimpa-properti-hasil-perhitungan.md
-    - Otomasi: 278-otomasi.md
-    - Add-In Excel untuk Perhitungan Termodinamika: 279-add-in-excel-untuk-perhitungan-termodinamika.md
-    - Metode dan Profil Korelasi Paket Properti: 280-metode-dan-profil-korelasi-paket-properti.md
-    - Subsistem CAPE-OPEN: 281-subsistem-cape-open.md
+    - Pembuatan Skrip Python: 276-pembuatan-skrip-python.md
+    - Kustomisasi Model: 277-kustomisasi-model.md
+    - Menimpa Properti Hasil Perhitungan: 278-menimpa-properti-hasil-perhitungan.md
+    - Otomasi: 279-otomasi.md
+    - Add-In Excel untuk Perhitungan Termodinamika: 280-add-in-excel-untuk-perhitungan-termodinamika.md
+    - Metode dan Profil Korelasi Paket Properti: 281-metode-dan-profil-korelasi-paket-properti.md
+    - Subsistem CAPE-OPEN: 282-subsistem-cape-open.md
   - Sumber Daya Tambahan:
-    - Kursus dan Video Daring: 283-kursus-dan-video-daring.md
-    - Sumber Belajar: 284-sumber-belajar.md
-    - Bantuan Pemrograman: 285-bantuan-pemrograman.md
+    - Kursus dan Video Daring: 284-kursus-dan-video-daring.md
+    - Sumber Belajar: 285-sumber-belajar.md
+    - Bantuan Pemrograman: 286-bantuan-pemrograman.md
   - "Lampiran: Turunan Termodinamika Analitik":
-    - Ikhtisar: 286-lampiran-turunan-termodinamika-analitik.md
-    - Cakupan dan Notasi: 287-cakupan-dan-notasi.md
-    - "Persamaan Keadaan Kubik (PR, SRK, PR78)": 288-persamaan-keadaan-kubik-pr-srk-pr78.md
-    - Peng-Robinson-Stryjek-Vera 2 (PRSV2 dan PRSV2-VL): 289-peng-robinson-stryjek-vera-2-prsv2-dan-prsv2-vl.md
-    - Chao-Seader dan Grayson-Streed: 290-chao-seader-dan-grayson-streed.md
-    - Lee-Kesler-Plocker: 291-lee-kesler-plocker.md
-    - Model Koefisien Aktivitas: 292-model-koefisien-aktivitas.md
-    - Model Aktivitas Elektrolit: 293-model-aktivitas-elektrolit.md
-    - Model Aktivitas Tambahan: 294-model-aktivitas-tambahan.md
-    - Paket Persamaan Keadaan Lanjutan: 295-paket-persamaan-keadaan-lanjutan.md
-    - Penggunaan pada Solver Flash dan Kolom: 296-penggunaan-pada-solver-flash-dan-kolom.md
+    - Ikhtisar: 287-lampiran-turunan-termodinamika-analitik.md
+    - Cakupan dan Notasi: 288-cakupan-dan-notasi.md
+    - "Persamaan Keadaan Kubik (PR, SRK, PR78)": 289-persamaan-keadaan-kubik-pr-srk-pr78.md
+    - Peng-Robinson-Stryjek-Vera 2 (PRSV2 dan PRSV2-VL): 290-peng-robinson-stryjek-vera-2-prsv2-dan-prsv2-vl.md
+    - Chao-Seader dan Grayson-Streed: 291-chao-seader-dan-grayson-streed.md
+    - Lee-Kesler-Plocker: 292-lee-kesler-plocker.md
+    - Model Koefisien Aktivitas: 293-model-koefisien-aktivitas.md
+    - Model Aktivitas Elektrolit: 294-model-aktivitas-elektrolit.md
+    - Model Aktivitas Tambahan: 295-model-aktivitas-tambahan.md
+    - Paket Persamaan Keadaan Lanjutan: 296-paket-persamaan-keadaan-lanjutan.md
+    - Penggunaan pada Solver Flash dan Kolom: 297-penggunaan-pada-solver-flash-dan-kolom.md

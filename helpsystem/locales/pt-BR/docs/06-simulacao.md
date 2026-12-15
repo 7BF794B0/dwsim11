@@ -33,7 +33,7 @@ As etapas são as seguintes:
 
 - **Ponto de Partida (*Starting Point*):** Você começa de uma simulação em branco, de um processo do catálogo ou de um exemplo pronto. Se você escolher um exemplo, o assistente fecha a nova simulação e a tela de boas-vindas mostra a sua página Exemplos e Casos (*Examples and Cases*). Esta opção aparece quando a nova simulação é a única aberta. Quando o Assistente de IA está instalado, você também pode descrever o processo para ele, e o Assistente de IA monta a simulação a partir da sua descrição.
 
-- **Processo (*Process*):** Esta etapa aparece quando você começa de um processo do catálogo. Você escolhe uma indústria e um processo, ou encontra o processo com a caixa de busca, e o painel à direita descreve o processo e lista os seus componentes, pacote de propriedades, reações, sistema de unidades e fluxograma inicial. Abaixo da lista, **Quando você clicar em Concluir** (*When you click Finish*) escolhe se o assistente deixa o fluxograma vazio, monta o fluxograma inicial do processo ou pede ao Assistente de IA que o monte. A subseção Processo de Configuração de uma simulação, na parte da interface multiplataforma, descreve esta etapa em detalhe (Seção [Processo](12-configuracao-de-uma-simulacao.md#sec:process-catalog)).
+- **Processo (*Process*):** Esta etapa aparece quando você começa de um processo do catálogo. Você escolhe uma indústria e um processo, ou encontra o processo com a caixa de busca, e o painel à direita descreve o processo e lista os seus componentes, pacote de propriedades, reações, sistema de unidades e fluxograma inicial. Abaixo da lista, **Quando você clicar em Concluir** (*When you click Finish*) escolhe se o assistente deixa o fluxograma vazio, monta o fluxograma inicial do processo ou pede ao Assistente de IA que o monte. A subseção Processo de Configuração de uma simulação, na parte da interface multiplataforma, descreve esta etapa em detalhe (Seção [Processo](13-configuracao-de-uma-simulacao.md#sec:process-catalog)).
 
 - **Componentes (*Compounds*):** Você marca os componentes da simulação. A caixa de busca encontra um componente pelo nome, pela fórmula ou pelo número CAS, e Enter marca o primeiro resultado. **Mostrar as propriedades** (*Show the Properties*) mostra os dados do componente selecionado. **Adicionar de outras fontes** (*Add From Other Sources*) adiciona componentes das bibliotecas Thermo e Chemicals, de fontes online, de um arquivo JSON ou do índice local do ThermoData, cria frações de petróleo e cria um componente a partir de grupos UNIFAC. Quando você começa de um processo, os seus componentes já estão marcados.
 
@@ -610,7 +610,7 @@ Se todas as propriedades do objeto foram definidas corretamente, o DWSIM calcula
 
 ##### Recortar/copiar/colar objetos
 
-O DWSIM também permite recortar, copiar e colar objetos do fluxograma dentro de um fluxograma ou entre fluxogramas diferentes. Quando você copia objetos entre fluxogramas, o DWSIM também pode copiar componentes e pacotes de propriedades de um fluxograma para o outro. O comportamento de recortar/copiar/colar é uma configuração do aplicativo e pode ser definido no menu Configurações Gerais (*General Settings*) (Seção [Outros](09-configuracoes-gerais.md#subsec:Other)).
+O DWSIM também permite recortar, copiar e colar objetos do fluxograma dentro de um fluxograma ou entre fluxogramas diferentes. Quando você copia objetos entre fluxogramas, o DWSIM também pode copiar componentes e pacotes de propriedades de um fluxograma para o outro. O comportamento de recortar/copiar/colar é uma configuração do aplicativo e pode ser definido no menu Configurações Gerais (*General Settings*) (Seção [Outros](10-configuracoes-gerais.md#subsec:Other)).
 
 ##### Simulação
 
@@ -842,7 +842,7 @@ Os utilitários adicionados/anexados ficam visíveis no menu de contexto dos edi
 
 
 
-- ***Curvas de Destilação*** (*Distillation Curves*) - as curvas TBP, ASTM D86, D1160, D2887 e EFV de uma corrente, com as propriedades de um derivado de petróleo (ponto de fulgor, densidades, viscosidades, pontos de escoamento a frio e índice de cetano). Veja a Seção [Curvas de destilação e propriedades de derivados de petróleo](267-outras-propriedades.md#sec:distillation-curves).
+- ***Curvas de Destilação*** (*Distillation Curves*) - as curvas TBP, ASTM D86, D1160, D2887 e EFV de uma corrente, com as propriedades de um derivado de petróleo (ponto de fulgor, densidades, viscosidades, pontos de escoamento a frio e índice de cetano). Veja a Seção [Curvas de destilação e propriedades de derivados de petróleo](268-outras-propriedades.md#sec:distillation-curves).
 
 - ***Propriedades de Escoamento a Frio de Petróleo*** (*Petroleum Cold Flow Properties*) - propriedades especiais de frações de petróleo, como índice de cetano, ponto de fulgor, índice de refração etc. (Figura [38](#fig:figura-utDB-1)).
 
@@ -894,84 +894,4 @@ O usuário pode definir várias reações, que são agrupadas em *Conjuntos de R
 
 
 Quando as reações e os respectivos conjuntos de reações estão definidos corretamente, os conjuntos ficam disponíveis para seleção na janela de propriedades de um reator da simulação. Quando o reator é chamado para um cálculo, ele procura as reações ativas dentro do conjunto selecionado.
-
-#### <span id="subsec:Componentes-hipotéticos-e" label="subsec:Componentes-hipotéticos-e"></span>Caracterização de frações de petróleo
-
-O DWSIM oferece três ferramentas para a caracterização de frações de petróleo. Uma delas caracteriza frações C7+ a partir de propriedades globais (Figura [41](#fig:figura-ps1)). A outra caracteriza o óleo a partir de uma curva de destilação ASTM ou TBP (Figura [42](#fig:Characterizing-petroleum-from)). Há também uma ferramenta para criar pseudocomponentes a partir de dados tabulados.
-
-###### ***- Caracterização a partir de propriedades globais*** {#caracterização-a-partir-de-propriedades-globais-.unnumbered}
-
-O método em si requer um mínimo de informações para gerar os pseudocomponentes, mas, quanto mais dados o usuário fornecer, melhores serão os resultados (Figura [41](#fig:figura-ps1)). Recomenda-se que o usuário forneça pelo menos a densidade relativa da fração C7+. Os dados de viscosidade também são muito importantes.
-
-A ferramenta divide apenas a fração pesada (fração plus), e as frações que ela produz são frações dessa fração pesada. O restante do fluido, que uma análise de reservatório ou de gás informa componente por componente, isto é, os inertes e os hidrocarbonetos leves, vai na lista Composição Definida (*Defined Composition*) ao lado: uma linha por componente, com o seu percentual do fluido total, em base molar, mássica ou de volume de líquido. Os pseudocomponentes são então reduzidos à parcela que essa composição lhes deixa, nas proporções que a distribuição lhes deu, e os componentes definidos são selecionados na simulação e escritos na corrente. Se a lista ficar vazia, a ferramenta caracteriza a fração pesada sozinha.
-
-O que pode ser declarado ali é medido em relação à fração pesada, e não a um ponto de ebulição fixo, porque o limite muda com o fluido: os heptanos pertencem à composição definida de um fluido C10+ e ficam dentro dos pseudocomponentes de um fluido C7+. A massa molar do componente mais leve da fração pesada, que a ferramenta já pede, é o que separa os dois, e a lista de componentes oferecida em cada linha acompanha esse valor.
-
-
-
-<a id="fig:figura-ps1"></a>
-![<span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>Utilitário de caracterização de frações de petróleo C7+.](images/snaps/pic0009.png)
-
-*Figura 41: <span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>Utilitário de caracterização de frações de petróleo C7+.*
-
-
-
-###### ***- Caracterização a partir de curvas de destilação*** {#caracterização-a-partir-de-curvas-de-destilação-.unnumbered}
-
-Esta ferramenta usa os dados de uma curva de destilação ASTM ou TBP para gerar pseudocomponentes. Também é possível incluir curvas de viscosidade, massa molar e densidade relativa para melhorar a caracterização.
-
-A interface tem o estilo de um assistente, com várias opções de personalização (Figura [42](#fig:Characterizing-petroleum-from)):
-
-
-
-<a id="fig:Characterizing-petroleum-from"></a>
-![<span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Caracterização de petróleo a partir de curvas de destilação.](images/snaps/pf5.jpg)
-
-*Figura 42: <span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Caracterização de petróleo a partir de curvas de destilação.*
-
-
-
-Depois que os pseudocomponentes são criados, também é criada uma corrente de matéria com composição definida, que representa a fração de petróleo caracterizada.
-
-> 
->
-> | *<span class="image placeholder" original-image-src="dialog-warning.png" original-image-title="">image</span>* | <span class="sans-serif">*Os componentes hipotéticos e os pseudocomponentes ficam disponíveis apenas na simulação em que foram gerados, mesmo que haja mais de uma simulação aberta no DWSIM. No entanto, o usuário pode exportar esses componentes para um arquivo e importá-los em outra simulação.*</span> |
-> |:---|:--:|
-
-###### ***- Criação em lote de pseudocomponentes*** {#criação-em-lote-de-pseudocomponentes-.unnumbered}
-
-A ferramenta Criar Pseudocomponentes em Lote (*Bulk Create Pseudocompounds*) pode ser usada para criar pseudocomponentes em lote quando você tem os dados necessários em formato tabular, ou apenas parte deles. Se faltarem alguns dados, o DWSIM pode estimá-los antes de exportar os componentes para XML ou JSON ou de adicioná-los ao fluxograma (Figura [43](#fig:figura-ps1-1)).
-
-
-
-<a id="fig:figura-ps1-1"></a>
-![<span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Criação em lote de pseudocomponentes.](images/screens82/bulkcreatepseudos.png)
-
-*Figura 43: <span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Criação em lote de pseudocomponentes.*
-
-
-
-###### ***- Frações leves*** {#frações-leves-.unnumbered}
-
-Um ensaio de petróleo informa as frações leves separadamente da curva de destilação. A curva é obtida com o que sobra depois que elas são retiradas, e as frações leves vêm como uma lista curta de componentes reais, do metano aos pentanos, cada um com a sua fração do petróleo total. Elas são apenas alguns por cento, mas definem o início do flash: se um petróleo for caracterizado apenas a partir da curva, ele não vai produzir o gás que o petróleo real produz, e os números não mostram isso, porque os cortes continuam somando um.
-
-A seção Frações Leves (*Light Ends*) da ferramenta de caracterização recebe esses componentes. Cada linha é um componente escolhido do banco de dados e o seu percentual do petróleo total; se um componente ainda não estiver na simulação, ele é selecionado quando a caracterização é executada. Os percentuais são lidos na base escolhida ao lado da lista, que pode ser molar, mássica ou de volume de líquido, e isso importa mais do que parece, porque as duas metades de um ensaio raramente são informadas na mesma base. Cinco por cento em massa de propano em um petróleo com massa molar média de 200 kg/kmol correspondem a dezenove por cento em mol, e a ferramenta faz a conversão entre as duas bases em vez de deixar a conta para o usuário.
-
-O que acontece em seguida depende de como a curva foi medida, e é para isso que serve a caixa de seleção ao lado da lista. Em um ensaio comum, em que a curva cobre apenas o material que sobrou depois da retirada das frações leves, os pseudocomponentes são reduzidos à parcela que as frações leves lhes deixam, nas proporções que a curva lhes deu, e as frações leves são escritas na corrente como os componentes reais que são. Quando a curva foi obtida com o petróleo inteiro e já cobre as frações leves, marcar a caixa faz os cortes começarem acima delas, e não no início da curva, para que o mesmo material não seja contado duas vezes; nesse caso, as duas metades precisam ser informadas na mesma base, e a ferramenta avisa quando não estão.
-
-Só é aceito um componente que possa ser uma fração leve. Se um componente ferver acima da faixa do n-heptano, ele é material que a curva de destilação já contém e é recusado, assim como um pseudocomponente ou um componente informado duas vezes. Um componente entre os pentanos e esse limite é aceito com um aviso, porque alguns ensaios informam os hexanos junto com as frações leves. A verificação de qualidade lista o que foi incluído e, quando uma curva começa abaixo do ponto de ebulição do n-pentano sem frações leves declaradas, ela avisa: ou a curva já as cobre, ou elas foram deixadas de fora.
-
-As frações leves pertencem ao ensaio, por isso são guardadas com a simulação e podem ser consultadas no Gerenciador de Ensaios de Petróleo (*Petroleum Assay Manager*), junto com a curva e os contaminantes.
-
-###### ***- Composição de contaminantes e PNA nos pseudocomponentes*** {#composição-de-contaminantes-e-pna-nos-pseudocomponentes-.unnumbered}
-
-A partir do DWSIM 8.9, cada pseudocomponente gerado pode ter um *vetor de contaminantes* (enxofre total e mercaptídico, nitrogênio, Ni/V/Fe/Na, carbono Conradson, asfaltenos, TAN) e um *trio parafinas/naftênicos/aromáticos (PNA).* Essas propriedades opcionais são armazenadas nas constantes do componente, junto com a massa molar, a densidade relativa e o NBP, e são propagadas pelo fluxograma por todas as operações unitárias de refino (veja o capítulo Operações unitárias de refino).
-
-- **Propriedades globais (C7+)**: a ferramenta correspondente ( *FormPCBulk*tem três campos opcionais para as frações mássicas globais de parafinas, naftênicos e aromáticos. Quando esses campos são informados, cada pseudocomponente gerado recebe o mesmo trio PNA, renormalizado para a unidade.
-
-- **Curvas de destilação**: o assistente Caracterização por Curva de Destilação (*Distillation Curve Characterization*) adiciona três colunas opcionais ( *xP* *xN* *xA* na grade do ensaio. Quando pelo menos dois pontos indexados por temperatura são informados, a composição PNA é interpolada no ponto de ebulição médio de cada pseudocomponente com o mesmo esquema baricêntrico (Floater–Hormann) já usado para as curvas de massa molar e de densidade relativa.
-
-- **Criação em lote**: a grade de Criar Pseudocomponentes em Lote aceita colunas PNA por linha e um bloco opcional de contaminantes; os valores ausentes ficam vazios (e são simplesmente ignorados pelas unidades a jusante).
-
-Os blocos de refino que consideram a composição PNA (Reformador, Isomerização, FCC, HCR, HDS, Coqueamento) agregam a composição PNA da carga como uma média ponderada pela massa sobre os componentes de frações de petróleo que têm um trio definido, e a usam para modular os rendimentos e o consumo de hidrogênio/formação de coque. Se nenhum pseudocomponente da carga tiver dados PNA, a correção PNA é ignorada e as tabelas de rendimento de base (independentes de PNA) são usadas, de modo que a melhoria é estritamente aditiva em relação ao comportamento anterior à versão 8.9.
 

@@ -33,7 +33,7 @@ Die Schritte sind die folgenden:
 
 - **Ausgangspunkt:** Sie beginnen mit einer leeren Simulation, mit einem Prozess aus dem Katalog oder mit einem fertigen Beispiel. Wenn Sie ein Beispiel wählen, schließt der Assistent die neue Simulation, und der Startbildschirm zeigt seine Seite Beispiele und Fälle (*Examples and Cases*) an. Diese Option erscheint, wenn die neue Simulation die einzige geöffnete Simulation ist. Wenn der KI-Assistent installiert ist, können Sie ihm auch den Prozess beschreiben, und der KI-Assistent erstellt die Simulation aus Ihrer Beschreibung.
 
-- **Prozess (*Process*):** Dieser Schritt erscheint, wenn Sie mit einem Prozess aus dem Katalog beginnen. Sie wählen eine Branche und einen Prozess, oder Sie finden den Prozess mit dem Suchfeld, und der Bereich auf der rechten Seite beschreibt ihn und listet seine Komponenten, sein Stoffdatenpaket, seine Reaktionen, sein Einheitensystem und sein Ausgangsfließbild auf. Unter der Liste legt **Wenn Sie auf Fertig stellen klicken** (*When you click Finish*) fest, ob der Assistent das Fließbild leer lässt, das Ausgangsfließbild des Prozesses erstellt oder den KI-Assistenten bittet, es zu erstellen. Der Unterabschnitt Prozess von „Konfiguration einer Simulation“ im Teil über die Plattformübergreifende Oberfläche beschreibt diesen Schritt im Detail (Abschnitt [Prozess](12-konfiguration-einer-simulation.md#sec:process-catalog)).
+- **Prozess (*Process*):** Dieser Schritt erscheint, wenn Sie mit einem Prozess aus dem Katalog beginnen. Sie wählen eine Branche und einen Prozess, oder Sie finden den Prozess mit dem Suchfeld, und der Bereich auf der rechten Seite beschreibt ihn und listet seine Komponenten, sein Stoffdatenpaket, seine Reaktionen, sein Einheitensystem und sein Ausgangsfließbild auf. Unter der Liste legt **Wenn Sie auf Fertig stellen klicken** (*When you click Finish*) fest, ob der Assistent das Fließbild leer lässt, das Ausgangsfließbild des Prozesses erstellt oder den KI-Assistenten bittet, es zu erstellen. Der Unterabschnitt Prozess von „Konfiguration einer Simulation“ im Teil über die Plattformübergreifende Oberfläche beschreibt diesen Schritt im Detail (Abschnitt [Prozess](13-konfiguration-einer-simulation.md#sec:process-catalog)).
 
 - **Komponenten (*Compounds*):** Sie markieren die Komponenten der Simulation. Das Suchfeld findet eine Komponente anhand ihres Namens, ihrer Formel oder ihrer CAS-Nummer, und die Eingabetaste markiert das erste Ergebnis. **Eigenschaften anzeigen** (*Show the Properties*) zeigt die Daten der ausgewählten Komponente an. **Aus anderen Quellen hinzufügen** (*Add From Other Sources*) fügt Komponenten aus den Bibliotheken Thermo und Chemicals, aus Online-Quellen, aus einer JSON-Datei oder aus dem lokalen ThermoData-Index hinzu, erstellt Erdölfraktionen und erstellt eine Komponente aus UNIFAC-Gruppen. Wenn Sie mit einem Prozess beginnen, sind seine Komponenten bereits markiert.
 
@@ -610,7 +610,7 @@ Wenn alle Eigenschaften des Objekts korrekt definiert wurden, berechnet DWSIM es
 
 ##### Objekte ausschneiden, kopieren und einfügen
 
-DWSIM unterstützt außerdem das Ausschneiden, Kopieren und Einfügen von Fließbildobjekten innerhalb eines Fließbildes oder zwischen verschiedenen Fließbildern. Wenn Sie Objekte zwischen Fließbildern kopieren, kann DWSIM auch Komponenten und Stoffdatenpakete von einem Fließbild in das andere kopieren. Das Verhalten beim Ausschneiden, Kopieren und Einfügen ist eine Einstellung der Anwendung und lässt sich im Menü Allgemeine Einstellungen (*General Settings*) festlegen (Abschnitt [Sonstiges](09-allgemeine-einstellungen.md#subsec:Other)).
+DWSIM unterstützt außerdem das Ausschneiden, Kopieren und Einfügen von Fließbildobjekten innerhalb eines Fließbildes oder zwischen verschiedenen Fließbildern. Wenn Sie Objekte zwischen Fließbildern kopieren, kann DWSIM auch Komponenten und Stoffdatenpakete von einem Fließbild in das andere kopieren. Das Verhalten beim Ausschneiden, Kopieren und Einfügen ist eine Einstellung der Anwendung und lässt sich im Menü Allgemeine Einstellungen (*General Settings*) festlegen (Abschnitt [Sonstiges](10-allgemeine-einstellungen.md#subsec:Other)).
 
 ##### Simulation
 
@@ -842,7 +842,7 @@ Hinzugefügte beziehungsweise angefügte Hilfsprogramme sind im Kontextmenü Ang
 
 
 
-- ***Destillationskurven*** (***Distillation Curves***) - die TBP-, ASTM-D86-, D1160-, D2887- und EFV-Kurven eines Stroms mit den Eigenschaften eines Erdölprodukts (Flammpunkt, Dichten, Viskositäten, Kälteflusspunkte und Cetanindex). Siehe Abschnitt [Destillationskurven und Eigenschaften von Erdölprodukten](267-weitere-eigenschaften.md#sec:distillation-curves).
+- ***Destillationskurven*** (***Distillation Curves***) - die TBP-, ASTM-D86-, D1160-, D2887- und EFV-Kurven eines Stroms mit den Eigenschaften eines Erdölprodukts (Flammpunkt, Dichten, Viskositäten, Kälteflusspunkte und Cetanindex). Siehe Abschnitt [Destillationskurven und Eigenschaften von Erdölprodukten](268-weitere-eigenschaften.md#sec:distillation-curves).
 
 - ***Kälteflusseigenschaften von Erdöl*** (***Petroleum Cold Flow Properties***) - besondere Eigenschaften von Erdölfraktionen, zum Beispiel Cetanindex, Flammpunkt, Brechungsindex usw. (Abbildung [38](#fig:figura-utDB-1)).
 
@@ -894,84 +894,4 @@ Der Benutzer kann verschiedene Reaktionen definieren, die in *Reaktionssätzen* 
 
 
 Wenn die Reaktionen und ihre jeweiligen Reaktionssätze korrekt definiert sind, stehen die Sätze im Eigenschaftsfenster eines Reaktors der Simulation zur Auswahl. Bei einer Berechnung sucht der Reaktor dann im ausgewählten Satz nach aktiven Reaktionen.
-
-#### <span id="subsec:Componentes-hipotéticos-e" label="subsec:Componentes-hipotéticos-e"></span>Charakterisierung von Erdölfraktionen
-
-DWSIM stellt drei Werkzeuge zur Charakterisierung von Erdölfraktionen bereit. Eines davon charakterisiert C7+-Fraktionen anhand von Bulk-Eigenschaften (Abbildung [41](#fig:figura-ps1)). Ein anderes charakterisiert das Öl anhand einer ASTM- oder TBP-Destillationskurve (Abbildung [42](#fig:Characterizing-petroleum-from)). Außerdem gibt es ein Werkzeug, mit dem Sie Pseudokomponenten aus tabellarischen Daten erstellen können.
-
-###### ***- Charakterisierung anhand von Bulk-Eigenschaften*** {#charakterisierung-anhand-von-bulk-eigenschaften-.unnumbered}
-
-Die Methode selbst benötigt nur ein Minimum an Informationen, um die Pseudokomponenten zu erzeugen, aber je mehr Daten der Benutzer bereitstellt, desto besser werden die Ergebnisse (Abbildung [41](#fig:figura-ps1)). Es wird empfohlen, mindestens die relative Dichte der C7+-Fraktion anzugeben. Auch Viskositätsdaten sind sehr wichtig.
-
-Das Werkzeug zerlegt nur die Plusfraktion, und die Fraktionen, die es erzeugt, sind Anteile dieser Plusfraktion. Der Rest des Fluids, den eine Lagerstätten- oder Gasanalyse Komponente für Komponente angibt, also die Inertstoffe und die leichten Kohlenwasserstoffe, kommt in die Liste Definierte Zusammensetzung (*Defined Composition*) daneben: eine Zeile pro Komponente mit ihrem Prozentanteil am gesamten Fluid, auf molarer, auf Massen- oder auf Flüssigvolumenbasis. Die Pseudokomponenten werden dann auf den Anteil herunterskaliert, den diese Zusammensetzung ihnen übrig lässt, und zwar in den Verhältnissen, die die Verteilung ihnen gegeben hat. Die definierten Komponenten werden in die Simulation übernommen und in den Strom geschrieben. Wenn Sie die Liste leer lassen, wird die Plusfraktion für sich allein charakterisiert.
-
-Was dort angegeben werden darf, bemisst sich an der Plusfraktion und nicht an einem festen Siedepunkt, weil sich die Grenze mit dem Fluid verschiebt: Die Heptane gehören bei einem C10+-Fluid zur definierten Zusammensetzung und liegen bei einem C7+-Fluid innerhalb der Pseudokomponenten. Die Molmasse der leichtesten Komponente der Plusfraktion, nach der das Werkzeug ohnehin fragt, trennt die beiden, und die Komponentenliste, die in jeder Zeile angeboten wird, richtet sich danach.
-
-
-
-<a id="fig:figura-ps1"></a>
-![<span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>Werkzeug zur Charakterisierung der C7+-Erdölfraktion.](images/snaps/pic0009.png)
-
-*Abbildung 41: <span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>Werkzeug zur Charakterisierung der C7+-Erdölfraktion.*
-
-
-
-###### ***- Charakterisierung anhand von Destillationskurven*** {#charakterisierung-anhand-von-destillationskurven-.unnumbered}
-
-Dieses Werkzeug übernimmt Daten aus einer ASTM- oder TBP-Destillationskurve, um Pseudokomponenten zu erzeugen. Zur Verbesserung der Charakterisierung können Sie außerdem Kurven für Viskosität, Molmasse und relative Dichte einbeziehen.
-
-Die Oberfläche ist wie ein Assistent aufgebaut und bietet verschiedene Anpassungsoptionen (Abbildung [42](#fig:Characterizing-petroleum-from)):
-
-
-
-<a id="fig:Characterizing-petroleum-from"></a>
-![<span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Charakterisierung von Erdöl anhand von Destillationskurven.](images/snaps/pf5.jpg)
-
-*Abbildung 42: <span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Charakterisierung von Erdöl anhand von Destillationskurven.*
-
-
-
-Nachdem die Pseudokomponenten erzeugt wurden, wird auch ein Stoffstrom mit einer definierten Zusammensetzung erzeugt, der die charakterisierte Erdölfraktion darstellt.
-
-> 
->
-> | *<span class="image placeholder" original-image-src="dialog-warning.png" original-image-title="">image</span>* | <span class="sans-serif">*Die Hypo- und Pseudokomponenten stehen nur in der Simulation zur Verfügung, in der sie erzeugt wurden, auch wenn in DWSIM mehr als eine Simulation geöffnet ist. Der Benutzer kann diese Komponenten jedoch in eine Datei exportieren und in eine andere Simulation importieren.*</span> |
-> |:---|:--:|
-
-###### ***- Gesammelte Erstellung von Pseudokomponenten*** {#gesammelte-erstellung-von-pseudokomponenten-.unnumbered}
-
-Mit dem Werkzeug Pseudokomponenten gesammelt erstellen (*Bulk Create Pseudocompounds*) können Sie Pseudokomponenten als Stapel erzeugen, wenn Sie die erforderlichen Daten in tabellarischer Form oder nur einen Teil der Daten haben. Wenn einige Daten fehlen, kann DWSIM sie schätzen, bevor die Komponenten nach XML oder JSON exportiert oder dem Fließbild hinzugefügt werden (Abbildung [43](#fig:figura-ps1-1)).
-
-
-
-<a id="fig:figura-ps1-1"></a>
-![<span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Gesammelte Erstellung von Pseudokomponenten.](images/screens82/bulkcreatepseudos.png)
-
-*Abbildung 43: <span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Gesammelte Erstellung von Pseudokomponenten.*
-
-
-
-###### ***- Leichtsieder*** {#leichtsieder-.unnumbered}
-
-Ein Rohöl-Assay gibt seine Leichtsieder getrennt von der Destillationskurve an. Die Kurve wird für das gemessen, was nach dem Abtrennen der Leichtsieder übrig bleibt, und die Leichtsieder liegen als kurze Liste realer Komponenten vor, von Methan bis zu den Pentanen, jeweils mit einem Anteil am gesamten Rohöl. Sie machen nur wenige Prozent aus, bestimmen aber den vorderen Teil des Flashs: Ein Rohöl, das nur anhand der Kurve charakterisiert wird, erzeugt nicht das Gas, das das reale Rohöl erzeugt, und aus den Zahlen geht das nicht hervor, weil die Schnitte sich trotzdem zu eins addieren.
-
-Der Abschnitt Leichtsieder (*Light Ends*) des Charakterisierungswerkzeugs nimmt sie auf. Jede Zeile ist eine Komponente, die aus der Datenbank gewählt wird, mit ihrem Prozentanteil am gesamten Rohöl. Eine Komponente, die noch nicht in der Simulation ist, wird bei der Charakterisierung in sie übernommen. Die Prozentanteile werden auf der Basis gelesen, die neben der Liste gewählt ist und die molar, massebezogen oder auf das Flüssigvolumen bezogen sein kann, und das ist wichtiger, als es aussieht, weil die beiden Hälften eines Assays selten auf derselben Basis angegeben werden. Fünf Massenprozent Propan in einem Rohöl mit durchschnittlich 200 kg/kmol sind neunzehn Molprozent, und das Werkzeug rechnet zwischen den beiden um, anstatt die Rechnung dem Benutzer zu überlassen.
-
-Was als Nächstes geschieht, hängt davon ab, wie die Kurve gemessen wurde, und dafür ist das Kontrollkästchen neben der Liste da. Bei einem gewöhnlichen Assay, bei dem die Kurve nur das Material umfasst, das nach dem Entfernen der Leichtsieder übrig blieb, werden die Pseudokomponenten auf den Anteil herunterskaliert, den die Leichtsieder ihnen übrig lassen, und zwar in den Verhältnissen, die die Kurve ergeben hat, und die Leichtsieder werden als die realen Komponenten, die sie sind, in den Strom geschrieben. Wenn die Kurve für das gesamte Rohöl gemessen wurde und die Leichtsieder bereits enthält, beginnen die Schnitte nach dem Ankreuzen des Kontrollkästchens oberhalb von ihnen und nicht am Fuß der Kurve, damit dasselbe Material nicht doppelt gezählt wird. Beide Hälften müssen dann auf derselben Basis angegeben werden, und das Werkzeug weist darauf hin, wenn sie es nicht sind.
-
-Es wird nur eine Komponente akzeptiert, die ein Leichtsieder sein kann. Eine Komponente, die oberhalb des Bereichs von n-Heptan siedet, ist Material, das die Destillationskurve bereits enthält, und wird abgelehnt, ebenso wie eine Pseudokomponente oder eine Komponente, die zweimal genannt wird. Eine Komponente zwischen den Pentanen und dieser Grenze wird mit einer Warnung akzeptiert, weil einige Assays die Hexane bei den Leichtsiedern angeben. Die Qualitätsprüfung listet auf, was eingegangen ist, und wenn eine Kurve unterhalb des Siedepunkts von n-Pentan beginnt und keine Leichtsieder angegeben sind, weist sie darauf hin: Entweder enthält die Kurve sie bereits, oder sie wurden weggelassen.
-
-Die Leichtsieder gehören zum Assay, deshalb werden sie mit der Simulation gespeichert und können zusammen mit der Kurve und den Verunreinigungen im Erdöl-Assay-Manager (*Petroleum Assay Manager*) wieder eingelesen werden.
-
-###### ***- Verunreinigungen und PNA-Zusammensetzung der Pseudokomponenten*** {#verunreinigungen-und-pna-zusammensetzung-der-pseudokomponenten-.unnumbered}
-
-Ab DWSIM 8.9 kann jede erzeugte Pseudokomponente einen *Verunreinigungsvektor* (Gesamt- und Mercaptan-Schwefel, Stickstoff, Ni/V/Fe/Na, Conradson-Kohlenstoff, Asphaltene, TAN) und ein *Paraffin-/Naphthen-/Aromaten-Tripel (PNA)* tragen. Diese optionalen Eigenschaften werden zusammen mit Molmasse, relativer Dichte und NBP in den Komponentenkonstanten gespeichert und von jeder Grundoperation der Raffination durch das Fließbild weitergegeben (siehe das Kapitel Grundoperationen der Raffination).
-
-- **Bulk-Eigenschaften (C7+)**: Das entsprechende Werkzeug ( *FormPCBulk*bietet drei optionale Felder für die Massenanteile von Paraffinen, Naphthenen und Aromaten der Bulk-Probe. Wenn sie angegeben sind, erhält jede erzeugte Pseudokomponente dasselbe PNA-Tripel, auf eins renormiert.
-
-- **Destillationskurven**: Der Assistent Charakterisierung über die Destillationskurve (*Distillation Curve Characterization*) fügt dem Assay-Raster drei optionale Spalten hinzu ( *xP* *xN* *xA*. Wenn mindestens zwei temperaturindizierte Punkte eingegeben werden, wird die PNA-Zusammensetzung bei der mittleren Siedetemperatur jeder Pseudokomponente mit demselben baryzentrischen Verfahren (Floater-Hormann) interpoliert, das bereits für die Kurven der Molmasse und der relativen Dichte verwendet wird.
-
-- **Gesammelte Erstellung**: Das Raster von Pseudokomponenten gesammelt erstellen (*Bulk Create Pseudocompounds*) akzeptiert PNA-Spalten pro Zeile und einen optionalen Block für Verunreinigungen. Fehlende Werte bleiben leer (und werden von nachgeschalteten Grundoperationen einfach ignoriert).
-
-Raffinationsblöcke mit PNA-Berücksichtigung (Reformer, Isomerisierung, FCC, HCR, HDS, Coker) bilden die PNA-Zusammensetzung des Zulaufs als massengewichteten Mittelwert über die Komponenten von Erdölfraktionen, für die ein Tripel gesetzt ist, und verwenden sie, um die Ausbeuten und den Wasserstoff- und Koksverbrauch zu modulieren. Wenn keine Pseudokomponente des Zulaufs PNA-Daten trägt, wird die PNA-Korrektur übergangen und es werden die Basisausbeuten (ohne PNA-Abhängigkeit) verwendet, sodass die Erweiterung gegenüber dem Verhalten vor 8.9 streng additiv ist.
 

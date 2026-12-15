@@ -33,7 +33,7 @@ The steps are the following:
 
 - **Starting Point:** You start from a blank simulation, from a process of the catalog, or from a ready-made example. If you choose an example, the wizard closes the new simulation and the welcome screen shows its Examples and Cases page. This option appears when the new simulation is the only one open. When the AI Assistant is installed, you can also describe the process to it, and the assistant builds the simulation from your description.
 
-- **Process:** This step appears when you start from a process of the catalog. You pick an industry and a process, or you find the process with the search box, and the panel on the right describes it and lists its compounds, property package, reactions, system of units and starting flowsheet. Under the list, **When you click Finish** chooses whether the wizard leaves the flowsheet empty, builds the starting flowsheet of the process, or asks the AI Assistant to build it. The Process subsection of Configuring a Simulation, in the Cross-Platform part, describes this step in detail (Section [Process](12-configuring-a-simulation.md#sec:process-catalog)).
+- **Process:** This step appears when you start from a process of the catalog. You pick an industry and a process, or you find the process with the search box, and the panel on the right describes it and lists its compounds, property package, reactions, system of units and starting flowsheet. Under the list, **When you click Finish** chooses whether the wizard leaves the flowsheet empty, builds the starting flowsheet of the process, or asks the AI Assistant to build it. The Process subsection of Configuring a Simulation, in the Cross-Platform part, describes this step in detail (Section [Process](13-configuring-a-simulation.md#sec:process-catalog)).
 
 - **Compounds:** You tick the compounds of the simulation. The search box finds a compound by its name, formula or CAS number, and Enter ticks the first result. **Show the Properties** shows the data of the selected compound. **Add From Other Sources** adds compounds from the Thermo and Chemicals libraries, from online sources, from a JSON file or from the local ThermoData index, creates petroleum fractions, and creates a compound from UNIFAC groups. When you start from a process, its compounds are already ticked.
 
@@ -610,7 +610,7 @@ If all object properties were correctly defined, it will be calculated by DWSIM 
 
 ##### Cut/Copy/Paste objects
 
-DWSIM also supports cutting, copying and pasting flowsheet objects inside a flowsheet or between different flowsheets. When copying objects between flowsheets, DWSIM may also copy compounds and property packages from one flowsheet to another. Cut/Copy/Paste behavior is an application setting and can be set in the General Settings menu (Section [Other](09-general-settings.md#subsec:Other)).
+DWSIM also supports cutting, copying and pasting flowsheet objects inside a flowsheet or between different flowsheets. When copying objects between flowsheets, DWSIM may also copy compounds and property packages from one flowsheet to another. Cut/Copy/Paste behavior is an application setting and can be set in the General Settings menu (Section [Other](10-general-settings.md#subsec:Other)).
 
 ##### Simulation
 
@@ -842,7 +842,7 @@ Added/Attached Utilities will be visible on the context menu located on the obje
 
 
 
-- ***Distillation Curves*** - the TBP, ASTM D86, D1160, D2887 and EFV curves of a stream, with the properties of a petroleum product (flash point, densities, viscosities, cold flow points and cetane index). See Section [Distillation Curves and Petroleum Product Properties](267-other-properties.md#sec:distillation-curves).
+- ***Distillation Curves*** - the TBP, ASTM D86, D1160, D2887 and EFV curves of a stream, with the properties of a petroleum product (flash point, densities, viscosities, cold flow points and cetane index). See Section [Distillation Curves and Petroleum Product Properties](268-other-properties.md#sec:distillation-curves).
 
 - ***Petroleum Cold Flow Properties*** - special properties of petroleum fractions, like cetane index, flash point, refraction index, etc. (Figure [38](#fig:figura-utDB-1)).
 
@@ -894,84 +894,4 @@ The user can define various reactions which are grouped in *Reaction Sets*. Thes
 
 
 When the reactions and their respective reaction sets are correctly defined, the sets will be available for selection in the property window of a reactor in the simulation. When requested for a calculation, the reactor will then look for active reactions inside the selected set.
-
-#### <span id="subsec:Componentes-hipotéticos-e" label="subsec:Componentes-hipotéticos-e"></span>Characterization of Petroleum Fractions
-
-DWSIM provides three tools for characterization of petroleum fractions. One of them characterizes C7+ fractions from bulk properties (Figure [41](#fig:figura-ps1)). The other characterizes the oil from an ASTM or TBP distillation curve (Figure [42](#fig:Characterizing-petroleum-from)). There is also a tool to create pseudocompounds from tabular data.
-
-###### ***- Characterization from bulk properties*** {#characterization-from-bulk-properties-.unnumbered}
-
-The method itself requires a minimum of information to generate the pseudocomponents, though the more data the user provides, the better will be the results (Figure [41](#fig:figura-ps1)). It is recommended that the user provides the specific gravity of the C7+ fraction at least. Viscosity data is also very important.
-
-The tool splits the plus fraction alone, and the fractions it produces are fractions of that plus fraction. The rest of the fluid, which a reservoir or a gas analysis reports compound by compound, the inerts and the light hydrocarbons, goes in the Defined Composition list beside it: one row per compound, with its percentage of the whole fluid, on a molar, mass or liquid volume basis. The pseudocomponents are then scaled down to what that composition leaves them, in the proportions the distribution gave them, and the defined compounds are selected into the simulation and written into the stream. Leaving the list empty characterizes the plus fraction on its own.
-
-What may be declared there is measured against the plus fraction rather than against a fixed boiling point, because the line moves with the fluid: the heptanes belong to the defined composition of a C10+ fluid and sit inside the pseudocomponents of a C7+ one. The molar weight of the lightest compound of the plus fraction, which the tool already asks for, is what separates the two, and the compound list offered in each row follows it.
-
-
-
-<a id="fig:figura-ps1"></a>
-![<span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>C7+ petroleum fraction characterization utility.](images/snaps/pic0009.png)
-
-*Figure 41: <span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>C7+ petroleum fraction characterization utility.*
-
-
-
-###### ***- Characterization from distillation curves*** {#characterization-from-distillation-curves-.unnumbered}
-
-This tool gets data from an ASTM or TBP distillation curve to generate pseudocomponents. It is also possible to include viscosity, molecular weight and specific gravity curves to enhance the characterization.
-
-The interface has a wizard-like style, with various customization options (Figure [42](#fig:Characterizing-petroleum-from)):
-
-
-
-<a id="fig:Characterizing-petroleum-from"></a>
-![<span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Characterizing petroleum from distillation curves.](images/snaps/pf5.jpg)
-
-*Figure 42: <span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Characterizing petroleum from distillation curves.*
-
-
-
-After the pseudocomponents are created, a material stream with a defined composition is also created, which represents the characterized petroleum fraction.
-
-> 
->
-> | *<span class="image placeholder" original-image-src="dialog-warning.png" original-image-title="">image</span>* | <span class="sans-serif">*The hypo and pseudocomponents are available for use only in the simulation in which they were generated, even if there is more than one opened simulation in DWSIM. Nevertheless, the user can export these components to a file and import them into another simulation.*</span> |
-> |:---|:--:|
-
-###### ***- Bulk/Batch creation of pseudocomponents/pseudocompounds*** {#bulkbatch-creation-of-pseudocomponentspseudocompounds-.unnumbered}
-
-The Bulk Create Pseudocompounds tool can be used to create pseudocompounds in a batch when you have the required data in a tabular format, or only part of the data. If some data is missing, DWSIM can estimate it before exporting the compounds to XML, JSON or add them to the Flowsheet (Figure [43](#fig:figura-ps1-1)).
-
-
-
-<a id="fig:figura-ps1-1"></a>
-![<span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Bulk creation of pseudocomponents/pseudocompounds.](images/screens82/bulkcreatepseudos.png)
-
-*Figure 43: <span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Bulk creation of pseudocomponents/pseudocompounds.*
-
-
-
-###### ***- Light ends*** {#light-ends-.unnumbered}
-
-A crude assay reports its light ends apart from the distillation curve. The curve is run on what is left after they are stripped off, and the light ends come as a short list of real compounds, methane through the pentanes, with a fraction of the whole crude beside each of them. They are only a few per cent, but they set the front end of the flash: a crude characterized from the curve alone will not make the gas the real one makes, and nothing in the numbers says so, because the cuts still add up to one.
-
-The Light Ends section of the characterization tool takes them. Each row is a compound picked from the database and its percentage of the whole crude; a compound that is not in the simulation yet is selected into it when the characterization runs. The percentages are read on the basis chosen beside the list, which can be molar, mass or liquid volume, and this matters more than it looks: the two halves of an assay are rarely reported on the same basis. Five weight per cent of propane in a crude averaging 200 kg/kmol is nineteen mole per cent, and the tool converts between the two rather than leaving the arithmetic to the user.
-
-What happens next depends on how the curve was measured, which is what the check box beside the list is for. For an ordinary assay, where the curve covers only the material left after the light ends were removed, the pseudocomponents are scaled down to the share the light ends leave them, in the proportions the curve gave them, and the light ends are written into the stream as the real compounds they are. When the curve was run on the whole crude and already covers the light ends, ticking the box makes the cuts start above them instead of at the foot of the curve, so that the same material is not counted twice; both halves then have to be given on the same basis, and the tool says so when they are not.
-
-Only a compound that can be a light end is accepted. One that boils above the n-heptane range is material the distillation curve already carries and is refused, as is a pseudocomponent or a compound named twice. A compound between the pentanes and that limit is accepted with a warning, because some assays do report the hexanes with the light ends. The quality check lists what went in, and when a curve starts below the boiling point of n-pentane with no light ends declared it says so: either the curve already covers them, or they were left out.
-
-The light ends belong to the assay, so they are kept with the simulation and can be read back in the Petroleum Assay Manager along with the curve and the contaminants.
-
-###### ***- Contaminant and PNA composition on pseudocomponents*** {#contaminant-and-pna-composition-on-pseudocomponents-.unnumbered}
-
-Starting with DWSIM 8.9, every generated pseudocomponent can carry a *contaminant vector* (total and mercaptan sulfur, nitrogen, Ni/V/Fe/Na, Conradson carbon, asphaltenes, TAN) and a *paraffin/naphthene/aromatic (PNA) triplet.* These optional properties are stored on the compound constants alongside molecular weight, specific gravity and NBP, and are propagated through the flowsheet by every refining unit operation (see the Refining Unit Operations chapter).
-
-- **Bulk properties (C7+)**: the corresponding tool ( *FormPCBulk*exposes three optional fields for the bulk paraffin, naphthene and aromatic mass fractions. When provided, each generated pseudocomponent receives the same PNA triplet, renormalised to unity.
-
-- **Distillation curves**: the Distillation Curve Characterization wizard adds three optional columns ( *xP* *xN* *xA* in the assay grid. When at least two temperature-indexed points are entered, the PNA composition is interpolated at each pseudocomponent mean boiling point using the same barycentric (Floater–Hormann) scheme already used for molecular weight and specific gravity curves.
-
-- **Bulk creation**: the Bulk Create Pseudocompounds grid accepts per-row PNA columns and an optional contaminant block; missing values are left empty (and simply ignored by downstream units).
-
-PNA-aware refining blocks (Reformer, Isomerization, FCC, HCR, HDS, Coker) aggregate the feed PNA composition as a mass-weighted mean over petroleum-fraction compounds that have a triplet set, and use it to modulate yields and hydrogen/coke consumption. If no feed pseudocomponent carries PNA data, the PNA correction is bypassed and the baseline (PNA-independent) yield slates are used, so the enhancement is strictly additive with respect to pre-8.9 behaviour.
 

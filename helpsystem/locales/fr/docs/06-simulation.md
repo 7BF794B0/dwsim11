@@ -33,7 +33,7 @@ Les étapes sont les suivantes:
 
 - **Point de départ (*Starting Point*):** vous partez d’une simulation vierge, d’un procédé du catalogue ou d’un exemple prêt à l’emploi. Si vous choisissez un exemple, l’assistant ferme la nouvelle simulation et l’écran d’accueil affiche sa page Exemples et cas (*Examples and Cases*). Cette option apparaît lorsque la nouvelle simulation est la seule ouverte. Lorsque l’assistant IA est installé, vous pouvez aussi lui décrire le procédé, et l’assistant IA construit la simulation à partir de votre description.
 
-- **Procédé (*Process*):** cette étape apparaît lorsque vous partez d’un procédé du catalogue. Vous choisissez une industrie et un procédé, ou vous trouvez le procédé avec la zone de recherche, et le panneau de droite le décrit et liste ses constituants, son paquet de propriétés, ses réactions, son système d’unités et son schéma de procédé initial. Sous la liste, **Lorsque vous cliquez sur Terminer** (*When you click Finish*) choisit si l’assistant laisse le schéma de procédé vide, construit le schéma de procédé initial du procédé ou demande à l’assistant IA de le construire. La sous-section Procédé de Configuration d’une simulation, dans la partie multiplateforme, décrit cette étape en détail (Section [Procédé](12-configuration-dune-simulation.md#sec:process-catalog)).
+- **Procédé (*Process*):** cette étape apparaît lorsque vous partez d’un procédé du catalogue. Vous choisissez une industrie et un procédé, ou vous trouvez le procédé avec la zone de recherche, et le panneau de droite le décrit et liste ses constituants, son paquet de propriétés, ses réactions, son système d’unités et son schéma de procédé initial. Sous la liste, **Lorsque vous cliquez sur Terminer** (*When you click Finish*) choisit si l’assistant laisse le schéma de procédé vide, construit le schéma de procédé initial du procédé ou demande à l’assistant IA de le construire. La sous-section Procédé de Configuration d’une simulation, dans la partie multiplateforme, décrit cette étape en détail (Section [Procédé](13-configuration-dune-simulation.md#sec:process-catalog)).
 
 - **Constituants (*Compounds*):** vous cochez les constituants de la simulation. La zone de recherche trouve un constituant par son nom, sa formule ou son numéro CAS, et Entrée coche le premier résultat. **Afficher les propriétés** (*Show the Properties*) affiche les données du constituant sélectionné. **Ajouter depuis d’autres sources** (*Add From Other Sources*) ajoute des constituants depuis les bibliothèques Thermo et Chemicals, depuis des sources en ligne, depuis un fichier JSON ou depuis l’index local ThermoData, crée des fractions pétrolières et crée un constituant à partir de groupes UNIFAC. Lorsque vous partez d’un procédé, ses constituants sont déjà cochés.
 
@@ -610,7 +610,7 @@ Si toutes les propriétés de l’objet ont été correctement définies, DWSIM 
 
 ##### Couper/copier/coller des objets
 
-DWSIM prend aussi en charge la coupe, la copie et le collage d’objets du schéma de procédé à l’intérieur d’un schéma de procédé ou entre des schémas de procédé différents. Lorsque vous copiez des objets entre des schémas de procédé, DWSIM peut aussi copier des constituants et des paquets de propriétés d’un schéma de procédé vers un autre. Le comportement de couper/copier/coller est un paramètre de l’application et peut être défini dans le menu Paramètres généraux (*General Settings*) (Section [Autres](09-parametres-generaux.md#subsec:Other)).
+DWSIM prend aussi en charge la coupe, la copie et le collage d’objets du schéma de procédé à l’intérieur d’un schéma de procédé ou entre des schémas de procédé différents. Lorsque vous copiez des objets entre des schémas de procédé, DWSIM peut aussi copier des constituants et des paquets de propriétés d’un schéma de procédé vers un autre. Le comportement de couper/copier/coller est un paramètre de l’application et peut être défini dans le menu Paramètres généraux (*General Settings*) (Section [Autres](10-parametres-generaux.md#subsec:Other)).
 
 ##### Simulation
 
@@ -842,7 +842,7 @@ Les utilitaires ajoutés/attachés (*Attached Utilities*) sont visibles dans le 
 
 
 
-- ***Courbes de distillation*** (*Distillation Curves*) - les courbes TBP, ASTM D86, D1160, D2887 et EFV d’un courant, avec les propriétés d’un produit pétrolier (point d’éclair, masses volumiques, viscosités, points d’écoulement à froid et indice de cétane). Voir la Section [Courbes de distillation et propriétés des produits pétroliers](267-autres-proprietes.md#sec:distillation-curves).
+- ***Courbes de distillation*** (*Distillation Curves*) - les courbes TBP, ASTM D86, D1160, D2887 et EFV d’un courant, avec les propriétés d’un produit pétrolier (point d’éclair, masses volumiques, viscosités, points d’écoulement à froid et indice de cétane). Voir la Section [Courbes de distillation et propriétés des produits pétroliers](268-autres-proprietes.md#sec:distillation-curves).
 
 - ***Propriétés à froid des produits pétroliers*** (*Petroleum Cold Flow Properties*) - propriétés spéciales des fractions pétrolières, comme l’indice de cétane, le point d’éclair, l’indice de réfraction, etc. (Figure [38](#fig:figura-utDB-1)).
 
@@ -894,84 +894,4 @@ L’utilisateur peut définir diverses réactions, regroupées en *ensembles de 
 
 
 Lorsque les réactions et leurs ensembles de réactions respectifs sont correctement définis, les ensembles sont disponibles pour la sélection dans la fenêtre de propriétés d’un réacteur de la simulation. Lorsqu’un calcul est demandé, le réacteur cherche alors les réactions actives dans l’ensemble sélectionné.
-
-#### <span id="subsec:Componentes-hipotéticos-e" label="subsec:Componentes-hipotéticos-e"></span>Caractérisation des fractions pétrolières
-
-DWSIM fournit trois outils de caractérisation des fractions pétrolières. L’un d’eux caractérise les fractions C7+ à partir de propriétés globales (Figure [41](#fig:figura-ps1)). Un autre caractérise le pétrole à partir d’une courbe de distillation ASTM ou TBP (Figure [42](#fig:Characterizing-petroleum-from)). Il existe aussi un outil pour créer des pseudo-constituants à partir de données tabulées.
-
-###### ***- Caractérisation à partir des propriétés globales*** {#caractérisation-à-partir-des-propriétés-globales-.unnumbered}
-
-La méthode elle-même exige un minimum d’informations pour générer les pseudo-constituants, mais plus l’utilisateur fournit de données, meilleurs sont les résultats (Figure [41](#fig:figura-ps1)). Il est recommandé que l’utilisateur fournisse au moins la densité de la fraction C7+. Les données de viscosité sont aussi très importantes.
-
-L’outil ne fractionne que la fraction plus, et les fractions qu’il produit sont des fractions de cette fraction plus. Le reste du fluide, qu’une analyse de réservoir ou de gaz rapporte constituant par constituant, c’est-à-dire les inertes et les hydrocarbures légers, va dans la liste Composition définie (*Defined Composition*) située à côté: une ligne par constituant, avec son pourcentage du fluide total, sur une base molaire, massique ou de volume liquide. Les pseudo-constituants sont ensuite ramenés à ce que cette composition leur laisse, dans les proportions que la distribution leur a données, et les constituants définis sont sélectionnés dans la simulation et écrits dans le courant. Si vous laissez la liste vide, l’outil caractérise la fraction plus seule.
-
-Ce qui peut y être déclaré se mesure par rapport à la fraction plus plutôt que par rapport à un point d’ébullition fixe, parce que la limite se déplace avec le fluide: les heptanes appartiennent à la composition définie d’un fluide C10+ et se trouvent à l’intérieur des pseudo-constituants d’un fluide C7+. La masse molaire du constituant le plus léger de la fraction plus, que l’outil demande déjà, sépare les deux, et la liste de constituants proposée dans chaque ligne en tient compte.
-
-
-
-<a id="fig:figura-ps1"></a>
-![<span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>Utilitaire de caractérisation de la fraction pétrolière C7+.](images/snaps/pic0009.png)
-
-*Figure 41: <span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>Utilitaire de caractérisation de la fraction pétrolière C7+.*
-
-
-
-###### ***- Caractérisation à partir des courbes de distillation*** {#caractérisation-à-partir-des-courbes-de-distillation-.unnumbered}
-
-Cet outil prend les données d’une courbe de distillation ASTM ou TBP pour générer des pseudo-constituants. Il est aussi possible d’inclure des courbes de viscosité, de masse molaire et de densité pour améliorer la caractérisation.
-
-L’interface a la forme d’un assistant, avec diverses options de personnalisation (Figure [42](#fig:Characterizing-petroleum-from)):
-
-
-
-<a id="fig:Characterizing-petroleum-from"></a>
-![<span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Caractérisation d’un pétrole à partir de courbes de distillation.](images/snaps/pf5.jpg)
-
-*Figure 42: <span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Caractérisation d’un pétrole à partir de courbes de distillation.*
-
-
-
-Une fois les pseudo-constituants créés, un courant de matière de composition définie est aussi créé, qui représente la fraction pétrolière caractérisée.
-
-> 
->
-> | *<span class="image placeholder" original-image-src="dialog-warning.png" original-image-title="">image</span>* | <span class="sans-serif">*Les hypo-constituants et les pseudo-constituants ne sont disponibles que dans la simulation où ils ont été générés, même si plusieurs simulations sont ouvertes dans DWSIM. Néanmoins, l’utilisateur peut exporter ces constituants dans un fichier et les importer dans une autre simulation.*</span> |
-> |:---|:--:|
-
-###### ***- Création en masse/par lots de pseudo-constituants*** {#création-en-massepar-lots-de-pseudo-constituants-.unnumbered}
-
-L’outil Créer des pseudo-composés en masse (*Bulk Create Pseudocompounds*) peut servir à créer des pseudo-constituants par lots lorsque vous disposez des données nécessaires sous forme de tableau, ou d’une partie seulement de ces données. Si certaines données manquent, DWSIM peut les estimer avant d’exporter les constituants au format XML ou JSON ou de les ajouter au schéma de procédé (Figure [43](#fig:figura-ps1-1)).
-
-
-
-<a id="fig:figura-ps1-1"></a>
-![<span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Création en masse de pseudo-constituants.](images/screens82/bulkcreatepseudos.png)
-
-*Figure 43: <span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Création en masse de pseudo-constituants.*
-
-
-
-###### ***- Fractions légères*** {#fractions-légères-.unnumbered}
-
-Une analyse de pétrole brut rapporte ses fractions légères à part de la courbe de distillation. La courbe est mesurée sur ce qui reste après leur retrait, et les fractions légères se présentent sous la forme d’une courte liste de constituants réels, du méthane aux pentanes, avec à côté de chacun une fraction du brut total. Elles ne représentent que quelques pour cent, mais elles déterminent le début du flash: un brut caractérisé à partir de la seule courbe ne produira pas le gaz que produit le brut réel, et rien dans les nombres ne l’indique, parce que les coupes totalisent toujours un.
-
-La section Fractions légères (*Light Ends*) de l’outil de caractérisation les prend en charge. Chaque ligne est un constituant choisi dans la base de données et son pourcentage du brut total; un constituant qui n’est pas encore dans la simulation y est sélectionné lorsque la caractérisation s’exécute. Les pourcentages sont lus sur la base choisie à côté de la liste, qui peut être molaire, massique ou de volume liquide, et cela importe plus qu’il n’y paraît: les deux moitiés d’une analyse sont rarement rapportées sur la même base. Cinq pour cent en masse de propane dans un brut de 200 kg/kmol en moyenne font dix-neuf pour cent en moles, et l’outil convertit entre les deux au lieu de laisser le calcul à l’utilisateur.
-
-Ce qui se passe ensuite dépend de la façon dont la courbe a été mesurée, et c’est à cela que sert la case à cocher située à côté de la liste. Pour une analyse ordinaire, où la courbe ne couvre que la matière restante après le retrait des fractions légères, les pseudo-constituants sont ramenés à la part que les fractions légères leur laissent, dans les proportions que la courbe leur a données, et les fractions légères sont écrites dans le courant sous la forme des constituants réels qu’elles sont. Lorsque la courbe a été mesurée sur le brut entier et couvre déjà les fractions légères, cocher la case fait commencer les coupes au-dessus de celles-ci au lieu du pied de la courbe, afin que la même matière ne soit pas comptée deux fois; les deux moitiés doivent alors être données sur la même base, et l’outil le signale lorsque ce n’est pas le cas.
-
-Seul un constituant qui peut être une fraction légère est accepté. Un constituant qui bout au-dessus de la plage du n-heptane est de la matière que la courbe de distillation porte déjà, et il est refusé, de même qu’un pseudo-constituant ou un constituant nommé deux fois. Un constituant situé entre les pentanes et cette limite est accepté avec un avertissement, parce que certaines analyses rapportent les hexanes avec les fractions légères. Le contrôle de qualité liste ce qui a été saisi, et lorsqu’une courbe commence en dessous du point d’ébullition du n-pentane sans fractions légères déclarées, il le signale: soit la courbe les couvre déjà, soit elles ont été omises.
-
-Les fractions légères appartiennent à l’analyse, elles sont donc conservées avec la simulation et peuvent être relues dans le Gestionnaire d’analyses pétrolières (*Petroleum Assay Manager*), avec la courbe et les contaminants.
-
-###### ***- Composition en contaminants et en PNA des pseudo-constituants*** {#composition-en-contaminants-et-en-pna-des-pseudo-constituants-.unnumbered}
-
-À partir de DWSIM 8.9, chaque pseudo-constituant généré peut porter un *vecteur de contaminants* (soufre total et soufre mercaptan, azote, Ni/V/Fe/Na, carbone Conradson, asphaltènes, TAN) et un *triplet paraffines/naphtènes/aromatiques (PNA).* Ces propriétés facultatives sont stockées dans les constantes du constituant, avec la masse molaire, la densité et le NBP, et elles sont propagées dans le schéma de procédé par toutes les opérations unitaires (*Unit Operations*) de raffinage (voir le chapitre Opérations unitaires de raffinage).
-
-- **Propriétés globales (C7+)**: l’outil correspondant ( *FormPCBulk*propose trois champs facultatifs pour les fractions massiques globales de paraffines, de naphtènes et d’aromatiques. Lorsqu’ils sont fournis, chaque pseudo-constituant généré reçoit le même triplet PNA, renormalisé à l’unité.
-
-- **Courbes de distillation**: l’assistant de caractérisation par courbe de distillation (*Distillation Curve Characterization*) ajoute trois colonnes facultatives ( *xP* *xN* *xA* dans la grille d’analyse. Lorsqu’au moins deux points indexés en température sont saisis, la composition PNA est interpolée au point d’ébullition moyen de chaque pseudo-constituant avec le même schéma barycentrique (Floater-Hormann) déjà utilisé pour les courbes de masse molaire et de densité.
-
-- **Création en masse**: la grille Créer des pseudo-composés en masse (*Bulk Create Pseudocompounds*) accepte des colonnes PNA par ligne et un bloc facultatif de contaminants; les valeurs manquantes sont laissées vides (et simplement ignorées par les opérations en aval).
-
-Les blocs de raffinage sensibles à la composition PNA (reformeur, isomérisation, FCC, HCR, HDS, cokeur) agrègent la composition PNA de l’alimentation sous la forme d’une moyenne pondérée par la masse sur les constituants de type fraction pétrolière dont le triplet est défini, et ils s’en servent pour moduler les rendements et la consommation d’hydrogène/de coke. Si aucun pseudo-constituant de l’alimentation ne porte de données PNA, la correction PNA est contournée et les profils de rendement de base (indépendants du PNA) sont utilisés, de sorte que l’amélioration est strictement additive par rapport au comportement antérieur à la version 8.9.
 

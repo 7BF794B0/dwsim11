@@ -33,7 +33,7 @@ Langkah-langkahnya adalah sebagai berikut:
 
 - **Titik Awal (*Starting Point*):** Anda memulai dari simulasi kosong, dari proses dalam katalog, atau dari contoh siap pakai. Jika Anda memilih contoh, wisaya menutup simulasi baru dan layar selamat datang menampilkan halaman Contoh dan Kasus (*Examples and Cases*). Opsi ini muncul ketika simulasi baru adalah satu-satunya simulasi yang terbuka. Ketika Asisten AI terpasang, Anda juga dapat mendeskripsikan proses kepadanya, dan asisten akan membangun simulasi dari deskripsi Anda.
 
-- **Proses (*Process*):** Langkah ini muncul ketika Anda memulai dari proses dalam katalog. Anda memilih industri dan proses, atau Anda mencari proses dengan kotak pencarian, lalu panel di sebelah kanan mendeskripsikannya dan mencantumkan senyawa, paket properti, reaksi, sistem satuan, dan diagram alir awalnya. Di bawah daftar, **Saat Anda mengklik Selesai** (*When you click Finish*) menentukan apakah wisaya membiarkan diagram alir kosong, membangun diagram alir awal proses, atau meminta Asisten AI untuk membangunnya. Subbagian Proses pada Mengonfigurasi Simulasi, di bagian Lintas Platform, menjelaskan langkah ini secara rinci (Bagian [Proses](12-mengonfigurasi-simulasi.md#sec:process-catalog)).
+- **Proses (*Process*):** Langkah ini muncul ketika Anda memulai dari proses dalam katalog. Anda memilih industri dan proses, atau Anda mencari proses dengan kotak pencarian, lalu panel di sebelah kanan mendeskripsikannya dan mencantumkan senyawa, paket properti, reaksi, sistem satuan, dan diagram alir awalnya. Di bawah daftar, **Saat Anda mengklik Selesai** (*When you click Finish*) menentukan apakah wisaya membiarkan diagram alir kosong, membangun diagram alir awal proses, atau meminta Asisten AI untuk membangunnya. Subbagian Proses pada Mengonfigurasi Simulasi, di bagian Lintas Platform, menjelaskan langkah ini secara rinci (Bagian [Proses](13-mengonfigurasi-simulasi.md#sec:process-catalog)).
 
 - **Komponen (*Compounds*):** Anda mencentang senyawa-senyawa simulasi. Kotak pencarian menemukan senyawa berdasarkan nama, rumus, atau nomor CAS-nya, dan tombol Enter mencentang hasil pertama. **Tampilkan properti** (*Show the Properties*) menampilkan data senyawa yang dipilih. **Tambah dari sumber lain** (*Add From Other Sources*) menambahkan senyawa dari pustaka Thermo dan Chemicals, dari sumber daring, dari file JSON, atau dari indeks ThermoData lokal, membuat fraksi minyak bumi, dan membuat senyawa dari gugus UNIFAC. Ketika Anda memulai dari suatu proses, senyawanya sudah tercentang.
 
@@ -610,7 +610,7 @@ Jika semua properti objek telah didefinisikan dengan benar, objek tersebut akan 
 
 ##### Potong/Salin/Tempel objek
 
-DWSIM juga mendukung pemotongan, penyalinan, dan penempelan objek diagram alir di dalam satu diagram alir atau di antara diagram alir yang berbeda. Ketika menyalin objek di antara diagram alir, DWSIM juga dapat menyalin senyawa dan paket properti dari satu diagram alir ke diagram alir lain. Perilaku Potong/Salin/Tempel merupakan pengaturan aplikasi dan dapat diatur pada menu Pengaturan Umum (*General Settings*) (Bagian [Lainnya](09-pengaturan-umum.md#subsec:Other)).
+DWSIM juga mendukung pemotongan, penyalinan, dan penempelan objek diagram alir di dalam satu diagram alir atau di antara diagram alir yang berbeda. Ketika menyalin objek di antara diagram alir, DWSIM juga dapat menyalin senyawa dan paket properti dari satu diagram alir ke diagram alir lain. Perilaku Potong/Salin/Tempel merupakan pengaturan aplikasi dan dapat diatur pada menu Pengaturan Umum (*General Settings*) (Bagian [Lainnya](10-pengaturan-umum.md#subsec:Other)).
 
 ##### Simulasi
 
@@ -842,7 +842,7 @@ Utilitas yang Ditambahkan/Dilampirkan akan terlihat pada menu konteks yang terle
 
 
 
-- ***Kurva Distilasi*** - kurva TBP, ASTM D86, D1160, D2887, dan EFV suatu aliran, beserta properti produk minyak bumi (titik nyala, densitas, viskositas, titik aliran dingin, dan indeks setana). Lihat Bagian [Kurva Distilasi dan Properti Produk Minyak Bumi](267-properti-lainnya.md#sec:distillation-curves).
+- ***Kurva Distilasi*** - kurva TBP, ASTM D86, D1160, D2887, dan EFV suatu aliran, beserta properti produk minyak bumi (titik nyala, densitas, viskositas, titik aliran dingin, dan indeks setana). Lihat Bagian [Kurva Distilasi dan Properti Produk Minyak Bumi](268-properti-lainnya.md#sec:distillation-curves).
 
 - ***Properti Aliran Dingin Minyak Bumi*** - properti khusus fraksi minyak bumi, seperti indeks setana, titik nyala, indeks bias, dan sebagainya (Gambar [38](#fig:figura-utDB-1)).
 
@@ -894,84 +894,4 @@ Pengguna dapat mendefinisikan berbagai reaksi yang dikelompokkan dalam *Set Reak
 
 
 Ketika reaksi dan set reaksinya telah didefinisikan dengan benar, set tersebut akan tersedia untuk dipilih pada jendela properti reaktor dalam simulasi. Ketika diminta melakukan perhitungan, reaktor kemudian akan mencari reaksi aktif di dalam set yang dipilih.
-
-#### <span id="subsec:Componentes-hipotéticos-e" label="subsec:Componentes-hipotéticos-e"></span>Karakterisasi Fraksi Minyak Bumi
-
-DWSIM menyediakan tiga alat untuk karakterisasi fraksi minyak bumi. Salah satunya mengarakterisasi fraksi C7+ dari properti bulk (Gambar [41](#fig:figura-ps1)). Alat lainnya mengarakterisasi minyak dari kurva distilasi ASTM atau TBP (Gambar [42](#fig:Characterizing-petroleum-from)). Ada pula alat untuk membuat pseudokomponen dari data tabel.
-
-###### ***- Karakterisasi dari properti bulk*** {#karakterisasi-dari-properti-bulk-.unnumbered}
-
-Metode ini memerlukan informasi minimum untuk menghasilkan pseudokomponen, meskipun semakin banyak data yang diberikan pengguna, semakin baik hasilnya (Gambar [41](#fig:figura-ps1)). Disarankan agar pengguna memberikan setidaknya berat jenis fraksi C7+. Data viskositas juga sangat penting.
-
-Alat ini memecah fraksi plus saja, dan fraksi yang dihasilkannya adalah fraksi dari fraksi plus tersebut. Sisa fluida, yang dilaporkan oleh reservoir atau analisis gas senyawa demi senyawa, yaitu inert dan hidrokarbon ringan, dimasukkan ke dalam daftar Komposisi yang Ditentukan (*Defined Composition*) di sebelahnya: satu baris per senyawa, dengan persentasenya terhadap seluruh fluida, berdasarkan basis molar, massa, atau volume cair. Pseudokomponen kemudian diskalakan ke bawah sesuai sisa yang ditinggalkan komposisi tersebut, dengan proporsi yang diberikan oleh distribusi, dan senyawa yang ditentukan dipilih ke dalam simulasi serta dituliskan ke dalam aliran. Jika daftar dibiarkan kosong, fraksi plus dikarakterisasi sendiri.
-
-Apa yang boleh dinyatakan di sana diukur terhadap fraksi plus, bukan terhadap titik didih tetap, karena batasnya bergerak mengikuti fluida: heptana termasuk dalam komposisi yang ditentukan pada fluida C10+ dan berada di dalam pseudokomponen pada fluida C7+. Berat molar senyawa teringan pada fraksi plus, yang sudah diminta oleh alat ini, adalah yang memisahkan keduanya, dan daftar senyawa yang ditawarkan pada setiap baris mengikutinya.
-
-
-
-<a id="fig:figura-ps1"></a>
-![<span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>Utilitas karakterisasi fraksi minyak bumi C7+.](images/snaps/pic0009.png)
-
-*Gambar 41: <span id="fig:figura-ps1" data-label="fig:figura-ps1"></span>Utilitas karakterisasi fraksi minyak bumi C7+.*
-
-
-
-###### ***- Karakterisasi dari kurva distilasi*** {#karakterisasi-dari-kurva-distilasi-.unnumbered}
-
-Alat ini mengambil data dari kurva distilasi ASTM atau TBP untuk menghasilkan pseudokomponen. Kurva viskositas, berat molekul, dan berat jenis juga dapat disertakan untuk meningkatkan karakterisasi.
-
-Antarmukanya bergaya wizard, dengan berbagai opsi penyesuaian (Gambar [42](#fig:Characterizing-petroleum-from)):
-
-
-
-<a id="fig:Characterizing-petroleum-from"></a>
-![<span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Mengarakterisasi minyak bumi dari kurva distilasi.](images/snaps/pf5.jpg)
-
-*Gambar 42: <span id="fig:Characterizing-petroleum-from" data-label="fig:Characterizing-petroleum-from"></span>Mengarakterisasi minyak bumi dari kurva distilasi.*
-
-
-
-Setelah pseudokomponen dibuat, aliran material dengan komposisi yang ditentukan juga dibuat, yang merepresentasikan fraksi minyak bumi yang telah dikarakterisasi.
-
-> 
->
-> | *<span class="image placeholder" original-image-src="dialog-warning.png" original-image-title="">image</span>* | <span class="sans-serif">*Hipokomponen dan pseudokomponen hanya tersedia untuk digunakan dalam simulasi tempat komponen tersebut dihasilkan, meskipun ada lebih dari satu simulasi yang terbuka di DWSIM. Meskipun demikian, pengguna dapat mengekspor komponen ini ke berkas dan mengimpornya ke simulasi lain.*</span> |
-> |:---|:--:|
-
-###### ***- Pembuatan massal/batch pseudokomponen/pseudosenyawa*** {#pembuatan-massalbatch-pseudokomponenpseudosenyawa-.unnumbered}
-
-Alat Buat Pseudokomponen Secara Massal (*Bulk Create Pseudocompounds*) dapat digunakan untuk membuat pseudosenyawa secara batch ketika Anda memiliki data yang diperlukan dalam format tabel, atau hanya sebagian data. Jika sebagian data tidak ada, DWSIM dapat memperkirakannya sebelum mengekspor senyawa ke XML, JSON, atau menambahkannya ke Diagram Alir (Gambar [43](#fig:figura-ps1-1)).
-
-
-
-<a id="fig:figura-ps1-1"></a>
-![<span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Pembuatan massal pseudokomponen/pseudosenyawa.](images/screens82/bulkcreatepseudos.png)
-
-*Gambar 43: <span id="fig:figura-ps1-1" data-label="fig:figura-ps1-1"></span>Pembuatan massal pseudokomponen/pseudosenyawa.*
-
-
-
-###### ***- Fraksi ringan*** {#fraksi-ringan-.unnumbered}
-
-Assay minyak mentah melaporkan fraksi ringannya terpisah dari kurva distilasi. Kurva dijalankan pada sisa material setelah fraksi ringan dilucuti, dan fraksi ringan datang sebagai daftar pendek senyawa nyata, dari metana hingga pentana, dengan fraksi dari seluruh minyak mentah di samping masing-masing senyawa. Jumlahnya hanya beberapa persen, tetapi fraksi ini menentukan bagian awal flash: minyak mentah yang dikarakterisasi hanya dari kurva tidak akan menghasilkan gas seperti yang dihasilkan minyak mentah sebenarnya, dan tidak ada angka yang memberi tahu hal itu, karena potongan-potongan tersebut tetap berjumlah satu.
-
-Bagian Fraksi Ringan (*Light Ends*) pada alat karakterisasi menerimanya. Setiap baris adalah senyawa yang dipilih dari basis data beserta persentasenya terhadap seluruh minyak mentah; senyawa yang belum ada dalam simulasi akan dipilih ke dalamnya ketika karakterisasi dijalankan. Persentase dibaca berdasarkan basis yang dipilih di samping daftar, yang dapat berupa molar, massa, atau volume cair, dan hal ini lebih penting daripada kelihatannya: kedua bagian assay jarang dilaporkan pada basis yang sama. Lima persen berat propana dalam minyak mentah dengan rata-rata 200 kg/kmol setara dengan sembilan belas persen mol, dan alat ini mengonversi di antara keduanya alih-alih menyerahkan perhitungannya kepada pengguna.
-
-Apa yang terjadi selanjutnya bergantung pada cara kurva diukur, dan itulah fungsi kotak centang di samping daftar. Untuk assay biasa, ketika kurva hanya mencakup material yang tersisa setelah fraksi ringan dihilangkan, pseudokomponen diskalakan ke bawah sesuai bagian yang ditinggalkan fraksi ringan, dengan proporsi yang diberikan oleh kurva, dan fraksi ringan dituliskan ke dalam aliran sebagai senyawa nyata. Ketika kurva dijalankan pada seluruh minyak mentah dan sudah mencakup fraksi ringan, mencentang kotak tersebut membuat potongan dimulai di atasnya, bukan di dasar kurva, sehingga material yang sama tidak dihitung dua kali; kedua bagian kemudian harus diberikan pada basis yang sama, dan alat ini memberi tahu jika keduanya berbeda.
-
-Hanya senyawa yang dapat menjadi fraksi ringan yang diterima. Senyawa yang mendidih di atas rentang n-heptana adalah material yang sudah dibawa oleh kurva distilasi dan ditolak, demikian pula pseudokomponen atau senyawa yang dinamai dua kali. Senyawa di antara pentana dan batas tersebut diterima dengan peringatan, karena beberapa assay melaporkan heksana bersama fraksi ringan. Pemeriksaan kualitas mencantumkan apa yang dimasukkan, dan ketika kurva dimulai di bawah titik didih n-pentana tanpa fraksi ringan yang dinyatakan, alat ini memberi tahu: entah kurva sudah mencakupnya, atau fraksi ringan terlewat.
-
-Fraksi ringan merupakan bagian dari assay, sehingga disimpan bersama simulasi dan dapat dibaca kembali di Pengelola Assay Minyak Bumi (*Petroleum Assay Manager*) bersama kurva dan kontaminan.
-
-###### ***- Komposisi kontaminan dan PNA pada pseudokomponen*** {#komposisi-kontaminan-dan-pna-pada-pseudokomponen-.unnumbered}
-
-Mulai DWSIM 8.9, setiap pseudokomponen yang dihasilkan dapat membawa *vektor kontaminan* (sulfur total dan merkaptan, nitrogen, Ni/V/Fe/Na, karbon Conradson, aspalten, TAN) dan *tripel parafin/nafta/aromatik (PNA).* Properti opsional ini disimpan pada konstanta senyawa bersama berat molekul, berat jenis, dan NBP, serta diteruskan melalui diagram alir oleh setiap operasi unit pengilangan (lihat bab Operasi Unit Pengilangan).
-
-- **Properti bulk (C7+)**: alat yang sesuai ( *FormPCBulk*menyediakan tiga kolom opsional untuk fraksi massa parafin, nafta, dan aromatik secara bulk. Jika diberikan, setiap pseudokomponen yang dihasilkan menerima tripel PNA yang sama, yang dinormalkan ulang menjadi satu.
-
-- **Kurva distilasi**: wizard Karakterisasi Kurva Distilasi (*Distillation Curve Characterization*) menambahkan tiga kolom opsional ( *xP* *xN* *xA* pada kisi assay. Ketika setidaknya dua titik berindeks suhu dimasukkan, komposisi PNA diinterpolasi pada titik didih rata-rata setiap pseudokomponen menggunakan skema barisentris (Floater-Hormann) yang sama dengan yang sudah digunakan untuk kurva berat molekul dan berat jenis.
-
-- **Pembuatan massal**: kisi Buat Pseudokomponen Secara Massal (*Bulk Create Pseudocompounds*) menerima kolom PNA per baris dan blok kontaminan opsional; nilai yang hilang dibiarkan kosong (dan diabaikan begitu saja oleh unit hilir).
-
-Blok pengilangan yang peka terhadap PNA (Reformer, Isomerisasi, FCC, HCR, HDS, Coker) mengagregasi komposisi PNA umpan sebagai rata-rata berbobot massa atas senyawa fraksi minyak bumi yang memiliki tripel, dan menggunakannya untuk memodulasi perolehan serta konsumsi hidrogen/kokas. Jika tidak ada pseudokomponen umpan yang membawa data PNA, koreksi PNA dilewati dan tabel perolehan dasar (tidak bergantung pada PNA) digunakan, sehingga peningkatan ini bersifat aditif murni terhadap perilaku sebelum 8.9.
 
