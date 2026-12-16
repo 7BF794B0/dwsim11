@@ -236,10 +236,10 @@ Namespace Utilities
             Settings("dx") = 0.02
             Settings("PP") = ""
             Settings("CompareModels") = False
-            Settings("ExpX") = ""
-            Settings("ExpY") = ""
-            Settings("ExpT") = ""
-            Settings("ExpP") = ""
+            Settings("ExpX") = "[]"
+            Settings("ExpY") = "[]"
+            Settings("ExpT") = "[]"
+            Settings("ExpP") = "[]"
         End Sub
 
         Public Overrides Function GetUtilityType() As FlowsheetUtility

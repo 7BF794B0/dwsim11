@@ -208,6 +208,7 @@ Namespace GraphicObjects.Tables
                     m_objectfamily = value
                     m_objectlist.Clear()
                     m_propertylist.Clear()
+                    If m_sortedlist IsNot Nothing Then m_sortedlist.Clear()
                 End If
                 If m_sortby = "" Then m_sortby = "Name | DESC"
             End Set
@@ -306,7 +307,8 @@ Namespace GraphicObjects.Tables
 
             If m_sortableitems Is Nothing Then m_sortableitems = New ArrayList
 
-            If Not m_sortableitems.Contains(m_sortby) Then m_sortby = "Name | DESC"
+            ' The list of sort options is filled only when the editor reads it, so an empty list doesn't make the choice invalid.
+            If m_sortby <> "Custom" AndAlso m_sortableitems.Count > 0 AndAlso Not m_sortableitems.Contains(m_sortby) Then m_sortby = "Name | DESC"
 
             If m_sortedlist Is Nothing Then m_sortedlist = New List(Of String)
 
@@ -319,11 +321,17 @@ Namespace GraphicObjects.Tables
                 objectstoremove = New List(Of String)
 
                 For Each s As String In m_sortedlist
-                    If m_objectlist(s) = False Then objectstoremove.Add(s)
+                    Dim ticked As Boolean = False
+                    If Not m_objectlist.TryGetValue(s, ticked) OrElse Not ticked OrElse Not m_items.ContainsKey(s) Then objectstoremove.Add(s)
                 Next
 
                 For i As Integer = 0 To objectstoremove.Count - 1
                     If m_sortedlist.Contains(objectstoremove(i)) Then m_sortedlist.Remove(objectstoremove(i))
+                Next
+
+                ' An object ticked while the order is custom goes to the end of the order.
+                For Each s As String In m_items.Keys
+                    If Not m_sortedlist.Contains(s) Then m_sortedlist.Add(s)
                 Next
 
             Else

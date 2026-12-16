@@ -9916,6 +9916,18 @@ msgid "One table for every object of the same type: pick the type, then the obje
 msgstr "Satu tabel untuk setiap objek dengan jenis yang sama: pilih jenisnya, lalu objek dan properti yang akan ditampilkan."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
+msgid "Move up"
+msgstr "Naikkan"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
+msgid "Move down"
+msgstr "Turunkan"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
+msgid "Custom order of the objects"
+msgstr "Urutan objek kustom"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Shows a chart that belongs to an object, to the dynamics integrators, or to the flowsheet's own chart list."
 msgstr "Menampilkan grafik milik suatu objek, milik integrator dinamika, atau milik daftar grafik diagram alir itu sendiri."
 

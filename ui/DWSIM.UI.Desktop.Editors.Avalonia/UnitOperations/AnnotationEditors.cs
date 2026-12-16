@@ -230,10 +230,16 @@ namespace DWSIM.UI.Desktop.Editors
             panel.CreateAndAddNumericEditorRow("Columns per block", table.NumberOfLines, 1, 20, 0,
                 (s, e) => table.NumberOfLines = (int)(s.Value ?? 1));
 
+            Action? refreshOrder = null;
+
             var sortPicker = panel.CreateAndAddDropDownRow("Sort by",
                 table.SortableItems.ToList(),
                 Math.Max(0, Array.IndexOf(table.SortableItems, table.SortBy)),
-                (s, e) => { if (s.SelectedItem is string v) table.SortBy = v; });
+                (s, e) =>
+                {
+                    if (s.SelectedItem is string v) table.SortBy = v;
+                    refreshOrder?.Invoke();
+                });
 
             var familyPicker = panel.CreateAndAddDropDownRow("Object type",
                 families.Select(t => flowsheet.GetTranslatedString(t.ToString())).ToList(),
@@ -249,9 +255,68 @@ namespace DWSIM.UI.Desktop.Editors
                                .Select(o => (o.GraphicObject.Tag, o.GraphicObject.Tag,
                                              table.ObjectList.ContainsKey(o.GraphicObject.Tag) &&
                                              table.ObjectList[o.GraphicObject.Tag])),
-                (key, on) => table.ObjectList[key] = on);
+                (key, on) =>
+                {
+                    table.ObjectList[key] = on;
+                    refreshOrder?.Invoke();
+                });
 
             var repopulateObjects = (Action<string>)panel.Tag!;
+
+            // When the table is sorted by Custom, the ticked objects are listed in their order and Up and Down move
+            // the selected one, as the arrows of the classic window do.
+            var orderList = new ListBox { Height = 130 };
+            var upButton = new Button { Content = L10n.T("Move up") };
+            var downButton = new Button { Content = L10n.T("Move down") };
+            upButton.Classes.Add("panel");
+            downButton.Classes.Add("panel");
+            var orderBox = new StackPanel { Orientation = Orientation.Vertical, Spacing = 4 };
+            orderBox.Children.Add(new TextBlock { Text = L10n.T("Custom order of the objects"), FontWeight = global::Avalonia.Media.FontWeight.Bold });
+            orderBox.Children.Add(orderList);
+            var orderButtons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+            orderButtons.Children.Add(upButton);
+            orderButtons.Children.Add(downButton);
+            orderBox.Children.Add(orderButtons);
+            panel.CreateAndAddControlRow(orderBox);
+
+            List<string> CustomOrder()
+            {
+                if (table.SortedList == null) table.SortedList = new List<string>();
+                var order = table.SortedList;
+                order.RemoveAll(tag => !table.ObjectList.TryGetValue(tag, out var on) || !on);
+                foreach (var kvp in table.ObjectList)
+                    if (kvp.Value && !order.Contains(kvp.Key)) order.Add(kvp.Key);
+                return order;
+            }
+
+            refreshOrder = () =>
+            {
+                var custom = table.SortBy == "Custom";
+                orderBox.IsVisible = custom;
+                if (!custom) return;
+                var selected = orderList.SelectedItem as string;
+                var order = CustomOrder();
+                orderList.ItemsSource = order.ToList();
+                if (selected != null) orderList.SelectedItem = selected;
+            };
+
+            void Move(int step)
+            {
+                var order = CustomOrder();
+                if (!(orderList.SelectedItem is string tag)) return;
+                var index = order.IndexOf(tag);
+                var target = index + step;
+                if (index < 0 || target < 0 || target >= order.Count) return;
+                order.RemoveAt(index);
+                order.Insert(target, tag);
+                refreshOrder();
+                panel.OnAfterEdit?.Invoke();
+            }
+
+            upButton.Click += (_, _) => Move(-1);
+            downButton.Click += (_, _) => Move(1);
+
+            refreshOrder();
 
             panel.CreateAndAddEmptySpace();
             panel.CreateAndAddLabelRow("Properties");
@@ -274,6 +339,7 @@ namespace DWSIM.UI.Desktop.Editors
                 sortPicker.Items.Clear();
                 foreach (var item in table.SortableItems) sortPicker.Items.Add(item);
                 sortPicker.SelectedIndex = 0;
+                refreshOrder();
 
                 // repaint the canvas so the table reflects the new type immediately (this picker has no
                 // per-control command, so nothing else fires the after-edit redraw)

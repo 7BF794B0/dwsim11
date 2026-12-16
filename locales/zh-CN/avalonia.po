@@ -9916,6 +9916,18 @@ msgid "One table for every object of the same type: pick the type, then the obje
 msgstr "为同一类型的所有对象生成一个表格：先选择类型，再选择要显示的对象和性质。"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
+msgid "Move up"
+msgstr "上移"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
+msgid "Move down"
+msgstr "下移"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
+msgid "Custom order of the objects"
+msgstr "对象的自定义顺序"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Shows a chart that belongs to an object, to the dynamics integrators, or to the flowsheet's own chart list."
 msgstr "显示属于某个对象、动态模拟积分器或流程图自身图表列表的图表。"
 

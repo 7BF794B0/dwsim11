@@ -9924,6 +9924,18 @@ msgid "One table for every object of the same type: pick the type, then the obje
 msgstr "Eine Tabelle für alle Objekte desselben Typs: Wählen Sie den Typ und anschließend die Objekte und die anzuzeigenden Eigenschaften aus."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
+msgid "Move up"
+msgstr "Nach oben"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
+msgid "Move down"
+msgstr "Nach unten"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
+msgid "Custom order of the objects"
+msgstr "Benutzerdefinierte Reihenfolge der Objekte"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AnnotationEditors.cs
 msgid "Shows a chart that belongs to an object, to the dynamics integrators, or to the flowsheet's own chart list."
 msgstr "Zeigt ein Diagramm an, das zu einem Objekt, zu den Integratoren der Dynamik oder zur eigenen Diagrammliste des Fließbilds gehört."
 
