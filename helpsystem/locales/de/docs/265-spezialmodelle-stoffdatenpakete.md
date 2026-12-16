@@ -3185,9 +3185,114 @@ Die erwartete Verwendung des Pakets geht allein von der SARA-Analyse aus. Für F
 
 - Eine Titration mit einem anderen Fällungsmittel als $n$-Heptan verwendet für ihre Paare die Parameter der Saturate; passen Sie sie im Paketeditor an, wenn Titrationsdaten verfügbar sind.
 
-#### Patel–Teja-Zustandsgleichung {#sec:pt}
+#### Komponenten-Teilmenge {#sec:compound-subset}
 
 ##### Überblick {#überblick-87}
+
+Das Stoffdatenpaket Komponenten-Teilmenge (*Compound Subset*) umhüllt ein anderes Stoffdatenpaket, das innere Paket, und lässt es nur einen Teil der Komponenten des Fließbilds berechnen. Verwenden Sie es, wenn ein Paket zu einer Gruppe von Komponenten gut passt, für die anderen aber Parameter oder ein Modell fehlen: Dampftafeln für Wasser in einem Stoffstrom, der auch Stickstoff und Methan enthält, ein für Wasser und Ethanol angepasstes Aktivitätskoeffizientenmodell in einem Stoffstrom, der auch ein gelöstes Gas enthält, oder ein Elektrolytpaket für die wässrigen Spezies in einem Stoffstrom, der auch einen Kohlenwasserstoff enthält.
+
+Das Fließbild sieht ein gewöhnliches Stoffdatenpaket mit allen Komponenten, sodass jede Grundoperation es verwenden kann, auch Kolonnen, Reaktoren und Rohrleitungen. Das innere Paket berechnet die Komponenten der Teilmenge eigenständig und behält seine Parameter und Einstellungen. Die übrigen Komponenten sind inerte Spezies: Jede bleibt in der für sie gewählten Phase, und ihre Eigenschaften stammen aus einfachen Modellen, die nur die Reinstoffdaten der Datenbank benötigen.
+
+##### Konfiguration
+
+Fügen Sie der Simulation das Stoffdatenpaket Komponenten-Teilmenge hinzu und öffnen Sie dessen Editor. Wählen Sie das Paket, das die Teilmenge berechnet, unter *Stoffdatenpaket für die Teilmenge* (*Property package for the subset*), und klicken Sie auf *Konfigurieren...* (*Configure...*), um dessen Parameter wie bei jedem anderen Paket zu bearbeiten. Markieren Sie die Komponenten, die das innere Paket berechnet. Wählen Sie für jede Komponente, die nicht markiert bleibt, die Phase, in der sie transportiert wird: *Dampf* (*Vapor*), *Flüssigkeit* (*Liquid*) oder *Feststoff* (*Solid*). Wenn keine Phase gewählt ist, geht eine Komponente in den Dampf, wenn ihr Normalsiedepunkt unter 25 °C liegt, in den Feststoff, wenn die Datenbank sie als Feststoff kennzeichnet, und in allen anderen Fällen in die Flüssigkeit. Das Paket gibt eine Warnung aus, wenn die Komponenten außerhalb der Teilmenge mehr als einen festgelegten Massenanteil eines Stoffstroms ausmachen (standardmäßig 5 %), weil die Phaseneigenschaften des Stoffstroms dann nur noch näherungsweise gelten.
+
+##### Gleichgewicht
+
+Das Paket löst das Phasengleichgewicht jeder Komponente mit seiner eigenen Flash-Berechnung. Für eine Komponente $i$ der Teilmenge ist der Fugazitätskoeffizient derjenige des inneren Pakets, ausgewertet bei der Zusammensetzung der Teilmenge allein:
+
+
+
+<a id="eq:cs_phi"></a>
+
+\[
+\phi_i = \phi_i^{\mathrm{inner}}\left(\mathbf{x}_s, T, P\right), \qquad x_{s,i} = \frac{x_i}{\sum_{j \in s} x_j}\tag{62}
+\]
+
+
+Für eine Komponente $e$ außerhalb der Teilmenge ist der Fugazitätskoeffizient im Dampf $\phi_e^V = 1$, und in einer flüssigen oder festen Phase nimmt er einen konstanten Wert an, der die Komponente in ihrer eigenen Phase hält:
+
+
+
+<a id="eq:cs_k"></a>
+
+\[
+K_e = \frac{\phi_e^L}{\phi_e^V} = \begin{cases} 10^{7} & \text{when } e \text{ travels in the vapor} \\ 10^{-7} & \text{when } e \text{ travels in the liquid or in the solid} \end{cases}\tag{63}
+\]
+
+
+Eine Komponente, die im Feststoff transportiert wird, gehört außerdem zur Liste der erzwungenen Feststoffe des Flashs. Weil die Molanteile des Dampfs die inerten Komponenten einschließen, verdünnt ein inertes Gas den Dampf und senkt den Partialdruck der Teilmenge. Ein Gas, das einen Kondensator verlässt, ist daher mit den kondensierbaren Komponenten gesättigt, und eine Kolonne führt ein inertes Gas zum Kopf und eine schwere inerte Komponente zum Sumpf.
+
+##### Enthalpie, Entropie und Phaseneigenschaften
+
+Die Enthalpie einer Phase addiert die Enthalpie der Teilmenge aus dem inneren Paket zur Enthalpie jeder inerten Komponente, bezogen auf die Masse:
+
+
+
+<a id="eq:cs_h"></a>
+
+\[
+H = w_s H_s\left(\mathbf{x}_s, T, P\right) + \sum_{e} w_e h_e(T)\tag{64}
+\]
+
+
+
+
+<a id="eq:cs_he"></a>
+
+\[
+h_e(T) = \int_{298.15}^{T} c_{p,e}^{ig}\, dT - \Delta H_{vap,e}(T)\,[\text{liquid, solid}] - \Delta H_{fus,e}\,[\text{solid}]\tag{65}
+\]
+
+
+wobei $w_s$ und $w_e$ die Massenanteile der Teilmenge und der inerten Komponente $e$ in der Phase sind und der Referenzzustand das ideale Gas bei 298.15 K ist, wie in den anderen Stoffdatenpaketen von DWSIM. Die Entropie folgt derselben Regel, mit $s_e = \int c_{p,e}^{ig}/T\, dT - R\ln(P/P_0)/M_e$ minus $\Delta H_{vap,e}/T$ in der Flüssigkeit und $\Delta H_{fus,e}/T_{fus,e}$ im Feststoff. Die Mischungsentropie zwischen der Teilmenge und den inerten Komponenten bleibt unberücksichtigt.
+
+Die übrigen Eigenschaften einer Phase stammen für die Teilmenge aus dem inneren Paket, korrigiert um die inerten Komponenten:
+
+- Die Dichte addiert das Volumen jeder inerten Komponente, $1/\rho = w_s/\rho_s + \sum_e w_e/\rho_e$, mit dem idealen Gas im Dampf und mit der Flüssigkeits- oder Feststoffdichte der Datenbank in den anderen Phasen;
+
+- die Wärmekapazität addiert $w_e c_{p,e}$ jeder inerten Komponente;
+
+- die Viskosität und die Wärmeleitfähigkeit sind die der Teilmenge, und wenn eine Phase nur inerte Komponenten enthält, stammen sie aus den generischen Korrelationen von DWSIM;
+
+- die Oberflächenspannung stammt aus der generischen Korrelation von DWSIM, mit allen Komponenten der Phase.
+
+##### Validierung
+
+Tabelle [34](#tab:cs_validation) zeigt die Fälle, die die Testsuite von DWSIM mit diesem Stoffdatenpaket ausführt.
+
+
+
+<a id="tab:cs_validation"></a>
+
+
+
+| Fall | Prüfung | Ergebnis |
+|:---|:---|:---|
+| NRTL für Wasser und Ethanol, Methan außerhalb der Teilmenge, Erhitzer auf 358 K bei 1 atm | K-Wert von Wasser im Austritt gegenüber NRTL bei der Flüssigkeitszusammensetzung | 0.576582 gegenüber 0.576568 |
+| Derselbe Erhitzer | Leistung gegenüber der Enthalpieänderung der Stoffströme | 258.87845 kW für beide |
+| Derselbe Austritt | ein P-H-Stoffstrom bei der Enthalpie des Austritts | 358.0000 K |
+| Dampftafeln für Wasser, Stickstoff und Methan außerhalb der Teilmenge, auf 350 K bei 2 bar abgekühlt | Molanteil von Wasser im Dampf gegenüber $P^{sat}/P$ | 0.20853 gegenüber 0.2084 |
+| Derselbe Zulauf, Dampfanteil 0.5 bei 2 bar | Molanteil von Wasser im Dampf | 0.81818 (4.5/5.5) bei 387.15 K |
+| Destillationskolonne, NRTL für Wasser und Ethanol, Glycerin außerhalb der Teilmenge | Glycerin im Sumpfprodukt; Energiebilanz | 2.000001 von 2 mol/s; 0.0000 kW |
+
+Tabelle 34: Stoffdatenpaket Komponenten-Teilmenge: Testfälle
+
+
+
+##### Anwendungsbereich und Einschränkungen
+
+- Die inerten Komponenten wechselwirken weder mit der Teilmenge noch untereinander: Sie verändern die Phasenzusammensetzungen, und die Fugazität der Teilmenge wird ohne sie berechnet.
+
+- Die Transporteigenschaften einer Phase sind die der Teilmenge. Halten Sie den Anteil der inerten Komponenten am Stoffstrom klein, wenn diese Eigenschaften wichtig sind.
+
+- Eine inerte Komponente bleibt bei jeder Temperatur und jedem Druck in ihrer Phase, sodass das Paket weder ihre Kondensation noch ihre Lösung oder ihre Ausfällung vorhersagt.
+
+- Der Flash des Pakets ersetzt den Flash des inneren Pakets. Ein Paket, das auf seinem eigenen Flash-Algorithmus beruht (zum Beispiel ein Elektrolytpaket mit chemischem Gleichgewicht), verliert diesen Algorithmus in der Hülle.
+
+#### Patel–Teja-Zustandsgleichung {#sec:pt}
+
+##### Überblick {#überblick-88}
 
 Die Patel–Teja-Zustandsgleichung (PT)  ist eine kubische Zustandsgleichung mit drei Parametern, die die Formen von Peng–Robinson und Soave–Redlich–Kwong verallgemeinert, indem sie einen zusätzlichen Volumentranslationsparameter $c$ einführt:
 
@@ -3196,7 +3301,7 @@ Die Patel–Teja-Zustandsgleichung (PT)  ist eine kubische Zustandsgleichung mi
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{62}
+    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{66}
 \]
 
 
@@ -3212,7 +3317,7 @@ Der temperaturabhängige Anziehungsparameter lautet
 \[
 a(T) = a(T_{\mathrm{c}})\,\alpha(T),
   \qquad
-  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{63}
+  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{67}
 \]
 
 
@@ -3222,7 +3327,7 @@ wobei der stoffspezifische Parameter $F$ mit dem azentrischen Faktor $\omega$ ko
 <a id="eq:pt_F"></a>
 
 \[
-F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{64}
+F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{68}
 \]
 
 
@@ -3238,7 +3343,7 @@ a(T_{\mathrm{c}}) = \Omega_{a}\,\frac{R^{2}T_{\mathrm{c}}^{2}}{P_{\mathrm{c}}},
   \quad
   b = \Omega_{b}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}},
   \quad
-  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{65}
+  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{69}
 \]
 
 
@@ -3254,7 +3359,7 @@ Die dimensionslosen Parameter $\Omega_{b}$ und $\Omega_{a}$ erfüllen:
   \Omega_{c} = 1 - 3\zeta_{\mathrm{c}},
   \quad
   \Omega_{a} = 3\zeta_{\mathrm{c}}^{2} + 3(1-2\zeta_{\mathrm{c}})\Omega_{b}
-             + \Omega_{b}^{2} + \Omega_{c}\tag{66}
+             + \Omega_{b}^{2} + \Omega_{c}\tag{70}
 \]
 
 
@@ -3301,7 +3406,7 @@ Parameter der Patel–Teja-Zustandsgleichung
 
 #### Schmidt–Wenzel-Zustandsgleichung {#sec:sw}
 
-##### Überblick {#überblick-88}
+##### Überblick {#überblick-89}
 
 Die Schmidt–Wenzel-Zustandsgleichung (SW)  ist eine kubische Gleichung mit drei Parametern, die den azentrischen Faktor $\omega$ direkt in den abstoßenden/anziehenden Volumenterm einbezieht und so eine einzige, vom azentrischen Faktor abhängige Zustandsgleichung ergibt:
 
@@ -3310,7 +3415,7 @@ Die Schmidt–Wenzel-Zustandsgleichung (SW)  ist eine kubische Gleichung mit dr
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{67}
+    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{71}
 \]
 
 
@@ -3350,11 +3455,11 @@ wobei $\Omega_{a}$ und $\Omega_{b}$ Wurzeln der Kritikalitätsbedingungen sind, 
 
 ##### Mischungsregeln
 
-Es werden dieselben Ein-Fluid-Mischungsregeln von van der Waals wie in den Gleichungen [65](#eq:pt_abc)–[66](#eq:pt_omega) verwendet, wobei $\omega$ beim mittleren azentrischen Faktor der Mischung $\bar\omega = \sum_{i}x_{i}\omega_{i}$ ausgewertet wird.
+Es werden dieselben Ein-Fluid-Mischungsregeln von van der Waals wie in den Gleichungen [69](#eq:pt_abc)–[70](#eq:pt_omega) verwendet, wobei $\omega$ beim mittleren azentrischen Faktor der Mischung $\bar\omega = \sum_{i}x_{i}\omega_{i}$ ausgewertet wird.
 
 #### Cubic-Plus-Association-Zustandsgleichung (CPA) {#sec:cpa}
 
-##### Überblick {#überblick-89}
+##### Überblick {#überblick-90}
 
 Die Zustandsgleichung Cubic-Plus-Association (CPA), die von Kontogeorgis et al.  vorgeschlagen wurde, kombiniert eine übliche kubische Zustandsgleichung mit dem Assoziationsterm aus der Störungstheorie erster Ordnung von Wertheim . Je nach zugrunde liegender kubischer Gleichung sind zwei Varianten verfügbar:
 
@@ -3368,7 +3473,7 @@ Der Druckausdruck lautet
 <a id="eq:cpa_pressure"></a>
 
 \[
-P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{68}
+P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{72}
 \]
 
 
@@ -3404,7 +3509,7 @@ Die residuelle Helmholtz-Energie aus der Assoziation ist :
 \[
 \frac{A^{\mathrm{assoc}}}{NkT}
   = \sum_{i} x_{i} \sum_{A_{i}}
-    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{69}
+    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{73}
 \]
 
 
@@ -3415,7 +3520,7 @@ wobei $X^{A_{i}}$ der Monomeranteil an der Assoziationsstelle $A$ der Spezies $i
 
 \[
 X^{A_{i}} = \frac{1}{1 + \rho\displaystyle\sum_{j}x_{j}
-                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{70}
+                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{74}
 \]
 
 
@@ -3429,7 +3534,7 @@ Die Assoziationsstärke zwischen den Stellen $A_{i}$ und $B_{j}$ beträgt
 \[
 \Delta^{A_{i}B_{j}}
   = g^{\mathrm{hs}}(\bar{\sigma})\,b_{ij}\,\beta^{A_{i}B_{j}}
-    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{71}
+    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{75}
 \]
 
 
@@ -3437,7 +3542,7 @@ wobei $g^{\mathrm{hs}}$ die radiale Verteilungsfunktion bei Kontakt für harte K
 
 ##### Assoziationsschemata
 
-Übliche Assoziationsschemata und ihre Stellentypen sind in Tabelle [34](#tab:cpa_schemes) aufgeführt.
+Übliche Assoziationsschemata und ihre Stellentypen sind in Tabelle [35](#tab:cpa_schemes) aufgeführt.
 
 
 
@@ -3452,7 +3557,7 @@ wobei $g^{\mathrm{hs}}$ die radiale Verteilungsfunktion bei Kontakt für harte K
 | 4C     | 2                | 2                |
 | 1A     | 1                | 0 (inert)        |
 
-Tabelle 34: Standard-Assoziationsschemata in CPA
+Tabelle 35: Standard-Assoziationsschemata in CPA
 
 
 
@@ -3462,7 +3567,7 @@ Jede assoziierende Komponente benötigt fünf CPA-Parameter: $a_{0}$ (J$\cdot$m$
 
 #### Perturbed-Chain Statistical Associating Fluid Theory (PC-SAFT) {#sec:pcsaft}
 
-##### Überblick {#überblick-90}
+##### Überblick {#überblick-91}
 
 Die Zustandsgleichung Perturbed-Chain SAFT (PC-SAFT) von Gross & Sadowski  modelliert Moleküle als Ketten aus Segmenten harter Kugeln mit dispersiven (van der Waals) und assoziativen Wechselwirkungen. Die gesamte residuelle Helmholtz-Energie pro Mol beträgt
 
@@ -3525,7 +3630,7 @@ mit den Kombinationsregeln nach Lorentz–Berthelot $\sigma_{ij} = (\sigma_{i}+\
 
 ##### Assoziationsterm
 
-Der Assoziationsterm folgt den Gleichungen [69](#eq:cpa_assoc)–[71](#eq:cpa_delta), wobei die radiale Verteilungsfunktion der harten Ketten $g^{\mathrm{hc}}$ an die Stelle von $g^{\mathrm{hs}}$ tritt, und verwendet Kombinationsregeln vom SAFT-Typ für kreuzassoziierende Paare .
+Der Assoziationsterm folgt den Gleichungen [73](#eq:cpa_assoc)–[75](#eq:cpa_delta), wobei die radiale Verteilungsfunktion der harten Ketten $g^{\mathrm{hc}}$ an die Stelle von $g^{\mathrm{hs}}$ tritt, und verwendet Kombinationsregeln vom SAFT-Typ für kreuzassoziierende Paare .
 
 ##### Reinstoffparameter
 
@@ -3533,7 +3638,7 @@ Jedes nicht assoziierende Molekül benötigt drei Reinstoffparameter: $m$ (Segme
 
 #### Vereinfachtes Perturbed-Chain-SAFT (SPC-SAFT) {#sec:spcsaft}
 
-##### Überblick {#überblick-91}
+##### Überblick {#überblick-92}
 
 SPC-SAFT  behält die Ketten- und Assoziationsterme von PC-SAFT bei, ersetzt aber die vollständige Dispersion mit Störung zweiter Ordnung durch einen vereinfachten Ausdruck erster Ordnung auf Basis einer Mean-Field-Näherung. Die residuelle Helmholtz-Energie beträgt
 
@@ -3559,7 +3664,7 @@ Diese Formulierung senkt den Rechenaufwand und erhält die Genauigkeit für indu
 
 #### SAFT-VR-Mie-Zustandsgleichung {#sec:saftvrmie}
 
-##### Überblick {#überblick-92}
+##### Überblick {#überblick-93}
 
 Die SAFT-VR-Mie-Zustandsgleichung von Lafitte et al.  verwendet das verallgemeinerte Mie-Paarpotenzial anstelle der Potenziale harter Kugeln und der Kastenpotenziale früherer SAFT-Varianten. Das bietet einen zusätzlichen Freiheitsgrad bei der Modellierung der “Weichheit” des abstoßenden Kerns und der Reichweite der anziehenden Mulde.
 
@@ -3578,7 +3683,7 @@ u(r) = C\,\varepsilon
   \right],
   \quad
   C = \frac{\lambda_{r}}{\lambda_{r}-\lambda_{a}}
-      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{72}
+      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{76}
 \]
 
 
@@ -3593,7 +3698,7 @@ Die gesamte residuelle Helmholtz-Energie pro Mol beträgt
 
 \[
 \tilde{a}^{\mathrm{res}}
-  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{73}
+  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{77}
 \]
 
 
@@ -3642,7 +3747,7 @@ Reinstoffparameter von SAFT-VR Mie
 
 #### SAFT-VRQ-Mie-Zustandsgleichung {#sec:saftvrqmie}
 
-##### Überblick {#überblick-93}
+##### Überblick {#überblick-94}
 
 SAFT-VRQ Mie  erweitert SAFT-VR Mie um quantenmechanische Effekte, die für leichte Moleküle wie $\ce{H2}$, $\ce{D2}$, $\ce{He}$ und $\ce{Ne}$ relevant sind. Quantenkorrekturen werden über den Störungsansatz nach Feynman–Hibbs (FH) berücksichtigt .
 
@@ -3655,7 +3760,7 @@ Das effektive Paarpotenzial erster Ordnung in der thermischen de Broglie-Wellen
 
 \[
 u^{\mathrm{FH1}}(r) = u^{\mathrm{Mie}}(r)
-    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{74}
+    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{78}
 \]
 
 
@@ -3689,7 +3794,7 @@ Ein größeres $Q$ (kleinere Masse, kleinere Potenzialmulde) weist auf stärkere
 
 #### Modifizierte Benedict–Webb–Rubin-Gleichung (MBWR) {#sec:mbwr}
 
-##### Überblick {#überblick-94}
+##### Überblick {#überblick-95}
 
 Die Modifizierte Benedict–Webb–Rubin-Gleichung (MBWR) ist eine hochgenaue Mehrparameter-Zustandsgleichung, die als Potenzreihe in der molaren Dichte $\rho$ ausgedrückt wird. Zwei Varianten sind in der ThermoPack-Bibliothek verfügbar:
 
@@ -3707,7 +3812,7 @@ Der Druck ist :
 \[
 P = \rho RT + \sum_{n=2}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{75}
+      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{79}
 \]
 
 
@@ -3732,7 +3837,7 @@ Die MBWR32-Gleichung von Younglove–Ely  verwendet 32 Terme:
 \[
 P = \sum_{n=1}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{76}
+      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{80}
 \]
 
 
@@ -3740,7 +3845,7 @@ Die Koeffizienten $a_{n}$ sind Polynomfunktionen von $1/T$ mit bis zu fünf Term
 
 ##### Abgeleitete Eigenschaften
 
-Alle thermodynamischen Eigenschaften werden aus den Gleichungen [75](#eq:mbwr19)–[76](#eq:mbwr32) analytisch über thermodynamische Standardbeziehungen abgeleitet. Die residuelle Helmholtz-Energie ergibt sich durch Integration:
+Alle thermodynamischen Eigenschaften werden aus den Gleichungen [79](#eq:mbwr19)–[80](#eq:mbwr32) analytisch über thermodynamische Standardbeziehungen abgeleitet. Die residuelle Helmholtz-Energie ergibt sich durch Integration:
 
 
 \[
@@ -3751,7 +3856,7 @@ Alle thermodynamischen Eigenschaften werden aus den Gleichungen [75](#eq:mbwr19
 
 #### Mehrparameter-Zustandsgleichung des NIST (NIST-MEOS) {#sec:nistmeos}
 
-##### Überblick {#überblick-95}
+##### Überblick {#überblick-96}
 
 Die Mehrparameter-Zustandsgleichungen des NIST, die überwiegend von Span, Lemmon, Wagner und Mitarbeitern  entwickelt wurden, stellen den Stand der Technik bei der thermodynamischen Genauigkeit für Reinfluide dar. Sie sind als explizite Funktionen der reduzierten Helmholtz-Energie $\alpha(\delta,\tau)$ formuliert:
 
@@ -3760,7 +3865,7 @@ Die Mehrparameter-Zustandsgleichungen des NIST, die überwiegend von Span, Lemmo
 
 \[
 \frac{A(\rho,T)}{RT} = \alpha(\delta,\tau)
-    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{77}
+    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{81}
 \]
 
 
@@ -3776,7 +3881,7 @@ Der Helmholtz-Beitrag des idealen Gases ist :
 \[
 \alpha^{\mathrm{o}}(\delta,\tau)
   = \ln\delta + a_{1} + a_{2}\tau + a_{3}\ln\tau
-  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{78}
+  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{82}
 \]
 
 
@@ -3795,7 +3900,7 @@ Die residuelle Helmholtz-Energie ist eine Funktion mit mehreren Termen der Form:
   + \sum_{k=K_{1}+1}^{K_{2}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
     \exp(-\delta^{c_{k}})
   + \sum_{k=K_{2}+1}^{K_{3}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
-    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{79}
+    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{83}
 \]
 
 

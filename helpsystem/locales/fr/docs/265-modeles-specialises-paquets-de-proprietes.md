@@ -3185,6 +3185,111 @@ L’usage prévu du paquet part de la seule analyse SARA. Pour le fluide A, la 
 
 - Un titrage avec un précipitant autre que le $n$-heptane utilise les paramètres des saturés pour ses paires ; il faut les ajuster dans l’éditeur du paquet lorsque des données de titrage sont disponibles.
 
+#### Sous-ensemble de composés {#sec:compound-subset}
+
+##### Aperçu
+
+Le paquet de propriétés **Sous-ensemble de composés** (*Compound Subset*) encapsule un autre paquet de propriétés, le paquet interne, et lui fait calculer seulement certains des composés du schéma de procédé. Utilisez-le lorsqu’un paquet convient bien à un groupe de composés mais manque de paramètres ou de modèle pour les autres : les tables de vapeur pour l’eau dans un courant qui contient aussi de l’azote et du méthane, un modèle de coefficient d’activité ajusté pour l’eau et l’éthanol dans un courant qui contient aussi un gaz dissous, ou un paquet pour électrolytes pour les espèces aqueuses dans un courant qui contient aussi un hydrocarbure.
+
+Le schéma de procédé voit un paquet ordinaire avec tous les composés, si bien que chaque opération unitaire peut l’utiliser, y compris les colonnes, les réacteurs et les conduites. Le paquet interne calcule seul les composés du sous-ensemble, et il conserve ses paramètres et ses réglages. Les autres composés sont des espèces inertes : chacun reste dans la phase choisie pour lui, et ses propriétés proviennent de modèles simples qui n’ont besoin que des données de corps pur de la base de données.
+
+##### Configuration
+
+Ajoutez le paquet Sous-ensemble de composés à la simulation et ouvrez son éditeur. Choisissez le paquet qui calcule le sous-ensemble dans *Paquet de propriétés pour le sous-ensemble*, puis appuyez sur *Configurer...* pour modifier ses paramètres comme pour n’importe quel autre paquet. Cochez les composés que le paquet interne calcule. Pour chaque composé qui reste décoché, choisissez la phase dans laquelle il circule : *Vapeur*, *Liquide* ou *Solide*. Si aucune phase n’est choisie, un composé va dans la vapeur lorsque son point d’ébullition normal est inférieur à 25 °C, dans le solide lorsque la base de données le marque comme solide, et dans le liquide dans tous les autres cas. Le paquet émet un avertissement lorsque les composés extérieurs au sous-ensemble dépassent une fraction massique fixée d’un courant (5 % par défaut), parce que les propriétés de phase du courant deviennent approximatives.
+
+##### Équilibre
+
+Le paquet résout l’équilibre de phases de chaque composé avec son propre flash. Pour un composé $i$ du sous-ensemble, le coefficient de fugacité est celui du paquet interne, évalué à la composition du seul sous-ensemble :
+
+
+
+<a id="eq:cs_phi"></a>
+
+\[
+\phi_i = \phi_i^{\mathrm{inner}}\left(\mathbf{x}_s, T, P\right), \qquad x_{s,i} = \frac{x_i}{\sum_{j \in s} x_j}\tag{62}
+\]
+
+
+Pour un composé $e$ extérieur au sous-ensemble, le coefficient de fugacité est $\phi_e^V = 1$ dans la vapeur, et dans une phase liquide ou solide il prend une valeur constante qui maintient le composé dans sa propre phase :
+
+
+
+<a id="eq:cs_k"></a>
+
+\[
+K_e = \frac{\phi_e^L}{\phi_e^V} = \begin{cases} 10^{7} & \text{when } e \text{ travels in the vapor} \\ 10^{-7} & \text{when } e \text{ travels in the liquid or in the solid} \end{cases}\tag{63}
+\]
+
+
+Un composé qui circule dans le solide rejoint aussi la liste des solides forcés du flash. Comme les fractions molaires de la vapeur incluent les composés inertes, un gaz inerte dilue la vapeur et abaisse la pression partielle du sous-ensemble. Un gaz qui sort d’un condenseur est donc saturé des composés condensables, et une colonne envoie un gaz inerte en tête et un composé inerte lourd en pied.
+
+##### Enthalpie, entropie et propriétés de phase
+
+L’enthalpie d’une phase ajoute l’enthalpie du sous-ensemble, fournie par le paquet interne, à l’enthalpie de chaque composé inerte, sur une base massique :
+
+
+
+<a id="eq:cs_h"></a>
+
+\[
+H = w_s H_s\left(\mathbf{x}_s, T, P\right) + \sum_{e} w_e h_e(T)\tag{64}
+\]
+
+
+
+
+<a id="eq:cs_he"></a>
+
+\[
+h_e(T) = \int_{298.15}^{T} c_{p,e}^{ig}\, dT - \Delta H_{vap,e}(T)\,[\text{liquid, solid}] - \Delta H_{fus,e}\,[\text{solid}]\tag{65}
+\]
+
+
+où $w_s$ et $w_e$ sont les fractions massiques du sous-ensemble et du composé inerte $e$ dans la phase, et l’état de référence est le gaz parfait à 298.15 K, le même que dans les autres paquets de DWSIM. L’entropie suit la même règle, avec $s_e = \int c_{p,e}^{ig}/T\, dT - R\ln(P/P_0)/M_e$ moins $\Delta H_{vap,e}/T$ dans le liquide et $\Delta H_{fus,e}/T_{fus,e}$ dans le solide. L’entropie de mélange entre le sous-ensemble et les composés inertes est omise.
+
+Les autres propriétés d’une phase proviennent du paquet interne pour le sous-ensemble, corrigées pour les composés inertes :
+
+- la masse volumique ajoute le volume de chaque composé inerte, $1/\rho = w_s/\rho_s + \sum_e w_e/\rho_e$, avec le gaz parfait dans la vapeur et la masse volumique liquide ou solide de la base de données dans les autres phases ;
+
+- la capacité calorifique ajoute $w_e c_{p,e}$ de chaque composé inerte ;
+
+- la viscosité et la conductivité thermique sont celles du sous-ensemble, et lorsqu’une phase ne contient que des composés inertes, elles proviennent des corrélations génériques de DWSIM ;
+
+- la tension superficielle provient de la corrélation générique de DWSIM, avec tous les composés de la phase.
+
+##### Validation
+
+Le Tableau [34](#tab:cs_validation) présente les cas que la suite de tests de DWSIM exécute avec ce paquet.
+
+
+
+<a id="tab:cs_validation"></a>
+
+
+
+| Cas | Vérification | Résultat |
+|:---|:---|:---|
+| NRTL pour l’eau et l’éthanol, méthane hors du sous-ensemble, réchauffeur à 358 K sous 1 atm | coefficient K de l’eau à la sortie comparé à NRTL à la composition du liquide | 0.576582 contre 0.576568 |
+| Même réchauffeur | puissance comparée à la variation d’enthalpie des courants | 258.87845 kW pour les deux |
+| Même sortie | un courant P-H à l’enthalpie de la sortie | 358.0000 K |
+| Tables de vapeur pour l’eau, azote et méthane hors du sous-ensemble, refroidi à 350 K sous 2 bar | fraction molaire de l’eau dans la vapeur comparée à $P^{sat}/P$ | 0.20853 contre 0.2084 |
+| Même alimentation, fraction vapeur de 0.5 sous 2 bar | fraction molaire de l’eau dans la vapeur | 0.81818 (4.5/5.5) à 387.15 K |
+| Colonne de distillation, NRTL pour l’eau et l’éthanol, glycérol hors du sous-ensemble | glycérol dans le résidu ; bilan énergétique | 2.000001 sur 2 mol/s ; 0.0000 kW |
+
+Tableau 34: Paquet Sous-ensemble de composés : cas de test
+
+
+
+##### Domaine d’application et limites
+
+- Les composés inertes n’interagissent ni avec le sous-ensemble ni entre eux : ils modifient les compositions des phases, et la fugacité du sous-ensemble est calculée sans eux.
+
+- Les propriétés de transport d’une phase sont celles du sous-ensemble. Gardez les composés inertes à une faible part du courant lorsque ces propriétés comptent.
+
+- Un composé inerte reste dans sa phase à toute température et à toute pression, si bien que le paquet ne prédit ni sa condensation, ni sa dissolution, ni sa précipitation.
+
+- Le flash du paquet remplace le flash du paquet interne. Un paquet qui s’appuie sur son propre algorithme de flash (un paquet pour électrolytes avec équilibre chimique, par exemple) perd cet algorithme dans l’encapsuleur.
+
 #### Équation d’état de Patel–Teja {#sec:pt}
 
 ##### Aperçu
@@ -3196,7 +3301,7 @@ L’équation d’état de Patel–Teja (PT)  est une équation cubique à troi
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{62}
+    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{66}
 \]
 
 
@@ -3212,7 +3317,7 @@ Le paramètre attractif dépendant de la température est
 \[
 a(T) = a(T_{\mathrm{c}})\,\alpha(T),
   \qquad
-  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{63}
+  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{67}
 \]
 
 
@@ -3222,7 +3327,7 @@ où le paramètre propre à la substance $F$ est corrélé au facteur acentrique
 <a id="eq:pt_F"></a>
 
 \[
-F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{64}
+F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{68}
 \]
 
 
@@ -3238,7 +3343,7 @@ a(T_{\mathrm{c}}) = \Omega_{a}\,\frac{R^{2}T_{\mathrm{c}}^{2}}{P_{\mathrm{c}}},
   \quad
   b = \Omega_{b}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}},
   \quad
-  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{65}
+  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{69}
 \]
 
 
@@ -3254,7 +3359,7 @@ Les paramètres sans dimension $\Omega_{b}$ et $\Omega_{a}$ satisfont :
   \Omega_{c} = 1 - 3\zeta_{\mathrm{c}},
   \quad
   \Omega_{a} = 3\zeta_{\mathrm{c}}^{2} + 3(1-2\zeta_{\mathrm{c}})\Omega_{b}
-             + \Omega_{b}^{2} + \Omega_{c}\tag{66}
+             + \Omega_{b}^{2} + \Omega_{c}\tag{70}
 \]
 
 
@@ -3310,7 +3415,7 @@ L’équation d’état de Schmidt–Wenzel (SW)  est une équation cubique à 
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{67}
+    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{71}
 \]
 
 
@@ -3350,7 +3455,7 @@ où $\Omega_{a}$ et $\Omega_{b}$ sont des racines des conditions de criticité q
 
 ##### Règles de mélange
 
-Les mêmes règles de mélange à un fluide de van der Waals que dans les Éq. [65](#eq:pt_abc)–[66](#eq:pt_omega) sont utilisées, avec $\omega$ évalué au facteur acentrique moyen du mélange $\bar\omega = \sum_{i}x_{i}\omega_{i}$.
+Les mêmes règles de mélange à un fluide de van der Waals que dans les Éq. [69](#eq:pt_abc)–[70](#eq:pt_omega) sont utilisées, avec $\omega$ évalué au facteur acentrique moyen du mélange $\bar\omega = \sum_{i}x_{i}\omega_{i}$.
 
 #### Équation d’état cubique plus association (CPA) {#sec:cpa}
 
@@ -3368,7 +3473,7 @@ L’expression de la pression est
 <a id="eq:cpa_pressure"></a>
 
 \[
-P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{68}
+P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{72}
 \]
 
 
@@ -3404,7 +3509,7 @@ L’énergie de Helmholtz résiduelle due à l’association est  :
 \[
 \frac{A^{\mathrm{assoc}}}{NkT}
   = \sum_{i} x_{i} \sum_{A_{i}}
-    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{69}
+    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{73}
 \]
 
 
@@ -3415,7 +3520,7 @@ où $X^{A_{i}}$ est la fraction de monomères au site d’association $A$ de l�
 
 \[
 X^{A_{i}} = \frac{1}{1 + \rho\displaystyle\sum_{j}x_{j}
-                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{70}
+                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{74}
 \]
 
 
@@ -3429,7 +3534,7 @@ La force d’association entre les sites $A_{i}$ et $B_{j}$ est
 \[
 \Delta^{A_{i}B_{j}}
   = g^{\mathrm{hs}}(\bar{\sigma})\,b_{ij}\,\beta^{A_{i}B_{j}}
-    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{71}
+    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{75}
 \]
 
 
@@ -3437,7 +3542,7 @@ où $g^{\mathrm{hs}}$ est la fonction de distribution radiale au contact pour le
 
 ##### Schémas d’association
 
-Les schémas d’association courants et leurs types de sites sont listés dans le Tableau [34](#tab:cpa_schemes).
+Les schémas d’association courants et leurs types de sites sont listés dans le Tableau [35](#tab:cpa_schemes).
 
 
 
@@ -3452,7 +3557,7 @@ Les schémas d’association courants et leurs types de sites sont listés dans 
 | 4C     | 2                | 2                  |
 | 1A     | 1                | 0 (inerte)         |
 
-Tableau 34: Schémas d’association standard utilisés dans CPA
+Tableau 35: Schémas d’association standard utilisés dans CPA
 
 
 
@@ -3525,7 +3630,7 @@ avec les règles de combinaison de Lorentz–Berthelot $\sigma_{ij} = (\sigma_{i
 
 ##### Terme d’association
 
-Le terme d’association suit les Éq. [69](#eq:cpa_assoc)–[71](#eq:cpa_delta), la fonction de distribution radiale de chaîne dure $g^{\mathrm{hc}}$ remplaçant $g^{\mathrm{hs}}$, avec des règles de combinaison de type SAFT pour les paires à association croisée .
+Le terme d’association suit les Éq. [73](#eq:cpa_assoc)–[75](#eq:cpa_delta), la fonction de distribution radiale de chaîne dure $g^{\mathrm{hc}}$ remplaçant $g^{\mathrm{hs}}$, avec des règles de combinaison de type SAFT pour les paires à association croisée .
 
 ##### Paramètres des composés purs
 
@@ -3578,7 +3683,7 @@ u(r) = C\,\varepsilon
   \right],
   \quad
   C = \frac{\lambda_{r}}{\lambda_{r}-\lambda_{a}}
-      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{72}
+      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{76}
 \]
 
 
@@ -3593,7 +3698,7 @@ L’énergie de Helmholtz résiduelle totale par mole est
 
 \[
 \tilde{a}^{\mathrm{res}}
-  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{73}
+  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{77}
 \]
 
 
@@ -3655,7 +3760,7 @@ Le potentiel de paire effectif au premier ordre en longueur d’onde thermique d
 
 \[
 u^{\mathrm{FH1}}(r) = u^{\mathrm{Mie}}(r)
-    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{74}
+    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{78}
 \]
 
 
@@ -3707,7 +3812,7 @@ La pression est  :
 \[
 P = \rho RT + \sum_{n=2}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{75}
+      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{79}
 \]
 
 
@@ -3732,7 +3837,7 @@ L’équation MBWR32 de Younglove–Ely  utilise 32 termes :
 \[
 P = \sum_{n=1}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{76}
+      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{80}
 \]
 
 
@@ -3740,7 +3845,7 @@ Les coefficients $a_{n}$ sont des fonctions polynomiales de $1/T$ comportant jus
 
 ##### Propriétés dérivées
 
-Toutes les propriétés thermodynamiques sont dérivées analytiquement des Éq. [75](#eq:mbwr19)–[76](#eq:mbwr32) au moyen des identités thermodynamiques usuelles. L’énergie de Helmholtz résiduelle est obtenue par intégration :
+Toutes les propriétés thermodynamiques sont dérivées analytiquement des Éq. [79](#eq:mbwr19)–[80](#eq:mbwr32) au moyen des identités thermodynamiques usuelles. L’énergie de Helmholtz résiduelle est obtenue par intégration :
 
 
 \[
@@ -3760,7 +3865,7 @@ Les équations d’état multiparamétriques du NIST, développées principaleme
 
 \[
 \frac{A(\rho,T)}{RT} = \alpha(\delta,\tau)
-    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{77}
+    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{81}
 \]
 
 
@@ -3776,7 +3881,7 @@ La contribution de Helmholtz du gaz parfait est  :
 \[
 \alpha^{\mathrm{o}}(\delta,\tau)
   = \ln\delta + a_{1} + a_{2}\tau + a_{3}\ln\tau
-  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{78}
+  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{82}
 \]
 
 
@@ -3795,7 +3900,7 @@ L’énergie de Helmholtz résiduelle est une fonctionnelle à plusieurs termes 
   + \sum_{k=K_{1}+1}^{K_{2}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
     \exp(-\delta^{c_{k}})
   + \sum_{k=K_{2}+1}^{K_{3}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
-    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{79}
+    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{83}
 \]
 
 

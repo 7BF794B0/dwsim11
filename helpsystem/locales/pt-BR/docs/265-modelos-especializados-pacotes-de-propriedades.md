@@ -3185,9 +3185,114 @@ O uso esperado do pacote parte apenas da análise SARA. Para o fluido A, a cara
 
 - Uma titulação com um precipitante diferente do $n$-heptano usa os parâmetros dos saturados para os seus pares; ajuste-os no editor do pacote quando houver dados de titulação.
 
-#### Equação de estado de Patel–Teja {#sec:pt}
+#### Subconjunto de Componentes {#sec:compound-subset}
 
 ##### Visão geral {#visão-geral-87}
+
+O pacote Subconjunto de Componentes (*Compound Subset*) envolve outro pacote de propriedades, o pacote interno, e faz com que ele calcule apenas alguns dos componentes do fluxograma. Use-o quando um pacote representa bem um grupo de componentes, mas não tem parâmetros ou um modelo para os demais: Steam Tables para a água em uma corrente que também contém nitrogênio e metano, um modelo de coeficiente de atividade ajustado para água e etanol em uma corrente que também contém um gás dissolvido, ou um pacote de eletrólitos para as espécies aquosas em uma corrente que também contém um hidrocarboneto.
+
+O fluxograma enxerga um pacote comum com todos os componentes, de modo que qualquer operação unitária pode usá-lo, incluindo colunas, reatores e tubulações. O pacote interno calcula sozinho os componentes do subconjunto e mantém seus parâmetros e configurações. Os demais componentes são espécies inertes: cada um permanece na fase escolhida para ele, e suas propriedades vêm de modelos simples que precisam apenas dos dados do componente puro do banco de dados.
+
+##### Configuração
+
+Adicione o pacote Subconjunto de Componentes (*Compound Subset*) à simulação e abra o seu editor. Escolha o pacote que calcula o subconjunto em *Pacote de propriedades para o subconjunto* (*Property package for the subset*) e pressione *Configurar...* (*Configure...*) para editar seus parâmetros como em qualquer outro pacote. Marque os componentes que o pacote interno calcula. Para cada componente que permanece desmarcado, escolha a fase em que ele trafega: *Vapor*, *Líquido* (*Liquid*) ou *Sólido* (*Solid*). Se nenhuma fase for escolhida, o componente vai para o vapor quando seu ponto de ebulição normal está abaixo de 25 °C, para o sólido quando o banco de dados o marca como sólido, e para o líquido em todos os outros casos. O pacote emite um aviso quando os componentes fora do subconjunto superam uma fração mássica definida de uma corrente (5 % por padrão), porque as propriedades de fase da corrente passam a ser aproximadas.
+
+##### Equilíbrio
+
+O pacote resolve o equilíbrio de fases de todos os componentes com o seu próprio flash. Para um componente $i$ do subconjunto, o coeficiente de fugacidade é o do pacote interno, avaliado apenas na composição do subconjunto:
+
+
+
+<a id="eq:cs_phi"></a>
+
+\[
+\phi_i = \phi_i^{\mathrm{inner}}\left(\mathbf{x}_s, T, P\right), \qquad x_{s,i} = \frac{x_i}{\sum_{j \in s} x_j}\tag{62}
+\]
+
+
+Para um componente $e$ fora do subconjunto, o coeficiente de fugacidade é $\phi_e^V = 1$ no vapor e, em uma fase líquida ou sólida, assume um valor constante que mantém o componente na sua própria fase:
+
+
+
+<a id="eq:cs_k"></a>
+
+\[
+K_e = \frac{\phi_e^L}{\phi_e^V} = \begin{cases} 10^{7} & \text{when } e \text{ travels in the vapor} \\ 10^{-7} & \text{when } e \text{ travels in the liquid or in the solid} \end{cases}\tag{63}
+\]
+
+
+Um componente que trafega no sólido também entra na lista de sólidos forçados do flash. Como as frações molares do vapor incluem os componentes inertes, um gás inerte dilui o vapor e reduz a pressão parcial do subconjunto. Por isso, um gás que sai de um condensador fica saturado com os componentes condensáveis, e uma coluna envia um gás inerte para o seu topo e um componente inerte pesado para o seu fundo.
+
+##### Entalpia, entropia e propriedades de fase
+
+A entalpia de uma fase soma a entalpia do subconjunto, vinda do pacote interno, à entalpia de cada componente inerte, em base mássica:
+
+
+
+<a id="eq:cs_h"></a>
+
+\[
+H = w_s H_s\left(\mathbf{x}_s, T, P\right) + \sum_{e} w_e h_e(T)\tag{64}
+\]
+
+
+
+
+<a id="eq:cs_he"></a>
+
+\[
+h_e(T) = \int_{298.15}^{T} c_{p,e}^{ig}\, dT - \Delta H_{vap,e}(T)\,[\text{liquid, solid}] - \Delta H_{fus,e}\,[\text{solid}]\tag{65}
+\]
+
+
+onde $w_s$ e $w_e$ são as frações mássicas do subconjunto e do componente inerte $e$ na fase, e o estado de referência é o gás ideal a 298.15 K, o mesmo dos outros pacotes do DWSIM. A entropia segue a mesma regra, com $s_e = \int c_{p,e}^{ig}/T\, dT - R\ln(P/P_0)/M_e$ menos $\Delta H_{vap,e}/T$ no líquido e $\Delta H_{fus,e}/T_{fus,e}$ no sólido. A entropia de mistura entre o subconjunto e os componentes inertes é desprezada.
+
+As demais propriedades de uma fase vêm do pacote interno para o subconjunto, corrigidas para os componentes inertes:
+
+- a densidade soma o volume de cada componente inerte, $1/\rho = w_s/\rho_s + \sum_e w_e/\rho_e$, com o gás ideal no vapor e a densidade do líquido ou do sólido do banco de dados nas outras fases;
+
+- a capacidade calorífica soma $w_e c_{p,e}$ de cada componente inerte;
+
+- a viscosidade e a condutividade térmica são as do subconjunto e, quando uma fase contém apenas componentes inertes, vêm das correlações genéricas do DWSIM;
+
+- a tensão superficial vem da correlação genérica do DWSIM, com todos os componentes da fase.
+
+##### Validação
+
+A Tabela [34](#tab:cs_validation) mostra os casos que a suíte de testes do DWSIM executa com este pacote.
+
+
+
+<a id="tab:cs_validation"></a>
+
+
+
+| Caso | Verificação | Resultado |
+|:---|:---|:---|
+| NRTL para água e etanol, metano fora do subconjunto, aquecedor até 358 K a 1 atm | valor de K da água na saída contra o NRTL na composição do líquido | 0.576582 contra 0.576568 |
+| Mesmo aquecedor | carga térmica contra a variação de entalpia das correntes | 258.87845 kW para ambas |
+| Mesma saída | uma corrente P-H na entalpia de saída | 358.0000 K |
+| Steam Tables para água, com nitrogênio e metano fora do subconjunto, resfriados até 350 K a 2 bar | fração molar da água no vapor contra $P^{sat}/P$ | 0.20853 contra 0.2084 |
+| Mesma alimentação, fração de vapor 0.5 a 2 bar | fração molar da água no vapor | 0.81818 (4.5/5.5) a 387.15 K |
+| Coluna de destilação, NRTL para água e etanol, glicerol fora do subconjunto | glicerol no produto de fundo; balanço de energia | 2.000001 de 2 mol/s; 0.0000 kW |
+
+Tabela 34: Pacote Subconjunto de Componentes: casos de teste
+
+
+
+##### Escopo e limitações
+
+- Os componentes inertes não interagem com o subconjunto nem entre si: eles alteram as composições das fases, e a fugacidade do subconjunto é calculada sem eles.
+
+- As propriedades de transporte de uma fase são as do subconjunto. Mantenha os componentes inertes como uma pequena parcela da corrente quando essas propriedades forem importantes.
+
+- Um componente inerte permanece na sua fase em qualquer temperatura e pressão, de modo que o pacote não prevê a sua condensação, a sua dissolução nem a sua precipitação.
+
+- O flash do pacote substitui o flash do pacote interno. Um pacote que depende do seu próprio algoritmo de flash (um pacote de eletrólitos com equilíbrio químico, por exemplo) perde esse algoritmo no invólucro.
+
+#### Equação de estado de Patel–Teja {#sec:pt}
+
+##### Visão geral {#visão-geral-88}
 
 A equação de estado de Patel–Teja (PT)  é uma EOS cúbica de três parâmetros que generaliza as formas de Peng–Robinson e de Soave–Redlich–Kwong ao introduzir um parâmetro adicional de translação de volume $c$:
 
@@ -3196,7 +3301,7 @@ A equação de estado de Patel–Teja (PT)  é uma EOS cúbica de três parâme
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{62}
+    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{66}
 \]
 
 
@@ -3212,7 +3317,7 @@ O parâmetro atrativo dependente da temperatura é
 \[
 a(T) = a(T_{\mathrm{c}})\,\alpha(T),
   \qquad
-  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{63}
+  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{67}
 \]
 
 
@@ -3222,7 +3327,7 @@ em que o parâmetro específico da substância $F$ é correlacionado com o fator
 <a id="eq:pt_F"></a>
 
 \[
-F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{64}
+F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{68}
 \]
 
 
@@ -3238,7 +3343,7 @@ a(T_{\mathrm{c}}) = \Omega_{a}\,\frac{R^{2}T_{\mathrm{c}}^{2}}{P_{\mathrm{c}}},
   \quad
   b = \Omega_{b}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}},
   \quad
-  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{65}
+  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{69}
 \]
 
 
@@ -3254,7 +3359,7 @@ Os parâmetros adimensionais $\Omega_{b}$ e $\Omega_{a}$ satisfazem:
   \Omega_{c} = 1 - 3\zeta_{\mathrm{c}},
   \quad
   \Omega_{a} = 3\zeta_{\mathrm{c}}^{2} + 3(1-2\zeta_{\mathrm{c}})\Omega_{b}
-             + \Omega_{b}^{2} + \Omega_{c}\tag{66}
+             + \Omega_{b}^{2} + \Omega_{c}\tag{70}
 \]
 
 
@@ -3301,7 +3406,7 @@ Parâmetros da EOS de Patel–Teja
 
 #### Equação de estado de Schmidt–Wenzel {#sec:sw}
 
-##### Visão geral {#visão-geral-88}
+##### Visão geral {#visão-geral-89}
 
 A EOS de Schmidt–Wenzel (SW)  é uma equação cúbica de três parâmetros que incorpora o fator acêntrico $\omega$ diretamente no termo de volume repulsivo/atrativo, o que dá uma forma única de EOS dependente do fator acêntrico:
 
@@ -3310,7 +3415,7 @@ A EOS de Schmidt–Wenzel (SW)  é uma equação cúbica de três parâmetros q
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{67}
+    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{71}
 \]
 
 
@@ -3350,11 +3455,11 @@ em que $\Omega_{a}$ e $\Omega_{b}$ são raízes das condições de criticidade q
 
 ##### Regras de mistura
 
-As mesmas regras de mistura de um fluido de van der Waals das Eq. [65](#eq:pt_abc)–[66](#eq:pt_omega) são usadas, com $\omega$ avaliado no fator acêntrico médio da mistura $\bar\omega = \sum_{i}x_{i}\omega_{i}$.
+As mesmas regras de mistura de um fluido de van der Waals das Eq. [69](#eq:pt_abc)–[70](#eq:pt_omega) são usadas, com $\omega$ avaliado no fator acêntrico médio da mistura $\bar\omega = \sum_{i}x_{i}\omega_{i}$.
 
 #### Equação de estado Cubic-Plus-Association (CPA) {#sec:cpa}
 
-##### Visão geral {#visão-geral-89}
+##### Visão geral {#visão-geral-90}
 
 A EOS Cubic-Plus-Association (CPA), proposta por Kontogeorgis et al. , combina uma EOS cúbica padrão com o termo associativo da teoria de perturbação de primeira ordem de Wertheim . Duas variantes estão disponíveis, conforme a cúbica de base:
 
@@ -3368,7 +3473,7 @@ A expressão da pressão é
 <a id="eq:cpa_pressure"></a>
 
 \[
-P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{68}
+P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{72}
 \]
 
 
@@ -3404,7 +3509,7 @@ A energia de Helmholtz residual da associação é :
 \[
 \frac{A^{\mathrm{assoc}}}{NkT}
   = \sum_{i} x_{i} \sum_{A_{i}}
-    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{69}
+    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{73}
 \]
 
 
@@ -3415,7 +3520,7 @@ em que $X^{A_{i}}$ é a fração de monômeros no sítio de associação $A$ da 
 
 \[
 X^{A_{i}} = \frac{1}{1 + \rho\displaystyle\sum_{j}x_{j}
-                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{70}
+                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{74}
 \]
 
 
@@ -3429,7 +3534,7 @@ A força de associação entre os sítios $A_{i}$ e $B_{j}$ é
 \[
 \Delta^{A_{i}B_{j}}
   = g^{\mathrm{hs}}(\bar{\sigma})\,b_{ij}\,\beta^{A_{i}B_{j}}
-    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{71}
+    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{75}
 \]
 
 
@@ -3437,7 +3542,7 @@ em que $g^{\mathrm{hs}}$ é a função de distribuição radial no contato para 
 
 ##### Esquemas de associação
 
-Os esquemas de associação comuns e os seus tipos de sítio estão listados na Tabela [34](#tab:cpa_schemes).
+Os esquemas de associação comuns e os seus tipos de sítio estão listados na Tabela [35](#tab:cpa_schemes).
 
 
 
@@ -3452,7 +3557,7 @@ Os esquemas de associação comuns e os seus tipos de sítio estão listados na 
 | 4C      | 2                | 2                |
 | 1A      | 1                | 0 (inerte)       |
 
-Tabela 34: Esquemas de associação padrão usados no CPA
+Tabela 35: Esquemas de associação padrão usados no CPA
 
 
 
@@ -3462,7 +3567,7 @@ Cada componente associativo requer cinco parâmetros do CPA: $a_{0}$ (J$\cdot$m$
 
 #### Teoria Estatística de Fluidos Associativos com Cadeia Perturbada (PC-SAFT) {#sec:pcsaft}
 
-##### Visão geral {#visão-geral-90}
+##### Visão geral {#visão-geral-91}
 
 A EOS Perturbed-Chain SAFT (PC-SAFT) de Gross & Sadowski  modela as moléculas como cadeias de segmentos de esferas rígidas com interações dispersivas (de van der Waals) e associativas. A energia de Helmholtz residual total por mol é
 
@@ -3525,7 +3630,7 @@ com as regras de combinação de Lorentz–Berthelot $\sigma_{ij} = (\sigma_{i}+
 
 ##### Termo de associação
 
-O termo de associação segue as Eq. [69](#eq:cpa_assoc)–[71](#eq:cpa_delta), com a função de distribuição radial de cadeia rígida $g^{\mathrm{hc}}$ no lugar de $g^{\mathrm{hs}}$, e usa regras de combinação do tipo SAFT para pares com associação cruzada .
+O termo de associação segue as Eq. [73](#eq:cpa_assoc)–[75](#eq:cpa_delta), com a função de distribuição radial de cadeia rígida $g^{\mathrm{hc}}$ no lugar de $g^{\mathrm{hs}}$, e usa regras de combinação do tipo SAFT para pares com associação cruzada .
 
 ##### Parâmetros de componente puro
 
@@ -3533,7 +3638,7 @@ Cada molécula não associativa requer três parâmetros de componente puro: $m$
 
 #### SAFT com Cadeia Perturbada Simplificada (SPC-SAFT) {#sec:spcsaft}
 
-##### Visão geral {#visão-geral-91}
+##### Visão geral {#visão-geral-92}
 
 A SPC-SAFT  mantém os termos de cadeia e de associação da PC-SAFT, mas substitui a dispersão completa por perturbação de segunda ordem por uma expressão simplificada de primeira ordem baseada em uma aproximação de campo médio. A energia de Helmholtz residual é
 
@@ -3559,7 +3664,7 @@ Essa formulação reduz o custo computacional e preserva a precisão em cálculo
 
 #### Equação de estado SAFT-VR Mie {#sec:saftvrmie}
 
-##### Visão geral {#visão-geral-92}
+##### Visão geral {#visão-geral-93}
 
 A EOS SAFT-VR Mie de Lafitte et al.  usa o potencial de par de Mie generalizado em vez dos potenciais de esfera rígida/poço quadrado das variantes SAFT anteriores. Isso dá um grau de liberdade adicional para modelar a “suavidade” do núcleo repulsivo e o alcance do poço atrativo.
 
@@ -3578,7 +3683,7 @@ u(r) = C\,\varepsilon
   \right],
   \quad
   C = \frac{\lambda_{r}}{\lambda_{r}-\lambda_{a}}
-      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{72}
+      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{76}
 \]
 
 
@@ -3593,7 +3698,7 @@ A energia de Helmholtz residual total por mol é
 
 \[
 \tilde{a}^{\mathrm{res}}
-  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{73}
+  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{77}
 \]
 
 
@@ -3642,7 +3747,7 @@ Parâmetros de componente puro da SAFT-VR Mie
 
 #### Equação de estado SAFT-VRQ Mie {#sec:saftvrqmie}
 
-##### Visão geral {#visão-geral-93}
+##### Visão geral {#visão-geral-94}
 
 A SAFT-VRQ Mie  estende a SAFT-VR Mie a efeitos de mecânica quântica relevantes para moléculas leves como $\ce{H2}$, $\ce{D2}$, $\ce{He}$ e $\ce{Ne}$. As correções quânticas são incorporadas pela abordagem de perturbação de Feynman–Hibbs (FH) .
 
@@ -3655,7 +3760,7 @@ O potencial de par efetivo em primeira ordem no comprimento de onda térmico de 
 
 \[
 u^{\mathrm{FH1}}(r) = u^{\mathrm{Mie}}(r)
-    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{74}
+    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{78}
 \]
 
 
@@ -3689,7 +3794,7 @@ Um $Q$ maior (massa menor, poço de potencial menor) indica efeitos quânticos m
 
 #### Equação de Benedict–Webb–Rubin modificada (MBWR) {#sec:mbwr}
 
-##### Visão geral {#visão-geral-94}
+##### Visão geral {#visão-geral-95}
 
 A equação de Benedict–Webb–Rubin modificada (MBWR) é uma EOS multiparamétrica de alta precisão expressa como uma série de potências da densidade molar $\rho$. Duas variantes estão disponíveis na biblioteca ThermoPack:
 
@@ -3707,7 +3812,7 @@ A pressão é :
 \[
 P = \rho RT + \sum_{n=2}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{75}
+      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{79}
 \]
 
 
@@ -3732,7 +3837,7 @@ A equação MBWR32 de Younglove–Ely  usa 32 termos:
 \[
 P = \sum_{n=1}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{76}
+      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{80}
 \]
 
 
@@ -3740,7 +3845,7 @@ Os coeficientes $a_{n}$ são funções polinomiais de $1/T$ com até cinco termo
 
 ##### Propriedades derivadas
 
-Todas as propriedades termodinâmicas são derivadas analiticamente das Eq. [75](#eq:mbwr19)–[76](#eq:mbwr32) por meio de identidades termodinâmicas padrão. A energia de Helmholtz residual é obtida por integração:
+Todas as propriedades termodinâmicas são derivadas analiticamente das Eq. [79](#eq:mbwr19)–[80](#eq:mbwr32) por meio de identidades termodinâmicas padrão. A energia de Helmholtz residual é obtida por integração:
 
 
 \[
@@ -3751,7 +3856,7 @@ Todas as propriedades termodinâmicas são derivadas analiticamente das Eq. [75
 
 #### Equação de estado multiparamétrica do NIST (NIST-MEOS) {#sec:nistmeos}
 
-##### Visão geral {#visão-geral-95}
+##### Visão geral {#visão-geral-96}
 
 As equações de estado multiparamétricas do NIST, desenvolvidas principalmente por Span, Lemmon, Wagner e colaboradores , representam o estado da arte em precisão termodinâmica para fluidos puros. Elas são formuladas como funções explícitas da energia de Helmholtz reduzida $\alpha(\delta,\tau)$:
 
@@ -3760,7 +3865,7 @@ As equações de estado multiparamétricas do NIST, desenvolvidas principalmente
 
 \[
 \frac{A(\rho,T)}{RT} = \alpha(\delta,\tau)
-    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{77}
+    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{81}
 \]
 
 
@@ -3776,7 +3881,7 @@ A contribuição de gás ideal para a energia de Helmholtz é :
 \[
 \alpha^{\mathrm{o}}(\delta,\tau)
   = \ln\delta + a_{1} + a_{2}\tau + a_{3}\ln\tau
-  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{78}
+  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{82}
 \]
 
 
@@ -3795,7 +3900,7 @@ A energia de Helmholtz residual é um funcional de vários termos da forma:
   + \sum_{k=K_{1}+1}^{K_{2}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
     \exp(-\delta^{c_{k}})
   + \sum_{k=K_{2}+1}^{K_{3}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
-    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{79}
+    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{83}
 \]
 
 

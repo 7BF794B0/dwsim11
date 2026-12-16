@@ -3185,9 +3185,114 @@ The expected use of the package starts from the SARA analysis alone. For fluid 
 
 - A titration with a precipitant other than $n$-heptane uses the saturates parameters for its pairs; adjust them in the package editor when titration data are available.
 
-#### Patel–Teja Equation of State {#sec:pt}
+#### Compound Subset {#sec:compound-subset}
 
 ##### Overview {#overview-87}
+
+The Compound Subset package wraps another property package, the inner package, and lets it calculate only some of the compounds of the flowsheet. Use it when a package fits a group of compounds well and lacks parameters or a model for the others: Steam Tables for water in a stream that also carries nitrogen and methane, an activity coefficient model fitted for water and ethanol in a stream that also carries a dissolved gas, or an electrolyte package for the aqueous species in a stream that also carries a hydrocarbon.
+
+The flowsheet sees an ordinary package with every compound, so every unit operation can use it, including columns, reactors and pipes. The inner package calculates the compounds of the subset on its own, and it keeps its parameters and settings. The other compounds are inert species: each one stays in the phase chosen for it, and its properties come from simple models that need only the pure compound data of the database.
+
+##### Configuration
+
+Add the Compound Subset package to the simulation and open its editor. Choose the package that calculates the subset in *Property package for the subset*, and press *Configure...* to edit its parameters as for any other package. Check the compounds that the inner package calculates. For each compound that stays unchecked, choose the phase in which it travels: *Vapor*, *Liquid* or *Solid*. If a phase isn’t chosen, a compound goes to the vapor when its normal boiling point is below 25 °C, to the solid when the database marks it as a solid, and to the liquid in every other case. The package warns when the compounds outside the subset are more than a set mass fraction of a stream (5 % by default), because the phase properties of the stream become approximate.
+
+##### Equilibrium
+
+The package solves the phase equilibrium of every compound with its own flash. For a compound $i$ of the subset, the fugacity coefficient is the one of the inner package, evaluated at the composition of the subset alone:
+
+
+
+<a id="eq:cs_phi"></a>
+
+\[
+\phi_i = \phi_i^{\mathrm{inner}}\left(\mathbf{x}_s, T, P\right), \qquad x_{s,i} = \frac{x_i}{\sum_{j \in s} x_j}\tag{62}
+\]
+
+
+For a compound $e$ outside the subset, the fugacity coefficient is $\phi_e^V = 1$ in the vapor, and in a liquid or solid phase it takes a constant value that keeps the compound in its own phase:
+
+
+
+<a id="eq:cs_k"></a>
+
+\[
+K_e = \frac{\phi_e^L}{\phi_e^V} = \begin{cases} 10^{7} & \text{when } e \text{ travels in the vapor} \\ 10^{-7} & \text{when } e \text{ travels in the liquid or in the solid} \end{cases}\tag{63}
+\]
+
+
+A compound that travels in the solid also joins the list of forced solids of the flash. Because the mole fractions of the vapor include the inert compounds, an inert gas dilutes the vapor and lowers the partial pressure of the subset. A gas that leaves a condenser is therefore saturated with the condensable compounds, and a column sends an inert gas to its top and a heavy inert compound to its bottom.
+
+##### Enthalpy, Entropy and Phase Properties
+
+The enthalpy of a phase adds the enthalpy of the subset, from the inner package, to the enthalpy of each inert compound, on a mass basis:
+
+
+
+<a id="eq:cs_h"></a>
+
+\[
+H = w_s H_s\left(\mathbf{x}_s, T, P\right) + \sum_{e} w_e h_e(T)\tag{64}
+\]
+
+
+
+
+<a id="eq:cs_he"></a>
+
+\[
+h_e(T) = \int_{298.15}^{T} c_{p,e}^{ig}\, dT - \Delta H_{vap,e}(T)\,[\text{liquid, solid}] - \Delta H_{fus,e}\,[\text{solid}]\tag{65}
+\]
+
+
+where $w_s$ and $w_e$ are the mass fractions of the subset and of the inert compound $e$ in the phase, and the reference state is the ideal gas at 298.15 K, the same as in the other packages of DWSIM. The entropy follows the same rule, with $s_e = \int c_{p,e}^{ig}/T\, dT - R\ln(P/P_0)/M_e$ minus $\Delta H_{vap,e}/T$ in the liquid and $\Delta H_{fus,e}/T_{fus,e}$ in the solid. The entropy of mixing between the subset and the inert compounds is left out.
+
+The other properties of a phase come from the inner package for the subset, corrected for the inert compounds:
+
+- the density adds the volume of each inert compound, $1/\rho = w_s/\rho_s + \sum_e w_e/\rho_e$, with the ideal gas in the vapor and the liquid or solid density of the database in the other phases;
+
+- the heat capacity adds $w_e c_{p,e}$ of each inert compound;
+
+- the viscosity and the thermal conductivity are those of the subset, and when a phase holds only inert compounds, they come from the generic correlations of DWSIM;
+
+- the surface tension comes from the generic correlation of DWSIM, with every compound of the phase.
+
+##### Validation
+
+Table [34](#tab:cs_validation) shows the cases that the test suite of DWSIM runs with this package.
+
+
+
+<a id="tab:cs_validation"></a>
+
+
+
+| Case | Check | Result |
+|:---|:---|:---|
+| NRTL for water and ethanol, methane outside the subset, heater to 358 K at 1 atm | water K-value in the outlet against NRTL at the liquid composition | 0.576582 against 0.576568 |
+| Same heater | duty against the enthalpy change of the streams | 258.87845 kW for both |
+| Same outlet | a P-H stream at the outlet enthalpy | 358.0000 K |
+| Steam Tables for water, nitrogen and methane outside the subset, cooled to 350 K at 2 bar | water mole fraction in the vapor against $P^{sat}/P$ | 0.20853 against 0.2084 |
+| Same feed, vapor fraction 0.5 at 2 bar | water mole fraction in the vapor | 0.81818 (4.5/5.5) at 387.15 K |
+| Distillation column, NRTL for water and ethanol, glycerol outside the subset | glycerol in the bottoms; energy balance | 2.000001 of 2 mol/s; 0.0000 kW |
+
+Table 34: Compound Subset package: test cases
+
+
+
+##### Scope and Limitations
+
+- The inert compounds don’t interact with the subset or with each other: they change the phase compositions, and the fugacity of the subset is calculated without them.
+
+- The transport properties of a phase are those of the subset. Keep the inert compounds a small share of the stream when these properties matter.
+
+- An inert compound stays in its phase at every temperature and pressure, so the package doesn’t predict its condensation, its dissolution or its precipitation.
+
+- The flash of the package replaces the flash of the inner package. A package that relies on its own flash algorithm (an electrolyte package with chemical equilibrium, for example) loses that algorithm in the wrapper.
+
+#### Patel–Teja Equation of State {#sec:pt}
+
+##### Overview {#overview-88}
 
 The Patel–Teja (PT) equation of state  is a three-parameter cubic EOS that generalises the Peng–Robinson and Soave–Redlich–Kwong forms by introducing an additional volume-translation parameter $c$:
 
@@ -3196,7 +3301,7 @@ The Patel–Teja (PT) equation of state  is a three-parameter cubic EOS that ge
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{62}
+    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{66}
 \]
 
 
@@ -3212,7 +3317,7 @@ The temperature-dependent attractive parameter is
 \[
 a(T) = a(T_{\mathrm{c}})\,\alpha(T),
   \qquad
-  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{63}
+  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{67}
 \]
 
 
@@ -3222,7 +3327,7 @@ where the substance-specific parameter $F$ is correlated with the acentric facto
 <a id="eq:pt_F"></a>
 
 \[
-F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{64}
+F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{68}
 \]
 
 
@@ -3238,7 +3343,7 @@ a(T_{\mathrm{c}}) = \Omega_{a}\,\frac{R^{2}T_{\mathrm{c}}^{2}}{P_{\mathrm{c}}},
   \quad
   b = \Omega_{b}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}},
   \quad
-  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{65}
+  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{69}
 \]
 
 
@@ -3254,7 +3359,7 @@ The dimensionless parameters $\Omega_{b}$ and $\Omega_{a}$ satisfy:
   \Omega_{c} = 1 - 3\zeta_{\mathrm{c}},
   \quad
   \Omega_{a} = 3\zeta_{\mathrm{c}}^{2} + 3(1-2\zeta_{\mathrm{c}})\Omega_{b}
-             + \Omega_{b}^{2} + \Omega_{c}\tag{66}
+             + \Omega_{b}^{2} + \Omega_{c}\tag{70}
 \]
 
 
@@ -3301,7 +3406,7 @@ Patel–Teja EOS parameters
 
 #### Schmidt–Wenzel Equation of State {#sec:sw}
 
-##### Overview {#overview-88}
+##### Overview {#overview-89}
 
 The Schmidt–Wenzel (SW) EOS  is a three-parameter cubic equation that incorporates the acentric factor $\omega$ directly into the repulsive/attractive volume term, giving a single, acentric-factor-dependent EOS form:
 
@@ -3310,7 +3415,7 @@ The Schmidt–Wenzel (SW) EOS  is a three-parameter cubic equation that incorpo
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{67}
+    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{71}
 \]
 
 
@@ -3350,11 +3455,11 @@ where $\Omega_{a}$ and $\Omega_{b}$ are roots of the criticality conditions that
 
 ##### Mixing Rules
 
-The same van der Waals one-fluid mixing rules as in Eq. [65](#eq:pt_abc)–[66](#eq:pt_omega) are used, with $\omega$ evaluated at the mixture-average acentric factor $\bar\omega = \sum_{i}x_{i}\omega_{i}$.
+The same van der Waals one-fluid mixing rules as in Eq. [69](#eq:pt_abc)–[70](#eq:pt_omega) are used, with $\omega$ evaluated at the mixture-average acentric factor $\bar\omega = \sum_{i}x_{i}\omega_{i}$.
 
 #### Cubic-Plus-Association (CPA) Equation of State {#sec:cpa}
 
-##### Overview {#overview-89}
+##### Overview {#overview-90}
 
 The Cubic-Plus-Association (CPA) EOS, proposed by Kontogeorgis et al. , combines a standard cubic EOS with the associating term from Wertheim’s first-order perturbation theory . Two variants are available depending on the underlying cubic:
 
@@ -3368,7 +3473,7 @@ The pressure expression is
 <a id="eq:cpa_pressure"></a>
 
 \[
-P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{68}
+P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{72}
 \]
 
 
@@ -3404,7 +3509,7 @@ The residual Helmholtz energy from association is :
 \[
 \frac{A^{\mathrm{assoc}}}{NkT}
   = \sum_{i} x_{i} \sum_{A_{i}}
-    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{69}
+    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{73}
 \]
 
 
@@ -3415,7 +3520,7 @@ where $X^{A_{i}}$ is the monomer fraction at association site $A$ of species $i$
 
 \[
 X^{A_{i}} = \frac{1}{1 + \rho\displaystyle\sum_{j}x_{j}
-                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{70}
+                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{74}
 \]
 
 
@@ -3429,7 +3534,7 @@ The association strength between sites $A_{i}$ and $B_{j}$ is
 \[
 \Delta^{A_{i}B_{j}}
   = g^{\mathrm{hs}}(\bar{\sigma})\,b_{ij}\,\beta^{A_{i}B_{j}}
-    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{71}
+    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{75}
 \]
 
 
@@ -3437,7 +3542,7 @@ where $g^{\mathrm{hs}}$ is the radial distribution function at contact for hard 
 
 ##### Association Schemes
 
-Common association schemes and their site types are listed in Table [34](#tab:cpa_schemes).
+Common association schemes and their site types are listed in Table [35](#tab:cpa_schemes).
 
 
 
@@ -3452,7 +3557,7 @@ Common association schemes and their site types are listed in Table [34](#tab:c
 | 4C     | 2              | 2              |
 | 1A     | 1              | 0 (inert)      |
 
-Table 34: Standard association schemes used in CPA
+Table 35: Standard association schemes used in CPA
 
 
 
@@ -3462,7 +3567,7 @@ Each associating compound requires five CPA parameters: $a_{0}$ (J$\cdot$m$^{3}$
 
 #### Perturbed-Chain Statistical Associating Fluid Theory (PC-SAFT) {#sec:pcsaft}
 
-##### Overview {#overview-90}
+##### Overview {#overview-91}
 
 The Perturbed-Chain SAFT (PC-SAFT) EOS of Gross & Sadowski  models molecules as chains of hard-sphere segments with dispersive (van der Waals) and associative interactions. The total residual Helmholtz energy per mole is
 
@@ -3525,7 +3630,7 @@ with the Lorentz–Berthelot combining rules $\sigma_{ij} = (\sigma_{i}+\sigma_{
 
 ##### Association Term
 
-The association term follows Eq. [69](#eq:cpa_assoc)–[71](#eq:cpa_delta) with the hard-chain radial distribution function $g^{\mathrm{hc}}$ replacing $g^{\mathrm{hs}}$, and using SAFT-type combining rules for cross-associating pairs .
+The association term follows Eq. [73](#eq:cpa_assoc)–[75](#eq:cpa_delta) with the hard-chain radial distribution function $g^{\mathrm{hc}}$ replacing $g^{\mathrm{hs}}$, and using SAFT-type combining rules for cross-associating pairs .
 
 ##### Pure-Component Parameters
 
@@ -3533,7 +3638,7 @@ Each non-associating molecule requires three pure-component parameters: $m$ (seg
 
 #### Simplified Perturbed-Chain SAFT (SPC-SAFT) {#sec:spcsaft}
 
-##### Overview {#overview-91}
+##### Overview {#overview-92}
 
 SPC-SAFT  retains the PC-SAFT chain and association terms but replaces the full second-order perturbation dispersion with a simplified first-order expression based on a mean-field approximation. The residual Helmholtz energy is
 
@@ -3559,7 +3664,7 @@ This formulation reduces computational cost while preserving accuracy for indust
 
 #### SAFT-VR Mie Equation of State {#sec:saftvrmie}
 
-##### Overview {#overview-92}
+##### Overview {#overview-93}
 
 The SAFT-VR Mie EOS of Lafitte et al.  uses the generalised Mie pair potential instead of the hard-sphere/square-well potentials of earlier SAFT variants. This provides an additional degree of freedom in modelling the “softness” of the repulsive core and the range of the attractive well.
 
@@ -3578,7 +3683,7 @@ u(r) = C\,\varepsilon
   \right],
   \quad
   C = \frac{\lambda_{r}}{\lambda_{r}-\lambda_{a}}
-      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{72}
+      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{76}
 \]
 
 
@@ -3593,7 +3698,7 @@ The total residual Helmholtz energy per mole is
 
 \[
 \tilde{a}^{\mathrm{res}}
-  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{73}
+  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{77}
 \]
 
 
@@ -3642,7 +3747,7 @@ SAFT-VR Mie pure-component parameters
 
 #### SAFT-VRQ Mie Equation of State {#sec:saftvrqmie}
 
-##### Overview {#overview-93}
+##### Overview {#overview-94}
 
 SAFT-VRQ Mie  extends SAFT-VR Mie to quantum-mechanical effects relevant for light molecules such as $\ce{H2}$, $\ce{D2}$, $\ce{He}$, and $\ce{Ne}$. Quantum corrections are incorporated via the Feynman–Hibbs (FH) perturbation approach .
 
@@ -3655,7 +3760,7 @@ The effective pair potential at first order in the de Broglie thermal wavelengt
 
 \[
 u^{\mathrm{FH1}}(r) = u^{\mathrm{Mie}}(r)
-    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{74}
+    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{78}
 \]
 
 
@@ -3689,7 +3794,7 @@ Larger $Q$ (smaller mass, smaller potential well) indicates stronger quantum eff
 
 #### Modified Benedict–Webb–Rubin Equation (MBWR) {#sec:mbwr}
 
-##### Overview {#overview-94}
+##### Overview {#overview-95}
 
 The Modified Benedict–Webb–Rubin (MBWR) equation is a high-accuracy multiparameter EOS expressed as a power series in molar density $\rho$. Two variants are available in the ThermoPack library:
 
@@ -3707,7 +3812,7 @@ The pressure is :
 \[
 P = \rho RT + \sum_{n=2}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{75}
+      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{79}
 \]
 
 
@@ -3732,7 +3837,7 @@ The Younglove–Ely MBWR32 equation  uses 32 terms:
 \[
 P = \sum_{n=1}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{76}
+      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{80}
 \]
 
 
@@ -3740,7 +3845,7 @@ Coefficients $a_{n}$ are polynomial functions of $1/T$ with up to five terms eac
 
 ##### Derived Properties
 
-All thermodynamic properties are derived analytically from Eq. [75](#eq:mbwr19)–[76](#eq:mbwr32) via standard thermodynamic identities. The residual Helmholtz energy is obtained by integration:
+All thermodynamic properties are derived analytically from Eq. [79](#eq:mbwr19)–[80](#eq:mbwr32) via standard thermodynamic identities. The residual Helmholtz energy is obtained by integration:
 
 
 \[
@@ -3751,7 +3856,7 @@ All thermodynamic properties are derived analytically from Eq. [75](#eq:mbwr19)
 
 #### NIST Multiparameter Equation of State (NIST-MEOS) {#sec:nistmeos}
 
-##### Overview {#overview-95}
+##### Overview {#overview-96}
 
 The NIST multiparameter equations of state, developed predominantly by Span, Lemmon, Wagner, and co-workers , represent the state of the art in pure-fluid thermodynamic accuracy. They are formulated as explicit functions of the reduced Helmholtz energy $\alpha(\delta,\tau)$:
 
@@ -3760,7 +3865,7 @@ The NIST multiparameter equations of state, developed predominantly by Span, Lem
 
 \[
 \frac{A(\rho,T)}{RT} = \alpha(\delta,\tau)
-    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{77}
+    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{81}
 \]
 
 
@@ -3776,7 +3881,7 @@ The ideal-gas Helmholtz contribution is :
 \[
 \alpha^{\mathrm{o}}(\delta,\tau)
   = \ln\delta + a_{1} + a_{2}\tau + a_{3}\ln\tau
-  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{78}
+  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{82}
 \]
 
 
@@ -3795,7 +3900,7 @@ The residual Helmholtz energy is a multi-term functional of the form:
   + \sum_{k=K_{1}+1}^{K_{2}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
     \exp(-\delta^{c_{k}})
   + \sum_{k=K_{2}+1}^{K_{3}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
-    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{79}
+    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{83}
 \]
 
 

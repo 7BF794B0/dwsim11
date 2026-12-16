@@ -3185,9 +3185,114 @@ Penggunaan paket yang diharapkan dimulai dari analisis SARA saja. Untuk fluida 
 
 - Titrasi dengan pengendap selain $n$-heptana memakai parameter saturat untuk pasangannya; sesuaikan parameter itu di editor paket jika data titrasi tersedia.
 
-#### Persamaan Keadaan Patel–Teja {#sec:pt}
+#### Subset Senyawa {#sec:compound-subset}
 
 ##### Ikhtisar {#ikhtisar-87}
+
+Paket Subset Senyawa (*Compound Subset*) membungkus paket properti lain, yaitu paket dalam, dan membiarkannya menghitung hanya sebagian senyawa dalam flowsheet. Gunakan paket ini jika suatu paket cocok untuk sekelompok senyawa tetapi tidak memiliki parameter atau model untuk senyawa lainnya, misalnya Steam Tables untuk air dalam aliran yang juga membawa nitrogen dan metana, model koefisien aktivitas yang disesuaikan untuk air dan etanol dalam aliran yang juga membawa gas terlarut, atau paket elektrolit untuk spesies berair dalam aliran yang juga membawa hidrokarbon.
+
+Flowsheet melihat paket biasa yang memuat semua senyawa, sehingga setiap operasi unit dapat menggunakannya, termasuk kolom, reaktor, dan pipa. Paket dalam menghitung senyawa-senyawa subset secara mandiri dan tetap mempertahankan parameter serta pengaturannya. Senyawa lainnya adalah spesies inert: masing-masing tetap berada pada fasa yang dipilih untuknya, dan propertinya berasal dari model sederhana yang hanya membutuhkan data senyawa murni dari basis data.
+
+##### Konfigurasi
+
+Tambahkan paket Subset Senyawa ke dalam simulasi dan buka editornya. Pilih paket yang menghitung subset pada *Paket properti untuk subset* (*Property package for the subset*), lalu tekan *Konfigurasi...* (*Configure...*) untuk mengubah parameternya seperti pada paket lainnya. Centang senyawa-senyawa yang dihitung oleh paket dalam. Untuk setiap senyawa yang tidak dicentang, pilih fasa tempat senyawa itu berada: *Uap* (*Vapor*), *Cair* (*Liquid*) atau *Padat* (*Solid*). Jika fasa tidak dipilih, senyawa masuk ke uap ketika titik didih normalnya di bawah 25 °C, ke padatan ketika basis data menandainya sebagai padatan, dan ke cairan dalam semua kasus lainnya. Paket ini memberi peringatan ketika senyawa di luar subset melebihi fraksi massa tertentu dari suatu aliran (secara bawaan 5 %), karena properti fasa aliran tersebut menjadi hanya perkiraan.
+
+##### Kesetimbangan
+
+Paket ini menyelesaikan kesetimbangan fasa setiap senyawa dengan flash-nya sendiri. Untuk senyawa $i$ dalam subset, koefisien fugasitasnya adalah koefisien fugasitas dari paket dalam, yang dievaluasi pada komposisi subset saja:
+
+
+
+<a id="eq:cs_phi"></a>
+
+\[
+\phi_i = \phi_i^{\mathrm{inner}}\left(\mathbf{x}_s, T, P\right), \qquad x_{s,i} = \frac{x_i}{\sum_{j \in s} x_j}\tag{62}
+\]
+
+
+Untuk senyawa $e$ di luar subset, koefisien fugasitasnya adalah $\phi_e^V = 1$ pada uap, dan pada fasa cair atau padat koefisien ini bernilai konstan sehingga senyawa tetap berada di fasanya sendiri:
+
+
+
+<a id="eq:cs_k"></a>
+
+\[
+K_e = \frac{\phi_e^L}{\phi_e^V} = \begin{cases} 10^{7} & \text{when } e \text{ travels in the vapor} \\ 10^{-7} & \text{when } e \text{ travels in the liquid or in the solid} \end{cases}\tag{63}
+\]
+
+
+Senyawa yang berada pada fasa padat juga masuk ke daftar padatan paksa dalam flash. Karena fraksi mol uap mencakup senyawa inert, gas inert mengencerkan uap dan menurunkan tekanan parsial subset. Oleh karena itu, gas yang keluar dari kondensor jenuh dengan senyawa-senyawa yang dapat mengembun, dan kolom mengirim gas inert ke puncaknya serta senyawa inert berat ke dasarnya.
+
+##### Entalpi, Entropi, dan Properti Fasa
+
+Entalpi suatu fasa adalah jumlah entalpi subset, yang berasal dari paket dalam, dan entalpi setiap senyawa inert, berdasarkan massa:
+
+
+
+<a id="eq:cs_h"></a>
+
+\[
+H = w_s H_s\left(\mathbf{x}_s, T, P\right) + \sum_{e} w_e h_e(T)\tag{64}
+\]
+
+
+
+
+<a id="eq:cs_he"></a>
+
+\[
+h_e(T) = \int_{298.15}^{T} c_{p,e}^{ig}\, dT - \Delta H_{vap,e}(T)\,[\text{liquid, solid}] - \Delta H_{fus,e}\,[\text{solid}]\tag{65}
+\]
+
+
+dengan $w_s$ dan $w_e$ adalah fraksi massa subset dan senyawa inert $e$ dalam fasa tersebut, dan keadaan acuannya adalah gas ideal pada 298.15 K, sama seperti pada paket DWSIM lainnya. Entropi mengikuti aturan yang sama, dengan $s_e = \int c_{p,e}^{ig}/T\, dT - R\ln(P/P_0)/M_e$ dikurangi $\Delta H_{vap,e}/T$ pada cairan dan $\Delta H_{fus,e}/T_{fus,e}$ pada padatan. Entropi pencampuran antara subset dan senyawa inert tidak dihitung.
+
+Properti fasa lainnya berasal dari paket dalam untuk subset, lalu dikoreksi untuk senyawa inert:
+
+- densitas menambahkan volume setiap senyawa inert, $1/\rho = w_s/\rho_s + \sum_e w_e/\rho_e$, dengan gas ideal pada uap dan densitas cairan atau padatan dari basis data pada fasa lainnya;
+
+- kapasitas panas menambahkan $w_e c_{p,e}$ dari setiap senyawa inert;
+
+- viskositas dan konduktivitas termal adalah milik subset, dan jika suatu fasa hanya berisi senyawa inert, nilainya berasal dari korelasi generik DWSIM;
+
+- tegangan permukaan berasal dari korelasi generik DWSIM, dengan semua senyawa dalam fasa tersebut.
+
+##### Validasi
+
+Tabel [34](#tab:cs_validation) menunjukkan kasus-kasus yang dijalankan oleh rangkaian uji DWSIM dengan paket ini.
+
+
+
+<a id="tab:cs_validation"></a>
+
+
+
+| Kasus | Pemeriksaan | Hasil |
+|:---|:---|:---|
+| NRTL untuk air dan etanol, metana di luar subset, pemanas hingga 358 K pada 1 atm | nilai K air pada keluaran dibandingkan dengan NRTL pada komposisi cairan | 0.576582 dibandingkan 0.576568 |
+| Pemanas yang sama | beban dibandingkan dengan perubahan entalpi aliran | 258.87845 kW untuk keduanya |
+| Keluaran yang sama | aliran P-H pada entalpi keluaran | 358.0000 K |
+| Steam Tables untuk air, dengan nitrogen dan metana di luar subset, didinginkan hingga 350 K pada 2 bar | fraksi mol air pada uap dibandingkan dengan $P^{sat}/P$ | 0.20853 dibandingkan 0.2084 |
+| Umpan yang sama, fraksi uap 0.5 pada 2 bar | fraksi mol air pada uap | 0.81818 (4.5/5.5) pada 387.15 K |
+| Kolom distilasi, NRTL untuk air dan etanol, gliserol di luar subset | gliserol pada produk dasar; neraca energi | 2.000001 dari 2 mol/s; 0.0000 kW |
+
+Tabel 34: Paket Subset Senyawa: kasus uji
+
+
+
+##### Cakupan dan Keterbatasan
+
+- Senyawa inert tidak berinteraksi dengan subset maupun satu sama lain: senyawa ini mengubah komposisi fasa, dan fugasitas subset dihitung tanpa senyawa tersebut.
+
+- Properti transpor suatu fasa adalah milik subset. Jaga agar senyawa inert hanya menjadi bagian kecil dari aliran jika properti ini penting.
+
+- Senyawa inert tetap berada di fasanya pada setiap temperatur dan tekanan, sehingga paket ini tidak memprediksi pengembunan, pelarutan, atau pengendapannya.
+
+- Flash paket ini menggantikan flash paket dalam. Paket yang bergantung pada algoritma flash-nya sendiri (misalnya paket elektrolit dengan kesetimbangan kimia) kehilangan algoritma tersebut di dalam pembungkus.
+
+#### Persamaan Keadaan Patel–Teja {#sec:pt}
+
+##### Ikhtisar {#ikhtisar-88}
 
 Persamaan keadaan Patel–Teja (PT)  adalah EOS kubik tiga parameter yang menggeneralisasi bentuk Peng–Robinson dan Soave–Redlich–Kwong dengan memperkenalkan parameter translasi volume tambahan $c$:
 
@@ -3196,7 +3301,7 @@ Persamaan keadaan Patel–Teja (PT)  adalah EOS kubik tiga parameter yang mengg
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{62}
+    - \frac{a(T)}{v(v+b) + c(v-b)}\tag{66}
 \]
 
 
@@ -3212,7 +3317,7 @@ Parameter tarik yang bergantung pada suhu adalah
 \[
 a(T) = a(T_{\mathrm{c}})\,\alpha(T),
   \qquad
-  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{63}
+  \alpha(T) = \left[1 + F\!\left(1 - \sqrt{\frac{T}{T_{\mathrm{c}}}}\right)\right]^{2}\tag{67}
 \]
 
 
@@ -3222,7 +3327,7 @@ dengan parameter spesifik zat $F$ dikorelasikan dengan faktor asentrik $\omega$:
 <a id="eq:pt_F"></a>
 
 \[
-F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{64}
+F = 0.452413 + 1.30982\,\omega - 0.295937\,\omega^{2}\tag{68}
 \]
 
 
@@ -3238,7 +3343,7 @@ a(T_{\mathrm{c}}) = \Omega_{a}\,\frac{R^{2}T_{\mathrm{c}}^{2}}{P_{\mathrm{c}}},
   \quad
   b = \Omega_{b}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}},
   \quad
-  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{65}
+  c = \Omega_{c}\,\frac{RT_{\mathrm{c}}}{P_{\mathrm{c}}}\tag{69}
 \]
 
 
@@ -3254,7 +3359,7 @@ Parameter tak berdimensi $\Omega_{b}$ dan $\Omega_{a}$ memenuhi:
   \Omega_{c} = 1 - 3\zeta_{\mathrm{c}},
   \quad
   \Omega_{a} = 3\zeta_{\mathrm{c}}^{2} + 3(1-2\zeta_{\mathrm{c}})\Omega_{b}
-             + \Omega_{b}^{2} + \Omega_{c}\tag{66}
+             + \Omega_{b}^{2} + \Omega_{c}\tag{70}
 \]
 
 
@@ -3301,7 +3406,7 @@ Parameter EOS Patel–Teja
 
 #### Persamaan Keadaan Schmidt–Wenzel {#sec:sw}
 
-##### Ikhtisar {#ikhtisar-88}
+##### Ikhtisar {#ikhtisar-89}
 
 EOS Schmidt–Wenzel (SW)  adalah persamaan kubik tiga parameter yang memasukkan faktor asentrik $\omega$ secara langsung ke dalam suku volume tolak/tarik, sehingga menghasilkan satu bentuk EOS yang bergantung pada faktor asentrik:
 
@@ -3310,7 +3415,7 @@ EOS Schmidt–Wenzel (SW)  adalah persamaan kubik tiga parameter yang memasukka
 
 \[
 P = \frac{RT}{v - b}
-    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{67}
+    - \frac{a(T)}{v^{2} + (1 + 3\omega)\,b\,v - 3\omega\,b^{2}}\tag{71}
 \]
 
 
@@ -3350,11 +3455,11 @@ dengan $\Omega_{a}$ dan $\Omega_{b}$ adalah akar kondisi kritikalitas yang berga
 
 ##### Aturan Pencampuran
 
-Aturan pencampuran satu fluida van der Waals yang sama seperti pada Persamaan [65](#eq:pt_abc)–[66](#eq:pt_omega) dipakai, dengan $\omega$ dievaluasi pada faktor asentrik rata-rata campuran $\bar\omega = \sum_{i}x_{i}\omega_{i}$.
+Aturan pencampuran satu fluida van der Waals yang sama seperti pada Persamaan [69](#eq:pt_abc)–[70](#eq:pt_omega) dipakai, dengan $\omega$ dievaluasi pada faktor asentrik rata-rata campuran $\bar\omega = \sum_{i}x_{i}\omega_{i}$.
 
 #### Persamaan Keadaan Cubic-Plus-Association (CPA) {#sec:cpa}
 
-##### Ikhtisar {#ikhtisar-89}
+##### Ikhtisar {#ikhtisar-90}
 
 EOS Cubic-Plus-Association (CPA), yang diusulkan oleh Kontogeorgis dkk. , menggabungkan EOS kubik standar dengan suku asosiasi dari teori perturbasi orde pertama Wertheim . Dua varian tersedia bergantung pada kubik yang mendasarinya:
 
@@ -3368,7 +3473,7 @@ Ekspresi tekanannya adalah
 <a id="eq:cpa_pressure"></a>
 
 \[
-P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{68}
+P = P_{\mathrm{cubic}}(T,v) + P_{\mathrm{assoc}}(T,v,\mathbf{x})\tag{72}
 \]
 
 
@@ -3404,7 +3509,7 @@ Energi Helmholtz residual dari asosiasi adalah :
 \[
 \frac{A^{\mathrm{assoc}}}{NkT}
   = \sum_{i} x_{i} \sum_{A_{i}}
-    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{69}
+    \left[\ln X^{A_{i}} - \frac{X^{A_{i}}}{2} + \frac{1}{2}\right]\tag{73}
 \]
 
 
@@ -3415,7 +3520,7 @@ dengan $X^{A_{i}}$ adalah fraksi monomer pada situs asosiasi $A$ dari spesies $i
 
 \[
 X^{A_{i}} = \frac{1}{1 + \rho\displaystyle\sum_{j}x_{j}
-                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{70}
+                        \sum_{B_{j}} X^{B_{j}}\,\Delta^{A_{i}B_{j}}}\tag{74}
 \]
 
 
@@ -3429,7 +3534,7 @@ Kekuatan asosiasi antara situs $A_{i}$ dan $B_{j}$ adalah
 \[
 \Delta^{A_{i}B_{j}}
   = g^{\mathrm{hs}}(\bar{\sigma})\,b_{ij}\,\beta^{A_{i}B_{j}}
-    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{71}
+    \left[\exp\!\left(\frac{\varepsilon^{A_{i}B_{j}}}{kT}\right) - 1\right]\tag{75}
 \]
 
 
@@ -3437,7 +3542,7 @@ dengan $g^{\mathrm{hs}}$ adalah fungsi distribusi radial pada kontak untuk bola 
 
 ##### Skema Asosiasi
 
-Skema asosiasi yang umum beserta jenis situsnya tercantum pada Tabel [34](#tab:cpa_schemes).
+Skema asosiasi yang umum beserta jenis situsnya tercantum pada Tabel [35](#tab:cpa_schemes).
 
 
 
@@ -3452,7 +3557,7 @@ Skema asosiasi yang umum beserta jenis situsnya tercantum pada Tabel [34](#tab:
 | 4C    | 2             | 2              |
 | 1A    | 1             | 0 (inert)      |
 
-Tabel 34: Skema asosiasi standar yang dipakai pada CPA
+Tabel 35: Skema asosiasi standar yang dipakai pada CPA
 
 
 
@@ -3462,7 +3567,7 @@ Setiap senyawa yang berasosiasi memerlukan lima parameter CPA: $a_{0}$ (J$\cdot$
 
 #### Teori Fluida Asosiasi Statistik Rantai Terperturbasi (PC-SAFT) {#sec:pcsaft}
 
-##### Ikhtisar {#ikhtisar-90}
+##### Ikhtisar {#ikhtisar-91}
 
 EOS Perturbed-Chain SAFT (PC-SAFT) dari Gross & Sadowski  memodelkan molekul sebagai rantai segmen bola keras dengan interaksi dispersif (van der Waals) dan asosiatif. Energi Helmholtz residual total per mol adalah
 
@@ -3525,7 +3630,7 @@ dengan aturan kombinasi Lorentz–Berthelot $\sigma_{ij} = (\sigma_{i}+\sigma_{j
 
 ##### Suku Asosiasi
 
-Suku asosiasi mengikuti Persamaan [69](#eq:cpa_assoc)–[71](#eq:cpa_delta) dengan fungsi distribusi radial rantai keras $g^{\mathrm{hc}}$ menggantikan $g^{\mathrm{hs}}$, dan memakai aturan kombinasi tipe SAFT untuk pasangan yang berasosiasi silang .
+Suku asosiasi mengikuti Persamaan [73](#eq:cpa_assoc)–[75](#eq:cpa_delta) dengan fungsi distribusi radial rantai keras $g^{\mathrm{hc}}$ menggantikan $g^{\mathrm{hs}}$, dan memakai aturan kombinasi tipe SAFT untuk pasangan yang berasosiasi silang .
 
 ##### Parameter Komponen Murni
 
@@ -3533,7 +3638,7 @@ Setiap molekul yang tidak berasosiasi memerlukan tiga parameter komponen murni: 
 
 #### Persamaan Keadaan PC-SAFT Sederhana (SPC-SAFT) {#sec:spcsaft}
 
-##### Ikhtisar {#ikhtisar-91}
+##### Ikhtisar {#ikhtisar-92}
 
 SPC-SAFT  mempertahankan suku rantai dan asosiasi PC-SAFT tetapi mengganti dispersi perturbasi orde kedua penuh dengan ekspresi orde pertama yang disederhanakan berdasarkan pendekatan medan rata-rata. Energi Helmholtz residualnya adalah
 
@@ -3559,7 +3664,7 @@ Formulasi ini mengurangi biaya komputasi sekaligus mempertahankan akurasi untuk 
 
 #### Persamaan Keadaan SAFT-VR Mie {#sec:saftvrmie}
 
-##### Ikhtisar {#ikhtisar-92}
+##### Ikhtisar {#ikhtisar-93}
 
 EOS SAFT-VR Mie dari Lafitte dkk.  memakai potensial pasangan Mie umum sebagai pengganti potensial bola keras/sumur persegi pada varian SAFT sebelumnya. Hal ini memberikan derajat kebebasan tambahan dalam memodelkan “kelembutan” inti tolak dan rentang sumur tarik.
 
@@ -3578,7 +3683,7 @@ u(r) = C\,\varepsilon
   \right],
   \quad
   C = \frac{\lambda_{r}}{\lambda_{r}-\lambda_{a}}
-      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{72}
+      \left(\frac{\lambda_{r}}{\lambda_{a}}\right)^{\!\lambda_{a}/(\lambda_{r}-\lambda_{a})}\tag{76}
 \]
 
 
@@ -3593,7 +3698,7 @@ Energi Helmholtz residual total per mol adalah
 
 \[
 \tilde{a}^{\mathrm{res}}
-  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{73}
+  = \tilde{a}^{\mathrm{mono}} + \tilde{a}^{\mathrm{chain}} + \tilde{a}^{\mathrm{assoc}}\tag{77}
 \]
 
 
@@ -3642,7 +3747,7 @@ Parameter komponen murni SAFT-VR Mie
 
 #### Persamaan Keadaan SAFT-VRQ Mie {#sec:saftvrqmie}
 
-##### Ikhtisar {#ikhtisar-93}
+##### Ikhtisar {#ikhtisar-94}
 
 SAFT-VRQ Mie  memperluas SAFT-VR Mie ke efek mekanika kuantum yang relevan untuk molekul ringan seperti $\ce{H2}$, $\ce{D2}$, $\ce{He}$, dan $\ce{Ne}$. Koreksi kuantum dimasukkan melalui pendekatan perturbasi Feynman–Hibbs (FH) .
 
@@ -3655,7 +3760,7 @@ Potensial pasangan efektif pada orde pertama dalam panjang gelombang termal de 
 
 \[
 u^{\mathrm{FH1}}(r) = u^{\mathrm{Mie}}(r)
-    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{74}
+    + \frac{\hbar^{2}}{24\mu\,kT}\nabla^{2}u^{\mathrm{Mie}}(r)\tag{78}
 \]
 
 
@@ -3689,7 +3794,7 @@ $Q$ yang lebih besar (massa lebih kecil, sumur potensial lebih kecil) menunjukka
 
 #### Persamaan Benedict–Webb–Rubin Termodifikasi (MBWR) {#sec:mbwr}
 
-##### Ikhtisar {#ikhtisar-94}
+##### Ikhtisar {#ikhtisar-95}
 
 Persamaan Modified Benedict–Webb–Rubin (MBWR) adalah EOS multiparameter berakurasi tinggi yang dinyatakan sebagai deret pangkat dalam densitas molar $\rho$. Dua varian tersedia di pustaka ThermoPack:
 
@@ -3707,7 +3812,7 @@ Tekanannya adalah :
 \[
 P = \rho RT + \sum_{n=2}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{75}
+      \sum_{n=1}^{5} a_{n+9}(T)\,\rho^{2n-1}\tag{79}
 \]
 
 
@@ -3732,7 +3837,7 @@ Persamaan Younglove–Ely MBWR32  memakai 32 suku:
 \[
 P = \sum_{n=1}^{9} a_{n}(T)\,\rho^{n}
     + \exp\!\left(-\gamma\rho^{2}\right)
-      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{76}
+      \sum_{n=10}^{15} a_{n}(T)\,\rho^{2n-21}\tag{80}
 \]
 
 
@@ -3740,7 +3845,7 @@ Koefisien $a_{n}$ adalah fungsi polinomial dari $1/T$ dengan hingga lima suku ma
 
 ##### Properti Turunan
 
-Semua properti termodinamika diturunkan secara analitik dari Persamaan [75](#eq:mbwr19)–[76](#eq:mbwr32) melalui identitas termodinamika standar. Energi Helmholtz residual diperoleh dengan integrasi:
+Semua properti termodinamika diturunkan secara analitik dari Persamaan [79](#eq:mbwr19)–[80](#eq:mbwr32) melalui identitas termodinamika standar. Energi Helmholtz residual diperoleh dengan integrasi:
 
 
 \[
@@ -3751,7 +3856,7 @@ Semua properti termodinamika diturunkan secara analitik dari Persamaan [75](#eq
 
 #### Persamaan Keadaan Multiparameter NIST (NIST-MEOS) {#sec:nistmeos}
 
-##### Ikhtisar {#ikhtisar-95}
+##### Ikhtisar {#ikhtisar-96}
 
 Persamaan keadaan multiparameter NIST, yang dikembangkan terutama oleh Span, Lemmon, Wagner, dan rekan-rekannya , merepresentasikan akurasi termodinamika fluida murni yang paling mutakhir. Persamaan ini dirumuskan sebagai fungsi eksplisit dari energi Helmholtz tereduksi $\alpha(\delta,\tau)$:
 
@@ -3760,7 +3865,7 @@ Persamaan keadaan multiparameter NIST, yang dikembangkan terutama oleh Span, Lem
 
 \[
 \frac{A(\rho,T)}{RT} = \alpha(\delta,\tau)
-    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{77}
+    = \alpha^{\mathrm{o}}(\delta,\tau) + \alpha^{\mathrm{r}}(\delta,\tau)\tag{81}
 \]
 
 
@@ -3776,7 +3881,7 @@ Kontribusi Helmholtz gas ideal adalah :
 \[
 \alpha^{\mathrm{o}}(\delta,\tau)
   = \ln\delta + a_{1} + a_{2}\tau + a_{3}\ln\tau
-  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{78}
+  + \sum_{k=4}^{K} a_{k}\ln\!\left[1 - \exp(-\vartheta_{k}\tau)\right]\tag{82}
 \]
 
 
@@ -3795,7 +3900,7 @@ Energi Helmholtz residual adalah fungsional multisuku dengan bentuk:
   + \sum_{k=K_{1}+1}^{K_{2}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
     \exp(-\delta^{c_{k}})
   + \sum_{k=K_{2}+1}^{K_{3}} n_{k}\,\delta^{d_{k}}\,\tau^{t_{k}}
-    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{79}
+    \exp\!\left[-\eta_{k}(\delta-\varepsilon_{k})^{2}-\beta_{k}(\tau-\gamma_{k})^{2}\right]\tag{83}
 \]
 
 
