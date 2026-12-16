@@ -19724,8 +19724,8 @@ msgid "Compounds and Data"
 msgstr "Компоненты и данные"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
-msgstr "Создавайте компоненты и твёрдые вещества, подбирайте параметры взаимодействия и управляйте базами компонентов."
+msgid "Create compounds and solids, characterize oils and polymers, regress interaction parameters and manage the compound databases."
+msgstr "Создавайте компоненты и твёрдые вещества, характеризуйте нефти и полимеры, подбирайте параметры взаимодействия и управляйте базами компонентов."
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
 msgid "Steady State"
@@ -29778,6 +29778,9 @@ msgstr "[Только устаревший режим] Переопределя�
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Только устаревший режим] Если температура сепарации переопределена, введите нужное значение."
+
+#~ msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
+#~ msgstr "Создавайте компоненты и твёрдые вещества, подбирайте параметры взаимодействия и управляйте базами компонентов."
 
 #~ msgid "Get the Groups from the DDB"
 #~ msgstr "Получить группы из DDB"

@@ -19631,7 +19631,7 @@ msgid "Compounds and Data"
 msgstr ""
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
+msgid "Create compounds and solids, characterize oils and polymers, regress interaction parameters and manage the compound databases."
 msgstr ""
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb

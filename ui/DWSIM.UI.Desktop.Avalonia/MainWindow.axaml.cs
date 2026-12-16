@@ -287,6 +287,14 @@ public partial class MainWindow : Window
         view.ShowDataRegression(loadFromFile);
     }
 
+    /// <summary>Opens the Fluid Characterization wizard over a new simulation with the Peng-Robinson package, for the welcome screen.</summary>
+    internal async void OpenFluidCharacterization()
+    {
+        var view = AddDocument("");
+        await view.NewWithoutWizardAsync();
+        view.ShowFluidCharacterization();
+    }
+
     /// <summary>
     /// Opens the Compound Creator over a new, empty simulation, for the welcome screen and for a study file.
     /// <paramref name="studyPath"/> opens a study, and <paramref name="start"/> picks a starting point.

@@ -19689,8 +19689,8 @@ msgid "Compounds and Data"
 msgstr "Compuestos y datos"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
-msgstr "Cree compuestos y sólidos, haga la regresión de parámetros de interacción y gestione las bases de datos de compuestos."
+msgid "Create compounds and solids, characterize oils and polymers, regress interaction parameters and manage the compound databases."
+msgstr "Cree compuestos y sólidos, caracterice petróleos y polímeros, haga la regresión de parámetros de interacción y gestione las bases de datos de compuestos."
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
 msgid "Steady State"
@@ -29743,6 +29743,9 @@ msgstr "[Solo modo heredado] Anula la temperatura de separación. Para activar e
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Solo modo heredado] Si se anula la temperatura de separación, introduzca el valor deseado."
+
+#~ msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
+#~ msgstr "Cree compuestos y sólidos, haga la regresión de parámetros de interacción y gestione las bases de datos de compuestos."
 
 #~ msgid "Get the Groups from the DDB"
 #~ msgstr "Obtener los grupos de la DDB"

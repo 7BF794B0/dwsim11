@@ -19654,8 +19654,8 @@ msgid "Compounds and Data"
 msgstr "组分与数据"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
-msgstr "创建组分和固体，回归交互参数，并管理组分数据库。"
+msgid "Create compounds and solids, characterize oils and polymers, regress interaction parameters and manage the compound databases."
+msgstr "创建组分和固体，表征油品和聚合物，回归交互参数，并管理组分数据库。"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
 msgid "Steady State"
@@ -29708,6 +29708,9 @@ msgstr "[仅限旧版模式] 覆盖分离温度。启用此设置需要将一个
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[仅限旧版模式] 如果覆盖了分离温度，请输入所需的值。"
+
+#~ msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
+#~ msgstr "创建组分和固体，回归交互参数，并管理组分数据库。"
 
 #~ msgid "Get the Groups from the DDB"
 #~ msgstr "从 DDB 获取基团"

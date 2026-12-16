@@ -194,6 +194,8 @@ internal static class AvaloniaWelcomeHandlers
                     L10n.T("Make a compound from its structure, from the properties you know or from a source, or make a solid, a biomass or a black oil.")),
                 new WelcomeChooser.Option(Glyph.Open, L10n.T("Open a Compound Creator Study"),
                     L10n.T("Continue a compound that you saved as a Compound Creator study.")),
+                new WelcomeChooser.Option(Glyph.Drop, L10n.T("Fluid Characterization"),
+                    L10n.T("Split an oil or a polymer into pseudocomponents from a distillation curve or its bulk properties.")),
                 new WelcomeChooser.Option(Glyph.Chart, L10n.T("Create New Data Regression Study"),
                     L10n.T("Fit interaction parameters to experimental phase equilibrium data.")),
                 new WelcomeChooser.Option(Glyph.Open, L10n.T("Load Study from File"),
@@ -204,9 +206,10 @@ internal static class AvaloniaWelcomeHandlers
             {
                 case 0: w.OpenCompoundCreator(); break;
                 case 1: w.OpenCompoundCreator(start: DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartOpen); break;
-                case 2: w.OpenRegression(loadFromFile: false); break;
-                case 3: w.OpenRegression(loadFromFile: true); break;
-                case 4: await new DatabaseManagerWindow().ShowDialog(w); break;
+                case 2: w.OpenFluidCharacterization(); break;
+                case 3: w.OpenRegression(loadFromFile: false); break;
+                case 4: w.OpenRegression(loadFromFile: true); break;
+                case 5: await new DatabaseManagerWindow().ShowDialog(w); break;
             }
         }));
     }

@@ -19689,8 +19689,8 @@ msgid "Compounds and Data"
 msgstr "Komponenten und Daten"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
-msgstr "Legen Sie Komponenten und Feststoffe an, passen Sie Wechselwirkungsparameter an und verwalten Sie die Komponentendatenbanken."
+msgid "Create compounds and solids, characterize oils and polymers, regress interaction parameters and manage the compound databases."
+msgstr "Legen Sie Komponenten und Feststoffe an, charakterisieren Sie Öle und Polymere, passen Sie Wechselwirkungsparameter an und verwalten Sie die Komponentendatenbanken."
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
 msgid "Steady State"
@@ -29743,6 +29743,9 @@ msgstr "[Nur Legacy-Modus] Überschreibt die Trenntemperatur. Für diese Einstel
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Nur Legacy-Modus] Wenn die Trenntemperatur überschrieben wird, geben Sie den gewünschten Wert ein."
+
+#~ msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
+#~ msgstr "Legen Sie Komponenten und Feststoffe an, passen Sie Wechselwirkungsparameter an und verwalten Sie die Komponentendatenbanken."
 
 #~ msgid "Get the Groups from the DDB"
 #~ msgstr "Gruppen aus der DDB abrufen"

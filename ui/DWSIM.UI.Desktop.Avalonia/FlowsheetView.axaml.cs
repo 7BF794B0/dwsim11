@@ -107,6 +107,17 @@ public partial class FlowsheetView : UserControl
         _ = CompoundCreatorActions.ShowAsync(HostWindow, _flowsheet, studyPath, start);
     }
 
+    /// <summary>
+    /// Opens the Fluid Characterization wizard over this simulation, for the welcome screen. When the simulation
+    /// doesn't have a property package, it adds the Peng-Robinson package first.
+    /// </summary>
+    public void ShowFluidCharacterization()
+    {
+        if (_flowsheet == null || HostWindow is not Window owner) return;
+        if (_flowsheet.PropertyPackages.Count == 0) _flowsheet.CreateAndAddPropertyPackage("Peng-Robinson (PR)");
+        _ = FluidCharacterizationActions.ShowAsync(owner, _flowsheet);
+    }
+
     /// <summary>Opens the data regression tool over this simulation, for the welcome screen.</summary>
     public void ShowDataRegression(bool loadFromFile)
     {

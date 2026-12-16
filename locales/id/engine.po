@@ -19654,8 +19654,8 @@ msgid "Compounds and Data"
 msgstr "Senyawa dan Data"
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeCatalog.vb
-msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
-msgstr "Buat senyawa dan padatan, regresikan parameter interaksi, dan kelola basis data senyawa."
+msgid "Create compounds and solids, characterize oils and polymers, regress interaction parameters and manage the compound databases."
+msgstr "Buat senyawa dan padatan, karakterisasi minyak dan polimer, regresikan parameter interaksi, dan kelola basis data senyawa."
 
 #: engine/DWSIM.SharedClasses/Welcome/WelcomeExamples.vb
 msgid "Steady State"
@@ -29708,6 +29708,9 @@ msgstr "[Hanya mode lama] Menimpa suhu pemisahan. Untuk mengaktifkan pengaturan 
 #: engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "[Legacy mode only] If the separation temperature is overriden, enter the desired value."
 msgstr "[Hanya mode lama] Jika suhu pemisahan ditimpa, masukkan nilai yang diinginkan."
+
+#~ msgid "Create compounds and solids, regress interaction parameters and manage the compound databases."
+#~ msgstr "Buat senyawa dan padatan, regresikan parameter interaksi, dan kelola basis data senyawa."
 
 #~ msgid "Get the Groups from the DDB"
 #~ msgstr "Ambil Gugus dari DDB"

@@ -147,7 +147,7 @@ Namespace Welcome
                     .Description = L10n.T("Build an operator training simulator from a dynamic flowsheet, with an HMI and guided exercises.")},
                 New WelcomeCard With {.Id = CompoundsData, .Group = WelcomeGroup.Data, .Picture = "compounds-data",
                     .Title = L10n.T("Compounds and Data"),
-                    .Description = L10n.T("Create compounds and solids, regress interaction parameters and manage the compound databases.")}
+                    .Description = L10n.T("Create compounds and solids, characterize oils and polymers, regress interaction parameters and manage the compound databases.")}
             }
         End Function
 

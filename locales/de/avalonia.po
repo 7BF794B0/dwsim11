@@ -9411,6 +9411,14 @@ msgid "Continue a compound that you saved as a Compound Creator study."
 msgstr "Arbeiten Sie an einer Komponente weiter, die Sie als Studie des Komponenten-Editors gespeichert haben."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+msgid "Fluid Characterization"
+msgstr "Fluidcharakterisierung"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+msgid "Split an oil or a polymer into pseudocomponents from a distillation curve or its bulk properties."
+msgstr "Ein Öl oder Polymer anhand der Destillationskurve oder der Bulk-Eigenschaften in Pseudokomponenten zerlegen."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Create New Data Regression Study"
 msgstr "Neue Datenregressionsstudie erstellen"
 

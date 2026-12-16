@@ -9405,6 +9405,14 @@ msgid "Continue a compound that you saved as a Compound Creator study."
 msgstr "繼續編輯您儲存為化合物建立器研究的化合物。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+msgid "Fluid Characterization"
+msgstr "流體表徵"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
+msgid "Split an oil or a polymer into pseudocomponents from a distillation curve or its bulk properties."
+msgstr "根據蒸餾曲線或整體性質將油品或聚合物劃分為虛擬組分。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Create New Data Regression Study"
 msgstr "新建資料迴歸研究"
 
