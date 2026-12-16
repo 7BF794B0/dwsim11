@@ -227,14 +227,21 @@ Namespace GraphicObjects.Tables
 
             m_items = New Dictionary(Of String, List(Of NodeItem))
 
-            Dim objectstoremove, propstoremove, objectstoadd As New List(Of String)
+            Dim objectstoremove, propstoremove As New List(Of String)
+            Dim objectstoadd As New List(Of KeyValuePair(Of String, Boolean))
+            Dim renames As New Dictionary(Of String, String)
 
             For Each kvp As KeyValuePair(Of String, Boolean) In m_objectlist
                 If Flowsheet.GetFlowsheetSimulationObject(kvp.Key) Is Nothing Then
                     If TagsAndIDs.ContainsKey(kvp.Key) Then
                         If Flowsheet.SimulationObjects.ContainsKey(TagsAndIDs(kvp.Key)) Then
                             Dim obj = Flowsheet.SimulationObjects(TagsAndIDs(kvp.Key))
-                            If obj IsNot Nothing Then objectstoadd.Add(obj.GraphicObject.Tag)
+                            If obj IsNot Nothing Then
+                                ' the object is still there under the same internal name: only its tag
+                                ' changed. Remember the new tag and the tick state it had.
+                                objectstoadd.Add(New KeyValuePair(Of String, Boolean)(obj.GraphicObject.Tag, kvp.Value))
+                                renames.Add(kvp.Key, obj.GraphicObject.Tag)
+                            End If
                         End If
                     End If
                     objectstoremove.Add(kvp.Key)
@@ -246,7 +253,12 @@ Namespace GraphicObjects.Tables
             Next
 
             For i As Integer = 0 To objectstoadd.Count - 1
-                m_objectlist.Add(objectstoadd(i), True)
+                ' a tag may already be there when two objects now share it (the rename dialogs do not
+                ' refuse a duplicate tag); adding it again would throw out of Update(), so the
+                ' existing entry wins and the duplicate stays out of the table.
+                If Not m_objectlist.ContainsKey(objectstoadd(i).Key) Then
+                    m_objectlist.Add(objectstoadd(i).Key, objectstoadd(i).Value)
+                End If
             Next
 
             TagsAndIDs = New Dictionary(Of String, String)()
@@ -307,31 +319,44 @@ Namespace GraphicObjects.Tables
 
             If m_sortableitems Is Nothing Then m_sortableitems = New ArrayList
 
-            ' The list of sort options is filled only when the editor reads it, so an empty list doesn't make the choice invalid.
-            If m_sortby <> "Custom" AndAlso m_sortableitems.Count > 0 AndAlso Not m_sortableitems.Contains(m_sortby) Then m_sortby = "Name | DESC"
+            ' Validate against the current list, not the one the editor last left behind: a table
+            ' built and saved without its editor ever opening had no list at all, so a Custom sort
+            ' (or a property sort) fell back to "Name | DESC" every time the file was reloaded.
+            ' The list saved with the file is accepted too: a property sort is stored under its
+            ' translated label, so a table saved in one UI language must keep its sort in another.
+            Dim savedSortableItems As New ArrayList()
+            savedSortableItems.AddRange(m_sortableitems)
+            If Not SortableItems.Contains(m_sortby) AndAlso Not savedSortableItems.Contains(m_sortby) Then
+                m_sortby = "Name | DESC"
+            End If
 
             If m_sortedlist Is Nothing Then m_sortedlist = New List(Of String)
 
+            ' A rename changes a stored key, not the object: put the new tag in the slot the old one
+            ' had, otherwise the column jumps to the last position of the user's own order.
+            If renames.Count > 0 Then
+                Dim renamedOrder As New List(Of String)
+                For Each s As String In m_sortedlist
+                    Dim newtag As String = Nothing
+                    If renames.TryGetValue(s, newtag) AndAlso Not renamedOrder.Contains(newtag) Then
+                        renamedOrder.Add(newtag)
+                    Else
+                        renamedOrder.Add(s)
+                    End If
+                Next
+                m_sortedlist = renamedOrder
+            End If
+
             If m_sortby = "Custom" Then
 
-                For i As Integer = 0 To objectstoremove.Count - 1
-                    If m_sortedlist.Contains(objectstoremove(i)) Then m_sortedlist.Remove(objectstoremove(i))
-                Next
+                ' Keep the order the user set. Remove the objects that are no longer shown (deleted
+                ' or unticked) and append the ones added since the order was last edited - otherwise
+                ' a newly ticked stream would never appear in a Custom-sorted table, and a list that
+                ' was never populated would leave the table blank.
+                m_sortedlist.RemoveAll(Function(s As String) Not m_objectlist.ContainsKey(s) OrElse m_objectlist(s) = False)
 
-                objectstoremove = New List(Of String)
-
-                For Each s As String In m_sortedlist
-                    Dim ticked As Boolean = False
-                    If Not m_objectlist.TryGetValue(s, ticked) OrElse Not ticked OrElse Not m_items.ContainsKey(s) Then objectstoremove.Add(s)
-                Next
-
-                For i As Integer = 0 To objectstoremove.Count - 1
-                    If m_sortedlist.Contains(objectstoremove(i)) Then m_sortedlist.Remove(objectstoremove(i))
-                Next
-
-                ' An object ticked while the order is custom goes to the end of the order.
-                For Each s As String In m_items.Keys
-                    If Not m_sortedlist.Contains(s) Then m_sortedlist.Add(s)
+                For Each kvp As KeyValuePair(Of String, Boolean) In m_objectlist
+                    If kvp.Value AndAlso Not m_sortedlist.Contains(kvp.Key) Then m_sortedlist.Add(kvp.Key)
                 Next
 
             Else
