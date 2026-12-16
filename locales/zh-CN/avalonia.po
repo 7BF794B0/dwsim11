@@ -2680,7 +2680,7 @@ msgstr "本地相平衡数据库尚未安装。现在下载该数据库吗（约
 msgid "The database wasn't installed."
 msgstr "数据库未能安装。"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Data Regression"
 msgstr "数据回归"
 
@@ -9389,20 +9389,12 @@ msgid "What do you want to create or manage?"
 msgstr "您想创建或管理什么？"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Create New Compound with Wizard"
-msgstr "使用向导创建新组分"
+msgid "Compound Creator"
+msgstr "化合物创建器"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Make a compound from its structure, from the properties you know or from a source, or make a solid, a biomass or a black oil."
-msgstr "根据结构、已知性质或数据源创建化合物，或创建固体、生物质或黑油。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a Compound Creator Study"
-msgstr "打开化合物创建器研究"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Continue a compound that you saved as a Compound Creator study."
-msgstr "继续编辑您保存为化合物创建器研究的化合物。"
+msgid "Create a compound, a solid, a biomass or a black oil from its structure, its properties or a source."
+msgstr "根据结构、性质或数据源创建组分、固体、生物质或黑油。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Fluid Characterization"
@@ -9413,20 +9405,8 @@ msgid "Split an oil or a polymer into pseudocomponents from a distillation curve
 msgstr "根据蒸馏曲线或整体性质将油品或聚合物划分为虚拟组分。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Create New Data Regression Study"
-msgstr "新建数据回归研究"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Fit interaction parameters to experimental phase equilibrium data."
-msgstr "将相互作用参数拟合到相平衡实验数据。"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Load Study from File"
-msgstr "从文件加载研究"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a data regression study that you saved before."
-msgstr "打开您之前保存的数据回归研究。"
+msgid "Regress the interaction parameters of a property package from experimental data."
+msgstr "根据实验数据回归物性包的相互作用参数。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Manage User Databases..."
@@ -14120,6 +14100,30 @@ msgstr "复制为 [{0}]"
 msgid "Step {0} of {1} - {2}"
 msgstr "第 {0} 步，共 {1} 步 - {2}"
 
+#~ msgid "Create New Compound with Wizard"
+#~ msgstr "使用向导创建新组分"
+
+#~ msgid "Make a compound from its structure, from the properties you know or from a source, or make a solid, a biomass or a black oil."
+#~ msgstr "根据结构、已知性质或数据源创建化合物，或创建固体、生物质或黑油。"
+
+#~ msgid "Open a Compound Creator Study"
+#~ msgstr "打开化合物创建器研究"
+
+#~ msgid "Continue a compound that you saved as a Compound Creator study."
+#~ msgstr "继续编辑您保存为化合物创建器研究的化合物。"
+
+#~ msgid "Create New Data Regression Study"
+#~ msgstr "新建数据回归研究"
+
+#~ msgid "Fit interaction parameters to experimental phase equilibrium data."
+#~ msgstr "将相互作用参数拟合到相平衡实验数据。"
+
+#~ msgid "Load Study from File"
+#~ msgstr "从文件加载研究"
+
+#~ msgid "Open a data regression study that you saved before."
+#~ msgstr "打开您之前保存的数据回归研究。"
+
 #~ msgid "Indicator"
 #~ msgstr "指示器"
 
@@ -14999,9 +15003,6 @@ msgstr "第 {0} 步，共 {1} 步 - {2}"
 
 #~ msgid "Enter at least one lab point (P, T, Rs/Bo/Visc) or a measured bubble point."
 #~ msgstr "请至少输入一个实验室数据点（P、T、Rs/Bo/Visc）或一个实测泡点。"
-
-#~ msgid "Compound Creator"
-#~ msgstr "化合物创建器"
 
 #~ msgid "Save to User Database..."
 #~ msgstr "保存到用户数据库..."

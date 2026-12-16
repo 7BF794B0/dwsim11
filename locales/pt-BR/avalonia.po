@@ -2680,7 +2680,7 @@ msgstr "O banco de dados local de equilíbrio de fases não está instalado. Bai
 msgid "The database wasn't installed."
 msgstr "O banco de dados não foi instalado."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Data Regression"
 msgstr "Regressão de Dados"
 
@@ -9394,20 +9394,12 @@ msgid "What do you want to create or manage?"
 msgstr "O que você quer criar ou gerenciar?"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Create New Compound with Wizard"
-msgstr "Criar um Novo Componente com o Assistente"
+msgid "Compound Creator"
+msgstr "Criador de Compostos"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Make a compound from its structure, from the properties you know or from a source, or make a solid, a biomass or a black oil."
-msgstr "Crie um composto a partir da estrutura, das propriedades que você conhece ou de uma fonte, ou crie um sólido, uma biomassa ou um black oil."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a Compound Creator Study"
-msgstr "Abrir um Estudo do Criador de Compostos"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Continue a compound that you saved as a Compound Creator study."
-msgstr "Continue um composto que você salvou como estudo do Criador de Compostos."
+msgid "Create a compound, a solid, a biomass or a black oil from its structure, its properties or a source."
+msgstr "Criar um componente, um sólido, uma biomassa ou um black oil a partir da estrutura, das propriedades ou de uma fonte."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Fluid Characterization"
@@ -9418,20 +9410,8 @@ msgid "Split an oil or a polymer into pseudocomponents from a distillation curve
 msgstr "Dividir um óleo ou polímero em pseudocomponentes a partir da curva de destilação ou das propriedades globais."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Create New Data Regression Study"
-msgstr "Criar Novo Estudo de Regressão de Dados"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Fit interaction parameters to experimental phase equilibrium data."
-msgstr "Ajuste parâmetros de interação a dados experimentais de equilíbrio de fases."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Load Study from File"
-msgstr "Carregar Estudo de Arquivo"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a data regression study that you saved before."
-msgstr "Abra um estudo de regressão de dados que você salvou antes."
+msgid "Regress the interaction parameters of a property package from experimental data."
+msgstr "Regredir os parâmetros de interação de um pacote de propriedades a partir de dados experimentais."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Manage User Databases..."
@@ -14127,6 +14107,30 @@ msgstr "Copiar como [{0}]"
 msgid "Step {0} of {1} - {2}"
 msgstr "Etapa {0} de {1} - {2}"
 
+#~ msgid "Create New Compound with Wizard"
+#~ msgstr "Criar um Novo Componente com o Assistente"
+
+#~ msgid "Make a compound from its structure, from the properties you know or from a source, or make a solid, a biomass or a black oil."
+#~ msgstr "Crie um composto a partir da estrutura, das propriedades que você conhece ou de uma fonte, ou crie um sólido, uma biomassa ou um black oil."
+
+#~ msgid "Open a Compound Creator Study"
+#~ msgstr "Abrir um Estudo do Criador de Compostos"
+
+#~ msgid "Continue a compound that you saved as a Compound Creator study."
+#~ msgstr "Continue um composto que você salvou como estudo do Criador de Compostos."
+
+#~ msgid "Create New Data Regression Study"
+#~ msgstr "Criar Novo Estudo de Regressão de Dados"
+
+#~ msgid "Fit interaction parameters to experimental phase equilibrium data."
+#~ msgstr "Ajuste parâmetros de interação a dados experimentais de equilíbrio de fases."
+
+#~ msgid "Load Study from File"
+#~ msgstr "Carregar Estudo de Arquivo"
+
+#~ msgid "Open a data regression study that you saved before."
+#~ msgstr "Abra um estudo de regressão de dados que você salvou antes."
+
 #~ msgid "Indicator"
 #~ msgstr "Indicador"
 
@@ -15006,9 +15010,6 @@ msgstr "Etapa {0} de {1} - {2}"
 
 #~ msgid "Enter at least one lab point (P, T, Rs/Bo/Visc) or a measured bubble point."
 #~ msgstr "Informe pelo menos um ponto de laboratório (P, T, Rs/Bo/Visc) ou um ponto de bolha medido."
-
-#~ msgid "Compound Creator"
-#~ msgstr "Criador de Compostos"
 
 #~ msgid "Save to User Database..."
 #~ msgstr "Salvar no Banco de Dados do Usuário..."

@@ -2616,7 +2616,7 @@ msgstr ""
 msgid "The database wasn't installed."
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
 msgid "Data Regression"
 msgstr ""
 
@@ -9303,19 +9303,11 @@ msgid "What do you want to create or manage?"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Create New Compound with Wizard"
+msgid "Compound Creator"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Make a compound from its structure, from the properties you know or from a source, or make a solid, a biomass or a black oil."
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a Compound Creator Study"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Continue a compound that you saved as a Compound Creator study."
+msgid "Create a compound, a solid, a biomass or a black oil from its structure, its properties or a source."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
@@ -9327,19 +9319,7 @@ msgid "Split an oil or a polymer into pseudocomponents from a distillation curve
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Create New Data Regression Study"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Fit interaction parameters to experimental phase equilibrium data."
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Load Study from File"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
-msgid "Open a data regression study that you saved before."
+msgid "Regress the interaction parameters of a property package from experimental data."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/WelcomeCards.cs
