@@ -139,9 +139,9 @@ namespace DWSIM.Engine.SmokeTests
             TestContext.WriteLine("gibbs V {0:R17}  y {1:R17}  x {2:R17}", gibbs.Vapour, gibbs.Y[0], gibbs.X1[0]);
 
             Assert.That(gibbs.Liquid2, Is.EqualTo(0.0).Within(1e-12));
-            Assert.That(gibbs.Vapour, Is.EqualTo(0.42112183178205903).Within(1e-4));
-            Assert.That(gibbs.Y[0], Is.EqualTo(0.5738157532569774).Within(1e-4));
-            Assert.That(gibbs.X1[0], Is.EqualTo(0.27354160543063455).Within(1e-4));
+            Assert.That(gibbs.Vapour, Is.EqualTo(0.4220976885497084).Within(1e-4));
+            Assert.That(gibbs.Y[0], Is.EqualTo(0.5737465166222023).Within(1e-4));
+            Assert.That(gibbs.X1[0], Is.EqualTo(0.27309591886238993).Within(1e-4));
         }
 
         [Test]
@@ -149,6 +149,8 @@ namespace DWSIM.Engine.SmokeTests
         {
             // The control the ignored test above is measured against, so that a change in the
             // thermodynamics rather than in the solver cannot be mistaken for progress on it.
+            // The reference moved on 2026-12-16, when the PT flash began to wait for the phase compositions to
+            // settle: the old split (V 0.42112) had its K-values 4e-4 off the model, the new one 1e-5.
             var pp = Package("Ethanol", "Water");
 
             var nested = Split.Of((object[])new NestedLoops3PV3
@@ -160,10 +162,10 @@ namespace DWSIM.Engine.SmokeTests
             TestContext.WriteLine("nested V {0:R17}  y {1:R17}  x {2:R17}",
                                   nested.Vapour, nested.Y[0], nested.X1[0]);
 
-            Assert.That(nested.Vapour, Is.EqualTo(0.42112183178205903).Within(1e-4),
+            Assert.That(nested.Vapour, Is.EqualTo(0.4220976885497084).Within(1e-4),
                         "the default flash moved, so the reference for the Gibbs flash moved too");
-            Assert.That(nested.Y[0], Is.EqualTo(0.5738157532569774).Within(1e-4));
-            Assert.That(nested.X1[0], Is.EqualTo(0.27354160543063455).Within(1e-4));
+            Assert.That(nested.Y[0], Is.EqualTo(0.5737465166222023).Within(1e-4));
+            Assert.That(nested.X1[0], Is.EqualTo(0.27309591886238993).Within(1e-4));
         }
     }
 }

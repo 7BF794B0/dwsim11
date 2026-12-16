@@ -53,6 +53,10 @@ namespace DWSIM.FluentAPI.Tests
 
         [Test] public void ACompoundSubsetPackageSurvivesSaving() => CompoundSubsetTest.RunPersistence();
 
+        [Test] public void APHFlashNearTheBubblePointMeetsItsEnthalpyInAHeater() => NrtlPhFlashTest.RunHeater();
+
+        [Test] public void APHFlashReturnsTheTemperatureOfATPStreamAcrossTheTwoPhaseRegion() => NrtlPhFlashTest.RunRoundTrips();
+
         [Test] public void ABlockRemovedLeavesItsStreamsForAnother() => RemoveObjectTest.Run();
 
         [Test] public void ABroydenRecycleConvergesLikeSubstitution() => RecycleBroydenTest.Run();

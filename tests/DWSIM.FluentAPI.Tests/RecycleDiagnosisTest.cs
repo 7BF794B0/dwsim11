@@ -107,11 +107,15 @@ namespace DWSIM.FluentAPI.Tests
             }
         }
 
-        // the flash loop scatters around 3e-7 kg/s on Windows and 5e-7 kg/s on Linux, and its temperature around
-        // 1e-8 K and 4e-4 K: 1e-8 kg/s sits well below the noise everywhere and 0.01 K well above it
+        // the noise comes from the flash: its PT flash tolerance is loosened to 3e-3, so the phase compositions settle
+        // only to 3e-4 and the loop scatters around 3e-7 kg/s (with the default 1e-4 the flash converges far enough for
+        // the loop to meet 1e-8 kg/s, and there is no floor to find); 1e-8 kg/s sits well below that noise and 0.01 K
+        // well above the temperature noise
         private static RecycleAndersonTest.Loop NoisyLoop(double massFlowTolerance = 1.0E-08, double temperatureTolerance = 1.0E-02)
         {
             var loop = RecycleAndersonTest.BuildFlashLoop(massFlowTolerance, temperatureTolerance);
+            var pp = (DWSIM.Thermodynamics.PropertyPackages.PropertyPackage)loop.Flowsheet.Inner.PropertyPackages.Values.First();
+            pp.FlashSettings[FlashSetting.PTFlash_External_Loop_Tolerance] = "0.003";
             loop.Recycle.AccelerationMethod = AccelMethod.None;
             loop.Recycle.LegacyMode = false;
             return loop;

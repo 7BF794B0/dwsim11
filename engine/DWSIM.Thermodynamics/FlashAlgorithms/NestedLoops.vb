@@ -1001,6 +1001,16 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
             Dim overshoot As Boolean = False
             Dim dfac As Double = dampingfactor
 
+            'The Rachford-Rice residual and the change of V are taken with K one iteration behind the phase
+            'compositions, so either can be met while the compositions are still moving: water and ethanol on
+            'NRTL just above the bubble point stopped after 6 iterations with V 0.007 short (0.29112 against
+            '0.29793 at 355.5136 K), and the PH flash built on it missed its enthalpy by up to 3.3 kJ/kg. The loop
+            'also waits for the compositions to settle, to a tenth of the external loop tolerance (1e-5 by
+            'default). A split that met the old criteria and runs out of iterations while settling is returned
+            'as it stands, as it was before.
+            Dim compTol As Double = 0.1 * etol
+            Dim looseMet As Boolean = False
+
             IObj?.Paragraphs.Add(String.Format("Initial estimates for y: {0}", Vy.ToMathArrayString))
             IObj?.Paragraphs.Add(String.Format("Initial estimates for x: {0}", Vx.ToMathArrayString))
 
@@ -1053,11 +1063,13 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
                     ex.Data.Add("UserAction", L10n.T("Try another Property Package and/or Flash Algorithm."))
                     Throw ex
 
-                ElseIf Math.Abs(e3) < 0.000001 And ecount > 0 Then
+                ElseIf Math.Abs(e3) < 0.000001 And ecount > 0 AndAlso e1 + e2 < compTol Then
 
                     Exit Do
 
                 Else
+
+                    If Math.Abs(e3) < 0.000001 And ecount > 0 Then looseMet = True
 
                     Vant = V
 
@@ -1066,11 +1078,11 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
 
                     IObj2?.Paragraphs.Add(String.Format("Current value of the Rachford-Rice error function: {0}", F))
 
-                    ' Check R-R error first (primary convergence criterion)
-                    If Abs(F) < etol Then Exit Do
-
-                    ' Secondary criterion: V stabilized
-                    If Math.Abs(e3) < 0.000001 And ecount > 0 Then Exit Do
+                    ' Check R-R error first (primary convergence criterion), with the compositions settled
+                    If Abs(F) < etol Then
+                        looseMet = True
+                        If e1 + e2 < compTol Then Exit Do
+                    End If
 
                     If MaxVaporFraction < 1.0# Then
 
@@ -1144,6 +1156,7 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
                     ex.Data.Add("UserAction", L10n.T("Try another Property Package and/or Flash Algorithm."))
                     Throw ex
                 End If
+                If ecount > maxit_e AndAlso looseMet Then Exit Do
                 If ecount > maxit_e Then
                     'the Newton step on V with K lagged one iteration cycles when K moves strongly with the phase
                     'compositions (H2S in an ionic liquid, 298 K, 7.5 bar: V between 0.26 and 0.62 for all the
