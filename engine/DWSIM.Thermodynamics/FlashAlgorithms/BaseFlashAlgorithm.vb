@@ -906,14 +906,31 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
             Dim mw = PP.AUX_MMM(Vz) 'kg/kmol
             Dim lastT = Tref
+
+            'The enthalpy drop is measured from the isentrope's own state at P1, not from the stream's h0:
+            'near a dew or bubble point the stream and the PS flash can differ by a fraction of a kJ/kg,
+            'and with the vessel a few hundred Pa above the back pressure that offset alone would read as
+            'a large flow. If the flash cannot reproduce the inlet state, the isentrope is not usable.
+            Dim r1 = CalculateEquilibrium(FlashSpec.P, FlashSpec.S, P1, s0, PP, Vz, Nothing, Tref)
+            Dim h1 = Convert.ToDouble(r1.CalculatedEnthalpy)
+            Dim T1 = Convert.ToDouble(r1.CalculatedTemperature)
+            If Double.IsNaN(h1) OrElse Math.Abs(h1 - h0) > Math.Max(1.0, 0.001 * Math.Abs(h0)) Then
+                throatPressure = P2
+                Return 0.0
+            End If
+            If T1 > 0.0 AndAlso Not Double.IsNaN(T1) Then lastT = T1
+
             Dim flux = Function(P As Double) As Double
                            Dim r = CalculateEquilibrium(FlashSpec.P, FlashSpec.S, P, s0, PP, Vz, Nothing, lastT)
                            Dim T = Convert.ToDouble(r.CalculatedTemperature)
                            If T > 0.0 AndAlso Not Double.IsNaN(T) Then lastT = T
-                           Dim dh = (h0 - Convert.ToDouble(r.CalculatedEnthalpy)) * 1000.0 'J/kg
+                           Dim dh = (h1 - Convert.ToDouble(r.CalculatedEnthalpy)) * 1000.0 'J/kg
                            If dh <= 0.0 OrElse Double.IsNaN(dh) Then Return 0.0
                            Dim v = MixtureMolarVolume(r, T, P, PP) * 1000.0 / mw 'm3/kg
                            If v <= 0.0 OrElse Double.IsNaN(v) Then Return 0.0
+                           'along the isentrope dh = integral of v dP, and v grows as P falls, so the drop cannot
+                           'exceed v(P) (P1 - P); a point above that bound comes from a flash that failed
+                           If dh > 1.05 * v * (P1 - P) + 1.0 Then Return 0.0
                            Return Math.Sqrt(2.0 * dh) / v
                        End Function
 
@@ -1034,36 +1051,79 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
                     End Function
 
             'f falls with T: positive when the mixture is too cold. Walk from the estimate in the
-            'direction the sign points, with a step that starts at 0.5 % and doubles, and bracket the
-            'first sign change. That picks the root nearest the estimate, which is the state the
-            'previous time step left: the volume basis of a liquid (density correlation) and of a
-            'supercritical fluid (equation of state) differ, so a wide bracket that straddles the
-            'critical temperature can hold a second, spurious root.
+            'direction the sign points and bracket the first sign change. That picks the root nearest
+            'the estimate, which is the state the previous time step left: the volume basis of a liquid
+            '(density correlation) and of a supercritical fluid (equation of state) differ, so a wide
+            'bracket that straddles the critical temperature can hold a second, spurious root.
             Dim f0 = f(Tref)
             If Math.Abs(f0) <= 1.0E-6 Then Return flashresult
+
+            'The first step follows the residual (0.01 % to 0.5 % of the temperature) and doubles from
+            'there: a vessel that barely changed in a time step has its root a few millikelvin away, and
+            'a 0.5 % first step there landed on a VT flash that converged to a second pressure root.
+            'Because f falls with T, a trial point that moves f away from zero is a VT flash that left
+            'the branch: it is redone from the pressure of the last good point, and if it still fails
+            'the step is cut.
             Dim a = Tref, b = Tref, fa = f0, fb = f0
-            Dim stepFraction = 0.005
+            Dim pA = lastP, pB = lastP
+            Dim stepFraction = Math.Min(0.005, Math.Max(0.0001, Math.Abs(f0)))
             Dim found = False
-            For n = 1 To 40
+            For n = 1 To 80
                 If f0 > 0.0 Then
                     Dim tUp = Math.Min(b * (1.0 + stepFraction), 5000.0)
+                    lastP = pB
                     Dim fUp = f(tUp)
-                    If fUp <= 0.0 Then a = b : fa = fb : b = tUp : fb = fUp : found = True : Exit For
-                    b = tUp : fb = fUp
+                    If fUp > fb Then
+                        lastP = pB * tUp / b
+                        fUp = f(tUp)
+                        If fUp > fb Then
+                            stepFraction /= 4.0
+                            If stepFraction < 1.0E-9 Then Exit For
+                            Continue For
+                        End If
+                    End If
+                    If fUp <= 0.0 Then a = b : fa = fb : pA = pB : b = tUp : fb = fUp : pB = lastP : found = True : Exit For
+                    b = tUp : fb = fUp : pB = lastP
                     If tUp >= 5000.0 Then Exit For
                 Else
                     Dim tDn = Math.Max(a / (1.0 + stepFraction), 20.0)
+                    lastP = pA
                     Dim fDn = f(tDn)
-                    If fDn >= 0.0 Then b = a : fb = fa : a = tDn : fa = fDn : found = True : Exit For
-                    a = tDn : fa = fDn
+                    If fDn < fa Then
+                        lastP = pA * tDn / a
+                        fDn = f(tDn)
+                        If fDn < fa Then
+                            stepFraction /= 4.0
+                            If stepFraction < 1.0E-9 Then Exit For
+                            Continue For
+                        End If
+                    End If
+                    If fDn >= 0.0 Then b = a : fb = fa : pB = pA : a = tDn : fa = fDn : pA = lastP : found = True : Exit For
+                    a = tDn : fa = fDn : pA = lastP
                     If tDn <= 20.0 Then Exit For
                 End If
                 stepFraction = Math.Min(stepFraction * 2.0, 0.5)
             Next
             If Not found Then Throw New Exception(L10n.T("Volume flash: the root is not bracketed."))
 
+            lastP = pA
             Dim T0 = BrentRoot(f, a, b, fa, fb, 1.0E-6 * Tref, 1.0E-6, 100)
-            If flashresult Is Nothing OrElse Math.Abs(Convert.ToDouble(flashresult.CalculatedTemperature) - T0) > 1.0E-9 * Tref Then f(T0)
+
+            'The state handed back must be the one at T0 and must meet the specification: evaluate it
+            'again, and if the residual is still large finish with a bisection on the bracket, which
+            'only needs the sign of the residual.
+            Dim fT0 = f(T0)
+            If Math.Abs(fT0) > 1.0E-5 Then
+                Dim lo = a, hi = b, flo = fa
+                lastP = pA
+                For n = 1 To 80
+                    Dim mid = 0.5 * (lo + hi)
+                    Dim fm = f(mid)
+                    T0 = mid : fT0 = fm
+                    If Math.Abs(fm) <= 1.0E-6 OrElse hi - lo < 1.0E-7 * Tref Then Exit For
+                    If Math.Sign(fm) = Math.Sign(flo) Then lo = mid : flo = fm Else hi = mid
+                Next
+            End If
             Return flashresult
 
         End Function

@@ -172,5 +172,37 @@ namespace DWSIM.Engine.SmokeTests
             var r = _pp.CalculateEquilibrium(FlashCalculationType.VolumeEntropy, s.V, s.S, s.Z, null, 250.0);
             Assert.That(Convert.ToDouble(r.CalculatedTemperature), Is.EqualTo(320.0).Within(0.3));
         }
+
+        // A vessel that barely changed in a time step (no outflow, a few kJ from the wall) has its root a
+        // few millikelvin from the estimate. The bracket walk used to open with a 0.5 % step, and a VT flash
+        // that left the branch there was kept as the answer: the content gained energy it never received.
+        [Test]
+        public void VUWithASmallEnergyChangeStaysNextToTheEstimate()
+        {
+            var s = At(TwoPhase, 300.0, 10e5);
+            var r = _pp.FlashBase.Flash_VU(s.Z, s.V, s.U + 0.02, s.P, s.T, _pp);
+            var t = Convert.ToDouble(r.CalculatedTemperature);
+            var p = Convert.ToDouble(r.CalculatedPressure);
+            Assert.That(t, Is.EqualTo(300.0).Within(0.05));
+            var check = At(TwoPhase, t, p);
+            Assert.That(check.U, Is.EqualTo(s.U + 0.02).Within(0.01));
+        }
+
+        // With the vessel a few hundred Pa above the back pressure the nozzle flux has to be that of an
+        // incompressible jet, sqrt(2 rho dP); an offset between the stream's enthalpy and the isentrope's
+        // own state at P1 used to read as a flow of tens of kg/s.
+        [Test]
+        public void HEMFluxAtATinyPressureDropIsThatOfAnIncompressibleJet()
+        {
+            double T = 300.0, P1 = 1.32e5, P2 = 1.32e5 - 500.0;
+            var s = At(Gas, T, P1);
+            double mw = _pp.AUX_MMM(s.Z);
+            double rho = mw / 1000.0 / s.V;
+            double throat = 0.0;
+            double G = _pp.FlashBase.HEMMassFlux(s.Z, s.H, s.S, P1, P2, T, _pp, ref throat);
+            double Ginc = Math.Sqrt(2.0 * rho * (P1 - P2));
+            Assert.That(G, Is.GreaterThan(0.0));
+            Assert.That(G, Is.EqualTo(Ginc).Within(0.05 * Ginc));
+        }
     }
 }
