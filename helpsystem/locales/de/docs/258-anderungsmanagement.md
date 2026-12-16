@@ -10,7 +10,7 @@ Das Änderungsmanagement gehört zu DWSIM Patreon, Stufe 2 (Premium), in der kla
 
 #### Basisstände
 
-Ein Basisstand ist eine Kopie des Fließbildes, die in der Simulationsdatei gespeichert wird: die Objekte und ihre Verbindungen, die Komponenten, die Stoffdatenpakete, die Reaktionen sowie die Verriegelungen und Szenarien der Bedienerschulung. Die Studien gehören nicht dazu, weil die Zahlen in den Studien schon die Anlage vor der Änderung beschreiben. Das Team legt auf der Registerkarte Basisstände (*Baselines*) einen Basisstand an, wenn das Fließbild die Anlage ist, die es untersucht hat, und hakt die Studien an, für deren Anlage der Basisstand gilt. Im Beispiel dieses Abschnitts, der zweistufigen Trennanlage aus den Abschnitten zu HAZOP und LOPA, enthält der Basisstand 31 Objekte in 137 kB. Wenn eine Änderung abgeschlossen wird, wird ein neuer Basisstand der Anlage nach der Änderung zum neuesten.
+Ein Basisstand ist eine Kopie des Fließbilds, die in der Simulationsdatei gespeichert wird: die Objekte und ihre Verbindungen, die Komponenten, die Stoffdatenpakete, die Reaktionen, die Ursache-Wirkungs-Matrizen (die Verriegelungen) und die Szenarien des Bedienertrainings. Die Studien gehören nicht dazu, weil die Zahlen in den Studien bereits die Anlage vor der Änderung beschreiben. Das Team legt auf der Registerkarte Basisstände (*Baselines*) einen Basisstand an, wenn das Fließbild der untersuchten Anlage entspricht, und markiert die Studien, deren Anlage der Basisstand abbildet. Im Beispiel dieses Abschnitts, der zweistufigen Trennanlage aus den Abschnitten zu HAZOP und LOPA, enthält der Basisstand 31 Objekte in 137 kB. Wenn eine Änderung abgeschlossen wird, wird ein neuer Basisstand der Anlage nach der Änderung zum neuesten Basisstand.
 
 #### Änderungen und die Anlage davor
 
@@ -39,12 +39,12 @@ Die Registerkarte Vergleich (*Comparison*) baut die Objekte der Anlage vor der �
 
 | **Art** | **Was verglichen wird** |
 |:---|:---|
-| Objekte | Hinzugefügte, entfernte und umbenannte Objekte; die Verbindungen nach Objekt-ID |
-| Eingaben | Die beschreibbaren Eigenschaften der Grundoperationen und der Zulaufströme; Sollwert, Verstärkungen, Betriebsart und Ausgangsbereich der Regler; Ansprechdruck und Blende der Sicherheitsventile |
-| Alarme | Die Alarme H, HH, L und LL der Messgeräte und die Größe, die sie messen |
-| Verriegelungen | Die Verriegelungen der Bedienerschulung, Feld für Feld |
+| Objekte | Hinzugefügte, entfernte und umbenannte Objekte; die Verbindungen, nach Objekt-ID |
+| Eingaben | Die beschreibbaren Eigenschaften der Grundoperationen und der Zulaufströme; Sollwert, Verstärkungen, Betriebsart und Ausgangsbereich der Regler; Ansprechdruck und Öffnung der Sicherheitsventile |
+| Alarme | Die H-, HH-, L- und LL-Alarme der Instrumente und die Größe, die sie messen |
+| Verriegelungen | Die Einträge der Ursache-Wirkungs-Matrizen, Feld für Feld |
 | Modelle | Komponenten, Stoffdatenpakete und Reaktionen |
-| Betriebsbedingungen | An ihren Grenzen gemessen |
+| Betriebsbedingungen | Gegenüber ihren Grenzwerten bewertet |
 
 Tabelle 1: Was der Vergleich betrachtet.
 
@@ -122,17 +122,17 @@ In jeder Zeile trägt das Team die Nummer des Dokuments, die Revision, die die �
 
 **Entwürfe schreiben...** (*Write drafts...*) schreibt aus dem geöffneten Fließbild die Dokumente, die DWSIM erzeugen kann, in einen Ordner, den Sie wählen. Wenn mehr als eine Zeile gewählt ist, schreibt es diese Zeilen, andernfalls schreibt es jede Zeile, die es kann. Die Spalte Entwurf sagt, was DWSIM für jede Zeile schreiben kann, und, sobald es sie geschrieben hat, die Dateien und das Datum. Die Entwürfe sind:
 
-- das Verfahrensfließbild mit der Stromtabelle, das R&I-Fließbild mit markierten geänderten und hinzugefügten Objekten, das Datenblatt eines Ausrüstungsteils, der Aufstellungsplan und die Rohrleitungsisometrien, alle von CADCraft gezeichnet (wenn CADCraft nicht installiert ist, ist das Verfahrensfließbild das Bild des Fließbildes mit markierter Änderung);
+- das PFD mit der Stromtabelle, das R&I-Fließbild mit Markierung der geänderten und der hinzugefügten Objekte, das Datenblatt eines Apparats, der Aufstellungsplan und die Rohrleitungsisometrien, alle von CADCraft gezeichnet (wenn CADCraft nicht installiert ist, ist das PFD das Bild des Fließbilds mit markierter Änderung);
 
-- die Wärme- und Stoffbilanz des Berichtsgenerators, als PDF und Excel;
+- die Wärme- und Stoffbilanz des Berichtsgenerators als PDF und Excel;
 
-- die Ausrüstungsliste, die Messstellenliste, die Alarm- und Sollwertliste und die Ursache-Wirkungs-Matrix, als Excel-Arbeitsmappen, die aus dem Modell geschrieben werden und in denen die Zeilen der von der Änderung berührten Objekte ausgefüllt sind und sagen, was sich geändert hat;
+- die Apparateliste, die Instrumentenliste, die Alarm- und Sollwertliste und die Ursache-Wirkungs-Matrix (in dem Aufbau, den der Dynamik-Manager (*Dynamics Manager*) wieder importiert) als Excel-Arbeitsmappen, die aus dem Modell geschrieben werden und in denen die Zeilen der Objekte, die die Änderung betrifft, ausgefüllt sind und angeben, was sich geändert hat;
 
-- die Leitungsliste als CSV-Datei;
+- die Rohrleitungsliste als CSV-Datei;
 
-- die Entwurfsfassung der Sicherheitsanforderungsspezifikation jeder SIF der LOPA-Studie, als Excel-Arbeitsmappe;
+- der Entwurf der Spezifikation der Sicherheitsanforderungen jeder SIF der LOPA-Studie als Excel-Arbeitsmappe;
 
-- der Bericht jeder HAZOP- und LOPA-Studie und die Inventar-Arbeitsmappe einer PrHA.
+- der Bericht jeder HAZOP- und LOPA-Studie sowie die Inventar-Arbeitsmappe einer PrHA.
 
 DWSIM hat keinen Generator für die Konfiguration des Leitsystems, die Berechnungen der Entlastungseinrichtungen, die Sicherheitsdatenblätter, das Schulungsmaterial, die Verfahrensanweisungen und den Notfallplan oder für die Dokumente, die das Team hinzugefügt hat. Ein Entwurf ist der Ausgangspunkt der Revision, deshalb bleibt der Status der Zeile beim Team.
 

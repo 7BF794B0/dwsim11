@@ -79,7 +79,39 @@ Kejadian perubahan properti dapat bertransisi dari keadaan sebelumnya secara ’
 
 #### Matriks Sebab-Akibat (*Cause-and-Effect Matrices*)
 
-Matriks Sebab-Akibat terdiri atas sekumpulan perubahan properti yang terjadi setelah alarm diaktifkan selama simulasi dinamis. Setiap aktivasi alarm memicu perubahan properti yang ditentukan oleh pengguna.
+Matriks sebab-akibat memuat interlock pabrik. Setiap interlock dalam matriks memantau satu atau beberapa penyebab, dan ketika penyebab tersebut terpenuhi, interlock trip dan akibatnya mengambil alih pabrik sampai interlock pulih kembali atau, jika interlock tersebut terkunci, sampai interlock di-reset. Sebuah jadwal menjalankan matriks yang disebut oleh pengaturan Matriks sebab-akibat (*Cause-and-Effect Matrix*) miliknya, dan integrator mengevaluasi interlock setelah setiap langkah. Simulator Pelatihan Operator (*Operator Training Simulator*) menjalankan matriks yang sama sebagai interlock-nya, dan studi HAZOP, LOPA, dan Manajemen Perubahan (*Management of Change*) membacanya sebagai pengaman pabrik.
+
+Sebuah interlock memiliki pengaturan berikut:
+
+- **Penyebab** (*Causes*): penyebab **Alarm** terpenuhi selama alarm LL, L, H, atau HH dari sebuah indikator aktif. Penyebab **Bandingkan** (*Compare*) membandingkan sebuah properti dari suatu objek dengan sebuah nilai, dalam satuan penyebab tersebut (satuan kosong berarti SI), dan sebuah indikator dibandingkan berdasarkan pembacaannya. Penyebab **Interlock trip** (*Item tripped*) terpenuhi selama interlock lain dalam matriks yang sama berada dalam keadaan trip, sehingga terjadi trip berantai.
+
+- **Logika** (*Logic*): interlock trip ketika semua penyebabnya terpenuhi, ketika salah satu penyebab terpenuhi, atau, dengan **Voting**, ketika paling sedikit sejumlah penyebab yang diminta interlock terpenuhi (2 untuk voting 2oo3).
+
+- **Tunda** (*Delay*): penyebab harus terpenuhi selama sekian detik waktu simulasi sebelum interlock trip.
+
+- **Terkunci** (*Latching*): jika interlock terkunci, interlock tetap dalam keadaan trip sampai di-reset; jika tidak, interlock pulih ketika penyebabnya hilang. Interlock baru bersifat terkunci. Interlock dalam berkas yang dibuat dengan versi lama tidak terkunci, karena matriks pertama pulih bersama alarmnya.
+
+- **Tombol darurat** (*Emergency button*): tombol henti darurat di ruang kendali pada jendela DWSIM 3D membuat interlock trip.
+
+- **Akibat** (*Effects*): **Tutup katup** (*Close valve*) dan **Buka katup** (*Open valve*) menggerakkan katup ke 0 % atau 100 % dan mengunci batangnya, agar pengendali dan operator tidak dapat menggerakkannya selama trip berlangsung. **Hentikan pompa** (*Stop pump*) menahan kecepatan target pompa pada nol, **Pengendali ke manual** (*Controller to manual*) mengalihkan pengendali PID ke mode manual dengan keluaran tertentu, dan **Atur properti** (*Set property*) menulis sebuah nilai ke sebuah properti pada setiap langkah.
+
+Tab Matriks Sebab-Akibat (*Cause-and-Effect Matrices*) pada Manajer Dinamika (*Dynamics Manager*) menampilkan daftar matriks beserta interlock-nya. Pada antarmuka Klasik, **Edit interlock...** (*Edit item...*) membuka jendela tempat Anda mengedit penyebab dan akibat sebuah interlock, dan klik ganda pada penyebab atau akibatnya juga melakukan hal yang sama. Pada antarmuka Lintas Platform, editornya adalah kolom di sebelah kanan tab. Ketika sebuah run selesai, log menampilkan daftar interlock yang trip, beserta waktu trip dan penyebab pertamanya (penyebab yang melengkapi trip tersebut). Fluent API membangun interlock yang sama dengan DefineCauseAndEffectMatrix, dan metode ImportCauseAndEffect dan ExportCauseAndEffect miliknya membaca dan menulis workbook pada bagian berikutnya.
+
+##### Workbook Excel untuk Matriks
+
+**Ekspor ke Excel...** (*Export to Excel...*) menulis setiap matriks ke sebuah workbook, satu sheet per matriks, dengan tata letak matriks sebab-akibat sebuah pabrik: penyebab berada pada baris, akibat berada pada kolom, dan tanda X menandai akibat dari setiap interlock. **Impor dari Excel...** (*Import from Excel...*) membaca workbook dengan tata letak yang sama. Sebelum mengubah flowsheet, DWSIM menampilkan daftar matriks yang ditemukannya dan masalahnya, beserta sheet dan sel dari setiap masalah, dan jika workbook mengandung kesalahan, DWSIM tidak mengimpornya. Matriks yang namanya sama dengan salah satu matriks di flowsheet akan menggantikan interlock-nya. Interlock yang mempertahankan namanya juga mempertahankan identitasnya, sehingga studi LOPA tetap menemukan SIF-nya. Sebuah sheet memiliki tata letak berikut:
+
+- **Nama matriks:** sel B1 memuat nama matriks. Jika B1 kosong, DWSIM menggunakan nama sheet.
+
+- **Akibat** (*Effects*): setiap akibat adalah sebuah kolom, mulai dari kolom O. Baris 1 memuat jenis akibat (Close valve, Open valve, Stop pump, Controller to manual, atau Set property), baris 2 memuat tag objek, baris 3 memuat properti dari akibat Set property, baris 4 memuat nilai dari akibat Set property atau Controller to manual, dan baris 5 memuat satuannya.
+
+- **Penyebab** (*Causes*): baris 6 memuat judul, dan mulai dari baris 7 setiap baris adalah sebuah penyebab. Kolom A sampai G memuat interlock dan pengaturannya: nama, status aktif (Yes atau No), logika (All, Any, atau voting seperti 2oo3), tunda dalam detik, terkunci, tombol darurat, dan catatan. Kolom H sampai N memuat penyebab: jenisnya (Alarm, Compare, atau Item tripped), tag objek (atau nama interlock, untuk Item tripped), properti, operator (\>, \>=, \<, \<=, =, atau \<\>), nilai, satuan, dan alarm (LL, L, H, atau HH).
+
+- **Beberapa penyebab:** jika sel interlock pada sebuah baris kosong, baris tersebut menambahkan sebuah penyebab ke interlock di atasnya. Jika jenis sebuah penyebab kosong, DWSIM membacanya sebagai alarm ketika baris tersebut memiliki tingkat alarm, dan sebagai perbandingan ketika baris tersebut memiliki operator atau nilai.
+
+- **Tanda:** tanda X pada kolom akibat di baris mana pun dari sebuah interlock menjadikan akibat tersebut bagian dari interlock, dan demikian pula tanda lain apa pun kecuali 0, No, dan -. Jika sebuah kolom setelah kolom akibat kosong pada baris 1 dan 2, DWSIM membiarkannya, sehingga kolom tersebut dapat memuat komentar.
+
+DWSIM membaca kata kunci workbook (jenis penyebab dan akibat, All, Any, Yes, dan No) dalam bahasa Inggris, apa pun bahasa antarmukanya. Jika Anda membiarkan sel terkunci dari sebuah interlock kosong, interlock yang diimpor bersifat terkunci.
 
 #### Integrator
 

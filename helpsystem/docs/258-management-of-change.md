@@ -10,7 +10,7 @@ The management of change is part of DWSIM Patreon, level 2 (Premium), in the Cla
 
 #### Baselines
 
-A baseline is a copy of the flowsheet kept inside the simulation file: the objects and their connections, the compounds, the property packages, the reactions, and the interlocks and scenarios of the operator training. The studies stay out of it, because the numbers in the studies are already the plant before the change. The team takes a baseline on the Baselines tab when the flowsheet is the plant it studied, and ticks the studies the baseline is the plant of. In the example of this section, the two-stage separation plant of the HAZOP and LOPA sections, the baseline keeps 31 objects in 137 kB. When a change is closed, a new baseline of the plant after the change becomes the latest one.
+A baseline is a copy of the flowsheet kept inside the simulation file: the objects and their connections, the compounds, the property packages, the reactions, the cause-and-effect matrices (the interlocks) and the scenarios of the operator training. The studies stay out of it, because the numbers in the studies are already the plant before the change. The team takes a baseline on the Baselines tab when the flowsheet is the plant it studied, and ticks the studies the baseline is the plant of. In the example of this section, the two-stage separation plant of the HAZOP and LOPA sections, the baseline keeps 31 objects in 137 kB. When a change is closed, a new baseline of the plant after the change becomes the latest one.
 
 #### Changes and the plant before them
 
@@ -42,7 +42,7 @@ The Comparison tab rebuilds the objects of the plant before the change from thei
 | Objects | Added, removed and renamed objects; the connections, by object id |
 | Inputs | The writable properties of the unit operations and of the feed streams; the set point, gains, mode and output range of the controllers; the set pressure and orifice of the relief valves |
 | Alarms | The H, HH, L and LL alarms of the instruments and the variable they measure |
-| Interlocks | The interlocks of the operator training, field by field |
+| Interlocks | The items of the cause-and-effect matrices, field by field |
 | Models | Compounds, property packages and reactions |
 | Operating conditions | Weighed against their limits |
 
@@ -126,7 +126,7 @@ On each line the team writes the number of the document, the revision that carri
 
 - the heat and material balance of the report generator, in PDF and Excel;
 
-- the equipment list, the instrument list, the alarm and set point list and the cause and effect matrix, as Excel workbooks written from the model, in which the rows of the objects that the change touched are filled and say what changed;
+- the equipment list, the instrument list, the alarm and set point list and the cause and effect matrix (in the layout that the Dynamics Manager imports back), as Excel workbooks written from the model, in which the rows of the objects that the change touched are filled and say what changed;
 
 - the line list, as a CSV file;
 

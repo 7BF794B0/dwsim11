@@ -79,7 +79,39 @@ Property change events can transition from a previous state ’suddenly’ (step
 
 #### Cause-and-Effect Matrices
 
-Cause-and-Effect Matrices consist in a set of property changes that occur after an alarm is activated during the dynamic simulation. Each alarm activation triggers a property change defined by the user.
+A cause-and-effect matrix holds the interlocks of the plant. Each item of the matrix watches one or more causes, and when they hold, the item trips and its effects take over the plant until the item clears or, if it is latching, until it is reset. A schedule runs the matrix that its Cause-and-Effect Matrix setting names, and the integrator evaluates the items after every step. The Operator Training Simulator runs the same matrix as its interlocks, and the HAZOP, LOPA and Management of Change studies read it as the safeguards of the plant.
+
+An item has the following settings:
+
+- **Causes:** an **Alarm** cause holds while the LL, L, H or HH alarm of an indicator is active. A **Compare** cause compares a property of an object with a value, in the units of the cause (an empty unit means SI), and an indicator is compared by its reading. An **Item tripped** cause holds while another item of the same matrix is tripped, which makes a cascaded trip.
+
+- **Logic:** the item trips when all its causes hold, when any cause holds or, with **Voting**, when at least the number of causes that the item requires hold (2 for a 2oo3 vote).
+
+- **Delay:** the causes must hold for this many seconds of simulated time before the item trips.
+
+- **Latching:** if the item is latching, it stays tripped until it is reset; otherwise it clears when its causes clear. A new item is latching. The items of files made with older versions aren’t latching, because the first matrices cleared with their alarm.
+
+- **Emergency button:** the emergency stop of the control room in the DWSIM 3D window trips the item.
+
+- **Effects:** **Close valve** and **Open valve** drive a valve to 0 % or 100 % and lock its stem, so that the controllers and the operator can’t move it while the trip lasts. **Stop pump** holds the target speed of a pump at zero, **Controller to manual** puts a PID controller in manual with a given output, and **Set property** writes a value to a property at every step.
+
+The Cause-and-Effect Matrices tab of the Dynamics Manager lists the matrices and their items. In the Classic interface, **Edit item...** opens the window where you edit the causes and the effects of an item, and so does a double click on its causes or its effects. In the Cross-Platform interface, the editor is the column on the right of the tab. When a run ends, the log lists the items that tripped, with the time of the trip and its first out (the cause that completed the trip). The Fluent API builds the same items with DefineCauseAndEffectMatrix, and its ImportCauseAndEffect and ExportCauseAndEffect methods read and write the workbooks of the next section.
+
+##### Excel Workbooks of the Matrices
+
+**Export to Excel...** writes every matrix to a workbook, one sheet per matrix, in the layout of a plant’s cause-and-effect matrix: the causes are in rows, the effects are in columns, and an X marks the effects of each item. **Import from Excel...** reads a workbook in the same layout. Before it changes the flowsheet, DWSIM lists the matrices that it found and the problems, with the sheet and the cell of each one, and if the workbook has errors, DWSIM doesn’t import it. A matrix with the same name as one of the flowsheet replaces its items. An item that keeps its name keeps its identity, so the LOPA studies still find their SIFs. A sheet has the following layout:
+
+- **Name of the matrix:** cell B1 holds the name of the matrix. If B1 is empty, DWSIM uses the name of the sheet.
+
+- **Effects:** each effect is a column, from column O on. Row 1 holds the kind of effect (Close valve, Open valve, Stop pump, Controller to manual or Set property), row 2 holds the tag of the object, row 3 holds the property of a Set property effect, row 4 holds the value of a Set property or a Controller to manual effect, and row 5 holds its units.
+
+- **Causes:** row 6 holds the titles, and from row 7 on each row is a cause. Columns A to G hold the item and its settings: the name, enabled (Yes or No), the logic (All, Any or a vote such as 2oo3), the delay in seconds, latching, the emergency button and the notes. Columns H to N hold the cause: its kind (Alarm, Compare or Item tripped), the tag of the object (or the name of the item, for Item tripped), the property, the operator (\>, \>=, \<, \<=, = or \<\>), the value, the units and the alarm (LL, L, H or HH).
+
+- **Several causes:** if the item cell of a row is empty, the row adds a cause to the item above it. If the kind of a cause is empty, DWSIM reads an alarm when the row has an alarm level, and a comparison when it has an operator or a value.
+
+- **Marks:** an X in an effect column of any row of an item makes the effect part of the item, and so does any other mark except 0, No and -. If a column after the effects is empty in rows 1 and 2, DWSIM leaves it alone, so it can hold comments.
+
+DWSIM reads the keywords of the workbook (the kinds of causes and effects, All, Any, Yes and No) in English, whatever the language of the interface. If you leave the latching cell of an item empty, the imported item is latching.
 
 #### Integrators
 

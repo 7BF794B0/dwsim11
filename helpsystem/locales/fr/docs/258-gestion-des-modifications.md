@@ -10,7 +10,7 @@ La gestion des modifications fait partie de DWSIM Patreon, niveau 2 (Premium), d
 
 #### Références
 
-Une référence est une copie du schéma de procédé conservée dans le fichier de simulation : les objets et leurs connexions, les composés, les paquets de propriétés, les réactions, ainsi que les verrouillages et les scénarios de la formation des opérateurs. Les études n’en font pas partie, parce que les nombres des études représentent déjà l’installation avant la modification. L’équipe crée une référence dans l’onglet Références lorsque le schéma de procédé est l’installation qu’elle a étudiée, et coche les études dont la référence est l’installation. Dans l’exemple de cette section, l’installation de séparation à deux étages des sections HAZOP et LOPA, la référence conserve 31 objets en 137 ko. Lorsqu’une modification est clôturée, une nouvelle référence de l’installation après la modification devient la plus récente.
+Une référence est une copie du schéma de procédé conservée dans le fichier de simulation : les objets et leurs connexions, les composés, les paquets de propriétés, les réactions, les matrices causes-effets (les verrouillages) et les scénarios de la formation des opérateurs. Les études n’en font pas partie, parce que les nombres des études décrivent déjà l’installation avant la modification. L’équipe prend une référence dans l’onglet Références (*Baselines*) lorsque le schéma de procédé correspond à l’installation qu’elle a étudiée, et coche les études dont la référence est l’installation. Dans l’exemple de cette section, l’installation de séparation à deux étages des sections HAZOP et LOPA, la référence conserve 31 objets dans 137 kB. Lorsqu’une modification est clôturée, une nouvelle référence de l’installation après la modification devient la plus récente.
 
 #### Modifications et installation avant celles-ci
 
@@ -39,12 +39,12 @@ L’onglet Comparaison reconstruit les objets de l’installation avant la modif
 
 | **Type** | **Ce qui est comparé** |
 |:---|:---|
-| Objets | Les objets ajoutés, supprimés et renommés ; les connexions, par identifiant d’objet |
+| Objets | Objets ajoutés, supprimés et renommés ; les connexions, par identifiant d’objet |
 | Entrées | Les propriétés modifiables des opérations unitaires et des courants d’alimentation ; la consigne, les gains, le mode et la plage de sortie des régulateurs ; la pression de tarage et l’orifice des soupapes de sécurité |
-| Alarmes | Les alarmes H, HH, L et LL des instruments et la variable qu’elles mesurent |
-| Verrouillages | Les verrouillages de la formation des opérateurs, champ par champ |
+| Alarmes | Les alarmes H, HH, L et LL des instruments et la variable qu’ils mesurent |
+| Verrouillages | Les éléments des matrices causes-effets, champ par champ |
 | Modèles | Composés, paquets de propriétés et réactions |
-| Conditions de fonctionnement | Évaluées par rapport à leurs limites |
+| Conditions opératoires | Évaluées par rapport à leurs limites |
 
 Tableau 1: Ce que la comparaison examine.
 
@@ -124,15 +124,15 @@ Sur chaque ligne, l’équipe saisit le numéro du document, la révision qui po
 
 - le PFD avec le tableau des courants, le P&ID avec les objets modifiés et ajoutés marqués, la fiche technique d’un équipement, le plan d’implantation et les isométriques de tuyauterie, tous dessinés par CADCraft (si CADCraft n’est pas installé, le PFD est l’image du schéma de procédé avec la modification marquée) ;
 
-- le bilan thermique et matière du générateur de rapports, en PDF et Excel ;
+- le bilan matière et énergie du générateur de rapports, en PDF et en Excel ;
 
-- la liste des équipements, la liste des instruments, la liste des alarmes et consignes et la matrice des causes et effets, sous forme de classeurs Excel écrits à partir du modèle, dans lesquels les lignes des objets que la modification a touchés sont remplies et indiquent ce qui a changé ;
+- la liste des équipements, la liste des instruments, la liste des alarmes et des consignes et la matrice causes-effets (dans la disposition que le Gestionnaire de dynamique (*Dynamics Manager*) réimporte), sous forme de classeurs Excel écrits à partir du modèle, dans lesquels les lignes des objets touchés par la modification sont remplies et indiquent ce qui a changé ;
 
 - la liste des lignes, sous forme de fichier CSV ;
 
-- le brouillon de la spécification des exigences de sécurité de chaque SIF de l’étude LOPA, sous forme de classeur Excel ;
+- le projet de spécification des exigences de sécurité de chaque SIF de l’étude LOPA, sous forme de classeur Excel ;
 
-- le rapport de chaque étude HAZOP et LOPA, et le classeur d’inventaire d’une APR.
+- le rapport de chaque étude HAZOP et LOPA, et le classeur d’inventaire d’une PrHA.
 
 DWSIM n’a pas de générateur pour la configuration du système de conduite, les calculs des dispositifs de décharge, les fiches de données de sécurité, le matériel de formation, les procédures et le plan d’urgence, ni pour les documents que l’équipe a ajoutés. Un brouillon est le point de départ de la révision, et l’état de la ligne reste donc à l’équipe.
 

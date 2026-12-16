@@ -10,7 +10,7 @@ Manajemen perubahan adalah bagian dari DWSIM Patreon, level 2 (Premium), baik di
 
 #### Baseline
 
-Baseline adalah salinan flowsheet yang disimpan di dalam berkas simulasi: objek beserta koneksinya, senyawa, paket properti, reaksi, serta interlock dan skenario pelatihan operator. Studi tidak ikut disalin, karena angka dalam studi sudah merupakan pabrik sebelum perubahan. Tim mengambil baseline pada tab Baseline ketika flowsheet adalah pabrik yang telah dipelajarinya, lalu mencentang studi yang menjadi acuan baseline tersebut. Pada contoh di bagian ini, yaitu pabrik pemisahan dua tahap pada bagian HAZOP dan LOPA, baseline menyimpan 31 objek dalam 137 kB. Ketika perubahan ditutup, baseline baru dari pabrik setelah perubahan menjadi baseline terbaru.
+Baseline adalah salinan flowsheet yang disimpan di dalam berkas simulasi: objek dan sambungannya, senyawa, paket properti, reaksi, matriks sebab-akibat (interlock), dan skenario pelatihan operator. Studi tidak termasuk di dalamnya, karena angka dalam studi sudah menggambarkan pabrik sebelum perubahan. Tim mengambil baseline pada tab Baseline ketika flowsheet sesuai dengan pabrik yang dipelajarinya, lalu mencentang studi yang pabriknya diwakili oleh baseline tersebut. Dalam contoh bagian ini, yaitu pabrik pemisahan dua tahap dari bagian HAZOP dan LOPA, baseline menyimpan 31 objek dalam 137 kB. Ketika sebuah perubahan ditutup, baseline baru dari pabrik setelah perubahan menjadi baseline terbaru.
 
 #### Perubahan dan pabrik sebelum perubahan
 
@@ -37,14 +37,14 @@ Tab Perbandingan membangun ulang objek pabrik sebelum perubahan dari XML-nya, de
 
 
 
-| **Jenis** | **Yang dibandingkan** |
+| **Jenis** | **Apa yang dibandingkan** |
 |:---|:---|
-| Objek | Objek yang ditambah, dihapus dan diganti namanya; koneksi, berdasarkan id objek |
-| Masukan | Properti yang dapat ditulis pada operasi unit dan aliran umpan; set point, gain, mode dan rentang keluaran pengendali; tekanan set dan orifis katup pelepas |
-| Alarm | Alarm H, HH, L dan LL pada instrumen beserta variabel yang diukurnya |
-| Interlock | Interlock pada pelatihan operator, bidang demi bidang |
-| Model | Senyawa, paket properti dan reaksi |
-| Kondisi operasi | Ditimbang terhadap batasnya |
+| Objek | Objek yang ditambahkan, dihapus, dan diganti namanya; sambungan, berdasarkan id objek |
+| Input | Properti operasi unit dan aliran umpan yang dapat ditulis; set point, gain, mode, dan rentang keluaran pengendali; tekanan setel dan orifice katup pelepas tekanan |
+| Alarm | Alarm H, HH, L, dan LL dari instrumen dan variabel yang diukurnya |
+| Interlock | Item dari matriks sebab-akibat, kolom demi kolom |
+| Model | Senyawa, paket properti, dan reaksi |
+| Kondisi operasi | Dinilai terhadap batasnya |
 
 Tabel 1: Apa yang diperiksa oleh perbandingan.
 
@@ -122,17 +122,17 @@ Pada setiap baris, tim menulis nomor dokumen, revisi yang membawa perubahan, pem
 
 **Tulis draf...** menulis, dari flowsheet yang terbuka, dokumen yang dapat dibuat DWSIM, ke dalam folder yang Anda pilih. Jika lebih dari satu baris terpilih, fitur ini menulis baris-baris tersebut; jika tidak, fitur ini menulis setiap baris yang dapat ditulisnya. Kolom Draf menunjukkan apa yang dapat ditulis DWSIM untuk setiap baris dan, setelah dokumen ditulis, berkas dan tanggalnya. Draf tersebut adalah:
 
-- PFD beserta tabel aliran, P&ID dengan objek yang berubah dan yang ditambahkan ditandai, lembar data suatu butir, rencana tata letak dan isometrik pipa, semuanya digambar oleh CADCraft (jika CADCraft tidak terpasang, PFD berupa gambar flowsheet dengan perubahan yang ditandai);
+- PFD dengan tabel aliran, P&ID dengan objek yang diubah dan yang ditambahkan diberi tanda, lembar data sebuah peralatan, plot plan, dan isometrik perpipaan, semuanya digambar oleh CADCraft (jika CADCraft tidak terpasang, PFD berupa gambar flowsheet dengan perubahan yang diberi tanda);
 
-- neraca panas dan material dari generator laporan, dalam PDF dan Excel;
+- neraca panas dan massa dari generator laporan, dalam PDF dan Excel;
 
-- daftar peralatan, daftar instrumen, daftar alarm dan set point, serta matriks sebab dan akibat, sebagai buku kerja Excel yang ditulis dari model, tempat baris objek yang disentuh perubahan diisi dan menyatakan apa yang berubah;
+- daftar peralatan, daftar instrumen, daftar alarm dan set point, serta matriks sebab-akibat (dengan tata letak yang dapat diimpor kembali oleh Manajer Dinamika (*Dynamics Manager*)), sebagai workbook Excel yang ditulis dari model, dengan baris objek yang tersentuh perubahan terisi dan menyebutkan apa yang berubah;
 
-- daftar jalur, sebagai berkas CSV;
+- daftar jalur pipa, sebagai berkas CSV;
 
-- draf spesifikasi persyaratan keselamatan untuk setiap SIF pada studi LOPA, sebagai buku kerja Excel;
+- draf spesifikasi persyaratan keselamatan untuk setiap SIF dari studi LOPA, sebagai workbook Excel;
 
-- laporan setiap studi HAZOP dan LOPA, serta buku kerja inventori untuk PrHA.
+- laporan setiap studi HAZOP dan LOPA, serta workbook inventaris dari sebuah PrHA.
 
 DWSIM tidak memiliki generator untuk konfigurasi sistem kendali, perhitungan perangkat pelepas, lembar data keselamatan, materi pelatihan, prosedur dan rencana darurat, maupun untuk dokumen yang ditambahkan tim. Draf adalah titik awal revisi, sehingga status baris tetap menjadi wewenang tim.
 

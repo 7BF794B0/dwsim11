@@ -10,7 +10,7 @@ La gestión del cambio forma parte de DWSIM Patreon, nivel 2 (Premium), en la in
 
 #### Líneas base
 
-Una línea base es una copia del diagrama de flujo que se guarda dentro del archivo de simulación: los objetos y sus conexiones, los compuestos, los paquetes de propiedades, las reacciones, y los enclavamientos y escenarios del entrenamiento de operadores. Los estudios quedan fuera de ella, porque los números de los estudios ya corresponden a la planta antes del cambio. El equipo toma una línea base en la pestaña Líneas base (*Baselines*) cuando el diagrama de flujo es la planta que estudió, y marca los estudios de los que la línea base es la planta. En el ejemplo de esta sección, la planta de separación en dos etapas de las secciones de HAZOP y LOPA, la línea base guarda 31 objetos en 137 kB. Cuando se cierra un cambio, una nueva línea base de la planta después del cambio pasa a ser la más reciente.
+Una línea base es una copia del diagrama de flujo guardada dentro del archivo de simulación: los objetos y sus conexiones, los compuestos, los paquetes de propiedades, las reacciones, las matrices de causa y efecto (los enclavamientos) y los escenarios del entrenamiento de operadores. Los estudios quedan fuera de ella, porque los números de los estudios ya son la planta antes del cambio. El equipo toma una línea base en la pestaña Líneas base (*Baselines*) cuando el diagrama de flujo es la planta que estudió, y marca los estudios de cuya planta la línea base es la copia. En el ejemplo de esta sección, la planta de separación en dos etapas de las secciones de HAZOP y LOPA, la línea base guarda 31 objetos en 137 kB. Cuando se cierra un cambio, una nueva línea base de la planta después del cambio pasa a ser la más reciente.
 
 #### Los cambios y la planta antes de ellos
 
@@ -37,14 +37,14 @@ La pestaña Comparación (*Comparison*) reconstruye los objetos de la planta ant
 
 
 
-| **Tipo** | **Qué compara** |
+| **Tipo** | **Lo que compara** |
 |:---|:---|
-| Objetos | Objetos agregados, eliminados y renombrados; las conexiones, por id de objeto |
+| Objetos | Objetos agregados, eliminados y renombrados; las conexiones, por el id del objeto |
 | Entradas | Las propiedades editables de las operaciones unitarias y de las corrientes de alimentación; el punto de consigna, las ganancias, el modo y el rango de salida de los controladores; la presión de ajuste y el orificio de las válvulas de alivio |
 | Alarmas | Las alarmas H, HH, L y LL de los instrumentos y la variable que miden |
-| Enclavamientos | Los enclavamientos del entrenamiento de operadores, campo por campo |
+| Enclavamientos | Los ítems de las matrices de causa y efecto, campo por campo |
 | Modelos | Compuestos, paquetes de propiedades y reacciones |
-| Condiciones de operación | Se comparan con sus límites |
+| Condiciones de operación | Ponderadas frente a sus límites |
 
 Tabla 1: Lo que examina la comparación.
 
@@ -122,15 +122,15 @@ En cada línea, el equipo escribe el número del documento, la revisión que inc
 
 **Escribir borradores...** (*Write drafts...*) escribe, a partir del diagrama de flujo abierto, los documentos que DWSIM puede generar, en una carpeta que usted elige. Si hay más de una línea seleccionada, escribe esas líneas; en caso contrario, escribe todas las líneas que puede. La columna Borrador (*Draft*) indica lo que DWSIM puede escribir para cada línea y, una vez que los escribió, los archivos y la fecha. Los borradores son:
 
-- el PFD con la tabla de corrientes, el P&ID con los objetos cambiados y agregados marcados, la hoja de datos de un ítem, el plano de implantación y los isométricos de tuberías, todos dibujados por CADCraft (si CADCraft no está instalado, el PFD es la imagen del diagrama de flujo con el cambio marcado);
+- el PFD con la tabla de corrientes, el P&ID con los objetos modificados y los agregados marcados, la hoja de datos de un ítem, el plano de implantación y los isométricos de tuberías, todos dibujados por CADCraft (si CADCraft no está instalado, el PFD es la imagen del diagrama de flujo con el cambio marcado);
 
 - el balance de materia y energía del generador de informes, en PDF y Excel;
 
-- la lista de equipos, la lista de instrumentos, la lista de alarmas y puntos de consigna y la matriz de causa y efecto, como libros de Excel escritos a partir del modelo, en los que las filas de los objetos que el cambio tocó están completadas e indican qué cambió;
+- la lista de equipos, la lista de instrumentos, la lista de alarmas y puntos de consigna y la matriz de causa y efecto (con la disposición que el Administrador de dinámica (*Dynamics Manager*) vuelve a importar), como libros de Excel escritos a partir del modelo, en los que las filas de los objetos que el cambio afectó están completadas e indican qué cambió;
 
-- la lista de líneas, como archivo CSV;
+- la lista de líneas, como un archivo CSV;
 
-- el borrador de la especificación de requisitos de seguridad de cada SIF del estudio LOPA, como libro de Excel;
+- el borrador de la especificación de requisitos de seguridad de cada SIF del estudio LOPA, como un libro de Excel;
 
 - el informe de cada estudio HAZOP y LOPA, y el libro de inventario de un PrHA.
 

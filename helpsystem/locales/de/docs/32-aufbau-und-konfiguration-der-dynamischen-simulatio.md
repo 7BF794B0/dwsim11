@@ -79,7 +79,39 @@ Eigenschaftsänderungen können vom vorherigen Zustand „plötzlich“ (Sprung�
 
 #### Ursache-Wirkungs-Matrizen
 
-Ursache-Wirkungs-Matrizen (*Cause-and-Effect Matrices*) bestehen aus einer Menge von Eigenschaftsänderungen, die auftreten, nachdem während der dynamischen Simulation ein Alarm aktiviert wurde. Jede Aktivierung eines Alarms löst eine Eigenschaftsänderung aus, die der Benutzer festgelegt hat.
+Eine Ursache-Wirkungs-Matrix enthält die Verriegelungen der Anlage. Jede Verriegelung der Matrix überwacht eine oder mehrere Ursachen, und wenn diese erfüllt sind, löst die Verriegelung aus und ihre Wirkungen übernehmen die Anlage, bis die Verriegelung von selbst zurückfällt oder, falls sie selbsthaltend ist, bis sie zurückgesetzt wird. Ein Zeitplan führt die Matrix aus, die seine Einstellung Ursache-Wirkungs-Matrix (*Cause-and-Effect Matrix*) nennt, und der Integrator wertet die Verriegelungen nach jedem Schritt aus. Der Simulator für das Bedienertraining (*Operator Training Simulator*) führt dieselbe Matrix als seine Verriegelungen aus, und die Studien zu HAZOP, LOPA und Änderungsmanagement (*Management of Change*) lesen sie als die Schutzeinrichtungen der Anlage.
+
+Eine Verriegelung hat die folgenden Einstellungen:
+
+- **Ursachen** (*Causes*): Eine Ursache vom Typ **Alarm** ist erfüllt, solange der LL-, L-, H- oder HH-Alarm einer Anzeige aktiv ist. Eine Ursache vom Typ **Vergleichen** (*Compare*) vergleicht eine Eigenschaft eines Objekts mit einem Wert in den Einheiten der Ursache (eine leere Einheit bedeutet SI), und eine Anzeige wird über ihren Messwert verglichen. Eine Ursache vom Typ **Verriegelung ausgelöst** (*Item tripped*) ist erfüllt, solange eine andere Verriegelung derselben Matrix ausgelöst ist, sodass sich eine kaskadierte Auslösung ergibt.
+
+- **Logik** (*Logic*): Die Verriegelung löst aus, wenn alle ihre Ursachen erfüllt sind, wenn eine beliebige Ursache erfüllt ist oder, mit **Abstimmung** (*Voting*), wenn mindestens so viele Ursachen erfüllt sind, wie die Verriegelung verlangt (2 bei einer 2oo3-Abstimmung).
+
+- **Verzögerung** (*Delay*): Die Ursachen müssen für diese Anzahl Sekunden simulierter Zeit erfüllt sein, bevor die Verriegelung auslöst.
+
+- **Selbsthaltend** (*Latching*): Wenn die Verriegelung selbsthaltend ist, bleibt sie ausgelöst, bis sie zurückgesetzt wird; andernfalls fällt sie zurück, sobald ihre Ursachen nicht mehr erfüllt sind. Eine neue Verriegelung ist selbsthaltend. Die Verriegelungen von Dateien, die mit älteren Versionen erstellt wurden, sind nicht selbsthaltend, weil die ersten Matrizen mit ihrem Alarm zurückfielen.
+
+- **Not-Halt-Taster** (*Emergency button*): Der Not-Halt der Leitwarte im Fenster DWSIM 3D löst die Verriegelung aus.
+
+- **Wirkungen** (*Effects*): **Ventil schließen** (*Close valve*) und **Ventil öffnen** (*Open valve*) fahren ein Ventil auf 0 % oder 100 % und sperren seine Spindel, damit die Regler und der Bediener es nicht bewegen können, solange die Auslösung andauert. **Pumpe abschalten** (*Stop pump*) hält die Solldrehzahl einer Pumpe auf null, **Regler auf Hand** (*Controller to manual*) schaltet einen PID-Regler mit einem vorgegebenen Ausgang auf Handbetrieb, und **Eigenschaft setzen** (*Set property*) schreibt bei jedem Schritt einen Wert in eine Eigenschaft.
+
+Die Registerkarte Ursache-Wirkungs-Matrizen (*Cause-and-Effect Matrices*) im Dynamik-Manager (*Dynamics Manager*) listet die Matrizen und ihre Verriegelungen auf. In der klassischen Oberfläche öffnet **Verriegelung bearbeiten...** (*Edit item...*) das Fenster, in dem Sie die Ursachen und die Wirkungen einer Verriegelung bearbeiten, und dasselbe bewirkt ein Doppelklick auf ihre Ursachen oder ihre Wirkungen. In der plattformübergreifenden Oberfläche ist der Editor die Spalte rechts auf der Registerkarte. Wenn ein Lauf endet, listet das Protokoll die ausgelösten Verriegelungen mit dem Zeitpunkt der Auslösung und ihrem Erstauslöser (der Ursache, die die Auslösung vervollständigt hat) auf. Die Fluent API erstellt dieselben Verriegelungen mit DefineCauseAndEffectMatrix, und ihre Methoden ImportCauseAndEffect und ExportCauseAndEffect lesen und schreiben die Arbeitsmappen des nächsten Abschnitts.
+
+##### Excel-Arbeitsmappen der Matrizen
+
+**Nach Excel exportieren...** (*Export to Excel...*) schreibt jede Matrix in eine Arbeitsmappe, ein Tabellenblatt pro Matrix, im Aufbau der Ursache-Wirkungs-Matrix einer Anlage: Die Ursachen stehen in Zeilen, die Wirkungen stehen in Spalten, und ein X markiert die Wirkungen jeder Verriegelung. **Aus Excel importieren...** (*Import from Excel...*) liest eine Arbeitsmappe im selben Aufbau. Bevor DWSIM das Fließbild ändert, listet es die gefundenen Matrizen und die Probleme mit dem Tabellenblatt und der Zelle jedes Problems auf, und wenn die Arbeitsmappe Fehler enthält, importiert DWSIM sie nicht. Eine Matrix mit demselben Namen wie eine Matrix des Fließbilds ersetzt deren Verriegelungen. Eine Verriegelung, die ihren Namen behält, behält auch ihre Identität, sodass die LOPA-Studien ihre SIFs weiterhin finden. Ein Tabellenblatt hat den folgenden Aufbau:
+
+- **Name der Matrix:** Zelle B1 enthält den Namen der Matrix. Wenn B1 leer ist, verwendet DWSIM den Namen des Tabellenblatts.
+
+- **Wirkungen** (*Effects*): Jede Wirkung ist eine Spalte, ab Spalte O. Zeile 1 enthält die Art der Wirkung (Close valve, Open valve, Stop pump, Controller to manual oder Set property), Zeile 2 enthält den Tag des Objekts, Zeile 3 enthält die Eigenschaft einer Wirkung vom Typ Set property, Zeile 4 enthält den Wert einer Wirkung vom Typ Set property oder Controller to manual, und Zeile 5 enthält ihre Einheiten.
+
+- **Ursachen** (*Causes*): Zeile 6 enthält die Überschriften, und ab Zeile 7 ist jede Zeile eine Ursache. Die Spalten A bis G enthalten die Verriegelung und ihre Einstellungen: den Namen, aktiviert (Yes oder No), die Logik (All, Any oder eine Abstimmung wie 2oo3), die Verzögerung in Sekunden, selbsthaltend, den Not-Halt-Taster und die Notizen. Die Spalten H bis N enthalten die Ursache: ihre Art (Alarm, Compare oder Item tripped), den Tag des Objekts (oder bei Item tripped den Namen der Verriegelung), die Eigenschaft, den Operator (\>, \>=, \<, \<=, = oder \<\>), den Wert, die Einheiten und den Alarm (LL, L, H oder HH).
+
+- **Mehrere Ursachen:** Wenn die Zelle der Verriegelung in einer Zeile leer ist, fügt die Zeile der darüberstehenden Verriegelung eine Ursache hinzu. Wenn die Art einer Ursache leer ist, liest DWSIM einen Alarm, wenn die Zeile eine Alarmstufe enthält, und einen Vergleich, wenn sie einen Operator oder einen Wert enthält.
+
+- **Markierungen:** Ein X in einer Wirkungsspalte in einer beliebigen Zeile einer Verriegelung macht die Wirkung zu einem Teil der Verriegelung, und dasselbe gilt für jede andere Markierung außer 0, No und -. Wenn eine Spalte nach den Wirkungen in den Zeilen 1 und 2 leer ist, lässt DWSIM sie unverändert, sodass sie Kommentare enthalten kann.
+
+DWSIM liest die Schlüsselwörter der Arbeitsmappe (die Arten der Ursachen und Wirkungen, All, Any, Yes und No) auf Englisch, unabhängig von der Sprache der Oberfläche. Wenn Sie die Zelle für die Selbsthaltung einer Verriegelung leer lassen, ist die importierte Verriegelung selbsthaltend.
 
 #### Integratoren
 

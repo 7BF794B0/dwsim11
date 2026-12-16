@@ -10,7 +10,7 @@ A gestão de mudanças faz parte do DWSIM Patreon, nível 2 (Premium), na interf
 
 #### Linhas de base
 
-Uma linha de base é uma cópia do fluxograma guardada dentro do arquivo da simulação: os objetos e as suas conexões, os componentes, os pacotes de propriedades, as reações, e os intertravamentos e os cenários do treinamento de operadores. Os estudos ficam de fora dela, porque os números nos estudos já representam a planta antes da mudança. A equipe cria uma linha de base na aba Linhas de base (*Baselines*) quando o fluxograma é a planta que ela estudou, e marca os estudos aos quais a linha de base corresponde. No exemplo desta seção, a planta de separação em dois estágios das seções de HAZOP e de LOPA, a linha de base guarda 31 objetos em 137 kB. Quando uma mudança é encerrada, uma nova linha de base da planta depois da mudança passa a ser a mais recente.
+Uma linha de base é uma cópia do fluxograma guardada dentro do arquivo de simulação: os objetos e as suas conexões, os componentes, os pacotes de propriedades, as reações, as matrizes de causa e efeito (os intertravamentos) e os cenários do treinamento de operadores. Os estudos ficam fora dela, porque os números dos estudos já são a planta antes da mudança. A equipe tira uma linha de base na aba Linhas de base (*Baselines*) quando o fluxograma é a planta que ela estudou, e marca os estudos dos quais a linha de base é a planta. No exemplo desta seção, a planta de separação em dois estágios das seções de HAZOP e LOPA, a linha de base guarda 31 objetos em 137 kB. Quando uma mudança é encerrada, uma nova linha de base da planta após a mudança se torna a mais recente.
 
 #### As mudanças e a planta antes delas
 
@@ -42,9 +42,9 @@ A aba Comparação (*Comparison*) reconstrói os objetos da planta antes da muda
 | Objetos | Objetos adicionados, removidos e renomeados; as conexões, pelo id do objeto |
 | Entradas | As propriedades graváveis das operações unitárias e das correntes de alimentação; o set point, os ganhos, o modo e a faixa de saída dos controladores; a pressão de ajuste e o orifício das válvulas de alívio |
 | Alarmes | Os alarmes H, HH, L e LL dos instrumentos e a variável que eles medem |
-| Intertravamentos | Os intertravamentos do treinamento de operadores, campo a campo |
+| Intertravamentos | Os itens das matrizes de causa e efeito, campo a campo |
 | Modelos | Componentes, pacotes de propriedades e reações |
-| Condições operacionais | Ponderadas frente aos seus limites |
+| Condições operacionais | Ponderadas em relação aos seus limites |
 
 Tabela 1: O que a comparação examina.
 
@@ -122,17 +122,17 @@ Em cada linha, a equipe escreve o número do documento, a revisão que incorpora
 
 **Gravar rascunhos...** (*Write drafts...*) grava, a partir do fluxograma aberto, os documentos que o DWSIM consegue gerar, em uma pasta que você escolhe. Se mais de uma linha estiver selecionada, ele grava essas linhas; caso contrário, grava todas as linhas que puder. A coluna Rascunho (*Draft*) diz o que o DWSIM consegue gravar para cada linha e, depois que ele os gravou, os arquivos e a data. Os rascunhos são:
 
-- o PFD com a tabela de correntes, o P&ID com os objetos alterados e adicionados marcados, a folha de dados de um item, a planta de locação e os isométricos de tubulação, todos desenhados pelo CADCraft (se o CADCraft não estiver instalado, o PFD é a imagem do fluxograma com a mudança marcada);
+- o PFD com a tabela de correntes, o P&ID com os objetos alterados e os adicionados marcados, a folha de dados de um item, o arranjo geral e as isométricas de tubulação, todos desenhados pelo CADCraft (se o CADCraft não estiver instalado, o PFD é a imagem do fluxograma com a mudança marcada);
 
 - o balanço de massa e energia do gerador de relatórios, em PDF e Excel;
 
-- a lista de equipamentos, a lista de instrumentos, a lista de alarmes e set points e a matriz de causa e efeito, como pastas de trabalho do Excel geradas a partir do modelo, nas quais as linhas dos objetos que a mudança afetou vêm preenchidas e dizem o que mudou;
+- a lista de equipamentos, a lista de instrumentos, a lista de alarmes e set points e a matriz de causa e efeito (no formato que o Gerenciador de Dinâmica (*Dynamics Manager*) importa de volta), como pastas de trabalho do Excel escritas a partir do modelo, nas quais as linhas dos objetos que a mudança afetou são preenchidas e dizem o que mudou;
 
 - a lista de linhas, como um arquivo CSV;
 
-- o rascunho da especificação de requisitos de segurança de cada SIF do estudo de LOPA, como uma pasta de trabalho do Excel;
+- a minuta da especificação de requisitos de segurança de cada SIF do estudo de LOPA, como uma pasta de trabalho do Excel;
 
-- o relatório de cada estudo de HAZOP e de LOPA, e a pasta de trabalho de inventário de uma APR.
+- o relatório de cada estudo de HAZOP e LOPA, e a pasta de trabalho de inventário de uma PrHA.
 
 O DWSIM não tem um gerador para a configuração do sistema de controle, as memórias de cálculo dos dispositivos de alívio, as fichas de dados de segurança, o material de treinamento, os procedimentos e o plano de emergência, nem para os documentos que a equipe acrescentou. Um rascunho é o ponto de partida da revisão, então o status da linha continua com a equipe.
 

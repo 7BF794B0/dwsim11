@@ -79,7 +79,39 @@ Los eventos de cambio de propiedad pueden pasar desde el estado anterior de form
 
 #### Matrices de causa y efecto
 
-Las Matrices de causa y efecto (*Cause-and-Effect Matrices*) consisten en un conjunto de cambios de propiedades que ocurren después de que se activa una alarma durante la simulación dinámica. Cada activación de una alarma dispara un cambio de propiedad que define el usuario.
+Una matriz de causa y efecto contiene los enclavamientos de la planta. Cada ítem de la matriz vigila una o más causas y, cuando se cumplen, el ítem se dispara y sus efectos toman el control de la planta hasta que el ítem se libera o, si es con retención, hasta que se rearma. Un cronograma ejecuta la matriz que indica su configuración Matriz de causa y efecto (*Cause-and-Effect Matrix*), y el integrador evalúa los ítems después de cada paso. El Simulador de Entrenamiento de operadores (*Operator Training Simulator*) ejecuta la misma matriz como sus enclavamientos, y los estudios de HAZOP, LOPA y Gestión del cambio (*Management of Change*) la leen como las salvaguardas de la planta.
+
+Un ítem tiene las siguientes configuraciones:
+
+- **Causas:** una causa **Alarma** (*Alarm*) se cumple mientras la alarma LL, L, H o HH de un indicador está activa. Una causa **Comparar** (*Compare*) compara una propiedad de un objeto con un valor, en las unidades de la causa (una unidad vacía significa SI), y un indicador se compara por su lectura. Una causa **Ítem disparado** (*Item tripped*) se cumple mientras otro ítem de la misma matriz está disparado, lo que produce un disparo en cascada.
+
+- **Lógica:** el ítem se dispara cuando se cumplen todas sus causas, cuando se cumple cualquier causa o, con **Votación** (*Voting*), cuando se cumple al menos el número de causas que el ítem requiere (2 para una votación 2oo3).
+
+- **Retardo:** las causas deben cumplirse durante este número de segundos de tiempo simulado antes de que el ítem se dispare.
+
+- **Con retención:** si el ítem es con retención, permanece disparado hasta que se rearma; de lo contrario, se libera cuando sus causas dejan de cumplirse. Un ítem nuevo es con retención. Los ítems de los archivos creados con versiones anteriores no son con retención, porque las primeras matrices se liberaban junto con su alarma.
+
+- **Botón de emergencia:** la parada de emergencia de la sala de control en la ventana de DWSIM 3D dispara el ítem.
+
+- **Efectos:** **Cerrar válvula** (*Close valve*) y **Abrir válvula** (*Open valve*) llevan una válvula a 0 % o 100 % y bloquean su vástago, para que los controladores y el operador no puedan moverla mientras dure el disparo. **Detener bomba** (*Stop pump*) mantiene en cero la velocidad objetivo de una bomba, **Controlador a manual** (*Controller to manual*) pone un controlador PID en manual con una salida dada, y **Establecer propiedad** (*Set property*) escribe un valor en una propiedad en cada paso.
+
+La pestaña Matrices de causa y efecto (*Cause-and-Effect Matrices*) del Administrador de dinámica (*Dynamics Manager*) muestra las matrices y sus ítems. En la interfaz clásica, **Editar ítem...** (*Edit item...*) abre la ventana donde usted edita las causas y los efectos de un ítem, y un doble clic en sus causas o en sus efectos hace lo mismo. En la interfaz multiplataforma, el editor es la columna a la derecha de la pestaña. Cuando termina una ejecución, el registro muestra los ítems que se dispararon, con el instante del disparo y su primera causa (la causa que completó el disparo). La Fluent API crea los mismos ítems con DefineCauseAndEffectMatrix, y sus métodos ImportCauseAndEffect y ExportCauseAndEffect leen y escriben los libros de la sección siguiente.
+
+##### Libros de Excel de las matrices
+
+**Exportar a Excel...** (*Export to Excel...*) escribe todas las matrices en un libro, una hoja por matriz, con la disposición de una matriz de causa y efecto de una planta: las causas están en las filas, los efectos están en las columnas y una X marca los efectos de cada ítem. **Importar desde Excel...** (*Import from Excel...*) lee un libro con la misma disposición. Antes de modificar el diagrama de flujo, DWSIM muestra las matrices que encontró y los problemas, con la hoja y la celda de cada uno, y, si el libro tiene errores, DWSIM no lo importa. Una matriz con el mismo nombre que una del diagrama de flujo reemplaza sus ítems. Un ítem que conserva su nombre conserva su identidad, de modo que los estudios LOPA siguen encontrando sus SIF. Una hoja tiene la siguiente disposición:
+
+- **Nombre de la matriz:** la celda B1 contiene el nombre de la matriz. Si B1 está vacía, DWSIM usa el nombre de la hoja.
+
+- **Efectos:** cada efecto es una columna, a partir de la columna O. La fila 1 contiene el tipo de efecto (Close valve, Open valve, Stop pump, Controller to manual o Set property), la fila 2 contiene el tag del objeto, la fila 3 contiene la propiedad de un efecto Set property, la fila 4 contiene el valor de un efecto Set property o Controller to manual, y la fila 5 contiene sus unidades.
+
+- **Causas:** la fila 6 contiene los títulos y, a partir de la fila 7, cada fila es una causa. Las columnas A a G contienen el ítem y sus configuraciones: el nombre, activado (Yes o No), la lógica (All, Any o una votación como 2oo3), el retardo en segundos, la retención, el botón de emergencia y las notas. Las columnas H a N contienen la causa: su tipo (Alarm, Compare o Item tripped), el tag del objeto (o el nombre del ítem, para Item tripped), la propiedad, el operador (\>, \>=, \<, \<=, = o \<\>), el valor, las unidades y la alarma (LL, L, H o HH).
+
+- **Varias causas:** si la celda del ítem de una fila está vacía, la fila agrega una causa al ítem que está encima de ella. Si el tipo de una causa está vacío, DWSIM lee una alarma cuando la fila tiene un nivel de alarma, y una comparación cuando tiene un operador o un valor.
+
+- **Marcas:** una X en una columna de efecto de cualquier fila de un ítem hace que el efecto forme parte del ítem, y lo mismo ocurre con cualquier otra marca excepto 0, No y -. Si una columna situada después de los efectos está vacía en las filas 1 y 2, DWSIM no la modifica, de modo que puede contener comentarios.
+
+DWSIM lee las palabras clave del libro (los tipos de causas y de efectos, All, Any, Yes y No) en inglés, sea cual sea el idioma de la interfaz. Si usted deja vacía la celda de retención de un ítem, el ítem importado será con retención.
 
 #### Integradores
 

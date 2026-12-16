@@ -79,7 +79,39 @@ As mudanças de propriedade podem passar do estado anterior para o novo ’subit
 
 #### Matrizes de causa e efeito
 
-As Matrizes de Causa e Efeito (*Cause-and-Effect Matrices*) consistem em um conjunto de mudanças de propriedades que ocorrem depois que um alarme é ativado durante a simulação dinâmica. Cada ativação de alarme dispara uma mudança de propriedade definida pelo usuário.
+Uma matriz de causa e efeito contém os intertravamentos da planta. Cada item da matriz observa uma ou mais causas e, quando elas são verdadeiras, o item dispara e seus efeitos assumem o controle da planta até que o item seja liberado ou, se for com retenção, até que seja rearmado. Um cronograma executa a matriz indicada na sua configuração Matriz de Causa e Efeito (*Cause-and-Effect Matrix*), e o integrador avalia os itens após cada passo. O Simulador de Treinamento de Operadores (*Operator Training Simulator*) executa a mesma matriz como seus intertravamentos, e os estudos de HAZOP, LOPA e Gestão de Mudanças (*Management of Change*) a leem como as salvaguardas da planta.
+
+Um item tem as seguintes configurações:
+
+- **Causas:** uma causa **Alarme** (*Alarm*) é verdadeira enquanto o alarme LL, L, H ou HH de um indicador está ativo. Uma causa **Comparar** (*Compare*) compara uma propriedade de um objeto com um valor, nas unidades da causa (uma unidade vazia significa SI), e um indicador é comparado pela sua leitura. Uma causa **Item disparado** (*Item tripped*) é verdadeira enquanto outro item da mesma matriz está disparado, o que produz um disparo em cascata.
+
+- **Lógica:** o item dispara quando todas as suas causas são verdadeiras, quando qualquer causa é verdadeira ou, com **Votação** (*Voting*), quando pelo menos o número de causas que o item exige é verdadeiro (2 para uma votação 2oo3).
+
+- **Atraso:** as causas precisam permanecer verdadeiras por este número de segundos de tempo simulado antes que o item dispare.
+
+- **Com retenção:** se o item é com retenção, ele permanece disparado até ser rearmado; caso contrário, ele é liberado quando suas causas deixam de ser verdadeiras. Um item novo é com retenção. Os itens de arquivos criados com versões anteriores não são com retenção, porque as primeiras matrizes eram liberadas junto com o seu alarme.
+
+- **Botão de emergência:** a parada de emergência da sala de controle na janela do DWSIM 3D dispara o item.
+
+- **Efeitos:** **Fechar válvula** (*Close valve*) e **Abrir válvula** (*Open valve*) levam uma válvula a 0 % ou 100 % e travam a sua haste, para que os controladores e o operador não possam movê-la enquanto o disparo durar. **Parar bomba** (*Stop pump*) mantém a velocidade alvo de uma bomba em zero, **Controlador em manual** (*Controller to manual*) coloca um controlador PID em manual com uma saída dada, e **Definir propriedade** (*Set property*) escreve um valor em uma propriedade a cada passo.
+
+A aba Matrizes de Causa e Efeito (*Cause-and-Effect Matrices*) do Gerenciador de Dinâmica (*Dynamics Manager*) lista as matrizes e os seus itens. Na interface clássica, **Editar item...** (*Edit item...*) abre a janela onde você edita as causas e os efeitos de um item, e um clique duplo nas suas causas ou nos seus efeitos faz o mesmo. Na interface multiplataforma, o editor é a coluna à direita da aba. Quando uma execução termina, o log lista os itens que dispararam, com o instante do disparo e a sua primeira causa (a causa que completou o disparo). A Fluent API cria os mesmos itens com DefineCauseAndEffectMatrix, e os seus métodos ImportCauseAndEffect e ExportCauseAndEffect leem e escrevem as pastas de trabalho da próxima seção.
+
+##### Pastas de trabalho do Excel das matrizes
+
+**Exportar para o Excel...** (*Export to Excel...*) escreve todas as matrizes em uma pasta de trabalho, uma planilha por matriz, no formato de uma matriz de causa e efeito de uma planta: as causas ficam nas linhas, os efeitos ficam nas colunas e um X marca os efeitos de cada item. **Importar do Excel...** (*Import from Excel...*) lê uma pasta de trabalho no mesmo formato. Antes de alterar o fluxograma, o DWSIM lista as matrizes que encontrou e os problemas, com a planilha e a célula de cada um, e, se a pasta de trabalho tiver erros, o DWSIM não a importa. Uma matriz com o mesmo nome de uma matriz do fluxograma substitui os itens dela. Um item que mantém o seu nome mantém a sua identidade, de modo que os estudos de LOPA continuam encontrando as suas SIFs. Uma planilha tem o seguinte formato:
+
+- **Nome da matriz:** a célula B1 contém o nome da matriz. Se B1 estiver vazia, o DWSIM usa o nome da planilha.
+
+- **Efeitos:** cada efeito é uma coluna, a partir da coluna O. A linha 1 contém o tipo de efeito (Close valve, Open valve, Stop pump, Controller to manual ou Set property), a linha 2 contém o tag do objeto, a linha 3 contém a propriedade de um efeito Set property, a linha 4 contém o valor de um efeito Set property ou Controller to manual, e a linha 5 contém as suas unidades.
+
+- **Causas:** a linha 6 contém os títulos e, a partir da linha 7, cada linha é uma causa. As colunas A a G contêm o item e as suas configurações: o nome, ativado (Yes ou No), a lógica (All, Any ou uma votação como 2oo3), o atraso em segundos, a retenção, o botão de emergência e as anotações. As colunas H a N contêm a causa: o seu tipo (Alarm, Compare ou Item tripped), o tag do objeto (ou o nome do item, para Item tripped), a propriedade, o operador (\>, \>=, \<, \<=, = ou \<\>), o valor, as unidades e o alarme (LL, L, H ou HH).
+
+- **Várias causas:** se a célula do item de uma linha estiver vazia, a linha acrescenta uma causa ao item acima dela. Se o tipo de uma causa estiver vazio, o DWSIM lê um alarme quando a linha tem um nível de alarme, e uma comparação quando ela tem um operador ou um valor.
+
+- **Marcas:** um X em uma coluna de efeito de qualquer linha de um item torna o efeito parte do item, assim como qualquer outra marca, exceto 0, No e -. Se uma coluna depois dos efeitos estiver vazia nas linhas 1 e 2, o DWSIM não a altera, de modo que ela pode conter comentários.
+
+O DWSIM lê as palavras-chave da pasta de trabalho (os tipos de causas e de efeitos, All, Any, Yes e No) em inglês, qualquer que seja o idioma da interface. Se você deixar vazia a célula de retenção de um item, o item importado será com retenção.
 
 #### Integradores
 
