@@ -160,10 +160,19 @@ namespace DotNumerics.ODE
 
         #region Methods
 
+        internal bool HasReportedFinalTime => this.GetTime(this._Index - 1) == this._TF;
+
         internal void Initialize(double[] y0, double t0, double deltaT, double tf, OdeSolution solution)
         {
             this._SolutionOutType = SolutionOutType.Delegate;
             this.InitializeValues(y0, t0, deltaT, tf);
+
+            // Rounding can put the last grid point past tf even when its index fits.
+            double lastGridTime = this.GetTime(this._MaxIndex - 1);
+            if (this._isDeltaPositive ? lastGridTime > tf : lastGridTime < tf)
+            {
+                this._MaxIndex--;
+            }
 
             this._SolutionOut = solution;
 

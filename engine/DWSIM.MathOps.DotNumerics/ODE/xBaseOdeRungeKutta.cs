@@ -129,7 +129,7 @@ namespace DotNumerics.ODE
         /// <param name="t0">The initial independent variable value.</param>
         /// <param name="deltaT">The step for the interval of integration (t0, t0+deltaT, t0+2*deltaT,...,tf).</param>
         /// <param name="tf">The final independent variable value.</param>
-        /// <param name="solution">A delegate where to return the solution.</param>
+        /// <param name="solution">A delegate that receives the solution at each output point, including tf on successful completion.</param>
         public void Solve(double[] y0, double t0, double deltaT, double tf, OdeSolution solution)
         {
             this.CheckArguments(t0, deltaT, tf);
@@ -142,6 +142,11 @@ namespace DotNumerics.ODE
 
             this.Solve();
 
+            // The output grid can stop short of tf even when the solver has reached it.
+            if (this._IDID == 1 && !this._RKSolOut.HasReportedFinalTime)
+            {
+                solution(tf, this._Y0);
+            }
         }
 
 
