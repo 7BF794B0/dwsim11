@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Avalonia.Controls;
+using DWSIM.Automation;
 using DWSIM.Interfaces;
 using DWSIM.SharedClasses.Spreadsheet;
 using cv = DWSIM.SharedClasses.SystemsOfUnits.Converter;
@@ -233,27 +234,12 @@ public sealed class SpreadsheetPanel
 
     public List<string[]> GetFormatFromRange(string range)
     {
-        var list = new List<string[]>();
-        var rdata = Grid.Worksheets[0].GetRangeData(new RangePosition(range));
-        for (var i = 0; i < rdata.GetLength(0); i++)
-        {
-            var row = new List<string>();
-            for (var j = 0; j < rdata.GetLength(1); j++)
-            {
-                var format = Grid.Worksheets[0].Cells[i, j].DataFormat;
-                if (format == CellDataFormatFlag.Number)
-                {
-                    var args = (NumberDataFormatter.NumberFormatArgs)Grid.Worksheets[0].Cells[i, j].DataFormatArgs;
-                    row.Add("N" + args.DecimalPlaces);
-                }
-                else
-                {
-                    row.Add("");
-                }
-            }
-            list.Add(row.ToArray());
-        }
-        return list;
+        return SpreadsheetRange.GetNumberFormats(Grid.Worksheets[0], range);
+    }
+
+    public List<string[]> GetAlignmentFromRange(string range)
+    {
+        return SpreadsheetRange.GetHorizontalAlignments(Grid.Worksheets[0], range);
     }
 
     // -----------------------------------------------------------------
