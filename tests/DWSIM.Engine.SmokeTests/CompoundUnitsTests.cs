@@ -116,10 +116,18 @@ namespace DWSIM.Engine.SmokeTests
             Package(out var fs);
             var toluene = (ConstantProperties)fs.Inner.SelectedCompounds["Toluene"];
 
+            // a User compound is already in the units of a User compound: nothing to convert
             var user = (ConstantProperties)toluene.Clone();
             user.OriginalDB = "User";
-            Assert.That(CompoundUnits.ConvertToUserOrigin(user), Is.False);
+            Assert.That(CompoundUnits.ConvertToUserOrigin(user), Is.True);
             Assert.That(user.Liquid_Density_Const_A, Is.EqualTo(toluene.Liquid_Density_Const_A));
+
+            // another origin with equations isn't converted and keeps its mark
+            var other = (ConstantProperties)toluene.Clone();
+            other.OriginalDB = "DWSIM";
+            Assert.That(CompoundUnits.ConvertToUserOrigin(other), Is.False);
+            Assert.That(other.OriginalDB, Is.EqualTo("DWSIM"));
+            Assert.That(other.Liquid_Density_Const_A, Is.EqualTo(toluene.Liquid_Density_Const_A));
 
             var expression = (ConstantProperties)toluene.Clone();
             expression.LiquidDensityEquation = "a/b^(1+(1-T/c)^d)";
