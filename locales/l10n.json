@@ -19,6 +19,8 @@
         "engine/DWSIM.Automation.DynamicRunner/*Wizard.cs",
         "engine/DWSIM.Automation.DynamicRunner/Wizards/*.cs",
         "engine/DWSIM.Automation.DynamicRunner/Setup/*.cs",
+        "engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/*.cs",
+        "engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs",
         "engine/DWSIM.DrawingTools.SkiaSharp.Extended/**/*.cs"
       ],
       "exclude": [ "engine/*/bin/**", "engine/*/obj/**", "**/*.Designer.vb", "**/*.Designer.cs" ],

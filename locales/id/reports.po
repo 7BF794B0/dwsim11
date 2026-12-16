@@ -200,7 +200,7 @@ msgstr "Templat yang Anda simpan."
 msgid "The template needs a name."
 msgstr "Templat memerlukan nama."
 
-#: engine/DWSIM.Reports/Model/Chart.cs engine/DWSIM.Reports/Sections/AnalysisSections.cs engine/DWSIM.Reports/Sections/DiagnosticsSection.cs engine/DWSIM.Reports/Sections/SimulationBasisSection.cs
+#: engine/DWSIM.Reports/Model/Chart.cs engine/DWSIM.Reports/Sections/AnalysisSections.cs engine/DWSIM.Reports/Sections/DiagnosticsSection.cs engine/DWSIM.Reports/Sections/DynamicsSection.cs engine/DWSIM.Reports/Sections/SimulationBasisSection.cs
 msgid "Item"
 msgstr "Item"
 
@@ -636,12 +636,51 @@ msgid "Tables of the events"
 msgstr "Tabel peristiwa"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Tables of the cause-and-effect matrices"
+msgstr "Tabel matriks sebab-akibat"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 msgid "Table of the monitored variables along the run"
 msgstr "Tabel variabel yang dipantau selama eksekusi"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 msgid "Most rows of that table"
 msgstr "Jumlah baris maksimum tabel tersebut"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} {1} alarm"
+msgstr "alarm {1} pada {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} tripped"
+msgstr "interlock {0} trip"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "close {0}"
+msgstr "tutup {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "open {0}"
+msgstr "buka {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "stop {0}"
+msgstr "hentikan {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} to manual, output {1}"
+msgstr "{0} ke manual, keluaran {1}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "set {0} {1} to {2}"
+msgstr "atur {1} {0} ke {2}"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 msgid "The flowsheet does not have a dynamic simulation."
@@ -721,6 +760,44 @@ msgid "Events: {0}"
 msgstr "Peristiwa: {0}"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Causes"
+msgstr "Penyebab"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Logic"
+msgstr "Logika"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Delay"
+msgstr "Tunda"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Latching"
+msgstr "Terkunci"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Effects"
+msgstr "Akibat"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "any"
+msgstr "salah satu"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} of {1}"
+msgstr "{0} dari {1}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "all"
+msgstr "semua"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: {0}"
+msgstr "Matriks sebab-akibat: {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 #, csharp-format
 msgid "Monitored Variables: {0}"
 msgstr "Variabel yang Dipantau: {0}"
@@ -739,8 +816,8 @@ msgid "Dynamic Simulation"
 msgstr "Simulasi Dinamis"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
-msgid "The schedules, the integrators and the events of the dynamic mode, and the monitored variables along the last run."
-msgstr "Jadwal, integrator, dan peristiwa mode dinamis, serta variabel yang dipantau selama eksekusi terakhir."
+msgid "The schedules, the integrators, the events and the cause-and-effect matrices of the dynamic mode, and the monitored variables along the last run."
+msgstr "Jadwal, integrator, peristiwa, dan matriks sebab-akibat dari mode dinamis, serta variabel yang dipantau selama simulasi terakhir."
 
 #: engine/DWSIM.Reports/Sections/EquipmentSection.cs
 msgid "Every property of each object"
@@ -997,3 +1074,6 @@ msgstr "Utilitas"
 #: engine/DWSIM.Reports/Sections/UtilitiesSection.cs
 msgid "The utilities attached to the objects, with their settings and results."
 msgstr "Utilitas yang terpasang pada objek, beserta pengaturan dan hasilnya."
+
+#~ msgid "The schedules, the integrators and the events of the dynamic mode, and the monitored variables along the last run."
+#~ msgstr "Jadwal, integrator, dan peristiwa mode dinamis, serta variabel yang dipantau selama eksekusi terakhir."

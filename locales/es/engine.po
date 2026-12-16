@@ -13058,6 +13058,325 @@ msgctxt "Thermodynamics/PP_USE_IDEAL_SOLID_FUGACITY"
 msgid "Use Ideal Solid Fugacity"
 msgstr "Usar la fugacidad ideal del sólido"
 
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectEngine.cs
+#, csharp-format
+msgid "bypassed: {0}"
+msgstr "en bypass: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Alarm"
+msgstr "Alarma"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Compare"
+msgstr "Comparación"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Item tripped"
+msgstr "Ítem disparado"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Close valve"
+msgstr "Cerrar válvula"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Open valve"
+msgstr "Abrir válvula"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Stop pump"
+msgstr "Detener bomba"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Controller to manual"
+msgstr "Controlador a manual"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Set property"
+msgstr "Establecer propiedad"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Any cause"
+msgstr "Cualquier causa"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Voting (M of N)"
+msgstr "Votación (M de N)"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "All causes"
+msgstr "Todas las causas"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} {1} alarm"
+msgstr "alarma {1} de {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} tripped"
+msgstr "{0} disparado"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "close {0}"
+msgstr "cerrar {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "open {0}"
+msgstr "abrir {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "stop {0}"
+msgstr "detener {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} to manual, output {1}"
+msgstr "{0} a manual, salida {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "set {0}.{1} = {2}"
+msgstr "establecer {0}.{1} = {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid " or "
+msgstr " o "
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} of: {1}"
+msgstr "{0} de: {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid " and "
+msgstr " y "
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0}, cell {1}: {2}"
+msgstr "{0}, celda {1}: {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
+#, csharp-format
+msgid "Error: {0}"
+msgstr "Error: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "Warning: {0}"
+msgstr "Advertencia: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Cause and effect matrix"
+msgstr "Matriz de causa y efecto"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Matrix"
+msgstr "Matriz"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Effect"
+msgstr "Efecto"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Object"
+msgstr "Objeto"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Property"
+msgstr "Propiedad"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+msgid "Value"
+msgstr "Valor"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Units"
+msgstr "Unidades"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Mark with X the effects of each item. A row with an empty item cell adds a cause to the item above."
+msgstr "Marque con X los efectos de cada ítem. Si la celda del ítem de una fila está vacía, la fila agrega una causa al ítem de arriba."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Item"
+msgstr "Ítem"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Enabled"
+msgstr "Activado"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Logic"
+msgstr "Lógica"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Delay (s)"
+msgstr "Retardo (s)"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Latching"
+msgstr "Con retención"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Emergency button"
+msgstr "Botón de emergencia"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Notes"
+msgstr "Notas"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Cause"
+msgstr "Causa"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Operator"
+msgstr "Operador"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "The workbook doesn't have a cause-and-effect matrix."
+msgstr "El libro no tiene una matriz de causa y efecto."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a kind of effect. Use Close valve, Open valve, Stop pump, Controller to manual or Set property."
+msgstr "\"{0}\" no es un tipo de efecto. Use \"Close valve\", \"Open valve\", \"Stop pump\", \"Controller to manual\" o \"Set property\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The flowsheet doesn't have an object with the tag \"{0}\"."
+msgstr "El diagrama de flujo no tiene un objeto con la etiqueta \"{0}\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Set property\" effect needs a property."
+msgstr "Un efecto \"Set property\" necesita una propiedad."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Set property\" effect needs a value."
+msgstr "Un efecto \"Set property\" necesita un valor."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a number."
+msgstr "\"{0}\" no es un número."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "Item {0}"
+msgstr "Ítem {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The first cause doesn't have an item name; the item was called \"{0}\"."
+msgstr "La primera causa no tiene nombre de ítem, así que el ítem se llamó \"{0}\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The matrix doesn't have an item called \"{0}\"."
+msgstr "La matriz no tiene un ítem llamado \"{0}\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The item \"{0}\" doesn't have a cause, so only a manual trip can trip it."
+msgstr "El ítem \"{0}\" no tiene causas, así que solo un disparo manual puede dispararlo."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The item \"{0}\" doesn't have an effect marked."
+msgstr "El ítem \"{0}\" no tiene ningún efecto marcado."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The item \"{0}\" asks for {1} causes but has {2}."
+msgstr "El ítem \"{0}\" requiere {1} causas, pero tiene {2}."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a logic. Use All, Any or a vote such as 2oo3."
+msgstr "\"{0}\" no es una lógica. Use \"All\", \"Any\" o una votación como \"2oo3\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a delay in seconds."
+msgstr "\"{0}\" no es un retardo en segundos."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a kind of cause. Use Alarm, Compare or Item tripped."
+msgstr "\"{0}\" no es un tipo de causa. Use \"Alarm\", \"Compare\" o \"Item tripped\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "An \"Item tripped\" cause needs the name of the item."
+msgstr "Una causa \"Item tripped\" necesita el nombre del ítem."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "The cause needs the tag of an object."
+msgstr "La causa necesita la etiqueta de un objeto."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't an indicator, so it doesn't have alarms."
+msgstr "{0} no es un indicador, así que no tiene alarmas."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't an alarm. Use LL, L, H or HH."
+msgstr "\"{0}\" no es una alarma. Use LL, L, H o HH."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Compare\" cause needs a property."
+msgstr "Una causa \"Compare\" necesita una propiedad."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't an operator. Use >, >=, <, <=, = or <>."
+msgstr "\"{0}\" no es un operador. Use >, >=, <, <=, = o <>."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Compare\" cause needs a value."
+msgstr "Una causa \"Compare\" necesita un valor."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't Yes or No."
+msgstr "\"{0}\" no es \"Yes\" ni \"No\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "DWSIM doesn't know the units \"{0}\", so the value is read as it is, in SI."
+msgstr "DWSIM no reconoce las unidades \"{0}\", así que el valor se lee tal cual, en SI."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't a valve."
+msgstr "{0} no es una válvula."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't a pump."
+msgstr "{0} no es una bomba."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't a PID controller."
+msgstr "{0} no es un controlador PID."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "The workbook has errors, so its matrices weren't imported."
+msgstr "El libro tiene errores, así que sus matrices no se importaron."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0}: one item"
+msgid_plural "{0}: {1} items"
+msgstr[0] "{0}: un ítem"
+msgstr[1] "{0}: {1} ítems"
+
 #: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
 msgid "Lean natural gas"
 msgstr "Gas natural pobre"
@@ -13454,6 +13773,21 @@ msgstr "Una unidad de deshidratación de gas natural con trietilenglicol"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "Un lazo de síntesis de metanol con un reciclo y una purga"
+
+#: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: {0} tripped at {1} (first out: {2})."
+msgstr "Matriz de causa y efecto: {0} se disparó en {1} (primera causa: {2})."
+
+#: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: an effect of {0} failed at {1} ({2})."
+msgstr "Matriz de causa y efecto: un efecto de {0} falló en {1} ({2})."
+
+#: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: {0} more trips and failed effects aren't shown."
+msgstr "Matriz de causa y efecto: no se muestran otros {0} disparos y efectos fallidos."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
 #, csharp-format
@@ -14338,14 +14672,6 @@ msgstr "Marque Estimar para que el creador estime un valor, o escriba el valor q
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "Estimate"
 msgstr "Estimar"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "Property"
-msgstr "Propiedad"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
-msgid "Value"
-msgstr "Valor"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Unit"
@@ -16050,11 +16376,6 @@ msgstr "Calculando las curvas del diagrama de fases..."
 msgid "Cancelled."
 msgstr "Cancelado."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
-#, csharp-format
-msgid "Error: {0}"
-msgstr "Error: {0}"
-
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "Parameters: {0}"
@@ -16465,10 +16786,6 @@ msgstr "El asistente aplicó los cambios a la simulación."
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Apply"
 msgstr "Aplicar"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "Object"
-msgstr "Objeto"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "What is wrong"

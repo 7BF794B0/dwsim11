@@ -2096,7 +2096,7 @@ msgstr "Diffusivité dans le liquide (m2/s, 0 = estimer)"
 msgid "Vapour diffusivity (m2/s, 0 = estimate)"
 msgstr "Diffusivité dans la vapeur (m2/s, 0 = estimer)"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/StoichiometryGrid.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnStagesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Name"
 msgstr "Nom"
 
@@ -2172,7 +2172,7 @@ msgstr "Orifice venturi (profilé)"
 msgid "Add"
 msgstr "Ajouter"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/ColumnInternalsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReportWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AttachedUtilitiesEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs
 msgid "Remove"
 msgstr "Supprimer"
 
@@ -2583,11 +2583,11 @@ msgstr "Lier à un fichier JSON de composé"
 msgid "Save compound to JSON"
 msgstr "Enregistrer le composé en JSON"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Yes"
 msgstr "Oui"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/DataRegressionActions.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/ScriptEditorWindow.axaml.cs ui/DWSIM.UI.Desktop.Avalonia/WelcomeWizardWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ScriptingEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "No"
 msgstr "Non"
 
@@ -3066,6 +3066,114 @@ msgstr "Afficher les résultats"
 msgid "Schedule:"
 msgstr "Planification:"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Import from Excel..."
+msgstr "Importer depuis Excel..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Read cause-and-effect matrices from an Excel workbook, one sheet per matrix"
+msgstr "Lire les matrices causes-effets depuis un classeur Excel, une feuille par matrice"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Export to Excel..."
+msgstr "Exporter vers Excel..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Write every cause-and-effect matrix to an Excel workbook, one sheet per matrix"
+msgstr "Écrire chaque matrice causes-effets dans un classeur Excel, une feuille par matrice"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
+msgid "Active"
+msgstr "Actif"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
+msgid "Notes"
+msgstr "Notes"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Trip when"
+msgstr "Déclencher quand"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Causes required"
+msgstr "Causes requises"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Delay (s)"
+msgstr "Retard (s)"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Latching (needs a reset)"
+msgstr "Mémorisé (réarmement requis)"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Emergency button trips it"
+msgstr "Le bouton d'arrêt d'urgence le déclenche"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Causes"
+msgstr "Causes"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Add cause"
+msgstr "Ajouter une cause"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Effects, applied while the item is tripped"
+msgstr "Effets, appliqués tant que le verrouillage est déclenché"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Add effect"
+msgstr "Ajouter un effet"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Monitored Value"
+msgstr "Valeur surveillée"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Import cause-and-effect matrices from Excel"
+msgstr "Importer des matrices causes-effets depuis Excel"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Import from Excel"
+msgstr "Importer depuis Excel"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "The workbook wasn't imported, because it has errors:"
+msgstr "Le classeur n'a pas été importé, car il contient des erreurs :"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "The workbook has these matrices. A matrix with the same name as one of the flowsheet replaces its items. Import them?"
+msgstr "Le classeur contient ces matrices. Si une matrice porte le même nom qu'une matrice du schéma de procédé, elle en remplace les verrouillages. Voulez-vous les importer ?"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Export to Excel"
+msgstr "Exporter vers Excel"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "The flowsheet doesn't have a cause-and-effect matrix to export."
+msgstr "Le schéma de procédé ne contient pas de matrice causes-effets à exporter."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Export cause-and-effect matrices to Excel"
+msgstr "Exporter les matrices causes-effets vers Excel"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Cause and effect matrix"
+msgstr "Matrice causes-effets"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+#, csharp-format
+msgid "The cause-and-effect matrices were written to {0}."
+msgstr "Les matrices causes-effets ont été écrites dans {0}."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+#, csharp-format
+msgid "One cause-and-effect matrix was imported from {1}."
+msgid_plural "{0} cause-and-effect matrices were imported from {1}."
+msgstr[0] "Une matrice causes-effets a été importée depuis {1}."
+msgstr[1] "{0} matrices causes-effets ont été importées depuis {1}."
+
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/FlowsheetCheckWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/LogPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PlantSystemsWindow.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/UnitOpExtensionsManagerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Type"
 msgstr "Type"
@@ -3081,14 +3189,6 @@ msgstr "Type de transition"
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Transition Reference"
 msgstr "Référence de transition"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
-msgid "Indicator"
-msgstr "Indicateur"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
-msgid "Alarm Type"
-msgstr "Type d'alarme"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs
 msgid "Method"
@@ -7643,10 +7743,6 @@ msgstr "Modifier l'ensemble de réactions"
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs
 msgid "Reaction"
 msgstr "Réaction"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
-msgid "Active"
-msgstr "Actif"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs
 msgid "Rank"
@@ -13937,10 +14033,6 @@ msgstr "Paramètres de calcul"
 msgid "Dynamic Properties"
 msgstr "Propriétés dynamiques"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
-msgid "Notes"
-msgstr "Notes"
-
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "When the inlet or the outlet stream holds its flow in dynamic mode, the valve finds the other pressure with the same equation that it uses between two pressures, including the choked-flow limits. Turn it off to keep the simplified forms of earlier versions."
 msgstr "Lorsque le courant d'entrée ou de sortie maintient son débit en mode dynamique, la vanne calcule l'autre pression avec la même équation qu'elle utilise entre deux pressions, y compris les limites d'écoulement critique. Désactivez l'option pour conserver les formes simplifiées des versions précédentes."
@@ -14003,6 +14095,12 @@ msgstr "Copier en [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "Étape {0} sur {1} - {2}"
+
+#~ msgid "Indicator"
+#~ msgstr "Indicateur"
+
+#~ msgid "Alarm Type"
+#~ msgstr "Type d'alarme"
 
 #, csharp-format
 #~ msgid "Assay '{0}' selected."

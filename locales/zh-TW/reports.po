@@ -200,7 +200,7 @@ msgstr "您儲存的模板。"
 msgid "The template needs a name."
 msgstr "模板需要一個名稱。"
 
-#: engine/DWSIM.Reports/Model/Chart.cs engine/DWSIM.Reports/Sections/AnalysisSections.cs engine/DWSIM.Reports/Sections/DiagnosticsSection.cs engine/DWSIM.Reports/Sections/SimulationBasisSection.cs
+#: engine/DWSIM.Reports/Model/Chart.cs engine/DWSIM.Reports/Sections/AnalysisSections.cs engine/DWSIM.Reports/Sections/DiagnosticsSection.cs engine/DWSIM.Reports/Sections/DynamicsSection.cs engine/DWSIM.Reports/Sections/SimulationBasisSection.cs
 msgid "Item"
 msgstr "項目"
 
@@ -636,12 +636,51 @@ msgid "Tables of the events"
 msgstr "事件表"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Tables of the cause-and-effect matrices"
+msgstr "因果矩陣表"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 msgid "Table of the monitored variables along the run"
 msgstr "執行期間監控變數的表格"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 msgid "Most rows of that table"
 msgstr "該表的最大行數"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} {1} alarm"
+msgstr "{0} {1} 報警"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} tripped"
+msgstr "聯鎖 {0} 已觸發"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "close {0}"
+msgstr "關閉 {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "open {0}"
+msgstr "開啟 {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "stop {0}"
+msgstr "停止 {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} to manual, output {1}"
+msgstr "{0} 切至手動，輸出 {1}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "set {0} {1} to {2}"
+msgstr "將 {0} 的 {1} 設為 {2}"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 msgid "The flowsheet does not have a dynamic simulation."
@@ -721,6 +760,44 @@ msgid "Events: {0}"
 msgstr "事件：{0}"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Causes"
+msgstr "原因"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Logic"
+msgstr "邏輯"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Delay"
+msgstr "延時"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Latching"
+msgstr "鎖存"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Effects"
+msgstr "結果"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "any"
+msgstr "任一"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} of {1}"
+msgstr "{1} 取 {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "all"
+msgstr "全部"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: {0}"
+msgstr "因果矩陣：{0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 #, csharp-format
 msgid "Monitored Variables: {0}"
 msgstr "監控變數：{0}"
@@ -739,8 +816,8 @@ msgid "Dynamic Simulation"
 msgstr "動態模擬"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
-msgid "The schedules, the integrators and the events of the dynamic mode, and the monitored variables along the last run."
-msgstr "動態模式的計劃表、積分器和事件，以及上一次執行期間的監控變數。"
+msgid "The schedules, the integrators, the events and the cause-and-effect matrices of the dynamic mode, and the monitored variables along the last run."
+msgstr "動態模式的時間表、積分器、事件和因果矩陣，以及上一次執行中的監控變數。"
 
 #: engine/DWSIM.Reports/Sections/EquipmentSection.cs
 msgid "Every property of each object"
@@ -997,3 +1074,6 @@ msgstr "實用工具"
 #: engine/DWSIM.Reports/Sections/UtilitiesSection.cs
 msgid "The utilities attached to the objects, with their settings and results."
 msgstr "附加在物件上的公用工程及其設定和結果。"
+
+#~ msgid "The schedules, the integrators and the events of the dynamic mode, and the monitored variables along the last run."
+#~ msgstr "動態模式的計劃表、積分器和事件，以及上一次執行期間的監控變數。"

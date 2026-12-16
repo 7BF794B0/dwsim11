@@ -37,6 +37,49 @@ Namespace Enums
             HH = 3
         End Enum
 
+        ''' <summary>What a cause of a cause-and-effect item watches.</summary>
+        Public Enum DynamicsCauseType
+            ''' <summary>An alarm (LL, L, H or HH) of an indicator is active.</summary>
+            AlarmActive = 0
+            ''' <summary>A property of an object compared with a value.</summary>
+            Compare = 1
+            ''' <summary>Another item of the same matrix is tripped (a cascaded trip).</summary>
+            ItemTripped = 2
+        End Enum
+
+        Public Enum DynamicsCompareOperator
+            Greater = 0
+            GreaterOrEqual = 1
+            Less = 2
+            LessOrEqual = 3
+            Equal = 4
+            NotEqual = 5
+        End Enum
+
+        ''' <summary>How the causes of an item combine into a trip.</summary>
+        Public Enum DynamicsCauseLogic
+            ''' <summary>Every cause must be true.</summary>
+            All = 0
+            ''' <summary>One true cause is enough.</summary>
+            Any = 1
+            ''' <summary>At least RequiredCauses of the causes must be true (2oo3, for instance).</summary>
+            Voting = 2
+        End Enum
+
+        ''' <summary>What an effect of a cause-and-effect item does while the item is tripped.</summary>
+        Public Enum DynamicsEffectType
+            ''' <summary>Writes a value to a property.</summary>
+            SetProperty = 0
+            ''' <summary>Drives a valve to 0 % and locks its stem.</summary>
+            CloseValve = 1
+            ''' <summary>Drives a valve to 100 % and locks its stem.</summary>
+            OpenValve = 2
+            ''' <summary>Holds the target speed of a pump at zero.</summary>
+            StopPump = 3
+            ''' <summary>Puts a controller in manual with a given output.</summary>
+            ControllerToManual = 4
+        End Enum
+
         Public Enum DynamicsEventTransitionType
             StepChange = 0
             LinearChange = 1

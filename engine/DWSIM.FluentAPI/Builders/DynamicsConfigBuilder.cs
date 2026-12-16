@@ -150,6 +150,31 @@ namespace DWSIM.Automation.FluentAPI.Builders
         public IReadOnlyList<string> CauseAndEffectMatrixNames =>
             Manager.CauseAndEffectMatrixList.Values.Select(x => x.Description).ToList();
 
+        /// <summary>
+        /// Reads the cause-and-effect matrices of an Excel workbook (one sheet per matrix, causes in rows, effects in
+        /// columns, an X where a cause trips an effect; see the user guide for the layout). When the workbook doesn't
+        /// have errors, each matrix replaces the one with the same name, or is added. With <paramref name="replace"/>
+        /// false, the items of the workbook are added to the matrix or update the ones with the same name.
+        /// </summary>
+        /// <returns>What was read and what was wrong; <c>Applied</c> says whether the matrices went in.</returns>
+        public DWSIM.Automation.DynamicRunner.CauseAndEffectImportResult ImportCauseAndEffect(string path, bool replace = true)
+        {
+            return DWSIM.Automation.DynamicRunner.CauseAndEffectWorkbook.Import(_flowsheet.Inner, path, replace);
+        }
+
+        /// <summary>
+        /// Writes cause-and-effect matrices to an Excel workbook, one sheet each: the matrices named here, or every
+        /// matrix when no name is given.
+        /// </summary>
+        public DynamicsConfigBuilder ExportCauseAndEffect(string path, params string[] matrixNames)
+        {
+            var all = Manager.CauseAndEffectMatrixList.Values.ToList();
+            var chosen = matrixNames == null || matrixNames.Length == 0 ? all
+                : matrixNames.Select(n => Manager.GetCauseAndEffectMatrix(n) ?? throw NotFound("cause-and-effect matrix", n, CauseAndEffectMatrixNames)).ToList();
+            DWSIM.Automation.DynamicRunner.CauseAndEffectWorkbook.Export(_flowsheet.Inner, chosen, path);
+            return this;
+        }
+
         // -------------------------------------------------------------------- Misc
 
         /// <summary>

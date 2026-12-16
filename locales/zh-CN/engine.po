@@ -13058,6 +13058,324 @@ msgctxt "Thermodynamics/PP_USE_IDEAL_SOLID_FUGACITY"
 msgid "Use Ideal Solid Fugacity"
 msgstr "使用理想固体逸度"
 
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectEngine.cs
+#, csharp-format
+msgid "bypassed: {0}"
+msgstr "已旁路：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Alarm"
+msgstr "报警"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Compare"
+msgstr "比较"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Item tripped"
+msgstr "联锁已触发"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Close valve"
+msgstr "关闭阀门"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Open valve"
+msgstr "打开阀门"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Stop pump"
+msgstr "停泵"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Controller to manual"
+msgstr "控制器切至手动"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Set property"
+msgstr "设置性质"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Any cause"
+msgstr "任一原因"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Voting (M of N)"
+msgstr "表决（N 取 M）"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "All causes"
+msgstr "全部原因"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} {1} alarm"
+msgstr "{0} {1} 报警"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} tripped"
+msgstr "联锁 {0} 已触发"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "close {0}"
+msgstr "关闭 {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "open {0}"
+msgstr "打开 {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "stop {0}"
+msgstr "停止 {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} to manual, output {1}"
+msgstr "{0} 切至手动，输出 {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "set {0}.{1} = {2}"
+msgstr "设置 {0}.{1} = {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid " or "
+msgstr " 或 "
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} of: {1}"
+msgstr "以下任意 {0} 个：{1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid " and "
+msgstr " 且 "
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0}, cell {1}: {2}"
+msgstr "{0}，单元格 {1}：{2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
+#, csharp-format
+msgid "Error: {0}"
+msgstr "错误：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "Warning: {0}"
+msgstr "警告：{0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Cause and effect matrix"
+msgstr "因果矩阵"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Matrix"
+msgstr "矩阵"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Effect"
+msgstr "结果"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Object"
+msgstr "对象"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Property"
+msgstr "性质"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+msgid "Value"
+msgstr "值"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Units"
+msgstr "单位"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Mark with X the effects of each item. A row with an empty item cell adds a cause to the item above."
+msgstr "用 X 标出每个联锁的结果。如果某行的联锁单元格为空，该行会为上方的联锁添加一个原因。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Item"
+msgstr "联锁"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Enabled"
+msgstr "已启用"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Logic"
+msgstr "逻辑"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Delay (s)"
+msgstr "延时 (s)"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Latching"
+msgstr "锁存"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Emergency button"
+msgstr "紧急按钮"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Notes"
+msgstr "备注"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Cause"
+msgstr "原因"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Operator"
+msgstr "运算符"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "The workbook doesn't have a cause-and-effect matrix."
+msgstr "该工作簿中没有因果矩阵。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a kind of effect. Use Close valve, Open valve, Stop pump, Controller to manual or Set property."
+msgstr "“{0}”不是结果类型。请使用“Close valve”、“Open valve”、“Stop pump”、“Controller to manual”或“Set property”。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The flowsheet doesn't have an object with the tag \"{0}\"."
+msgstr "流程图中没有标签为“{0}”的对象。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Set property\" effect needs a property."
+msgstr "“Set property”结果需要指定性质。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Set property\" effect needs a value."
+msgstr "“Set property”结果需要指定值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a number."
+msgstr "“{0}”不是数字。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "Item {0}"
+msgstr "联锁 {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The first cause doesn't have an item name; the item was called \"{0}\"."
+msgstr "第一个原因没有联锁名称，因此该联锁被命名为“{0}”。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The matrix doesn't have an item called \"{0}\"."
+msgstr "矩阵中没有名为“{0}”的联锁。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The item \"{0}\" doesn't have a cause, so only a manual trip can trip it."
+msgstr "联锁“{0}”没有原因，因此只能手动触发。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The item \"{0}\" doesn't have an effect marked."
+msgstr "联锁“{0}”没有标记任何结果。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The item \"{0}\" asks for {1} causes but has {2}."
+msgstr "联锁“{0}”需要 {1} 个原因，但只有 {2} 个。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a logic. Use All, Any or a vote such as 2oo3."
+msgstr "“{0}”不是有效的逻辑。请使用“All”、“Any”或“2oo3”之类的表决。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a delay in seconds."
+msgstr "“{0}”不是以秒为单位的延时。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a kind of cause. Use Alarm, Compare or Item tripped."
+msgstr "“{0}”不是原因类型。请使用“Alarm”、“Compare”或“Item tripped”。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "An \"Item tripped\" cause needs the name of the item."
+msgstr "“Item tripped”原因需要指定联锁名称。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "The cause needs the tag of an object."
+msgstr "该原因需要指定对象的标签。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't an indicator, so it doesn't have alarms."
+msgstr "{0} 不是指示器，因此没有报警。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't an alarm. Use LL, L, H or HH."
+msgstr "“{0}”不是报警。请使用 LL, L, H 或 HH。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Compare\" cause needs a property."
+msgstr "“Compare”原因需要指定性质。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't an operator. Use >, >=, <, <=, = or <>."
+msgstr "“{0}”不是运算符。请使用 >, >=, <, <=, = 或 <>。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Compare\" cause needs a value."
+msgstr "“Compare”原因需要指定值。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't Yes or No."
+msgstr "“{0}”不是 Yes 或 No。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "DWSIM doesn't know the units \"{0}\", so the value is read as it is, in SI."
+msgstr "DWSIM 无法识别单位“{0}”，因此按原值以 SI 单位读取。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't a valve."
+msgstr "{0} 不是阀门。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't a pump."
+msgstr "{0} 不是泵。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't a PID controller."
+msgstr "{0} 不是 PID 控制器。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "The workbook has errors, so its matrices weren't imported."
+msgstr "工作簿中有错误，因此未导入其中的矩阵。"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0}: one item"
+msgid_plural "{0}: {1} items"
+msgstr[0] "{0}：{1} 个联锁"
+
 #: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
 msgid "Lean natural gas"
 msgstr "贫天然气"
@@ -13454,6 +13772,21 @@ msgstr "一个使用三甘醇的天然气脱水装置"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "一个带循环和弛放气的甲醇合成回路"
+
+#: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: {0} tripped at {1} (first out: {2})."
+msgstr "因果矩阵：联锁 {0} 于 {1} 触发（首出原因：{2}）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: an effect of {0} failed at {1} ({2})."
+msgstr "因果矩阵：联锁 {0} 的一个结果于 {1} 执行失败（{2}）。"
+
+#: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: {0} more trips and failed effects aren't shown."
+msgstr "因果矩阵：另有 {0} 条触发和失败结果未显示。"
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
 #, csharp-format
@@ -14336,14 +14669,6 @@ msgstr "勾选“估算”可让创建器估算某个值，也可以输入已知
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "Estimate"
 msgstr "估算"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "Property"
-msgstr "性质"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
-msgid "Value"
-msgstr "值"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Unit"
@@ -16045,11 +16370,6 @@ msgstr "正在计算相图曲线..."
 msgid "Cancelled."
 msgstr "已取消。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
-#, csharp-format
-msgid "Error: {0}"
-msgstr "错误：{0}"
-
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "Parameters: {0}"
@@ -16454,10 +16774,6 @@ msgstr "向导已将更改应用到模拟。"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Apply"
 msgstr "应用"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "Object"
-msgstr "对象"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "What is wrong"

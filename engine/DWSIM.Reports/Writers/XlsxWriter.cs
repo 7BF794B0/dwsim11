@@ -16,6 +16,11 @@ namespace DWSIM.Reports
         public List<string> Header = new List<string>();
         public List<double> Widths = new List<double>();
         public List<List<Cell>> Rows = new List<List<Cell>>();
+        /// <summary>The rows (counting the header) and the columns that stay in view when the sheet scrolls.</summary>
+        public int FreezeRows = 1;
+        public int FreezeColumns;
+        /// <summary>Puts the filter buttons on the header row.</summary>
+        public bool AutoFilter = true;
     }
 
     /// <summary>
@@ -127,7 +132,7 @@ namespace DWSIM.Reports
             foreach (var sh in sheets)
             {
                 var sb = new StringBuilder(X + "<worksheet xmlns=\"" + M + "\"><sheetViews><sheetView workbookViewId=\"0\">"
-                    + "<pane ySplit=\"1\" topLeftCell=\"A2\" activePane=\"bottomLeft\" state=\"frozen\"/></sheetView></sheetViews><cols>");
+                    + Pane(sh.FreezeRows, sh.FreezeColumns) + "</sheetView></sheetViews><cols>");
                 for (var i = 0; i < sh.Widths.Count; i++)
                     sb.Append("<col min=\"" + (i + 1) + "\" max=\"" + (i + 1) + "\" width=\"" + sh.Widths[i].ToString("0.#", CultureInfo.InvariantCulture) + "\" customWidth=\"1\"/>");
                 sb.Append("</cols><sheetData>");
@@ -155,7 +160,7 @@ namespace DWSIM.Reports
                     sb.Append("</row>");
                 }
                 sb.Append("</sheetData>");
-                if (sh.Rows.Count > 0) sb.Append("<autoFilter ref=\"A1:" + Column(Math.Max(0, sh.Header.Count - 1)) + (sh.Rows.Count + 1) + "\"/>");
+                if (sh.Rows.Count > 0 && sh.AutoFilter) sb.Append("<autoFilter ref=\"A1:" + Column(Math.Max(0, sh.Header.Count - 1)) + (sh.Rows.Count + 1) + "\"/>");
                 sb.Append("<pageMargins left=\"0.4\" right=\"0.4\" top=\"0.5\" bottom=\"0.5\" header=\"0.3\" footer=\"0.3\"/><pageSetup orientation=\"landscape\" paperSize=\"9\" fitToWidth=\"1\" fitToHeight=\"0\"/>" + headerFooter + "</worksheet>");
                 sheetXml.Add(sb.ToString());
             }
@@ -178,7 +183,7 @@ namespace DWSIM.Reports
                 var taken = new List<string>();
                 Put("xl/workbook.xml", X + "<workbook xmlns=\"" + M + "\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><sheets>"
                     + string.Concat(sheets.Select((s, i) => "<sheet name=\"" + E(SafeName(s.Name, taken)) + "\" sheetId=\"" + (i + 1) + "\" r:id=\"rId" + (i + 1) + "\"/>")) + "</sheets>"
-                    + "<definedNames>" + string.Concat(sheets.Select((s, i) => s.Rows.Count == 0 ? "" : "<definedName name=\"_xlnm._FilterDatabase\" localSheetId=\"" + i + "\" hidden=\"1\">'"
+                    + "<definedNames>" + string.Concat(sheets.Select((s, i) => s.Rows.Count == 0 || !s.AutoFilter ? "" : "<definedName name=\"_xlnm._FilterDatabase\" localSheetId=\"" + i + "\" hidden=\"1\">'"
                         + E(taken[i].Replace("'", "''")) + "'!$A$1:$" + Column(Math.Max(0, s.Header.Count - 1)) + "$" + (s.Rows.Count + 1) + "</definedName>")) + "</definedNames></workbook>");
                 Put("xl/_rels/workbook.xml.rels", X + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
                     + string.Concat(sheets.Select((s, i) => "<Relationship Id=\"rId" + (i + 1) + "\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet\" Target=\"worksheets/sheet" + (i + 1) + ".xml\"/>"))
@@ -198,6 +203,17 @@ namespace DWSIM.Reports
         }
 
         static string E(string s) => SecurityElement.Escape(s ?? "") ?? "";
+
+        /// <summary>The frozen pane of a sheet: the first rows and columns stay in view.</summary>
+        static string Pane(int rows, int cols)
+        {
+            rows = Math.Max(0, rows);
+            cols = Math.Max(0, cols);
+            if (rows == 0 && cols == 0) return "";
+            var active = rows > 0 && cols > 0 ? "bottomRight" : rows > 0 ? "bottomLeft" : "topRight";
+            return "<pane" + (cols > 0 ? " xSplit=\"" + cols + "\"" : "") + (rows > 0 ? " ySplit=\"" + rows + "\"" : "")
+                + " topLeftCell=\"" + Column(cols) + (rows + 1) + "\" activePane=\"" + active + "\" state=\"frozen\"/>";
+        }
 
         static string Column(int j)
         {

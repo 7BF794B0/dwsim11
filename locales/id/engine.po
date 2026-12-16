@@ -13058,6 +13058,324 @@ msgctxt "Thermodynamics/PP_USE_IDEAL_SOLID_FUGACITY"
 msgid "Use Ideal Solid Fugacity"
 msgstr "Gunakan fugasitas padatan ideal"
 
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectEngine.cs
+#, csharp-format
+msgid "bypassed: {0}"
+msgstr "di-bypass: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Alarm"
+msgstr "Alarm"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Compare"
+msgstr "Perbandingan"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Item tripped"
+msgstr "Interlock trip"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Close valve"
+msgstr "Tutup katup"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Open valve"
+msgstr "Buka katup"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Stop pump"
+msgstr "Hentikan pompa"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Controller to manual"
+msgstr "Pengendali ke manual"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Set property"
+msgstr "Atur properti"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Any cause"
+msgstr "Penyebab mana pun"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "Voting (M of N)"
+msgstr "Voting (M dari N)"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid "All causes"
+msgstr "Semua penyebab"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} {1} alarm"
+msgstr "alarm {1} pada {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} tripped"
+msgstr "interlock {0} trip"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "close {0}"
+msgstr "tutup {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "open {0}"
+msgstr "buka {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "stop {0}"
+msgstr "hentikan {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} to manual, output {1}"
+msgstr "{0} ke manual, keluaran {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "set {0}.{1} = {2}"
+msgstr "atur {0}.{1} = {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid " or "
+msgstr " atau "
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+#, csharp-format
+msgid "{0} of: {1}"
+msgstr "{0} dari: {1}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectText.cs
+msgid " and "
+msgstr " dan "
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0}, cell {1}: {2}"
+msgstr "{0}, sel {1}: {2}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
+#, csharp-format
+msgid "Error: {0}"
+msgstr "Kesalahan: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "Warning: {0}"
+msgstr "Peringatan: {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Cause and effect matrix"
+msgstr "Matriks sebab-akibat"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Matrix"
+msgstr "Matriks"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Effect"
+msgstr "Akibat"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
+msgid "Object"
+msgstr "Objek"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
+msgid "Property"
+msgstr "Properti"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
+msgid "Value"
+msgstr "Nilai"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Units"
+msgstr "Satuan"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Mark with X the effects of each item. A row with an empty item cell adds a cause to the item above."
+msgstr "Tandai dengan X akibat dari setiap interlock. Jika sel interlock pada suatu baris kosong, baris itu menambahkan penyebab ke interlock di atasnya."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Item"
+msgstr "Interlock"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Enabled"
+msgstr "Aktif"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Logic"
+msgstr "Logika"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Delay (s)"
+msgstr "Tunda (s)"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Latching"
+msgstr "Terkunci"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Emergency button"
+msgstr "Tombol darurat"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Notes"
+msgstr "Catatan"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Cause"
+msgstr "Penyebab"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "Operator"
+msgstr "Operator"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "The workbook doesn't have a cause-and-effect matrix."
+msgstr "Buku kerja tidak memiliki matriks sebab-akibat."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a kind of effect. Use Close valve, Open valve, Stop pump, Controller to manual or Set property."
+msgstr "\"{0}\" bukan jenis akibat. Gunakan \"Close valve\", \"Open valve\", \"Stop pump\", \"Controller to manual\", atau \"Set property\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The flowsheet doesn't have an object with the tag \"{0}\"."
+msgstr "Diagram alir tidak memiliki objek dengan tag \"{0}\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Set property\" effect needs a property."
+msgstr "Akibat \"Set property\" memerlukan properti."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Set property\" effect needs a value."
+msgstr "Akibat \"Set property\" memerlukan nilai."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a number."
+msgstr "\"{0}\" bukan angka."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "Item {0}"
+msgstr "Interlock {0}"
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The first cause doesn't have an item name; the item was called \"{0}\"."
+msgstr "Penyebab pertama tidak memiliki nama interlock, sehingga interlock tersebut diberi nama \"{0}\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The matrix doesn't have an item called \"{0}\"."
+msgstr "Matriks tidak memiliki interlock bernama \"{0}\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The item \"{0}\" doesn't have a cause, so only a manual trip can trip it."
+msgstr "Interlock \"{0}\" tidak memiliki penyebab, sehingga hanya trip manual yang dapat memicunya."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The item \"{0}\" doesn't have an effect marked."
+msgstr "Interlock \"{0}\" tidak memiliki akibat yang ditandai."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "The item \"{0}\" asks for {1} causes but has {2}."
+msgstr "Interlock \"{0}\" memerlukan {1} penyebab, tetapi memiliki {2}."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a logic. Use All, Any or a vote such as 2oo3."
+msgstr "\"{0}\" bukan logika. Gunakan \"All\", \"Any\", atau voting seperti \"2oo3\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a delay in seconds."
+msgstr "\"{0}\" bukan nilai tunda dalam detik."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't a kind of cause. Use Alarm, Compare or Item tripped."
+msgstr "\"{0}\" bukan jenis penyebab. Gunakan \"Alarm\", \"Compare\", atau \"Item tripped\"."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "An \"Item tripped\" cause needs the name of the item."
+msgstr "Penyebab \"Item tripped\" memerlukan nama interlock."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "The cause needs the tag of an object."
+msgstr "Penyebab memerlukan tag sebuah objek."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't an indicator, so it doesn't have alarms."
+msgstr "{0} bukan indikator, sehingga tidak memiliki alarm."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't an alarm. Use LL, L, H or HH."
+msgstr "\"{0}\" bukan alarm. Gunakan LL, L, H, atau HH."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Compare\" cause needs a property."
+msgstr "Penyebab \"Compare\" memerlukan properti."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't an operator. Use >, >=, <, <=, = or <>."
+msgstr "\"{0}\" bukan operator. Gunakan >, >=, <, <=, =, atau <>."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "A \"Compare\" cause needs a value."
+msgstr "Penyebab \"Compare\" memerlukan nilai."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "\"{0}\" isn't Yes or No."
+msgstr "\"{0}\" bukan Yes atau No."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "DWSIM doesn't know the units \"{0}\", so the value is read as it is, in SI."
+msgstr "DWSIM tidak mengenali satuan \"{0}\", sehingga nilainya dibaca apa adanya, dalam SI."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't a valve."
+msgstr "{0} bukan katup."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't a pump."
+msgstr "{0} bukan pompa."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0} isn't a PID controller."
+msgstr "{0} bukan pengendali PID."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+msgid "The workbook has errors, so its matrices weren't imported."
+msgstr "Buku kerja memiliki kesalahan, sehingga matriksnya tidak diimpor."
+
+#: engine/DWSIM.Automation.DynamicRunner/CauseAndEffect/CauseAndEffectWorkbook.cs
+#, csharp-format
+msgid "{0}: one item"
+msgid_plural "{0}: {1} items"
+msgstr[0] "{0}: {1} interlock"
+
 #: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs
 msgid "Lean natural gas"
 msgstr "Gas alam miskin"
@@ -13454,6 +13772,21 @@ msgstr "Unit dehidrasi gas alam dengan trietilen glikol"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "Loop sintesis metanol dengan recycle dan purge"
+
+#: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: {0} tripped at {1} (first out: {2})."
+msgstr "Matriks sebab-akibat: interlock {0} trip pada {1} (penyebab pertama: {2})."
+
+#: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: an effect of {0} failed at {1} ({2})."
+msgstr "Matriks sebab-akibat: salah satu akibat dari interlock {0} gagal pada {1} ({2})."
+
+#: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: {0} more trips and failed effects aren't shown."
+msgstr "Matriks sebab-akibat: {0} trip dan akibat gagal lainnya tidak ditampilkan."
 
 #: engine/DWSIM.Automation.DynamicRunner/Setup/BoundaryStreams.cs
 #, csharp-format
@@ -14336,14 +14669,6 @@ msgstr "Centang Perkirakan agar Pembuat Senyawa memperkirakan suatu nilai, atau 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
 msgid "Estimate"
 msgstr "Perkirakan"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs
-msgid "Property"
-msgstr "Properti"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Controllers/MPCController.vb
-msgid "Value"
-msgstr "Nilai"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
 msgid "Unit"
@@ -16045,11 +16370,6 @@ msgstr "Menghitung kurva diagram fasa..."
 msgid "Cancelled."
 msgstr "Dibatalkan."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Thermodynamics/MaterialStream/MaterialStream.vb
-#, csharp-format
-msgid "Error: {0}"
-msgstr "Kesalahan: {0}"
-
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs
 #, csharp-format
 msgid "Parameters: {0}"
@@ -16454,10 +16774,6 @@ msgstr "Asisten telah menerapkan perubahan pada simulasi."
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Apply"
 msgstr "Terapkan"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
-msgid "Object"
-msgstr "Objek"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.cs
 msgid "What is wrong"

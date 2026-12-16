@@ -7,9 +7,12 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Avalonia.Platform.Storage;
+using DWSIM.Automation.DynamicRunner;
 using DWSIM.DynamicsManager;
 using DWSIM.Interfaces;
 using DWSIM.Interfaces.Enums;
+using DWSIM.Localization;
 using static DWSIM.Interfaces.Enums.Dynamics;
 
 namespace DWSIM.UI.Desktop.Avalonia;
@@ -139,6 +142,9 @@ public sealed class DynamicsManagerPanel : DockPanel
 
         _chkDynamics.IsChecked = _flowsheet.DynamicMode;
 
+        // an extension that kept interlocks of its own in older files moves them into the matrices first
+        CauseAndEffectMatrices.Upgrade(_flowsheet);
+
         _lbEventSets.Items.Clear();
         foreach (var kvp in _flowsheet.DynamicsManager.EventSetList)
             _lbEventSets.Items.Add(MakeItem(kvp.Key, kvp.Value.Description));
@@ -179,6 +185,19 @@ public sealed class DynamicsManagerPanel : DockPanel
         var col1 = BuildListColumn("Selected Matrix", _lbCEI, "Add Item", "Remove Item",
             OnAddCEI, OnRemoveCEI);
         var col2 = BuildEditorColumn("Selected Item", _ceiEditorHost);
+
+        // the matrices go to and come from an Excel workbook, one sheet per matrix
+        var btnImport = new Button { Content = L10n.T("Import from Excel..."), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11), HorizontalAlignment = HorizontalAlignment.Stretch };
+        ToolTip.SetTip(btnImport, L10n.T("Read cause-and-effect matrices from an Excel workbook, one sheet per matrix"));
+        btnImport.Click += (_, _) => OnImportCE();
+        var btnExport = new Button { Content = L10n.T("Export to Excel..."), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11), HorizontalAlignment = HorizontalAlignment.Stretch };
+        ToolTip.SetTip(btnExport, L10n.T("Write every cause-and-effect matrix to an Excel workbook, one sheet per matrix"));
+        btnExport.Click += (_, _) => OnExportCE();
+        var files = new StackPanel { Spacing = 4, Margin = new Thickness(0, 6, 0, 0) };
+        files.Children.Add(btnImport);
+        files.Children.Add(btnExport);
+        SetDock(files, global::Avalonia.Controls.Dock.Bottom);
+        col0.Children.Insert(col0.Children.Count - 1, files);
 
         return MakeThreePane(col0, col1, col2);
     }
@@ -400,7 +419,8 @@ public sealed class DynamicsManagerPanel : DockPanel
         if (cemKey == null) return;
         var name = await ShowInputDialog("Enter a Name", "New Item");
         if (name == null) return;
-        var cei = new CauseAndEffectItem { ID = Guid.NewGuid().ToString(), Description = name };
+        // a new item is enabled and latching, as a plant's trip is
+        var cei = new CauseAndEffectItem { ID = Guid.NewGuid().ToString(), Description = name, Enabled = true, Latching = true };
         _flowsheet.DynamicsManager.CauseAndEffectMatrixList[cemKey].Items.Add(cei.ID, cei);
         _lbCEI.Items.Add(MakeItem(cei.ID, cei.Description));
     }
@@ -590,93 +610,78 @@ public sealed class DynamicsManagerPanel : DockPanel
         });
     }
 
+    // =====================================================================
+    //  Cause-and-effect item editor
+    // =====================================================================
+
+    private static readonly DynamicsCauseType[] CauseTypeOrder = { DynamicsCauseType.AlarmActive, DynamicsCauseType.Compare, DynamicsCauseType.ItemTripped };
+    private static readonly DynamicsEffectType[] EffectTypeOrder =
+    {
+        DynamicsEffectType.CloseValve, DynamicsEffectType.OpenValve, DynamicsEffectType.StopPump,
+        DynamicsEffectType.ControllerToManual, DynamicsEffectType.SetProperty
+    };
+    private static readonly string[] AlarmNames = { "LL", "L", "H", "HH" };
+
+    private IDynamicsCauseAndEffectMatrix? SelectedMatrix()
+    {
+        var key = SelectedKey(_lbCEM);
+        if (_flowsheet == null || key == null) return null;
+        return _flowsheet.DynamicsManager.CauseAndEffectMatrixList.TryGetValue(key, out var m) ? m : null;
+    }
+
     private void PopulateCEIEditor(IDynamicsCauseAndEffectItem cei)
     {
+        var fs = _flowsheet!;
+        var matrix = SelectedMatrix();
         var layout = new StackPanel { Spacing = 4, Margin = new Thickness(6) };
 
-        layout.Children.Add(MakeCheckBoxRow("Active", cei.Enabled, v => cei.Enabled = v));
-        layout.Children.Add(MakeTextRow("Name", cei.Description, v =>
+        layout.Children.Add(MakeCheckBoxRow(L10n.T("Active"), cei.Enabled, v => cei.Enabled = v));
+        layout.Children.Add(MakeTextRow(L10n.T("Name"), cei.Description, v =>
         {
             cei.Description = v;
             UpdateSelectedItemText(_lbCEI, v);
         }));
+        layout.Children.Add(MakeTextRow(L10n.T("Notes"), cei.Notes ?? "", v => cei.Notes = v));
 
-        // Indicator selector (only Indicator-class objects)
-        var indicators = _flowsheet!.SimulationObjects.Values
-            .Where(x => x.ObjectClass == SimulationObjectClass.Indicators)
-            .Select(x => x.GraphicObject.Tag).ToList();
-        indicators.Insert(0, "");
-
-        int indIdx = 0;
-        if (!string.IsNullOrEmpty(cei.AssociatedIndicator) &&
-            _flowsheet.SimulationObjects.ContainsKey(cei.AssociatedIndicator))
+        var logics = new List<string>
         {
-            indIdx = indicators.IndexOf(_flowsheet.SimulationObjects[cei.AssociatedIndicator].GraphicObject.Tag);
-            if (indIdx < 0) indIdx = 0;
-        }
-        layout.Children.Add(MakeDropDownRow("Indicator", indicators, indIdx, idx =>
+            CauseAndEffectText.DisplayName(DynamicsCauseLogic.All),
+            CauseAndEffectText.DisplayName(DynamicsCauseLogic.Any),
+            CauseAndEffectText.DisplayName(DynamicsCauseLogic.Voting)
+        };
+        layout.Children.Add(MakeDropDownRow(L10n.T("Trip when"), logics, (int)cei.Logic, i =>
         {
-            if (idx > 0)
-                cei.AssociatedIndicator = _flowsheet.GetFlowsheetSimulationObject(indicators[idx]).Name;
-            else
-                cei.AssociatedIndicator = "";
+            if ((int)cei.Logic == i) return;
+            cei.Logic = (DynamicsCauseLogic)i;
+            PopulateCEIEditor(cei);
         }));
+        if (cei.Logic == DynamicsCauseLogic.Voting)
+            layout.Children.Add(MakeNumericRow(L10n.T("Causes required"), Math.Max(1, cei.RequiredCauses), 1, 50, 0, v => cei.RequiredCauses = (int)v));
+        layout.Children.Add(MakeNumericRow(L10n.T("Delay (s)"), cei.DelaySeconds, 0, 100000, 1, v => cei.DelaySeconds = v));
+        layout.Children.Add(MakeCheckBoxRow(L10n.T("Latching (needs a reset)"), cei.Latching, v => cei.Latching = v));
+        layout.Children.Add(MakeCheckBoxRow(L10n.T("Emergency button trips it"), cei.EmergencyButton, v => cei.EmergencyButton = v));
 
-        var alarmTypes = new List<string> { "LL", "L", "H", "HH" };
-        layout.Children.Add(MakeDropDownRow("Alarm Type", alarmTypes, (int)cei.AssociatedIndicatorAlarm, idx =>
+        layout.Children.Add(MakeSectionHeader(L10n.T("Causes")));
+        foreach (var c in cei.Causes.ToList())
+            layout.Children.Add(CauseRow(cei, matrix, c));
+        var addCause = new Button { Content = L10n.T("Add cause"), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11) };
+        addCause.Click += (_, _) =>
         {
-            cei.AssociatedIndicatorAlarm = (DynamicsAlarmType)idx;
-        }));
+            cei.Causes.Add(new CauseAndEffectCause { CauseType = DynamicsCauseType.AlarmActive, AlarmType = DynamicsAlarmType.HH });
+            PopulateCEIEditor(cei);
+        };
+        layout.Children.Add(addCause);
 
-        // Object / Property selector
-        var objectNames = GetSimulationObjectNames();
-        objectNames.Insert(0, "");
-        var propIds = new List<string> { "" };
-        var propNames = new List<string>();
-
-        int objIdx = 0;
-        if (!string.IsNullOrEmpty(cei.SimulationObjectID) &&
-            _flowsheet.SimulationObjects.ContainsKey(cei.SimulationObjectID))
+        layout.Children.Add(MakeSectionHeader(L10n.T("Effects, applied while the item is tripped")));
+        foreach (var e in cei.Effects.ToList())
+            layout.Children.Add(EffectRow(cei, e));
+        var addEffect = new Button { Content = L10n.T("Add effect"), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11) };
+        addEffect.Click += (_, _) =>
         {
-            objIdx = objectNames.IndexOf(_flowsheet.SimulationObjects[cei.SimulationObjectID].GraphicObject.Tag);
-            propIds.AddRange(_flowsheet.SimulationObjects[cei.SimulationObjectID].GetProperties(PropertyType.WR));
-            propNames.AddRange(propIds.Select(x => _flowsheet.GetTranslatedString(x)));
-        }
-
-        ComboBox? propSelector = null;
-        layout.Children.Add(MakeDropDownRow("Object", objectNames, objIdx, idx =>
-        {
-            if (idx > 0)
-            {
-                cei.SimulationObjectID = _flowsheet.GetFlowsheetSimulationObject(objectNames[idx]).Name;
-                propIds.Clear();
-                propIds.Add("");
-                propIds.AddRange(_flowsheet.SimulationObjects[cei.SimulationObjectID].GetProperties(PropertyType.WR));
-                propNames.Clear();
-                propNames.AddRange(propIds.Select(x => _flowsheet.GetTranslatedString(x)));
-                if (propSelector != null)
-                {
-                    propSelector.Items.Clear();
-                    foreach (var p in propNames) propSelector.Items.Add(p);
-                }
-            }
-            else
-            {
-                cei.SimulationObjectID = "";
-            }
-        }));
-
-        int propIdx = propNames.Count > 0
-            ? Math.Max(0, propNames.IndexOf(_flowsheet.GetTranslatedString(cei.SimulationObjectProperty)))
-            : -1;
-        propSelector = MakeComboBox(propNames, propIdx, idx =>
-        {
-            if (idx >= 0 && idx < propIds.Count) cei.SimulationObjectProperty = propIds[idx];
-        });
-        layout.Children.Add(MakeLabeledRow("Property", propSelector));
-
-        layout.Children.Add(MakeTextRow("Value", cei.SimulationObjectPropertyValue, v => cei.SimulationObjectPropertyValue = v));
-        layout.Children.Add(MakeTextRow("Units", cei.SimulationObjectPropertyUnits, v => cei.SimulationObjectPropertyUnits = v));
+            cei.Effects.Add(new CauseAndEffectEffect { EffectType = DynamicsEffectType.CloseValve });
+            PopulateCEIEditor(cei);
+        };
+        layout.Children.Add(addEffect);
 
         _ceiEditorHost.Children.Clear();
         _ceiEditorHost.Children.Add(new ScrollViewer
@@ -684,6 +689,333 @@ public sealed class DynamicsManagerPanel : DockPanel
             VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
             Content = layout
         });
+    }
+
+    private List<string> TagsWhere(Func<ISimulationObject, bool> filter)
+    {
+        return _flowsheet!.SimulationObjects.Values
+            .Where(o => o.GraphicObject != null && filter(o))
+            .Select(o => o.GraphicObject.Tag).OrderBy(t => t).ToList();
+    }
+
+    private string TagOf(string? id)
+    {
+        if (_flowsheet != null && id != null && _flowsheet.SimulationObjects.TryGetValue(id, out var obj) && obj.GraphicObject != null)
+            return obj.GraphicObject.Tag;
+        return id ?? "";
+    }
+
+    private ISimulationObject? ByTag(string tag)
+    {
+        return _flowsheet!.SimulationObjects.Values.FirstOrDefault(o => o.GraphicObject != null && o.GraphicObject.Tag == tag);
+    }
+
+    /// <summary>The properties a cause reads (every property, and the reading of an indicator) or an effect writes.</summary>
+    private static List<string> PropertyIdsOf(ISimulationObject? obj, bool writable)
+    {
+        var list = new List<string>();
+        if (obj == null) return list;
+        if (!writable && obj is IIndicator) list.Add("Monitored Value");
+        try { list.AddRange(obj.GetProperties(writable ? PropertyType.WR : PropertyType.ALL)); } catch { }
+        if (obj.ExtraProperties is IDictionary<string, object> dyn) list.AddRange(dyn.Keys);
+        return list.Distinct().ToList();
+    }
+
+    private string UnitsOf(ISimulationObject? obj, string prop)
+    {
+        if (obj == null || string.IsNullOrEmpty(prop)) return "";
+        var su = _flowsheet!.FlowsheetOptions.SelectedUnitSystem;
+        try
+        {
+            if (obj is IIndicator ind && prop == "Monitored Value") return ind.SelectedPropertyUnits ?? "";
+            if (obj.IsDynamicProperty(prop)) return su.GetCurrentUnits(obj.GetDynamicPropertyUnitType(prop));
+            return obj.GetPropertyUnit(prop, su) ?? "";
+        }
+        catch { return ""; }
+    }
+
+    private static bool TryNumber(string? text, out double v)
+    {
+        return double.TryParse(text, NumberStyles.Float, CultureInfo.CurrentCulture, out v)
+            || double.TryParse((text ?? "").Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out v);
+    }
+
+    private ComboBox SmallCombo(List<string> items, int index, double width, Action<int> onChanged)
+    {
+        var cb = MakeComboBox(items, index, onChanged);
+        cb.Width = width;
+        cb.MaxWidth = width;
+        return cb;
+    }
+
+    private TextBox SmallText(string text, double width, Action<string> onChanged)
+    {
+        var tb = new TextBox { Text = text, Width = width, FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11) };
+        tb.LostFocus += (_, _) => onChanged(tb.Text ?? "");
+        return tb;
+    }
+
+    private Button RemoveButton(Action onRemove)
+    {
+        var b = new Button { Content = "✕", Width = 28, Height = 28, Padding = new Thickness(0), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11) };
+        b.Classes.Add("compact");
+        ToolTip.SetTip(b, L10n.T("Remove"));
+        b.Click += (_, _) => onRemove();
+        return b;
+    }
+
+    private Control CauseRow(IDynamicsCauseAndEffectItem cei, IDynamicsCauseAndEffectMatrix? matrix, IDynamicsCause c)
+    {
+        var row = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2) };
+
+        var kinds = CauseTypeOrder.Select(t => CauseAndEffectText.DisplayName(t)).ToList();
+        row.Children.Add(SmallCombo(kinds, Array.IndexOf(CauseTypeOrder, c.CauseType), 120, i =>
+        {
+            if (CauseTypeOrder[i] == c.CauseType) return;
+            c.CauseType = CauseTypeOrder[i];
+            c.ObjectID = "";
+            c.PropertyID = "";
+            c.Units = "";
+            PopulateCEIEditor(cei);
+        }));
+
+        if (c.CauseType == DynamicsCauseType.ItemTripped)
+        {
+            var others = (matrix?.Items.Values ?? Enumerable.Empty<IDynamicsCauseAndEffectItem>()).Where(x => x.ID != cei.ID).ToList();
+            var names = others.Select(x => x.Description).ToList();
+            names.Insert(0, "");
+            var idx = others.FindIndex(x => x.ID == c.ObjectID) + 1;
+            row.Children.Add(SmallCombo(names, idx, 200, i => c.ObjectID = i > 0 ? others[i - 1].ID : ""));
+        }
+        else
+        {
+            var tags = c.CauseType == DynamicsCauseType.AlarmActive ? TagsWhere(o => o is IIndicator) : TagsWhere(o => true);
+            tags.Insert(0, "");
+            row.Children.Add(SmallCombo(tags, Math.Max(0, tags.IndexOf(TagOf(c.ObjectID))), 150, i =>
+            {
+                var obj = i > 0 ? ByTag(tags[i]) : null;
+                if ((obj?.Name ?? "") == c.ObjectID) return;
+                c.ObjectID = obj?.Name ?? "";
+                // an indicator is compared by its reading, in its own units
+                c.PropertyID = obj is IIndicator && c.CauseType == DynamicsCauseType.Compare ? "Monitored Value" : "";
+                c.Units = UnitsOf(obj, c.PropertyID);
+                PopulateCEIEditor(cei);
+            }));
+        }
+
+        if (c.CauseType == DynamicsCauseType.Compare)
+        {
+            var obj = _flowsheet!.SimulationObjects.TryGetValue(c.ObjectID ?? "", out var o) ? o : null;
+            var ids = PropertyIdsOf(obj, false);
+            if (!string.IsNullOrEmpty(c.PropertyID) && !ids.Contains(c.PropertyID)) ids.Add(c.PropertyID);
+            var names = ids.Select(p => p == "Monitored Value" ? L10n.T("Monitored Value") : _flowsheet.GetTranslatedString(p)).ToList();
+            row.Children.Add(SmallCombo(names, ids.IndexOf(c.PropertyID ?? ""), 200, i =>
+            {
+                if (ids[i] == c.PropertyID) return;
+                c.PropertyID = ids[i];
+                c.Units = UnitsOf(obj, c.PropertyID);
+                PopulateCEIEditor(cei);
+            }));
+            var ops = CauseAndEffectText.OperatorSymbols.Select(x => x.Symbol).ToList();
+            row.Children.Add(SmallCombo(ops, (int)c.Operator, 60, i => c.Operator = (DynamicsCompareOperator)i));
+            row.Children.Add(SmallText(c.Value.ToString(CultureInfo.CurrentCulture), 80, t => { if (TryNumber(t, out var v)) c.Value = v; }));
+            row.Children.Add(SmallText(c.Units ?? "", 70, t => c.Units = t.Trim()));
+        }
+        else if (c.CauseType == DynamicsCauseType.AlarmActive)
+        {
+            row.Children.Add(SmallCombo(AlarmNames.ToList(), (int)c.AlarmType, 60, i => c.AlarmType = (DynamicsAlarmType)i));
+        }
+
+        row.Children.Add(RemoveButton(() => { cei.Causes.Remove(c); PopulateCEIEditor(cei); }));
+        foreach (var child in row.Children) child.Margin = new Thickness(0, 0, 4, 0);
+        return row;
+    }
+
+    private Control EffectRow(IDynamicsCauseAndEffectItem cei, IDynamicsEffect e)
+    {
+        var row = new WrapPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 2) };
+
+        var kinds = EffectTypeOrder.Select(t => CauseAndEffectText.DisplayName(t)).ToList();
+        row.Children.Add(SmallCombo(kinds, Array.IndexOf(EffectTypeOrder, e.EffectType), 150, i =>
+        {
+            if (EffectTypeOrder[i] == e.EffectType) return;
+            e.EffectType = EffectTypeOrder[i];
+            e.ObjectID = "";
+            e.PropertyID = "";
+            e.Units = "";
+            PopulateCEIEditor(cei);
+        }));
+
+        List<string> tags;
+        switch (e.EffectType)
+        {
+            case DynamicsEffectType.CloseValve:
+            case DynamicsEffectType.OpenValve:
+                tags = TagsWhere(o => o is DWSIM.UnitOperations.UnitOperations.Valve); break;
+            case DynamicsEffectType.StopPump:
+                tags = TagsWhere(o => o is DWSIM.UnitOperations.UnitOperations.Pump); break;
+            case DynamicsEffectType.ControllerToManual:
+                tags = TagsWhere(o => o is DWSIM.UnitOperations.SpecialOps.PIDController); break;
+            default:
+                tags = TagsWhere(o => true); break;
+        }
+        tags.Insert(0, "");
+        row.Children.Add(SmallCombo(tags, Math.Max(0, tags.IndexOf(TagOf(e.ObjectID))), 150, i =>
+        {
+            var obj = i > 0 ? ByTag(tags[i]) : null;
+            if ((obj?.Name ?? "") == e.ObjectID) return;
+            e.ObjectID = obj?.Name ?? "";
+            e.PropertyID = "";
+            PopulateCEIEditor(cei);
+        }));
+
+        if (e.EffectType == DynamicsEffectType.SetProperty)
+        {
+            var obj = _flowsheet!.SimulationObjects.TryGetValue(e.ObjectID ?? "", out var o) ? o : null;
+            var ids = PropertyIdsOf(obj, true);
+            if (!string.IsNullOrEmpty(e.PropertyID) && !ids.Contains(e.PropertyID)) ids.Add(e.PropertyID);
+            var names = ids.Select(p => _flowsheet.GetTranslatedString(p)).ToList();
+            row.Children.Add(SmallCombo(names, ids.IndexOf(e.PropertyID ?? ""), 200, i =>
+            {
+                if (ids[i] == e.PropertyID) return;
+                e.PropertyID = ids[i];
+                e.Units = UnitsOf(obj, e.PropertyID);
+                PopulateCEIEditor(cei);
+            }));
+        }
+        if (e.EffectType == DynamicsEffectType.SetProperty || e.EffectType == DynamicsEffectType.ControllerToManual)
+        {
+            row.Children.Add(SmallText(e.Value.ToString(CultureInfo.CurrentCulture), 80, t => { if (TryNumber(t, out var v)) e.Value = v; }));
+            row.Children.Add(SmallText(e.Units ?? "", 70, t => e.Units = t.Trim()));
+        }
+
+        row.Children.Add(RemoveButton(() => { cei.Effects.Remove(e); PopulateCEIEditor(cei); }));
+        foreach (var child in row.Children) child.Margin = new Thickness(0, 0, 4, 0);
+        return row;
+    }
+
+    // =====================================================================
+    //  Workbooks
+    // =====================================================================
+
+    private static readonly FilePickerFileType WorkbookType = new("Excel workbook") { Patterns = new[] { "*.xlsx", "*.xlsm" } };
+
+    private async void OnImportCE()
+    {
+        if (_flowsheet == null) return;
+        var top = TopLevel.GetTopLevel(this);
+        if (top == null) return;
+        var files = await top.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = L10n.T("Import cause-and-effect matrices from Excel"),
+            AllowMultiple = false,
+            FileTypeFilter = new[] { WorkbookType }
+        });
+        if (files.Count == 0) return;
+        var path = files[0].TryGetLocalPath();
+        if (path == null) return;
+        var r = CauseAndEffectWorkbook.Read(_flowsheet, path);
+        if (r.HasErrors)
+        {
+            await ShowMessageDialog(L10n.T("Import from Excel"), L10n.T("The workbook wasn't imported, because it has errors:") + Environment.NewLine + Environment.NewLine + r.Summary(), false);
+            return;
+        }
+        var question = L10n.T("The workbook has these matrices. A matrix with the same name as one of the flowsheet replaces its items. Import them?")
+            + Environment.NewLine + Environment.NewLine + r.Summary();
+        if (!await ShowMessageDialog(L10n.T("Import from Excel"), question, true)) return;
+        try
+        {
+            CauseAndEffectWorkbook.Apply(_flowsheet, r);
+            _flowsheet.ShowMessage(L10n.N("One cause-and-effect matrix was imported from {1}.", "{0} cause-and-effect matrices were imported from {1}.",
+                r.Matrices.Count, r.Matrices.Count, path), IFlowsheet.MessageType.Information);
+        }
+        catch (Exception ex)
+        {
+            await ShowMessageDialog(L10n.T("Import from Excel"), ex.Message, false);
+        }
+        Populate();
+    }
+
+    private async void OnExportCE()
+    {
+        if (_flowsheet == null) return;
+        if (_flowsheet.DynamicsManager.CauseAndEffectMatrixList.Count == 0)
+        {
+            await ShowMessageDialog(L10n.T("Export to Excel"), L10n.T("The flowsheet doesn't have a cause-and-effect matrix to export."), false);
+            return;
+        }
+        var top = TopLevel.GetTopLevel(this);
+        if (top == null) return;
+        var file = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = L10n.T("Export cause-and-effect matrices to Excel"),
+            SuggestedFileName = L10n.T("Cause and effect matrix") + ".xlsx",
+            DefaultExtension = "xlsx",
+            FileTypeChoices = new[] { WorkbookType }
+        });
+        var path = file?.TryGetLocalPath();
+        if (path == null) return;
+        try
+        {
+            CauseAndEffectWorkbook.Export(_flowsheet, _flowsheet.DynamicsManager.CauseAndEffectMatrixList.Values, path);
+            _flowsheet.ShowMessage(L10n.T("The cause-and-effect matrices were written to {0}.", path), IFlowsheet.MessageType.Information);
+        }
+        catch (Exception ex)
+        {
+            await ShowMessageDialog(L10n.T("Export to Excel"), ex.Message, false);
+        }
+    }
+
+    /// <summary>A message with OK, or a question with Yes and No; returns True for OK or Yes.</summary>
+    private async System.Threading.Tasks.Task<bool> ShowMessageDialog(string title, string text, bool question)
+    {
+        var window = TopLevel.GetTopLevel(this) as Window;
+        if (window == null) return !question;
+
+        var dialog = new Window
+        {
+            Title = title,
+            Width = 560,
+            SizeToContent = SizeToContent.Height,
+            MaxHeight = 600,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            CanResize = false,
+            Icon = IconHelper.GetWindowIcon()
+        };
+        var body = new TextBlock { Text = text, TextWrapping = TextWrapping.Wrap, FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11), Margin = new Thickness(12) };
+        var result = false;
+        var buttons = new StackPanel
+        {
+            Orientation = Orientation.Horizontal,
+            HorizontalAlignment = HorizontalAlignment.Right,
+            Spacing = 8,
+            Margin = new Thickness(12, 0, 12, 12)
+        };
+        if (question)
+        {
+            var no = new Button { Content = L10n.T("No"), MinWidth = 80, IsCancel = true };
+            no.Classes.Add("dialog");
+            no.Click += (_, _) => { result = false; dialog.Close(); };
+            var yes = new Button { Content = L10n.T("Yes"), MinWidth = 80, IsDefault = true };
+            yes.Classes.Add("dialog");
+            yes.Click += (_, _) => { result = true; dialog.Close(); };
+            buttons.Children.Add(no);
+            buttons.Children.Add(yes);
+        }
+        else
+        {
+            var ok = new Button { Content = "OK", MinWidth = 80, IsDefault = true, IsCancel = true };
+            ok.Classes.Add("dialog");
+            ok.Click += (_, _) => { result = true; dialog.Close(); };
+            buttons.Children.Add(ok);
+        }
+        var root = new DockPanel();
+        SetDock(buttons, global::Avalonia.Controls.Dock.Bottom);
+        root.Children.Add(buttons);
+        root.Children.Add(new ScrollViewer { Content = body, MaxHeight = 520 });
+        dialog.Content = root;
+        await dialog.ShowDialog(window);
+        return result;
     }
 
     private void PopulateIntegratorProperties(IDynamicsIntegrator integ)

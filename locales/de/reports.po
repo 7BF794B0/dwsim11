@@ -200,7 +200,7 @@ msgstr "Eine Vorlage, die Sie gespeichert haben."
 msgid "The template needs a name."
 msgstr "Die Vorlage braucht einen Namen."
 
-#: engine/DWSIM.Reports/Model/Chart.cs engine/DWSIM.Reports/Sections/AnalysisSections.cs engine/DWSIM.Reports/Sections/DiagnosticsSection.cs engine/DWSIM.Reports/Sections/SimulationBasisSection.cs
+#: engine/DWSIM.Reports/Model/Chart.cs engine/DWSIM.Reports/Sections/AnalysisSections.cs engine/DWSIM.Reports/Sections/DiagnosticsSection.cs engine/DWSIM.Reports/Sections/DynamicsSection.cs engine/DWSIM.Reports/Sections/SimulationBasisSection.cs
 msgid "Item"
 msgstr "Element"
 
@@ -636,12 +636,51 @@ msgid "Tables of the events"
 msgstr "Tabellen der Ereignisse"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Tables of the cause-and-effect matrices"
+msgstr "Tabellen der Ursache-Wirkungs-Matrizen"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 msgid "Table of the monitored variables along the run"
 msgstr "Tabelle der überwachten Variablen über den Lauf"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 msgid "Most rows of that table"
 msgstr "Höchstzahl der Zeilen dieser Tabelle"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} {1} alarm"
+msgstr "{1}-Alarm von {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} tripped"
+msgstr "{0} ausgelöst"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "close {0}"
+msgstr "{0} schließen"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "open {0}"
+msgstr "{0} öffnen"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "stop {0}"
+msgstr "{0} abschalten"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} to manual, output {1}"
+msgstr "{0} auf Hand, Ausgang {1}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "set {0} {1} to {2}"
+msgstr "{0} {1} auf {2} setzen"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 msgid "The flowsheet does not have a dynamic simulation."
@@ -721,6 +760,44 @@ msgid "Events: {0}"
 msgstr "Ereignisse: {0}"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Causes"
+msgstr "Ursachen"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Logic"
+msgstr "Logik"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Delay"
+msgstr "Verzögerung"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Latching"
+msgstr "Selbsthaltend"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "Effects"
+msgstr "Wirkungen"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "any"
+msgstr "mindestens eine"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "{0} of {1}"
+msgstr "{0} von {1}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+msgid "all"
+msgstr "alle"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
+#, csharp-format
+msgid "Cause-and-effect matrix: {0}"
+msgstr "Ursache-Wirkungs-Matrix: {0}"
+
+#: engine/DWSIM.Reports/Sections/DynamicsSection.cs
 #, csharp-format
 msgid "Monitored Variables: {0}"
 msgstr "Überwachte Variablen: {0}"
@@ -739,8 +816,8 @@ msgid "Dynamic Simulation"
 msgstr "Dynamische Simulation"
 
 #: engine/DWSIM.Reports/Sections/DynamicsSection.cs
-msgid "The schedules, the integrators and the events of the dynamic mode, and the monitored variables along the last run."
-msgstr "Die Zeitpläne, die Integratoren und die Ereignisse des dynamischen Modus sowie die überwachten Variablen über den letzten Lauf."
+msgid "The schedules, the integrators, the events and the cause-and-effect matrices of the dynamic mode, and the monitored variables along the last run."
+msgstr "Die Zeitpläne, die Integratoren, die Ereignisse und die Ursache-Wirkungs-Matrizen des dynamischen Modus sowie die überwachten Variablen während des letzten Laufs."
 
 #: engine/DWSIM.Reports/Sections/EquipmentSection.cs
 msgid "Every property of each object"
@@ -997,3 +1074,6 @@ msgstr "Hilfsprogramme"
 #: engine/DWSIM.Reports/Sections/UtilitiesSection.cs
 msgid "The utilities attached to the objects, with their settings and results."
 msgstr "Die den Objekten zugeordneten Versorgungseinrichtungen mit ihren Einstellungen und Ergebnissen."
+
+#~ msgid "The schedules, the integrators and the events of the dynamic mode, and the monitored variables along the last run."
+#~ msgstr "Die Zeitpläne, die Integratoren und die Ereignisse des dynamischen Modus sowie die überwachten Variablen über den letzten Lauf."

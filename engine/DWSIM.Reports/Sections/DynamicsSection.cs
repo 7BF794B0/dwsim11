@@ -17,7 +17,7 @@ namespace DWSIM.Reports.Sections
 
         public string Id => SectionId;
         public string DisplayName => "Dynamic Simulation";
-        public string Description => "The schedules, the integrators and the events of the dynamic mode, and the monitored variables along the last run.";
+        public string Description => "The schedules, the integrators, the events and the cause-and-effect matrices of the dynamic mode, and the monitored variables along the last run.";
 
         static IDynamicsManager Manager(IFlowsheet flowsheet)
         {
@@ -30,7 +30,8 @@ namespace DWSIM.Reports.Sections
             var m = Manager(flowsheet);
             if (m == null) return false;
             return flowsheet.DynamicMode || (m.IntegratorList?.Values.Any(i => i != null && (i.MonitoredVariables?.Count > 0 || i.MonitoredVariableValues?.Count > 0)) ?? false)
-                || (m.EventSetList?.Values.Any(e => e?.Events != null && e.Events.Count > 0) ?? false);
+                || (m.EventSetList?.Values.Any(e => e?.Events != null && e.Events.Count > 0) ?? false)
+                || (m.CauseAndEffectMatrixList?.Values.Any(x => x?.Items != null && x.Items.Count > 0) ?? false);
         }
 
         public ReportSectionEntry CreateDefaultEntry(IFlowsheet flowsheet) => new ReportSectionEntry { Landscape = false };
@@ -44,6 +45,7 @@ namespace DWSIM.Reports.Sections
                     schema.Objects.Add(new ReportChoice(i.Description ?? i.ID, i.Description ?? i.ID, "Integrator"));
             schema.Options.Add(new ReportOptionInfo("Charts", L10n.T("Charts of the monitored variables"), ReportOptionKind.Flag, "True"));
             schema.Options.Add(new ReportOptionInfo("Events", L10n.T("Tables of the events"), ReportOptionKind.Flag, "True"));
+            schema.Options.Add(new ReportOptionInfo("Matrices", L10n.T("Tables of the cause-and-effect matrices"), ReportOptionKind.Flag, "True"));
             schema.Options.Add(new ReportOptionInfo("Tables", L10n.T("Table of the monitored variables along the run"), ReportOptionKind.Flag, "False"));
             schema.Options.Add(new ReportOptionInfo("TableRows", L10n.T("Most rows of that table"), ReportOptionKind.Number, "60"));
             return schema;
@@ -54,6 +56,36 @@ namespace DWSIM.Reports.Sections
         string ObjectTag(ReportContext context, string id)
         {
             return context.Flowsheet.SimulationObjects.TryGetValue(id ?? "", out var o) && o != null ? SectionTools.Tag(o) : id ?? "";
+        }
+
+        static string Number(double v) => v.ToString("G6", CultureInfo.InvariantCulture);
+
+        string CauseText(ReportContext context, IDynamicsCauseAndEffectMatrix matrix, IDynamicsCause c)
+        {
+            switch (c.CauseType)
+            {
+                case Interfaces.Enums.Dynamics.DynamicsCauseType.AlarmActive:
+                    return ReportL10n.T("{0} {1} alarm", ObjectTag(context, c.ObjectID), c.AlarmType.ToString());
+                case Interfaces.Enums.Dynamics.DynamicsCauseType.ItemTripped:
+                    return ReportL10n.T("{0} tripped", matrix.Items.Values.FirstOrDefault(i => i.ID == c.ObjectID)?.Description ?? c.ObjectID ?? "");
+                default:
+                    var ops = new[] { ">", ">=", "<", "<=", "=", "<>" };
+                    return (ObjectTag(context, c.ObjectID) + " " + context.Translate(c.PropertyID ?? "") + " " + ops[Math.Max(0, Math.Min(5, (int)c.Operator))] + " " + Number(c.Value) + " " + (c.Units ?? "")).Trim();
+            }
+        }
+
+        string EffectText(ReportContext context, IDynamicsEffect e)
+        {
+            var tag = ObjectTag(context, e.ObjectID);
+            var value = (Number(e.Value) + " " + (e.Units ?? "")).Trim();
+            switch (e.EffectType)
+            {
+                case Interfaces.Enums.Dynamics.DynamicsEffectType.CloseValve: return ReportL10n.T("close {0}", tag);
+                case Interfaces.Enums.Dynamics.DynamicsEffectType.OpenValve: return ReportL10n.T("open {0}", tag);
+                case Interfaces.Enums.Dynamics.DynamicsEffectType.StopPump: return ReportL10n.T("stop {0}", tag);
+                case Interfaces.Enums.Dynamics.DynamicsEffectType.ControllerToManual: return ReportL10n.T("{0} to manual, output {1}", tag, value);
+                default: return ReportL10n.T("set {0} {1} to {2}", tag, context.Translate(e.PropertyID ?? ""), value);
+            }
         }
 
         public void Build(ReportContext context, ReportSectionEntry entry, ReportDocument document)
@@ -100,6 +132,25 @@ namespace DWSIM.Reports.Sections
                         t.Row(Span(e.TimeStamp - default(DateTime)), e.Description ?? "", ObjectTag(context, e.SimulationObjectID), context.Translate(e.SimulationObjectProperty ?? ""),
                             ((e.SimulationObjectPropertyValue ?? "") + " " + (e.SimulationObjectPropertyUnits ?? "")).Trim(), e.Enabled ? "Yes" : "No");
                     document.Heading(ReportL10n.T("Events: {0}", string.IsNullOrEmpty(set.Description) ? set.ID : set.Description), 2).Table(t);
+                }
+            }
+
+            if (entry.Flag("Matrices", true))
+            {
+                foreach (var matrix in (m.CauseAndEffectMatrixList?.Values ?? Enumerable.Empty<IDynamicsCauseAndEffectMatrix>()).Where(x => x?.Items != null && x.Items.Count > 0))
+                {
+                    var t = new Table { Small = true }.Columns((ReportL10n.T("Item"), 1.6), (ReportL10n.T("Causes"), 3), (ReportL10n.T("Logic"), 0.9), (ReportL10n.T("Delay"), 0.8),
+                        (ReportL10n.T("Latching"), 0.8), (ReportL10n.T("Effects"), 3), (ReportL10n.T("Enabled"), 0.8));
+                    foreach (var item in matrix.Items.Values.Where(i => i != null))
+                    {
+                        var causes = item.Causes.Select(c => CauseText(context, matrix, c)).ToList();
+                        var logic = item.Logic == Interfaces.Enums.Dynamics.DynamicsCauseLogic.Any ? ReportL10n.T("any")
+                            : item.Logic == Interfaces.Enums.Dynamics.DynamicsCauseLogic.Voting ? ReportL10n.T("{0} of {1}", Math.Max(1, item.RequiredCauses), causes.Count)
+                            : ReportL10n.T("all");
+                        t.Row(item.Description ?? item.ID, string.Join("; ", causes), causes.Count > 1 ? logic : "", Span(TimeSpan.FromSeconds(Math.Max(0, item.DelaySeconds))),
+                            item.Latching ? ReportL10n.T("Yes") : ReportL10n.T("No"), string.Join("; ", item.Effects.Select(e => EffectText(context, e))), item.Enabled ? ReportL10n.T("Yes") : ReportL10n.T("No"));
+                    }
+                    document.Heading(ReportL10n.T("Cause-and-effect matrix: {0}", string.IsNullOrEmpty(matrix.Description) ? matrix.ID : matrix.Description), 2).Table(t);
                 }
             }
 

@@ -103,6 +103,12 @@ namespace DWSIM.Automation.DynamicRunner
 
         /// <summary>Called after each step completes, with the monitored variable snapshot.</summary>
         public Action<IntegratorPostStepEventArgs> PostStep;
+
+        /// <summary>
+        /// The host runs the cause-and-effect matrix itself (the operator training does, with its bypass, reset
+        /// and journal), so the integrator leaves it alone.
+        /// </summary>
+        public bool HostRunsCauseAndEffect;
     }
 
     /// <summary>Progress of a running integration.</summary>
@@ -173,6 +179,9 @@ namespace DWSIM.Automation.DynamicRunner
         /// converged. Zero for the other methods.
         /// </summary>
         public int UnconvergedImplicitSteps { get; }
+
+        /// <summary>The trips, clears and failed effects of the cause-and-effect matrix during the run, in order.</summary>
+        public IReadOnlyList<CauseAndEffectEvent> CauseAndEffectEvents { get; internal set; } = new List<CauseAndEffectEvent>();
     }
 
     /// <summary>
@@ -205,6 +214,14 @@ namespace DWSIM.Automation.DynamicRunner
         private IFlowsheet _flowsheetClone;
 
         private Dictionary<DateTime, string> _historian = new Dictionary<DateTime, string>();
+
+        private CauseAndEffectEngine _causeAndEffect;
+
+        /// <summary>
+        /// The engine that ran the cause-and-effect matrix in the last run: its items, which ones are tripped and
+        /// why. Null when the run didn't use a matrix. A resumed run carries on with the same trips.
+        /// </summary>
+        public CauseAndEffectEngine CauseAndEffect => _causeAndEffect;
 
         public IntegratorRunner(IFlowsheet flowsheet)
         {
@@ -383,6 +400,31 @@ namespace DWSIM.Automation.DynamicRunner
             if (!options.Resume && schedule.UsesEventList)
                 ApplyStartEvents(flowsheet, schedule.CurrentEventList, integrator.CurrentTime);
 
+            // The cause-and-effect matrix runs in an engine that keeps its trips across the steps (and across a
+            // resumed run); a fresh run starts without trips.
+            var ceEvents = new List<CauseAndEffectEvent>();
+            Action<CauseAndEffectEvent> onCauseAndEffect = ev => { lock (ceEvents) ceEvents.Add(ev); };
+            var ceMatrix = options.HostRunsCauseAndEffect ? null : CauseAndEffectMatrices.ForSchedule(flowsheet, schedule);
+            if (ceMatrix == null)
+            {
+                if (_causeAndEffect != null) { _causeAndEffect.ResetAll(); _causeAndEffect = null; }
+            }
+            else
+            {
+                if (_causeAndEffect == null || !options.Resume || _causeAndEffect.MatrixID != ceMatrix.ID
+                    || _causeAndEffect.States.Count != ceMatrix.Items.Count)
+                {
+                    if (_causeAndEffect != null) _causeAndEffect.ResetAll();
+                    _causeAndEffect = new CauseAndEffectEngine(flowsheet);
+                    _causeAndEffect.Load(ceMatrix);
+                }
+                else
+                {
+                    _causeAndEffect.Enforce();
+                }
+                _causeAndEffect.Changed += onCauseAndEffect;
+            }
+
             var runClock = Stopwatch.StartNew();
 
             try
@@ -495,8 +537,11 @@ namespace DWSIM.Automation.DynamicRunner
                     // the matrix is the plant's interlock, and real time is when an operator drives the plant.
                     if (schedule.UsesEventList)
                         ProcessEvents(flowsheet, schedule.CurrentEventList, integrator.CurrentTime, TimeSpan.FromSeconds(interval));
-                    if (schedule.UsesCauseAndEffectMatrix)
-                        ProcessCEMatrix(flowsheet, schedule.CurrentCauseAndEffectMatrix);
+                    if (_causeAndEffect != null)
+                    {
+                        _causeAndEffect.Evaluate(integrator.CurrentTime - new DateTime());
+                        _causeAndEffect.Enforce();
+                    }
 
                     i += interval;
                 }
@@ -513,6 +558,12 @@ namespace DWSIM.Automation.DynamicRunner
             finally
             {
                 runClock.Stop();
+                if (_causeAndEffect != null)
+                {
+                    _causeAndEffect.Changed -= onCauseAndEffect;
+                    // The valves the trips hold are free to be moved by hand between runs; a resumed run locks them again.
+                    _causeAndEffect.ReleaseValves();
+                }
                 flowsheet.SupressMessages = previousSupress;
                 flowsheet.DynamicMode = previousDynamicMode;
                 flowsheet.DynamicsManager.CurrentSchedule = previousSchedule;
@@ -539,7 +590,12 @@ namespace DWSIM.Automation.DynamicRunner
                     IFlowsheet.MessageType.Warning);
             }
 
-            return new IntegratorRunResult(schedule, integrator, steps, i, runClock.Elapsed, aborted, exceptions, unconvergedSteps);
+            ReportCauseAndEffect(flowsheet, ceEvents);
+
+            return new IntegratorRunResult(schedule, integrator, steps, i, runClock.Elapsed, aborted, exceptions, unconvergedSteps)
+            {
+                CauseAndEffectEvents = ceEvents
+            };
         }
 
         private static void Pace(long milliseconds, CancellationToken token)
@@ -749,43 +805,46 @@ namespace DWSIM.Automation.DynamicRunner
             }
         }
 
-        internal static void ProcessCEMatrix(IFlowsheet flowsheet, string cematrixID)
+        /// <summary>The trips and the failed effects of a run, in the log, with the messages back on.</summary>
+        private static void ReportCauseAndEffect(IFlowsheet flowsheet, List<CauseAndEffectEvent> events)
         {
-            if (!flowsheet.DynamicsManager.CauseAndEffectMatrixList.ContainsKey(cematrixID)) return;
-            var matrix = flowsheet.DynamicsManager.CauseAndEffectMatrixList[cematrixID];
-
-            foreach (var item in matrix.Items.Values)
+            var shown = events.Where(e => e.Kind == CauseAndEffectEventKind.Tripped || e.Kind == CauseAndEffectEventKind.EffectFailed).ToList();
+            foreach (var e in shown.Take(10))
             {
-                if (!item.Enabled) continue;
-                if (!flowsheet.SimulationObjects.ContainsKey(item.AssociatedIndicator)) continue;
-                var indicator = (IIndicator)flowsheet.SimulationObjects[item.AssociatedIndicator];
-
-                // A gauge works out its alarms in Calculate, which only the drawing called: a run with the
-                // gauge off screen, or with no interface at all, never fired the matrix.
-                try { flowsheet.SimulationObjects[item.AssociatedIndicator].Calculate(); }
-                catch { }
-
-                bool fire;
-                switch (item.AssociatedIndicatorAlarm)
-                {
-                    case Dynamics.DynamicsAlarmType.LL: fire = indicator.VeryLowAlarmActive; break;
-                    case Dynamics.DynamicsAlarmType.L: fire = indicator.LowAlarmActive; break;
-                    case Dynamics.DynamicsAlarmType.H: fire = indicator.HighAlarmActive; break;
-                    case Dynamics.DynamicsAlarmType.HH: fire = indicator.VeryHighAlarmActive; break;
-                    default: fire = false; break;
-                }
-                if (fire) DoAlarmEffect(flowsheet, item);
+                var time = e.Time.ToString(@"hh\:mm\:ss");
+                if (e.Kind == CauseAndEffectEventKind.Tripped)
+                    flowsheet.ShowMessage(DWSIM.Localization.L10n.T("Cause-and-effect matrix: {0} tripped at {1} (first out: {2}).",
+                        e.State.Item.Description, time, e.Detail), IFlowsheet.MessageType.Information);
+                else
+                    flowsheet.ShowMessage(DWSIM.Localization.L10n.T("Cause-and-effect matrix: an effect of {0} failed at {1} ({2}).",
+                        e.State.Item.Description, time, e.Detail), IFlowsheet.MessageType.Warning);
             }
+            if (shown.Count > 10)
+                flowsheet.ShowMessage(DWSIM.Localization.L10n.T("Cause-and-effect matrix: {0} more trips and failed effects aren't shown.",
+                    shown.Count - 10), IFlowsheet.MessageType.Information);
         }
 
+        /// <summary>
+        /// Evaluates the items of a matrix once, outside a run, and applies the effects of the ones whose causes
+        /// hold now. The delay and the latch need a run, so they are not applied here.
+        /// </summary>
+        internal static void ProcessCEMatrix(IFlowsheet flowsheet, string cematrixID)
+        {
+            IDynamicsCauseAndEffectMatrix matrix;
+            if (!flowsheet.DynamicsManager.CauseAndEffectMatrixList.TryGetValue(cematrixID ?? "", out matrix)) return;
+            var engine = new CauseAndEffectEngine(flowsheet);
+            engine.Load(matrix);
+            engine.Evaluate(TimeSpan.Zero);
+            engine.ReleaseValves();
+        }
+
+        /// <summary>Applies the effects of an item once.</summary>
         internal static void DoAlarmEffect(IFlowsheet flowsheet, IDynamicsCauseAndEffectItem ceitem)
         {
-            if (!flowsheet.SimulationObjects.ContainsKey(ceitem.SimulationObjectID)) return;
-            var target = flowsheet.SimulationObjects[ceitem.SimulationObjectID];
-            var value = DWSIM.SharedClasses.SystemsOfUnits.Converter.ConvertForPropertyWrite(
-                target, ceitem.SimulationObjectProperty, ceitem.SimulationObjectPropertyUnits,
-                ceitem.SimulationObjectPropertyValue.ToDoubleFromInvariant());
-            target.SetPropertyValue(ceitem.SimulationObjectProperty, value);
+            var engine = new CauseAndEffectEngine(flowsheet);
+            engine.Load(new[] { ceitem });
+            engine.TripManually(engine.States[0], TimeSpan.Zero, "");
+            engine.ReleaseValves();
         }
     }
 }

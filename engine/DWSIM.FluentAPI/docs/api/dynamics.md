@@ -87,6 +87,8 @@ foreach (var p in fs.MonitorableProperties("feed"))
 | `DefineSchedule(name)` | Creates or returns a schedule. |
 | `DefineEventSet(name)` | Creates or returns an event set. |
 | `DefineCauseAndEffectMatrix(name)` | Creates or returns an interlock matrix. |
+| `ImportCauseAndEffect(path, replace)` | Reads the matrices of an Excel workbook; see Cause-and-effect matrices below. |
+| `ExportCauseAndEffect(path, params names)` | Writes matrices to an Excel workbook, one sheet each. |
 | `UseSchedule(name)` | Makes a schedule current, which is what a run defaults to. |
 | `StoreCurrentStateAs(id)` | Stores the current state, for a schedule to start from. |
 | `WithHistorian(enabled, maxItems)` | Controls the state history that event transitions interpolate from. |
@@ -137,6 +139,50 @@ previous event in the set, or the start of the run when there is none — up to 
 That recorded state is the one from *before* the reference event was applied, so a ramp placed
 after a step change on the same property ramps from the value the step replaced, not from the
 step's value. Ramps read the historian, so leave it enabled.
+
+### Cause-and-effect matrices
+
+A matrix holds the plant's interlocks. Each item trips when its causes hold, combined by its logic,
+for its delay, and its effects act on the plant while it stays tripped. A latching item stays tripped
+until it is reset; any other item clears when its causes clear.
+
+```csharp
+fs.Dynamics.DefineCauseAndEffectMatrix("ESD")
+    .AddItem("V-100 high pressure")
+        .When("PT-100A", "Monitored Value", ">", 12, "bar")
+        .When("PT-100B", "Monitored Value", ">", 12, "bar")
+        .When("PT-100C", "Monitored Value", ">", 12, "bar")
+        .Voting(2).Delay(2).Latching()
+        .CloseValve("XV-101").StopPump("P-101").ControllerToManual("PIC-100", 0)
+    .And()
+    .AddItem("Downstream trip")
+        .WhenTripped("V-100 high pressure")
+        .Then("FV-200", "Opening Setpoint", 0, "%")
+    .And();
+
+fs.Dynamics.DefineSchedule("Run").WithIntegrator("I").WithCauseAndEffectMatrix("ESD");
+```
+
+| Item method | Notes |
+|---|---|
+| `WhenAlarm(indicatorTag, alarm)` | A cause: the LL, L, H or HH alarm of an indicator. |
+| `When(tag, propertyId, op, value, units)` | A cause: a property compared with a value (`>`, `>=`, `<`, `<=`, `=`, `<>`). On an indicator, `"Monitored Value"` is its reading. |
+| `WhenTripped(itemDescription)` | A cause: another item of the matrix is tripped. |
+| `AllCauses()`, `AnyCause()`, `Voting(required)` | How the causes combine; `Voting(2)` over three causes is a 2oo3 vote. |
+| `Delay(seconds)`, `Latching(bool)`, `EmergencyButton(bool)`, `Notes(text)` | The settings of the item. |
+| `CloseValve(tag)`, `OpenValve(tag)` | Drive a valve to 0 % or 100 % and lock its stem while tripped. |
+| `StopPump(tag)`, `ControllerToManual(tag, output, units)` | Hold a pump at zero speed, or a controller in manual with this output. |
+| `Then(tag, propertyId, value, units)` | Write a property while tripped. |
+
+The integrator's result lists what happened in `CauseAndEffectEvents` (trips, clears and failed
+effects, with the time and the first out), and `IntegratorRunner.CauseAndEffect` keeps the state of
+each item after the run.
+
+`ImportCauseAndEffect(path)` reads a workbook in the layout that `ExportCauseAndEffect` writes, which
+is the layout of a plant's cause-and-effect matrix: one sheet per matrix, the causes in rows, the
+effects in columns from column O, and an X where an item trips an effect. The User Guide describes
+the columns. The result lists the problems with their sheet and cell, and `Applied` is false when
+the workbook has errors, so nothing changed.
 
 ### Controllers
 
