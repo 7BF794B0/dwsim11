@@ -4146,6 +4146,8 @@ Label_00CC:
                                     SEAPP.ComponentName = "Seawater IAPWS-08"
                                     plist.Add(SEAPP)
 
+                                    plist.Add(New CompoundSubsetPropertyPackage())
+
                                 End Sub)
 
         Dim t2 = TaskHelper.Run(Sub()

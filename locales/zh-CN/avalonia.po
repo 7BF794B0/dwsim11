@@ -192,11 +192,11 @@ msgstr "两相汽液平衡 (VLE)"
 msgid "Three-Phase VLLE"
 msgstr "三相汽液液平衡 (VLLE)"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Liquid"
 msgstr "液相"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Vapor"
 msgstr "气相"
 
@@ -204,7 +204,7 @@ msgstr "气相"
 msgid "Mixture"
 msgstr "混合物"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Solid"
 msgstr "固相"
 
@@ -2550,7 +2550,7 @@ msgstr "在每个字段下方显示说明"
 msgid "Compound Properties"
 msgstr "化合物性质"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Compound"
 msgstr "化合物"
 
@@ -7036,12 +7036,49 @@ msgid "There isn't anything to plot."
 msgstr "没有可绘制的内容。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Compound Subset"
+msgstr "组分子集"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid ""
 "Select the compounds which will be forcedly put into the solid phase.\n"
 "This setting works only with the Nested Loops SVLE (Eutetic) Flash Algorithm."
 msgstr ""
 "选择将被强制置于固相的组分。\n"
 "此设置仅适用于Nested Loops SVLE (Eutetic)闪蒸算法。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "The package below calculates only the checked compounds. The other compounds are inert: each one stays in the phase chosen for it, with ideal gas heat capacity, minus the enthalpy of vaporization in the liquid and the enthalpy of fusion in the solid. They dilute the phases they are in, and the phase properties add their volume, enthalpy and heat capacity, so keep them a small share of the stream."
+msgstr "下方的物性包只计算勾选的组分。其他组分为惰性组分：每个组分停留在为其选择的相中，热容按理想气体计算，在液相中减去汽化焓，在固相中再减去熔化焓。它们会稀释所在的相，各相物性会计入它们的体积、焓和热容，因此应使它们在物流中只占很小的比例。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Configure..."
+msgstr "配置..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Property package for the subset"
+msgstr "用于子集的物性包"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Warn when the other compounds exceed this mass fraction"
+msgstr "当其他组分超过此质量分数时发出警告"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+#, csharp-format
+msgid "The phase in which {0} travels when it is outside the subset."
+msgstr "{0} 不在子集中时所处的相。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Check all"
+msgstr "全选"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Uncheck all"
+msgstr "全不选"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Phase when outside the subset"
+msgstr "不在子集中时的相"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid ""
@@ -7223,12 +7260,12 @@ msgid "Ignore Vapor Fraction Bounds (Sour Water only)"
 msgstr "忽略汽化分率限制（仅限Sour Water）"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
-msgid "Interaction Parameters"
-msgstr "交互参数"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Equilibrium Calculations"
 msgstr "平衡计算"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Interaction Parameters"
+msgstr "交互参数"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Property Calculations"

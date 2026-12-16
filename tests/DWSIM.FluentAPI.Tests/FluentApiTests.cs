@@ -45,6 +45,14 @@ namespace DWSIM.FluentAPI.Tests
 
         [Test] public void AFeedTakesCompoundFlowsByMassAndByMoles() => CompoundFlowsTest.Run();
 
+        [Test] public void ACompoundSubsetPackageCarriesAGasThroughAnActivityModel() => CompoundSubsetTest.RunActivityModelWithGas();
+
+        [Test] public void ACompoundSubsetPackageCarriesGasesThroughSteamTables() => CompoundSubsetTest.RunSteamTablesWithGases();
+
+        [Test] public void AColumnRunsOnACompoundSubsetPackage() => CompoundSubsetTest.RunColumn();
+
+        [Test] public void ACompoundSubsetPackageSurvivesSaving() => CompoundSubsetTest.RunPersistence();
+
         [Test] public void ABlockRemovedLeavesItsStreamsForAnother() => RemoveObjectTest.Run();
 
         [Test] public void ABroydenRecycleConvergesLikeSubstitution() => RecycleBroydenTest.Run();

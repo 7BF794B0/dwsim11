@@ -164,6 +164,8 @@ namespace DWSIM.Automation
                 var SEAPP = new SeawaterPropertyPackage();
                 SEAPP.ComponentName = "Seawater IAPWS-08";
                 plist.Add(SEAPP);
+
+                plist.Add(new CompoundSubsetPropertyPackage());
             });
 
             var t2 = TaskHelper.Run(() =>

@@ -192,11 +192,11 @@ msgstr "VLE Dua Fasa"
 msgid "Three-Phase VLLE"
 msgstr "VLLE Tiga Fasa"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Liquid"
 msgstr "Cair"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Vapor"
 msgstr "Uap"
 
@@ -204,7 +204,7 @@ msgstr "Uap"
 msgid "Mixture"
 msgstr "Campuran"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Solid"
 msgstr "Padat"
 
@@ -2550,7 +2550,7 @@ msgstr "Tampilkan penjelasan di bawah setiap isian"
 msgid "Compound Properties"
 msgstr "Properti Senyawa"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Compound"
 msgstr "Senyawa"
 
@@ -7036,12 +7036,49 @@ msgid "There isn't anything to plot."
 msgstr "Tidak ada yang dapat diplot."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Compound Subset"
+msgstr "Subset Senyawa"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid ""
 "Select the compounds which will be forcedly put into the solid phase.\n"
 "This setting works only with the Nested Loops SVLE (Eutetic) Flash Algorithm."
 msgstr ""
 "Pilih komponen yang akan dipaksa masuk ke fasa padat.\n"
 "Pengaturan ini hanya berfungsi dengan Algoritma Flash Nested Loops SVLE (Eutetic)."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "The package below calculates only the checked compounds. The other compounds are inert: each one stays in the phase chosen for it, with ideal gas heat capacity, minus the enthalpy of vaporization in the liquid and the enthalpy of fusion in the solid. They dilute the phases they are in, and the phase properties add their volume, enthalpy and heat capacity, so keep them a small share of the stream."
+msgstr "Paket di bawah hanya menghitung senyawa yang dicentang. Senyawa lain bersifat inert: masing-masing tetap berada di fase yang dipilih untuknya, dengan kapasitas panas gas ideal, dikurangi entalpi penguapan pada cairan dan entalpi peleburan pada padatan. Senyawa tersebut mengencerkan fase tempatnya berada, dan sifat fase menambahkan volume, entalpi, dan kapasitas panasnya, jadi jaga agar porsinya kecil dalam aliran."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Configure..."
+msgstr "Konfigurasi..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Property package for the subset"
+msgstr "Paket properti untuk subset"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Warn when the other compounds exceed this mass fraction"
+msgstr "Peringatkan saat senyawa lain melebihi fraksi massa ini"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+#, csharp-format
+msgid "The phase in which {0} travels when it is outside the subset."
+msgstr "Fase tempat {0} berada saat di luar subset."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Check all"
+msgstr "Centang semua"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Uncheck all"
+msgstr "Hapus centang semua"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Phase when outside the subset"
+msgstr "Fase saat di luar subset"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid ""
@@ -7223,12 +7260,12 @@ msgid "Ignore Vapor Fraction Bounds (Sour Water only)"
 msgstr "Abaikan Batas Fraksi Uap (hanya Sour Water)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
-msgid "Interaction Parameters"
-msgstr "Parameter Interaksi"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Equilibrium Calculations"
 msgstr "Perhitungan Kesetimbangan"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Interaction Parameters"
+msgstr "Parameter Interaksi"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Property Calculations"

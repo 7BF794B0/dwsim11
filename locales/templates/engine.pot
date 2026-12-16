@@ -13712,7 +13712,7 @@ msgstr ""
 msgid "Size it at {0}, which passes the current flow with the valve {1} % open, leaving room to open further or close down."
 msgstr ""
 
-#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
 msgid "Volume"
 msgstr ""
 
@@ -22810,6 +22810,14 @@ msgid "The light ends take {0:N2} % of the crude, which is past the top of the d
 msgstr ""
 
 #: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Molar"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Mass"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
 #, csharp-format
 msgid "'{0}' is not in the compound database. Check the spelling against the compound list."
 msgstr ""
@@ -23125,6 +23133,36 @@ msgstr ""
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CAPEOPENSocketSelection.vb
 #, csharp-format
 msgid "Error initializing the CAPE-OPEN Property Package '{0}': {1}"
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: choose the property package that calculates the compound subset."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the package needs a stream or a flowsheet to know its compounds."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the compound subset doesn't include any compound of the stream."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the composition has {1} compounds, but the stream has {2}."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: {1} % of the mass is in compounds outside the compound subset of property package {2}, so the phase properties of the stream are approximate."
+msgstr ""
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the property package {1} that calculates the compound subset isn't available."
 msgstr ""
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolProp.vb

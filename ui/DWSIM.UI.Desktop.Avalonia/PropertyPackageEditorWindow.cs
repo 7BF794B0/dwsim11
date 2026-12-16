@@ -67,6 +67,15 @@ public class PropertyPackageEditorWindow : Window
     {
         var tabs = new TabControl();
 
+        // A Compound Subset package keeps its model in the inner package: the subset and the flash are all it has.
+        if (_pp is CompoundSubsetPropertyPackage subset)
+        {
+            tabs.Items.Add(new TabItem { Header = L10n.T("Compound Subset"), Content = BuildCompoundSubsetTab(subset) });
+            tabs.Items.Add(new TabItem { Header = "Equilibrium Calculations", Content = BuildFlashTab() });
+            FinishLayout(tabs);
+            return;
+        }
+
         // A CAPE-OPEN package does nothing until a manager and one of its packages are picked.
         if (_pp is CAPEOPENPropertyPackage capeOpen)
             tabs.Items.Add(new TabItem { Header = "CAPE-OPEN", Content = new CapeOpenPropertyPackagePanel(_flowsheet, capeOpen) });
@@ -86,6 +95,11 @@ public class PropertyPackageEditorWindow : Window
 
         tabs.Items.Add(new TabItem { Header = "Advanced Settings", Content = BuildAdvancedTab() });
 
+        FinishLayout(tabs);
+    }
+
+    private void FinishLayout(TabControl tabs)
+    {
         // Dialog layout
         var root = new DockPanel { Margin = new Thickness(8) };
 
@@ -1059,6 +1073,125 @@ public class PropertyPackageEditorWindow : Window
         }
 
         AddPropertyOverrides(panel);
+
+        return new ScrollViewer { Content = panel };
+    }
+
+    // =========================================================================
+    // Compound Subset package
+    // =========================================================================
+
+    /// <summary>
+    /// The editor of a Compound Subset package: the package that calculates the subset, the compounds of the
+    /// subset and the phase in which each of the other compounds travels.
+    /// </summary>
+    private ScrollViewer BuildCompoundSubsetTab(CompoundSubsetPropertyPackage subset)
+    {
+        var panel = new StackPanel { Spacing = 4, Margin = new Thickness(8) };
+
+        panel.Children.Add(MakeHeader(L10n.T("Compound Subset")));
+        panel.Children.Add(new TextBlock
+        {
+            Text = L10n.T("The package below calculates only the checked compounds. The other compounds are inert: each one stays in the phase chosen for it, with ideal gas heat capacity, minus the enthalpy of vaporization in the liquid and the enthalpy of fusion in the solid. They dilute the phases they are in, and the phase properties add their volume, enthalpy and heat capacity, so keep them a small share of the stream."),
+            FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(10),
+            Foreground = new SolidColorBrush(Color.Parse("#777")),
+            TextWrapping = TextWrapping.Wrap,
+            Margin = new Thickness(0, 0, 0, 8)
+        });
+
+        var names = _flowsheet.AvailablePropertyPackages
+            .Where(kv => !(kv.Value is CompoundSubsetPropertyPackage) && !(kv.Value is CAPEOPENPropertyPackage))
+            .Select(kv => kv.Key).ToArray();
+
+        var configure = new Button { Content = L10n.T("Configure..."), MinWidth = 80, VerticalAlignment = VerticalAlignment.Center, IsEnabled = subset.InnerPackage != null };
+        configure.Click += (_, _) =>
+        {
+            if (subset.InnerPackage == null) return;
+            subset.InnerPackage.Flowsheet = _flowsheet;
+            new PropertyPackageEditorWindow(_flowsheet, subset.InnerPackage).Show(this);
+        };
+
+        var innerRow = MakeDropDownRow(L10n.T("Property package for the subset"), names,
+            subset.InnerPackage != null ? subset.InnerPackage.ComponentName : "",
+            i =>
+            {
+                var name = names[i];
+                if (subset.InnerPackage != null && subset.InnerPackage.ComponentName == name) return;
+                subset.SetInnerPackage((PropertyPackage)_flowsheet.AvailablePropertyPackages[name]);
+                subset.InnerPackage.Tag = subset.InnerPackage.ComponentName;
+                configure.IsEnabled = true;
+            });
+        if (subset.InnerPackage == null && innerRow.Children.OfType<ComboBox>().FirstOrDefault() is ComboBox innerCombo)
+            innerCombo.SelectedIndex = -1;
+        innerRow.Children.Add(configure);
+        panel.Children.Add(innerRow);
+
+        panel.Children.Add(MakeTextBoxRow(L10n.T("Warn when the other compounds exceed this mass fraction"), subset.ExcludedCompoundsWarningLimit,
+            v => subset.ExcludedCompoundsWarningLimit = Math.Max(0.0, Math.Min(1.0, v))));
+
+        var phaseNames = new[] { L10n.T("Vapor"), L10n.T("Liquid"), L10n.T("Solid") };
+        var checks = new List<CheckBox>();
+        var rows = new StackPanel { Spacing = 2 };
+
+        foreach (var comp in _flowsheet.SelectedCompounds.Values)
+        {
+            var name = comp.Name;
+            var included = subset.CompoundSubset.Contains(name);
+
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 1) };
+
+            var check = new CheckBox
+            {
+                Content = name,
+                IsChecked = included,
+                Width = 350,
+                VerticalAlignment = VerticalAlignment.Center,
+                FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11)
+            };
+
+            var phase = new ComboBox
+            {
+                Width = 160,
+                VerticalAlignment = VerticalAlignment.Center,
+                FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11),
+                IsEnabled = !included
+            };
+            foreach (var p in phaseNames) phase.Items.Add(p);
+            phase.SelectedIndex = (int)subset.GetExcludedCompoundPhase(comp);
+            ToolTip.SetTip(phase, L10n.T("The phase in which {0} travels when it is outside the subset.", name));
+
+            check.IsCheckedChanged += (_, _) =>
+            {
+                var on = check.IsChecked.GetValueOrDefault();
+                if (on) { if (!subset.CompoundSubset.Contains(name)) subset.CompoundSubset.Add(name); }
+                else subset.CompoundSubset.Remove(name);
+                phase.IsEnabled = !on;
+            };
+            phase.SelectionChanged += (_, _) =>
+            {
+                if (phase.SelectedIndex >= 0) subset.ExcludedCompoundPhases[name] = (ExcludedCompoundPhase)phase.SelectedIndex;
+            };
+
+            checks.Add(check);
+            row.Children.Add(check);
+            row.Children.Add(phase);
+            rows.Children.Add(row);
+        }
+
+        var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 6, 0, 4) };
+        var all = new Button { Content = L10n.T("Check all"), MinWidth = 80, VerticalAlignment = VerticalAlignment.Center };
+        all.Click += (_, _) => { foreach (var c in checks) c.IsChecked = true; };
+        var none = new Button { Content = L10n.T("Uncheck all"), MinWidth = 80, VerticalAlignment = VerticalAlignment.Center };
+        none.Click += (_, _) => { foreach (var c in checks) c.IsChecked = false; };
+        buttons.Children.Add(all);
+        buttons.Children.Add(none);
+        panel.Children.Add(buttons);
+
+        var columns = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 4, 0, 0) };
+        columns.Children.Add(new TextBlock { Text = L10n.T("Compound"), Width = 350, FontWeight = FontWeight.Bold, FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11) });
+        columns.Children.Add(new TextBlock { Text = L10n.T("Phase when outside the subset"), Width = 220, FontWeight = FontWeight.Bold, FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11) });
+        panel.Children.Add(columns);
+        panel.Children.Add(rows);
 
         return new ScrollViewer { Content = panel };
     }

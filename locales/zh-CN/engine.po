@@ -13769,7 +13769,7 @@ msgstr "动态向导"
 msgid "Size it at {0}, which passes the current flow with the valve {1} % open, leaving room to open further or close down."
 msgstr "请将其尺寸设为 {0}，此时阀门开度为 {1} % 即可通过当前流量，并留有继续开大或关小的余量。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
 msgid "Volume"
 msgstr "体积"
 
@@ -22834,6 +22834,14 @@ msgid "The light ends take {0:N2} % of the crude, which is past the top of the d
 msgstr "轻组分占原油的 {0:N2} %，超出了蒸馏曲线的顶端。"
 
 #: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Molar"
+msgstr "摩尔"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Mass"
+msgstr "质量"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
 #, csharp-format
 msgid "'{0}' is not in the compound database. Check the spelling against the compound list."
 msgstr "“{0}”不在组分数据库中。请对照组分列表检查拼写。"
@@ -23150,6 +23158,36 @@ msgstr "请先选择一个CAPE-OPEN物性包管理器或热力学系统。"
 #, csharp-format
 msgid "Error initializing the CAPE-OPEN Property Package '{0}': {1}"
 msgstr "初始化CAPE-OPEN物性包“{0}”时出错：{1}"
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: choose the property package that calculates the compound subset."
+msgstr "{0}：请选择计算组分子集的物性包。"
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the package needs a stream or a flowsheet to know its compounds."
+msgstr "{0}：物性包需要一个物流或流程图才能知道其组分。"
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the compound subset doesn't include any compound of the stream."
+msgstr "{0}：组分子集不包含该物流的任何组分。"
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the composition has {1} compounds, but the stream has {2}."
+msgstr "{0}：组成有 {1} 个组分，但物流有 {2} 个。"
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: {1} % of the mass is in compounds outside the compound subset of property package {2}, so the phase properties of the stream are approximate."
+msgstr "{0}：{1} % 的质量属于物性包 {2} 子集之外的组分，因此物流各相的物性是近似值。"
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the property package {1} that calculates the compound subset isn't available."
+msgstr "{0}：计算组分子集的物性包 {1} 不可用。"
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolProp.vb
 #, csharp-format

@@ -192,11 +192,11 @@ msgstr "Zweiphasen-VLE"
 msgid "Three-Phase VLLE"
 msgstr "Dreiphasen-VLLE"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Liquid"
 msgstr "Flüssigkeit"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Vapor"
 msgstr "Dampf"
 
@@ -204,7 +204,7 @@ msgstr "Dampf"
 msgid "Mixture"
 msgstr "Gemisch"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Solid"
 msgstr "Feststoff"
 
@@ -2551,7 +2551,7 @@ msgstr "Die Erläuterung unter jedem Feld anzeigen"
 msgid "Compound Properties"
 msgstr "Komponenteneigenschaften"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Compound"
 msgstr "Komponente"
 
@@ -7041,12 +7041,49 @@ msgid "There isn't anything to plot."
 msgstr "Es gibt nichts darzustellen."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Compound Subset"
+msgstr "Komponenten-Teilmenge"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid ""
 "Select the compounds which will be forcedly put into the solid phase.\n"
 "This setting works only with the Nested Loops SVLE (Eutetic) Flash Algorithm."
 msgstr ""
 "Wählen Sie die Komponenten aus, die zwangsweise in die Feststoffphase gelegt werden.\n"
 "Diese Einstellung funktioniert nur mit dem Flash-Algorithmus Nested Loops SVLE (Eutetic)."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "The package below calculates only the checked compounds. The other compounds are inert: each one stays in the phase chosen for it, with ideal gas heat capacity, minus the enthalpy of vaporization in the liquid and the enthalpy of fusion in the solid. They dilute the phases they are in, and the phase properties add their volume, enthalpy and heat capacity, so keep them a small share of the stream."
+msgstr "Das Paket unten berechnet nur die markierten Komponenten. Die übrigen Komponenten sind inert: Jede bleibt in der für sie gewählten Phase, mit der Wärmekapazität des idealen Gases, abzüglich der Verdampfungsenthalpie in der Flüssigkeit und der Schmelzenthalpie im Feststoff. Sie verdünnen die Phasen, in denen sie sich befinden, und die Phaseneigenschaften enthalten ihr Volumen, ihre Enthalpie und ihre Wärmekapazität, halten Sie sie daher bei einem kleinen Anteil des Stroms."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Configure..."
+msgstr "Konfigurieren..."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Property package for the subset"
+msgstr "Stoffdatenpaket für die Teilmenge"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Warn when the other compounds exceed this mass fraction"
+msgstr "Warnen, wenn die übrigen Komponenten diesen Massenanteil überschreiten"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+#, csharp-format
+msgid "The phase in which {0} travels when it is outside the subset."
+msgstr "Die Phase, in der {0} mitläuft, wenn es außerhalb der Teilmenge liegt."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Check all"
+msgstr "Alle markieren"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Uncheck all"
+msgstr "Alle abwählen"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Phase when outside the subset"
+msgstr "Phase außerhalb der Teilmenge"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid ""
@@ -7228,12 +7265,12 @@ msgid "Ignore Vapor Fraction Bounds (Sour Water only)"
 msgstr "Grenzen des Dampfanteils ignorieren (nur Sour Water)"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
-msgid "Interaction Parameters"
-msgstr "Wechselwirkungsparameter"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Equilibrium Calculations"
 msgstr "Gleichgewichtsberechnungen"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
+msgid "Interaction Parameters"
+msgstr "Wechselwirkungsparameter"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs
 msgid "Property Calculations"

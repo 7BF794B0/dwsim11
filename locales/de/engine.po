@@ -13770,7 +13770,7 @@ msgstr "Dynamik-Assistent"
 msgid "Size it at {0}, which passes the current flow with the valve {1} % open, leaving room to open further or close down."
 msgstr "Dimensionieren Sie es auf {0}; damit lässt es den aktuellen Durchfluss bei {1} % Öffnung durch und hat noch Spielraum, weiter zu öffnen oder zu schließen."
 
-#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsSetupPlan.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
 msgid "Volume"
 msgstr "Volumen"
 
@@ -22868,6 +22868,14 @@ msgid "The light ends take {0:N2} % of the crude, which is past the top of the d
 msgstr "Die Leichtsieder machen {0:N2} % des Rohöls aus; das liegt jenseits des oberen Endes der Destillationskurve."
 
 #: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Molar"
+msgstr "Molar"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
+msgid "Mass"
+msgstr "Masse"
+
+#: engine/DWSIM.Thermodynamics/PetroleumCharacterization/FluidCharacterizer.vb
 #, csharp-format
 msgid "'{0}' is not in the compound database. Check the spelling against the compound list."
 msgstr "'{0}' ist nicht in der Komponentendatenbank enthalten. Prüfen Sie die Schreibweise anhand der Komponentenliste."
@@ -23184,6 +23192,36 @@ msgstr "Wählen Sie zuerst einen CAPE-OPEN-Stoffdatenpaket-Manager oder ein CAPE
 #, csharp-format
 msgid "Error initializing the CAPE-OPEN Property Package '{0}': {1}"
 msgstr "Fehler beim Initialisieren des CAPE-OPEN-Stoffdatenpakets '{0}': {1}"
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: choose the property package that calculates the compound subset."
+msgstr "{0}: Wählen Sie das Stoffdatenpaket, das die Komponenten-Teilmenge berechnet."
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the package needs a stream or a flowsheet to know its compounds."
+msgstr "{0}: Das Paket braucht einen Strom oder ein Fließbild, um seine Komponenten zu kennen."
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the compound subset doesn't include any compound of the stream."
+msgstr "{0}: Die Komponenten-Teilmenge enthält keine Komponente des Stroms."
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the composition has {1} compounds, but the stream has {2}."
+msgstr "{0}: Die Zusammensetzung hat {1} Komponenten, der Strom aber {2}."
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: {1} % of the mass is in compounds outside the compound subset of property package {2}, so the phase properties of the stream are approximate."
+msgstr "{0}: {1} % der Masse liegen in Komponenten außerhalb der Teilmenge des Stoffdatenpakets {2}, daher sind die Phaseneigenschaften des Stroms Näherungswerte."
+
+#: engine/DWSIM.Thermodynamics/PropertyPackages/CompoundSubset.vb
+#, csharp-format
+msgid "{0}: the property package {1} that calculates the compound subset isn't available."
+msgstr "{0}: Das Stoffdatenpaket {1}, das die Komponenten-Teilmenge berechnet, ist nicht verfügbar."
 
 #: engine/DWSIM.Thermodynamics/PropertyPackages/CoolProp.vb
 #, csharp-format

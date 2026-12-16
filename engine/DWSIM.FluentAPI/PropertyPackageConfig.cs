@@ -77,6 +77,57 @@ namespace DWSIM.Automation.FluentAPI
             return this;
         }
 
+        /// <summary>
+        /// Sets the package that a <see cref="PropertyPackages.CompoundSubset"/> package wraps: a copy of the
+        /// flowsheet's available package named <paramref name="name"/> (see <see cref="PropertyPackages"/>).
+        /// Pass <paramref name="configure"/> to tune the inner package as any other.
+        /// </summary>
+        /// <example>
+        /// <code>
+        /// fs.WithPropertyPackage(PropertyPackages.CompoundSubset, pp => pp
+        ///     .WithInnerPackage(PropertyPackages.SteamTables)
+        ///     .WithCompoundSubset("Water"));
+        /// </code>
+        /// </example>
+        public PropertyPackageBuilder WithInnerPackage(string name, Action<PropertyPackageBuilder> configure = null)
+        {
+            var subset = AsSubset();
+            if (PropertyPackages.RequiresPlus(name)) License.RequirePlus();
+            if (!Flowsheet.Inner.AvailablePropertyPackages.TryGetValue(name, out var template))
+                throw new ArgumentException("'" + name + "' isn't an available property package.", nameof(name));
+            subset.SetInnerPackage((PP.PropertyPackage)template);
+            subset.InnerPackage.Tag = subset.InnerPackage.ComponentName;
+            configure?.Invoke(new PropertyPackageBuilder(Flowsheet, subset.InnerPackage));
+            return this;
+        }
+
+        /// <summary>
+        /// Sets the compounds that the inner package of a <see cref="PropertyPackages.CompoundSubset"/> package
+        /// calculates. The other compounds travel as inert species in their own phase (see
+        /// <see cref="WithExcludedCompoundPhase"/>).
+        /// </summary>
+        public PropertyPackageBuilder WithCompoundSubset(params string[] compounds)
+        {
+            var subset = AsSubset();
+            subset.CompoundSubset = (compounds ?? Array.Empty<string>()).Where(c => !string.IsNullOrWhiteSpace(c)).Distinct().ToList();
+            return this;
+        }
+
+        /// <summary>
+        /// Sets the phase in which a compound outside the subset travels. Without a setting, a compound goes to
+        /// the vapor when its normal boiling point is below 25 °C, to the solid when it is marked as a solid,
+        /// and to the liquid otherwise.
+        /// </summary>
+        public PropertyPackageBuilder WithExcludedCompoundPhase(string compound, PP.ExcludedCompoundPhase phase)
+        {
+            AsSubset().ExcludedCompoundPhases[compound] = phase;
+            return this;
+        }
+
+        private PP.CompoundSubsetPropertyPackage AsSubset()
+            => Inner as PP.CompoundSubsetPropertyPackage
+               ?? throw new InvalidOperationException("'" + Inner.Tag + "' isn't a Compound Subset package; add one with PropertyPackages.CompoundSubset.");
+
         /// <summary>Removes compounds from the forced solids list; with no compound named, clears it.</summary>
         public PropertyPackageBuilder WithoutForcedSolids(params string[] compounds)
         {

@@ -281,7 +281,7 @@ Namespace PropertyPackages
 
         Public Const ClassId As String = ""
 
-        <JsonIgnore> <System.NonSerialized()> Private m_ms As Interfaces.IMaterialStream = Nothing
+        <JsonIgnore> <System.NonSerialized()> Friend m_ms As Interfaces.IMaterialStream = Nothing
         Private m_ss As New List(Of String)
         Private m_configurable As Boolean = False
 

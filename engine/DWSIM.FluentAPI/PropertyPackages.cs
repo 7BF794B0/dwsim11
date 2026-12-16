@@ -67,6 +67,8 @@ namespace DWSIM.Automation.FluentAPI
         public const string IdealElectrolyte = "Ideal Electrolyte";
         /// <summary>CAPE-OPEN external property-package wrapper - registers any compliant 3rd-party PP.</summary>
         public const string CapeOpen = "CAPE-OPEN";
+        /// <summary>Wraps another package and lets it calculate only a subset of the compounds; the others travel as inert species.</summary>
+        public const string CompoundSubset = "Compound Subset";
 
         /// <summary>
         /// Plus / DWSIMPlus property packages - auto-loaded from <c>ppacks\</c> when
