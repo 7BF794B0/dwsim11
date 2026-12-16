@@ -3066,6 +3066,18 @@ msgid "Schedule:"
 msgstr "时间表："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Selected Event"
+msgstr "所选事件"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Selected Matrix"
+msgstr "所选矩阵"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Selected Item"
+msgstr "所选联锁"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Import from Excel..."
 msgstr "从 Excel 导入..."
 
@@ -3080,6 +3092,10 @@ msgstr "导出到 Excel..."
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Write every cause-and-effect matrix to an Excel workbook, one sheet per matrix"
 msgstr "将所有因果矩阵写入 Excel 工作簿，每个矩阵一张工作表"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
+msgid "Selected Variable"
+msgstr "所选变量"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Active"
@@ -6037,10 +6053,6 @@ msgstr "IND：决策变量。DEP：被最小化/最大化的值。AUX：仅被�
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
 msgid "Add Variable"
 msgstr "添加变量"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
-msgid "Selected Variable"
-msgstr "所选变量"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
 msgid "Type:"

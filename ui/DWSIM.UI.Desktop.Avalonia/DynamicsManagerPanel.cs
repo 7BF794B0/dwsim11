@@ -173,7 +173,7 @@ public sealed class DynamicsManagerPanel : DockPanel
             OnAddEventSet, OnRemoveEventSet);
         var col1 = BuildListColumn("Selected Event Set", _lbEvents, "Add Event", "Remove Event",
             OnAddEvent, OnRemoveEvent);
-        var col2 = BuildEditorColumn("Selected Event", _eventEditorHost);
+        var col2 = BuildEditorColumn(L10n.T("Selected Event"), _eventEditorHost);
 
         return MakeThreePane(col0, col1, col2);
     }
@@ -182,9 +182,9 @@ public sealed class DynamicsManagerPanel : DockPanel
     {
         var col0 = BuildListColumn("Cause-and-Effect Matrices", _lbCEM, "Add Matrix", "Remove Matrix",
             OnAddCEM, OnRemoveCEM);
-        var col1 = BuildListColumn("Selected Matrix", _lbCEI, "Add Item", "Remove Item",
+        var col1 = BuildListColumn(L10n.T("Selected Matrix"), _lbCEI, "Add Item", "Remove Item",
             OnAddCEI, OnRemoveCEI);
-        var col2 = BuildEditorColumn("Selected Item", _ceiEditorHost);
+        var col2 = BuildEditorColumn(L10n.T("Selected Item"), _ceiEditorHost);
 
         // the matrices go to and come from an Excel workbook, one sheet per matrix
         var btnImport = new Button { Content = L10n.T("Import from Excel..."), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11), HorizontalAlignment = HorizontalAlignment.Stretch };
@@ -222,7 +222,7 @@ public sealed class DynamicsManagerPanel : DockPanel
         // Monitored Variables sub-tab: list + editor
         var mvCol0 = BuildListColumn("Monitored Variables", _lbVariables, "Add Variable", "Remove Variable",
             OnAddVariable, OnRemoveVariable);
-        var mvCol1 = BuildEditorColumn("Selected Variable", _mvEditorHost);
+        var mvCol1 = BuildEditorColumn(L10n.T("Selected Variable"), _mvEditorHost);
 
         subTabs.Items.Add(new TabItem
         {
@@ -664,7 +664,7 @@ public sealed class DynamicsManagerPanel : DockPanel
         layout.Children.Add(MakeSectionHeader(L10n.T("Causes")));
         foreach (var c in cei.Causes.ToList())
             layout.Children.Add(CauseRow(cei, matrix, c));
-        var addCause = new Button { Content = L10n.T("Add cause"), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11) };
+        var addCause = new Button { Content = L10n.T("Add cause"), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11), HorizontalAlignment = HorizontalAlignment.Left };
         addCause.Click += (_, _) =>
         {
             cei.Causes.Add(new CauseAndEffectCause { CauseType = DynamicsCauseType.AlarmActive, AlarmType = DynamicsAlarmType.HH });
@@ -675,7 +675,7 @@ public sealed class DynamicsManagerPanel : DockPanel
         layout.Children.Add(MakeSectionHeader(L10n.T("Effects, applied while the item is tripped")));
         foreach (var e in cei.Effects.ToList())
             layout.Children.Add(EffectRow(cei, e));
-        var addEffect = new Button { Content = L10n.T("Add effect"), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11) };
+        var addEffect = new Button { Content = L10n.T("Add effect"), FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11), HorizontalAlignment = HorizontalAlignment.Left };
         addEffect.Click += (_, _) =>
         {
             cei.Effects.Add(new CauseAndEffectEffect { EffectType = DynamicsEffectType.CloseValve });
@@ -1360,7 +1360,7 @@ public sealed class DynamicsManagerPanel : DockPanel
 
     private static StackPanel MakeTextRow(string label, string value, Action<string> onChanged)
     {
-        var tb = new TextBox { Text = value, FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11), MaxWidth = 400 };
+        var tb = new TextBox { Text = value, FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11), Width = 400, MaxWidth = 400, HorizontalAlignment = HorizontalAlignment.Left };
         tb.LostFocus += (_, _) => onChanged(tb.Text ?? "");
         return MakeLabeledRow(label, tb);
     }
@@ -1372,7 +1372,9 @@ public sealed class DynamicsManagerPanel : DockPanel
             Text = value,
             FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11),
             IsReadOnly = true,
+            Width = 400,
             MaxWidth = 400,
+            HorizontalAlignment = HorizontalAlignment.Left,
             Background = new SolidColorBrush(Color.FromRgb(240, 240, 240))
         };
         return MakeLabeledRow(label, tb);
@@ -1423,7 +1425,9 @@ public sealed class DynamicsManagerPanel : DockPanel
             Increment = decimals > 0 ? (decimal)Math.Pow(10, -decimals) : 1,
             FormatString = decimals > 0 ? "F" + decimals : "F0",
             FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(11),
-            MaxWidth = 250
+            Width = 250,
+            MaxWidth = 250,
+            HorizontalAlignment = HorizontalAlignment.Left
         };
         nud.ValueChanged += (_, _) =>
         {

@@ -3067,6 +3067,18 @@ msgid "Schedule:"
 msgstr "Planification:"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Selected Event"
+msgstr "Événement sélectionné"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Selected Matrix"
+msgstr "Matrice sélectionnée"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
+msgid "Selected Item"
+msgstr "Verrouillage sélectionné"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Import from Excel..."
 msgstr "Importer depuis Excel..."
 
@@ -3081,6 +3093,10 @@ msgstr "Exporter vers Excel..."
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Write every cause-and-effect matrix to an Excel workbook, one sheet per matrix"
 msgstr "Écrire chaque matrice causes-effets dans un classeur Excel, une feuille par matrice"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
+msgid "Selected Variable"
+msgstr "Variable sélectionnée"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionSetEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnSecondarySpecsEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Active"
@@ -6040,10 +6056,6 @@ msgstr "IND: une variable de décision. DEP: la valeur minimisée/maximisée. AU
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs
 msgid "Add Variable"
 msgstr "Ajouter une variable"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
-msgid "Selected Variable"
-msgstr "Variable sélectionnée"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/OptimizerWindow.axaml
 msgid "Type:"
