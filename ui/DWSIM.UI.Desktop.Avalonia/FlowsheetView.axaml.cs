@@ -1846,6 +1846,7 @@ public partial class FlowsheetView : UserControl
         IconHelper.Set(MenuInspector,      "\U0001F50E"); // magnifying glass right
         IconHelper.Set(MenuCreateCompound, "\U0001F9EA"); // test tube
         IconHelper.Set(MenuFluidChar,      "\U0001F6E2"); // oil drum (fluid characterization)
+        IconHelper.Set(MenuDataRegression, "\U0001F4C9"); // chart decreasing (data regression)
         IconHelper.Set(MenuScripts,        "\U0001F4DC"); // scroll
         IconHelper.Set(MenuReactions,      "⚗");     // alembic
         IconHelper.Set(MenuUOExtManager,   "\U0001F50C"); // plug
@@ -2386,11 +2387,6 @@ public partial class FlowsheetView : UserControl
         {
             if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
             ShowCompoundCreator();
-        };
-        MenuBiomassCompound.Click += (_, _) =>
-        {
-            if (_flowsheet == null) { AppendLog(L10n.T("A simulation isn't loaded.")); return; }
-            ShowCompoundCreator(start: DWSIM.Automation.DynamicRunner.Wizards.CompoundCreatorWizard.StartBiomass);
         };
         MenuDataRegression.Click += (_, _) =>
         {

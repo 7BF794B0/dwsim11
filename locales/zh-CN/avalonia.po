@@ -3832,12 +3832,8 @@ msgid "_Unit Operation Extension Manager..."
 msgstr "单元操作扩展管理器(_U)..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Create C_ompound..."
-msgstr "创建组分(_O)..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Create _Biomass Compound..."
-msgstr "创建生物质组分(_B)..."
+msgid "C_ompound Creator..."
+msgstr "化合物创建器(_O)..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Fluid C_haracterization..."
@@ -14099,6 +14095,12 @@ msgstr "复制为 [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "第 {0} 步，共 {1} 步 - {2}"
+
+#~ msgid "Create C_ompound..."
+#~ msgstr "创建组分(_O)..."
+
+#~ msgid "Create _Biomass Compound..."
+#~ msgstr "创建生物质组分(_B)..."
 
 #~ msgid "Create New Compound with Wizard"
 #~ msgstr "使用向导创建新组分"

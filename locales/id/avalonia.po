@@ -3832,12 +3832,8 @@ msgid "_Unit Operation Extension Manager..."
 msgstr "Manajer E_kstensi Operasi Unit..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Create C_ompound..."
-msgstr "Buat S_enyawa..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Create _Biomass Compound..."
-msgstr "Buat Senyawa _Biomassa..."
+msgid "C_ompound Creator..."
+msgstr "Pembuat S_enyawa..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Fluid C_haracterization..."
@@ -14099,6 +14095,12 @@ msgstr "Salin sebagai [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "Langkah {0} dari {1} - {2}"
+
+#~ msgid "Create C_ompound..."
+#~ msgstr "Buat S_enyawa..."
+
+#~ msgid "Create _Biomass Compound..."
+#~ msgstr "Buat Senyawa _Biomassa..."
 
 #~ msgid "Create New Compound with Wizard"
 #~ msgstr "Buat Senyawa Baru dengan Wizard"

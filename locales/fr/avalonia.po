@@ -3834,12 +3834,8 @@ msgid "_Unit Operation Extension Manager..."
 msgstr "Gestionnaire d'e_xtensions d'opérations unitaires..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Create C_ompound..."
-msgstr "Créer un c_omposé..."
-
-#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
-msgid "Create _Biomass Compound..."
-msgstr "Créer un composé de _biomasse..."
+msgid "C_ompound Creator..."
+msgstr "Créateur de c_omposés..."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Fluid C_haracterization..."
@@ -14107,6 +14103,12 @@ msgstr "Copier en [{0}]"
 #, csharp-format
 msgid "Step {0} of {1} - {2}"
 msgstr "Étape {0} sur {1} - {2}"
+
+#~ msgid "Create C_ompound..."
+#~ msgstr "Créer un c_omposé..."
+
+#~ msgid "Create _Biomass Compound..."
+#~ msgstr "Créer un composé de _biomasse..."
 
 #~ msgid "Create New Compound with Wizard"
 #~ msgstr "Créer un nouveau constituant avec l'assistant"
