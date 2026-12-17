@@ -5403,6 +5403,10 @@ msgstr "首選項(_P)..."
 msgid "_User Guide (HTML)"
 msgstr "使用者指南(HTML)(_U)"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml
+msgid "Organization _Policies..."
+msgstr "組織策略(_P)..."
+
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Open"
 msgstr "開啟"
@@ -5497,6 +5501,15 @@ msgstr "無法下載案例：{0}"
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 msgid "Compound Creator Study"
 msgstr "化合物建立器研究"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
+#, csharp-format
+msgid "The administrator of this computer set these policies, which you cannot change ({0}):"
+msgstr "此計算機的管理員設定了以下策略，您無法更改（{0}）："
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
+msgid "Organization Policies"
+msgstr "組織策略"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 msgid "Install Update"
@@ -6694,6 +6707,10 @@ msgstr "模擬開啟期間會寫入備份副本。清空操作會刪除上方資
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
 msgid "Set the path of the Python 3.x dynamic library to enable integration with DWSIM. Restart DWSIM for the change to take effect."
 msgstr "設定Python 3.x動態庫的路徑以啟用與DWSIM的整合。重啟DWSIM後更改才會生效。"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
+msgid "Your organization manages these settings."
+msgstr "這些設定由您的組織管理。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
 msgid "Turn this on when DWSIM 3D closes as it opens, which happens when the Vulkan or Direct3D driver of the graphics card fails. DWSIM turns it on by itself when it sees that."

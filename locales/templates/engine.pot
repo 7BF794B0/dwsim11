@@ -19181,6 +19181,10 @@ msgstr ""
 msgid "Pressure Difference"
 msgstr ""
 
+#: engine/DWSIM.SharedClasses/Flowsheet/LLMClient.vb
+msgid "Your organization turned off the AI Assistant."
+msgstr ""
+
 #: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
 #, csharp-format
 msgid "The Case Library could not be reached: {0}."
@@ -19510,6 +19514,10 @@ msgstr ""
 
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 msgid "a string is expected"
+msgstr ""
+
+#: engine/DWSIM.SharedClasses/UpdateCheck/UpdateCheck.vb
+msgid "Your organization doesn't allow DWSIM to download updates."
 msgstr ""
 
 #: engine/DWSIM.SharedClasses/UpdateCheck/UpdateCheck.vb

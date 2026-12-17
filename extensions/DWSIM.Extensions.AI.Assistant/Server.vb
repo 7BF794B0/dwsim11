@@ -276,6 +276,18 @@ Public Class Server
         End If
 
         Dim path = req.Url.AbsolutePath.TrimEnd("/"c)
+
+        ' an administrator policy can keep the screen (the pictures and what the user is looking at) from the assistant
+        If Not GlobalSettings.Policy.AssistantScreenContextAllowed AndAlso
+            (path = "/api/screenshot" OrElse path = "/api/screenshot-base64" OrElse path = "/api/ui-context") Then
+            resp.StatusCode = 403
+            Dim denied = System.Text.Encoding.UTF8.GetBytes("{""error"":""Your organization doesn't let the assistant see the screen.""}")
+            resp.ContentType = "application/json"
+            resp.ContentLength64 = denied.Length
+            resp.OutputStream.Write(denied, 0, denied.Length)
+            resp.OutputStream.Close()
+            Exit Sub
+        End If
         Dim method = req.HttpMethod
         Dim body = ""
 

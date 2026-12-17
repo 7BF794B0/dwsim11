@@ -191,6 +191,8 @@ Namespace Welcome
         ''' doesn't lock anything.
         ''' </summary>
         Public Shared Function GetState(card As WelcomeCard, host As String) As WelcomeCardState
+            ' an administrator policy that turns the assistant off hides its card
+            If card.Id = AIAssistant AndAlso Not GlobalSettings.Policy.AIAssistantAllowed Then Return WelcomeCardState.Hidden
             If GetHandler(card.Id, host) Is Nothing Then
                 Return If(card.PatreonEdition, WelcomeCardState.NeedsPatreonEdition, WelcomeCardState.Hidden)
             End If

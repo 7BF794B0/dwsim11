@@ -10,6 +10,7 @@ using Avalonia.Platform.Storage;
 using Avalonia.Styling;
 using DWSIM.UI.Shared.Avalonia;
 using S = DWSIM.GlobalSettings.Settings;
+using P = DWSIM.GlobalSettings.Policy;
 using DWSIM.Localization;
 
 namespace DWSIM.UI.Desktop.Avalonia;
@@ -465,6 +466,19 @@ public partial class PreferencesWindow : Window
 
         _checkUpdates = page.CreateAndAddCheckBoxRow("Check for Updates", S.CheckForUpdates, null);
         _autoUpdates = page.CreateAndAddCheckBoxRow("Offer to Download and Install New Versions", S.AutomaticUpdates, null);
+        // an administrator policy shows the value it forces and keeps the user's own setting as it is
+        if (P.IsSet(P.UpdateCheck))
+        {
+            _checkUpdates.IsEnabled = false;
+            _checkUpdates.IsChecked = S.CheckForUpdates && P.UpdateCheckAllowed;
+        }
+        if (P.IsSet(P.UpdateCheck) || P.IsSet(P.AutomaticUpdates))
+        {
+            _autoUpdates.IsEnabled = false;
+            _autoUpdates.IsChecked = S.AutomaticUpdates && P.AutomaticUpdatesAllowed;
+        }
+        if (!_checkUpdates.IsEnabled || !_autoUpdates.IsEnabled)
+            page.CreateAndAddDescriptionRow(L10n.T("Your organization manages these settings."));
 
         page.CreateAndAddLabelRow("CAPE-OPEN");
 
@@ -656,8 +670,9 @@ public partial class PreferencesWindow : Window
         S.SolidCraftOptions = options.ToString(Newtonsoft.Json.Formatting.None);
 
         // other
-        S.CheckForUpdates = _checkUpdates.IsChecked.GetValueOrDefault();
-        S.AutomaticUpdates = _autoUpdates.IsChecked.GetValueOrDefault();
+        // a setting that a policy locks keeps the user's own value
+        if (_checkUpdates.IsEnabled) S.CheckForUpdates = _checkUpdates.IsChecked.GetValueOrDefault();
+        if (_autoUpdates.IsEnabled) S.AutomaticUpdates = _autoUpdates.IsChecked.GetValueOrDefault();
         S.HideSolidPhaseFromCAPEOPENComponents = _hideSolidPhaseCO.IsChecked.GetValueOrDefault();
         S.LoadExtensionsAndPlugins = _loadExtensions.IsChecked.GetValueOrDefault();
         S.DebugLevel = (int)(_debugLevel.Value ?? 0);

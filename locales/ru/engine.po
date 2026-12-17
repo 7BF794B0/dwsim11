@@ -19270,6 +19270,10 @@ msgstr "Мощность"
 msgid "Pressure Difference"
 msgstr "Разность давлений"
 
+#: engine/DWSIM.SharedClasses/Flowsheet/LLMClient.vb
+msgid "Your organization turned off the AI Assistant."
+msgstr "Ваша организация отключила AI-ассистента."
+
 #: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
 #, csharp-format
 msgid "The Case Library could not be reached: {0}."
@@ -19604,6 +19608,10 @@ msgstr "несоответствие типа для {0}"
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 msgid "a string is expected"
 msgstr "ожидается строка"
+
+#: engine/DWSIM.SharedClasses/UpdateCheck/UpdateCheck.vb
+msgid "Your organization doesn't allow DWSIM to download updates."
+msgstr "Ваша организация не разрешает DWSIM загружать обновления."
 
 #: engine/DWSIM.SharedClasses/UpdateCheck/UpdateCheck.vb
 #, csharp-format

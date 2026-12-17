@@ -44,6 +44,7 @@
           <MenuItem Header="Report a _Bug"       Name="MenuHelpBug" />
           <MenuItem Header="Go to DWSIM's _Website" Name="MenuHelpWebsite" />
           <Separator />
+          <MenuItem Header="Organization _Policies..." Name="MenuPolicies" IsVisible="False" />
           <MenuItem Header="_About DWSIM..."     Name="MenuAbout" />
           </MenuItem>
         </Menu>

@@ -104,6 +104,11 @@ namespace DWSIM.Extensions.SolidCraft
         public static bool EnsureAssistant(out string why)
         {
             why = null;
+            if (!DWSIM.GlobalSettings.Policy.AIAssistantAllowed)
+            {
+                why = DWSIM.Localization.L10n.T("Your organization turned off the AI Assistant.");
+                return false;
+            }
             if (Listening()) return true;
             var h = Helper();
             if (h == null)

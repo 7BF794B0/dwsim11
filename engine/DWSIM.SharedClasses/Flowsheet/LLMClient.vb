@@ -6,6 +6,7 @@ Imports System.Text
 Imports System.Text.RegularExpressions
 Imports System.Threading
 Imports System.Xml.Serialization
+Imports DWSIM.Localization
 
 ' =========================================================================
 ' Configuration data object (XML-serialisable)
@@ -459,6 +460,13 @@ Public Class LLMClient
 
         Dim result As New AskResult()
 
+        ' an administrator policy that turns the assistant off answers every call without contacting it
+        If Not GlobalSettings.Policy.AIAssistantAllowed Then
+            result.Error = L10n.T("Your organization turned off the AI Assistant.")
+            result.Text = "[Error] " & result.Error
+            Return result
+        End If
+
         ' All awaits below use ConfigureAwait(False) so continuations run on
         ' the thread pool, not the calling SynchronizationContext. Combined
         ' with the Task.Run wrap in Ask(), this avoids UI-thread deadlocks
@@ -615,6 +623,7 @@ Public Class LLMClient
 
     ''' <summary>Returns True if the server responds on /session within 3 seconds.</summary>
     Public Async Function IsServerRunningAsync() As Task(Of Boolean)
+        If Not GlobalSettings.Policy.AIAssistantAllowed Then Return False
         Try
             Using cts As New CancellationTokenSource(TimeSpan.FromSeconds(3))
                 Dim resp = Await GetAsync(Config.ServerUrl & "/session", 3000, cts.Token)
@@ -836,6 +845,11 @@ Public Class LLMClient
 
         Dim result As New CodeEditResult()
         Dim sw = Stopwatch.StartNew()
+
+        If Not GlobalSettings.Policy.AIAssistantAllowed Then
+            result.Error = L10n.T("Your organization turned off the AI Assistant.")
+            Return result
+        End If
 
         Try
             Dim ctxJson As String = If(String.IsNullOrEmpty(context), "{}", context)

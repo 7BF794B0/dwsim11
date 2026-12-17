@@ -5403,6 +5403,10 @@ msgstr "_Preferensi..."
 msgid "_User Guide (HTML)"
 msgstr "_Panduan Pengguna (HTML)"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml
+msgid "Organization _Policies..."
+msgstr "_Kebijakan Organisasi..."
+
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Open"
 msgstr "Buka"
@@ -5497,6 +5501,15 @@ msgstr "Tidak dapat mengunduh kasus: {0}"
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 msgid "Compound Creator Study"
 msgstr "Studi Pembuat Senyawa"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
+#, csharp-format
+msgid "The administrator of this computer set these policies, which you cannot change ({0}):"
+msgstr "Administrator komputer ini menetapkan kebijakan berikut, yang tidak dapat Anda ubah ({0}):"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
+msgid "Organization Policies"
+msgstr "Kebijakan Organisasi"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 msgid "Install Update"
@@ -6694,6 +6707,10 @@ msgstr "Salinan cadangan ditulis selama simulasi terbuka. Pembersihan menghapus 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
 msgid "Set the path of the Python 3.x dynamic library to enable integration with DWSIM. Restart DWSIM for the change to take effect."
 msgstr "Atur jalur pustaka dinamis Python 3.x untuk mengaktifkan integrasi dengan DWSIM. Mulai ulang DWSIM agar perubahan berlaku."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
+msgid "Your organization manages these settings."
+msgstr "Organisasi Anda mengelola pengaturan ini."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
 msgid "Turn this on when DWSIM 3D closes as it opens, which happens when the Vulkan or Direct3D driver of the graphics card fails. DWSIM turns it on by itself when it sees that."

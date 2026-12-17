@@ -163,6 +163,8 @@ Friend Module ReportExportHelper
     ''' </summary>
     ''' <returns>True when the server is ready; False when it could not be started.</returns>
     Friend Function EnsurePythonServerRunning() As Boolean
+        ' an administrator policy that turns the assistant off keeps it from starting
+        If Not GlobalSettings.Policy.AIAssistantAllowed Then Return False
         If IsPortListening(5834) Then Return True
 
         Dim baseDir As String = Path.GetDirectoryName(
@@ -190,6 +192,9 @@ Friend Module ReportExportHelper
         }
         ' UseShellExecute = False is required for EnvironmentVariables to take effect.
         psi.EnvironmentVariables("DWSIM_ASSISTANT_TOKEN") = _assistantToken
+        For Each kv In GlobalSettings.Policy.AssistantEnvironment()
+            psi.EnvironmentVariables(kv.Key) = kv.Value
+        Next
         _serverProcess = System.Diagnostics.Process.Start(psi)
 
         ' tie the assistant to a kill-on-close job so Windows terminates it when DWSIM exits,

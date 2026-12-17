@@ -19208,6 +19208,10 @@ msgstr "功率"
 msgid "Pressure Difference"
 msgstr "压差"
 
+#: engine/DWSIM.SharedClasses/Flowsheet/LLMClient.vb
+msgid "Your organization turned off the AI Assistant."
+msgstr "您的组织已关闭 AI 助手。"
+
 #: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
 #, csharp-format
 msgid "The Case Library could not be reached: {0}."
@@ -19534,6 +19538,10 @@ msgstr "{0}的类型不匹配"
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 msgid "a string is expected"
 msgstr "应为字符串"
+
+#: engine/DWSIM.SharedClasses/UpdateCheck/UpdateCheck.vb
+msgid "Your organization doesn't allow DWSIM to download updates."
+msgstr "您的组织不允许 DWSIM 下载更新。"
 
 #: engine/DWSIM.SharedClasses/UpdateCheck/UpdateCheck.vb
 #, csharp-format

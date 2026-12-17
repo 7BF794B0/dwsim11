@@ -75,6 +75,8 @@ Public Class UpdateCheck
     ''' the Patreon edition.
     ''' </summary>
     Public Shared Function CheckForUpdate(currentVersion As String, classicUI As Boolean) As UpdateInfo
+        ' an administrator policy that turns the check off wins over the user's preference
+        If Not GlobalSettings.Policy.UpdateCheckAllowed Then Return Nothing
         Try
             Dim repo = If(classicUI OrElse IsPatreonEdition(), PatreonRepository, OpenRepository)
             Dim json = DownloadText("https://api.github.com/repos/" & repo & "/releases/latest")
@@ -154,6 +156,10 @@ Public Class UpdateCheck
     Public Shared Function DownloadUpdate(info As UpdateInfo, progress As Action(Of Long, Long),
                                           cancel As CancellationToken) As String
 
+        If Not GlobalSettings.Policy.AutomaticUpdatesAllowed Then
+            Throw New InvalidOperationException(L10n.T("Your organization doesn't allow DWSIM to download updates."))
+        End If
+
         Dim folder = Path.Combine(Path.GetTempPath(), "DWSIM-update")
         Directory.CreateDirectory(folder)
         Dim target = Path.Combine(folder, info.AssetName)
@@ -220,6 +226,7 @@ Public Class UpdateCheck
         Dim installer = PendingInstaller
         PendingInstaller = ""
         If installer = "" OrElse Not File.Exists(installer) Then Return
+        If Not GlobalSettings.Policy.AutomaticUpdatesAllowed Then Return
         Try
             Select Case GlobalSettings.Settings.RunningPlatform()
                 Case GlobalSettings.Settings.Platform.Windows

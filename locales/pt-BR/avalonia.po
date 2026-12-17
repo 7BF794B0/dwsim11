@@ -5405,6 +5405,10 @@ msgstr "_Preferências..."
 msgid "_User Guide (HTML)"
 msgstr "_Guia do Usuário (HTML)"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml
+msgid "Organization _Policies..."
+msgstr "_Políticas da Organização..."
+
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Open"
 msgstr "Abrir"
@@ -5499,6 +5503,15 @@ msgstr "Não foi possível baixar o caso: {0}"
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 msgid "Compound Creator Study"
 msgstr "Estudo do Criador de Compostos"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
+#, csharp-format
+msgid "The administrator of this computer set these policies, which you cannot change ({0}):"
+msgstr "O administrador deste computador definiu estas políticas, que você não pode alterar ({0}):"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
+msgid "Organization Policies"
+msgstr "Políticas da Organização"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 msgid "Install Update"
@@ -6699,6 +6712,10 @@ msgstr "Cópias de segurança são gravadas enquanto uma simulação está abert
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
 msgid "Set the path of the Python 3.x dynamic library to enable integration with DWSIM. Restart DWSIM for the change to take effect."
 msgstr "Defina o caminho da biblioteca dinâmica do Python 3.x para habilitar a integração com o DWSIM. Reinicie o DWSIM para que a alteração tenha efeito."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
+msgid "Your organization manages these settings."
+msgstr "A sua organização gerencia estas configurações."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
 msgid "Turn this on when DWSIM 3D closes as it opens, which happens when the Vulkan or Direct3D driver of the graphics card fails. DWSIM turns it on by itself when it sees that."

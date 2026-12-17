@@ -5339,6 +5339,10 @@ msgstr ""
 msgid "_User Guide (HTML)"
 msgstr ""
 
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml
+msgid "Organization _Policies..."
+msgstr ""
+
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/MainWindow.Welcome.cs
 msgid "Open"
 msgstr ""
@@ -5416,6 +5420,15 @@ msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
 msgid "Compound Creator Study"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
+#, csharp-format
+msgid "The administrator of this computer set these policies, which you cannot change ({0}):"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
+msgid "Organization Policies"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/MainWindow.axaml.cs
@@ -6616,6 +6629,10 @@ msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
 msgid "Set the path of the Python 3.x dynamic library to enable integration with DWSIM. Restart DWSIM for the change to take effect."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
+msgid "Your organization manages these settings."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs

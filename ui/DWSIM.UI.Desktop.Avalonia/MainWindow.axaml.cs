@@ -92,7 +92,7 @@ public partial class MainWindow : Window
     /// download it and install it when DWSIM closes; otherwise offer the release page.</summary>
     private async Task CheckForUpdatesAsync()
     {
-        if (!DWSIM.GlobalSettings.Settings.CheckForUpdates) return;
+        if (!DWSIM.GlobalSettings.Settings.CheckForUpdates || !DWSIM.GlobalSettings.Policy.UpdateCheckAllowed) return;
         try
         {
             var current = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "";
@@ -100,9 +100,10 @@ public partial class MainWindow : Window
             var info = await Task.Run(() => DWSIM.SharedClasses.UpdateCheck.CheckForUpdate(current, false));
             if (info == null) return;
 
-            bool install = DWSIM.GlobalSettings.Settings.AutomaticUpdates && info.CanInstall;
+            bool automatic = DWSIM.GlobalSettings.Settings.AutomaticUpdates && DWSIM.GlobalSettings.Policy.AutomaticUpdatesAllowed;
+            bool install = automatic && info.CanInstall;
             var text = DWSIM.SharedClasses.UpdateCheck.Describe(info, current);
-            if (DWSIM.GlobalSettings.Settings.AutomaticUpdates && !info.CanInstall)
+            if (automatic && !info.CanInstall)
                 text += "\n\nThis copy of DWSIM is portable, so it is updated by hand from the release page.";
 
             var body = new TextBlock
@@ -590,6 +591,9 @@ public partial class MainWindow : Window
         MenuOpen.Click  += async (_, _) => await OpenFileDialogAsync();
         MenuExit.Click  += (_, _) => Close();
         MenuAbout.Click += (_, _) => ShowAbout();
+        // the policies that an administrator set on this computer, when there are any
+        MenuPolicies.IsVisible = DWSIM.GlobalSettings.Policy.IsActive;
+        MenuPolicies.Click += async (_, _) => await ShowPoliciesAsync();
         MenuPrefs.Click += async (_, _) => { await new PreferencesWindow().ShowDialog(this); FlowsheetView.NotifyGlobalSettingsChanged(); };
         MenuUserGuide.Click += (_, _) => OpenUserGuide();
         MenuHelpSupport.Click += (_, _) => OpenUrl("https://dwsim.org/wiki/index.php?title=Support");
@@ -1013,6 +1017,41 @@ public partial class MainWindow : Window
         await new AboutWindow().ShowDialog(this);
     }
 
+    /// <summary>Lists the administrator policies of this computer and where they come from.</summary>
+    private async System.Threading.Tasks.Task ShowPoliciesAsync()
+    {
+        var lines = string.Join("\n", DWSIM.GlobalSettings.Policy.Entries().Select(kv => kv.Key + " = " + kv.Value));
+        var text = new TextBlock
+        {
+            Text = L10n.T("The administrator of this computer set these policies, which you cannot change ({0}):", DWSIM.GlobalSettings.Policy.Source),
+            TextWrapping = TextWrapping.Wrap
+        };
+        var list = new TextBlock
+        {
+            Text = lines,
+            FontFamily = new global::Avalonia.Media.FontFamily("Consolas, Menlo, monospace"),
+            Margin = new Thickness(0, 10, 0, 0)
+        };
+        var ok = new Button { Content = L10n.T("OK"), IsDefault = true, IsCancel = true, MinWidth = 90, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 14, 0, 0) };
+        ok.Classes.Add("dialog");
+        var panel = new StackPanel { Margin = new Thickness(20) };
+        panel.Children.Add(text);
+        panel.Children.Add(new ScrollViewer { Content = list, MaxHeight = 320 });
+        panel.Children.Add(ok);
+        var dlg = new Window
+        {
+            Title = L10n.T("Organization Policies"),
+            Width = 520,
+            SizeToContent = SizeToContent.Height,
+            CanResize = false,
+            WindowStartupLocation = WindowStartupLocation.CenterOwner,
+            Content = panel
+        };
+        IconHelper.ApplyWindowIcon(dlg);
+        ok.Click += (_, _) => dlg.Close();
+        await dlg.ShowDialog(this);
+    }
+
     // -------------------------------------------------------------------------
     // Recent files management
     // -------------------------------------------------------------------------
@@ -1230,6 +1269,9 @@ public partial class MainWindow : Window
         {
             foreach (var fi in new DirectoryInfo(dir).GetFiles("*Extensions*.dll"))
             {
+                // an administrator policy that turns the assistant off keeps its extension out
+                if (!DWSIM.GlobalSettings.Policy.AIAssistantAllowed &&
+                    string.Equals(fi.Name, "DWSIM.Extensions.AI.Assistant.dll", StringComparison.OrdinalIgnoreCase)) continue;
                 try { extenderDlls.Add(Assembly.LoadFrom(fi.FullName)); }
                 catch (Exception ex) { Console.WriteLine($"Error loading extender {fi.FullName}: {ex.Message}"); }
             }

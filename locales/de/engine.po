@@ -19239,6 +19239,10 @@ msgstr "Leistung"
 msgid "Pressure Difference"
 msgstr "Druckdifferenz"
 
+#: engine/DWSIM.SharedClasses/Flowsheet/LLMClient.vb
+msgid "Your organization turned off the AI Assistant."
+msgstr "Ihre Organisation hat den KI-Assistenten deaktiviert."
+
 #: engine/DWSIM.SharedClasses/Misc/CaseLibraryFlowsheets.vb
 #, csharp-format
 msgid "The Case Library could not be reached: {0}."
@@ -19569,6 +19573,10 @@ msgstr "Typkonflikt für {0}"
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 msgid "a string is expected"
 msgstr "eine Zeichenkette wird erwartet"
+
+#: engine/DWSIM.SharedClasses/UpdateCheck/UpdateCheck.vb
+msgid "Your organization doesn't allow DWSIM to download updates."
+msgstr "Ihre Organisation erlaubt DWSIM nicht, Updates herunterzuladen."
 
 #: engine/DWSIM.SharedClasses/UpdateCheck/UpdateCheck.vb
 #, csharp-format
