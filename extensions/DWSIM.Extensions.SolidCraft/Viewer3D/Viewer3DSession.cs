@@ -38,7 +38,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         readonly IFlowsheet fs;
         readonly object gui;
         Timer watch;
-        bool closed, closedByDwsim, guiWasLoaded;
+        bool closed, closedByDwsim;
+        readonly FlowsheetCloseCheck closing;
 
         public FlowsheetLink Link { get; private set; }
         public Process Window { get; private set; }
@@ -47,6 +48,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         {
             fs = flowsheet;
             gui = flowsheetGui;
+            closing = new FlowsheetCloseCheck(flowsheet, flowsheetGui);
         }
 
         /// <summary>Opens the 3D window of a flowsheet, or says it is open already. Returns null when it could not start.</summary>
@@ -260,26 +262,9 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             try
             {
                 if (Window != null && Window.HasExited) { Close(); return; }
-                if (FlowsheetClosed()) Close();
+                if (closing.Closed()) Close();
             }
             catch (Exception) { }
-        }
-
-        /// <summary>
-        /// Whether the flowsheet's window closed: a disposed Windows form, or a cross-platform view
-        /// that was loaded and is not any more, or that now shows another flowsheet.
-        /// </summary>
-        bool FlowsheetClosed()
-        {
-            var disposed = fs.GetType().GetProperty("IsDisposed")?.GetValue(fs) as bool?;
-            if (disposed == true) return true;
-            if (gui == null) return false;
-            var type = gui.GetType();
-            var shown = type.GetProperty("FlowsheetObject")?.GetValue(gui);
-            if (shown != null && !ReferenceEquals(shown, fs)) return true;
-            var loaded = type.GetProperty("IsLoaded")?.GetValue(gui) as bool?;
-            if (loaded == true) guiWasLoaded = true;
-            return loaded == false && guiWasLoaded;
         }
 
         static void Report(IFlowsheet fs, string text, IFlowsheet.MessageType type)

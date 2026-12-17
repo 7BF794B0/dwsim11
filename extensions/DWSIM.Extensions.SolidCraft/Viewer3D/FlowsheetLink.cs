@@ -197,19 +197,24 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             ViewHost.Changed -= OnScreensChanged;
             ConsoleHost.Changed -= OnConsolesChanged;
             FieldOperations.Heard -= OnField;
-            if (!running) return;
-            running = false;
-            try { Send(SceneProtocol.Message(SceneProtocol.Bye)); } catch (Exception) { }
-            try { listener?.Stop(); } catch (Exception) { }
-            DropClient();
-            Task.Run(() => CloseClouds());
-            wake.Set();
-            monitors?.Dispose();
-            lock (captures)
+            if (running)
             {
-                foreach (var tcs in captures.Values) tcs.TrySetCanceled();
-                captures.Clear();
+                running = false;
+                try { Send(SceneProtocol.Message(SceneProtocol.Bye)); } catch (Exception) { }
+                try { listener?.Stop(); } catch (Exception) { }
+                DropClient();
+                wake.Set();
+                monitors?.Dispose();
+                lock (captures)
+                {
+                    foreach (var tcs in captures.Values) tcs.TrySetCanceled();
+                    captures.Clear();
+                }
             }
+            // A link that was never started (the Fluent API and the assistant) also opens caches when it measures,
+            // so the caches close in both cases, and here rather than in the background, so that their files are
+            // free when Stop returns. If a measurement is running, Stop waits for it to end.
+            CloseClouds();
         }
 
         public void Dispose() => Stop();

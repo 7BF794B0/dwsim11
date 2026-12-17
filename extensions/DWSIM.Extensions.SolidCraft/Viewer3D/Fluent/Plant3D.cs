@@ -56,19 +56,26 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
     /// Every change goes through the same link the window uses, so it is checked the same way, it
     /// lands in the window when one is open, and the 3D layout changes undo with <see cref="Undo"/>.
     /// A refused change throws <see cref="Plant3DException"/>.
+    /// When no window is open, the 3D plant keeps a link of its own, and that link keeps the caches of
+    /// the point clouds open. <see cref="Dispose"/> closes it; the 3D plant also closes it by itself
+    /// when the window of the flowsheet closes.
     /// </summary>
-    public sealed class Plant3D
+    public sealed class Plant3D : IDisposable
     {
         static readonly ConditionalWeakTable<IFlowsheet, Plant3D> All = new ConditionalWeakTable<IFlowsheet, Plant3D>();
 
         readonly IFlowsheet fs;
+        readonly object ownLock = new object();
         FlowsheetLink own;
+        Timer closeWatch;
+        FlowsheetCloseCheck closing;
+        bool disposed;
 
-        /// <summary>The 3D plant of a flowsheet (one per flowsheet).</summary>
+        /// <summary>The 3D plant of a flowsheet (one per flowsheet; a new one after the last one was disposed).</summary>
         public static Plant3D Of(IFlowsheet flowsheet)
         {
             if (flowsheet == null) throw new ArgumentNullException(nameof(flowsheet));
-            return All.GetValue(flowsheet, f => new Plant3D(f));
+            lock (All) return All.GetValue(flowsheet, f => new Plant3D(f));
         }
 
         Plant3D(IFlowsheet flowsheet)
@@ -134,10 +141,66 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.Fluent
         {
             get
             {
+                lock (ownLock) ThrowIfDisposed();
                 var session = Viewer3DSession.Of(fs);
                 if (session != null && session.Link != null) return session.Link;
-                if (own == null) own = new FlowsheetLink(fs) { ModelEditsInline = true };
-                return own;
+                lock (ownLock)
+                {
+                    ThrowIfDisposed();
+                    if (own == null)
+                    {
+                        own = new FlowsheetLink(fs) { ModelEditsInline = true };
+                        // the link of its own lets go when the window of the flowsheet closes, as the 3D window does
+                        closing = new FlowsheetCloseCheck(fs, Viewer3DSession.GuiOf(fs));
+                        closeWatch = new Timer(_ => CheckClosed(), null, 2000, 2000);
+                    }
+                    return own;
+                }
+            }
+        }
+
+        /// <summary>Called under the lock of the link of its own.</summary>
+        void ThrowIfDisposed()
+        {
+            if (disposed) throw new ObjectDisposedException(nameof(Plant3D), "this 3D plant was disposed; Plant3D.Of gives a new one");
+        }
+
+        void CheckClosed()
+        {
+            try
+            {
+                FlowsheetCloseCheck check;
+                lock (ownLock) check = closing;
+                if (check != null && check.Closed()) Dispose();
+            }
+            catch (Exception) { }
+        }
+
+        /// <summary>
+        /// Closes the link of this object's own (the open 3D window keeps its link) and the caches of the
+        /// point clouds it opened, so that their files are free when this returns. <see cref="Of"/> gives a
+        /// new 3D plant after this, and this one refuses every command.
+        /// </summary>
+        public void Dispose()
+        {
+            FlowsheetLink link;
+            Timer timer;
+            lock (ownLock)
+            {
+                if (disposed) return;
+                disposed = true;
+                link = own;
+                own = null;
+                timer = closeWatch;
+                closeWatch = null;
+                closing = null;
+            }
+            try { timer?.Dispose(); } catch (Exception) { }
+            link?.Dispose();
+            lock (All)
+            {
+                Plant3D current;
+                if (All.TryGetValue(fs, out current) && ReferenceEquals(current, this)) All.Remove(fs);
             }
         }
 

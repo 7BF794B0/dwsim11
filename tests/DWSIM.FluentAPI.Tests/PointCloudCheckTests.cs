@@ -433,7 +433,7 @@ namespace DWSIM.FluentAPI.Tests
             }
             finally
             {
-                LinkClouds.Close(link);
+                link?.Dispose();
                 CloudStore.CacheRoot = cacheRoot;
             }
         }

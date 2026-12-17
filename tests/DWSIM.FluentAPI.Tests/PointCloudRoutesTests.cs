@@ -33,7 +33,7 @@ namespace DWSIM.FluentAPI.Tests
         [TearDown]
         public void TearDown()
         {
-            LinkClouds.Close(_plant?.Link);
+            _plant?.Dispose();
             _plant = null;
             Plant3DRoutes.CloudWait = _wait;
             CloudStore.CacheRoot = _cacheRoot;
