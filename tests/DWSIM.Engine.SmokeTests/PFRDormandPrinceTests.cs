@@ -68,6 +68,84 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(states[0][0], Is.EqualTo(3.0));
         }
 
+        [TestCase(double.NaN, 0)]
+        [TestCase(1.0, 1)]
+        public void NonFiniteInitialStateOrDerivativeFailsWithoutRetry(double initial, int expectedCalls)
+        {
+            int calls = 0;
+            double[] Derivative(double x, double[] y)
+            {
+                calls++;
+                return new[] { double.NaN };
+            }
+
+            Assert.Throws<InvalidOperationException>(() =>
+                DormandPrince45.Integrate(Derivative, 0.0, new[] { initial }, 1.0, 0.5, 1e-10, 0.5));
+            Assert.That(calls, Is.EqualTo(expectedCalls));
+        }
+
+        [TestCase(double.NaN)]
+        [TestCase(double.PositiveInfinity)]
+        [TestCase(double.NegativeInfinity)]
+        public void NonFiniteDerivativeAtMinimumStepFails(double derivative)
+        {
+            Assert.Throws<InvalidOperationException>(() =>
+                DormandPrince45.Integrate((x, y) => new[] { x == 0 ? 1.0 : derivative },
+                                          0.0, new[] { 1.0 }, 1.0, 0.5, 0.5, 0.5));
+        }
+
+        [Test]
+        public void NonFiniteErrorOnShortFinalStepFailsEvenWithAFiniteState()
+        {
+            // The seventh derivative contributes to the error estimate but not to the fifth-order state.
+            int calls = 0;
+            Assert.Throws<InvalidOperationException>(() =>
+                DormandPrince45.Integrate((x, y) => new[] { ++calls == 7 ? double.NaN : 1.0 },
+                                          0.0, new[] { 0.0 }, 0.1, 0.5, 0.5, 0.5));
+        }
+
+        [Test]
+        public void RetryThatCannotAdvanceTheCoordinateFails()
+        {
+            // At 1.0 the first step advances one ULP, but a fifth of it rounds away.
+            double end = Math.BitIncrement(1.0);
+            Assert.Throws<InvalidOperationException>(() =>
+                DormandPrince45.Integrate((x, y) => new[] { x == end ? double.NaN : 1.0 },
+                                          1.0, new[] { 0.0 }, end, end - 1.0, 0.0, 1.0));
+        }
+
+        [Test]
+        public void OverflowInTheStateFailsEvenWithFiniteDerivatives()
+        {
+            Assert.Throws<InvalidOperationException>(() =>
+                DormandPrince45.Integrate((x, y) => new[] { 1e308 }, 0.0, new[] { 1e308 },
+                                          1.0, 1.0, 1.0, 1.0));
+        }
+
+        [Test]
+        public void NonFiniteTrialIsRetriedFromTheLastAcceptedState()
+        {
+            // The first trial leaves the domain of the derivative at the second stage.
+            double[] Decay(double x, double[] y)
+            {
+                Assert.That(double.IsFinite(y[0]), Is.True);
+                return new[] { y[0] < 0 ? double.NaN : -6.0 * y[0] };
+            }
+
+            var states = DormandPrince45.Integrate(Decay, 0.0, new[] { 1.0 }, 1.0, 1.0, 1e-6, 1.0, 1e-8, 1e-10);
+            Assert.That(states.All(state => double.IsFinite(state[0])), Is.True);
+            Assert.That(states.Last()[0], Is.EqualTo(Math.Exp(-6.0)).Within(1e-8));
+        }
+
+        [Test]
+        public void FiniteErrorAboveToleranceIsStillAcceptedAtTheMinimumStep()
+        {
+            var states = DormandPrince45.Integrate((x, y) => new[] { -y[0] }, 0.0, new[] { 1.0 },
+                                                   1.0, 1.0, 1.0, 1.0, 1e-12, 1e-12);
+            Assert.That(states.Count, Is.EqualTo(2));
+            Assert.That(states.Last()[0], Is.EqualTo(Math.Exp(-1.0)).Within(0.001));
+        }
+
         // The reactor of issue #152 gives the same outlet with solver 4 as with the default solver 0.
         [Test]
         public void ReactorOutletMatchesTheDefaultSolver()
