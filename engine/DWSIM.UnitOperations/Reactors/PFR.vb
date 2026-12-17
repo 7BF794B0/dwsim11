@@ -175,8 +175,6 @@ Namespace Reactors
         ''' <summary>Gets or sets the volume increment (mï¿½) used as the ODE integration step.</summary>
         Public Property dV As Double = 0.01
 
-        Private Property currentdV As Double
-
         ''' <summary>Gets or sets the catalyst mass loading (kg/mï¿½ of reactor volume).</summary>
         Public Property CatalystLoading As Double = 0.0#
 
@@ -813,17 +811,120 @@ Namespace Reactors
 
             ResetExpressionCache()
 
-            'this reduces the volume step once a negative moalr amount is found by the ODE solver
-            If Calculate_Internal(1.0, args) Then
-                'reduce the volume step by a factor of 10
-                If Calculate_Internal(0.1, args) Then
-                    'at this stage, if we still keep getting negative molar amounts, 
-                    'we stop solving the ODE and accept the solution since the error will be very small (hopefully)
-                    Calculate_Internal(0.05, args)
-                End If
-            End If
+            Calculate_Internal(1.0, args)
 
         End Sub
+
+        ' Only the endpoint represents the requested reaction volume. Some solvers reuse
+        ' the same output buffer for every callback, including intermediate points.
+        Private Function SolveReactionInterval(inlet As Double(), interval As Double, external As IExternalODESolver) As Double()
+
+            Dim outlet As Double() = Nothing
+            If external IsNot Nothing Then
+                ' A rejected trial must not change the initial values of the next attempt.
+                Dim initial = DirectCast(inlet.Clone(), Double())
+                external.InitializeODEs(AddressOf ODEFunc, initial.Length, 0.0, initial)
+                external.Solve(initial, 0.0, 0.01 * interval, interval,
+                               Sub(x, y)
+                                   If Abs(x - interval) <= 1.0E-12 * interval Then outlet = DirectCast(y.Clone(), Double())
+                               End Sub, 0.00000001)
+            Else
+                Select Case InternalSolver
+                    Case 0, 1
+                        Dim solver As DotNumerics.ODE.xBaseOdeRungeKutta
+                        If InternalSolver = 0 Then
+                            solver = New DotNumerics.ODE.OdeImplicitRungeKutta5(AddressOf ODEFunc, inlet.Length)
+                        Else
+                            solver = New DotNumerics.ODE.OdeExplicitRungeKutta45(AddressOf ODEFunc, inlet.Length)
+                        End If
+                        Try
+                            solver.Solve(inlet, 0.0, interval, interval,
+                                         Sub(x, y)
+                                             If x = interval Then outlet = y
+                                         End Sub)
+                        Catch ex As Exception When solver.StepSizeTooSmall
+                            ' A rate can switch off at the very end of a trial.
+                            Return Nothing
+                        End Try
+                    Case 2, 3
+                        Dim solver As DotNumerics.ODE.DVode.xBaseOdeGearsAndAdamsMoulton
+                        If InternalSolver = 2 Then
+                            solver = New DotNumerics.ODE.OdeAdamsMoulton()
+                        Else
+                            solver = New DotNumerics.ODE.OdeGearsBDF()
+                        End If
+                        solver.InitializeODEs(AddressOf ODEFunc, inlet.Length, 0.0, inlet)
+                        outlet = solver.Solve(interval)
+                    Case 4
+                        outlet = DormandPrince45.Integrate(AddressOf ODEFunc, 0.0, inlet, interval,
+                                                           0.01 * interval, 1.0E-10, 0.1 * interval).Last()
+                End Select
+            End If
+
+            If outlet Is Nothing OrElse outlet.Length <> inlet.Length OrElse outlet.Any(Function(flow) Not Double.IsFinite(flow)) Then
+                Throw New InvalidOperationException(L10n.T("PFR ODE solver failed to find a solution."))
+            End If
+            Return outlet
+
+        End Function
+
+        ' Return the fraction of this trial that can be accepted. A significant
+        ' overshoot needs a fresh solve from the same inlet on a smaller interval.
+        Private Shared Function GetAcceptedFraction(inlet As Double(), outlet As Double()) As Double
+
+            Const flowTolerance As Double = 1.0E-6
+            If outlet Is Nothing Then Return 0.0
+            Dim fraction = 1.0
+            Dim depleted = -1
+            For i = 0 To outlet.Length - 1
+                If outlet(i) >= 0.0 Then Continue For
+                If outlet(i) < -flowTolerance OrElse inlet(i) <= 0.0 Then Return 0.0
+                Dim crossing = inlet(i) / (inlet(i) - outlet(i))
+                If crossing <= fraction Then
+                    fraction = crossing
+                    depleted = i
+                End If
+            Next
+
+            ' Within the flow tolerance, interpolate every component to the first
+            ' depletion point. Clamping only the reactant would leave excess product.
+            If depleted >= 0 Then
+                For i = 0 To outlet.Length - 1
+                    outlet(i) = Max(0.0, inlet(i) + fraction * (outlet(i) - inlet(i)))
+                Next
+                outlet(depleted) = 0.0
+            End If
+            Return fraction
+
+        End Function
+
+        Private Function IntegrateReactionVolume(inlet As Double(), reactionVolume As Double, external As IExternalODESolver) As Double()
+
+            ' Subdivide only the reaction solve. All reaction groups, temperature iterations
+            ' and the heat and pressure balances must cover the same reactor segment.
+            Dim remaining = reactionVolume
+            Dim interval = remaining
+            Dim retries = 0
+            Do
+                Dim outlet = SolveReactionInterval(inlet, interval, external)
+                Dim fraction = GetAcceptedFraction(inlet, outlet)
+
+                If fraction = 0.0 Then
+                    retries += 1
+                    If retries >= 30 Then Throw New InvalidOperationException(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
+                    interval /= 2
+                    Continue Do
+                End If
+
+                Dim advanced = fraction * interval
+                If advanced = remaining Then Return outlet
+                If remaining - advanced >= remaining Then Throw New InvalidOperationException(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
+                inlet = outlet
+                remaining -= advanced
+                interval = Min(remaining, 2 * interval)
+            Loop
+
+        End Function
 
         ''' <summary>
         ''' Internal calculation routine that integrates the PFR ODEs using the specified
@@ -831,14 +932,10 @@ Namespace Reactors
         ''' </summary>
         ''' <param name="dVF">Volume fraction scale factor applied to the integration step.</param>
         ''' <param name="args">Optional. If <c>True</c>, indicates a dynamic-mode call.</param>
-        ''' <returns><c>True</c> if the calculation converged successfully.</returns>
+        ''' <returns><c>False</c> on completion. Failed integration raises an exception.</returns>
         Public Function Calculate_Internal(dVF As Double, Optional ByVal args As Object = Nothing) As Boolean
 
             If dV = 0.0 Then dV = 0.01
-
-            Dim negative As Boolean = False
-
-            Dim negativeflag As Boolean = False
 
             Dim dynamics As Boolean = False
 
@@ -1023,9 +1120,6 @@ Namespace Reactors
             'do the calculations on each deltaV
 
             Dim currvol As Double = 0.0#
-            Dim prevvol As Double = 0.0#
-
-            Dim nloops As Integer = 1.0 / deltaV
 
             Dim counter As Integer = 0
 
@@ -1077,6 +1171,11 @@ Namespace Reactors
             Do
 
                 Do
+
+                    Dim nextVolume = Min(Volume, currvol + deltaV0 * Volume)
+                    If nextVolume <= currvol Then Throw New InvalidOperationException(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
+                    deltaV = deltaV0
+                    If nextVolume = Volume Then deltaV = (Volume - currvol) / Volume
 
                     IObj?.SetCurrent
 
@@ -1222,13 +1321,22 @@ Namespace Reactors
 
                         Me.activeAL = Me.ReactionsSequence.IndexOf(ar)
 
-                        Dim vc(N.Count - 1), vc0(N.Count - 1) As Double
-                        i = 0
-                        For Each d As Double In N.Values
-                            vc(i) = d
-                            vc0(i) = vc(i)
-                            i = i + 1
-                        Next
+                        Dim vc0 = N.Values.ToArray()
+
+                        ' The tiny starting flow lets an absent product form, but a
+                        ' depleted reactant must not supply that amount at every step.
+                        If Nnr.Values.Any(Function(flow) flow < 0.0) Then
+                            Dim initialRates = ODEFunc(0.0, vc0)
+                            i = 0
+                            For Each compoundName As String In N.Keys
+                                If Nnr(compoundName) < 0.0 AndAlso initialRates(i) < 0.0 Then
+                                    Nnr(compoundName) += vc0(i)
+                                    N0(compoundName) = 0.0
+                                    vc0(i) = 0.0
+                                End If
+                                i += 1
+                            Next
+                        End If
 
                         Dim vfrac As Double = 1.0
 
@@ -1247,162 +1355,9 @@ Namespace Reactors
 
                             Qf = GetReactionPhaseVolumetricFlow(FlowSheet.Reactions(Me.Reactions(0)).ReactionPhase)
 
-                            deltaV = deltaV0
-
-                            currentdV = deltaV
-
-                            If Not negativeflag Then
-
-                                ' progressively decrease volume step until non-negative concentrations are found.
-
-                                For nncounter = 1 To 30
-
-                                    Dim solutions As New List(Of Double())
-
-                                    If esolv IsNot Nothing Then
-                                        esolv.InitializeODEs(Function(x, y)
-                                                                 Dim dy = ODEFunc(x, y)
-                                                                 Return dy
-                                                             End Function, N.Count, 0.0, vc0)
-                                        IObj2?.SetCurrent
-                                        If dynamics Then
-                                            esolv.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                        Sub(x As Double, y As Double())
-                                                            vc = y
-                                                            solutions.Add(vc)
-                                                        End Sub, 0.00000001)
-                                        Else
-                                            esolv.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                        Sub(x As Double, y As Double())
-                                                            vc = y
-                                                            solutions.Add(vc)
-                                                        End Sub, 0.00000001)
-                                        End If
-                                        vc = solutions.Where(Function(r) Not r.HasNegative()).Last()
-
-                                    Else
-
-                                        Select Case InternalSolver
-                                            Case 0
-                                                Dim odesolver = New DotNumerics.ODE.OdeImplicitRungeKutta5()
-                                                odesolver.InitializeODEs(AddressOf ODEFunc, N.Count, 0.0, vc0)
-                                                IObj2?.SetCurrent
-                                                If dynamics Then
-                                                    odesolver.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                                    Sub(x As Double, y As Double())
-                                                                        vc = y
-                                                                        solutions.Add(vc)
-                                                                    End Sub)
-                                                Else
-                                                    odesolver.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                                    Sub(x As Double, y As Double())
-                                                                        vc = y
-                                                                        solutions.Add(vc)
-                                                                    End Sub)
-                                                End If
-                                                vc = solutions.Where(Function(r) Not r.HasNegative()).Last()
-                                                If vc.Equals(solutions.First) Then vc = solutions.Last()
-                                            Case 1
-                                                Dim odesolver = New DotNumerics.ODE.OdeExplicitRungeKutta45()
-                                                odesolver.InitializeODEs(AddressOf ODEFunc, N.Count, 0.0, vc0)
-                                                IObj2?.SetCurrent
-                                                If dynamics Then
-                                                    odesolver.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                                    Sub(x As Double, y As Double())
-                                                                        vc = y
-                                                                        solutions.Add(vc)
-                                                                    End Sub)
-                                                Else
-                                                    odesolver.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                                    Sub(x As Double, y As Double())
-                                                                        vc = y
-                                                                        solutions.Add(vc)
-                                                                    End Sub)
-                                                End If
-                                                vc = solutions.Where(Function(r) Not r.HasNegative()).Last()
-                                                If vc.Equals(solutions.First) Then vc = solutions.Last()
-                                            Case 2
-                                                Dim odesolver = New DotNumerics.ODE.OdeAdamsMoulton()
-                                                odesolver.InitializeODEs(AddressOf ODEFunc, N.Count, 0.0, vc0)
-                                                IObj2?.SetCurrent
-                                                If dynamics Then
-                                                    odesolver.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                                    Sub(x As Double, y As Double())
-                                                                        vc = y
-                                                                        solutions.Add(vc)
-                                                                    End Sub)
-                                                Else
-                                                    odesolver.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                                    Sub(x As Double, y As Double())
-                                                                        vc = y
-                                                                        solutions.Add(vc)
-                                                                    End Sub)
-                                                End If
-                                                vc = solutions.Where(Function(r) Not r.HasNegative()).Last()
-                                                If vc.Equals(solutions.First) Then vc = solutions.Last()
-                                            Case 3
-                                                Dim odesolver = New DotNumerics.ODE.OdeGearsBDF()
-                                                odesolver.InitializeODEs(AddressOf ODEFunc, N.Count, 0.0, vc0)
-                                                IObj2?.SetCurrent
-                                                If dynamics Then
-                                                    odesolver.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                                    Sub(x As Double, y As Double())
-                                                                        vc = y
-                                                                        solutions.Add(vc)
-                                                                    End Sub)
-                                                Else
-                                                    odesolver.Solve(vc0, 0.0#, 0.01 * deltaV * vfrac * Volume, deltaV * vfrac * Volume,
-                                                                    Sub(x As Double, y As Double())
-                                                                        vc = y
-                                                                        solutions.Add(vc)
-                                                                    End Sub)
-                                                End If
-                                                vc = solutions.Where(Function(r) Not r.HasNegative()).Last()
-                                                If vc.Equals(solutions.First) Then vc = solutions.Last()
-                                            Case 4
-                                                Dim results = DormandPrince45.Integrate(Function(x, yv) ODEFunc(x, yv), 0.0, vc0, deltaV * vfrac * Volume,
-                                                                                        0.01 * deltaV * Volume * vfrac, 0.0000000001, 0.1 * deltaV * Volume * vfrac)
-                                                vc = results.Where(Function(r) Not r.HasNegative()).Last()
-                                                If vc.Equals(results.First()) Then vc = results.Last()
-                                        End Select
-
-                                    End If
-
-                                    ODEFunc(0, vc)
-
-                                    If Double.IsNaN(vc.Sum) Then Throw New Exception(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
-
-                                    negative = False
-                                    For i = 0 To vc.Count - 1
-                                        If vc(i) < 0.0 Then
-                                            If Math.Abs(vc(i)) > 0.000001 Then
-                                                negative = True
-                                                negativeflag = True
-                                            Else
-                                                vc(i) = 0.0
-                                            End If
-                                        End If
-                                    Next
-
-                                    If Not negative Then
-                                        negativeflag = False
-                                        Exit For
-                                    End If
-
-                                    deltaV /= 2
-
-                                Next
-
-                                If negative Then
-                                    Throw New Exception(FlowSheet.GetTranslatedString("PFRMassBalanceError") &
-                                                        String.Format(" Error details: ODE solver calculated negative molar flows at volume step {0}/{1} m3.", currvol, Volume))
-                                End If
-
-                            Else
-
-                                ODEFunc(0, vc)
-
-                            End If
+                            IObj2?.SetCurrent()
+                            Dim vc = IntegrateReactionVolume(vc0, deltaV * vfrac * Volume, esolv)
+                            ODEFunc(0, vc)
 
                             C.Clear()
                             i = 0
@@ -1668,11 +1623,11 @@ Namespace Reactors
                             clist.Add(pitem)
                         Next
 
-                        Profile.Add(New Tuple(Of Double, Double, Double, List(Of ProfileItem))((currvol + deltaV * Volume) / Volume * Length, T, P, clist))
+                        Profile.Add(New Tuple(Of Double, Double, Double, List(Of ProfileItem))(nextVolume / Volume * Length, T, P, clist))
 
                         'add data to array
                         Dim tmparr(C.Count + 2) As Double
-                        tmparr(0) = (currvol + deltaV * Volume) / Volume * Length
+                        tmparr(0) = nextVolume / Volume * Length
                         i = 1
                         For Each d As Double In Me.C.Values
                             tmparr(i) = d
@@ -1765,14 +1720,8 @@ Namespace Reactors
 
                     If dynamics Then Exit Do
 
-                    prevvol = currvol
-                    currvol += deltaV * Volume
-
+                    currvol = nextVolume
                     counter += 1
-
-                    If currvol + deltaV * Volume > Volume Then
-                        deltaV0 = (Volume - currvol) / Volume
-                    End If
 
                 Loop Until currvol >= Volume
 
@@ -1876,7 +1825,6 @@ Namespace Reactors
                         ims.SetFlowsheet(Me.FlowSheet)
                         PropertyPackage.CurrentMaterialStream = ims
                         currvol = 0.0
-                        prevvol = 0.0
                         counter = 0
                         deltaV = deltaV0
                         _totalHeatExchanged = 0.0
@@ -2076,7 +2024,7 @@ Namespace Reactors
 
             IObj?.Close()
 
-            Return negative
+            Return False
 
         End Function
 
