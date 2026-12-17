@@ -17,6 +17,7 @@ namespace DWSIM.FluentAPI.Tests
     public class PointCloudRoutesTests
     {
         string _dir, _cacheRoot;
+        Plant3D _plant;
         double _wait;
 
         [SetUp]
@@ -32,10 +33,11 @@ namespace DWSIM.FluentAPI.Tests
         [TearDown]
         public void TearDown()
         {
-            System.Threading.Thread.Sleep(300);
+            LinkClouds.Close(_plant?.Link);
+            _plant = null;
             Plant3DRoutes.CloudWait = _wait;
             CloudStore.CacheRoot = _cacheRoot;
-            try { Directory.Delete(_dir, true); } catch (Exception) { }
+            TempFolder.Delete(_dir);
         }
 
         static JObject Call(Flowsheet fs, string route, object body = null)
@@ -69,6 +71,7 @@ namespace DWSIM.FluentAPI.Tests
             fs.Solve();
             fs.AutoLayout();
             var p = fs.Plant3D();
+            _plant = p;
 
             var none = Call(fs, "clouds");
             Assert.That(Ok(none), Is.True, none.ToString());

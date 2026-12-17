@@ -56,7 +56,7 @@ namespace DWSIM.FluentAPI.Tests
         public void TearDown()
         {
             ModelImporter.CacheRoot = _cacheRoot;
-            try { Directory.Delete(_dir, true); } catch { }
+            TempFolder.Delete(_dir);
         }
 
         const string Png1x1 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==";

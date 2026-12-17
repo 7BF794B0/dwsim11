@@ -35,7 +35,7 @@ namespace DWSIM.FluentAPI.Tests
         {
             PropLibrary.Root = _root;
             PropLibrary.Reload();
-            try { Directory.Delete(_dir, true); } catch { }
+            TempFolder.Delete(_dir);
         }
 
         static int FreePort()

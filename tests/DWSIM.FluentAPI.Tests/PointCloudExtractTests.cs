@@ -50,7 +50,7 @@ namespace DWSIM.FluentAPI.Tests
         [OneTimeTearDown]
         public void Clean()
         {
-            try { Directory.Delete(_dir, true); } catch { }
+            TempFolder.Delete(_dir);
         }
 
         /// <summary>How an extraction did against the solids of the scan.</summary>
@@ -378,8 +378,7 @@ namespace DWSIM.FluentAPI.Tests
             }
             finally
             {
-                link.Dispose();
-                System.Threading.Thread.Sleep(300);
+                LinkClouds.Close(link);
                 CloudStore.CacheRoot = clouds;
                 ModelImporter.CacheRoot = models;
             }

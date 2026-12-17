@@ -86,7 +86,7 @@ namespace DWSIM.FluentAPI.Tests
             }
             finally
             {
-                try { Directory.Delete(dir, true); } catch (Exception) { }
+                TempFolder.Delete(dir);
             }
         }
     }

@@ -34,7 +34,7 @@ namespace DWSIM.FluentAPI.Tests
             ModelImporter.CacheRoot = _cacheRoot;
             PropLibrary.Root = _propRoot;
             PropLibrary.Reload();
-            try { Directory.Delete(_dir, true); } catch (Exception) { }
+            TempFolder.Delete(_dir);
         }
 
         static Flowsheet Plant()

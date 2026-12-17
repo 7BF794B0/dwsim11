@@ -44,7 +44,7 @@ namespace DWSIM.FluentAPI.Tests
         public void RemoveTheTestFolder()
         {
             ReportTemplates.UserFolder = null;
-            try { Directory.Delete(userFolder, true); } catch { }
+            TempFolder.Delete(userFolder);
         }
 
         /// <summary>A separator that splits a wet gas, and a heater on the gas with its energy stream.</summary>
@@ -200,7 +200,7 @@ namespace DWSIM.FluentAPI.Tests
                 }
                 foreach (var p in pages) p.Dispose();
             }
-            finally { try { Directory.Delete(folder, true); } catch { } }
+            finally { TempFolder.Delete(folder); }
         }
 
         [Test]
@@ -737,7 +737,7 @@ namespace DWSIM.FluentAPI.Tests
             finally
             {
                 L10n.SetFolders(folders);
-                try { Directory.Delete(root, true); } catch { }
+                TempFolder.Delete(root);
             }
         }
 
@@ -767,7 +767,7 @@ namespace DWSIM.FluentAPI.Tests
                 var dump = Environment.GetEnvironmentVariable("REPORT_DUMP");
                 if (!string.IsNullOrEmpty(dump)) File.Copy(Path.Combine(folder, "sample.pdf"), Path.Combine(dump, Path.GetFileNameWithoutExtension(sample) + ".pdf"), true);
             }
-            finally { try { Directory.Delete(folder, true); } catch { } }
+            finally { TempFolder.Delete(folder); }
         }
     }
 }

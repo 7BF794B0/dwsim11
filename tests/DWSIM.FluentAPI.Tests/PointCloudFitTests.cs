@@ -86,7 +86,7 @@ namespace DWSIM.FluentAPI.Tests
         public void Clean()
         {
             _tree?.Dispose();
-            try { Directory.Delete(_dir, true); } catch { }
+            TempFolder.Delete(_dir);
         }
 
         /// <summary>A click: the ray from a scanner position toward a place, as the query takes it (from the origin of the cloud).</summary>
@@ -412,8 +412,7 @@ namespace DWSIM.FluentAPI.Tests
             }
             finally
             {
-                link.Dispose();
-                System.Threading.Thread.Sleep(300);
+                LinkClouds.Close(link);
                 CloudStore.CacheRoot = root;
             }
         }

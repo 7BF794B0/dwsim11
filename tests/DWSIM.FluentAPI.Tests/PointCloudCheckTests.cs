@@ -51,7 +51,7 @@ namespace DWSIM.FluentAPI.Tests
         [OneTimeTearDown]
         public void Clean()
         {
-            try { Directory.Delete(_dir, true); } catch { }
+            TempFolder.Delete(_dir);
         }
 
         string Id(string tag) => _fs.Inner.GetFlowsheetSimulationObject(tag).Name;
@@ -433,8 +433,7 @@ namespace DWSIM.FluentAPI.Tests
             }
             finally
             {
-                link.Dispose();
-                System.Threading.Thread.Sleep(300);
+                LinkClouds.Close(link);
                 CloudStore.CacheRoot = cacheRoot;
             }
         }

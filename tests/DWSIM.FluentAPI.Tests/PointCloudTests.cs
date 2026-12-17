@@ -56,7 +56,7 @@ namespace DWSIM.FluentAPI.Tests
         public void TearDown()
         {
             CloudStore.CacheRoot = _cacheRoot;
-            try { Directory.Delete(_dir, true); } catch { }
+            TempFolder.Delete(_dir);
         }
 
         // ---- the clouds ----

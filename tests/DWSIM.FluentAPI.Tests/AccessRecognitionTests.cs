@@ -36,7 +36,7 @@ namespace DWSIM.FluentAPI.Tests
         public void TearDown()
         {
             ModelImporter.CacheRoot = _cacheRoot;
-            try { Directory.Delete(_dir, true); } catch { }
+            TempFolder.Delete(_dir);
         }
 
         /// <summary>A box along three axes (u, v, w unit vectors) round a centre, with its sizes along them.</summary>

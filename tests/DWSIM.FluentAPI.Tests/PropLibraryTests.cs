@@ -36,7 +36,7 @@ namespace DWSIM.FluentAPI.Tests
             PropLibrary.Root = _root;
             ModelImporter.CacheRoot = _cache;
             PropLibrary.Reload();
-            try { Directory.Delete(_dir, true); } catch { }
+            TempFolder.Delete(_dir);
         }
 
         /// <summary>A tree as an OBJ file in centimetres, Y up, standing off the origin: a trunk 40 cm thick and 300 cm high, a crown 300 cm wide up to 700 cm.</summary>

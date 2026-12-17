@@ -219,7 +219,7 @@ namespace DWSIM.FluentAPI.Tests
             {
                 Environment.SetEnvironmentVariable(ViewerLauncher.PathVariable, oldPath);
                 if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("PLANT3D_ROUTES_OUT")))
-                    try { Directory.Delete(folder, true); } catch (Exception) { }
+                    TempFolder.Delete(folder);
             }
         }
     }

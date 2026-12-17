@@ -34,7 +34,7 @@ namespace DWSIM.FluentAPI.Tests
         public void TearDown()
         {
             ModelImporter.CacheRoot = _cacheRoot;
-            try { Directory.Delete(_dir, true); } catch { }
+            TempFolder.Delete(_dir);
         }
 
         // ---- the distance field of the plant, metres, Z up ----

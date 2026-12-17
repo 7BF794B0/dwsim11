@@ -16,6 +16,7 @@ namespace DWSIM.FluentAPI.Tests
     public class PointCloudFluentTests
     {
         string _dir, _cacheRoot;
+        Plant3D _plant;
 
         [SetUp]
         public void SetUp()
@@ -29,9 +30,10 @@ namespace DWSIM.FluentAPI.Tests
         [TearDown]
         public void TearDown()
         {
-            System.Threading.Thread.Sleep(300);
+            LinkClouds.Close(_plant?.Link);
+            _plant = null;
             CloudStore.CacheRoot = _cacheRoot;
-            try { Directory.Delete(_dir, true); } catch (Exception) { }
+            TempFolder.Delete(_dir);
         }
 
         [Test]
@@ -43,6 +45,7 @@ namespace DWSIM.FluentAPI.Tests
             fs.Solve();
             fs.AutoLayout();
             var p = fs.Plant3D();
+            _plant = p;
             var c = p.Clouds;
 
             Assert.That(c.List(), Is.Empty);
