@@ -19497,6 +19497,18 @@ msgstr ""
 msgid "It connects objects of the same system."
 msgstr ""
 
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to use the online databases."
+msgstr ""
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to download content from the internet."
+msgstr ""
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow scripts to run in DWSIM."
+msgstr ""
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"

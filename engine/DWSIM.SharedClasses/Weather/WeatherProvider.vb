@@ -14,6 +14,8 @@ Public Class WeatherProvider
 
     Public Function GetCurrentWeather(latitude As Double, longitude As Double) As IWeatherData Implements IWeatherProvider.GetCurrentWeather
 
+        PolicyGate.EnsureOnlineContent()
+
         Dim getdata = GetWeather(latitude, longitude)
         getdata.Wait()
 

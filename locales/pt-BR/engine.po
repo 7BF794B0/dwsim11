@@ -19554,6 +19554,18 @@ msgstr "É nitrogênio puro."
 msgid "It connects objects of the same system."
 msgstr "Liga objetos do mesmo sistema."
 
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to use the online databases."
+msgstr "A sua organização não permite que o DWSIM use os bancos de dados online."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to download content from the internet."
+msgstr "A sua organização não permite que o DWSIM baixe conteúdo da internet."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow scripts to run in DWSIM."
+msgstr "A sua organização não permite a execução de scripts no DWSIM."
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"

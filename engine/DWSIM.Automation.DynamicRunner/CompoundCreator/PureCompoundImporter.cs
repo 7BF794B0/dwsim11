@@ -72,6 +72,10 @@ namespace DWSIM.Automation.DynamicRunner.CompoundCreator
         /// </summary>
         public static Task DownloadDatabaseAsync(Action<long, long> progress, CancellationToken token)
         {
+            // an administrator policy can turn off the online databases
+            if (!DWSIM.GlobalSettings.Policy.OnlineDatabasesAllowed)
+                return Task.FromException(new DWSIM.SharedClasses.PolicyException(DWSIM.SharedClasses.PolicyGate.OnlineDatabasesMessage));
+
             var report = progress == null
                 ? null
                 : new Progress<(long Bytes, long Total)>(p => progress(p.Bytes, p.Total));
@@ -170,6 +174,9 @@ namespace DWSIM.Automation.DynamicRunner.CompoundCreator
                 key = compound.CasNumber;
 
             string smiles = null;
+
+            // PubChem is an online database; without it the compound keeps the structure it has
+            if (!DWSIM.GlobalSettings.Policy.OnlineDatabasesAllowed) return null;
 
             if (!string.IsNullOrWhiteSpace(key))
                 smiles = PubChemResolver.SmilesFromInChIKey(key);

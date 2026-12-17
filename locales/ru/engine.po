@@ -19590,6 +19590,18 @@ msgstr "Это чистый азот."
 msgid "It connects objects of the same system."
 msgstr "Поток соединяет объекты одной системы."
 
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to use the online databases."
+msgstr "Ваша организация не разрешает DWSIM использовать онлайн-базы данных."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to download content from the internet."
+msgstr "Ваша организация не разрешает DWSIM загружать содержимое из интернета."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow scripts to run in DWSIM."
+msgstr "Ваша организация не разрешает запускать скрипты в DWSIM."
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"

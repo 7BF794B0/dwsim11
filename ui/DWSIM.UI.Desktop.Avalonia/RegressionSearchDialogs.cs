@@ -357,6 +357,7 @@ internal sealed class PhaseEqDownloadDialog : Window
 
         try
         {
+            DWSIM.SharedClasses.PolicyGate.EnsureOnlineDatabases();
             await PhaseEqBundle.DownloadAndInstallAsync(null, null, progress, _cts.Token);
             if (_finishing) return;
             _finishing = true;

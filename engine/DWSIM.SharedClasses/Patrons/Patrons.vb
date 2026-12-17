@@ -67,6 +67,8 @@ Public Class Patrons
         Dim result As String = Nothing
 
         Try
+            ' an administrator policy that turns off online content leaves the list that ships with DWSIM
+            PolicyGate.EnsureOnlineContent()
             Dim request = DirectCast(WebRequest.Create(PatronsApiUrl), HttpWebRequest)
             request.Method = "GET"
             request.Timeout = 5000

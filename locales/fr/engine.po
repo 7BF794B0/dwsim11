@@ -19555,6 +19555,18 @@ msgstr "C'est de l'azote pur."
 msgid "It connects objects of the same system."
 msgstr "Il relie des objets du même système."
 
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to use the online databases."
+msgstr "Votre organisation n'autorise pas DWSIM à utiliser les bases de données en ligne."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to download content from the internet."
+msgstr "Votre organisation n'autorise pas DWSIM à télécharger du contenu depuis Internet."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow scripts to run in DWSIM."
+msgstr "Votre organisation n'autorise pas l'exécution de scripts dans DWSIM."
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"

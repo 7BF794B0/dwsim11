@@ -19520,6 +19520,18 @@ msgstr "Ini adalah nitrogen murni."
 msgid "It connects objects of the same system."
 msgstr "Aliran ini menghubungkan objek-objek dari sistem yang sama."
 
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to use the online databases."
+msgstr "Organisasi Anda tidak mengizinkan DWSIM menggunakan basis data daring."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to download content from the internet."
+msgstr "Organisasi Anda tidak mengizinkan DWSIM mengunduh konten dari internet."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow scripts to run in DWSIM."
+msgstr "Organisasi Anda tidak mengizinkan skrip dijalankan di DWSIM."
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"

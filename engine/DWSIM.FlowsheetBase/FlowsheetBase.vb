@@ -4482,6 +4482,11 @@ Label_00CC:
 
     Private Sub RunScript_IronPython(scripttext As String)
 
+        If Not GlobalSettings.Policy.ScriptsAllowed Then
+            ShowMessage(SharedClasses.PolicyGate.ScriptsMessage, IFlowsheet.MessageType.Warning)
+            Return
+        End If
+
         Dim scope As Microsoft.Scripting.Hosting.ScriptScope
         Dim engine As Microsoft.Scripting.Hosting.ScriptEngine
 
@@ -4534,6 +4539,11 @@ Label_00CC:
     End Sub
 
     Private Sub RunScript_PythonNET(scripttext As String)
+
+        If Not GlobalSettings.Policy.ScriptsAllowed Then
+            ShowMessage(SharedClasses.PolicyGate.ScriptsMessage, IFlowsheet.MessageType.Warning)
+            Return
+        End If
 
         If GlobalSettings.Settings.RunningPlatform <> Settings.Platform.Windows Then
 

@@ -83,7 +83,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             Stop(fs);
             if (tls) LinkTls.Certificate();
             var host = new Host { Password = password, Tls = tls, Max = Math.Max(1, max) };
-            host.Listener = new TcpListener(IPAddress.Any, port);
+            // an administrator policy can keep the servers of DWSIM to this computer
+            host.Listener = new TcpListener(DWSIM.GlobalSettings.Policy.ListenAddress(IPAddress.Any), port);
             host.Listener.Start();
             host.Port = ((IPEndPoint)host.Listener.LocalEndpoint).Port;
             host.Running = true;

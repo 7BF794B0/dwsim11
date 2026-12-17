@@ -266,6 +266,9 @@ Namespace UnitOperations
             End If
             txtcode += Me.ScriptText
 
+            ' an administrator policy can turn off scripts, for the Python.NET engine as well
+            SharedClasses.PolicyGate.EnsureScripts()
+
             FlowSheet.PythonPreprocessor?.Invoke(txtcode)
 
             If ExecutionEngine = PythonExecutionEngine.IronPython Then

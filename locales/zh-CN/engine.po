@@ -19520,6 +19520,18 @@ msgstr "这是纯氮气。"
 msgid "It connects objects of the same system."
 msgstr "它连接同一系统的对象。"
 
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to use the online databases."
+msgstr "您的组织不允许 DWSIM 使用在线数据库。"
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to download content from the internet."
+msgstr "您的组织不允许 DWSIM 从互联网下载内容。"
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow scripts to run in DWSIM."
+msgstr "您的组织不允许在 DWSIM 中运行脚本。"
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"

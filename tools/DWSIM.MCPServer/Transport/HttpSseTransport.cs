@@ -19,7 +19,8 @@ namespace DWSIM.MCPServer.Transport
             _dispatcher = dispatcher;
             _port = port;
             _token = token;
-            _host = string.IsNullOrEmpty(host) ? "localhost" : host;
+            // an administrator policy can keep the servers of DWSIM to this computer
+            _host = DWSIM.GlobalSettings.Policy.ListenHost(string.IsNullOrEmpty(host) ? "localhost" : host);
         }
 
         public void Run()

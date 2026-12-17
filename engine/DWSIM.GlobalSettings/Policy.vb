@@ -68,12 +68,27 @@ Public NotInheritable Class Policy
     Public Const AssistantModelDownloads As String = "AssistantModelDownloads"
     ''' <summary>0: the assistant does not start or connect to the external MCP servers listed in mcp_servers.json.</summary>
     Public Const AssistantExternalMCP As String = "AssistantExternalMCP"
+    ''' <summary>0: DWSIM does not search the online compound and property databases (Chemeo, KDB, DDB, PubChem)
+    ''' and does not download the pure compound and phase equilibrium data bundles.</summary>
+    Public Const OnlineDatabases As String = "OnlineDatabases"
+    ''' <summary>0: DWSIM does not download content from the internet: the Case Library, the FOSSEE flowsheets,
+    ''' the list of supporters and the weather data.</summary>
+    Public Const OnlineContent As String = "OnlineContent"
+    ''' <summary>Loopback: the servers that DWSIM opens (3D views, operator stations, OPC UA, MCP, UI automation)
+    ''' accept connections only from this computer. Any, or not set: each server listens where its settings say.</summary>
+    Public Const NetworkListeners As String = "NetworkListeners"
+    ''' <summary>0: no script runs: the flowsheet scripts, the Python Script unit operation, the scripts of
+    ''' reactors, controllers and property packages, and the scripts that the assistant writes.</summary>
+    Public Const Scripts As String = "Scripts"
+    ''' <summary>0: DWSIM loads plugins and extensions only from its installation folder, never from the user's folders.</summary>
+    Public Const UserPlugins As String = "UserPlugins"
 
     ''' <summary>Every policy that DWSIM knows, in the order that the interfaces list them.</summary>
     Public Shared ReadOnly Names As String() = {
         UpdateCheck, AutomaticUpdates,
         AIAssistant, AssistantScripts, AssistantScreenContext, AssistantLocalOnly, AssistantProviders,
-        AssistantCustomEndpoint, AssistantChatSharing, AssistantModelDownloads, AssistantExternalMCP}
+        AssistantCustomEndpoint, AssistantChatSharing, AssistantModelDownloads, AssistantExternalMCP,
+        OnlineDatabases, OnlineContent, NetworkListeners, Scripts, UserPlugins}
 
     Private Shared ReadOnly _lock As New Object
     Private Shared _values As Dictionary(Of String, String)
@@ -165,10 +180,10 @@ Public NotInheritable Class Policy
         End Get
     End Property
 
-    ''' <summary>False when the administrator turned off the scripts that the assistant writes.</summary>
+    ''' <summary>False when the administrator turned off the scripts that the assistant writes, or every script.</summary>
     Public Shared ReadOnly Property AssistantScriptsAllowed As Boolean
         Get
-            Return Allows(AssistantScripts)
+            Return Allows(AssistantScripts) AndAlso Allows(Scripts)
         End Get
     End Property
 
@@ -179,6 +194,68 @@ Public NotInheritable Class Policy
         End Get
     End Property
 
+    ''' <summary>False when the administrator turned off the online compound and property databases.</summary>
+    Public Shared ReadOnly Property OnlineDatabasesAllowed As Boolean
+        Get
+            Return Allows(OnlineDatabases)
+        End Get
+    End Property
+
+    ''' <summary>False when the administrator turned off the content that DWSIM downloads from the internet.</summary>
+    Public Shared ReadOnly Property OnlineContentAllowed As Boolean
+        Get
+            Return Allows(OnlineContent)
+        End Get
+    End Property
+
+    ''' <summary>False when the administrator turned off scripts.</summary>
+    Public Shared ReadOnly Property ScriptsAllowed As Boolean
+        Get
+            Return Allows(Scripts)
+        End Get
+    End Property
+
+    ''' <summary>False when the administrator lets DWSIM load plugins and extensions only from its installation folder.</summary>
+    Public Shared ReadOnly Property UserPluginsAllowed As Boolean
+        Get
+            Return Allows(UserPlugins)
+        End Get
+    End Property
+
+    ''' <summary>True when the administrator lets the servers of DWSIM accept connections only from this computer.</summary>
+    Public Shared ReadOnly Property ListenersLoopbackOnly As Boolean
+        Get
+            Select Case GetString(NetworkListeners).Trim().ToLowerInvariant()
+                Case "loopback", "localhost", "local", "127.0.0.1" : Return True
+                Case Else : Return False
+            End Select
+        End Get
+    End Property
+
+    ''' <summary>
+    ''' The address that a server should listen on: <paramref name="requested"/>, or the loopback address of the
+    ''' same family when the administrator lets the servers accept connections only from this computer.
+    ''' </summary>
+    Public Shared Function ListenAddress(requested As System.Net.IPAddress) As System.Net.IPAddress
+        If requested Is Nothing OrElse Not ListenersLoopbackOnly OrElse System.Net.IPAddress.IsLoopback(requested) Then Return requested
+        If requested.AddressFamily = System.Net.Sockets.AddressFamily.InterNetworkV6 Then Return System.Net.IPAddress.IPv6Loopback
+        Return System.Net.IPAddress.Loopback
+    End Function
+
+    ''' <summary>
+    ''' The host that a server should listen on: <paramref name="requested"/> (for example 0.0.0.0, *, + or a
+    ''' machine name), or 127.0.0.1 when the administrator lets the servers accept connections only from this
+    ''' computer. Localhost and loopback addresses are kept as they are.
+    ''' </summary>
+    Public Shared Function ListenHost(requested As String) As String
+        If Not ListenersLoopbackOnly Then Return requested
+        Dim host = If(requested, "").Trim().Trim("["c, "]"c)
+        If host.Equals("localhost", StringComparison.OrdinalIgnoreCase) Then Return requested
+        Dim ip As System.Net.IPAddress = Nothing
+        If System.Net.IPAddress.TryParse(host, ip) AndAlso System.Net.IPAddress.IsLoopback(ip) Then Return requested
+        Return "127.0.0.1"
+    End Function
+
     ''' <summary>
     ''' The environment variables that tell the assistant server about the policies, for the process that
     ''' DWSIM starts. The server also reads the policies itself, so these only make sure that a server
@@ -188,7 +265,7 @@ Public NotInheritable Class Policy
         Dim env As New Dictionary(Of String, String)
         If Not AssistantScriptsAllowed Then env("DWSIM_DISABLE_SCRIPTS") = "1"
         For Each name In Names
-            If name.StartsWith("Assistant", StringComparison.Ordinal) AndAlso IsSet(name) Then
+            If (name.StartsWith("Assistant", StringComparison.Ordinal) OrElse name = Scripts) AndAlso IsSet(name) Then
                 env("DWSIM_POLICY_" & name.ToUpperInvariant()) = GetString(name)
             End If
         Next

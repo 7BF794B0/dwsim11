@@ -9,6 +9,8 @@ Public Class DDBStructureParser
 
     Shared Function GetID(CAS As String) As String
 
+        Global.DWSIM.SharedClasses.PolicyGate.EnsureOnlineDatabases()
+
         Dim proxyObj As New WebProxy(Net.WebRequest.GetSystemWebProxy.GetProxy(New Uri("http://ddbonline.ddbst.com/OnlinePropertyEstimation/OnlineUNIFACGroupAssignmentSA.exe")))
         proxyObj.Credentials = CredentialCache.DefaultCredentials
 
@@ -46,6 +48,8 @@ Public Class DDBStructureParser
     End Function
 
     Shared Function GetData(ID As String) As Dictionary(Of String, List(Of String()))
+
+        Global.DWSIM.SharedClasses.PolicyGate.EnsureOnlineDatabases()
 
         Dim proxyObj As New WebProxy(Net.WebRequest.GetSystemWebProxy.GetProxy(New Uri("http://ddbonline.ddbst.com/OnlinePropertyEstimation/OnlineUNIFACGroupAssignmentSA.exe")))
         proxyObj.Credentials = CredentialCache.DefaultCredentials

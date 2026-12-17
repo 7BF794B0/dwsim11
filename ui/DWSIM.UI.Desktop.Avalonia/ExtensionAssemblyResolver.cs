@@ -48,16 +48,22 @@ internal static class ExtensionAssemblyResolver
     {
         if (_folders != null) return _folders;
 
+        // an administrator policy can keep the extensions to the installation folder
+        bool userFolders = GlobalSettings.Policy.UserPluginsAllowed;
+
         var folders = new List<string>();
         var overridden = Environment.GetEnvironmentVariable("DWSIM_EXTENDERS_DIR");
-        if (!string.IsNullOrEmpty(overridden)) folders.Add(overridden);
+        if (userFolders && !string.IsNullOrEmpty(overridden)) folders.Add(overridden);
 
         var exeDir = Path.GetDirectoryName(typeof(ExtensionAssemblyResolver).Assembly.Location) ?? AppContext.BaseDirectory;
         var roots = new List<string> { exeDir };
         var parent = Directory.GetParent(exeDir)?.FullName;
         if (parent != null) roots.Add(parent);
-        try { roots.Add(GlobalSettings.Settings.GetConfigFileDir()); }
-        catch { }
+        if (userFolders)
+        {
+            try { roots.Add(GlobalSettings.Settings.GetConfigFileDir()); }
+            catch { }
+        }
 
         foreach (var root in roots)
             foreach (var folder in FolderNames)

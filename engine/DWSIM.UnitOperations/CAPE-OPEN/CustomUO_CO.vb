@@ -170,6 +170,9 @@ Namespace UnitOperations.CAPEOPENWrappers
 
         Public Overrides Sub Calculate()
 
+            ' an administrator policy can turn off scripts, for the Python.NET interpreter as well
+            SharedClasses.PolicyGate.EnsureScripts()
+
             _interpreter = DirectCast(Me.Parameters(8), OptionParameter).Value
             _pythonpath = DirectCast(Me.Parameters(9), OptionParameter).Value
 

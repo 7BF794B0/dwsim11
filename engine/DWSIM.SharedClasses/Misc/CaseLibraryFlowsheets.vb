@@ -107,6 +107,7 @@ Public Class CaseLibraryFlowsheets
     End Function
 
     Friend Shared Function DownloadString(url As String, Optional accept As String = Nothing) As String
+        PolicyGate.EnsureOnlineContent()
         Dim target As New Uri(url)
         Dim request = DirectCast(WebRequest.Create(target), HttpWebRequest)
         request.Method = "GET"
@@ -146,6 +147,8 @@ Public Class CaseLibraryFlowsheets
     ''' and why; it is Nothing for a list just read. Throws, with the reason, when nothing can be read.
     ''' </summary>
     Public Shared Function GetCaseLibraryFlowsheets(ByRef note As String) As List(Of CaseLibraryFlowsheet)
+
+        PolicyGate.EnsureOnlineContent()
 
         note = Nothing
         Dim errors As New List(Of String)
@@ -327,6 +330,8 @@ Public Class CaseLibraryFlowsheets
     ''' already carries the .dwxmz / .dwxml extension, so the loader picks the reader from it.
     ''' </summary>
     Public Shared Function DownloadFlowsheet(downloadUrl As String, pa As Action(Of Integer)) As String
+
+        PolicyGate.EnsureOnlineContent()
 
         Dim target As New Uri(downloadUrl)
         Dim ext = Path.GetExtension(downloadUrl)

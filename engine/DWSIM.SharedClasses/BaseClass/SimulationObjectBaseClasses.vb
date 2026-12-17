@@ -570,6 +570,10 @@ Namespace UnitOperations
             If FlowSheet.FlowsheetOptions.ForceObjectSolving Then
                 Calculated = False
                 If OverrideCalculationRoutine Then
+                    ' a script of the flowsheet sets the routine; when a policy turns scripts off, the routine isn't set
+                    If CalculationRoutineOverride Is Nothing AndAlso Not GlobalSettings.Policy.ScriptsAllowed Then
+                        Throw New PolicyException(PolicyGate.ScriptsMessage)
+                    End If
                     CalculationRoutineOverride.Invoke()
                 Else
                     Calculate()

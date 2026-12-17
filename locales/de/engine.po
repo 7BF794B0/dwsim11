@@ -19555,6 +19555,18 @@ msgstr "Es ist reiner Stickstoff."
 msgid "It connects objects of the same system."
 msgstr "Es verbindet Objekte desselben Systems."
 
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to use the online databases."
+msgstr "Ihre Organisation erlaubt DWSIM nicht, die Online-Datenbanken zu verwenden."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow DWSIM to download content from the internet."
+msgstr "Ihre Organisation erlaubt DWSIM nicht, Inhalte aus dem Internet herunterzuladen."
+
+#: engine/DWSIM.SharedClasses/Policy/PolicyGate.vb
+msgid "Your organization doesn't allow scripts to run in DWSIM."
+msgstr "Ihre Organisation erlaubt nicht, Skripte in DWSIM auszuführen."
+
 #: engine/DWSIM.SharedClasses/ProcessCatalog/ProcessCatalog.vb
 #, csharp-format
 msgid "The sample isn't in the samples folder: {0}"

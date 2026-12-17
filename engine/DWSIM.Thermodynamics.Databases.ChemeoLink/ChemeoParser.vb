@@ -145,6 +145,8 @@ Public Class ChemeoParser
 
     Private Shared Async Function GetResponse(url As String) As Task(Of HttpResponseMessage)
 
+        Global.DWSIM.SharedClasses.PolicyGate.EnsureOnlineDatabases()
+
         Dim siteUri As Uri = New Uri(url)
 
         ' GetSystemWebProxy().GetProxy() returns Nothing when there is no system proxy (the norm

@@ -1184,7 +1184,8 @@ public partial class MainWindow : Window
 
         // 2. plugins/ in the user config directory
         var configPlugins = Path.Combine(GlobalSettings.Settings.GetConfigFileDir(), "plugins");
-        if (Directory.Exists(configPlugins))
+        // an administrator policy can keep the plugins to the installation folder
+        if (GlobalSettings.Policy.UserPluginsAllowed && Directory.Exists(configPlugins))
         {
             foreach (var fi in new DirectoryInfo(configPlugins).GetFiles("*.*", SearchOption.TopDirectoryOnly))
             {
@@ -1236,12 +1237,14 @@ public partial class MainWindow : Window
     {
         var exeDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!;
 
-        var candidates = new[]
+        var candidates = new List<string>
         {
             Path.Combine(exeDir, name),
-            Path.Combine(Directory.GetParent(exeDir)?.FullName ?? exeDir, name),
-            Path.Combine(GlobalSettings.Settings.GetConfigFileDir(), name)
+            Path.Combine(Directory.GetParent(exeDir)?.FullName ?? exeDir, name)
         };
+        // an administrator policy can keep the extensions to the installation folder
+        if (GlobalSettings.Policy.UserPluginsAllowed)
+            candidates.Add(Path.Combine(GlobalSettings.Settings.GetConfigFileDir(), name));
 
         return candidates.FirstOrDefault(Directory.Exists) ?? candidates[0];
     }
@@ -1253,7 +1256,7 @@ public partial class MainWindow : Window
     private static string GetExtendersDirectory()
     {
         var overridden = Environment.GetEnvironmentVariable("DWSIM_EXTENDERS_DIR");
-        if (!string.IsNullOrEmpty(overridden)) return overridden;
+        if (GlobalSettings.Policy.UserPluginsAllowed && !string.IsNullOrEmpty(overridden)) return overridden;
 
         return GetExtensionDirectory("extenders");
     }

@@ -29,6 +29,7 @@ Public Class FOSSEEFlowsheets
     End Sub
 
     Private Shared Function DownloadBytes(url As String, proxy As IWebProxy) As Byte()
+        PolicyGate.EnsureOnlineContent()
         Dim request = DirectCast(WebRequest.Create(url), HttpWebRequest)
         request.Method = "GET"
         request.Timeout = 30000
@@ -53,6 +54,8 @@ Public Class FOSSEEFlowsheets
     Public Shared Property ConfirmAbstractFileDeletion As Func(Of String, Boolean)
 
     Public Shared Function GetFOSSEEFlowsheets() As List(Of FOSSEEFlowsheet)
+
+        PolicyGate.EnsureOnlineContent()
 
         ' https, not http: the site 301s to it anyway, and Android refuses cleartext outright since
         ' API 28 - so on a phone the plain-http request never left the device.
@@ -102,6 +105,8 @@ Public Class FOSSEEFlowsheets
     End Function
 
     Public Shared Function GetFOSSEEFlowsheetInfo(address As String) As FOSSEEFlowsheet
+
+        PolicyGate.EnsureOnlineContent()
 
         Dim website As String = "https://dwsim.fossee.in/flowsheeting-project/completed-flowsheet"
 
@@ -220,6 +225,8 @@ Public Class FOSSEEFlowsheets
     End Function
 
     Public Shared Function DownloadFlowsheet(address As String, pa As Action(Of Integer)) As String
+
+        PolicyGate.EnsureOnlineContent()
 
         Dim wc As New WebClient()
 

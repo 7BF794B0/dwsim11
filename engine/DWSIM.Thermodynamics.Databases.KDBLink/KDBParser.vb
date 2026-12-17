@@ -10,6 +10,8 @@ Public Class KDBParser
 
     Private Shared Function CreateHttpClient() As HttpClient
 
+        Global.DWSIM.SharedClasses.PolicyGate.EnsureOnlineDatabases()
+
         Dim siteUri As New Uri(BaseUrl)
         Dim proxyUri As Uri = Net.WebRequest.GetSystemWebProxy.GetProxy(siteUri)
 

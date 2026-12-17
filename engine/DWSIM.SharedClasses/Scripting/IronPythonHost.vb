@@ -32,6 +32,9 @@ Namespace Scripting
         ''' </summary>
         Public Sub Prepare(engine As Microsoft.Scripting.Hosting.ScriptEngine)
 
+            ' every embedded engine comes through here, so an administrator policy that turns off scripts stops them all
+            Global.DWSIM.SharedClasses.PolicyGate.EnsureScripts()
+
             If engine Is Nothing Then Exit Sub
 
             AddStandardLibraryPaths(engine)

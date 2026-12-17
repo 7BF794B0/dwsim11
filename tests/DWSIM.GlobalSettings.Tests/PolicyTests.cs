@@ -131,6 +131,60 @@ namespace DWSIM.GlobalSettings.Tests
         }
 
         [Test]
+        public void NetworkScriptAndPluginPoliciesTurnTheirFeaturesOff()
+        {
+            Load("[Policy]", "OnlineDatabases = 0", "OnlineContent = no", "Scripts = 0", "UserPlugins = false");
+
+            Assert.That(Policy.OnlineDatabasesAllowed, Is.False);
+            Assert.That(Policy.OnlineContentAllowed, Is.False);
+            Assert.That(Policy.ScriptsAllowed, Is.False);
+            Assert.That(Policy.UserPluginsAllowed, Is.False);
+            // turning every script off turns off the assistant's scripts too, and the assistant hears about it
+            Assert.That(Policy.AssistantScriptsAllowed, Is.False);
+            var env = Policy.AssistantEnvironment();
+            Assert.That(env["DWSIM_DISABLE_SCRIPTS"], Is.EqualTo("1"));
+            Assert.That(env["DWSIM_POLICY_SCRIPTS"], Is.EqualTo("0"));
+            Assert.That(env.ContainsKey("DWSIM_POLICY_ONLINEDATABASES"), Is.False);
+        }
+
+        [Test]
+        public void WithoutTheListenersPolicyServersListenWhereTheyAsk()
+        {
+            Load("[Policy]", "UpdateCheck = 0");
+
+            Assert.That(Policy.ListenersLoopbackOnly, Is.False);
+            Assert.That(Policy.ListenAddress(System.Net.IPAddress.Any), Is.EqualTo(System.Net.IPAddress.Any));
+            Assert.That(Policy.ListenHost("0.0.0.0"), Is.EqualTo("0.0.0.0"));
+            Assert.That(Policy.ListenHost("+"), Is.EqualTo("+"));
+        }
+
+        [Test]
+        public void TheLoopbackPolicyKeepsServersOnThisComputer()
+        {
+            Load("[Policy]", "NetworkListeners = Loopback");
+
+            Assert.That(Policy.ListenersLoopbackOnly, Is.True);
+            Assert.That(Policy.ListenAddress(System.Net.IPAddress.Any), Is.EqualTo(System.Net.IPAddress.Loopback));
+            Assert.That(Policy.ListenAddress(System.Net.IPAddress.IPv6Any), Is.EqualTo(System.Net.IPAddress.IPv6Loopback));
+            Assert.That(Policy.ListenAddress(System.Net.IPAddress.Parse("192.168.1.20")), Is.EqualTo(System.Net.IPAddress.Loopback));
+            Assert.That(Policy.ListenAddress(System.Net.IPAddress.Loopback), Is.EqualTo(System.Net.IPAddress.Loopback));
+            Assert.That(Policy.ListenHost("0.0.0.0"), Is.EqualTo("127.0.0.1"));
+            Assert.That(Policy.ListenHost("+"), Is.EqualTo("127.0.0.1"));
+            Assert.That(Policy.ListenHost("server01"), Is.EqualTo("127.0.0.1"));
+            Assert.That(Policy.ListenHost("localhost"), Is.EqualTo("localhost"));
+            Assert.That(Policy.ListenHost("::1"), Is.EqualTo("::1"));
+        }
+
+        [Test]
+        public void AnyOtherListenersValueLeavesTheServersAlone()
+        {
+            Load("[Policy]", "NetworkListeners = Any");
+
+            Assert.That(Policy.ListenersLoopbackOnly, Is.False);
+            Assert.That(Policy.ListenAddress(System.Net.IPAddress.Any), Is.EqualTo(System.Net.IPAddress.Any));
+        }
+
+        [Test]
         public void ParseBooleanReadsTheUsualForms()
         {
             Assert.That(Policy.ParseBoolean("1"), Is.True);

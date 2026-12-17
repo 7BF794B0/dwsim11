@@ -180,7 +180,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
         public void Start()
         {
             if (running) return;
-            listener = new TcpListener(ListenAddress, ListenPort);
+            // an administrator policy can keep the servers of DWSIM to this computer
+            listener = new TcpListener(DWSIM.GlobalSettings.Policy.ListenAddress(ListenAddress), ListenPort);
             listener.Start();
             Port = ((IPEndPoint)listener.LocalEndpoint).Port;
             running = true;
