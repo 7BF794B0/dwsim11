@@ -826,7 +826,7 @@ Namespace Reactors
                 external.InitializeODEs(AddressOf ODEFunc, initial.Length, 0.0, initial)
                 external.Solve(initial, 0.0, 0.01 * interval, interval,
                                Sub(x, y)
-                                   If Abs(x - interval) <= 1.0E-12 * interval Then outlet = DirectCast(y.Clone(), Double())
+                                   If Abs(x - interval) <= 1.0E-12 * interval Then outlet = DirectCast(y?.Clone(), Double())
                                End Sub, 0.00000001)
             Else
                 Select Case InternalSolver
