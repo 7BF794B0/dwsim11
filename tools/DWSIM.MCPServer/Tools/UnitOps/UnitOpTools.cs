@@ -8,6 +8,10 @@ using DWSIM.Interfaces.Enums;
 using DWSIM.Automation.FluentAPI;
 using DWSIM.MCPServer.Sessions;
 using FluentFlowsheet = DWSIM.Automation.FluentAPI.Flowsheet;
+using Column = DWSIM.UnitOperations.UnitOperations.Column;
+using DistillationColumn = DWSIM.UnitOperations.UnitOperations.DistillationColumn;
+using AbsorptionColumn = DWSIM.UnitOperations.UnitOperations.AbsorptionColumn;
+using StreamInformation = DWSIM.UnitOperations.UnitOperations.Auxiliary.SepOps.StreamInformation;
 
 namespace DWSIM.MCPServer.Tools.UnitOps
 {
@@ -212,8 +216,25 @@ namespace DWSIM.MCPServer.Tools.UnitOps
             if (obj == null)
                 throw new ArgumentException($"There isn't a unit operation with tag or id '{name}'.");
 
-            var applied = PropertySetter.Apply(obj, AsValues(properties),
-                                               fs.Inner.FlowsheetOptions.SelectedUnitSystem);
+            var values = AsValues(properties).ToList();
+            var applied = new List<string>();
+
+            // A column's stage count is not a plain number: the stages, their estimates and the feeds that point
+            // at them have to follow it. Setting the property alone leaves the old stage list in place, so the
+            // count and the stages disagree and a feed can't be put on the new stages.
+            if (obj is Column column)
+            {
+                var stageCount = values.FirstOrDefault(v => IsStageCountName(v.Key));
+                if (stageCount.Key != null)
+                {
+                    column.SetNumberOfStages(Convert.ToInt32(stageCount.Value));
+                    applied.Add($"{stageCount.Key} = {column.Stages.Count}");
+                    values.RemoveAll(v => IsStageCountName(v.Key));
+                }
+            }
+
+            applied.AddRange(PropertySetter.Apply(obj, values,
+                                                  fs.Inner.FlowsheetOptions.SelectedUnitSystem));
 
             return new JObject
             {
@@ -337,6 +358,209 @@ namespace DWSIM.MCPServer.Tools.UnitOps
 
             try { return Convert.ToInt32(property.GetValue(obj)); }
             catch (Exception) { return -1; }
+        }
+
+        private static bool IsStageCountName(string name) =>
+            string.Equals(name, "NumberOfStages", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(name, "Number of Stages", StringComparison.OrdinalIgnoreCase);
+
+        [McpTool("dwsim_column_connect",
+            "Connect a stream to a column (DistillationColumn or AbsorptionColumn) and tell the column which stage it " +
+            "belongs to. A column solves only the streams in its own stream list, so a stream joined with " +
+            "dwsim_unitop_connect alone is drawn but not used; this tool adds it to that list, or moves it to " +
+            "another stage if it is there already. Roles: feed (needs stage), top_product (absorber overhead), " +
+            "vapor_product and distillate (distillation column top), bottoms, condenser_duty and reboiler_duty " +
+            "(energy streams). Stages are named as the editor names them: Stage1 is the top stage (the condenser, " +
+            "when there is one) and StageN the bottom one; '5' and 'Stage5' are the same stage.")]
+        public JObject ColumnConnect(
+            [McpParam("Flowsheet handle")] string flowsheet_id,
+            [McpParam("Column tag")] string column,
+            [McpParam("Stream tag")] string stream,
+            [McpParam("feed, top_product, vapor_product, distillate, bottoms, condenser_duty or reboiler_duty")] string role,
+            [McpParam("Stage of a feed, as 'Stage5' or 5 (Stage1 is the top). Products and duties go to the top or the bottom stage by themselves.", Required = false)] string stage = null,
+            [McpParam("For a feed: 'above' (default) or 'below' the stage", Required = false)] string position = null)
+        {
+            var fs = _sessions.GetFlowsheet(flowsheet_id);
+            var col = FindByTag(fs, column, "unit operation") as Column
+                      ?? throw new ArgumentException($"'{column}' isn't a column. This tool takes a DistillationColumn or an AbsorptionColumn.");
+            var s = FindByTag(fs, stream, "stream");
+            var key = (role ?? "").Trim().ToLowerInvariant();
+
+            bool energy = key == "condenser_duty" || key == "reboiler_duty";
+            bool intoColumn = key == "feed" || key == "reboiler_duty";
+            StreamInformation.Behavior behavior;
+            int stageIndex;
+
+            switch (key)
+            {
+                case "feed":
+                    if (string.IsNullOrWhiteSpace(stage))
+                        throw new ArgumentException($"A feed needs a stage: Stage1 (top) to Stage{col.Stages.Count} (bottom).");
+                    behavior = StreamInformation.Behavior.Feed;
+                    stageIndex = StageIndex(col, stage);
+                    break;
+                case "top_product":
+                case "vapor_product":
+                    if (key == "top_product" && col is DistillationColumn)
+                        throw new ArgumentException("A distillation column's top product is a 'distillate' (liquid) or a 'vapor_product'.");
+                    if (key == "vapor_product" && !(col is DistillationColumn))
+                        throw new ArgumentException("An absorption column's overhead is its 'top_product'.");
+                    behavior = StreamInformation.Behavior.OverheadVapor;
+                    stageIndex = 0;
+                    break;
+                case "distillate":
+                    if (!(col is DistillationColumn))
+                        throw new ArgumentException("Only a distillation column has a distillate; an absorption column's overhead is its 'top_product'.");
+                    behavior = StreamInformation.Behavior.Distillate;
+                    stageIndex = 0;
+                    break;
+                case "condenser_duty":
+                    behavior = StreamInformation.Behavior.Distillate;
+                    stageIndex = 0;
+                    break;
+                case "bottoms":
+                case "reboiler_duty":
+                    behavior = StreamInformation.Behavior.BottomsLiquid;
+                    stageIndex = col.Stages.Count - 1;
+                    break;
+                default:
+                    throw new ArgumentException($"'{role}' isn't a column role. Use feed, top_product, vapor_product, distillate, bottoms, condenser_duty or reboiler_duty.");
+            }
+
+            bool isEnergyStream = s.GraphicObject.ObjectType == ObjectType.EnergyStream;
+            if (energy != isEnergyStream)
+                throw new ArgumentException(energy
+                    ? $"{stream} is a material stream; a {key} is an energy stream."
+                    : $"{stream} is an energy stream; a {key} is a material stream.");
+
+            var where = StreamInformation.Position.Above;
+            if (!string.IsNullOrWhiteSpace(position))
+            {
+                if (string.Equals(position.Trim(), "below", StringComparison.OrdinalIgnoreCase)) where = StreamInformation.Position.Below;
+                else if (!string.Equals(position.Trim(), "above", StringComparison.OrdinalIgnoreCase))
+                    throw new ArgumentException($"'{position}' isn't a position: use 'above' or 'below'.");
+            }
+
+            var list = energy ? col.EnergyStreams : col.MaterialStreams;
+            var info = list.Values.FirstOrDefault(i => i.StreamID == s.Name);
+
+            // a stream drawn into the column can't become one of its products, nor the other way round
+            if (info != null && IsAttachedTo(s, col, !intoColumn))
+                throw new ArgumentException($"{stream} is connected to {column} as {info.StreamBehavior} " +
+                                            $"{(intoColumn ? "(a stream leaving the column)" : "(a stream entering the column)")}, " +
+                                            $"so it can't be its {key}. Use another stream for the {key}.");
+
+            if (info == null)
+            {
+                var other = AttachedElsewhere(s, col, intoColumn);
+                if (other != null)
+                    throw new ArgumentException($"{stream} is already connected to {other}, so it can't also be {column}'s {key}.");
+
+                if (IsAttachedTo(s, col, intoColumn))
+                {
+                    // drawn already (by dwsim_unitop_connect): the column only lacks the entry in its stream list
+                    info = new StreamInformation { ID = s.Name, StreamID = s.Name };
+                    list.Add(info.ID, info);
+                }
+                else
+                {
+                    ConnectThroughEngine(col, s, key, stageIndex);
+                    info = list.Values.FirstOrDefault(i => i.StreamID == s.Name)
+                           ?? throw new InvalidOperationException($"{column} took {stream} but didn't list it among its streams.");
+                }
+            }
+
+            info.StreamType = energy ? StreamInformation.Type.Energy : StreamInformation.Type.Material;
+            info.StreamBehavior = behavior;
+            info.AssociatedStage = col.Stages[stageIndex].ID;
+            if (key == "feed") info.StreamPosition = where;
+
+            return new JObject
+            {
+                ["column"] = column,
+                ["connected"] = $"{stream} as {key} on {col.Stages[stageIndex].Name}",
+                ["streams"] = ColumnStreamList(fs, col)
+            };
+        }
+
+        /// <summary>The zero-based index of a stage given as the editor names it ("Stage5") or by its number (5).</summary>
+        private static int StageIndex(Column col, string stage)
+        {
+            var text = stage.Trim();
+            if (int.TryParse(text, out int number))
+            {
+                if (number < 1 || number > col.Stages.Count)
+                    throw new ArgumentException($"The column has stages 1 to {col.Stages.Count}; {number} isn't one of them.");
+                return number - 1;
+            }
+            return col.StageIndexOf(text);
+        }
+
+        /// <summary>Whether the stream is already drawn into (or out of) the column.</summary>
+        private static bool IsAttachedTo(ISimulationObject stream, Column col, bool intoColumn)
+        {
+            var g = stream.GraphicObject;
+            var c = intoColumn ? g.OutputConnectors[0] : g.InputConnectors[0];
+            if (!c.IsAttached) return false;
+            var other = intoColumn ? c.AttachedConnector?.AttachedTo : c.AttachedConnector?.AttachedFrom;
+            return other != null && other.Name == col.GraphicObject.Name;
+        }
+
+        /// <summary>The tag of the unit the stream is already drawn into (or out of), when that isn't the column; null otherwise.</summary>
+        private static string AttachedElsewhere(ISimulationObject stream, Column col, bool intoColumn)
+        {
+            var g = stream.GraphicObject;
+            var c = intoColumn ? g.OutputConnectors[0] : g.InputConnectors[0];
+            if (!c.IsAttached) return null;
+            var other = intoColumn ? c.AttachedConnector?.AttachedTo : c.AttachedConnector?.AttachedFrom;
+            return other != null && other.Name != col.GraphicObject.Name ? other.Tag : null;
+        }
+
+        /// <summary>Connects a stream that isn't drawn yet through the column's own methods, which draw it and list it.</summary>
+        private static void ConnectThroughEngine(Column col, ISimulationObject s, string key, int stageIndex)
+        {
+            if (col is DistillationColumn dc)
+            {
+                switch (key)
+                {
+                    case "feed": dc.ConnectFeed(s, stageIndex); return;
+                    case "vapor_product": dc.ConnectVaporProduct(s); return;
+                    case "distillate": dc.ConnectDistillate(s); return;
+                    case "bottoms": dc.ConnectBottoms(s); return;
+                    case "condenser_duty": dc.ConnectCondenserDuty(s); return;
+                    case "reboiler_duty": dc.ConnectReboilerDuty(s); return;
+                }
+            }
+            else if (col is AbsorptionColumn ac)
+            {
+                switch (key)
+                {
+                    case "feed": ac.ConnectFeed(s, stageIndex); return;
+                    case "top_product": ac.ConnectTopProduct(s); return;
+                    case "bottoms": ac.ConnectBottoms(s); return;
+                }
+            }
+            throw new ArgumentException($"{col.GraphicObject.Tag} doesn't take a stream as {key}.");
+        }
+
+        /// <summary>The column's stream list as the editor shows it: stream, role and stage.</summary>
+        private static JArray ColumnStreamList(FluentFlowsheet fs, Column col)
+        {
+            var arr = new JArray();
+            foreach (var info in col.MaterialStreams.Values.Concat(col.EnergyStreams.Values))
+            {
+                var stg = col.Stages.FirstOrDefault(st => st.ID == info.AssociatedStage);
+                fs.Inner.SimulationObjects.TryGetValue(info.StreamID, out var so);
+                arr.Add(new JObject
+                {
+                    ["stream"] = so?.GraphicObject?.Tag ?? info.StreamID,
+                    ["role"] = info.StreamBehavior.ToString(),
+                    ["type"] = info.StreamType.ToString(),
+                    ["stage"] = stg?.Name ?? "(none)",
+                    ["position"] = info.StreamPosition.ToString()
+                });
+            }
+            return arr;
         }
 
         [McpTool("dwsim_unitop_list_types", "List all available unit operation types that can be used with dwsim_unitop_add.")]
