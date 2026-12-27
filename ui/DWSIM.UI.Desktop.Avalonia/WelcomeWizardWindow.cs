@@ -865,7 +865,9 @@ internal sealed class WelcomeWizardWindow : Window
             switch (f.Style)
             {
                 case WizardChoiceStyle.List:
-                    _combo = new ComboBox { Width = S(420), HorizontalAlignment = HorizontalAlignment.Left };
+                    // as wide as the longest option and the arrow, from the width of the unit lists up to the width of a long title
+                    var widest = f.Options.Count == 0 ? 0 : f.Options.Max(o => TextWidth(o.Title));
+                    _combo = new ComboBox { Width = Math.Clamp(widest + S(56), S(110), S(420)), HorizontalAlignment = HorizontalAlignment.Left };
                     foreach (var o in f.Options)
                         _combo.Items.Add(new ComboBoxItem { Content = o.Title, IsEnabled = o.Enabled });
                     _combo.SelectedIndex = f.Options.FindIndex(o => o.Value == f.Value);
