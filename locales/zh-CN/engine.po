@@ -25763,6 +25763,21 @@ msgstr "输入反应器中的催化剂量（仅适用于HetCat反应）。"
 msgid "With a single outlet, mixture-phase reactions take place in the reactor volume plus the headspace when True, or in the reactor volume only when False. New reactors use False; files saved before this option keep True."
 msgstr "只有一个出口时，若为True，混合相反应发生在反应器体积加顶部空间内；若为False，仅发生在反应器体积内。新反应器使用False；在此选项出现之前保存的文件保持True。"
 
+#: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
+#, csharp-format
+msgid "RK45 stopped at x = {0} before reaching x = {1}."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
+#, csharp-format
+msgid "RK45 encountered NaN or infinity at x = {0} with step size {1}."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
+#, csharp-format
+msgid "The initial state or derivative of RK45 contains NaN or infinity at x = {0}."
+msgstr ""
+
 #: engine/DWSIM.UnitOperations/Reactors/EquationOriented.vb
 #, csharp-format
 msgid "{0}: doesn't have any products"

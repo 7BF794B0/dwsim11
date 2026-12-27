@@ -25799,6 +25799,21 @@ msgstr "Informe a quantidade de catalisador no reator (somente para reações He
 msgid "With a single outlet, mixture-phase reactions take place in the reactor volume plus the headspace when True, or in the reactor volume only when False. New reactors use False; files saved before this option keep True."
 msgstr "Com uma única saída, as reações na fase mistura ocorrem no volume do reator mais o espaço livre superior quando True, ou somente no volume do reator quando False. Reatores novos usam False; arquivos salvos antes desta opção mantêm True."
 
+#: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
+#, csharp-format
+msgid "RK45 stopped at x = {0} before reaching x = {1}."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
+#, csharp-format
+msgid "RK45 encountered NaN or infinity at x = {0} with step size {1}."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
+#, csharp-format
+msgid "The initial state or derivative of RK45 contains NaN or infinity at x = {0}."
+msgstr ""
+
 #: engine/DWSIM.UnitOperations/Reactors/EquationOriented.vb
 #, csharp-format
 msgid "{0}: doesn't have any products"
