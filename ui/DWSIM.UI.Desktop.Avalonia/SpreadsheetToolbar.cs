@@ -33,6 +33,7 @@ public sealed class SpreadsheetToolbar : DockPanel
     private readonly TextBox _address;
     private readonly TextBox _formula;
     private readonly ComboBox _sheets;
+    private readonly ComboBox _decimals;
 
     /// <summary>Keeps writing the cell back while the bar is being filled from it.</summary>
     private bool _reading;
@@ -88,7 +89,7 @@ public sealed class SpreadsheetToolbar : DockPanel
 
         format.Children.Add(Label("Decimals"));
 
-        var decimals = new ComboBox
+        var decimals = _decimals = new ComboBox
         {
             ItemsSource = new[] { "General", "0", "1", "2", "3", "4", "6", "8" },
             SelectedIndex = 0,
@@ -259,6 +260,7 @@ public sealed class SpreadsheetToolbar : DockPanel
             _editing = null;
 
             var cell = sheet.GetCell(pos);
+            ShowDecimals(sheet, cell);
             if (cell == null) { _formula.Text = ""; return; }
 
             _formula.Text = string.IsNullOrEmpty(cell.Formula)
@@ -421,14 +423,34 @@ public sealed class SpreadsheetToolbar : DockPanel
         });
     }
 
+    /// <summary>
+    /// Shows the decimals of the selected cell in the list, so that a pick that would change the cell is a change of
+    /// selection. For a range of cells, or decimals that the list doesn't have, the list shows none.
+    /// </summary>
+    private void ShowDecimals(Worksheet sheet, Cell cell)
+    {
+        if (_decimals == null) return;
+
+        var range = sheet.SelectionRange;
+        if (range.Rows != 1 || range.Cols != 1) { _decimals.SelectedIndex = -1; return; }
+
+        if (cell == null || cell.DataFormat != CellDataFormatFlag.Number) { _decimals.SelectedIndex = 0; return; }
+
+        int[] places = { -1, 0, 1, 2, 3, 4, 6, 8 };
+        int index = -1;
+        if (cell.DataFormatArgs is NumberDataFormatter.NumberFormatArgs args)
+            index = Array.IndexOf(places, (int)args.DecimalPlaces);
+        _decimals.SelectedIndex = index;
+    }
+
     private void SetNumberFormat(int index)
     {
-        if (_reading) return;
+        if (_reading || index < 0) return;
 
         var sheet = Sheet;
         if (sheet == null) return;
 
-        if (index <= 0)
+        if (index == 0)
         {
             sheet.SetRangeDataFormat(sheet.SelectionRange, CellDataFormatFlag.General, null);
             return;
@@ -451,6 +473,13 @@ public sealed class SpreadsheetToolbar : DockPanel
         if (sheet == null) return;
 
         sheet.SetRangeDataFormat(sheet.SelectionRange, format, null);
+
+        try
+        {
+            _reading = true;
+            ShowDecimals(sheet, sheet.GetCell(sheet.SelectionRange.StartPos));
+        }
+        finally { _reading = false; }
     }
 
     private void Merge(bool merge)
