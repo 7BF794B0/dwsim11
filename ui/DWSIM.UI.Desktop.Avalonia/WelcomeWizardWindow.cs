@@ -343,7 +343,20 @@ internal sealed class WelcomeWizardWindow : Window
         string? msg = null;
         var target = _nav.JumpTarget(st, ref msg);
         if (target != null && target != _current) ShowStep(target);
-        if (msg != null) _error.Text = msg;
+        if (msg == null) return;
+        if (target == null || target == _current) ShowCheckMessage(msg);
+        else _error.Text = msg;
+    }
+
+    /// <summary>
+    /// Shows the message of a check that failed on the step in view. The check may have changed fields, for example
+    /// to put the data set with the error in the table, so the views of the step are updated first.
+    /// </summary>
+    private void ShowCheckMessage(string msg)
+    {
+        RefreshViews();
+        UpdateVisibility();
+        _error.Text = msg;
     }
 
     private async Task GoNextAsync()
@@ -358,7 +371,7 @@ internal sealed class WelcomeWizardWindow : Window
         var msg = _current.Check();
         if (msg != null)
         {
-            _error.Text = msg;
+            ShowCheckMessage(msg);
             return;
         }
         if (!_nav.IsLast())
@@ -1045,7 +1058,8 @@ internal sealed class WelcomeWizardWindow : Window
             };
             _box.TextChanged += (_, _) =>
             {
-                if (_updating) return;
+                // the box also raises the event, later, for the text it was built with, which isn't an edit
+                if (_updating || _box.Text == Format(FromSI(_unit, f.Value))) return;
                 f.Value = ToSI(_unit, Parse(_box.Text));
                 Changed();
             };
