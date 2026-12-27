@@ -13,11 +13,18 @@ Public Class KDBParser
         Global.DWSIM.SharedClasses.PolicyGate.EnsureOnlineDatabases()
 
         Dim siteUri As New Uri(BaseUrl)
-        Dim proxyUri As Uri = Net.WebRequest.GetSystemWebProxy.GetProxy(siteUri)
+
+        ' On .NET 10, GetProxy returns Nothing when the computer doesn't use a proxy, while .NET Framework
+        ' returns the site itself.
+        Dim proxyUri As Uri = Nothing
+        Try
+            proxyUri = Net.WebRequest.GetSystemWebProxy().GetProxy(siteUri)
+        Catch
+        End Try
 
         Dim handler As New HttpClientHandler()
 
-        If Not siteUri.AbsolutePath = proxyUri.AbsolutePath Then
+        If proxyUri IsNot Nothing AndAlso Not siteUri.AbsolutePath = proxyUri.AbsolutePath Then
             Dim proxyObj As New WebProxy(proxyUri)
             proxyObj.Credentials = CredentialCache.DefaultCredentials
             handler.Proxy = proxyObj
