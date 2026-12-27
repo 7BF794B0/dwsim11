@@ -28252,6 +28252,11 @@ msgid "Calculation did not converge in 100 iteratons."
 msgstr "Le calcul n'a pas convergé en 100 itérations."
 
 #: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
+#, csharp-format
+msgid "The LMTD correction factor F doesn't exist for {0} shell passes in series at the outlet temperatures of the result (R = {1}, P = {2}), so this arrangement can't reach them. Add shells in series or change the geometry of the exchanger."
+msgstr "Le facteur de correction F de la DTLM n'existe pas pour {0} passes côté calandre en série aux températures de sortie du résultat (R = {1}, P = {2}), donc cette disposition ne peut pas les atteindre. Ajoutez des calandres en série ou modifiez la géométrie de l'échangeur."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Invalid Heat Loss."
 msgstr "Perte de chaleur non valide."
 

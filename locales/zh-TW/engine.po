@@ -28215,6 +28215,11 @@ msgid "Calculation did not converge in 100 iteratons."
 msgstr "計算在 100 次迭代內未收斂。"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
+#, csharp-format
+msgid "The LMTD correction factor F doesn't exist for {0} shell passes in series at the outlet temperatures of the result (R = {1}, P = {2}), so this arrangement can't reach them. Add shells in series or change the geometry of the exchanger."
+msgstr "在結果的出口溫度下，{0} 個串聯殼程不存在 LMTD 校正因子 F（R = {1}，P = {2}），因此該配置無法達到這些溫度。請增加串聯殼體或修改熱交換器的幾何結構。"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Invalid Heat Loss."
 msgstr "熱損失無效。"
 

@@ -3218,6 +3218,14 @@ Namespace UnitOperations
                     tmp2 = StInHot.PropertyPackage.CalculateEquilibrium2(FlashCalculationType.PressureEnthalpy, Ph2, Hh2, 0.0)
                     Th2 = tmp2.CalculatedTemperature
 
+                    ' An iteration may pass through temperatures where F doesn't exist and keep the previous F. If F doesn't
+                    ' exist at the converged temperatures either, the shells can't reach them, and the result is rejected.
+                    If Double.IsNaN(STCorrectionFactor(Tc1, Tc2, Th1, Th2, Double.NaN, R, P)) Then
+                        Dim nShellPasses As Integer = CInt(Math.Max(1.0, STProperties.Shell_NumberOfShellsInSeries * STProperties.Shell_NumberOfPasses))
+                        Throw New Exception(L10n.T("The LMTD correction factor F doesn't exist for {0} shell passes in series at the outlet temperatures of the result (R = {1}, P = {2}), so this arrangement can't reach them. Add shells in series or change the geometry of the exchanger.",
+                                                   nShellPasses, R.ToString("0.000"), P.ToString("0.000")))
+                    End If
+
             End Select
 
             CheckSpec(Tc2, True, "cold stream outlet temperature")
