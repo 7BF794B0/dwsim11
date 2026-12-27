@@ -2822,19 +2822,30 @@ public partial class FlowsheetView : UserControl
     private void HandleDelete()
     {
         if (_surface == null || _flowsheet == null) return;
-        var obj = _surface.SelectedObject;
-        if (obj == null) return;
 
-        var tag = obj.Tag;
+        // The whole selection, not only the object under the last click: Ctrl+click, a rubber-band selection and
+        // Select All fill SelectedObjects, and Delete has to take all of them away, not just one.
+        var objects = _surface.SelectedObjects.Values
+            .Where(o => o != null && !o.IsConnector)
+            .Distinct()
+            .ToList();
+        if (objects.Count == 0 && _surface.SelectedObject != null && !_surface.SelectedObject.IsConnector)
+            objects.Add(_surface.SelectedObject);
+        if (objects.Count == 0) return;
+
+        var tags = objects.Select(o => o.Tag).ToList();
+
         // Route deletion through the flowsheet's own logic (the same path the WinForms edition uses).
         // It disconnects every attached input/output/energy port, removes the connection lines, clears
         // any spec/adjust/PID references and drops the object from both the simulation-object and
         // graphic-object dictionaries. The previous surface-only delete left ports occupied and the
         // connection lines still drawn on the canvas.
-        _flowsheet.DeleteSelectedObject(this, EventArgs.Empty, obj, confirmation: false, triggercalc: false);
+        _flowsheet.DeleteSelectedObjects(objects, confirmation: false, triggercalc: false);
         Canvas.Refresh();
         UpdateResultsPanel();
-        AppendLog(L10n.T("Deleted '{0}'.", tag));
+        AppendLog(tags.Count == 1
+            ? L10n.T("Deleted '{0}'.", tags[0])
+            : L10n.N("Deleted {0} object.", "Deleted {0} objects.", tags.Count, tags.Count));
     }
 
     private void HandleConnectClick()

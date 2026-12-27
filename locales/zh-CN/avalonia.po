@@ -4871,6 +4871,12 @@ msgstr "运行{0}出错：{1}"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
+msgid "Deleted {0} object."
+msgid_plural "Deleted {0} objects."
+msgstr[0] ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
+#, csharp-format
 msgid "{0} object: moved to the system {1}."
 msgid_plural "{0} objects: moved to the system {1}."
 msgstr[0] "{0} 个对象:已移至系统 {1}。"

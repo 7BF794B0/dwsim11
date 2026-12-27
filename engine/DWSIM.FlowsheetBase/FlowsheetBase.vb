@@ -568,6 +568,58 @@ Imports DWSIM.Localization
 
     End Sub
 
+    ''' <summary>
+    ''' Deletes every object of a selection, as one undo step. This is what the Delete command acts on when the
+    ''' user selects more than one object on the flowsheet.
+    ''' </summary>
+    ''' <param name="objs">The graphic objects to delete. Connectors are ignored, as they are by
+    ''' <see cref="DeleteSelectedObject"/>, and so are objects that have already left the flowsheet.</param>
+    ''' <param name="confirmation">When <c>True</c>, the implementation may prompt the user for confirmation.</param>
+    ''' <param name="triggercalc">When <c>True</c>, triggers a recalculation after deletion.</param>
+    Public Sub DeleteSelectedObjects(objs As IEnumerable(Of IGraphicObject), Optional ByVal confirmation As Boolean = True, Optional ByVal triggercalc As Boolean = False)
+
+        'the same graphic object can be named twice by a selection, and a connector is never deleted on its own:
+        'the deletion of the objects it belongs to takes it away
+        Dim targets As New List(Of IGraphicObject)
+        Dim named As New HashSet(Of String)
+
+        If objs IsNot Nothing Then
+            For Each gobj In objs
+                If gobj Is Nothing Then Continue For
+                If gobj.IsConnector Then Continue For
+                If Not named.Add(gobj.Name) Then Continue For
+                targets.Add(gobj)
+            Next
+        End If
+
+        If targets.Count = 0 Then Return
+
+        'the whole selection is one undo step: each deletion below registers a snapshot of its own, and Undo would
+        'then bring the selection back one object at a time
+        RegisterSnapshot(SnapshotType.ObjectAddedOrRemoved)
+
+        _snapshotSuspendCount += 1
+
+        Try
+
+            For Each gobj In targets
+
+                'an object of the selection can be gone before its turn comes: a deletion takes the connection lines
+                'of the objects it disconnects away, and a selection can still name an object that no longer exists
+                If Not Me.GraphicObjects.ContainsKey(gobj.Name) Then Continue For
+
+                DeleteSelectedObject(Me, EventArgs.Empty, gobj, confirmation, triggercalc)
+
+                FlowsheetSurface.SelectedObjects.Remove(gobj.Name)
+
+            Next
+
+        Finally
+            _snapshotSuspendCount -= 1
+        End Try
+
+    End Sub
+
     ''' <summary>Displays a form or panel within the flowsheet's docking area. Must be implemented by the concrete UI host.</summary>
     ''' <param name="form">The form or dockable panel to display.</param>
     Public MustOverride Sub DisplayForm(form As Object) Implements IFlowsheet.DisplayForm
