@@ -85,5 +85,60 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(coolantDuty, Is.EqualTo(pfr.DeltaQ).Within(1e-10));
             Assert.That(processDuty, Is.EqualTo(pfr.DeltaQ).Within(1e-6));
         }
+
+        // With a large driving force the temperature of each step needs several iterations to converge.
+        // The heat of a step is counted once, so the reported duty matches the enthalpy change of the stream.
+        [TestCase(HeatExchangeCoolantMode.ConstantTemperature, 0.1)]
+        [TestCase(HeatExchangeCoolantMode.ConstantTemperature, 0.02)]
+        [TestCase(HeatExchangeCoolantMode.CoCurrent, 0.1)]
+        [TestCase(HeatExchangeCoolantMode.CounterCurrent, 0.1)]
+        public void HeatOfEachStepIsCountedOnce(HeatExchangeCoolantMode coolantMode, double stepFraction)
+        {
+            const double diameter = 0.05;
+            const double length = 2.0;
+            var fs = Flowsheet.Create()
+                .WithCompounds("N-butane", "Isobutane")
+                .WithPropertyPackage(PropertyPackages.Raoult,
+                    pp => pp.WithFlashSetting(FlashSetting.PHFlash_External_Loop_Tolerance, 1e-9));
+
+            var stoichiometry = new Dictionary<string, double> { ["N-butane"] = -1.0, ["Isobutane"] = 1.0 };
+            var orders = new Dictionary<string, double> { ["N-butane"] = 0.0, ["Isobutane"] = 0.0 };
+            var reaction = fs.DefineKineticReaction("Isomerization", stoichiometry, orders, orders,
+                "N-butane", "Vapor", "Molar Concentration", "mol/m3", "mol/[m3.s]", 0.0, 0.0);
+            fs.ReactionSet("DefaultSet").Add(reaction);
+
+            var feed = fs.AddMaterialStream("Feed").At(400.0.Kelvin(), 100000.0.Pascal())
+                .WithMolarFlow(0.5.MolPerSecond())
+                .SetCompoundMolarFlow("N-butane", 0.25).SetCompoundMolarFlow("Isobutane", 0.25);
+            var pfr = fs.AddPFR("PFR").WithOperationMode(OperationMode.HeatExchange).WithReactionSet("DefaultSet")
+                .ConnectFeed(feed).ConnectProduct(fs.AddMaterialStream("Product"))
+                .ConnectEnergyFeed(fs.AddEnergyStream("Duty"), 1).Object;
+            pfr.Volume = Math.PI * diameter * diameter / 4.0 * length;
+            pfr.Length = length;
+            pfr.dV = stepFraction;
+            pfr.UseUserDefinedPressureDrop = true;
+            pfr.UserDefinedPressureDrop = 0.0;
+            pfr.HeatExchangeCoolantFlowDirection = coolantMode;
+            pfr.OverallHeatTransferCoefficient = 100.0;
+            pfr.CoolantInletTemperature = 600.0;
+            pfr.CoolantMassFlowRate = 0.5;
+            pfr.CoolantSpecificHeat = 4000.0;
+
+            fs.Solve();
+
+            var inlet = (MaterialStream)fs.Inner.GetFlowsheetSimulationObject("Feed");
+            var outlet = (MaterialStream)fs.Inner.GetFlowsheetSimulationObject("Product");
+            double processDuty = inlet.GetMassFlow() * (outlet.GetMassEnthalpy() - inlet.GetMassEnthalpy());
+
+            Assert.That(outlet.GetTemperature() - inlet.GetTemperature(), Is.GreaterThan(20.0));
+            Assert.That(pfr.DeltaQ, Is.GreaterThan(0.0));
+            Assert.That(pfr.DeltaQ.Value, Is.EqualTo(processDuty).Within(1e-6 * processDuty));
+            if (coolantMode == HeatExchangeCoolantMode.CoCurrent)
+            {
+                double coolantDuty = pfr.CoolantMassFlowRate * pfr.CoolantSpecificHeat
+                    * (pfr.CoolantInletTemperature - pfr.CoolantOutletTemperature) / 1000.0;
+                Assert.That(coolantDuty, Is.EqualTo(pfr.DeltaQ.Value).Within(1e-6 * processDuty));
+            }
+        }
     }
 }

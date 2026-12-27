@@ -855,6 +855,8 @@ Namespace Reactors
                 deltaV = dV * dVF
             End If
             deltaV0 = deltaV
+            ' nominal step; the last step of a pass is shorter, so deltaV and deltaV0 end a pass with the remainder
+            Dim deltaVNominal As Double = deltaV
 
             Dim IObj As Inspector.InspectorItem = Inspector.Host.GetNewInspectorItem()
 
@@ -1243,6 +1245,9 @@ Namespace Reactors
                             esolv = FlowSheet.ExternalSolvers(ExternalSolverID)
                         End If
 
+                        ' heat exchanged in this step, from the last iteration of the temperature loop
+                        Dim stepHeatExchanged As Double = 0.0
+
                         Do
 
                             Qf = GetReactionPhaseVolumetricFlow(FlowSheet.Reactions(Me.Reactions(0)).ReactionPhase)
@@ -1617,7 +1622,7 @@ Namespace Reactors
                                     ' Products Enthalpy (kJ/kg * kg/s = kW)
                                     Hp = Hr - DHr + Q_local
 
-                                    _totalHeatExchanged += Q_local
+                                    stepHeatExchanged = Q_local
 
                                     IObj2?.SetCurrent()
 
@@ -1638,6 +1643,8 @@ Namespace Reactors
                             ims.Calculate(True, True)
 
                         Loop Until Abs(T - Tant) < 0.5
+
+                        _totalHeatExchanged += stepHeatExchanged
 
                         DHRT.Add(DHr)
 
@@ -1784,7 +1791,7 @@ Namespace Reactors
                     ' so _coolantTempProfile(nloops) = CoolantInletTemperature.
                     ' After forward integration, we have reactor T at each step.
                     ' Now compute coolant profile backwards from outlet to inlet.
-                    Dim nSteps As Integer = CInt(1.0 / deltaV) + 2
+                    Dim nSteps As Integer = CInt(1.0 / deltaVNominal) + 2
                     Dim mCp As Double = CoolantMassFlowRate * CoolantSpecificHeat
                     If UseUtilityStream AndAlso Me.GraphicObject.InputConnectors.Count > 2 Then
                         Dim utilStream = GetInletMaterialStream(2)
@@ -1795,7 +1802,7 @@ Namespace Reactors
 
                     ' Build new coolant profile from reactor outlet backwards
                     Dim newCoolantProfile As Double() = New Double(nSteps - 1) {}
-                    Dim nloopsCC As Integer = CInt(1.0 / deltaV)
+                    Dim nloopsCC As Integer = CInt(1.0 / deltaVNominal)
                     newCoolantProfile(nloopsCC) = CoolantInletTemperature ' coolant enters at reactor outlet
 
                     ' We need the reactor temperature at each step - use the profile we just computed
@@ -1803,9 +1810,9 @@ Namespace Reactors
                     For step_idx = nloopsCC - 1 To 0 Step -1
                         Dim dA As Double
                         If HeatExchangeAreaCalculationMode = HeatExchangeAreaMode.AutoFromGeometry Then
-                            dA = Math.PI * Diameter * Length * deltaV * NumberOfTubes
+                            dA = Math.PI * Diameter * Length * deltaVNominal * NumberOfTubes
                         Else
-                            dA = HeatExchangeArea * deltaV
+                            dA = HeatExchangeArea * deltaVNominal
                         End If
                         ' Reactor T at this step from profile (step_idx corresponds to profile index + 1)
                         Dim T_react As Double
@@ -1878,7 +1885,8 @@ Namespace Reactors
                         currvol = 0.0
                         prevvol = 0.0
                         counter = 0
-                        deltaV = deltaV0
+                        deltaV = deltaVNominal
+                        deltaV0 = deltaVNominal
                         _totalHeatExchanged = 0.0
                         DHr = 0.0
                         Hr0 = ims.Phases(0).Properties.enthalpy.GetValueOrDefault * W
