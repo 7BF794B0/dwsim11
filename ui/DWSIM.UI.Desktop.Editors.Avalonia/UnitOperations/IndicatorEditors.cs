@@ -148,8 +148,10 @@ namespace DWSIM.UI.Desktop.Editors
                         return;
                     }
 
-                    valueLabel.Text = cv.ConvertFromSI(unit, raw).ToString(nf, CultureInfo.CurrentCulture)
-                                      + " " + unit;
+                    // the read answers in the default SI unit set, which is not SI for every
+                    // dimension (a diameter is in mm there)
+                    valueLabel.Text = cv.ConvertFromSI(unit, cv.ConvertForPropertyRead(obj, property, raw))
+                                                 .ToString(nf, CultureInfo.CurrentCulture) + " " + unit;
                 }
                 catch (Exception)
                 {

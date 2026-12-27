@@ -195,8 +195,9 @@ public partial class FlowsheetView : UserControl
         set => Canvas.InputPressCallback = value;
     }
 
-    /// <summary>Called on pointer release.</summary>
-    public Action? InputReleaseCallback
+    /// <summary>Called on pointer release. The argument is false when the release only finalizes
+    /// the selection (a right-button press or a long touch) instead of ending a click.</summary>
+    public Action<bool>? InputReleaseCallback
     {
         get => Canvas.InputReleaseCallback;
         set => Canvas.InputReleaseCallback = value;
@@ -1512,10 +1513,10 @@ public partial class FlowsheetView : UserControl
             surface.InputPress(x, y);
         };
 
-        InputReleaseCallback = () =>
+        InputReleaseCallback = isClick =>
         {
             pointerDown = false;
-            surface.InputRelease();
+            surface.InputRelease(isClick);
             LastClickedObjectName = surface.SelectedObject?.Name;
         };
 

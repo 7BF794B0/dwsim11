@@ -39,6 +39,15 @@ Public Class GraphicsSurface
     Private dragOffset As New SKPoint(0, 0)
     Private dragStart As New SKPoint(0, 0)
 
+    ''' <summary>
+    ''' How far the pointer may move between a press and its release and still count as a click.
+    ''' A release after a longer move ends a drag, which does not open the Input object's value box.
+    ''' </summary>
+    Private Const ClickMoveTolerance As Integer = 3
+
+    Private dragPressPoint As New SKPoint(0, 0)
+    Private pointerMovedSincePress As Boolean = False
+
     Public selectionDragging As Boolean = False
     Private selectable As Boolean = True
     Public dragging As Boolean = False
@@ -1213,6 +1222,16 @@ Public Class GraphicsSurface
 
     Public Sub InputMove(x As Integer, y As Integer)
 
+        ' a press that moves the pointer is a drag, not a click: the Input object's value box
+        ' opens on a click only
+        If Not pointerMovedSincePress AndAlso
+           (Math.Abs(x - dragPressPoint.X) >= ClickMoveTolerance OrElse
+            Math.Abs(y - dragPressPoint.Y) >= ClickMoveTolerance) Then
+
+            pointerMovedSincePress = True
+
+        End If
+
         Dim dx As Integer = -(x - dragStart.X)
         Dim dy As Integer = -(y - dragStart.Y)
 
@@ -1413,7 +1432,14 @@ Public Class GraphicsSurface
 
     End Sub
 
-    Public Sub InputRelease()
+    ''' <summary>
+    ''' Ends a mouse press. The selected object opens its control panel editor only when the press
+    ''' ends as a click: a press whose pointer moved is a drag, and a release that only finalizes
+    ''' the selection (<paramref name="isClick"/> False, the right-button press that arms the
+    ''' context menu, or a long touch) is not a click either.
+    ''' </summary>
+    ''' <param name="isClick">False when the release does not end a plain click.</param>
+    Public Sub InputRelease(Optional ByVal isClick As Boolean = True)
 
         If ControlPanelMode Then
 
@@ -1469,7 +1495,9 @@ Public Class GraphicsSurface
 
             Else
 
-                SelectedObject?.DisplayControlPanelModeEditor()
+                If isClick AndAlso Not pointerMovedSincePress Then
+                    SelectedObject?.DisplayControlPanelModeEditor()
+                End If
 
             End If
 
@@ -1479,11 +1507,16 @@ Public Class GraphicsSurface
 
         End If
 
+        pointerMovedSincePress = False
+
         RaiseEvent InputReleased(Me, New SelectionChangedEventArgs(SelectedObject))
 
     End Sub
 
     Public Sub InputPress(x As Integer, y As Integer)
+
+        pointerMovedSincePress = False
+        dragPressPoint = New SKPoint(x, y)
 
         If ControlPanelMode Then
 

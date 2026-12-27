@@ -70,7 +70,11 @@ Namespace GraphicObjects
 
             If Not SelectedObject Is Nothing Then
                 Try
-                    currentvalue = SharedClasses.SystemsOfUnits.Converter.ConvertFromSI(owneri.SelectedPropertyUnits, SelectedObject.GetPropertyValue(owneri.SelectedProperty))
+                    ' a read with no unit system answers in the default SI set, which is not SI units
+                    ' for every dimension (a diameter is in mm there): convert it back to SI first
+                    Dim rawvalue As Double = Convert.ToDouble(SelectedObject.GetPropertyValue(owneri.SelectedProperty))
+                    Dim sivalue As Double = SharedClasses.SystemsOfUnits.Converter.ConvertForPropertyRead(SelectedObject, owneri.SelectedProperty, rawvalue)
+                    currentvalue = SharedClasses.SystemsOfUnits.Converter.ConvertFromSI(owneri.SelectedPropertyUnits, sivalue)
                 Catch ex As Exception
                 End Try
             End If

@@ -23,7 +23,8 @@ namespace DWSIM.UI.Shared.Avalonia;
 /// Engine callbacks:
 ///   PaintCallback(SKSurface, SKImageInfo)  -- render the flowsheet (fsurface.UpdateSurface)
 ///   InputPressCallback(x, y)               -- pointer down  (device pixels)
-///   InputReleaseCallback()                 -- pointer up
+///   InputReleaseCallback(isClick)          -- pointer up; isClick is false for a release that only
+///                                             finalizes the selection (right button or long touch)
 ///   InputMoveCallback(x, y)               -- pointer move   (device pixels)
 ///   WheelCallback(deltaY, x, y, w, h)     -- scroll / zoom  (device pixels)
 ///
@@ -49,7 +50,10 @@ public class FlowsheetCanvas : Control
 
     public Action<SKSurface, SKImageInfo>? PaintCallback { get; set; }
     public Action<int, int>? InputPressCallback { get; set; }
-    public Action? InputReleaseCallback { get; set; }
+    /// <summary>Pointer up. The argument is false when the press only finalizes the selection (a
+    /// right-button press, which arms the context menu, or a long touch): not a click, so the host
+    /// must not open an object editor.</summary>
+    public Action<bool>? InputReleaseCallback { get; set; }
     public Action<int, int>? InputMoveCallback { get; set; }
     public Action<double, int, int, int, int>? WheelCallback { get; set; }
 
@@ -232,8 +236,8 @@ public class FlowsheetCanvas : Control
         if (e.GetCurrentPoint(this).Properties.IsRightButtonPressed)
         {
             _lastPressButton = MouseButton.Right;
-            // Finalize selection so SelectedObject is set for context menu
-            InputReleaseCallback?.Invoke();
+            // Finalize selection so SelectedObject is set for context menu, without opening an editor
+            InputReleaseCallback?.Invoke(false);
             // Don't mark handled - PointerReleased needs to bubble for context menu
         }
         else
@@ -255,7 +259,7 @@ public class FlowsheetCanvas : Control
         if (e.InitialPressMouseButton == MouseButton.Left)
         {
             // Left-click release: finalize selection and notify for editor
-            InputReleaseCallback?.Invoke();
+            InputReleaseCallback?.Invoke(true);
             InputReleased?.Invoke(this, EventArgs.Empty);
         }
         // Right-click: InputRelease already called in OnPointerPressed.
@@ -305,7 +309,7 @@ public class FlowsheetCanvas : Control
         {
             // the second finger turns the gesture into a pinch: whatever the first one started ends here
             CancelHold();
-            if (!_touchHeld && !_pinching) InputReleaseCallback?.Invoke();
+            if (!_touchHeld && !_pinching) InputReleaseCallback?.Invoke(false);
             _pinching = true;
             _pinchSpan = Span();
             InvalidateVisual();
@@ -327,7 +331,7 @@ public class FlowsheetCanvas : Control
             CancelHold();
             _touchHeld = true;
             // ends the press where it is, so the finger moving afterwards drags nothing
-            InputReleaseCallback?.Invoke();
+            InputReleaseCallback?.Invoke(false);
             InvalidateVisual();
             var (hx, hy) = DevicePt(_touchStart);
             InputLongPress?.Invoke(hx, hy);
@@ -384,7 +388,7 @@ public class FlowsheetCanvas : Control
         CancelHold();
         if (!_touchHeld)
         {
-            InputReleaseCallback?.Invoke();
+            InputReleaseCallback?.Invoke(true);
             InputReleased?.Invoke(this, EventArgs.Empty);
         }
         _touchHeld = false;

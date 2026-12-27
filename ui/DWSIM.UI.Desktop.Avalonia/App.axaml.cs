@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Avalonia;
@@ -105,6 +105,16 @@ public class App : Application
                 .MainWindow?.Clipboard;
 
             _ = clipboard?.SetTextAsync(text);
+        };
+
+        // Clicking an Input object asks the host for its value box (the engine calls the delegate
+        // set here through GraphicObjectControlPanelModeEditors). Without it the click only opens
+        // the object editor, which is what the Avalonia port did until now: the classic UI's value
+        // dialog was never wired in.
+        DWSIM.FlowsheetBase.GraphicObjectControlPanelModeEditors.InputEditor = (_, obj) =>
+        {
+            if (obj is DWSIM.UnitOperations.UnitOperations.Input input)
+                DWSIM.UI.Desktop.Editors.InputValueEditor.Show(input);
         };
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

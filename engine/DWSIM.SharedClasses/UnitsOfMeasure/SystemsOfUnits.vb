@@ -1355,6 +1355,36 @@ Namespace SystemsOfUnits
 
         End Function
 
+        ''' <summary>
+        ''' The value a property read with no unit system is in, converted to SI.
+        ''' </summary>
+        ''' <remarks>
+        ''' A property read with no unit system falls back on the default SI set, and that set is not
+        ''' in SI units for every dimension: a diameter and a thickness are in millimetres there and a
+        ''' heat flow in kW. A caller that shows the value in a unit of its own has to convert it through
+        ''' the unit the object reports first, or it converts the value a second time: a 32 mm bore
+        ''' comes back as 32 (millimetres), and showing that number as millimetres makes it 32 metres.
+        '''
+        ''' A property with no unit, or one the set does not name, is passed through as it always was.
+        ''' </remarks>
+        Public Shared Function ConvertForPropertyRead(obj As Interfaces.ISimulationObject, prop As String,
+                                                      value As Double) As Double
+
+            If obj Is Nothing Then Return value
+
+            Dim units As String
+            Try
+                units = obj.GetPropertyUnit(prop, SharedSI)
+            Catch ex As Exception
+                Return value
+            End Try
+
+            If String.IsNullOrEmpty(units) OrElse units = "NF" Then Return value
+
+            Return ConvertToSI(units, value)
+
+        End Function
+
         Public Shared Function ConvertArrayToSI(ByVal units As String, ByVal values As Double()) As Double()
             Dim newarr As New List(Of Double)
             For Each d In values
