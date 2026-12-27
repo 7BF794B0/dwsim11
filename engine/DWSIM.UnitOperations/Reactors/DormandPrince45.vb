@@ -75,12 +75,12 @@ Namespace Reactors
                     last = True
                 End If
 
-                If count > 1000000 OrElse Not Double.IsFinite(h) OrElse x + h <= x Then
+                If count > 1000000 OrElse Not IsFinite(h) OrElse x + h <= x Then
                     Throw New InvalidOperationException(L10n.T("RK45 stopped at x = {0} before reaching x = {1}.", x, x1))
                 End If
 
                 Dim err = TrialError(f, x, y, h, k1, yt, y5, k7, relTol, absTol)
-                If Not Double.IsFinite(err) Then
+                If Not IsFinite(err) Then
                     If h <= minStep Then
                         Throw New InvalidOperationException(L10n.T("RK45 encountered NaN or infinity at x = {0} with step size {1}.", x, h))
                     End If
@@ -115,7 +115,7 @@ Namespace Reactors
 
         Private Function AllFinite(values As Double()) As Boolean
             For Each value In values
-                If Not Double.IsFinite(value) Then Return False
+                If Not IsFinite(value) Then Return False
             Next
             Return True
         End Function
@@ -149,10 +149,15 @@ Namespace Reactors
             For i = 0 To n - 1
                 Dim e = h * (E1 * k1(i) + E3 * k3(i) + E4 * k4(i) + E5 * k5(i) + E6 * k6(i) + E7 * k7(i))
                 Dim sc = absTol + relTol * Math.Max(Math.Abs(y(i)), Math.Abs(y5(i)))
-                If Not Double.IsFinite(sc) Then Return Double.PositiveInfinity
+                If Not IsFinite(sc) Then Return Double.PositiveInfinity
                 sum += (e / sc) * (e / sc)
             Next
             Return Math.Sqrt(sum / n)
+        End Function
+
+        ''' <summary>True for a number that isn't NaN or infinite (Double.IsFinite isn't in .NET Framework, which the classic edition uses).</summary>
+        Private Function IsFinite(value As Double) As Boolean
+            Return Not Double.IsNaN(value) AndAlso Not Double.IsInfinity(value)
         End Function
 
     End Module
