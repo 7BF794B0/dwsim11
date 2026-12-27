@@ -67,13 +67,14 @@ namespace DWSIM.UI.Desktop.Editors
             var box = new TextBox
             {
                 Text = FormatValue(value, nf),
-                Width = 220,
+                // the width of the values in the rows above, so that the value column lines up
+                Width = 160,
                 TextAlignment = TextAlignment.Right
             };
             panel.CreateAndAddLabelAndControlRow(L10n.T("Value"), box);
 
             var window = AvaloniaCommon.GetDefaultEditorForm(
-                ObjectTag(input) + ": " + L10n.T("Input Value"), 380, 240, panel);
+                ObjectTag(input) + ": " + L10n.T("Input Value"), 380, 140, panel);
 
             void Close()
             {
