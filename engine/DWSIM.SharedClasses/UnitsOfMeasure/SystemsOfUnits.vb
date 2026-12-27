@@ -1382,16 +1382,18 @@ Namespace SystemsOfUnits
                 Case "[kg/h]/[atm^0.5]"
                     Return value / 3600.0 / 101325.0 ^ 0.5
                 Case "[kg/h]/[bar^0.5]"
-                    Return value / 3600.0 / 10000.0 ^ 0.5
+                    Return value / 3600.0 / 100000.0 ^ 0.5
                 Case "[kg/h]/[[kgf/cm2]^0.5]"
                     Return value / 3600.0 * (1.033 / 101325) ^ 0.5
 
                 Case "k/pa"
                     Return value
                 Case "c/atm"
-                    Return value * 101325
+                    Return value / 101325
                 Case "f/psi"
                     Return value / 1.8 * 0.000145038
+                Case "r/[lbf/ft2]"
+                    Return value / 1.8 / 47.8803
 
                 Case "1/kpa"
                     Return value * 0.001
@@ -1405,7 +1407,7 @@ Namespace SystemsOfUnits
                     Return value / 101325
 
                 Case "ft3/bbl"
-                    Return value * 0.177295
+                    Return value * 0.178108
                 Case "g"
                     Return value / 1000
                 Case "lb"
@@ -1430,7 +1432,7 @@ Namespace SystemsOfUnits
                 Case "kpa"
                     Return value / 0.001
                 Case "fth2o"
-                    Return value / 0.000334
+                    Return value * 2989.07
                 Case "inh2o"
                     Return value / 0.00401463
                 Case "inhg"
@@ -1485,7 +1487,7 @@ Namespace SystemsOfUnits
                 Case "kmol"
                     Return value * 1000
                 Case "lbmol"
-                    Return value / 2.20462
+                    Return value * 1000 / 2.20462
 
                 Case "[kg/s]/kw"
                     Return value
@@ -1591,6 +1593,10 @@ Namespace SystemsOfUnits
                     Return value / 0.947817
                 Case "cal/s"
                     Return value / 238.846
+                Case "kcal/s"
+                    Return value / 0.238846
+                Case "kcal/d"
+                    Return value / 859.845 / 24
                 Case "hp", "hp"
                     Return value / 1.35962
                 Case "kcal/h", "kcal/hr"
@@ -1637,7 +1643,7 @@ Namespace SystemsOfUnits
                 Case "cal/mol"
                     Return value * 0.0041868 * 1000
                 Case "btu/lbmol"
-                    Return value * 1.05506 * 1000
+                    Return value * 1.05506 * 2.20462
                 Case "kj/[kmol.k]"
                     Return value * 1
                 Case "cal/[mol.°c]"
@@ -1645,7 +1651,7 @@ Namespace SystemsOfUnits
                 Case "cal/[mol.c]"
                     Return value * 0.0041868 * 1000
                 Case "btu/[lbmol.r]"
-                    Return value * 1.05506 * 1000
+                    Return value * 1.05506 * 2.20462 * 1.8
 
                 Case "k.m2/w"                           'fouling factor
                     Return value
@@ -1689,9 +1695,9 @@ Namespace SystemsOfUnits
                     Return value / 1000000.0
                 Case "l"
                     Return value / 1000.0
-                Case "gal[US]"
+                Case "gal[us]"
                     Return value * 0.00378541
-                Case "gal[UK]"
+                Case "gal[uk]"
                     Return value * 0.00454609
                 Case "bbl"
                     Return value * 0.158987
@@ -1703,7 +1709,7 @@ Namespace SystemsOfUnits
                 Case "m3/mol"
                     Return value * 1000
                 Case "ft3/lbmol"
-                    Return value / 35.3147 / 1000 / 2.20462
+                    Return value / 35.3147 * 2.20462
 
                 Case "mm"                               'comprimento'
                     Return value / 1000
@@ -1719,6 +1725,8 @@ Namespace SystemsOfUnits
                     Return value
                 Case "lbf"
                     Return value / 0.224809
+                Case "kgf"
+                    Return value * 9.80665
                 Case "mol/l"                            'conc molar
                     Return value * 1000
 
@@ -1727,9 +1735,9 @@ Namespace SystemsOfUnits
                 Case "kmol/m3"
                     Return value * 1000.0
                 Case "mol/cm3"
-                    Return value * 1000000.0 / 1000
+                    Return value * 1000000.0
                 Case "mol/ml"
-                    Return value * 1000000.0 / 1000
+                    Return value * 1000000.0
                 Case "lbmol/ft3"
                     Return value * 35.3147 * 1000 / 2.20462
 
@@ -1745,15 +1753,17 @@ Namespace SystemsOfUnits
                     Return value
                 Case "ft/s2"
                     Return value / 3.28084
+                Case "cm/s2"
+                    Return value / 100.0
                 Case "cm2/s"
                     Return value / 10000.0
                 Case "w/[m2.k]"                              'htc
                     Return value
                 Case "btu/[ft2.h.r]"
                     Return value / 0.17611
-                Case "cal/[cm.s.°c]"
+                Case "cal/[cm2.s.°c]"
                     Return value / 0.0000238846
-                Case "cal/[cm.s.c]"
+                Case "cal/[cm2.s.c]"
                     Return value / 0.0000238846
                 Case "m3/kg"                                'vol especif
                     Return value
@@ -1858,7 +1868,7 @@ Namespace SystemsOfUnits
                 Case "ft2/s"
                     Return value / 10.7639
                 Case "lbm/[ft.s]"
-                    Return value / 0.000671968975140001
+                    Return value / 0.671968975140001
                 Case "btu/h", "btu/hr"
                     Return value / 3412.14
                 Case "ft"
@@ -1970,16 +1980,18 @@ Namespace SystemsOfUnits
                 Case "[kg/h]/[atm^0.5]"
                     Return value * 3600.0 * 101325.0 ^ 0.5
                 Case "[kg/h]/[bar^0.5]"
-                    Return value * 3600.0 * 10000.0 ^ 0.5
+                    Return value * 3600.0 * 100000.0 ^ 0.5
                 Case "[kg/h]/[[kgf/cm2]^0.5]"
-                    Return value * 3600.0 / (1.033 * 101325) ^ 0.5
+                    Return value * 3600.0 / (1.033 / 101325) ^ 0.5
 
                 Case "k/pa"
                     Return value
                 Case "c/atm"
-                    Return value / 101325
+                    Return value * 101325
                 Case "f/psi"
                     Return value * 1.8 / 0.000145038
+                Case "r/[lbf/ft2]"
+                    Return value * 1.8 * 47.8803
 
                 Case "1/kpa"
                     Return value / 0.001
@@ -1993,7 +2005,7 @@ Namespace SystemsOfUnits
                     Return value * 101325
 
                 Case "ft3/bbl"
-                    Return value / 0.177295
+                    Return value / 0.178108
                 Case "g"
                     Return value * 1000
                 Case "lb"
@@ -2020,7 +2032,7 @@ Namespace SystemsOfUnits
                 Case "kpa"
                     Return value * 0.001
                 Case "fth2o"
-                    Return value * 0.000334
+                    Return value / 2989.07
                 Case "inh2o"
                     Return value * 0.00401463
                 Case "inhg"
@@ -2070,7 +2082,7 @@ Namespace SystemsOfUnits
                 Case "kmol"
                     Return value / 1000
                 Case "lbmol"
-                    Return value * 2.20462
+                    Return value / 1000 * 2.20462
 
                 Case "g"
                     Return value * 1000
@@ -2081,29 +2093,29 @@ Namespace SystemsOfUnits
                 Case "[kg/s]/kw"
                     Return value
                 Case "g/cal"
-                    Return value / 1000.0 * 238.85
+                    Return value * 1000.0 / 238.85
                 Case "g/kcal"
-                    Return value / 1000.0 * 0.23885
+                    Return value * 1000.0 / 0.23885
                 Case "lbm/btu"
-                    Return value / 2.20462 * 0.947817
+                    Return value * 2.20462 / 0.947817
                 Case "lbm/mmbtu"
-                    Return value / 2.20462 * 0.947817 / 1000000.0
+                    Return value * 2.20462 / 0.947817 * 1000000.0
                 Case "[kg/h]/mw"
-                    Return value / 3600.0 / 1000.0
+                    Return value * 3600.0 * 1000.0
                 Case "[kg/d]/mw"
-                    Return value / 24 / 3600.0 / 1000.0
+                    Return value * 24 * 3600.0 * 1000.0
                 Case "[t/s]/kw"
-                    Return value * 1000.0
+                    Return value / 1000.0
                 Case "[t/s]/mw"
                     Return value
                 Case "[t/h]/kw"
-                    Return value * 1000.0 / 3600.0
+                    Return value / 1000.0 * 3600.0
                 Case "[t/h]/mw"
-                    Return value / 3600.0
+                    Return value * 3600.0
                 Case "[t/d]/kw"
-                    Return value * 1000.0 / 3600.0 / 24
+                    Return value / 1000.0 * 3600.0 * 24
                 Case "[t/d]/mw"
-                    Return value / 3600.0 / 24
+                    Return value * 3600.0 * 24
 
 
                 Case "kw/[kg/s]"
@@ -2175,7 +2187,7 @@ Namespace SystemsOfUnits
                 Case "mol/[kg.h]"
                     Return value * 60 * 60
                 Case "lbmol/[lbm.h]"
-                    Return value * 453.59237 * 2.20462 * 60 * 60
+                    Return value / 453.59237 / 2.20462 * 60 * 60
 
                 Case "btu/h", "btu/hr", "btu/hr"
                     Return value * 3412.14
@@ -2183,6 +2195,10 @@ Namespace SystemsOfUnits
                     Return value * 0.947817
                 Case "cal/s"
                     Return value * 238.846
+                Case "kcal/s"
+                    Return value * 0.238846
+                Case "kcal/d"
+                    Return value * 859.845 * 24
                 Case "hp", "hp"
                     Return value * 1.35962
                 Case "kcal/h", "kcal/hr"
@@ -2229,7 +2245,7 @@ Namespace SystemsOfUnits
                 Case "cal/mol"
                     Return value / 0.0041868 / 1000
                 Case "btu/lbmol"
-                    Return value / 1.05506 / 1000
+                    Return value / 1.05506 / 2.20462
                 Case "kj/[kmol.k]"
                     Return value
                 Case "cal/[mol.°c]"
@@ -2237,7 +2253,7 @@ Namespace SystemsOfUnits
                 Case "cal/[mol.c]"
                     Return value / 0.0041868 / 1000
                 Case "btu/[lbmol.r]"
-                    Return value / 1.05506 / 1000
+                    Return value / 1.05506 / 2.20462 / 1.8
 
                 Case "k.m2/w"                           'fouling factor
                     Return value
@@ -2283,9 +2299,9 @@ Namespace SystemsOfUnits
                     Return value * 1000000.0
                 Case "l"
                     Return value * 1000.0
-                Case "gal[US]"
+                Case "gal[us]"
                     Return value / 0.00378541
-                Case "gal[UK]"
+                Case "gal[uk]"
                     Return value / 0.00454609
                 Case "bbl"
                     Return value / 0.158987
@@ -2297,7 +2313,7 @@ Namespace SystemsOfUnits
                 Case "m3/mol"
                     Return value / 1000
                 Case "ft3/lbmol"
-                    Return value * 35.3147 * 1000 * 2.20462
+                    Return value * 35.3147 / 2.20462
 
                 Case "mm"                               'comprimento'
                     Return value * 1000
@@ -2312,6 +2328,8 @@ Namespace SystemsOfUnits
                     Return value
                 Case "lbf"
                     Return value * 0.224809
+                Case "kgf"
+                    Return value / 9.80665
 
                 Case "mol/l"                            'conc molar
                     Return value / 1000.0
@@ -2320,9 +2338,9 @@ Namespace SystemsOfUnits
                 Case "kmol/m3"
                     Return value / 1000.0
                 Case "mol/cm3"
-                    Return value / 1000000.0 * 1000
+                    Return value / 1000000.0
                 Case "mol/ml"
-                    Return value / 1000000.0 * 1000
+                    Return value / 1000000.0
                 Case "lbmol/ft3"
                     Return value / 35.3147 / 1000 * 2.20462
 
@@ -2341,6 +2359,8 @@ Namespace SystemsOfUnits
                     Return value
                 Case "ft/s2"
                     Return value * 3.28084
+                Case "cm/s2"
+                    Return value * 100.0
                 Case "cm2/s"
                     Return value * 10000.0
 
@@ -2348,9 +2368,9 @@ Namespace SystemsOfUnits
                     Return value
                 Case "btu/[ft2.h.r]"
                     Return value * 0.17611
-                Case "cal/[cm.s.°c]"
+                Case "cal/[cm2.s.°c]"
                     Return value * 0.0000238846
-                Case "cal/[cm.s.c]"
+                Case "cal/[cm2.s.c]"
                     Return value * 0.0000238846
 
                 Case "m3/kg"                                'vol especif
@@ -2448,7 +2468,7 @@ Namespace SystemsOfUnits
                 Case "ft2/s"
                     Return value * 10.7639
                 Case "lbm/[ft.s]"
-                    Return value * 0.000671968975140001
+                    Return value * 0.671968975140001
                 Case "btu/h"
                     Return value * 3412.14
                 Case "ft"
