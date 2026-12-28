@@ -3915,6 +3915,10 @@ msgid "Esc or the right button stops."
 msgstr "Esc atau tombol kanan menghentikan."
 
 #: scripts/site_builder.gd
+msgid "It would cross a building."
+msgstr "Ini akan memotong sebuah bangunan."
+
+#: scripts/site_builder.gd
 msgid "It would cross the equipment."
 msgstr "Ini akan memotong peralatan."
 

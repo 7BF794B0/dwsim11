@@ -762,8 +762,44 @@ func fits(k: String, at: Vector3, turn: float) -> bool:
 	return true
 
 
-## Whether a line (or, closed, an area) keeps clear of the equipment.
+## The paving that may run under and round a building; every other line or area keeps clear of the buildings.
+const PAVING := ["asphalt", "concrete", "gravel", "parking"]
+
+
+## The footprints (x, z) of the buildings of the site (a control room grows with its desks).
+func _buildings() -> Array:
+	var out := []
+	for id in main.entries.keys():
+		var e: Dictionary = main.entries[id]
+		var d: Dictionary = e["data"]
+		if e["kind"] != "item" or not d.has("site") or str(d.get("shape", "point")) != "point" \
+				or str(d.get("cat", "")) != "Buildings" or not is_instance_valid(e["node"]):
+			continue
+		out.append(PlantProps.building_rect(d, e["node"]))
+	return out
+
+
+## Whether a line (or, closed, an area) keeps clear of the equipment and, unless it is paving, of the buildings.
 func shape_fits(pts: Array, closed: bool) -> bool:
+	return shape_blocker(pts, closed) == ""
+
+
+## What a line (or, closed, an area) would cross: "equipment", "building", or "" when it keeps clear.
+func shape_blocker(pts: Array, closed: bool) -> String:
+	if not shape_fits_equipment(pts, closed):
+		return "equipment"
+	if not kind in PAVING:
+		var flat := PackedVector2Array()
+		for p in pts:
+			flat.append(Vector2(p.x, p.z))
+		for r in _buildings():
+			if PlantProps.crosses(flat, closed, r):
+				return "building"
+	return ""
+
+
+## Whether a line (or, closed, an area) keeps clear of the equipment.
+func shape_fits_equipment(pts: Array, closed: bool) -> bool:
 	var flat := PackedVector2Array()
 	for p in pts:
 		flat.append(Vector2(p.x, p.z))
@@ -869,8 +905,9 @@ func _finish() -> void:
 		_drop_ghost()
 		_update_hint()
 		return
-	if not shape_fits(pts, not line):
-		main._show_toast("It would cross the equipment.")
+	var blocker := shape_blocker(pts, not line)
+	if blocker != "":
+		main._show_toast("It would cross a building." if blocker == "building" else "It would cross the equipment.")
 		_shown = ""
 		_drop_ghost()
 		_update_hint()

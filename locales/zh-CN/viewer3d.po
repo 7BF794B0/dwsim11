@@ -3915,6 +3915,10 @@ msgid "Esc or the right button stops."
 msgstr "按 Esc 或右键停止。"
 
 #: scripts/site_builder.gd
+msgid "It would cross a building."
+msgstr "这会与建筑交叉。"
+
+#: scripts/site_builder.gd
 msgid "It would cross the equipment."
 msgstr "这会与设备交叉。"
 

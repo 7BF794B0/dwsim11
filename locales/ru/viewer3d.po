@@ -3915,6 +3915,10 @@ msgid "Esc or the right button stops."
 msgstr "Esc или правая кнопка — остановить."
 
 #: scripts/site_builder.gd
+msgid "It would cross a building."
+msgstr "Это пересекло бы здание."
+
+#: scripts/site_builder.gd
 msgid "It would cross the equipment."
 msgstr "Это пересекло бы оборудование."
 
