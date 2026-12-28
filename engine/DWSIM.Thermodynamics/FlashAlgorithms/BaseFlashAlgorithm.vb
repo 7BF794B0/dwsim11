@@ -1239,7 +1239,24 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
 #Region "Liquid Phase Stability Check"
 
+        ''' <summary>
+        ''' The last stability test (T, P, composition and result), kept only while one PT flash runs, where the package
+        ''' doesn't change. While it is Nothing, StabTest doesn't store its results.
+        ''' </summary>
+        Protected LastStabTest As Tuple(Of Double, Double, Double(), Object())
+
         Public Function StabTest(ByVal T As Double, ByVal P As Double, ByVal Vz As Double(), ByVal VTc As Double(), ByVal pp As PropertyPackage)
+
+            Dim last = LastStabTest
+            If last Is Nothing Then Return RunStabTest(T, P, Vz, VTc, pp)
+            If last.Item1 = T AndAlso last.Item2 = P AndAlso last.Item3.SequenceEqual(Vz) Then Return last.Item4
+            Dim result = RunStabTest(T, P, Vz, VTc, pp)
+            LastStabTest = Tuple.Create(T, P, DirectCast(Vz.Clone(), Double()), result)
+            Return result
+
+        End Function
+
+        Private Function RunStabTest(ByVal T As Double, ByVal P As Double, ByVal Vz As Double(), ByVal VTc As Double(), ByVal pp As PropertyPackage) As Object()
 
             If pp.AUX_IS_SINGLECOMP(Vz) Then
                 Return New Object() {True, Nothing}

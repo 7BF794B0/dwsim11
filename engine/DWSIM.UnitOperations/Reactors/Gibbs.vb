@@ -333,6 +333,11 @@ Namespace Reactors
 
 #Region "Auxiliary Functions"
 
+        ' the point of the last FunctionValue2G2 call and the chemical potentials there (J/mol, in the order of the compounds)
+        Private _gradientPoint As Double()
+        Private _chemicalPotentials As Double()
+        Private _gibbsEnergy As Double
+
         Private Function FunctionValue2G2(ByVal x() As Double, T As Double) As Double
 
             Dim i As Integer
@@ -422,6 +427,9 @@ Namespace Reactors
             Dim P0 = 101325
 
             Dim gf = 0.0
+
+            'chemical potential (J/mol) of each compound, from the phase that holds the most of it
+            Dim mu(tms.Phases(0).Compounds.Count - 1), held(tms.Phases(0).Compounds.Count - 1) As Double
             Dim t1, t2, t3 As Double
 
             If vfrac > 0.0 Then
@@ -446,6 +454,10 @@ Namespace Reactors
                         t3 = lnfugc(i) + Log(P / P0)
                     End If
                     gf += vfrac * xv(i) * (t1 + t2 + t3) * 8.314 * T
+                    If vfrac * xv(i) > held(i) Then
+                        held(i) = vfrac * xv(i)
+                        mu(i) = (t1 + t2 + t3) * 8.314 * T
+                    End If
                 Next
             End If
             If l1frac > 0 Then
@@ -470,6 +482,10 @@ Namespace Reactors
                         t3 = lnfugc(i) + Log(P / P0)
                     End If
                     gf += l1frac * xv(i) * (t1 + t2 + t3) * 8.314 * T
+                    If l1frac * xv(i) > held(i) Then
+                        held(i) = l1frac * xv(i)
+                        mu(i) = (t1 + t2 + t3) * 8.314 * T
+                    End If
                 Next
             End If
             If l2frac > 0.0 Then
@@ -491,6 +507,10 @@ Namespace Reactors
                         t3 = lnfugc(i) + Log(P / P0)
                     End If
                     gf += l2frac * xv(i) * (t1 + t2 + t3) * 8.314 * T
+                    If l2frac * xv(i) > held(i) Then
+                        held(i) = l2frac * xv(i)
+                        mu(i) = (t1 + t2 + t3) * 8.314 * T
+                    End If
                 Next
             End If
             If sfrac > 0.0 Then
@@ -515,9 +535,66 @@ Namespace Reactors
                 Next
             End If
 
+            'the solid term above leaves the fugacities out, so the phases don't share the chemical potentials
+            _gradientPoint = If(sfrac > 0.0, Nothing, DirectCast(x.Clone(), Double()))
+            _chemicalPotentials = mu
+
             FlowSheet.CheckStatus()
 
-            Return gf * sumfm / 1000.0 / 1000.0 / 1000.0
+            _gibbsEnergy = gf * sumfm / 1000.0 / 1000.0 / 1000.0
+
+            Return _gibbsEnergy
+
+        End Function
+
+        ''' <summary>
+        ''' Gradient of the objective function of the Gibbs energy minimization. With the phases in equilibrium, the derivative
+        ''' of the Gibbs energy of the mixture by the amount of a compound is its chemical potential, which the flash of the
+        ''' objective function already gives. Finite differences take two flashes for each compound. They remain for the
+        ''' points where a solid is present or where a chemical potential isn't finite.
+        ''' </summary>
+        Private Function ObjectiveGradient(objective As Func(Of Double(), Double), x As Double(), feedMass As Double) As Double()
+
+            Dim c = x.Length - 1
+            Dim g(c) As Double
+
+            If _gradientPoint Is Nothing OrElse Not _gradientPoint.SequenceEqual(x) Then objective(x)
+
+            If _gradientPoint IsNot Nothing Then
+
+                Dim names = tms.Phases(0).Compounds.Keys.ToList()
+                Dim expG = Math.Exp(_gibbsEnergy)
+                Dim dW = (tms.GetMassFlow() - feedMass) / feedMass ^ 2
+                Dim keys = N.Keys.ToList()
+
+                For j = 0 To c
+                    Dim i = names.IndexOf(keys(j))
+                    g(j) = expG * _chemicalPotentials(i) / 1.0E+9 +
+                        200.0 * dW * tms.Phases(0).Compounds(keys(j)).ConstantProperties.Molar_Weight / 1000.0
+                    For k = 0 To Elements.Length - 1
+                        Dim total = 0.0
+                        For m = 0 To c
+                            total += x(m) * ElementMatrix(k, m)
+                        Next
+                        g(j) += 200.0 * (total - TotalElements(k)) / TotalElements(k) ^ 2 * ElementMatrix(k, j)
+                    Next
+                Next
+
+                If Not g.Any(Function(v) Double.IsNaN(v) OrElse Double.IsInfinity(v)) Then Return g
+
+            End If
+
+            'central differences, with the step of the IPOPT solver
+            For j = 0 To c
+                Dim x1 = DirectCast(x.Clone(), Double())
+                Dim x2 = DirectCast(x.Clone(), Double())
+                Dim h = If(x(j) <> 0.0, x(j) * 0.001, 0.001)
+                x1(j) += h
+                x2(j) -= h
+                g(j) = (objective(x1) - objective(x2)) / (2.0 * h)
+            Next
+
+            Return g
 
         End Function
 
@@ -1603,6 +1680,8 @@ Namespace Reactors
 
                             DelGF = delgfl.ToArray()
 
+                            _gradientPoint = Nothing ' it belongs to the previous temperature
+
                             Try
 
                                 If esolv IsNot Nothing Then
@@ -1652,7 +1731,9 @@ Namespace Reactors
                                                             Return errval
                                                         End Function
 
-                                        NFv = ipo.Solve(ipoObj, Nothing, ival, lbo, ubo)
+                                        Dim ipoGrad As Func(Of Double(), Double()) = Function(xn) ObjectiveGradient(ipoObj, xn, W0tot)
+
+                                        NFv = ipo.Solve(ipoObj, ipoGrad, ival, lbo, ubo)
 
                                         ' A component left on its lower bound can mean IPOPT stopped at a point that
                                         ' is not the minimum (seen on Linux, where the last digits of exp and log
@@ -1660,13 +1741,15 @@ Namespace Reactors
                                         ' objective; the point kept is evaluated last so the balances refer to it.
                                         If NFv.Any(Function(v) v <= 0.000000001) Then
                                             Dim f1 = ipoObj(NFv)
-                                            Dim NFv2 = ipo.Solve(ipoObj, Nothing, NFv.Select(Function(v) Math.Max(v, 0.000000001)).ToArray(), lbo, ubo)
+                                            Dim NFv2 = ipo.Solve(ipoObj, ipoGrad, NFv.Select(Function(v) Math.Max(v, 0.000000001)).ToArray(), lbo, ubo)
                                             Dim f2 = ipoObj(NFv2)
                                             If f2 < f1 Then
                                                 NFv = NFv2
                                             Else
                                                 ipoObj(NFv)
                                             End If
+                                        Else
+                                            ipoObj(NFv)
                                         End If
 
                                     Else
