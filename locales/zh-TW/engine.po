@@ -25886,6 +25886,11 @@ msgstr "元素矩陣無效。請檢查反應器入口處流量為零的反應組
 
 #: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 #, csharp-format
+msgid "{0}: the adiabatic energy balance is off by {1:G4} kW at {2:F2} K, because the phases of the product change abruptly at this temperature. Check the flash settings of the property package."
+msgstr "{0}：在 {2:F2} K 時絕熱能量平衡偏差為 {1:G4} kW，因為產物的相態在該溫度下發生突變。請檢查物性包的閃蒸設定。"
+
+#: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
+#, csharp-format
 msgid "The element balance of this reactor doesn't have a non-negative solution ({0}). Check the compounds and the inlet stream."
 msgstr "該反應器的元素平衡沒有非負解（{0}）。請檢查組分和入口物流。"
 

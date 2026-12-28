@@ -1171,6 +1171,21 @@ Namespace Reactors
         End Sub
 
         ''' <summary>
+        ''' Flashes the product of the adiabatic reactor at P and the enthalpy <paramref name="H"/> (kJ/kg) of the energy
+        ''' balance. Returns Nothing if the flash fails or leaves the temperature <paramref name="T"/> at which the composition
+        ''' is in equilibrium by more than 0.1 K.
+        ''' </summary>
+        Private Function FlashAtProductEnthalpy(pp As PropertyPackages.PropertyPackage, P As Double, T As Double, H As Double) As IFlashCalculationResult
+            Try
+                Dim result = pp.CalculateEquilibrium2(FlashCalculationType.PressureEnthalpy, P, H, T)
+                Dim Tf = result.CalculatedTemperature.GetValueOrDefault
+                If Math.Abs(Tf - T) <= 0.1 AndAlso result.ResultException Is Nothing Then Return result
+            Catch ex As Exception
+            End Try
+            Return Nothing
+        End Function
+
+        ''' <summary>
         ''' Finds the adiabatic outlet temperature from <paramref name="residual"/>, which minimises the Gibbs energy at
         ''' the temperature it is given, flashes the product at that temperature and returns the energy balance divided
         ''' by the product's heat capacity flow (K). The residual grows with the temperature at a slope of about one or
@@ -1557,6 +1572,8 @@ Namespace Reactors
                                 <th>Mass Balance Residue</th>
                               </tr>")
 
+            Dim reactionHeat As Double = 0.0 ' of the last temperature evaluated (kW)
+
             Dim gfunc = Function(Tx)
 
                             T = Tx
@@ -1733,6 +1750,8 @@ Namespace Reactors
                                 End If
                             Next
 
+                            reactionHeat = DHr
+
                             'Check to see if are negative molar fractions.
 
                             Dim sum1 As Double = 0
@@ -1853,7 +1872,25 @@ Namespace Reactors
             End If
 
             'do a flash calc (calculate final temperature/enthalpy)
-            tmp = pp.CalculateEquilibrium2(FlashCalculationType.PressureTemperature, ims.Phases(0).Properties.pressure.GetValueOrDefault, ims.Phases(0).Properties.temperature.GetValueOrDefault, 0)
+            tmp = Nothing
+            If ReactorOperationMode = OperationMode.Adiabatic Then
+                'the loop above finds the temperature within 0.01 K. In the two-phase region of a narrow boiling mixture the
+                'enthalpy changes a lot over that interval, so the enthalpy the energy balance asks for sets the phases
+                tmp = FlashAtProductEnthalpy(pp, P, T, (Hr0 + Qin - reactionHeat) / W)
+                If tmp IsNot Nothing Then
+                    ims.Phases(0).Properties.temperature = tmp.CalculatedTemperature.GetValueOrDefault
+                    DeltaT = tmp.CalculatedTemperature.GetValueOrDefault - T0
+                End If
+            End If
+            If tmp Is Nothing Then
+                tmp = pp.CalculateEquilibrium2(FlashCalculationType.PressureTemperature, ims.Phases(0).Properties.pressure.GetValueOrDefault, ims.Phases(0).Properties.temperature.GetValueOrDefault, 0)
+                If ReactorOperationMode = OperationMode.Adiabatic Then
+                    Dim openBalance As Double = tmp.CalculatedEnthalpy.GetValueOrDefault * W + reactionHeat - Hr0 - Qin
+                    If Math.Abs(openBalance) > 0.001 * Math.Max(Math.Abs(Hr0), Math.Abs(reactionHeat)) Then
+                        FlowSheet.ShowMessage(L10n.T("{0}: the adiabatic energy balance is off by {1:G4} kW at {2:F2} K, because the phases of the product change abruptly at this temperature. Check the flash settings of the property package.", GraphicObject.Tag, openBalance, T), IFlowsheet.MessageType.Warning)
+                    End If
+                End If
+            End If
 
             'Return New Object() {xl, xv, T, P, H, S, 1, 1, Vx, Vy}
             Dim wl, wv, ws, Ki(ims.Phases(0).Compounds.Count - 1), Vx(ims.Phases(0).Compounds.Count - 1), Vy(ims.Phases(0).Compounds.Count - 1), Vs(ims.Phases(0).Compounds.Count - 1), Vwx(ims.Phases(0).Compounds.Count - 1), Vwy(ims.Phases(0).Compounds.Count - 1), Vws(ims.Phases(0).Compounds.Count - 1) As Double

@@ -25923,6 +25923,11 @@ msgstr "La matrice des éléments n'est pas valide. Vérifiez les composés réa
 
 #: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 #, csharp-format
+msgid "{0}: the adiabatic energy balance is off by {1:G4} kW at {2:F2} K, because the phases of the product change abruptly at this temperature. Check the flash settings of the property package."
+msgstr "{0} : le bilan énergétique adiabatique présente un écart de {1:G4} kW à {2:F2} K, car les phases du produit changent brusquement à cette température. Vérifiez les paramètres de flash du paquet de propriétés."
+
+#: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
+#, csharp-format
 msgid "The element balance of this reactor doesn't have a non-negative solution ({0}). Check the compounds and the inlet stream."
 msgstr "Le bilan des éléments de ce réacteur n'a pas de solution non négative ({0}). Vérifiez les composés et le courant d'entrée."
 

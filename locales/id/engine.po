@@ -25886,6 +25886,11 @@ msgstr "Matriks Unsur tidak valid. Periksa senyawa yang bereaksi dengan laju ali
 
 #: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 #, csharp-format
+msgid "{0}: the adiabatic energy balance is off by {1:G4} kW at {2:F2} K, because the phases of the product change abruptly at this temperature. Check the flash settings of the property package."
+msgstr "{0}: neraca energi adiabatik meleset {1:G4} kW pada {2:F2} K, karena fase produk berubah tiba-tiba pada suhu ini. Periksa pengaturan flash pada paket properti."
+
+#: engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
+#, csharp-format
 msgid "The element balance of this reactor doesn't have a non-negative solution ({0}). Check the compounds and the inlet stream."
 msgstr "Neraca unsur reaktor ini tidak memiliki solusi non-negatif ({0}). Periksa senyawa dan aliran masukan."
 
