@@ -906,14 +906,16 @@ Namespace Reactors
             ' and the heat and pressure balances must cover the same reactor segment.
             Dim remaining = reactionVolume
             Dim interval = remaining
-            Dim retries = 0
+            Dim consecutiveRejections = 0
             Do
                 Dim outlet = SolveReactionInterval(inlet, interval, external)
                 Dim fraction = GetAcceptedFraction(inlet, outlet)
 
                 If fraction = 0.0 Then
-                    retries += 1
-                    If retries >= 30 Then Throw New InvalidOperationException(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
+                    consecutiveRejections += 1
+                    If consecutiveRejections >= 30 Then
+                        Throw New InvalidOperationException(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
+                    End If
                     interval /= 2
                     Continue Do
                 End If
@@ -923,6 +925,7 @@ Namespace Reactors
                 If remaining - advanced >= remaining Then Throw New InvalidOperationException(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
                 inlet = outlet
                 remaining -= advanced
+                consecutiveRejections = 0
                 interval = Min(remaining, 2 * interval)
             Loop
 

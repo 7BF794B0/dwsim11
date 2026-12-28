@@ -38,6 +38,9 @@ namespace DWSIM.Engine.SmokeTests
         [TestCase(4, 0.25)]
         [TestCase(4, 0.01)]
         [TestCase(4, 0.3)]
+        // Rapid depletion can cause 30 rejections in one segment with accepted steps in between.
+        [TestCase(1, 0.25, 300.0)]
+        [TestCase(4, 1.0, 100.0)]
         public void DepletingOneReactantStillIntegratesTheOtherOverTheWholeVolume(
             int solver, double step, double butaneRate = ButaneRate)
         {
@@ -110,11 +113,12 @@ namespace DWSIM.Engine.SmokeTests
             AssertVolumeBalance(fs, pfr, step, ButaneRate);
         }
 
-        [Test]
-        public void NegativeExternalEndpointRetriesFromTheOriginalInlet()
+        [TestCase(2.0)]
+        [TestCase(3.0)]
+        public void NegativeExternalEndpointRetriesFromTheOriginalInlet(double butaneRate)
         {
-            // A single Euler step consumes twice the available butane. The midpoint
-            // is valid, but using it as the outlet would miss half the pentane reaction.
+            // At 2 mol/(m3 s) the Euler midpoint is valid but misses half the pentane reaction.
+            // At 3, depletion at 1/3 m3 takes over 30 rejections across several accepted steps.
             var solver = new ExternalSolver((f, y0, x0, _, xf, report) =>
             {
                 var rate = f(x0, y0);
@@ -127,29 +131,33 @@ namespace DWSIM.Engine.SmokeTests
                 report((x0 + xf) / 2, midpoint);
                 report(xf, y0);
             });
-            var (fs, pfr) = CreateReactor(1.0, 2.0, solver);
+            var (fs, pfr) = CreateReactor(1.0, butaneRate, solver);
             fs.Solve();
 
             Assert.That(solver.Calls, Is.GreaterThan(1));
-            AssertVolumeBalance(fs, pfr, 1.0, 2.0);
+            AssertVolumeBalance(fs, pfr, 1.0, butaneRate);
         }
 
-        [Test]
-        public void PersistentlyNegativeExternalEndpointsStopWithoutAdvancingTheProfile()
+        // After 29 rejections, accepting even part of the next trial resets the count.
+        [TestCase(-1.0, 30)]
+        [TestCase(0.0, 60)]
+        [TestCase(-5e-7, 60)]
+        public void ConsecutiveRejectionsStopWithoutAdvancingTheProfile(double flowOnAttempt30, int expectedCalls)
         {
             int attempts = 0;
             var solver = new ExternalSolver((_, y0, _, _, xf, report) =>
             {
-                if (++attempts > 30) throw new ArithmeticException();
-                y0[0] = -1;
+                if (++attempts > expectedCalls) throw new ArithmeticException();
+                y0[0] = attempts == 30 ? flowOnAttempt30 : -1.0;
                 report(xf, y0);
             });
             var (fs, pfr) = CreateReactor(0.25, ButaneRate, solver);
             var errors = fs.TrySolve();
 
-            Assert.That(solver.Calls, Is.GreaterThan(1));
+            Assert.That(solver.Calls, Is.EqualTo(expectedCalls));
             Assert.That(errors, Has.Count.EqualTo(1));
             Assert.That(errors[0].GetBaseException(), Is.TypeOf<InvalidOperationException>());
+            Assert.That(errors[0].GetBaseException().Message, Is.EqualTo(fs.Inner.GetTranslatedString("PFRMassBalanceError")));
             Assert.That(pfr.Profile, Has.Count.EqualTo(1));
         }
 
