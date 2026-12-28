@@ -251,6 +251,70 @@ namespace DWSIM.Engine.SmokeTests
             }
         }
 
+        [TestCase(OperationMode.Adiabatic)]
+        [TestCase(OperationMode.HeatExchange)]
+        public void OscillatingTemperatureCannotAdvanceTheProfile(OperationMode mode)
+        {
+            int calls = 0;
+            var solver = new ExternalSolver((_, y0, _, _, xf, report) =>
+            {
+                if (++calls > 250) throw new ArithmeticException();
+                // Every trial covers the whole segment. Alternating full and zero
+                // conversion of butane keeps the heat of reaction oscillating.
+                if (calls % 2 == 1)
+                {
+                    y0[1] += y0[0];
+                    y0[0] = 0.0;
+                }
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(1.0, 1.0, solver);
+            pfr.ReactorOperationMode = mode;
+            pfr.HeatExchangeCoolantFlowDirection = HeatExchangeCoolantMode.ConstantTemperature;
+            pfr.OverallHeatTransferCoefficient = 20.0;
+            pfr.CoolantInletTemperature = 450.0;
+            var errors = fs.TrySolve();
+
+            Assert.That(solver.Calls, Is.InRange(101, 250));
+            Assert.That(errors, Has.Count.EqualTo(1));
+            var failure = errors[0].GetBaseException();
+            Assert.That(failure, Is.TypeOf<InvalidOperationException>());
+            Assert.That(failure.Message, Is.EqualTo(L10n.N(
+                "The temperature in the current PFR volume step did not converge after {0} iteration.",
+                "The temperature in the current PFR volume step did not converge after {0} iterations.",
+                solver.Calls, solver.Calls)));
+            Assert.That(pfr.Profile, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void SlowlyConvergingTemperatureCanFinishTheSegment()
+        {
+            // A single Euler step integrates both zero-order reactions exactly.
+            int calls = 0;
+            var solver = new ExternalSolver((f, y0, x0, _, xf, report) =>
+            {
+                if (++calls > 1000) throw new ArithmeticException();
+                var rate = f(x0, y0);
+                for (int i = 0; i < y0.Length; i++) y0[i] += rate[i] * (xf - x0);
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(1.0, 1.0, solver);
+            pfr.ReactorOperationMode = OperationMode.HeatExchange;
+            pfr.HeatExchangeCoolantFlowDirection = HeatExchangeCoolantMode.ConstantTemperature;
+            pfr.HeatExchangeAreaCalculationMode = HeatExchangeAreaMode.UserSpecified;
+            pfr.HeatExchangeArea = 1.0;
+            pfr.OverallHeatTransferCoefficient = 615.0;
+            pfr.CoolantInletTemperature = 470.0;
+            fs.Solve();
+
+            Assert.That(solver.Calls, Is.GreaterThan(100));
+            // The final duty uses the temperature from the previous iteration.
+            double ua = pfr.OverallHeatTransferCoefficient * pfr.HeatExchangeArea;
+            double previousTemperature = pfr.CoolantInletTemperature - 1000.0 * pfr.DeltaQ.Value / ua;
+            Assert.That(pfr.Profile.Last().Item2, Is.EqualTo(previousTemperature).Within(0.5));
+            AssertVolumeBalance(fs, pfr, 1.0, 1.0);
+        }
+
         [TestCase("no callbacks")]
         [TestCase("intermediate only")]
         [TestCase("null")]

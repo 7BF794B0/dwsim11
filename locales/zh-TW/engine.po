@@ -25975,6 +25975,12 @@ msgid "The PFR reached the limit of {0} ODE solver call before completing the cu
 msgid_plural "The PFR reached the limit of {0} ODE solver calls before completing the current volume step."
 msgstr[0] ""
 
+#: engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#, csharp-format
+msgid "The temperature in the current PFR volume step did not converge after {0} iteration."
+msgid_plural "The temperature in the current PFR volume step did not converge after {0} iterations."
+msgstr[0] ""
+
 #: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
 msgid "The reactor is not attached to a flowsheet."
 msgstr "反應器未關聯到流程圖。"

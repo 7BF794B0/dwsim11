@@ -1362,8 +1362,6 @@ Namespace Reactors
                             vfrac = CatalystVoidFraction
                         End If
 
-                        'converge temperature
-
                         Dim esolv As IExternalODESolver = Nothing
                         If FlowSheet.ExternalSolvers.ContainsKey(ExternalSolverID) Then
                             esolv = FlowSheet.ExternalSolvers(ExternalSolverID)
@@ -1372,7 +1370,13 @@ Namespace Reactors
                         ' heat exchanged in this step, from the last iteration of the temperature loop
                         Dim stepHeatExchanged As Double = 0.0
 
-                        Do
+                        ' Each temperature iteration can finish the reaction solve even when
+                        ' the temperature oscillates. Allow slow convergence while it improves.
+                        Const maxTemperatureIterations As Integer = 100000
+                        Const maxStalledIterations As Integer = 100
+                        Dim bestChange = Double.PositiveInfinity
+                        Dim lastImprovement = 0
+                        For temperatureIteration As Integer = 1 To maxTemperatureIterations
 
                             Qf = GetReactionPhaseVolumetricFlow(FlowSheet.Reactions(Me.Reactions(0)).ReactionPhase)
 
@@ -1613,7 +1617,21 @@ Namespace Reactors
                             ims.PropertyPackage.CurrentMaterialStream = ims
                             ims.Calculate(True, True)
 
-                        Loop Until Abs(T - Tant) < 0.5
+                            Dim change = Abs(T - Tant)
+                            If change < 0.5 Then Exit For
+                            If change < bestChange Then
+                                bestChange = change
+                                lastImprovement = temperatureIteration
+                            End If
+                            If temperatureIteration - lastImprovement >= maxStalledIterations OrElse
+                               temperatureIteration = maxTemperatureIterations OrElse
+                               Double.IsNaN(change) OrElse Double.IsInfinity(change) Then
+                                Throw New InvalidOperationException(L10n.N(
+                                    "The temperature in the current PFR volume step did not converge after {0} iteration.",
+                                    "The temperature in the current PFR volume step did not converge after {0} iterations.",
+                                    temperatureIteration, temperatureIteration))
+                            End If
+                        Next
 
                         _totalHeatExchanged += stepHeatExchanged
 
