@@ -75,6 +75,8 @@ namespace DWSIM.Engine.SmokeTests
 
         private static double Enthalpy(MaterialStream ms) => Convert.ToDouble(ms.Phases[0].Properties.enthalpy);
 
+        private static double Entropy(MaterialStream ms) => Convert.ToDouble(ms.Phases[0].Properties.entropy);
+
         /// <summary>
         /// Across the boiling range the vapour fraction of the PT flash rises without a jump: 0.005 K apart,
         /// it moves by less than 0.15 (the whole range is 0.083 K wide).
@@ -154,7 +156,7 @@ namespace DWSIM.Engine.SmokeTests
         [TestCase("Nitrogen", "Argon", 0.01, 1.30e5, false)]
         [TestCase("Nitrogen", "Oxygen", 0.01, 1.30e5, true)]
         [TestCase("Benzene", "Toluene", 0.01, 101325.0, true)]
-        [TestCase("Methane", "Ethane", 0.001, 1.20e5, true, Ignore = "the bracket solver of the Nested Loops v2 PH flash stops at a temperature interval of 1e-4 K, some 3 kJ/kg here")]
+        [TestCase("Methane", "Ethane", 0.001, 1.20e5, true)]
         [TestCase("Nitrogen", "Argon", 0.01, 1.30e5, true)]
         public void ThePHFlashReturnsTheVapourFractionOfItsEnthalpy(string major, string minor, double xminor, double P, bool v2)
         {
@@ -192,6 +194,56 @@ namespace DWSIM.Engine.SmokeTests
 
                 Assert.That(Enthalpy(ph), Is.EqualTo(h).Within(htol));
                 Assert.That(VapourFraction(ph), Is.EqualTo(vf).Within(0.001));
+            }
+        }
+
+        /// <summary>
+        /// The PS flash, given the entropy of a known vapour fraction, returns that fraction, as the PH flash
+        /// above: to 0.001, and the entropy to that fraction's worth, 0.001 times the entropy of vaporization
+        /// (or to 1e-5 kJ/(kg K)). A compressor or an expander reads its isentropic outlet off this flash.
+        /// </summary>
+        [TestCase("Nitrogen", "Oxygen", 0.01, 1.30e5, false)]
+        [TestCase("Benzene", "Toluene", 0.01, 101325.0, false)]
+        [TestCase("Methane", "Ethane", 0.001, 1.20e5, false)]
+        [TestCase("Nitrogen", "Argon", 0.01, 1.30e5, false)]
+        [TestCase("Nitrogen", "Oxygen", 0.01, 1.30e5, true)]
+        [TestCase("Benzene", "Toluene", 0.01, 101325.0, true)]
+        [TestCase("Methane", "Ethane", 0.001, 1.20e5, true)]
+        [TestCase("Nitrogen", "Argon", 0.01, 1.30e5, true)]
+        public void ThePSFlashReturnsTheVapourFractionOfItsEntropy(string major, string minor, double xminor, double P, bool v2)
+        {
+            var c = Create(true, v2, major, minor);
+            double[] z = { 1.0 - xminor, xminor };
+
+            MaterialStream Saturated(double vf)
+            {
+                var pv = c.Stream(z);
+                pv.SetPressure(P);
+                pv.SetTemperature(300.0);
+                pv.Phases[2].Properties.molarfraction = vf;
+                pv.SpecType = StreamSpec.Pressure_and_VaporFraction;
+                pv.Calculate();
+                Assert.That(VapourFraction(pv), Is.EqualTo(vf).Within(1e-4));
+                return pv;
+            }
+
+            foreach (var vf in new[] { 0.06, 0.2, 0.5, 0.8 })
+            {
+                var pv = Saturated(vf);
+                double s = Entropy(pv);
+                double svap = (Entropy(Saturated(vf + 0.05)) - Entropy(Saturated(vf - 0.05))) / 0.1;
+                double stol = Math.Max(1e-5, 0.001 * Math.Abs(svap));
+
+                var ps = c.Stream(z);
+                ps.SetPressure(P);
+                ps.SetTemperature(pv.GetTemperature() - 5.0);
+                ps.SetMassEntropy(s);
+                ps.SpecType = StreamSpec.Pressure_and_Entropy;
+                ps.Calculate();
+                TestContext.WriteLine($"{major}/{minor}, v2 {v2}, vapour fraction {vf}: PV flash T {pv.GetTemperature():F4} K, S {s:F5}; PS flash T {ps.GetTemperature():F4} K, vapour fraction {VapourFraction(ps):F4}, S {Entropy(ps):F5} kJ/(kg K) (tolerance {stol:F5})");
+
+                Assert.That(Entropy(ps), Is.EqualTo(s).Within(stol));
+                Assert.That(VapourFraction(ps), Is.EqualTo(vf).Within(0.001));
             }
         }
     }

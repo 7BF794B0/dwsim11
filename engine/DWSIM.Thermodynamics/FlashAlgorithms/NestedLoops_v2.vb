@@ -1313,9 +1313,10 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
                     End If
                 End If
 
-                ' Convergence check: absolute + relative
+                ' Convergence check on the absolute enthalpy error (kJ/kg). A relative check of Abs(fx / H) < 0.0001
+                ' accepted an error near 0.1 kJ/kg with H on the order of 1000 kJ/kg, far coarser than tolEXT, as
+                ' Nested Loops found before it dropped the same check.
                 If Abs(fx) <= tolEXT Then Exit Do
-                If H <> 0.0 AndAlso Abs(fx / H) < 0.0001 Then Exit Do
 
                 ' Track sign changes for oscillation detection
                 If cnt > 0 AndAlso Math.Sign(fx) <> Math.Sign(fx_ant) Then
@@ -1330,10 +1331,11 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
                         Dim Kbrent = Ki_est
                         Dim Ta = Math.Min(T_bracket_pos, T_bracket_neg)
                         Dim Tb = Math.Max(T_bracket_pos, T_bracket_neg)
-                        x1 = bmin.BrentOpt2(Ta, Tb, 100, tolEXT, maxitEXT,
-                            Function(tval)
-                                Return Herror("PT", tval, P, Vz, PP, Kbrent IsNot Nothing, Kbrent)(0)
-                            End Function)
+                        'the enthalpy residual to tolEXT, as in Nested Loops; BrentOpt2 also stops at a temperature
+                        'interval of 1e-4 K, which left methane with 0.1 % of ethane (1.2 bar) 1.6 kJ/kg off
+                        Dim herrT As Func(Of Double, Double) = Function(tval) Herror("PT", tval, P, Vz, PP, Kbrent IsNot Nothing, Kbrent)(0)
+                        x1 = NestedLoops.IllinoisRoot(herrT, Ta, Tb, tolEXT)
+                        If Double.IsNaN(x1) Then x1 = bmin.BrentOpt2(Ta, Tb, 100, tolEXT, maxitEXT, herrT)
                         Exit Do
                     Else
                         ' Cannot bracket, fall back to rigorous mode
@@ -1876,128 +1878,191 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
             IObj?.Paragraphs.Add(String.Format("Mole Fractions: {0}", Vz.ToMathArrayString))
             IObj?.Paragraphs.Add(String.Format("Initial estimate for T: {0} K", Tref))
 
-            For j = 0 To 2
+            ' The temperature loop of the Nested Loops PS flash. It replaces Newton steps over central differences
+            ' of 1, 0.1 and 0.01 K, which inside the 0.02 K boiling range of methane with 0.1 % of ethane (1.2 bar)
+            ' ended 3.6 K away, all liquid, for an entropy that has a vapour fraction of 0.06. The loop keeps a sign
+            ' bracket, rejects a derivative of the wrong sign, and solves the entropy residual on the bracket.
+            cnt = 0
+            x1 = Tref
 
-                cnt = 0
-                x1 = Tref
+            Dim Ki_est As Double() = Nothing
+            Dim signChanges As Integer = 0
 
-                Dim fxvals, xvals As New List(Of Double)
+            Dim T_bracket_pos As Double = Double.NaN  ' T where fx > 0 (T too low)
+            Dim T_bracket_neg As Double = Double.NaN  ' T where fx < 0 (T too high)
+            Dim fx_bracket_pos As Double = Double.NaN
+            Dim fx_bracket_neg As Double = Double.NaN
 
-                Dim serrobj As Object
+            Dim serrobj As Object
 
-                Do
+            Do
 
-                    IObj?.SetCurrent()
+                IObj?.SetCurrent()
 
-                    Dim IObj2 As Inspector.InspectorItem = Inspector.Host.GetNewInspectorItem()
+                Dim IObj2 As Inspector.InspectorItem = Inspector.Host.GetNewInspectorItem()
 
-                    Inspector.Host.CheckAndAdd(IObj2, "", "Flash_PS", "PS Flash Newton Iteration", "Pressure-Entropy Flash Algorithm (Fast Mode) Convergence Iteration Step")
+                Inspector.Host.CheckAndAdd(IObj2, "", "Flash_PS", "PS Flash Newton Iteration", "Pressure-Entropy Flash Algorithm (Fast Mode) Convergence Iteration Step")
 
-                    IObj2?.Paragraphs.Add(String.Format("This is the Newton convergence loop iteration #{0}. DWSIM will use the current value of T to calculate the phase distribution by calling the Flash_PT routine.", cnt))
+                IObj2?.Paragraphs.Add(String.Format("This is the Newton convergence loop iteration #{0}. DWSIM will use the current value of T to calculate the phase distribution by calling the Flash_PT routine.", cnt))
 
-                    If cnt > 20 Then xvals.Add(x1)
-                    fx_ant = fx
+                fx_ant = fx
 
-                    If Settings.EnableParallelProcessing And Not DisableParallelCalcs Then
+                IObj2?.SetCurrent()
+                serrobj = Serror("PT", x1, P, Vz, PP, Ki_est IsNot Nothing, Ki_est)
+                fx = serrobj(0)
 
-                        Dim task0 = TaskHelper.Run(Sub()
-                                                       serrobj = Serror("PT", x1, P, Vz, PP, False, Nothing)
-                                                       fx = serrobj(0)
-                                                   End Sub, Settings.TaskCancellationTokenSource.Token)
-                        Dim task1 = TaskHelper.Run(Sub()
-                                                       fx1 = Serror("PT", x1 - epsilon(j), P, Vz, PP, False, Nothing)(0)
-                                                   End Sub, Settings.TaskCancellationTokenSource.Token)
-                        Dim task2 = TaskHelper.Run(Sub()
-                                                       fx2 = Serror("PT", x1 + epsilon(j), P, Vz, PP, False, Nothing)(0)
-                                                   End Sub, Settings.TaskCancellationTokenSource.Token)
-                        Task.WaitAll(task0, task1, task2)
-
+                ' Extract Ki from the result for reuse in the next iteration
+                Dim Vy_tmp = DirectCast(serrobj(4), Double())
+                Dim Vx1_tmp = DirectCast(serrobj(5), Double())
+                Ki_est = New Double(n) {}
+                For i = 0 To n
+                    If Vx1_tmp(i) > 1.0E-20 Then
+                        Ki_est(i) = Vy_tmp(i) / Vx1_tmp(i)
                     Else
-
-                        IObj2?.SetCurrent()
-                        serrobj = Serror("PT", x1, P, Vz, PP, False, Nothing)
-                        fx = serrobj(0)
-                        IObj2?.SetCurrent()
-                        serrobj = Serror("PT", x1 - epsilon(j), P, Vz, PP, False, Nothing)
-                        fx1 = serrobj(0)
-                        IObj2?.SetCurrent()
-                        serrobj = Serror("PT", x1 + epsilon(j), P, Vz, PP, False, Nothing)
-                        fx2 = serrobj(0)
-
+                        Ki_est(i) = 1.0
                     End If
+                Next
 
-                    IObj2?.Paragraphs.Add(String.Format("Current Entropy error: {0}", fx2))
+                IObj2?.Paragraphs.Add(String.Format("Current Entropy error: {0}", fx))
 
-                    dfdx = (fx2 - fx1) / (2 * epsilon(j))
-
-
-                    If Double.IsNaN(fx) Then
-                        Dim ex As New Exception(L10n.T("PS Flash [NL]: Invalid result: Temperature did not converge.{0}", String.Format(" (T = {0} K, P = {1} Pa, MoleFracs = {2})", T.ToString("N2"), P.ToString("N2"), Vz.ToArrayString())))
-                        ex.Data.Add("DetailedDescription", L10n.T("The Flash Algorithm was unable to converge to a solution."))
-                        ex.Data.Add("UserAction", L10n.T("Try another Property Package and/or Flash Algorithm."))
-                        Throw ex
-                    End If
-
-                    If Abs(fx) < tolEXT Then Exit Do
-
-                    If cnt > 20 Then fxvals.Add(fx)
-
-                    dx = fx / dfdx
-
-                    If Abs(dx) > maxDT Then dx = maxDT * Sign(dx)
-
-                    x0 = x1
-
-                    If cnt > 30 And Math.Sign(fx) <> Math.Sign(fx_ant) Then
-
-                        'oscillating around the solution.
-
-                        Dim bmin As New Brent
-
-                        Dim interp As New MathNet.Numerics.Interpolation.BulirschStoerRationalInterpolation(xvals.ToArray(), fxvals.ToArray())
-
-                        x1 = bmin.BrentOpt2(xvals.Min, xvals.Max, 5, 0.01, 100,
-                                            Function(tval)
-                                                Return interp.Interpolate(tval)
-                                            End Function)
-
-                        Exit Do
-
-                    Else
-
-                        x1 = x1 - dx
-
-                    End If
-
-                    If x1 < 0 Then
-                        Throw New Exception(L10n.T("PS Flash [NL]: Invalid result: Temperature did not converge.{0}", String.Format(" (T = {0} K, P = {1} Pa, MoleFracs = {2})", T.ToString("N2"), P.ToString("N2"), Vz.ToArrayString())))
-                    End If
-
-                    IObj2?.Paragraphs.Add(String.Format("Updated Temperature estimate: {0} K", x1))
-
-                    cnt += 1
-
+                If Double.IsNaN(fx) Then
                     IObj2?.Close()
-
-                Loop Until cnt > maxitEXT Or Double.IsNaN(x1)
-
-                IObj?.Paragraphs.Add(String.Format("The PS Flash algorithm converged in {0} iterations. Final Temperature value: {1} K", cnt, x1))
-
-                T = x1
-
-                If Not Double.IsNaN(T) And Not Double.IsInfinity(T) And Not cnt > maxitEXT Then
-                    If T > Tmin And T < Tmax Then Exit For
+                    Dim ex As New Exception(L10n.T("PS Flash [NL]: Invalid result: Temperature did not converge.{0}", String.Format(" (T = {0} K, P = {1} Pa, MoleFracs = {2})", x1.ToString("N2"), P.ToString("N2"), Vz.ToArrayString())))
+                    ex.Data.Add("DetailedDescription", L10n.T("The Flash Algorithm was unable to converge to a solution."))
+                    ex.Data.Add("UserAction", L10n.T("Try another Property Package and/or Flash Algorithm."))
+                    Throw ex
                 End If
 
-            Next
+                ' Keep the tightest sign bracket seen
+                If fx > 0 Then
+                    If Double.IsNaN(T_bracket_pos) OrElse Math.Abs(fx) < Math.Abs(fx_bracket_pos) Then
+                        T_bracket_pos = x1
+                        fx_bracket_pos = fx
+                    End If
+                ElseIf fx < 0 Then
+                    If Double.IsNaN(T_bracket_neg) OrElse Math.Abs(fx) < Math.Abs(fx_bracket_neg) Then
+                        T_bracket_neg = x1
+                        fx_bracket_neg = fx
+                    End If
+                End If
+
+                If Abs(fx) <= tolEXT Then Exit Do
+
+                If cnt > 0 AndAlso Math.Sign(fx) <> Math.Sign(fx_ant) Then
+                    signChanges += 1
+                End If
+
+                ' Bracket found (or the steps oscillate): solve the entropy residual on the bracket, as Flash_PH_1
+                ' does. Inside the boiling range of a nearly pure mixture the Newton steps over the coarse central
+                ' difference kept the vapour fraction up to 0.0012 off (methane with 0.1 % of ethane, 1.2 bar).
+                If signChanges >= 3 OrElse (Not Double.IsNaN(T_bracket_pos) AndAlso Not Double.IsNaN(T_bracket_neg)) Then
+                    If Not Double.IsNaN(T_bracket_pos) AndAlso Not Double.IsNaN(T_bracket_neg) Then
+                        Dim bmin As New Brent
+                        Dim Kbrent = Ki_est
+                        Dim Ta = Math.Min(T_bracket_pos, T_bracket_neg)
+                        Dim Tb = Math.Max(T_bracket_pos, T_bracket_neg)
+                        Dim serrT As Func(Of Double, Double) = Function(tval) Serror("PT", tval, P, Vz, PP, Kbrent IsNot Nothing, Kbrent)(0)
+                        x1 = NestedLoops.IllinoisRoot(serrT, Ta, Tb, tolEXT)
+                        If Double.IsNaN(x1) Then x1 = bmin.BrentOpt2(Ta, Tb, 100, tolEXT, maxitEXT, serrT)
+                        Exit Do
+                    Else
+                        IObj2?.Close()
+                        IObj?.Close()
+                        Return Flash_PS_2(Vz, P, S, x1, PP, ReuseKI, PrevKi)
+                    End If
+                End If
+
+                ' Central-difference derivative over a coarse step, as in Flash_PH_1. A one-sided or
+                ' secant slope is unreliable across the vaporization front and points the step at a
+                ' spurious branch; averaging a step on each side over a coarse interval tracks the
+                ' real local slope.
+                Dim eps_fd As Double = Math.Max(0.1, Math.Min(1.0, x1 * 0.002))
+                IObj2?.SetCurrent()
+                Dim fxp As Double = Serror("PT", x1 + eps_fd, P, Vz, PP, Ki_est IsNot Nothing, Ki_est)(0)
+                Dim fxm As Double = Serror("PT", x1 - eps_fd, P, Vz, PP, Ki_est IsNot Nothing, Ki_est)(0)
+                dfdx = (fxp - fxm) / (2.0 * eps_fd)
+
+                If Math.Abs(dfdx) < 1.0E-20 Then
+                    dfdx = -Math.Sign(fx) * 1.0E-20
+                End If
+
+                ' dS/dT is physically positive (Cp > 0), so d(Sspec - Scalc)/dT is negative. A
+                ' non-negative estimate is two-phase flash noise near the vaporization front and would
+                ' drive the step the wrong way (up into a spurious branch). Reject it and step a
+                ' bounded amount in the correct direction (fx > 0 means T too low), which builds a
+                ' bracket for the bisection safeguard to finish on.
+                If dfdx >= 0.0 Then
+                    dx = -Math.Sign(fx) * maxDT
+                Else
+                    dx = fx / dfdx
+                    If Abs(dx) > maxDT Then dx = maxDT * Sign(dx)
+                End If
+
+                x1 = x1 - dx
+
+                If x1 < Tmin Then x1 = Tmin + (Tref - Tmin) * 0.1
+                If x1 > Tmax Then x1 = Tmax - (Tmax - Tref) * 0.1
+
+                ' If a bracket exists and the step went outside it, bisect instead (safer)
+                If Not Double.IsNaN(T_bracket_pos) AndAlso Not Double.IsNaN(T_bracket_neg) Then
+                    Dim bracketLo = Math.Min(T_bracket_pos, T_bracket_neg)
+                    Dim bracketHi = Math.Max(T_bracket_pos, T_bracket_neg)
+                    If x1 < bracketLo OrElse x1 > bracketHi Then
+                        x1 = (bracketLo + bracketHi) / 2.0
+                    End If
+                End If
+
+                IObj2?.Paragraphs.Add(String.Format("Updated Temperature estimate: {0} K", x1))
+
+                cnt += 1
+
+                IObj2?.Close()
+
+            Loop Until cnt > maxitEXT Or Double.IsNaN(x1)
+
+            IObj?.Paragraphs.Add(String.Format("The PS Flash algorithm converged in {0} iterations. Final Temperature value: {1} K", cnt, x1))
+
+            T = x1
 
             IObj?.Close()
 
-            If Double.IsNaN(T) Or T <= Tmin Or T >= Tmax Then
-                Dim ex As New Exception(L10n.T("PS Flash [NL]: Invalid result: Temperature did not converge.{0}", String.Format(" (T = {0} K, P = {1} Pa, MoleFracs = {2})", T.ToString("N2"), P.ToString("N2"), Vz.ToArrayString())))
-                ex.Data.Add("DetailedDescription", L10n.T("The Flash Algorithm was unable to converge to a solution."))
-                ex.Data.Add("UserAction", L10n.T("Try another Property Package and/or Flash Algorithm."))
-                Throw ex
+            Dim notConverged As Boolean = Double.IsNaN(T) OrElse T <= Tmin OrElse T >= Tmax OrElse cnt > maxitEXT
+            Dim haveBracket As Boolean = Not Double.IsNaN(T_bracket_pos) AndAlso Not Double.IsNaN(T_bracket_neg)
+
+            ' Ran out of iterations but the root is bracketed: S(T) is monotonic, so bisect the bracket
+            ' to finish rather than hand off to the rigorous mode, whose bubble/dew phase test is
+            ' itself unreliable at these conditions and can return a spurious temperature far from spec.
+            If notConverged AndAlso haveBracket Then
+                T = NestedLoops.IllinoisRoot(Function(tval) Serror("PT", tval, P, Vz, PP, Ki_est IsNot Nothing, Ki_est)(0), T_bracket_pos, T_bracket_neg, tolEXT)
+                notConverged = Double.IsNaN(T) OrElse T <= Tmin OrElse T >= Tmax
+            End If
+            'not resolvable to tolEXT: bisect the bracket to 0.0005 K, as before
+            If notConverged AndAlso haveBracket Then
+                Dim lo As Double = Math.Min(T_bracket_pos, T_bracket_neg)
+                Dim hi As Double = Math.Max(T_bracket_pos, T_bracket_neg)
+                Dim flo As Double = Serror("PT", lo, P, Vz, PP, Ki_est IsNot Nothing, Ki_est)(0)
+                Dim bcnt As Integer = 0
+                Do
+                    Dim mid As Double = (lo + hi) / 2.0
+                    Dim fmid As Double = Serror("PT", mid, P, Vz, PP, Ki_est IsNot Nothing, Ki_est)(0)
+                    If Double.IsNaN(fmid) Then Exit Do
+                    If Math.Abs(fmid) <= tolEXT OrElse (hi - lo) < 0.0005 Then
+                        lo = mid : hi = mid : Exit Do
+                    End If
+                    If Math.Sign(fmid) = Math.Sign(flo) Then
+                        lo = mid : flo = fmid
+                    Else
+                        hi = mid
+                    End If
+                    bcnt += 1
+                Loop Until bcnt > 200
+                T = (lo + hi) / 2.0
+                notConverged = Double.IsNaN(T) OrElse T <= Tmin OrElse T >= Tmax
+            End If
+
+            If notConverged Then
+                WriteDebugInfo("PS Flash [NL]: Didn't converge in fast mode. Switching to rigorous...")
+                Return Flash_PS_2(Vz, P, S, Tref, PP, ReuseKI, PrevKi)
             End If
 
             If PTFlashFunction IsNot Nothing Then

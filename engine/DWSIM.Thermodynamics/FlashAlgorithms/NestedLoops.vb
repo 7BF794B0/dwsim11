@@ -979,6 +979,55 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
         End Function
 
         ''' <summary>
+        ''' Root of a residual f(T) that changes sign between ta and tb, by Illinois (regula falsi with the stale
+        ''' end halved), to |f| &lt;= tol. Returns NaN when the ends do not bracket a root, when f fails, or when the
+        ''' residual cannot be resolved to tol on the bracket (a jump or flash noise), so the caller takes its
+        ''' fallback.
+        ''' </summary>
+        ''' <remarks>
+        ''' The PH and PS flashes solve their residual on a temperature bracket. BrentOpt2 also stops when the
+        ''' interval is below its tolerance, which it reads as a temperature: inside the 0.02 K boiling range of
+        ''' methane with 0.1 % of ethane (1.2 bar), 1e-4 K left the enthalpy 1.6 kJ/kg off.
+        ''' </remarks>
+        Friend Shared Function IllinoisRoot(f As Func(Of Double, Double), ta As Double, tb As Double, tol As Double) As Double
+            Try
+                Dim lo = Math.Min(ta, tb)
+                Dim hi = Math.Max(ta, tb)
+                Dim flo As Double = f(lo)
+                Dim fhi As Double = f(hi)
+                If Double.IsNaN(flo) OrElse Double.IsNaN(fhi) Then Return Double.NaN
+                If Math.Abs(flo) <= tol Then Return lo
+                If Math.Abs(fhi) <= tol Then Return hi
+                If Math.Sign(flo) = Math.Sign(fhi) Then Return Double.NaN
+                Dim side As Integer = 0
+                For bcnt As Integer = 0 To 200
+                    Dim mid = (lo * fhi - hi * flo) / (fhi - flo)
+                    If Not (mid > lo AndAlso mid < hi) Then mid = lo + (hi - lo) / 2.0
+                    Dim fmid As Double = f(mid)
+                    If Double.IsNaN(fmid) Then Return Double.NaN
+                    If Math.Abs(fmid) <= tol Then Return mid
+                    If mid = lo OrElse mid = hi Then Return Double.NaN
+                    If Math.Sign(fmid) = Math.Sign(flo) Then
+                        lo = mid
+                        flo = fmid
+                        If side = -1 Then fhi /= 2.0
+                        side = -1
+                    Else
+                        hi = mid
+                        fhi = fmid
+                        If side = 1 Then flo /= 2.0
+                        side = 1
+                    End If
+                Next
+                Return Double.NaN
+            Catch ex As OperationCanceledException
+                Throw
+            Catch ex As Exception
+                Return Double.NaN
+            End Try
+        End Function
+
+        ''' <summary>
         ''' Bubble-point sum, sum(z K), of the feed as liquid against its incipient vapour on the model's own K
         ''' values, by successive substitution from the K values K0. Above 1 the feed is above its bubble point,
         ''' and Kout holds the K values of the incipient vapour. Returns 0 when the substitution reaches the
@@ -2536,17 +2585,18 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
                     signChanges += 1
                 End If
 
-                ' Oscillation fallback: Brent on the bracket, or hand off to the rigorous mode
-                If signChanges >= 3 Then
+                ' Bracket found (or the steps oscillate): solve the entropy residual on the bracket, as Flash_PH_1
+                ' does. Inside the boiling range of a nearly pure mixture the Newton steps over the coarse central
+                ' difference kept the vapour fraction up to 0.0012 off (methane with 0.1 % of ethane, 1.2 bar).
+                If signChanges >= 3 OrElse (Not Double.IsNaN(T_bracket_pos) AndAlso Not Double.IsNaN(T_bracket_neg)) Then
                     If Not Double.IsNaN(T_bracket_pos) AndAlso Not Double.IsNaN(T_bracket_neg) Then
                         Dim bmin As New Brent
                         Dim Kbrent = Ki_est
                         Dim Ta = Math.Min(T_bracket_pos, T_bracket_neg)
                         Dim Tb = Math.Max(T_bracket_pos, T_bracket_neg)
-                        x1 = bmin.BrentOpt2(Ta, Tb, 100, tolEXT, maxitEXT,
-                            Function(tval)
-                                Return Serror("PT", tval, P, Vz, PP, Kbrent IsNot Nothing, Kbrent)(0)
-                            End Function)
+                        Dim serrT As Func(Of Double, Double) = Function(tval) Serror("PT", tval, P, Vz, PP, Kbrent IsNot Nothing, Kbrent)(0)
+                        x1 = IllinoisRoot(serrT, Ta, Tb, tolEXT)
+                        If Double.IsNaN(x1) Then x1 = bmin.BrentOpt2(Ta, Tb, 100, tolEXT, maxitEXT, serrT)
                         Exit Do
                     Else
                         IObj2?.Close()
@@ -2615,6 +2665,11 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
             ' Ran out of iterations but the root is bracketed: S(T) is monotonic, so bisect the bracket
             ' to finish rather than hand off to the rigorous mode, whose bubble/dew phase test is
             ' itself unreliable at these conditions and can return a spurious temperature far from spec.
+            If notConverged AndAlso haveBracket Then
+                T = IllinoisRoot(Function(tval) Serror("PT", tval, P, Vz, PP, Ki_est IsNot Nothing, Ki_est)(0), T_bracket_pos, T_bracket_neg, tolEXT)
+                notConverged = Double.IsNaN(T) OrElse T <= Tmin OrElse T >= Tmax
+            End If
+            'not resolvable to tolEXT: bisect the bracket to 0.0005 K, as before
             If notConverged AndAlso haveBracket Then
                 Dim lo As Double = Math.Min(T_bracket_pos, T_bracket_neg)
                 Dim hi As Double = Math.Max(T_bracket_pos, T_bracket_neg)
