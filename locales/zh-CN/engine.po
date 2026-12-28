@@ -25919,6 +25919,10 @@ msgid "Element Balance Residue"
 msgstr "元素平衡残差"
 
 #: engine/DWSIM.UnitOperations/Reactors/PFR.vb
+msgid "PFR solver limits must be positive integers."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "PFR ODE solver failed to find a solution."
 msgstr "PFR的ODE求解器未能找到解。"
 

@@ -842,6 +842,7 @@ namespace DWSIM.UI.Desktop.Editors
                         (tb, e) => { if (TryVal(tb.Text, out var v)) pfr.NumberOfTubes = (int)v; });
                     panel.CreateAndAddTextBoxRow(nf, "ODE Volume Step (0-1)", pfr.dV,
                         (tb, e) => { if (TryVal(tb.Text, out var v)) pfr.dV = v; });
+                    ReactorEditors.AddPfrSolverLimits(panel, pfr);
                     panel.CreateAndAddLabelRow("Catalyst");
                     panel.CreateAndAddTextBoxRow(nf, L10n.T("Catalyst Loading ({0})", su.density),
                         cv.ConvertFromSI(su.density, pfr.CatalystLoading),
