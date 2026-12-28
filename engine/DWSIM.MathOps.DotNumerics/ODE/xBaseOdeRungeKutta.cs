@@ -57,6 +57,8 @@ namespace DotNumerics.ODE
         /// </summary>
         protected int _IDID = 0;
 
+        /// <summary>Whether the integrator stopped because its step size became too small.</summary>
+        public bool StepSizeTooSmall => _IDID == -3;
 
 
 
