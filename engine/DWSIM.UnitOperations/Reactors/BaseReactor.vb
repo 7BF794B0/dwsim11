@@ -224,32 +224,20 @@ Namespace Reactors
                                 amounts(sb.CompName) = val1 * val2 / val3 * P / 1000.0
                         End Select
                     Case ReactionBasis.MassConc
-                        Select Case rxn.ReactionPhase
-                            Case PhaseName.Vapor
-                                val1 = ims.Phases(RxPhaseIndex(ims, 2)).Properties.molecularWeight.GetValueOrDefault
-                                amounts(sb.CompName) = 1000 / val1
-                            Case PhaseName.Liquid
-                                val1 = ims.Phases(RxPhaseIndex(ims, 3)).Properties.molecularWeight.GetValueOrDefault
-                                amounts(sb.CompName) = 1000 / val1
-                            Case PhaseName.Mixture
-                                val1 = ims.Phases(0).Properties.molecularWeight.GetValueOrDefault
-                                amounts(sb.CompName) = 1000 / val1
-                        End Select
+                        ' kg/m3 of the compound = mol/m3 x its own molecular weight (kg/kmol) / 1000
+                        amounts(sb.CompName) = ims.Phases(0).Compounds(sb.CompName).ConstantProperties.Molar_Weight / 1000.0
                     Case ReactionBasis.MassFrac
+                        ' mass concentration of the compound (kg/m3) over the density of the phase (kg/m3)
+                        val1 = ims.Phases(0).Compounds(sb.CompName).ConstantProperties.Molar_Weight / 1000.0
                         Select Case rxn.ReactionPhase
                             Case PhaseName.Vapor
-                                val1 = ims.Phases(RxPhaseIndex(ims, 2)).Properties.molecularWeight.GetValueOrDefault
-                                Z = ims.Phases(RxPhaseIndex(ims, 2)).Properties.compressibilityFactor.GetValueOrDefault
-                                amounts(sb.CompName) = Z * 8.314 * T / P * 1000 / val1
+                                val2 = ims.Phases(RxPhaseIndex(ims, 2)).Properties.density.GetValueOrDefault
                             Case PhaseName.Liquid
-                                val1 = ims.Phases(RxPhaseIndex(ims, 3)).Properties.molecularWeight.GetValueOrDefault
                                 val2 = ims.Phases(RxPhaseIndex(ims, 3)).Properties.density.GetValueOrDefault
-                                amounts(sb.CompName) = val2 * 1000 / val1
                             Case PhaseName.Mixture
-                                val1 = ims.Phases(0).Properties.molecularWeight.GetValueOrDefault
                                 val2 = ims.Phases(0).Properties.density.GetValueOrDefault
-                                amounts(sb.CompName) = val2 * 1000 / val1
                         End Select
+                        amounts(sb.CompName) = val1 / val2
                     Case ReactionBasis.MolarConc
                         amounts(sb.CompName) = 1.0#
                     Case ReactionBasis.MolarFrac
