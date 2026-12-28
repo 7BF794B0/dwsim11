@@ -236,6 +236,15 @@ func auto_items(campus := false) -> Array:
 	var x1 := box.end.x + 15.0
 	var z0 := box.position.z - 15.0
 	var z1 := box.end.z + 15.0
+	# the control rooms that the user placed: the fence goes round the ones near the plant, and nothing
+	# of this site stands on any of them
+	var rooms := _placed_rooms()
+	for r in rooms:
+		if r.position.x < x1 + 50.0 and r.end.x > x0 - 50.0 and r.position.y < z1 + 50.0 and r.end.y > z0 - 50.0:
+			x0 = minf(x0, r.position.x - 3.0)
+			x1 = maxf(x1, r.end.x + 3.0)
+			z0 = minf(z0, r.position.y - 3.0)
+			z1 = maxf(z1, r.end.y + 3.0)
 	var gate_x := (x0 + x1) * 0.5
 	var gap := 8.0
 	var out := []
@@ -334,16 +343,91 @@ func auto_items(campus := false) -> Array:
 			out.append(_shape("woods", [Vector3(r[0], y, r[1]), Vector3(r[2], y, r[1]), Vector3(r[2], y, r[3]), Vector3(r[0], y, r[3])], y))
 	if campus:
 		out.append_array(_campus(box, gate_x, x0, x1, z0, z1, y))
-	# nothing of the site stands inside the control room drawn here (its windows would show it)
+	# nothing of the site stands inside a control room, the one drawn here or the ones the user placed
+	# (its windows would show it)
+	var keep_out := rooms.duplicate()
 	if not placed:
-		var keep_out := Rect2(at.x - w / 2.0 - 0.6, at.z - d / 2.0 - 0.6, w + 1.2, d + 1.2)
+		keep_out.append(Rect2(at.x - w / 2.0 - 0.6, at.z - d / 2.0 - 0.6, w + 1.2, d + 1.2))
+	if not keep_out.is_empty():
 		var kept := []
 		for it in out:
-			if str(it.get("kind", "")) == "controlroom" or not it.has("x") \
-					or not keep_out.has_point(Vector2(float(it["x"]) / 1000.0, -float(it["y"]) / 1000.0)):
+			if str(it.get("kind", "")) == "controlroom" or not _covers(it, keep_out):
 				kept.append(it)
 		out = kept
 	return out
+
+
+## The footprints (x, z) of the control rooms that the user placed, with 0.6 m round each.
+func _placed_rooms() -> Array:
+	var out := []
+	for id in main.entries.keys():
+		var e: Dictionary = main.entries[id]
+		if str(e["data"].get("site", "")) != "controlroom" or not is_instance_valid(e["node"]):
+			continue
+		out.append(building_rect(e["data"], e["node"]).grow(0.6))
+	return out
+
+
+## The footprint (x, z) of a building of the site: the control room as big as its desks make it, any other
+## one as the catalog sizes it, scaled and turned as it was placed. The building stands centred on its place.
+static func building_rect(d: Dictionary, node: Node3D) -> Rect2:
+	var kind := str(d.get("site", ""))
+	var size: Vector2
+	if kind == "controlroom":
+		size = ControlRoomModel.size()
+	else:
+		var e := SiteObjects.entry(kind)
+		var s := float(d.get("scale", 1.0))
+		size = Vector2(float(e.get("w", 1.0)) * s, float(e.get("d", 1.0)) * s)
+	var a := deg_to_rad(float(d.get("rot", 0)))
+	var h := Vector2(absf(cos(a)) * size.x + absf(sin(a)) * size.y, absf(sin(a)) * size.x + absf(cos(a)) * size.y) / 2.0
+	return Rect2(Vector2(node.position.x, node.position.z) - h, h * 2.0)
+
+
+## Whether an object of this site touches one of the rectangles (x, z): the footprint of a point object, or
+## the line or the area that it draws.
+static func _covers(it: Dictionary, rects: Array) -> bool:
+	var kind := str(it.get("kind", ""))
+	if it.has("x"):
+		var e := SiteObjects.entry(kind)
+		var a := deg_to_rad(float(it.get("rot", 0)))
+		var w := float(e.get("w", 1.0))
+		var d := float(e.get("d", 1.0))
+		var h := Vector2(absf(cos(a)) * w + absf(sin(a)) * d, absf(sin(a)) * w + absf(cos(a)) * d) / 2.0
+		var mine := Rect2(Vector2(float(it["x"]) / 1000.0, -float(it["y"]) / 1000.0) - h, h * 2.0)
+		for r in rects:
+			if (r as Rect2).intersects(mine):
+				return true
+		return false
+	var pts := PackedVector2Array()
+	for p in it.get("points", []):
+		pts.append(Vector2(float(p[0]) / 1000.0, -float(p[1]) / 1000.0))
+	var closed := SiteObjects.shape_of(kind) == "area"
+	for r in rects:
+		if crosses(pts, closed, r):
+			return true
+	return false
+
+
+## Whether a line (or, closed, an area) of points (x, z) touches a rectangle: a point inside it, a side
+## across its edges, or, for an area, the rectangle inside it.
+static func crosses(pts: PackedVector2Array, closed: bool, r: Rect2) -> bool:
+	var corners := [r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]
+	for p in pts:
+		if r.has_point(p):
+			return true
+	if closed and pts.size() >= 3:
+		for c in corners:
+			if Geometry2D.is_point_in_polygon(c, pts):
+				return true
+	var n := pts.size() if closed else pts.size() - 1
+	for i in n:
+		var a := pts[i]
+		var b := pts[(i + 1) % pts.size()]
+		for k in 4:
+			if Geometry2D.segment_intersects_segment(a, b, corners[k], corners[(k + 1) % 4]) != null:
+				return true
+	return false
 
 
 ## What is left of the rectangle r ([x0, z0, x1, z1]) outside the rectangle hole: up to four pieces.
