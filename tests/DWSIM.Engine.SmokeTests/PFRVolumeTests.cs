@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using DWSIM.Automation.FluentAPI;
 using DWSIM.GlobalSettings;
 using DWSIM.Interfaces;
@@ -18,6 +19,7 @@ namespace DWSIM.Engine.SmokeTests
     public class PFRVolumeTests
     {
         private const double ButaneRate = 8.0 / 7.0;
+        private const int MaxReactionTrials = 10000;
 
         [OneTimeSetUp]
         public void Setup()
@@ -159,6 +161,94 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(errors[0].GetBaseException(), Is.TypeOf<InvalidOperationException>());
             Assert.That(errors[0].GetBaseException().Message, Is.EqualTo(fs.Inner.GetTranslatedString("PFRMassBalanceError")));
             Assert.That(pfr.Profile, Has.Count.EqualTo(1));
+        }
+
+        // After the initial halvings the solver alternately accepts a tiny step and
+        // rejects double that step. The final trial can be either accepted or rejected.
+        [TestCase(19)]
+        [TestCase(20)]
+        public void TinyAdvancesCannotBypassTheTotalTrialLimit(int halvings)
+        {
+            double maxStep = 1.0 / (1 << halvings);
+            int attempts = 0;
+            var solver = new ExternalSolver((_, y0, _, _, xf, report) =>
+            {
+                if (++attempts > MaxReactionTrials) throw new ArithmeticException();
+                if (xf > maxStep) y0[0] = -1.0;
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(1.0, ButaneRate, solver);
+            var errors = fs.TrySolve();
+
+            Assert.That(solver.Calls, Is.EqualTo(MaxReactionTrials));
+            Assert.That(errors, Has.Count.EqualTo(1));
+            var failure = errors[0].GetBaseException();
+            Assert.That(failure, Is.TypeOf<InvalidOperationException>());
+            Assert.That(failure.Message, Is.EqualTo(L10n.N(
+                "The PFR reached the limit of {0} ODE solver call before completing the current volume step.",
+                "The PFR reached the limit of {0} ODE solver calls before completing the current volume step.",
+                MaxReactionTrials, MaxReactionTrials)));
+            Assert.That(pfr.Profile, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void LastAllowedTrialCanFinishOneSegmentAndTheNextGetsAFreshLimit()
+        {
+            const double step = 0.5;
+            int attempts = 0;
+            var solver = new ExternalSolver((f, y0, x0, _, xf, report) =>
+            {
+                // Starting at 2^-20 of the segment, 19 doublings cover the rest.
+                if (++attempts <= MaxReactionTrials - 19 && xf > step / (1 << 20))
+                    y0[0] = -1.0;
+                else
+                {
+                    var rate = f(x0, y0);
+                    for (int i = 0; i < y0.Length; i++) y0[i] += rate[i] * (xf - x0);
+                }
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(step, 2.0, solver);
+            fs.Solve();
+
+            Assert.That(solver.Calls, Is.EqualTo(MaxReactionTrials + 1));
+            AssertVolumeBalance(fs, pfr, step, 2.0);
+        }
+
+        [TestCase(1)]
+        [TestCase(MaxReactionTrials)]
+        [NonParallelizable]
+        public void ExternalSolverCancellationTakesPrecedenceOverATrialFailure(int cancelOnCall)
+        {
+            using var stop = new CancellationTokenSource();
+            int calls = 0;
+            var solver = new ExternalSolver((_, y0, _, _, xf, report) =>
+            {
+                if (++calls == cancelOnCall)
+                {
+                    stop.Cancel();
+                    return;
+                }
+                if (xf > 1.0 / (1 << 20)) y0[0] = -1.0;
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(1.0, ButaneRate, solver);
+            // A flowsheet solve can replace the global cancellation source on completion.
+            var feed = (MaterialStream)fs.Inner.GetFlowsheetSimulationObject("Feed");
+            feed.PropertyPackage.CurrentMaterialStream = feed;
+            feed.Calculate();
+            var previous = Settings.TaskCancellationTokenSource;
+            try
+            {
+                Settings.TaskCancellationTokenSource = stop;
+                Assert.Throws<OperationCanceledException>(() => pfr.Calculate());
+                Assert.That(solver.Calls, Is.EqualTo(cancelOnCall));
+                Assert.That(pfr.Profile, Has.Count.EqualTo(1));
+            }
+            finally
+            {
+                Settings.TaskCancellationTokenSource = previous;
+            }
         }
 
         [TestCase("no callbacks")]

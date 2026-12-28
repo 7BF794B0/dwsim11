@@ -26005,6 +26005,13 @@ msgstr "Informe o diâmetro da esfera de catalisador (somente para reações Het
 msgid "Enter the void fraction of the catalyst bed in the reactor (for HetCat reactions only)."
 msgstr "Informe a fração de vazios do leito de catalisador no reator (somente para reações HetCat)."
 
+#: engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#, csharp-format
+msgid "The PFR reached the limit of {0} ODE solver call before completing the current volume step."
+msgid_plural "The PFR reached the limit of {0} ODE solver calls before completing the current volume step."
+msgstr[0] ""
+msgstr[1] ""
+
 #: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
 msgid "The reactor is not attached to a flowsheet."
 msgstr "O reator não está associado a um fluxograma."

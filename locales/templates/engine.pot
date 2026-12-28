@@ -25948,6 +25948,13 @@ msgstr ""
 msgid "Enter the void fraction of the catalyst bed in the reactor (for HetCat reactions only)."
 msgstr ""
 
+#: engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#, csharp-format
+msgid "The PFR reached the limit of {0} ODE solver call before completing the current volume step."
+msgid_plural "The PFR reached the limit of {0} ODE solver calls before completing the current volume step."
+msgstr[0] ""
+msgstr[1] ""
+
 #: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
 msgid "The reactor is not attached to a flowsheet."
 msgstr ""

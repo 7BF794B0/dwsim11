@@ -822,6 +822,7 @@ Namespace Reactors
 
             Dim outlet As Double() = Nothing
             If external IsNot Nothing Then
+                FlowSheet.CheckStatus()
                 ' A rejected trial must not change the initial values of the next attempt.
                 Dim initial = DirectCast(inlet.Clone(), Double())
                 external.InitializeODEs(AddressOf ODEFunc, initial.Length, 0.0, initial)
@@ -829,6 +830,8 @@ Namespace Reactors
                                Sub(x, y)
                                    If Abs(x - interval) <= 1.0E-12 * interval Then outlet = DirectCast(y?.Clone(), Double())
                                End Sub, 0.00000001)
+                ' A cancelled plug-in may return without calling ODEFunc or reporting an endpoint.
+                FlowSheet.CheckStatus()
             Else
                 Select Case InternalSolver
                     Case 0, 1
@@ -902,22 +905,26 @@ Namespace Reactors
 
         Private Function IntegrateReactionVolume(inlet As Double(), reactionVolume As Double, external As IExternalODESolver) As Double()
 
+            Const maxConsecutiveRejections As Integer = 30
+            Const maxTrials As Integer = 10000
+
             ' Subdivide only the reaction solve. All reaction groups, temperature iterations
             ' and the heat and pressure balances must cover the same reactor segment.
             Dim remaining = reactionVolume
             Dim interval = remaining
             Dim consecutiveRejections = 0
-            Do
+            ' A solver can keep accepting tiny steps and rejecting every attempt to double them.
+            For trial As Integer = 1 To maxTrials
                 Dim outlet = SolveReactionInterval(inlet, interval, external)
                 Dim fraction = GetAcceptedFraction(inlet, outlet)
 
                 If fraction = 0.0 Then
                     consecutiveRejections += 1
-                    If consecutiveRejections >= 30 Then
+                    If consecutiveRejections >= maxConsecutiveRejections Then
                         Throw New InvalidOperationException(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
                     End If
                     interval /= 2
-                    Continue Do
+                    Continue For
                 End If
 
                 Dim advanced = fraction * interval
@@ -927,7 +934,12 @@ Namespace Reactors
                 remaining -= advanced
                 consecutiveRejections = 0
                 interval = Min(remaining, 2 * interval)
-            Loop
+            Next
+
+            Throw New InvalidOperationException(L10n.N(
+                "The PFR reached the limit of {0} ODE solver call before completing the current volume step.",
+                "The PFR reached the limit of {0} ODE solver calls before completing the current volume step.",
+                maxTrials, maxTrials))
 
         End Function
 

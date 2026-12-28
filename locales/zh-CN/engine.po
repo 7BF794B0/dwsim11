@@ -25969,6 +25969,12 @@ msgstr "输入催化剂颗粒的直径（仅适用于HetCat反应）。"
 msgid "Enter the void fraction of the catalyst bed in the reactor (for HetCat reactions only)."
 msgstr "输入反应器中催化剂床层的空隙率（仅适用于HetCat反应）。"
 
+#: engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#, csharp-format
+msgid "The PFR reached the limit of {0} ODE solver call before completing the current volume step."
+msgid_plural "The PFR reached the limit of {0} ODE solver calls before completing the current volume step."
+msgstr[0] ""
+
 #: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
 msgid "The reactor is not attached to a flowsheet."
 msgstr "反应器未关联到流程图。"
