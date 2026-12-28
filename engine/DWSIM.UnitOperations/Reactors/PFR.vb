@@ -810,6 +810,7 @@ Namespace Reactors
         Public Overrides Sub Calculate(Optional ByVal args As Object = Nothing)
 
             ResetExpressionCache()
+            ResetReferenceEnthalpies()
 
             Calculate_Internal(1.0, args)
 
@@ -1399,7 +1400,7 @@ Namespace Reactors
                             DHr = 0.0#
                             For Each sb As Compound In ims.Phases(0).Compounds.Values
                                 If N.ContainsKey(sb.Name) Then
-                                    DHr += sb.ConstantProperties.IG_Enthalpy_of_Formation_25C * sb.ConstantProperties.Molar_Weight * (N(sb.Name) - N0(sb.Name)) / 1000
+                                    DHr += FormationEnthalpy(sb.ConstantProperties) * (N(sb.Name) - N0(sb.Name)) / 1000
                                 End If
                             Next
 
@@ -1889,7 +1890,7 @@ Namespace Reactors
                         RxiT.Add(rxn.ID, (ims.GetPhase("Mixture").Compounds(rxn.BaseReactant).MolarFlow.GetValueOrDefault() -
                                  feed.GetPhase("Mixture").Compounds(rxn.BaseReactant).MolarFlow.GetValueOrDefault()) /
                                  rxn.Components(rxn.BaseReactant).StoichCoeff * f)
-                        DHRi.Add(rxn.ID, rxn.ReactionHeat * RxiT(rxn.ID) * Abs(rxn.Components(rxn.BaseReactant).StoichCoeff) / 1000)
+                        DHRi.Add(rxn.ID, ReactionHeatOnPackageBasis(rxn) * RxiT(rxn.ID) * Abs(rxn.Components(rxn.BaseReactant).StoichCoeff) / 1000)
 
                         i += 1
 
@@ -1903,7 +1904,7 @@ Namespace Reactors
 
                 For Each sb As Compound In ims.Phases(0).Compounds.Values
                     If N0.ContainsKey(sb.Name) Then
-                        DHrT += sb.ConstantProperties.IG_Enthalpy_of_Formation_25C * sb.ConstantProperties.Molar_Weight * (N(sb.Name) - N00(sb.Name)) / 1000
+                        DHrT += FormationEnthalpy(sb.ConstantProperties) * (N(sb.Name) - N00(sb.Name)) / 1000
                     End If
                 Next
 

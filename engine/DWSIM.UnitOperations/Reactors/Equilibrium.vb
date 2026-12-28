@@ -501,11 +501,11 @@ Namespace Reactors
                         If sb.IsBaseReactant Then bcidx = j
                         j += 1
                     Next
-                    'Heat released (or absorbed) (kJ/s = kW) (Ideal Gas)
+                    'Heat released (or absorbed) (kJ/s = kW)
                     If rx.Components(rx.BaseReactant).StoichCoeff > 0 Then
-                        DHr += -rx.ReactionHeat * unscaled_extents(i) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
+                        DHr += -ReactionHeatOnPackageBasis(rx) * unscaled_extents(i) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
                     Else
-                        DHr += rx.ReactionHeat * unscaled_extents(i) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
+                        DHr += ReactionHeatOnPackageBasis(rx) * unscaled_extents(i) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
                     End If
                     i += 1
                 Loop Until i = Me.Reactions.Count
@@ -926,7 +926,7 @@ Namespace Reactors
         Public Overrides Sub Calculate(Optional ByVal args As Object = Nothing)
 
             SanitizeTolerances(FlowSheet)
-
+            ResetReferenceEnthalpies()
 
             'PenaltyValueScheme = 0
             'Calculate_Relaxation()
@@ -1142,9 +1142,9 @@ Namespace Reactors
             For i = 0 To Me.Reactions.Count - 1
                 Dim rx = FlowSheet.Reactions(Me.Reactions(i))
                 If rx.Components(rx.BaseReactant).StoichCoeff > 0 Then
-                    DHr += -rx.ReactionHeat * x(i) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
+                    DHr += -ReactionHeatOnPackageBasis(rx) * x(i) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
                 Else
-                    DHr += rx.ReactionHeat * x(i) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
+                    DHr += ReactionHeatOnPackageBasis(rx) * x(i) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
                 End If
             Next
 
@@ -1756,11 +1756,11 @@ Namespace Reactors
                     j += 1
                 Next
 
-                'Heat released (or absorbed) (kJ/s = kW) (Ideal Gas)
+                'Heat released (or absorbed) (kJ/s = kW)
                 If rx.Components(rx.BaseReactant).StoichCoeff > 0 Then
-                    DHr += -rx.ReactionHeat * Me.ReactionExtents(Me.Reactions(i)) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
+                    DHr += -ReactionHeatOnPackageBasis(rx) * Me.ReactionExtents(Me.Reactions(i)) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
                 Else
-                    DHr += rx.ReactionHeat * Me.ReactionExtents(Me.Reactions(i)) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
+                    DHr += ReactionHeatOnPackageBasis(rx) * Me.ReactionExtents(Me.Reactions(i)) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
                 End If
 
                 i += 1
@@ -3330,11 +3330,11 @@ Namespace Reactors
                             j += 1
                         Next
 
-                        'Heat released (or absorbed) (kJ/s = kW) (Ideal Gas)
+                        'Heat released (or absorbed) (kJ/s = kW)
                         If rx.Components(rx.BaseReactant).StoichCoeff > 0 Then
-                            DHr += -rx.ReactionHeat * Me.ReactionExtents(Me.Reactions(i)) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
+                            DHr += -ReactionHeatOnPackageBasis(rx) * Me.ReactionExtents(Me.Reactions(i)) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
                         Else
-                            DHr += rx.ReactionHeat * Me.ReactionExtents(Me.Reactions(i)) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
+                            DHr += ReactionHeatOnPackageBasis(rx) * Me.ReactionExtents(Me.Reactions(i)) * rx.Components(rx.BaseReactant).StoichCoeff / 1000.0
                         End If
 
                         i += 1

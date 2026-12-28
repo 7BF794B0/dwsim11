@@ -18,6 +18,7 @@
 
 
 Imports System.Collections.Generic
+Imports DWSIM.Thermodynamics
 Imports DWSIM.Thermodynamics.BaseClasses
 Imports System.Linq
 Imports DWSIM.Interfaces.Enums
@@ -178,6 +179,88 @@ Namespace Reactors
 
             Return preferred
 
+        End Function
+
+        ' enthalpy the package gives to each compound as an ideal gas at 25 C (kJ/kmol), read once per calculation
+        Private _referenceEnthalpies As Dictionary(Of String, Double)
+
+        ''' <summary>Makes the next energy balance read the enthalpy reference of the property package again.</summary>
+        Protected Sub ResetReferenceEnthalpies()
+            _referenceEnthalpies = Nothing
+        End Sub
+
+        ''' <summary>
+        ''' Enthalpy that the property package gives to each compound as an ideal gas at 25 C (kJ/kmol). The enthalpies of
+        ''' formation refer to that state, so an energy balance that adds them to the enthalpies of the package has to take
+        ''' this value off. It is zero for the packages that start from the ideal gas. The activity coefficient packages
+        ''' that take the liquid from its heat capacity (ExpData, their default, and LiqCp_Excess) start from the liquid at
+        ''' 25 C instead, and there the value is about the heat of vaporization.
+        ''' </summary>
+        Private Function ReferenceEnthalpies() As Dictionary(Of String, Double)
+
+            If _referenceEnthalpies IsNot Nothing Then Return _referenceEnthalpies
+
+            Dim values As New Dictionary(Of String, Double)
+            Dim pp = TryCast(PropertyPackage, PropertyPackages.PropertyPackage)
+            If pp Is Nothing Then Return values
+
+            Select Case pp.EnthalpyEntropyCpCvCalculationMode
+                Case PropertyPackages.PropertyPackage.EnthalpyEntropyCpCvCalcMode.ExpData,
+                     PropertyPackages.PropertyPackage.EnthalpyEntropyCpCvCalcMode.LiqCp_Excess
+                Case Else
+                    _referenceEnthalpies = values
+                    Return values
+            End Select
+
+            Dim previous = pp.CurrentMaterialStream
+            Try
+                Dim feed = GetInletMaterialStream(0)
+                If feed IsNot Nothing Then pp.CurrentMaterialStream = feed
+                Dim props = pp.DW_GetConstantProperties()
+                For i = 0 To props.Count - 1
+                    Dim pure(props.Count - 1) As Double
+                    pure(i) = 1.0
+                    ' the formation values of a compound that is solid at 25 C refer to the solid, where its enthalpy is zero
+                    If props(i).IsIon OrElse props(i).IsSalt OrElse pp.SplitSolidsAtReference(pure).AllAtReference Then Continue For
+                    Try
+                        Dim h = (pp.DW_CalcEnthalpy(pure, 298.15, 1000.0, PropertyPackages.State.Vapor) -
+                                 pp.DW_CalcEnthalpyDeparture(pure, 298.15, 1000.0, PropertyPackages.State.Vapor)) * props(i).Molar_Weight
+                        If Not Double.IsNaN(h) AndAlso Not Double.IsInfinity(h) Then values(props(i).Name) = h
+                    Catch ex As Exception
+                        ' a compound without the data for this enthalpy can only be absent from the feed and from the products,
+                        ' because the enthalpies of the streams come from the same data
+                    End Try
+                Next
+            Finally
+                pp.CurrentMaterialStream = previous
+            End Try
+
+            _referenceEnthalpies = values
+            Return values
+
+        End Function
+
+        ''' <summary>Enthalpy of formation of a compound at 25 C on the enthalpy reference of the property package (kJ/kmol).</summary>
+        Protected Function FormationEnthalpy(cp As ICompoundConstantProperties) As Double
+            Dim h As Double = 0.0
+            ReferenceEnthalpies().TryGetValue(cp.Name, h)
+            Return cp.IG_Enthalpy_of_Formation_25C * cp.Molar_Weight - h
+        End Function
+
+        ''' <summary>
+        ''' Heat of a reaction at 25 C on the enthalpy reference of the property package (kJ/kmol of base reactant).
+        ''' <see cref="IReaction.ReactionHeat"/> is the heat of the reaction between ideal gases.
+        ''' </summary>
+        Protected Function ReactionHeatOnPackageBasis(rxn As IReaction) As Double
+            Dim refs = ReferenceEnthalpies()
+            If refs.Count = 0 Then Return rxn.ReactionHeat
+            Dim shift As Double = 0.0
+            For Each sb In rxn.Components.Values
+                Dim h As Double = 0.0
+                refs.TryGetValue(sb.CompName, h)
+                shift += sb.StoichCoeff * h
+            Next
+            Return rxn.ReactionHeat - shift / Math.Abs(rxn.Components(rxn.BaseReactant).StoichCoeff)
         End Function
 
         ''' <summary>

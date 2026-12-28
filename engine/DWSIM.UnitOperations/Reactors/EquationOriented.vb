@@ -143,7 +143,7 @@ Namespace Reactors
                         ddn_dT(j) += f * dconv * nb
                     Next
                     ' heat: ReactionHeat (kJ/kmol of base reactant) times the base reactant converted
-                    Dim h = rxn.ReactionHeat / 1000.0
+                    Dim h = ReactionHeatOnPackageBasis(rxn) / 1000.0
                     DHr += h * conv * nb
                     For k = 0 To c - 1
                         dHdn(k) += h * conv * dzdn(b, k)
@@ -689,7 +689,7 @@ Namespace Reactors
             ' the heat of reaction per extent: ReactionHeat (kJ/kmol of base reactant) times its coefficient; h = w (S^T S)^-1 S^T
             Dim wr(nr - 1) As Double
             For q = 0 To nr - 1
-                wr(q) = rxs(q).ReactionHeat * Math.Abs(rxs(q).Components(rxs(q).BaseReactant).StoichCoeff) / 1000.0
+                wr(q) = ReactionHeatOnPackageBasis(rxs(q)) * Math.Abs(rxs(q).Components(rxs(q).BaseReactant).StoichCoeff) / 1000.0
             Next
             Dim inletStream = GetInletMaterialStream(0)
             Dim m As New EOChemicalEquilibrium With {
@@ -948,7 +948,7 @@ Namespace Reactors
             Dim h(c - 1) As Double
             For Each id In ids
                 Dim cp = FlowSheet.SelectedCompounds(id)
-                h(Array.IndexOf(names, id)) = cp.IG_Enthalpy_of_Formation_25C * cp.Molar_Weight / 1000.0
+                h(Array.IndexOf(names, id)) = FormationEnthalpy(cp) / 1000.0
             Next
             Dim mw = context.MolecularWeights
             Dim inletStream = GetInletMaterialStream(0)
@@ -1174,7 +1174,7 @@ Namespace Reactors
                     src(names.IndexOf(sb.CompName)) += rate * sb.StoichCoeff / scBC * amount
                 Next
                 ' the heat released: ReactionHeat (kJ/kmol of base reactant) times the base reactant converted
-                src(nc) += rxn.ReactionHeat * (rate / scBC * amount) * scBC * 0.001
+                src(nc) += ReactionHeatOnPackageBasis(rxn) * (rate / scBC * amount) * scBC * 0.001
             Next
             Return src
         End Function
@@ -1494,7 +1494,7 @@ Namespace Reactors
             Dim ms = CType(GetInletMaterialStream(0), MaterialStream)
             Return context.CompoundNames.Select(Function(k)
                                                     Dim cp = ms.Phases(0).Compounds(k).ConstantProperties
-                                                    Return cp.IG_Enthalpy_of_Formation_25C * cp.Molar_Weight / 1000.0
+                                                    Return FormationEnthalpy(cp) / 1000.0
                                                 End Function).ToArray()
         End Function
 

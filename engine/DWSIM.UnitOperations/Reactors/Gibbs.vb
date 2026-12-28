@@ -1160,6 +1160,8 @@ Namespace Reactors
         ''' <param name="args">Optional. If <c>True</c>, indicates a dynamic-mode call.</param>
         Public Overrides Sub Calculate(Optional ByVal args As Object = Nothing)
 
+            ResetReferenceEnthalpies()
+
             If AlternateSolvingMethod Then
                 Calculate_Lagrange(args)
             Else
@@ -1727,7 +1729,7 @@ Namespace Reactors
 
                             For Each sb As Compound In ims.Phases(0).Compounds.Values
                                 If N0.ContainsKey(sb.Name) Then
-                                    DHr += sb.ConstantProperties.IG_Enthalpy_of_Formation_25C * sb.ConstantProperties.Molar_Weight * DN(sb.Name) / 1000.0
+                                    DHr += FormationEnthalpy(sb.ConstantProperties) * DN(sb.Name) / 1000.0
                                 End If
                             Next
 
@@ -2619,7 +2621,7 @@ Namespace Reactors
 
                 For Each sb As Compound In ims.Phases(0).Compounds.Values
                     If N0.ContainsKey(sb.Name) Then
-                        DHr += sb.ConstantProperties.IG_Enthalpy_of_Formation_25C * sb.ConstantProperties.Molar_Weight * DN(sb.Name) / 1000
+                        DHr += FormationEnthalpy(sb.ConstantProperties) * DN(sb.Name) / 1000
                     End If
                 Next
 

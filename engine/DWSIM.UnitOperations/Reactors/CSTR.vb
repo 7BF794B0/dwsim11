@@ -497,6 +497,7 @@ Namespace Reactors
         Public Sub Calculate_Internal_1(Optional ByVal args As Object = Nothing)
 
             ResetExpressionCache()
+            ResetReferenceEnthalpies()
 
             Dim ims As MaterialStream
 
@@ -1040,10 +1041,10 @@ Namespace Reactors
                     IObj2?.Paragraphs.Add(String.Format("Compound Change Rates: {0} mol/s", Ri.Values.ToArray.ToMathArrayString))
 
                     'calculate heat of reaction
-                    'Reaction Heat released (or absorbed) (kJ/s = kW) (Ideal Gas)
+                    'Reaction Heat released (or absorbed) (kJ/s = kW)
                     'ReactionHeat is per kmol of base compound and RxiT is per mol of reaction (base compound / scBC)
                     'kW (kJ/s) = kJ/kmol * mol/s * 0.001 mol/kmol
-                    Hr = rxn.ReactionHeat * RxiT(rxn.ID) * scBC * 0.001
+                    Hr = ReactionHeatOnPackageBasis(rxn) * RxiT(rxn.ID) * scBC * 0.001
                     DHRi.Add(rxn.ID, Hr)
                     DHr += Hr 'Total Heat released, per reactor (kW)
 
@@ -1385,7 +1386,7 @@ out:        Dim ms1, ms2 As MaterialStream
                 Dim DHrT As Double = 0
                 i = 0
                 For Each sb As Compound In ims.Phases(0).Compounds.Values
-                    DHrT += sb.ConstantProperties.IG_Enthalpy_of_Formation_25C * sb.ConstantProperties.Molar_Weight * (Nout(i) - Nin(i)) / 1000
+                    DHrT += FormationEnthalpy(sb.ConstantProperties) * (Nout(i) - Nin(i)) / 1000
                     i += 1
                 Next
 
