@@ -1,6 +1,6 @@
 # LOPA-Studie
 
-#### Überblick {#überblick-76}
+#### Überblick {#überblick-77}
 
 Eine Schutzschichtenanalyse (LOPA) nimmt die Szenarien einer Gefahrenstudie mit den schlimmsten Folgen und hinterlegt sie mit Zahlen. Für jedes Szenario geht sie von der Häufigkeit des auslösenden Ereignisses aus, multipliziert sie mit den ermöglichenden Bedingungen und den bedingten Modifikatoren und danach mit der Wahrscheinlichkeit des Versagens bei Anforderung (PFD) jeder unabhängigen Schutzschicht. Das Ergebnis ist die geminderte Häufigkeit, die die Studie mit der tolerierbaren Häufigkeit des Schweregrads der Folge vergleicht. Wenn die geminderte Häufigkeit über der tolerierbaren liegt, ergibt die Lücke die Risikominderung, die eine sicherheitstechnische Funktion (SIF) erbringen muss, und damit ihr Sicherheitsintegritäts- niveau (SIL). Die Methode ist in den CCPS-Büchern zur LOPA \[1, 2, 3\] beschrieben, und IEC 61511-1 \[4\] legt die Anforderungen an die SIFs fest.
 

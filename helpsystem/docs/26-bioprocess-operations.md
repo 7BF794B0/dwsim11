@@ -4,7 +4,7 @@ This section groups the bioprocess-oriented unit operations added to DWSIM in su
 
 #### Biomass Pretreatment
 
-###### Overview {#overview-26-.unnumbered}
+###### Overview {#overview-27-.unnumbered}
 
 The Pretreatment block converts a lignocellulosic slurry (cellulose + hemicellulose + lignin) into a pretreated slurry suitable for downstream enzymatic hydrolysis or direct fermentation. Four technologies are selectable via the **Technology** parameter: Dilute Acid, Steam Explosion, Alkaline, and Organosolv. Selecting one preloads a typical set of conversion fractions that the user may override.
 
@@ -48,7 +48,7 @@ The Pretreatment block converts a lignocellulosic slurry (cellulose + hemicellul
 
 #### Bioreactor
 
-###### Overview {#overview-27-.unnumbered}
+###### Overview {#overview-28-.unnumbered}
 
 The Bioreactor models a microbial culture system in which biomass (cells) grows on a limiting substrate and, optionally, produces one or more metabolic products. Unlike the chemical reactors described above, the Bioreactor does not rely on the reactions defined in the flowsheet Reactions Manager. Instead, it uses Monod-family kinetic expressions together with user-selected compound roles (biomass, substrate, product, O $_{2}$ , CO $_{2}$ , N-source, water) to compute cell growth, substrate consumption, product formation and, for aerobic cultures, oxygen uptake and carbon dioxide evolution.
 
@@ -239,7 +239,7 @@ Every Bioreactor calculation now records the full internal trajectory of the for
 
 #### CFB Fast Pyrolysis Reactor
 
-###### Overview {#overview-28-.unnumbered}
+###### Overview {#overview-29-.unnumbered}
 
 The Circulating Fluidized Bed (CFB) Fast Pyrolysis Reactor models a dilute-riser reactor for the rapid thermochemical conversion of dry lignocellulosic biomass into bio-oil, non-condensable gas, and char. Hot circulating sand (typically silica or olivine) supplies the endothermic pyrolysis heat; the sand is either returned at a user-fixed temperature (external mode) or re-heated by combusting the produced char in a coupled regenerator (internal char combustor mode). The block is intended as a drop-in replacement for Aspen/CHEMCAD-style equilibrium black boxes that cannot resolve axial temperature, residence-time, or yield profiles.
 
@@ -261,7 +261,7 @@ Every Calculate records the full axial profile, temperature $T(z)$ , cumulative 
 
 #### Anaerobic Digester
 
-###### Overview {#overview-29-.unnumbered}
+###### Overview {#overview-30-.unnumbered}
 
 The Anaerobic Digester converts a single user-selected Organic Substrate compound into biogas (CH $_{4}$ + CO $_{2}$ ) plus sludge biomass, using Buswell-type stoichiometry driven by the substrate’s elemental formula and scaled by a user-specified COD-removal efficiency. The model is a black-box Tier-A representation suitable for flowsheet-level mass and energy balances and biogas yield estimation.
 
@@ -452,7 +452,7 @@ A sulfate reducer whose population starts at exactly zero stays there, because i
 
 #### Centrifuge
 
-###### Overview {#overview-30-.unnumbered}
+###### Overview {#overview-31-.unnumbered}
 
 The Centrifuge is a solids/liquid separator typically used as the first downstream step after a bioreactor (cell harvest), or for sludge dewatering downstream of an anaerobic digester. Three technology presets are available: Disk-Stack (continuous clarification), Decanter (high-solids dewatering), and Tubular (high-G small-scale).
 
@@ -478,7 +478,7 @@ Each compound is split between a Heavy (concentrate) and Light (clarified) outle
 
 #### Cell Lysis / High-Pressure Homogenizer {#cell-lysis-high-pressure-homogenizer}
 
-###### Overview {#overview-31-.unnumbered}
+###### Overview {#overview-32-.unnumbered}
 
 The Cell Lysis unit models the release of intracellular products (recombinant proteins, PHB, pigments, DNA) by mechanical, chemical or enzymatic disruption of cells. The Hetherington first-order release model is used to compute release as a function of the number of passes and operating pressure:
 
@@ -528,7 +528,7 @@ where $P_{a}$ is the acoustic power density (W/mL), t the total sonication time 
 
 #### Crossflow Ultrafiltration / Diafiltration (UF/DF) {#crossflow-ultrafiltration-diafiltration-ufdf}
 
-###### Overview {#overview-32-.unnumbered}
+###### Overview {#overview-33-.unnumbered}
 
 The Crossflow UF/DF unit concentrates or buffer-exchanges a liquid stream using a membrane described by per-compound sieving coefficients $\sigma_{i}\in[0,1]$ (0 = fully retained, 1 = freely permeable). Two operating modes are supported.
 
@@ -564,7 +564,7 @@ Two additional operating modes, **ConcentrationDynamic** and **DiafiltrationDyna
 
 #### Chromatography
 
-###### Overview {#overview-33-.unnumbered}
+###### Overview {#overview-34-.unnumbered}
 
 The Chromatography unit models a packed-bed column with Langmuir-style binding. Two operating modes and five chemistry presets are available.
 
@@ -608,7 +608,7 @@ where k $_{Th}$ is the Thomas rate constant (`ThomasRateConstant_Lgs`, L/(g·s))
 
 #### Crystallizer
 
-###### Overview {#overview-34-.unnumbered}
+###### Overview {#overview-35-.unnumbered}
 
 The Crystallizer splits a liquid stream between a Crystals outlet and a Mother-Liquor outlet based on the solubility of a selected solute in a selected solvent. Three operating modes are available.
 
@@ -668,7 +668,7 @@ When the solute carries a list of solid forms (polymorphs), entered in the solid
 
 #### Biogas Upgrader
 
-###### Overview {#overview-35-.unnumbered}
+###### Overview {#overview-36-.unnumbered}
 
 The Biogas Upgrader processes a raw biogas stream (typically 50–65 % CH $_{4}$ , 35–50 % CO $_{2}$ , traces of H $_{2}$ S and water) into pipeline-specification Renewable Natural Gas (RNG). Four upgrading technologies are selectable, each preloading typical removal efficiencies and CH $_{4}$ slippage losses: WaterScrubbing, Amine absorption, Pressure-Swing Adsorption (PSA), and MembraneSeparation.
 
@@ -706,7 +706,7 @@ A two-stage algebraic model splits each compound between an Upgraded-Gas (RNG) a
 
 #### Alcoholic Fermenter {#sec:alcoholic_fermenter}
 
-##### Overview {#overview-36}
+##### Overview {#overview-37}
 
 The **Alcoholic Fermenter** models the fermentation of cane must in a Brazilian distillery by yields, the way the plant itself accounts for it. It inverts the sucrose, consumes a set fraction of the total reducing sugars (ART, *açúcares redutores totais*) and sends the consumed sugar to ethanol, glycerol, yeast, acetic acid and higher alcohols in set shares, while the rest of the consumed sugar goes to lactic acid, which stands for the bacterial contamination. The wine and the gas leave at the fermentation temperature, and the heat that the vats must lose to stay at that temperature goes to an energy stream.
 

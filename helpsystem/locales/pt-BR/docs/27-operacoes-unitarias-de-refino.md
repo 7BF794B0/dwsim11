@@ -4,7 +4,7 @@ Esta seção descreve um conjunto de modelos shortcut de operações unitárias 
 
 #### Unidade de destilação de petróleo shortcut (CDU)
 
-##### Visão geral {#visão-geral-37}
+##### Visão geral {#visão-geral-38}
 
 A **CDU Shortcut** (*Shortcut CDU*) modela uma torre de destilação atmosférica de petróleo (opcionalmente acoplada a uma torre a vácuo) como um conjunto de separações por pontos de corte TBP. O ensaio do petróleo da carga é caracterizado por um conjunto de pseudocomponentes gerados a partir da curva TBP global segundo o método de Riazi e Daubert . Não é feito um cálculo prato a prato; a torre é tratada como uma sequência idealizada de cortes nítidos com uma sobreposição especificada pelo usuário, expressa por uma faixa de incerteza do ponto de corte.
 
@@ -71,7 +71,7 @@ com uma etapa de fechamento do balanço de massa que renormaliza a distribuiçã
 
 #### Reator de hidrodessulfurização (HDS)
 
-##### Visão geral {#visão-geral-38}
+##### Visão geral {#visão-geral-39}
 
 O modelo **Reator HDS Shortcut** (*Shortcut HDS*) representa um reator de hidrotratamento de leito fixo que opera com cargas de destilados médios. A conversão de enxofre segue uma expressão cinética de lei de potência de ordem $n$ com dependência explícita da pressão parcial de hidrogênio , avaliada na velocidade espacial horária do líquido (LHSV). A remoção de nitrogênio pode ser calculada opcionalmente com uma lei de Arrhenius independente.
 
@@ -147,7 +147,7 @@ com os coeficientes estequiométricos $\alpha_{\mathrm{S}}$ (mol H$_2$ / kg S) e
 
 #### Unidade de craqueamento catalítico fluido (FCC)
 
-##### Visão geral {#visão-geral-39}
+##### Visão geral {#visão-geral-40}
 
 A **Unidade de FCC Shortcut** (*Shortcut FCC*) oferece dois métodos de rendimento: uma *tabela de rendimentos* empírica ajustada pela qualidade da carga (CCR) e um modelo *cinético de Weekman* simplificado de três lumps . A unidade modela o par riser/regenerador agrupado como um único volume de conversão que opera a temperatura, pressão e razão catalisador/óleo especificadas.
 
@@ -237,7 +237,7 @@ com $\Delta H_{\mathrm{coke}}^{\mathrm{comb}}$ um calor de combustão do coque e
 
 #### Hidrocraqueamento (HCR)
 
-##### Visão geral {#visão-geral-40}
+##### Visão geral {#visão-geral-41}
 
 O **Hidrocraqueamento Shortcut** (*Shortcut HCR*) converte VGO / resíduo atmosférico em frações leves, nafta, querosene, diesel e óleo não convertido (UCO) de acordo com uma conversão alvo e uma tabela de rendimentos que é ajustada conforme a conversão se afasta do ponto de referência. O consumo de hidrogênio é derivado da conversão e do calor de reação.
 
@@ -294,7 +294,7 @@ com $\Delta H_{\mathrm{conv}}$ a entalpia liberada por kg de gasóleo convertido
 
 #### Coqueamento retardado
 
-##### Visão geral {#visão-geral-41}
+##### Visão geral {#visão-geral-42}
 
 O **Coqueamento Retardado Shortcut** (*Shortcut Coker*) modela um tambor de coqueamento retardado a uma temperatura de saída do forno e uma pressão do tambor especificadas. Os rendimentos dos produtos são calculados por correlações empíricas baseadas no CCR no estilo de Gary, Handwerk & Kaiser, com partição explícita do gás seco a partir do gás total e do LGO a partir do gasóleo total.
 
@@ -350,7 +350,7 @@ O gás total é dividido em gás seco e GLP por meio da fração $\phi_{\mathrm{
 
 #### Reformador catalítico
 
-##### Visão geral {#visão-geral-42}
+##### Visão geral {#visão-geral-43}
 
 O **Reformador Catalítico Shortcut** (*Shortcut Reformer*) modela um reformador catalítico de leito fixo que opera com carga de nafta pesada. Os rendimentos dos produtos (H$_2$, frações leves, reformado) dependem da severidade RON alvo; os coeficientes de sensibilidade ao RON permitem que o usuário calibre o modelo para uma geração específica de catalisador (semirregenerativo, cíclico ou CCR).
 
@@ -388,7 +388,7 @@ onde $s_i$ é a sensibilidade ao RON (tipicamente $s_{\mathrm{H_2}}>0$, $s_{\mat
 
 #### Tratamento com amina
 
-##### Visão geral {#visão-geral-43}
+##### Visão geral {#visão-geral-44}
 
 O **Tratamento com Amina Shortcut** (*Shortcut Amine Treater*) separa H$_2$S e CO$_2$ de um gás ácido usando um solvente aquoso de alcanolamina. Em vez de resolver o equilíbrio líquido–vapor do sistema reativo H$_2$S/CO$_2$/amina, a unidade usa frações de remoção especificadas pelo usuário, calibradas com simulações rigorosas de colunas ou com dados de operação.
 
@@ -440,7 +440,7 @@ onde $\lambda$ é a circulação de amina especificada pelo usuário (L de solu�
 
 #### Unidade de recuperação de enxofre Claus
 
-##### Visão geral {#visão-geral-44}
+##### Visão geral {#visão-geral-45}
 
 A **URE Claus Shortcut** (*Shortcut Claus*) modela uma URE Claus modificada de dois ou três estágios como um reator de conversão agrupado. A unidade recebe gás ácido (H$_2$S + CO$_2$, tipicamente da regeneradora de amina) e converte H$_2$S em enxofre elementar a uma fração de recuperação especificada que reflete as limitações globais de equilíbrio + cinéticas dos reatores e condensadores Claus.
 
@@ -502,7 +502,7 @@ A reação libera um calor ajustável pelo usuário por mol de H$_2$S que reage 
 
 #### Misturador de produtos
 
-##### Visão geral {#visão-geral-45}
+##### Visão geral {#visão-geral-46}
 
 O **Misturador de Produtos Shortcut** (*Product Blender*) reúne várias entradas de corrente de matéria em uma única saída, agregando massa, energia, composição e carga de contaminantes. Ele é usado com mais frequência a montante de um tanque de armazenamento ou para formar uma carga combinada de off-site em fechamentos de fluxograma de TEA/LCA.
 
@@ -604,7 +604,7 @@ O RON, o MON, as olefinas, os aromáticos e a RVP da mistura são gravados nas p
 
 #### Unidade de isomerização
 
-##### Visão geral {#visão-geral-46}
+##### Visão geral {#visão-geral-47}
 
 A **Unidade de Isomerização Shortcut** (*Shortcut Isomerization*) converte nafta leve de destilação direta (C$_5$–C$_6$) em um isomerizado de alta octanagem por meio do rearranjo de $n$-parafinas em isoparafinas sobre um catalisador de Pt/Al$_2$O$_3$-Cl ou zeolítico. Os rendimentos são parametrizados em função do ganho de octanagem entre o RON da carga e o RON do isomerizado.
 
@@ -642,7 +642,7 @@ A carga térmica do forno é $\dot Q = h_{\mathrm{heater}}\, \dot m_{\mathrm{fee
 
 #### Unidade de alquilação
 
-##### Visão geral {#visão-geral-47}
+##### Visão geral {#visão-geral-48}
 
 A **Unidade de Alquilação Shortcut** (*Shortcut Alkylation*) modela a alquilação de isobutano catalisada por ácido com olefinas leves (propeno e butenos) para produzir um alquilado de alta octanagem e baixo teor de enxofre. O modelo é um cálculo agrupado de rendimento por conversão de olefinas a temperatura do reator, pressão, razão molar iC$_4$/olefina e conversão de olefinas especificadas.
 

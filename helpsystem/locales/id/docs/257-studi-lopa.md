@@ -1,6 +1,6 @@
 # Studi LOPA
 
-#### Ikhtisar {#ikhtisar-76}
+#### Ikhtisar {#ikhtisar-77}
 
 Analisis lapisan perlindungan (LOPA) mengambil skenario studi bahaya dengan konsekuensi terburuk dan memberinya angka. Untuk setiap skenario, analisis bermula dari frekuensi kejadian pemicu, mengalikannya dengan kondisi pemungkin dan pengubah kondisional, lalu dengan probabilitas kegagalan saat dibutuhkan (PFD) setiap lapisan perlindungan independen. Hasilnya adalah frekuensi termitigasi, yang dibandingkan studi dengan frekuensi yang dapat ditoleransi untuk keparahan konsekuensi tersebut. Jika frekuensi termitigasi berada di atas frekuensi yang dapat ditoleransi, selisihnya memberikan pengurangan risiko yang harus diberikan oleh fungsi instrumentasi keselamatan (SIF), dan dengan demikian level integritas keselamatannya (SIL). Metode ini dijelaskan dalam buku CCPS tentang LOPA \[1, 2, 3\], dan IEC 61511-1 \[4\] menetapkan persyaratan SIF.
 

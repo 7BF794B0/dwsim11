@@ -1,6 +1,6 @@
 # Gestión del cambio
 
-#### Descripción general {#descripción-general-49}
+#### Descripción general {#descripción-general-50}
 
 Una planta cambia después de sus estudios de peligros: un punto de consigna sube, una alarma se mueve, una válvula se reemplaza, entra un compuesto. OSHA 29 CFR 1910.119(l) \[1\] y las guías del CCPS \[2, 3\] piden a la empresa que revise cada cambio antes de que entre en servicio, y que capacite a los operadores y verifique la planta antes del arranque (la revisión de seguridad previa al arranque de 1910.119(i)). La revisión necesita saber qué toca el cambio.
 

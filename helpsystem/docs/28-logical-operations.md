@@ -97,7 +97,7 @@ Recycle Block Output Properties
 
 #### Energy Recycle
 
-##### Overview {#overview-48}
+##### Overview {#overview-49}
 
 The Energy Recycle logical block is analogous to the Recycle block but operates on energy streams instead of material streams. It is used when an energy stream from a downstream unit must feed back to an upstream unit.
 
@@ -159,7 +159,7 @@ Energy Recycle Block Parameters
 
 #### Adjust
 
-##### Overview {#overview-49}
+##### Overview {#overview-50}
 
 The Adjust logical block implements a feedback controller that manipulates a variable in one object to drive a controlled variable in another object to a desired set point. It is conceptually equivalent to a single-loop controller and can be used, for example, to adjust a heater duty until a stream reaches a target temperature.
 
@@ -210,7 +210,7 @@ When enabled, multiple Adjust blocks are solved simultaneously as a system of eq
 
 #### Specification (Spec)
 
-##### Overview {#overview-50}
+##### Overview {#overview-51}
 
 The Specification (Spec) logical block establishes an algebraic relationship between a source variable and a target variable using a user-defined mathematical expression. Unlike the Adjust block (which iterates), the Spec block directly computes and assigns the target variable value from the expression. An object can be the source or the target of several Spec blocks, for instance one energy stream that feeds both an electricity and a recovered-heat estimate; each block runs at its own calculation point.
 
@@ -268,7 +268,7 @@ Spec Block Parameters
 
 #### Information Carrier
 
-##### Overview {#overview-51}
+##### Overview {#overview-52}
 
 The Information Carrier logical block transfers a property value from a source object to up to three target objects. It is used to propagate information across the flowsheet without requiring a physical stream connection, enabling non-standard data flows between unit operations.
 

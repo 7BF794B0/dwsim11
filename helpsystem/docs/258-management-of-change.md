@@ -1,6 +1,6 @@
 # Management of Change
 
-#### Overview {#overview-77}
+#### Overview {#overview-78}
 
 A plant changes after its hazard studies: a set point goes up, an alarm moves, a valve is replaced, a compound comes in. OSHA 29 CFR 1910.119(l) \[1\] and the CCPS guidelines \[2, 3\] ask the company to review each change before it goes into service, and to train the operators and check the plant before the start-up (the pre-startup safety review of 1910.119(i)). The review needs to know what the change touches.
 

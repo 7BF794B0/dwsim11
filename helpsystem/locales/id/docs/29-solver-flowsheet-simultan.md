@@ -1,6 +1,6 @@
 # Solver Flowsheet Simultan
 
-#### Ikhtisar {#ikhtisar-52}
+#### Ikhtisar {#ikhtisar-53}
 
 Solver sequential-modular menyelesaikan flowsheet satu blok demi satu blok: setiap Recycle melakukan iterasi pada aliran robeknya sendiri (dengan substitusi berturut-turut, akselerasi Wegstein atau Broyden), dan setiap Adjust menjalankan loop-nya sendiri, yang bersarang di dalam loop recycle di sekelilingnya. Pada flowsheet yang beberapa recycle-nya berbagi senyawa, atau yang adjust-nya bekerja pada variabel di dalam recycle, loop bersarang itu saling berinteraksi dan dapat memerlukan banyak putaran atau gagal konvergen.
 

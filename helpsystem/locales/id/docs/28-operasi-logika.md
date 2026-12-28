@@ -97,7 +97,7 @@ Properti Keluaran Blok Recycle
 
 #### Recycle Energi (*Energy Recycle*)
 
-##### Ikhtisar {#ikhtisar-48}
+##### Ikhtisar {#ikhtisar-49}
 
 Blok logika Recycle Energi (*Energy Recycle*) analog dengan blok Recycle tetapi beroperasi pada aliran energi dan bukan aliran material. Blok ini digunakan ketika aliran energi dari unit hilir harus diumpankan kembali ke unit hulu.
 
@@ -159,7 +159,7 @@ Parameter Blok Recycle Energi
 
 #### Adjust
 
-##### Ikhtisar {#ikhtisar-49}
+##### Ikhtisar {#ikhtisar-50}
 
 Blok logika Adjust mengimplementasikan pengendali umpan balik yang memanipulasi variabel pada satu objek untuk menggerakkan variabel terkendali pada objek lain ke set point yang diinginkan. Secara konseptual blok ini setara dengan pengendali lingkar tunggal dan dapat digunakan, misalnya, untuk menyesuaikan beban pemanas sampai suatu aliran mencapai temperatur target.
 
@@ -210,7 +210,7 @@ Ketika diaktifkan, beberapa blok Adjust diselesaikan secara simultan sebagai sis
 
 #### Spesifikasi (Spec)
 
-##### Ikhtisar {#ikhtisar-50}
+##### Ikhtisar {#ikhtisar-51}
 
 Blok logika Spesifikasi (Spec) menetapkan hubungan aljabar antara variabel sumber dan variabel target menggunakan ekspresi matematis yang ditentukan pengguna. Berbeda dengan blok Adjust (yang beriterasi), blok Spec secara langsung menghitung dan menetapkan nilai variabel target dari ekspresi. Sebuah objek dapat menjadi sumber atau target beberapa blok Spec, misalnya satu aliran energi yang mengumpankan perkiraan listrik sekaligus perkiraan panas yang dipulihkan; setiap blok berjalan pada titik perhitungannya sendiri.
 
@@ -268,7 +268,7 @@ Parameter Blok Spec
 
 #### Pembawa Informasi (Information Carrier)
 
-##### Ikhtisar {#ikhtisar-51}
+##### Ikhtisar {#ikhtisar-52}
 
 Blok logika Pembawa Informasi (Information Carrier) mentransfer nilai properti dari objek sumber ke hingga tiga objek target. Blok ini digunakan untuk menyebarkan informasi di seluruh flowsheet tanpa memerlukan sambungan aliran fisik, sehingga memungkinkan aliran data nonstandar antar-operasi unit.
 

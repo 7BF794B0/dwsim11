@@ -1,6 +1,6 @@
 # Simultaneous Flowsheet Solver
 
-#### Overview {#overview-52}
+#### Overview {#overview-53}
 
 The sequential-modular solver converges a flowsheet one block at a time: each Recycle iterates on its own torn stream (by successive substitution, Wegstein or Broyden acceleration), and each Adjust runs its own loop, nested inside the recycle loops that surround it. On flowsheets where several recycles share compounds, or where an adjust acts on a variable inside a recycle, the nested loops interact and can take many passes or fail to converge.
 

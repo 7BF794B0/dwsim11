@@ -1,6 +1,6 @@
 # LOPA Study
 
-#### Overview {#overview-76}
+#### Overview {#overview-77}
 
 A layer of protection analysis (LOPA) takes the scenarios of a hazard study with the worst consequences and puts numbers on them. For each scenario it starts from the frequency of the initiating event, multiplies it by the enabling conditions and the conditional modifiers, and then by the probability of failure on demand (PFD) of each independent protection layer. The result is the mitigated frequency, which the study compares with the tolerable frequency of the consequence’s severity. When the mitigated frequency is above the tolerable one, the gap gives the risk reduction that a safety instrumented function (SIF) has to bring, and so its safety integrity level (SIL). The method is described in the CCPS books on LOPA \[1, 2, 3\], and IEC 61511-1 \[4\] sets the requirements of the SIFs.
 

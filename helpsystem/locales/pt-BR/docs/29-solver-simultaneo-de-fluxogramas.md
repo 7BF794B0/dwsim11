@@ -1,6 +1,6 @@
 # Solver simultâneo de fluxogramas
 
-#### Visão geral {#visão-geral-52}
+#### Visão geral {#visão-geral-53}
 
 O solver sequencial-modular converge um fluxograma um bloco de cada vez: cada Reciclo (*Recycle*) itera sobre sua própria corrente de corte (por substituição sucessiva, aceleração de Wegstein ou de Broyden), e cada Ajuste (*Adjust*) executa seu próprio laço, aninhado dentro dos laços de reciclo que o envolvem. Em fluxogramas em que vários reciclos compartilham componentes, ou em que um ajuste atua sobre uma variável dentro de um reciclo, os laços aninhados interagem e podem levar muitas passagens ou não convergir.
 

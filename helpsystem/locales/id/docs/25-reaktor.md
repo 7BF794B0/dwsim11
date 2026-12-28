@@ -30,7 +30,7 @@ Reaksi Katalitik Heterogen di DWSIM harus mengikuti mekanisme Langmuir-Hinshelwo
 
 DWSIM menyediakan dua model reaktor kinetik untuk mensimulasikan sistem yang diatur oleh ekspresi laju reaksi: Reaktor Tangki Berpengaduk Kontinu (CSTR) dan Reaktor Alir Sumbat (PFR). Keduanya mendukung reaksi kinetik dan katalitik heterogen serta dapat beroperasi dalam beberapa mode termal.
 
-##### Ikhtisar {#ikhtisar-22}
+##### Ikhtisar {#ikhtisar-23}
 
 ###### Tipe Reaksi yang Didukung {#tipe-reaksi-yang-didukung-.unnumbered}
 
@@ -1235,7 +1235,7 @@ Tabel 6: Ringkasan perbandingan model CSTR dan PFR di DWSIM.
 
 ##### Reaktor Konversi (*Conversion Reactor*)
 
-###### Ikhtisar {#ikhtisar-23-.unnumbered}
+###### Ikhtisar {#ikhtisar-24-.unnumbered}
 
 Reaktor Konversi (*Conversion Reactor*) adalah model reaksi paling sederhana yang tersedia di DWSIM. Pengguna menentukan langsung konversi fraksional satu atau lebih reaksi, dan model menghitung komposisi keluaran serta neraca energi yang dihasilkan. Model ini tidak memerlukan ekspresi kinetik atau data kesetimbangan, sehingga ideal untuk studi pendahuluan, verifikasi neraca massa, atau situasi ketika hanya konversi keseluruhan yang diketahui.
 
@@ -1333,7 +1333,7 @@ Tabel 7: Mode operasi Reaktor Konversi
 
 ##### Reaktor Kesetimbangan (*Equilibrium Reactor*)
 
-###### Ikhtisar {#ikhtisar-24-.unnumbered}
+###### Ikhtisar {#ikhtisar-25-.unnumbered}
 
 Reaktor Kesetimbangan (*Equilibrium Reactor*) menghitung komposisi keluaran berdasarkan kesetimbangan kimia. Alih-alih menentukan seberapa cepat atau seberapa jauh suatu reaksi berlangsung, pengguna mendefinisikan hubungan kesetimbangan, dan model mencari himpunan ekstensi reaksi yang memenuhi kondisi kesetimbangan tersebut secara simultan.
 
@@ -1432,7 +1432,7 @@ Neraca energi bekerja identik dengan Reaktor Konversi:
 
 ##### Reaktor Gibbs (*Gibbs Reactor*)
 
-###### Ikhtisar {#ikhtisar-25-.unnumbered}
+###### Ikhtisar {#ikhtisar-26-.unnumbered}
 
 Reaktor Gibbs mencari komposisi keluaran yang meminimalkan total energi Gibbs sistem, dengan kendala neraca unsur. Berbeda dengan Reaktor Kesetimbangan (*Equilibrium Reactor*), reaktor ini tidak mengharuskan pengguna menentukan reaksi apa yang terjadi: model menentukan komposisi kesetimbangan secara otomatis berdasarkan prinsip termodinamika.
 

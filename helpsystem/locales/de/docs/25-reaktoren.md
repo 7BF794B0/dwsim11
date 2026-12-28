@@ -30,7 +30,7 @@ Heterogen katalytische Reaktionen müssen in DWSIM dem Langmuir–Hinshelwood-Me
 
 DWSIM stellt zwei kinetische Reaktormodelle bereit, um Systeme zu simulieren, die durch Geschwindigkeitsausdrücke bestimmt werden: den kontinuierlichen Rührkesselreaktor (CSTR) und den Strömungsrohrreaktor (PFR). Beide unterstützen kinetische und heterogen katalytische Reaktionen und können in mehreren thermischen Modi arbeiten.
 
-##### Überblick {#überblick-22}
+##### Überblick {#überblick-23}
 
 ###### Unterstützte Reaktionstypen {#unterstützte-reaktionstypen-.unnumbered}
 
@@ -1235,7 +1235,7 @@ Tabelle 6: Zusammenfassender Vergleich der Modelle CSTR und PFR in DWSIM.
 
 ##### Umsatzreaktor (*Conversion Reactor*)
 
-###### Überblick {#überblick-23-.unnumbered}
+###### Überblick {#überblick-24-.unnumbered}
 
 Der Umsatzreaktor (*Conversion Reactor*) ist das einfachste in DWSIM verfügbare Reaktionsmodell. Der Benutzer gibt den Umsatzgrad einer oder mehrerer Reaktionen direkt vor, und das Modell berechnet die resultierende Austrittszusammensetzung und die Energiebilanz. Es benötigt weder kinetische Ausdrücke noch Gleichgewichtsdaten und eignet sich daher ideal für Vorstudien, die Überprüfung von Massenbilanzen oder Situationen, in denen nur der Gesamtumsatz bekannt ist.
 
@@ -1333,7 +1333,7 @@ Tabelle 7: Betriebsmodi des Umsatzreaktors
 
 ##### Gleichgewichtsreaktor (*Equilibrium Reactor*)
 
-###### Überblick {#überblick-24-.unnumbered}
+###### Überblick {#überblick-25-.unnumbered}
 
 Der Gleichgewichtsreaktor (*Equilibrium Reactor*) berechnet die Austrittszusammensetzung auf Basis des chemischen Gleichgewichts. Statt vorzugeben, wie schnell oder wie weit eine Reaktion abläuft, definiert der Benutzer die Gleichgewichtsbeziehung, und das Modell findet die Menge der Reaktionsumsätze, die diese Gleichgewichtsbedingungen gleichzeitig erfüllen.
 
@@ -1432,7 +1432,7 @@ Die Energiebilanz funktioniert genauso wie beim Umsatzreaktor (*Conversion React
 
 ##### Gibbs-Reaktor
 
-###### Überblick {#überblick-25-.unnumbered}
+###### Überblick {#überblick-26-.unnumbered}
 
 Der Gibbs-Reaktor (*Gibbs Reactor*) findet die Austrittszusammensetzung, die die gesamte Gibbs-Energie des Systems unter den Nebenbedingungen der Elementbilanz minimiert. Anders als beim Gleichgewichtsreaktor (*Equilibrium Reactor*) muss der Benutzer nicht angeben, welche Reaktionen ablaufen. Das Modell bestimmt die Gleichgewichtszusammensetzung automatisch anhand thermodynamischer Prinzipien.
 

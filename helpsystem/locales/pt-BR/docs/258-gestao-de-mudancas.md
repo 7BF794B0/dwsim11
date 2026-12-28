@@ -1,6 +1,6 @@
 # Gestão de mudanças
 
-#### Visão geral {#visão-geral-77}
+#### Visão geral {#visão-geral-78}
 
 Uma planta muda depois dos seus estudos de perigos: um set point sobe, um alarme muda, uma válvula é substituída, um componente entra. A OSHA 29 CFR 1910.119(l) \[1\] e as diretrizes do CCPS \[2, 3\] pedem que a empresa revise cada mudança antes que ela entre em serviço, e que treine os operadores e verifique a planta antes da partida (a revisão de segurança de pré-partida da 1910.119(i)). A revisão precisa saber o que a mudança afeta.
 

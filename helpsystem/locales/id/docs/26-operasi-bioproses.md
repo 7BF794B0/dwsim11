@@ -4,7 +4,7 @@ Bagian ini mengelompokkan operasi unit berorientasi bioproses yang ditambahkan k
 
 #### Pretreatment Biomassa
 
-###### Ikhtisar {#ikhtisar-26-.unnumbered}
+###### Ikhtisar {#ikhtisar-27-.unnumbered}
 
 Blok Pretreatment mengubah slurry lignoselulosa (selulosa + hemiselulosa + lignin) menjadi slurry terolah awal yang sesuai untuk hidrolisis enzimatik lanjutan atau fermentasi langsung. Empat teknologi dapat dipilih melalui parameter **Teknologi** (*Technology*): Asam Encer (*Dilute Acid*), Ledakan Uap (*Steam Explosion*), Alkali, dan Organosolv. Memilih salah satunya akan memuat sekumpulan fraksi konversi tipikal yang dapat diubah oleh pengguna.
 
@@ -48,7 +48,7 @@ Blok Pretreatment mengubah slurry lignoselulosa (selulosa + hemiselulosa + ligni
 
 #### Bioreaktor
 
-###### Ikhtisar {#ikhtisar-27-.unnumbered}
+###### Ikhtisar {#ikhtisar-28-.unnumbered}
 
 Bioreaktor memodelkan sistem kultur mikroba tempat biomassa (sel) tumbuh pada substrat pembatas dan, secara opsional, menghasilkan satu atau lebih produk metabolik. Berbeda dengan reaktor kimia yang dijelaskan di atas, Bioreaktor tidak bergantung pada reaksi yang didefinisikan di Pengelola Reaksi (*Reactions Manager*) flowsheet. Sebagai gantinya, Bioreaktor menggunakan ekspresi kinetik keluarga Monod bersama peran senyawa yang dipilih pengguna (biomassa, substrat, produk, O $_{2}$ , CO $_{2}$ , sumber-N, air) untuk menghitung pertumbuhan sel, konsumsi substrat, pembentukan produk, dan, untuk kultur aerobik, pengambilan oksigen serta pelepasan karbon dioksida.
 
@@ -239,7 +239,7 @@ Setiap perhitungan Bioreaktor sekarang merekam lintasan internal lengkap integra
 
 #### Reaktor Pirolisis Cepat CFB (*CFB Fast Pyrolysis*)
 
-###### Ikhtisar {#ikhtisar-28-.unnumbered}
+###### Ikhtisar {#ikhtisar-29-.unnumbered}
 
 Reaktor Pirolisis Cepat Circulating Fluidized Bed (CFB) memodelkan reaktor riser encer untuk konversi termokimia cepat biomassa lignoselulosa kering menjadi bio-oil, gas tak terkondensasi, dan arang. Pasir sirkulasi panas (biasanya silika atau olivin) menyediakan kalor pirolisis endotermik; pasir dikembalikan pada temperatur tetap yang ditentukan pengguna (mode eksternal) atau dipanaskan ulang dengan membakar arang yang dihasilkan di regenerator terkopel (mode pembakar arang internal). Blok ini dimaksudkan sebagai pengganti langsung kotak hitam kesetimbangan gaya Aspen/CHEMCAD yang tidak dapat menyelesaikan profil temperatur aksial, waktu tinggal, atau perolehan.
 
@@ -261,7 +261,7 @@ Setiap Calculate merekam profil aksial lengkap, temperatur $T(z)$ , waktu tingga
 
 #### Digester Anaerobik (*Anaerobic Digester*)
 
-###### Ikhtisar {#ikhtisar-29-.unnumbered}
+###### Ikhtisar {#ikhtisar-30-.unnumbered}
 
 Digester Anaerobik mengubah satu senyawa Substrat Organik yang dipilih pengguna menjadi biogas (CH $_{4}$ + CO $_{2}$ ) ditambah biomassa lumpur, menggunakan stoikiometri tipe Buswell yang digerakkan oleh rumus unsur substrat dan diskalakan oleh efisiensi penyisihan COD yang ditentukan pengguna. Model ini merupakan representasi kotak hitam Tier-A yang sesuai untuk neraca massa dan energi tingkat flowsheet serta estimasi perolehan biogas.
 
@@ -452,7 +452,7 @@ Pereduksi sulfat yang populasinya dimulai tepat dari nol tetap berada di sana, k
 
 #### Sentrifus
 
-###### Ikhtisar {#ikhtisar-30-.unnumbered}
+###### Ikhtisar {#ikhtisar-31-.unnumbered}
 
 Sentrifus adalah pemisah padat/cair yang biasanya digunakan sebagai langkah hilir pertama setelah bioreaktor (pemanenan sel), atau untuk pengeringan lumpur di hilir digester anaerobik. Tersedia tiga preset teknologi: Disk-Stack (klarifikasi kontinu), Decanter (pengeringan berpadatan tinggi), dan Tubular (skala kecil dengan G tinggi).
 
@@ -478,7 +478,7 @@ Setiap senyawa dibagi antara keluaran Heavy (konsentrat) dan Light (terklarifika
 
 #### Lisis Sel / Homogenizer Tekanan Tinggi (*Cell Lysis / High-Pressure Homogenizer*) {#lisis-sel-homogenizer-tekanan-tinggi-cell-lysis-high-pressure-homogenizer}
 
-###### Ikhtisar {#ikhtisar-31-.unnumbered}
+###### Ikhtisar {#ikhtisar-32-.unnumbered}
 
 Unit Lisis Sel (*Cell Lysis*) memodelkan pelepasan produk intraseluler (protein rekombinan, PHB, pigmen, DNA) melalui disrupsi sel secara mekanis, kimia, atau enzimatik. Model pelepasan orde pertama Hetherington digunakan untuk menghitung pelepasan sebagai fungsi jumlah lintasan dan tekanan operasi:
 
@@ -528,7 +528,7 @@ dengan $P_{a}$ adalah kerapatan daya akustik (W/mL), t total waktu sonikasi (s),
 
 #### Ultrafiltrasi / Diafiltrasi Aliran Silang (UF/DF) {#ultrafiltrasi-diafiltrasi-aliran-silang-ufdf}
 
-###### Ikhtisar {#ikhtisar-32-.unnumbered}
+###### Ikhtisar {#ikhtisar-33-.unnumbered}
 
 Unit UF/DF Aliran Silang memekatkan atau menukar buffer pada aliran cair menggunakan membran yang dijelaskan oleh koefisien penyaringan per senyawa $\sigma_{i}\in[0,1]$ (0 = tertahan sepenuhnya, 1 = dapat ditembus bebas). Dua mode operasi didukung.
 
@@ -564,7 +564,7 @@ Dua mode operasi tambahan, **ConcentrationDynamic** dan **DiafiltrationDynamic**
 
 #### Kromatografi
 
-###### Ikhtisar {#ikhtisar-33-.unnumbered}
+###### Ikhtisar {#ikhtisar-34-.unnumbered}
 
 Unit Kromatografi memodelkan kolom hamparan terpadatkan dengan pengikatan gaya Langmuir. Tersedia dua mode operasi dan lima preset kimia.
 
@@ -608,7 +608,7 @@ dengan k $_{Th}$ adalah konstanta laju Thomas (`ThomasRateConstant_Lgs`, L/(g·s
 
 #### Kristalizer
 
-###### Ikhtisar {#ikhtisar-34-.unnumbered}
+###### Ikhtisar {#ikhtisar-35-.unnumbered}
 
 Kristalizer membagi aliran cair antara keluaran Kristal dan keluaran Larutan Induk (Mother Liquor) berdasarkan kelarutan zat terlarut terpilih dalam pelarut terpilih. Tersedia tiga mode operasi.
 
@@ -668,7 +668,7 @@ Ketika zat terlarut membawa daftar bentuk padat (polimorf), yang dimasukkan di g
 
 #### Pemurni Biogas (*Biogas Upgrader*)
 
-###### Ikhtisar {#ikhtisar-35-.unnumbered}
+###### Ikhtisar {#ikhtisar-36-.unnumbered}
 
 Pemurni Biogas memproses aliran biogas mentah (biasanya 50–65 % CH $_{4}$ , 35–50 % CO $_{2}$ , jejak H $_{2}$ S dan air) menjadi Gas Alam Terbarukan (RNG) berspesifikasi pipa. Empat teknologi pemurnian dapat dipilih, masing-masing memuat efisiensi penyisihan tipikal dan kehilangan slippage CH $_{4}$ : WaterScrubbing, absorpsi Amina, Pressure-Swing Adsorption (PSA), dan MembraneSeparation.
 
@@ -706,7 +706,7 @@ Model aljabar dua tahap membagi setiap senyawa antara keluaran Upgraded-Gas (RNG
 
 #### Fermentor Alkohol (*Alcoholic Fermenter*) {#sec:alcoholic_fermenter}
 
-##### Ikhtisar {#ikhtisar-36}
+##### Ikhtisar {#ikhtisar-37}
 
 **Fermentor Alkohol** (*Alcoholic Fermenter*) memodelkan fermentasi must tebu pada sebuah distileri di Brasil berdasarkan yield, seperti yang dicatat pabrik itu sendiri. Blok ini menginversi sukrosa, mengonsumsi fraksi tetap dari total gula pereduksi (ART, *açúcares redutores totais*), dan mengirim gula yang dikonsumsi ke etanol, gliserol, ragi, asam asetat, dan alkohol tinggi dalam porsi tetap, sedangkan sisa gula yang dikonsumsi menjadi asam laktat, yang mewakili kontaminasi bakteri. Wine dan gas keluar pada temperatur fermentasi, dan panas yang harus dilepaskan tangki agar tetap pada temperatur tersebut dikirim ke aliran energi.
 

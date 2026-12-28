@@ -7123,6 +7123,234 @@ Nach einer erfolgreichen Berechnung stehen die folgenden Ergebnisse im Bericht d
 
 - Verdampfer und Kondensator: LMTD, $h$ auf der Kältemittelseite, $h$ auf der Fluidseite, Gesamtkoeffizient $U$, Verschmutzungswiderstand, erforderliche Wärmeübertragungsfläche, Endtemperaturen.
 
+#### Trennwandkolonne {#sec:divided_wall_column}
+
+##### Überblick
+
+Die **Trennwandkolonne** (*Divided-Wall Column*) trennt einen Zulauf in einem einzigen Mantel in drei oder mehr Produkte. Eine senkrechte Wand teilt die Mitte der Kolonne in zwei Seiten. Der Zulauf tritt auf der einen Seite ein, dem Vorfraktionierer, und das Zwischenprodukt verlässt die andere Seite, die Produktseite. Diese Anordnung ist der thermisch gekoppelten Kolonne von Petlyuk gleichwertig, wenn keine Wärme durch die Wand geht.
+
+Der Block ist Teil der Patreon-Edition, in der klassischen und in der plattformübergreifenden Oberfläche. Um eine Simulation zu speichern, die ihn enthält, benötigen Sie ein Premium- oder ein Premium+-Abonnement.
+
+Jede Stufe enthält eine Dampfphase und eine Flüssigphase im Gleichgewicht. Das Modell berechnet weder eine zweite Flüssigphase noch chemische Reaktionen.
+
+##### Aufbau
+
+Die Kolonne hat vier Abschnitte, und die Stufen jedes Abschnitts werden von seinem Kopf aus nummeriert:
+
+
+
+
+
+
+
+| **Abschnitt** | **Aufgabe** |
+|:---|:---|
+| Kopfabschnitt | Verstärkungsteil oberhalb der Wand, mit dem Kondensator |
+| Vorfraktionierer | Zulaufseite der Wand |
+| Produktseite | Seite der Wand, an der die Seitenprodukte normalerweise austreten |
+| Sumpfabschnitt | Abtriebsteil unterhalb der Wand, mit dem Verdampfer |
+
+
+
+Der Kondensator kann ein Totalkondensator oder ein Partialkondensator sein. Zuläufe können auf jeder Stufe jedes Abschnitts eintreten, und Seitenabzüge können jede Stufe flüssig oder dampfförmig verlassen. Eine Kolonne mit vier Produkten (Kaibel-Kolonne) hat zwei Seitenabzüge auf der Produktseite.
+
+Der Parameter **Wandposition** (*Wall position*) verschiebt die Wand an ein Ende des Mantels:
+
+- **Middle (Mitte):** Die Kolonne hat die vier Abschnitte, einen Kondensator und einen Verdampfer.
+
+- **Top (oben):** Die Kolonne hat keinen Kopfabschnitt. Jede Seite der Wand hat ihren eigenen Kondensator und ihr eigenes Destillat.
+
+- **Bottom (unten):** Die Kolonne hat keinen Sumpfabschnitt. Jede Seite der Wand hat ihren eigenen Verdampfer und ihr eigenes Sumpfprodukt.
+
+Wenn die Wand an einem Ende liegt, erhält der zweite Kondensator oder der zweite Verdampfer eine eigene Spezifikation.
+
+
+
+<a id="fig:dwc_structure"></a>
+![Die Registerkarte Parameter (<em>Parameters</em>) der Trennwandkolonne mit den vier Abschnitten und den Drücken.](images/screens_dwc/structure.png)
+
+*Abbildung 8: Die Registerkarte Parameter (<em>Parameters</em>) der Trennwandkolonne mit den vier Abschnitten und den Drücken.*
+
+
+
+##### Anschlüsse
+
+
+
+
+
+
+
+| **Anschluss** | **Richtung** | **Typ** | **Beschreibung** |
+|:---|:---|:---|:---|
+| Zuläufe | Eintritt | Stoff | Ein Anschluss für jede Zeile der Zulauftabelle |
+| Verdampferleistung | Eintritt | Energie | Vom Verdampfer zugeführte Wärme |
+| Destillat | Austritt | Stoff | Kopfprodukt |
+| Sumpfprodukt | Austritt | Stoff | Produkt am Sumpf der Kolonne |
+| Seitenprodukte | Austritt | Stoff | Ein Anschluss für jede Zeile der Seitenabzugstabelle |
+| Kondensatorleistung | Austritt | Energie | Vom Kondensator abgeführte Wärme |
+
+
+
+Wenn die Wand oben oder unten liegt, fügt die Kolonne die Anschlüsse des zweiten Produkts und der zweiten Wärmeleistung hinzu.
+
+##### Wandaufteilungen
+
+Die Flüssigkeit, die die letzte Stufe des Kopfabschnitts verlässt, teilt sich auf die beiden Seiten der Wand auf, und ebenso der Dampf, der die erste Stufe des Sumpfabschnitts verlässt. Der Anteil der Flüssigkeit, der zum Vorfraktionierer geht, ist $R_L$, und der Anteil des Dampfes ist $R_V$. Sie geben jede Aufteilung als Anteil an oder als Molenstrom, der zum Vorfraktionierer geht. Wenn Sie einen Strom angeben, berechnet die Kolonne den Anteil:
+
+
+<a id="eq:dwc:splits"></a>
+
+\[
+R_L \left(1-\phi^{L}_{t}\right) L_{t} = F^{L}_{P}, \qquad
+  R_V \left(1-\phi^{V}_{b}\right) V_{b} = F^{V}_{P},\tag{159}
+\]
+
+
+Dabei ist $L_t$ der Flüssigkeitsstrom der letzten Stufe $t$ des Kopfabschnitts, $V_b$ ist der Dampfstrom der ersten Stufe $b$ des Sumpfabschnitts, $\phi^{L}$ und $\phi^{V}$ sind die Anteile dieser Ströme, die die Stufe als Seitenabzüge verlassen, und $F^{L}_{P}$ und $F^{V}_{P}$ sind die spezifizierten Ströme. Alle Ströme sind in mol/s angegeben. An einem Ende, das die Wand erreicht, gibt es keine Aufteilung.
+
+##### Modellgleichungen
+
+Die Unbekannten der Stufe $j$ sind ihre Temperatur $T_j$ und die Komponentenströme des Dampfes $v_{i,j}$ und der Flüssigkeit $l_{i,j}$, die sie verlassen. Die Bilanz der Komponente $i$ lautet
+
+
+<a id="eq:dwc:balance"></a>
+
+\[
+l_{i,j} + v_{i,j} = f_{i,j}
+  + \sum_{m} \alpha^{L}_{m,j} \left(1-\phi^{L}_{m}\right) l_{i,m}
+  + \sum_{n} \alpha^{V}_{n,j} \left(1-\phi^{V}_{n}\right) v_{i,n},\tag{160}
+\]
+
+
+Dabei ist $f_{i,j}$ der Strom der Komponente in den Zuläufen der Stufe (mol/s), $m$ läuft über die Stufen, die Flüssigkeit zur Stufe $j$ leiten, und $n$ über die Stufen, die Dampf zu ihr leiten. Der Faktor $\alpha$ ist $R_L$ oder $1-R_L$ für die Flüssigkeit, die oben an der Wand in die beiden Seiten eintritt, $R_V$ oder $1-R_V$ für den Dampf, der unten an der Wand in sie eintritt, und 1 für jede andere Stufe.
+
+Der Dampf, der einen Boden verlässt, ergibt sich aus dem Gleichgewicht und dem Murphree-Wirkungsgrad des Dampfes $\eta$, der für jeden Abschnitt einen Wert hat:
+
+
+<a id="eq:dwc:murphree"></a>
+
+\[
+y_{i,j} = \eta\,K_{i,j}\,x_{i,j} + (1-\eta)\,y^{in}_{i,j},\tag{161}
+\]
+
+
+Dabei sind $x$ und $y$ die Stoffmengenanteile der Flüssigkeit und des Dampfes, $y^{in}_{i,j}$ ist der Stoffmengenanteil des Dampfes, der in die Stufe eintritt, und $K_{i,j}$ ist das Gleichgewichtsverhältnis aus dem Stoffdatenpaket. Der Kondensator und der Verdampfer sind Gleichgewichtsstufen.
+
+Die Energiebilanz eines Bodens lautet
+
+
+<a id="eq:dwc:energy"></a>
+
+\[
+L_j h_j + V_j H_j + Q^{w}_{j} = F_j h^{F}_j
+  + \sum_{m} \alpha^{L}_{m,j} \left(1-\phi^{L}_{m}\right) L_m h_m
+  + \sum_{n} \alpha^{V}_{n,j} \left(1-\phi^{V}_{n}\right) V_n H_n,\tag{162}
+\]
+
+
+Dabei sind $L$ und $V$ die Gesamtströme von Flüssigkeit und Dampf (mol/s), $h$ und $H$ sind ihre molaren Enthalpien (kJ/mol), $F_j h^{F}_j$ ist der Enthalpiestrom der Zuläufe (kW), und $Q^{w}_{j}$ ist die Wärme, die die Stufe durch die Wand verlässt (kW). Im Kondensator und im Verdampfer tritt die Spezifikation an die Stelle dieser Gleichung, und die Bilanz ergibt dann die Wärmeleistung.
+
+Die Wärme durch die Wand ist
+
+
+<a id="eq:dwc:wall"></a>
+
+\[
+Q^{w}_{j} = \frac{1}{1000} \sum_{k} U A_{j,k} \left(T_j - T_k\right),\tag{163}
+\]
+
+
+Dabei ist $U$ der Wärmedurchgangskoeffizient der Wand (W/(m<sup>2</sup> K)), $k$ läuft über die Stufen auf der anderen Seite der Wand in derselben Höhe, und $A_{j,k}$ ist der Teil der Wandfläche, den die beiden Stufen gemeinsam haben (m<sup>2</sup>). Jede Seite verteilt ihre Stufen gleichmäßig über die Höhe der Wand. Wenn der Koeffizient oder die Fläche null ist, ist die Wand adiabat.
+
+##### Spezifikationen
+
+Der Kondensator und der Verdampfer erhalten jeweils eine Spezifikation: Rücklauf- oder Aufdampfverhältnis, Molen- oder Massenstrom des Produkts, Stoffmengen- oder Massenanteil einer Komponente, Molenstrom oder Ausbeute einer Komponente, Wärmeleistung oder Temperatur. Ein Seitenabzug erhält einen Molenstrom, den Stoffmengenanteil einer Komponente oder die Ausbeute einer Komponente. Bei den letzten beiden berechnet die Kolonne den Strom des Abzugs. Eine Ausbeute ist ein Prozentsatz des gesamten Zulaufs der Komponente.
+
+Eine Kolonne mit der Wand in der Mitte und einem Seitenabzug hat fünf Spezifikationen: eine für den Kondensator, eine für den Verdampfer, eine für den Seitenabzug und die beiden Wandaufteilungen.
+
+Die Registerkarte **Sekundäre Spezifikationen** (*Secondary Specs*) legt weitere Eigenschaften eines Produkts fest, etwa einen Punkt seiner Destillationskurve, seinen Flammpunkt oder seine Dichte. Jede sekundäre Spezifikation hat einen Zielwert, eine Toleranz und die Variable, die die Kolonne verändert, um ihn zu erreichen: den Wert einer Kondensator-, Verdampfer- oder Seitenabzugsspezifikation oder eine Wandaufteilung. Wenn die Kolonne einen Zielwert nicht erreichen kann, meldet sie die Spezifikation als nicht erfüllt.
+
+##### Lösung der Kolonne
+
+Das Newton-Verfahren löst die Gleichungen aller Stufen gemeinsam. Die Stufen sind nach der Höhe geordnet, wobei sich die beiden Seiten der Wand abwechseln. Die erste Schätzung stammt aus einem Profil mit konstanten Molenströmen, auf das Siedepunktberechnungen folgen. Wenn die Kolonne von dieser Schätzung aus eine Reinheit oder eine Ausbeute nicht erreichen kann, wird sie zuerst mit Verhältnissen als Spezifikationen gelöst, und die Spezifikationen gehen dann schrittweise auf die Werte des Benutzers über. Eine spätere Berechnung geht vom letzten konvergierten Profil aus.
+
+##### Auslegungswerkzeuge
+
+Die Registerkarte **Auslegung** (*Design*) des klassischen Editors hat drei Werkzeuge für eine Kolonne mit der Wand in der Mitte:
+
+- **Shortcut-Auslegung** (*Shortcut Design*): schlägt aus dem Zulauf und den Ausbeuten der drei Produkte die Anzahl der Stufen jedes Abschnitts, die Zulauf- und die Seitenabzugsstufe, das Rücklaufverhältnis und die Wandaufteilungen vor. Sie folgt dem Drei-Kolonnen-Modell von Triantafyllou und Smith . Die Underwood-Gleichungen ergeben die minimalen Dampfströme, und die Methoden von Fenske, Gilliland und Kirkbride ergeben die Größe jedes Teils.
+
+- **Optimierung der Wandaufteilungen** (*Wall Split Optimization*): sucht die Aufteilung der Flüssigkeit und des Dampfes, die die niedrigste Verdampferleistung ergibt und dabei die Produktspezifikationen einhält.
+
+- **Molekülverfolgung** (*Molecular Tracking*): zeigt, wo sich die mittelsiedende Komponente anreichert, und löst die Kolonne mit dem Seitenabzug auf jeder Stufe eines Bereichs, um die Verdampferleistungen zu vergleichen.
+
+Die Molekülverfolgung verwendet die Wahrscheinlichkeit, dass ein Molekül der mittelsiedenden Komponente eine Stufe mit dem Dampf verlässt:
+
+
+<a id="eq:dwc:beta"></a>
+
+\[
+\beta_j = \frac{K_j V_j}{K_j V_j + L_j},\tag{164}
+\]
+
+
+Dabei ist $K_j$ das Gleichgewichtsverhältnis der Komponente auf der Stufe. Die Komponente bewegt sich tendenziell nach oben, wo $\beta$ über 0.5 liegt, und nach unten, wo es unter 0.5 liegt, sodass sie sich dort anreichert, wo $\beta$ auf der Produktseite den Wert 0.5 kreuzt. Das Werkzeug schlägt diese Stufe für den Seitenabzug vor (Abbildung [9](#fig:dwc_tracking)).
+
+
+
+<a id="fig:dwc_tracking"></a>
+![Molekülverfolgung (<em>Molecular Tracking</em>) von n-Hexan in einer Kolonne, die n-Pentan, n-Hexan und n-Heptan trennt.](images/screens_dwc/tracking.png)
+
+*Abbildung 9: Molekülverfolgung (<em>Molecular Tracking</em>) von n-Hexan in einer Kolonne, die n-Pentan, n-Hexan und n-Heptan trennt.*
+
+
+
+##### Ergebnisse und Diagramme
+
+Die Registerkarte **Ergebnisse** (*Results*) zeigt die Produkte, die Wärmeleistungen, das Rücklauf- und das Aufdampfverhältnis, die Ströme an den beiden Enden der Wand, die Wärme durch die Wand und eine Schätzung der Größe der Kolonne. Die Registerkarte **Profile** (*Profiles*) (Abbildung [10](#fig:dwc_profiles)) enthält die Diagramme und eine Tabelle mit den Werten jeder Stufe. Jedes Diagramm hat eine Kurve für den Weg entlang der Produktseite und eine für den Vorfraktionierer, und die beiden Seiten der Wand haben dieselbe Höhenskala.
+
+
+
+<a id="fig:dwc_profiles"></a>
+![Temperaturprofil auf beiden Seiten der Wand.](images/screens_dwc/profiles.png)
+
+*Abbildung 10: Temperaturprofil auf beiden Seiten der Wand.*
+
+
+
+##### Validierung
+
+Tabelle [9](#tab:dwc_montonati) vergleicht den Block mit dem ersten Fall von Montonati et al. . Die Kolonne trennt 100 kmol/h einer gesättigten Flüssigkeit mit 40 % n-Pentan, 20 % n-Hexan und 40 % n-Heptan (molar) bei 2 atm. Sie hat 9, 23, 23 und 14 Stufen im Kopfabschnitt, im Vorfraktionierer, auf der Produktseite und im Sumpfabschnitt. Die Spezifikationen sind die Stoffmengenanteile der Produkte: 0.99 n-Pentan, 0.92 n-Hexan und 0.99 n-Heptan. Beide Berechnungen verwenden die Peng-Robinson-Gleichung, und die Wandaufteilungen sind diejenigen mit der niedrigsten Verdampferleistung im jeweiligen Programm.
+
+
+
+<a id="tab:dwc_montonati"></a>
+
+
+
+| Größe                            | Veröffentlichung | DWSIM       |
+|:---------------------------------|:-----------------|:------------|
+| Flüssigkeit zum Vorfraktionierer | 33.5 kmol/h      | 33.6 kmol/h |
+| Dampf zum Vorfraktionierer       | 84.5 kmol/h      | 85.3 kmol/h |
+| Verdampferleistung               | 898.6 kW         | 928.4 kW    |
+| Kondensatorleistung              | 815.8 kW         | 842.8 kW    |
+| Rücklaufverhältnis               | 1.95             | 2.05        |
+
+Tabelle 9: Kolonne von Montonati et al., Fall 1, mit den Wandaufteilungen der niedrigsten Verdampferleistung.
+
+
+
+##### Umfang und Grenzen
+
+- Die Kolonne berechnet eine Flüssigphase. Wenn sich die Flüssigkeit auf einigen Stufen in zwei Phasen trennt, geben die Ergebnisse das nicht wieder.
+
+- Die Shortcut-Auslegung und die Optimierung der Wandaufteilungen erfordern die Wand in der Mitte des Mantels.
+
+- Die Wandaufteilungen sind Spezifikationen. Der Block berechnet den Druckverlust jeder Seite der Wand nicht, deshalb prüft er nicht, ob eine reale Kolonne den Dampf auf diese Weise aufteilen würde.
+
+- Der Block arbeitet im stationären Zustand und hat kein dynamisches Modell.
+
 #### Reaktivrektifikationskolonne {#sec:reactive_distillation}
 
 ##### Überblick
@@ -7158,7 +7386,7 @@ Der Druck der ersten Stufe, der Druckverlust des Kondensators und der Druckverlu
 
 ##### Reaktionen und reaktive Zonen
 
-Die Kolonne verwendet die aktiven Reaktionen des Reaktionssatzes, der auf der Registerkarte **Reaktionen** (*Reactions*) ausgewählt ist (Abbildung [8](#fig:rdc_reactions)). Sie laufen in den reaktiven Zonen ab. Eine Zone reicht von einer ersten bis zu einer letzten Stufe und kann den Kondensator und den Verdampfer einschließen, und eine Stufe kann nicht zu zwei Zonen gehören. Die Holdups einer Zone sind die Werte jeder einzelnen ihrer Stufen, sodass eine Zone aus zehn Stufen mit 0.1 m<sup>3</sup> Flüssigkeit insgesamt 1 m<sup>3</sup> enthält.
+Die Kolonne verwendet die aktiven Reaktionen des Reaktionssatzes, der auf der Registerkarte **Reaktionen** (*Reactions*) ausgewählt ist (Abbildung [11](#fig:rdc_reactions)). Sie laufen in den reaktiven Zonen ab. Eine Zone reicht von einer ersten bis zu einer letzten Stufe und kann den Kondensator und den Verdampfer einschließen, und eine Stufe kann nicht zu zwei Zonen gehören. Die Holdups einer Zone sind die Werte jeder einzelnen ihrer Stufen, sodass eine Zone aus zehn Stufen mit 0.1 m<sup>3</sup> Flüssigkeit insgesamt 1 m<sup>3</sup> enthält.
 
 
 
@@ -7184,7 +7412,7 @@ Wenn die Temperatur einer Stufe außerhalb des Bereichs einer Reaktion liegt, ve
 <a id="fig:rdc_reactions"></a>
 ![Die Registerkarte Reaktionen (<em>Reactions</em>) des Editors mit einer Veresterung im Gleichgewicht auf den Stufen 5 bis 15.](images/screens_reactive/reactions.png)
 
-*Abbildung 8: Die Registerkarte Reaktionen (<em>Reactions</em>) des Editors mit einer Veresterung im Gleichgewicht auf den Stufen 5 bis 15.*
+*Abbildung 11: Die Registerkarte Reaktionen (<em>Reactions</em>) des Editors mit einer Veresterung im Gleichgewicht auf den Stufen 5 bis 15.*
 
 
 
@@ -7199,7 +7427,7 @@ Die Bilanz der Komponente $i$ enthält die Menge, die die Reaktionen erzeugen:
 
 \[
 l_{i,j} + v_{i,j} = f_{i,j} + \left(1-\phi^{L}_{j-1}\right) l_{i,j-1}
-  + \left(1-\phi^{V}_{j+1}\right) v_{i,j+1} + \sum_{r} \nu_{i,r}\,\xi_{r,j},\tag{159}
+  + \left(1-\phi^{V}_{j+1}\right) v_{i,j+1} + \sum_{r} \nu_{i,r}\,\xi_{r,j},\tag{165}
 \]
 
 
@@ -7211,7 +7439,7 @@ Der Dampf, der einen Boden verlässt, ergibt sich aus dem Gleichgewicht und dem 
 <a id="eq:rdc:murphree"></a>
 
 \[
-y_{i,j} = \eta\,K_{i,j}\,x_{i,j} + (1-\eta)\,y_{i,j+1},\tag{160}
+y_{i,j} = \eta\,K_{i,j}\,x_{i,j} + (1-\eta)\,y_{i,j+1},\tag{166}
 \]
 
 
@@ -7224,7 +7452,7 @@ Die Energiebilanz eines Bodens lautet
 
 \[
 L_j h_j + V_j H_j = F_j h^{F}_j + \left(1-\phi^{L}_{j-1}\right) L_{j-1} h_{j-1}
-  + \left(1-\phi^{V}_{j+1}\right) V_{j+1} H_{j+1} - \sum_{r} \Delta H_r\,\xi_{r,j},\tag{161}
+  + \left(1-\phi^{V}_{j+1}\right) V_{j+1} H_{j+1} - \sum_{r} \Delta H_r\,\xi_{r,j},\tag{167}
 \]
 
 
@@ -7236,7 +7464,7 @@ Eine kinetische oder eine heterogen katalysierte Reaktion ergibt eine Gleichung 
 <a id="eq:rdc:rate"></a>
 
 \[
-\xi_{r,j} = \frac{R_{r,j}\,W_j}{\left|\nu_{b,r}\right|},\tag{162}
+\xi_{r,j} = \frac{R_{r,j}\,W_j}{\left|\nu_{b,r}\right|},\tag{168}
 \]
 
 
@@ -7246,7 +7474,7 @@ Dabei ist $R_{r,j}$ die Reaktionsgeschwindigkeit der Basiskomponente $b$ in mol/
 <a id="eq:rdc:equilibrium"></a>
 
 \[
-\prod_{i} a_{i,j}^{\,\nu_{i,r}} = K_{r}\left(T_j\right),\tag{163}
+\prod_{i} a_{i,j}^{\,\nu_{i,r}} = K_{r}\left(T_j\right),\tag{169}
 \]
 
 
@@ -7290,7 +7518,7 @@ Wenn Sie vermuten, dass die Kolonne einen weiteren stationären Zustand hat, dea
 
 ##### Ergebnisse und Diagramme
 
-Die Registerkarte **Ergebnisse** (*Results*) zeigt die Produkte, die Wärmeleistungen, den Umsatz der Edukte, die Reaktionslaufzahlen, den Massenbilanzfehler und das Protokoll des Lösers. Die Registerkarte **Profile** (*Profiles*) (Abbildung [9](#fig:rdc_profiles)) enthält die Diagramme und eine Tabelle mit den Werten jeder Stufe.
+Die Registerkarte **Ergebnisse** (*Results*) zeigt die Produkte, die Wärmeleistungen, den Umsatz der Edukte, die Reaktionslaufzahlen, den Massenbilanzfehler und das Protokoll des Lösers. Die Registerkarte **Profile** (*Profiles*) (Abbildung [12](#fig:rdc_profiles)) enthält die Diagramme und eine Tabelle mit den Werten jeder Stufe.
 
 Ein Diagrammobjekt auf dem Fließbild kann dieselben Diagramme zeigen: die Temperatur, den Druck, den Dampfstrom, den Flüssigkeitsstrom, beide Ströme zusammen, die Zusammensetzung der Flüssigkeit, die Zusammensetzung des Dampfes und die Reaktionslaufzahlen. Die Stufen liegen auf der vertikalen Achse, mit Stufe 1 oben, wie in den Diagrammen der strengen Destillationskolonne (*Rigorous Distillation Column*).
 
@@ -7299,13 +7527,13 @@ Ein Diagrammobjekt auf dem Fließbild kann dieselben Diagramme zeigen: die Tempe
 <a id="fig:rdc_profiles"></a>
 ![Die Registerkarte Profile (<em>Profiles</em>) mit dem Temperaturprofil einer Ethylacetat-Kolonne mit 20 Stufen.](images/screens_reactive/profiles.png)
 
-*Abbildung 9: Die Registerkarte Profile (<em>Profiles</em>) mit dem Temperaturprofil einer Ethylacetat-Kolonne mit 20 Stufen.*
+*Abbildung 12: Die Registerkarte Profile (<em>Profiles</em>) mit dem Temperaturprofil einer Ethylacetat-Kolonne mit 20 Stufen.*
 
 
 
 ##### Validierung
 
-Tabelle [9](#tab:rdc_mtbe) vergleicht den Block mit Beispiel 11.9 von Seader und Henley , einer Kolonne mit 17 Stufen, die Methyl-tert-butylether (MTBE) aus Isobuten und Methanol herstellt. Die Autoren lösten sie mit RADFRAC. Beide Berechnungen verwenden dieselben UNIQUAC-Parameter. Das Buch berechnet den Dampf mit der Redlich-Kwong-Gleichung, DWSIM nimmt ihn in diesem Fall als ideal an, und die Dampfdrücke stammen aus verschiedenen Datenbanken.
+Tabelle [10](#tab:rdc_mtbe) vergleicht den Block mit Beispiel 11.9 von Seader und Henley , einer Kolonne mit 17 Stufen, die Methyl-tert-butylether (MTBE) aus Isobuten und Methanol herstellt. Die Autoren lösten sie mit RADFRAC. Beide Berechnungen verwenden dieselben UNIQUAC-Parameter. Das Buch berechnet den Dampf mit der Redlich-Kwong-Gleichung, DWSIM nimmt ihn in diesem Fall als ideal an, und die Dampfdrücke stammen aus verschiedenen Datenbanken.
 
 
 
@@ -7322,7 +7550,7 @@ Tabelle [9](#tab:rdc_mtbe) vergleicht den Block mit Beispiel 11.9 von Seader und
 | Kondensatortemperatur | 347 K        | 348.3 K     |
 | Verdampfertemperatur  | 420 K        | 420.1 K     |
 
-Tabelle 9: MTBE-Kolonne von Seader und Henley, Beispiel 11.9: 11 bar, Rücklaufverhältnis von 7, Sumpfproduktstrom von 197 mol/s, Reaktion auf den Stufen 4 bis 11.
+Tabelle 10: MTBE-Kolonne von Seader und Henley, Beispiel 11.9: 11 bar, Rücklaufverhältnis von 7, Sumpfproduktstrom von 197 mol/s, Reaktion auf den Stufen 4 bis 11.
 
 
 
@@ -7373,7 +7601,7 @@ Der tatsächliche Luftvolumenstrom ist proportional zur Drehzahl des Ventilators
 
 \[
 \dot{V}_{\mathrm{air}} = \dot{V}_{\mathrm{ref}}
-        \frac{N_{\mathrm{actual}}}{N_{\mathrm{ref}}}\tag{164}
+        \frac{N_{\mathrm{actual}}}{N_{\mathrm{ref}}}\tag{170}
 \]
 
 
@@ -7397,7 +7625,7 @@ Alle Modi verwenden die grundlegenden Gleichungen für Wärmeübertrager:
 <a id="eq:ac_UAFLMTD"></a>
 
 \[
-Q = U A F \,\Delta T_{\mathrm{lm}}\tag{165}
+Q = U A F \,\Delta T_{\mathrm{lm}}\tag{171}
 \]
 
 
@@ -7407,7 +7635,7 @@ Q = U A F \,\Delta T_{\mathrm{lm}}\tag{165}
 
 \[
 Q = -\dot{m}_h \bigl(h_{h,\mathrm{out}} - h_{h,\mathrm{in}}\bigr)
-      =  \dot{m}_c \bigl(h_{c,\mathrm{out}} - h_{c,\mathrm{in}}\bigr)\tag{166}
+      =  \dot{m}_c \bigl(h_{c,\mathrm{out}} - h_{c,\mathrm{in}}\bigr)\tag{172}
 \]
 
 
@@ -7425,7 +7653,7 @@ Die logarithmische mittlere Temperaturdifferenz für Gegenstrom ist
         \frac{(T_{h,\mathrm{in}}-T_{c,\mathrm{out}})
             - (T_{h,\mathrm{out}}-T_{c,\mathrm{in}})}
              {\ln\!\dfrac{T_{h,\mathrm{in}}-T_{c,\mathrm{out}}}
-                         {T_{h,\mathrm{out}}-T_{c,\mathrm{in}}}}\tag{167}
+                         {T_{h,\mathrm{out}}-T_{c,\mathrm{in}}}}\tag{173}
 \]
 
 
@@ -7438,7 +7666,7 @@ Der Korrekturfaktor $F$ berücksichtigt die Geometrie mit mehreren Passagen (1 M
 R = \frac{T_{h,\mathrm{in}}-T_{h,\mathrm{out}}}
              {T_{c,\mathrm{out}}-T_{c,\mathrm{in}}}, \qquad
     P = \frac{T_{c,\mathrm{out}}-T_{c,\mathrm{in}}}
-             {T_{h,\mathrm{in}}-T_{c,\mathrm{in}}}\tag{168}
+             {T_{h,\mathrm{in}}-T_{c,\mathrm{in}}}\tag{174}
 \]
 
 
@@ -7450,7 +7678,7 @@ und der Hilfsvariablen $S = \dfrac{(1-RP)/(1-P)-1}{(1-RP)/(1-P)-R}$ ist der Korr
 \[
 F = \frac{\sqrt{R^2+1}\ln\!\dfrac{1-S}{1-RS}}
              {(R-1)\ln\!\dfrac{2-S\!\left(R+1-\sqrt{R^2+1}\right)}
-                              {2-S\!\left(R+1+\sqrt{R^2+1}\right)}}\tag{169}
+                              {2-S\!\left(R+1+\sqrt{R^2+1}\right)}}\tag{175}
 \]
 
 
@@ -7467,7 +7695,7 @@ Der innere Wärmeübergangskoeffizient $h_i$ (W m$^{-2}$ K$^{-1}$) wird aus 
 \[
 h_i = \frac{k_h}{D_i}\,
           \frac{(f/8)(Re_t - 1000)\,Pr_t}
-               {1 + 12.7\sqrt{f/8}\,(Pr_t^{2/3}-1)}\tag{170}
+               {1 + 12.7\sqrt{f/8}\,(Pr_t^{2/3}-1)}\tag{176}
 \]
 
 
@@ -7481,7 +7709,7 @@ Der Darcy-Reibungsfaktor $f$ der Rohrseite wird mit einer expliziten Näherung b
 
 \[
 \Delta P_{\mathrm{tube}} = f\,\frac{L\,n_{\mathrm{pass}}}{D_i}
-        \,\frac{\rho_h u_t^2}{2}\tag{171}
+        \,\frac{\rho_h u_t^2}{2}\tag{177}
 \]
 
 
@@ -7495,7 +7723,7 @@ Der äußere (luftseitige) Wärmeübergangskoeffizient $h_e$ (W m$^{-2}$ K$^
 <a id="eq:ac_he"></a>
 
 \[
-\frac{h_e D_e}{k_c} = 0.287\,Re_e^{0.61}\,Pr_c^{1/3}\tag{172}
+\frac{h_e D_e}{k_c} = 0.287\,Re_e^{0.61}\,Pr_c^{1/3}\tag{178}
 \]
 
 
@@ -7512,7 +7740,7 @@ Der auf die äußere Fläche bezogene Gesamtwärmedurchgangskoeffizient ist
 \frac{1}{U} = \frac{D_e}{h_i D_i}
                 + r_f \frac{D_e}{D_i}
                 + \frac{D_e}{2k_t}\ln\frac{D_e}{D_i}
-                + \frac{1}{h_e}\tag{173}
+                + \frac{1}{h_e}\tag{179}
 \]
 
 
@@ -7525,7 +7753,7 @@ Dabei ist $r_f$ (m$^2$ K W$^{-1}$) der Verschmutzungswiderstand der Rohrseit
 <a id="eq:ac_area"></a>
 
 \[
-A = N_{\mathrm{tubes}}\,\pi D_e (L - 2D_e)\tag{174}
+A = N_{\mathrm{tubes}}\,\pi D_e (L - 2D_e)\tag{180}
 \]
 
 
@@ -7537,7 +7765,7 @@ Wenn $UA$ vorgegeben ist, werden die Austrittstemperaturen aus der Anzahl der Ü
 <a id="eq:ac_ntu"></a>
 
 \[
-P = \frac{1 - \exp[(R-1)\,NTU]}{1 - R\exp[(R-1)\,NTU]}\tag{175}
+P = \frac{1 - \exp[(R-1)\,NTU]}{1 - R\exp[(R-1)\,NTU]}\tag{181}
 \]
 
 
@@ -7631,7 +7859,7 @@ Der Verdampfungspfad wird in $N_{\mathrm{steps}}$ Intervalle unterteilt. Bei jed
 <a id="eq:ffe_dQ"></a>
 
 \[
-\delta Q_i = \dot{m}\,(h_i - h_{i-1})\tag{176}
+\delta Q_i = \dot{m}\,(h_i - h_{i-1})\tag{182}
 \]
 
 
@@ -7642,7 +7870,7 @@ und die gesamte Wärmeleistung ist
 
 \[
 Q = \sum_{i=1}^{N_{\mathrm{steps}}} \delta Q_i
-      = \dot{m}\,(h_{\mathrm{out}} - h_{\mathrm{in}})\tag{177}
+      = \dot{m}\,(h_{\mathrm{out}} - h_{\mathrm{in}})\tag{183}
 \]
 
 
@@ -7652,7 +7880,7 @@ Der Druck nimmt linear entlang der Rohrlänge ab:
 <a id="eq:ffe_P"></a>
 
 \[
-P_i = P_{\mathrm{in}} - \frac{\Delta P_{\mathrm{tube}}}{N_{\mathrm{steps}}}\,i\tag{178}
+P_i = P_{\mathrm{in}} - \frac{\Delta P_{\mathrm{tube}}}{N_{\mathrm{steps}}}\,i\tag{184}
 \]
 
 
@@ -7666,9 +7894,9 @@ Nach der Integration wird der Austrittsstrom beim Dampf-Massenanteil $\psi_v$ am
 \[
 \begin{align}
     \dot{m}_{\mathrm{vapour}} &= \dot{m}\,\psi_v
-    \tag{179}\\
+    \tag{185}\\
     \dot{m}_{\mathrm{liquid}} &= \dot{m}\,(1 - \psi_v)
-    \tag{180}
+    \tag{186}
 \end{align}
 \]
 
@@ -7712,7 +7940,7 @@ Bis zu 6 Energieeingänge; 1 Energieausgang.
 <a id="eq:emix"></a>
 
 \[
-\dot{E}_{\mathrm{out}} = \sum_{i=1}^{N} \dot{E}_i\tag{181}
+\dot{E}_{\mathrm{out}} = \sum_{i=1}^{N} \dot{E}_i\tag{187}
 \]
 
 
@@ -7736,7 +7964,7 @@ Der **Energiestromteiler** (**Energy Splitter**) teilt einen Eintritts-Energiest
 <a id="eq:esplit_ratio"></a>
 
 \[
-\dot{E}_i = r_i\,\dot{E}_{\mathrm{in}}\tag{182}
+\dot{E}_i = r_i\,\dot{E}_{\mathrm{in}}\tag{188}
 \]
 
 
@@ -7752,7 +7980,7 @@ Der **Energiestromteiler** (**Energy Splitter**) teilt einen Eintritts-Energiest
                   \dot{E}_3 &= \dot{E}_{\mathrm{in}}
                                - \dot{E}_{1,\mathrm{spec}}
                                - \dot{E}_{2,\mathrm{spec}}
-                  \tag{183}
+                  \tag{189}
     \end{align}
 \]
 
@@ -7796,7 +8024,7 @@ Die Weiterleitungsregel lautet:
         0 & \text{otherwise}
     \end{cases}
     \quad
-    \dot{E}_{\mathrm{out\,2}} = \dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{out\,1}}\tag{184}
+    \dot{E}_{\mathrm{out\,2}} = \dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{out\,1}}\tag{190}
 \]
 
 
@@ -7848,7 +8076,7 @@ Der **Stoffstrom-Schalter** (**Material Stream Switch**) leitet einen Eintritts-
     \text{Outlet 2} \leftarrow \begin{cases}
         \text{zero flow}    & \text{if expression is TRUE} \\
         \text{inlet stream} & \text{otherwise}
-    \end{cases}\tag{185}
+    \end{cases}\tag{191}
 \]
 
 
@@ -7903,7 +8131,7 @@ Der **Stoffstrom-Zuordner** (**Material Stream Mapper**) kopiert einen Eintritts
                       \dot{n}_{c,\mathrm{spec}} M_c & \text{(Molar Flow mode)} \\
                       \dot{m}_c^{\mathrm{in}} \times v_c/100 &
                                   \text{(Percentage of Source mode)}
-                  \end{cases}\tag{186}
+                  \end{cases}\tag{192}
 \]
 
 
@@ -7918,7 +8146,7 @@ Der **Stoffstrom-Zuordner** (**Material Stream Mapper**) kopiert einen Eintritts
 \dot{m}_{c_2}^{\mathrm{out}} \mathrel{+}=
                       \dot{m}_{c_1}^{\mathrm{in}},
                   \qquad
-                  \dot{m}_{c_1}^{\mathrm{out}} = 0\tag{187}
+                  \dot{m}_{c_1}^{\mathrm{out}} = 0\tag{193}
 \]
 
 
@@ -7969,7 +8197,7 @@ Der Austrittsstrom ist eine direkte Kopie des Eintrittsstroms ($\text{outlet} \l
 
 1.  **Air Cooler 2, Annahme reiner Luft**: Das Fluid der kalten Seite wird als zu 100 % aus Luft bestehend behandelt, und zwar mit dem Stoffdatenpaket Raoult. Feuchte Luft oder andere Kühlmedien werden nicht unterstützt.
 
-2.  **Air Cooler 2, kein Rippenmodell**: Das aktuelle Modell berechnet die äußere Oberfläche des glatten Rohrs (Gl. [174](#eq:ac_area)) und berücksichtigt keine erweiterten Oberflächen (Rippen). Benutzer mit berippten Rohren sollten eine äquivalente Korrektur für den Rippenwirkungsgrad extern auf $A$ anwenden.
+2.  **Air Cooler 2, kein Rippenmodell**: Das aktuelle Modell berechnet die äußere Oberfläche des glatten Rohrs (Gl. [180](#eq:ac_area)) und berücksichtigt keine erweiterten Oberflächen (Rippen). Benutzer mit berippten Rohren sollten eine äquivalente Korrektur für den Rippenwirkungsgrad extern auf $A$ anwenden.
 
 3.  **Air Cooler 2, Korrektur für Kreuzstrom**: Der Korrekturfaktor $F$ ist für eine Anordnung mit einem Mantel und zwei Rohrpassagen abgeleitet. Andere Konfigurationen erfordern eine manuelle Anpassung von $F$.
 
@@ -7985,7 +8213,7 @@ Der Austrittsstrom ist eine direkte Kopie des Eintrittsstroms ($\text{outlet} \l
 
 #### Polymerisationsreaktor für radikalische Polymerisation
 
-##### Überblick {#überblick-19}
+##### Überblick {#überblick-20}
 
 Der **Polymerisationsreaktor** (**Polymerization Reactor**) bildet eine homogene, isotherme radikalische Polymerisation von einem oder zwei Monomeren ab. Er löst die stationären oder transienten Populationsbilanzen mit der *Momentenmethode* und gibt den Monomerumsatz, die zahlen- und gewichtsgemittelten molaren Massen ($M_n$, $M_w$), den Polydispersitätsindex (PDI) und, bei zwei Monomeren, die Zusammensetzung des Copolymers aus. Ein einzelner Behälter kann auf vier Arten betrieben werden:
 
@@ -8028,12 +8256,12 @@ Jede Geschwindigkeitskonstante hat die Arrhenius-Form $k = A\,\exp(-E/RT)$, mit 
 \[
 \begin{align}
     \text{Initiation:}    &\quad \ce{I ->[k_d] 2R^{.}}, \qquad
-                                  \ce{R^{.} + M ->[k_i] P_1^{.}} \tag{188}\\
-    \text{Propagation:}   &\quad \ce{P_n^{.} + M ->[k_p] P_{n+1}^{.}} \tag{189}\\
+                                  \ce{R^{.} + M ->[k_i] P_1^{.}} \tag{194}\\
+    \text{Propagation:}   &\quad \ce{P_n^{.} + M ->[k_p] P_{n+1}^{.}} \tag{195}\\
     \text{Termination:}   &\quad \ce{P_n^{.} + P_m^{.} ->[k_{tc}] D_{n+m}}, \quad
-                                  \ce{P_n^{.} + P_m^{.} ->[k_{td}] D_n + D_m} \tag{190}\\
+                                  \ce{P_n^{.} + P_m^{.} ->[k_{td}] D_n + D_m} \tag{196}\\
     \text{Transfer:}      &\quad \ce{P_n^{.} + M ->[k_{trM}] D_n + P_1^{.}}, \quad
-                                  \ce{P_n^{.} + S ->[k_{trS}] D_n + P_1^{.}} \tag{191}
+                                  \ce{P_n^{.} + S ->[k_{trS}] D_n + P_1^{.}} \tag{197}
 \end{align}
 \]
 
@@ -8048,7 +8276,7 @@ Die Konzentration der lebenden Radikale ergibt sich aus der Annahme des quasista
 <a id="eq:poly_mu0"></a>
 
 \[
-\mu_0 = \sqrt{\frac{f\,k_d\,[I]}{k_t}}\tag{192}
+\mu_0 = \sqrt{\frac{f\,k_d\,[I]}{k_t}}\tag{198}
 \]
 
 
@@ -8062,7 +8290,7 @@ In einem ideal durchmischten Reaktor mit dem Volumen $V$, der mit dem Volumenstr
 <a id="eq:poly_initiator"></a>
 
 \[
-[I] = \frac{[I]_{\mathrm{in}}}{1 + k_d\,\theta}\tag{193}
+[I] = \frac{[I]_{\mathrm{in}}}{1 + k_d\,\theta}\tag{199}
 \]
 
 
@@ -8076,7 +8304,7 @@ und das Monomer, das durch Wachstum und Übertragung auf das Monomer verbraucht 
     \qquad
     X = 1 - \frac{[M]}{[M]_{\mathrm{in}}},
     \qquad
-    R_p = k_p\,\mu_0\,[M]\tag{194}
+    R_p = k_p\,\mu_0\,[M]\tag{200}
 \]
 
 
@@ -8092,7 +8320,7 @@ Mit dem Abschluss der wahrscheinlichsten Verteilung (exakt im Grenzfall langer K
 \[
 \alpha = \frac{k_p\,[M]}{k_p\,[M] + \Psi},
     \qquad
-    \Psi = k_t\,\mu_0 + k_{trM}\,[M] + k_{trS}\,[S]\tag{195}
+    \Psi = k_t\,\mu_0 + k_{trM}\,[M] + k_{trS}\,[S]\tag{201}
 \]
 
 
@@ -8104,7 +8332,7 @@ Dabei ist $\Psi$ die gesamte Geschwindigkeit des Kettenabbruchs. Die ersten beid
 \[
 \mu_1 = \frac{\mu_0}{1-\alpha},
     \qquad
-    \mu_2 = \frac{\mu_0\,(1+\alpha)}{(1-\alpha)^2}\tag{196}
+    \mu_2 = \frac{\mu_0\,(1+\alpha)}{(1-\alpha)^2}\tag{202}
 \]
 
 
@@ -8116,11 +8344,11 @@ Die toten Ketten entstehen durch Abbruch und Übertragung. Wenn man die Übertra
 \[
 \begin{align}
     G_0 &= \tau\,\mu_0 + \left(k_{td} + \tfrac{1}{2}k_{tc}\right)\mu_0^2
-    \tag{197}\\
+    \tag{203}\\
     G_1 &= \tau\,\mu_1 + k_t\,\mu_0\,\mu_1
-    \tag{198}\\
+    \tag{204}\\
     G_2 &= \tau\,\mu_2 + k_t\,\mu_0\,\mu_2 + k_{tc}\,\mu_1^2
-    \tag{199}
+    \tag{205}
 \end{align}
 \]
 
@@ -8131,7 +8359,7 @@ Der Faktor $\tfrac{1}{2}k_{tc}$ in $G_0$ zählt eine tote Kette je Kombinationse
 <a id="eq:poly_deadmoments"></a>
 
 \[
-\lambda_k = \theta\,G_k\tag{200}
+\lambda_k = \theta\,G_k\tag{206}
 \]
 
 
@@ -8145,7 +8373,7 @@ M_n = M_0\,\frac{\lambda_1}{\lambda_0},
     \qquad
     M_w = M_0\,\frac{\lambda_2}{\lambda_1},
     \qquad
-    \mathrm{PDI} = \frac{\lambda_0\,\lambda_2}{\lambda_1^2}\tag{201}
+    \mathrm{PDI} = \frac{\lambda_0\,\lambda_2}{\lambda_1^2}\tag{207}
 \]
 
 
@@ -8161,7 +8389,7 @@ Bei einem zweiten Monomer verwendet der Reaktor das Endgruppenmodell, bei dem di
 \[
 r_1 = \frac{k_{p,11}}{k_{p,12}},
     \qquad
-    r_2 = \frac{k_{p,22}}{k_{p,21}}\tag{202}
+    r_2 = \frac{k_{p,22}}{k_{p,21}}\tag{208}
 \]
 
 
@@ -8171,7 +8399,7 @@ Der Anteil der Radikale, die mit Monomer 1 enden, ergibt sich aus dem stationä
 <a id="eq:poly_phi"></a>
 
 \[
-\phi_1 = \frac{k_{p,21}\,[M_1]}{k_{p,21}\,[M_1] + k_{p,12}\,[M_2]}\tag{203}
+\phi_1 = \frac{k_{p,21}\,[M_1]}{k_{p,21}\,[M_1] + k_{p,12}\,[M_2]}\tag{209}
 \]
 
 
@@ -8182,11 +8410,11 @@ und die momentane Zusammensetzung des Copolymers ist die Mayo-Lewis-Gleichung
 
 \[
 F_1 = \frac{r_1 f_1^2 + f_1 f_2}
-               {r_1 f_1^2 + 2 f_1 f_2 + r_2 f_2^2}\tag{204}
+               {r_1 f_1^2 + 2 f_1 f_2 + r_2 f_2^2}\tag{210}
 \]
 
 
-Dabei ist $f_i = [M_i]/([M_1]+[M_2])$ der Stoffmengenanteil des Monomers und $F_1$ der Stoffmengenanteil von Monomer 1 im gebildeten Copolymer. Der Reaktor bestimmt $F_1$ direkt aus den Verbrauchsgeschwindigkeiten der Monomere, sodass es per Konstruktion mit Gl. [204](#eq:poly_mayolewis) identisch ist.
+Dabei ist $f_i = [M_i]/([M_1]+[M_2])$ der Stoffmengenanteil des Monomers und $F_1$ der Stoffmengenanteil von Monomer 1 im gebildeten Copolymer. Der Reaktor bestimmt $F_1$ direkt aus den Verbrauchsgeschwindigkeiten der Monomere, sodass es per Konstruktion mit Gl. [210](#eq:poly_mayolewis) identisch ist.
 
 ###### Molare Masse nach der pseudokinetischen Methode
 
@@ -8196,11 +8424,11 @@ Die Mittelwerte der molaren Masse werden bestimmt, indem die Copolymerisation wi
 <a id="eq:poly_mbar"></a>
 
 \[
-\bar{M} = F_1\,M_{0,1} + (1 - F_1)\,M_{0,2}\tag{205}
+\bar{M} = F_1\,M_{0,1} + (1 - F_1)\,M_{0,2}\tag{211}
 \]
 
 
-Die Gleichungen [195](#eq:poly_alpha)–[201](#eq:poly_mnmw) gelten dann mit $k_p \to \bar{k}_p$, $M_0 \to \bar{M}$ und den Übertragungstermen, die aus den gemittelten Konstanten gebildet werden. Die Copolymerisationsparameter werden durch Kettenübertragung und durch den Gel-Effekt nicht verändert, sodass Zusammensetzung und molare Masse entkoppelt sind: Die Zusammensetzung folgt immer Gl. [204](#eq:poly_mayolewis), während die Übertragung und der Gel-Effekt nur auf die Kettenlänge wirken.
+Die Gleichungen [201](#eq:poly_alpha)–[207](#eq:poly_mnmw) gelten dann mit $k_p \to \bar{k}_p$, $M_0 \to \bar{M}$ und den Übertragungstermen, die aus den gemittelten Konstanten gebildet werden. Die Copolymerisationsparameter werden durch Kettenübertragung und durch den Gel-Effekt nicht verändert, sodass Zusammensetzung und molare Masse entkoppelt sind: Die Zusammensetzung folgt immer Gl. [210](#eq:poly_mayolewis), während die Übertragung und der Gel-Effekt nur auf die Kettenlänge wirken.
 
 ##### Gel-Effekt (Trommsdorff) {#sec:poly_gel}
 
@@ -8210,7 +8438,7 @@ Bei hohem Umsatz wird das Medium zähflüssiger, und der Kettenabbruch wird diff
 <a id="eq:poly_gel"></a>
 
 \[
-g(X) = \exp\!\left[-\left(c_1 X + c_2 X^2 + c_3 X^3\right)\right]\tag{206}
+g(X) = \exp\!\left[-\left(c_1 X + c_2 X^2 + c_3 X^3\right)\right]\tag{212}
 \]
 
 
@@ -8224,7 +8452,7 @@ Ein Rohrreaktor (gleichbedeutend mit einem Batch-Reaktor, wobei die Verweilzeit 
 <a id="eq:poly_cumcomp"></a>
 
 \[
-F_1^{\mathrm{cum}} = \frac{\Psi_1}{\Psi_1 + \Psi_2}\tag{207}
+F_1^{\mathrm{cum}} = \frac{\Psi_1}{\Psi_1 + \Psi_2}\tag{213}
 \]
 
 
@@ -8246,11 +8474,11 @@ Die bei der Polymerisation freigesetzte Wärme ist proportional zum umgesetzten 
 <a id="eq:poly_qgen"></a>
 
 \[
-\dot{Q}_{\mathrm{gen}} = \dot{n}_{\mathrm{conv}}\,(-\Delta H_p)\tag{208}
+\dot{Q}_{\mathrm{gen}} = \dot{n}_{\mathrm{conv}}\,(-\Delta H_p)\tag{214}
 \]
 
 
-Dabei ist $\dot{n}_{\mathrm{conv}}$ der molare Strom des Monomers, das in Ketten eingebaut wird (beide Monomere im Copolymer-Modus), und $\Delta H_p < 0$ die Polymerisationsenthalpie je Mol Monomer. Im isothermen Betrieb oder im Betrieb mit vorgegebener Austrittstemperatur hält die Wärmeleistung den Reaktor auf der eingestellten Temperatur, $\dot{Q} = \dot{m}\,c_p\,(T_r - T_{\mathrm{in}}) - \dot{Q}_{\mathrm{gen}}$ (negativ, wenn Wärme abgeführt wird, was bei einer exothermen Polymerisation der übliche Fall ist). Im adiabaten Betrieb wird keine Wärme abgeführt, und der Temperaturanstieg und der Umsatz sind über Gl. [208](#eq:poly_qgen) und die Arrhenius-Konstanten gekoppelt; sie werden gemeinsam bis zu einem Fixpunkt gelöst.
+Dabei ist $\dot{n}_{\mathrm{conv}}$ der molare Strom des Monomers, das in Ketten eingebaut wird (beide Monomere im Copolymer-Modus), und $\Delta H_p < 0$ die Polymerisationsenthalpie je Mol Monomer. Im isothermen Betrieb oder im Betrieb mit vorgegebener Austrittstemperatur hält die Wärmeleistung den Reaktor auf der eingestellten Temperatur, $\dot{Q} = \dot{m}\,c_p\,(T_r - T_{\mathrm{in}}) - \dot{Q}_{\mathrm{gen}}$ (negativ, wenn Wärme abgeführt wird, was bei einer exothermen Polymerisation der übliche Fall ist). Im adiabaten Betrieb wird keine Wärme abgeführt, und der Temperaturanstieg und der Umsatz sind über Gl. [214](#eq:poly_qgen) und die Arrhenius-Konstanten gekoppelt; sie werden gemeinsam bis zu einem Fixpunkt gelöst.
 
 ###### Massenbilanz
 
@@ -8285,13 +8513,13 @@ Jede Konstante wird als präexponentieller Faktor $A$ und Aktivierungsenergie $E
 
 ###### Gel-Effekt und Verteilung
 
-Das Gel-Modell ist standardmäßig ausgeschaltet. Wenn es aktiviert ist, werden die Koeffizienten des Abbruchs $c_1$, $c_2$, $c_3$ (und optional die des Wachstums) aus Gl. [206](#eq:poly_gel) vom Benutzer vorgegeben. Die Ausgabe der Verteilung wird durch die Anzahl der Schnitte und die Form der Verteilung gesteuert.
+Das Gel-Modell ist standardmäßig ausgeschaltet. Wenn es aktiviert ist, werden die Koeffizienten des Abbruchs $c_1$, $c_2$, $c_3$ (und optional die des Wachstums) aus Gl. [212](#eq:poly_gel) vom Benutzer vorgegeben. Die Ausgabe der Verteilung wird durch die Anzahl der Schnitte und die Form der Verteilung gesteuert.
 
 ##### Annahmen und Einschränkungen
 
 1.  **Homogenes, isothermes Medium**: Der Reaktorinhalt ist eine einzige gut durchmischte Phase (CSTR, Semibatch, dynamisch) oder ein Pfropfenstrom (PFR) bei einheitlicher Temperatur. Emulsions-, Suspensions- und Fällungspolymerisationen werden nicht abgebildet.
 
-2.  **Radikale im quasistationären Zustand**: Die Population der lebenden Radikale folgt Gl. [192](#eq:poly_mu0); die Lebensdauer der Radikale wird als viel kürzer als die Reaktor- oder Schrittzeit angenommen.
+2.  **Radikale im quasistationären Zustand**: Die Population der lebenden Radikale folgt Gl. [198](#eq:poly_mu0); die Lebensdauer der Radikale wird als viel kürzer als die Reaktor- oder Schrittzeit angenommen.
 
 3.  **Abschluss für lange Ketten / wahrscheinlichste Verteilung**: Die Momente der lebenden Radikale werden mit der wahrscheinlichsten Verteilung geschlossen, die im Grenzfall langer Ketten exakt ist.
 
@@ -8299,7 +8527,7 @@ Das Gel-Modell ist standardmäßig ausgeschaltet. Wenn es aktiviert ist, werden 
 
 5.  **Konstante Dichte**: Der Volumenstrom (und im Semibatch-Betrieb das Volumen des Holdups) ist im Zulauf additiv; eine Volumenänderung bei der Reaktion wird vernachlässigt.
 
-6.  **Empirischer Gel-Effekt**: Die Gel- und Glasfaktoren sind eine empirische Korrelation im Umsatz (Gl. [206](#eq:poly_gel)); die Koeffizienten sind systemspezifisch und müssen an Daten angepasst werden.
+6.  **Empirischer Gel-Effekt**: Die Gel- und Glasfaktoren sind eine empirische Korrelation im Umsatz (Gl. [212](#eq:poly_gel)); die Koeffizienten sind systemspezifisch und müssen an Daten angepasst werden.
 
 ##### Numerisches Lösungsverfahren
 
@@ -8309,15 +8537,15 @@ Das Gel-Modell ist standardmäßig ausgeschaltet. Wenn es aktiviert ist, werden 
 
 3.  Lösen Sie die Kinetik bei $T_r$:
 
-    1.  *CSTR:* die Bilanzen in geschlossener Form (Gln. [193](#eq:poly_initiator)–[200](#eq:poly_deadmoments)), mit einem äußeren Fixpunkt für die Gelfaktoren und, im Copolymer-Modus, einer inneren Iteration für die gekoppelten Monomerbilanzen.
+    1.  *CSTR:* die Bilanzen in geschlossener Form (Gln. [199](#eq:poly_initiator)–[206](#eq:poly_deadmoments)), mit einem äußeren Fixpunkt für die Gelfaktoren und, im Copolymer-Modus, einer inneren Iteration für die gekoppelten Monomerbilanzen.
 
     2.  *PFR / Batch:* Integrieren Sie die Bilanzen über die Verweilzeit mit Runge-Kutta.
 
     3.  *Semibatch / dynamisch:* Integrieren Sie die Bilanzen der Gesamtmengen in der Zeit und addieren Sie bei jedem Schritt den Zulauf.
 
-4.  Bilden Sie $M_n$, $M_w$, PDI (Gl. [201](#eq:poly_mnmw)) und, im Copolymer-Modus, die Zusammensetzung (Gl. [204](#eq:poly_mayolewis) oder [207](#eq:poly_cumcomp)).
+4.  Bilden Sie $M_n$, $M_w$, PDI (Gl. [207](#eq:poly_mnmw)) und, im Copolymer-Modus, die Zusammensetzung (Gl. [210](#eq:poly_mayolewis) oder [213](#eq:poly_cumcomp)).
 
-5.  Wenden Sie die Energiebilanz (Gl. [208](#eq:poly_qgen)) an und setzen Sie die Wärmeleistung.
+5.  Wenden Sie die Energiebilanz (Gl. [214](#eq:poly_qgen)) an und setzen Sie die Wärmeleistung.
 
 6.  Schreiben Sie den Austritt: nicht umgesetztes Monomer bzw. nicht umgesetzte Monomere und Initiator, plus das Polymer (das umgesetzte Monomer und der verbrauchte Initiator sowie jedes Polymer aus dem Zulauf mit seiner eigenen Masse) als zusammengefasste Komponente bei $M_n$ oder als ausgegebene Verteilung.
 
@@ -8341,7 +8569,7 @@ Eine Substanzpolymerisation von Styrol, die mit AIBN bei 60 °C in einem CSTR 
 
 #### Druckentlastung von Behältern (Blowdown) {#sec:vessel_depressurization}
 
-##### Überblick {#überblick-20}
+##### Überblick {#überblick-21}
 
 Das Werkzeug **Druckentlastung von Behältern** (**Vessel Depressurization**; Menü Dynamik (*Dynamics*), sowohl in der klassischen als auch in der plattformübergreifenden Oberfläche) berechnet den zeitlichen Verlauf von Druck, Temperatur, abgeführtem Durchsatz und Wandtemperatur eines Behälters, der über eine Messblende oder ein Entlastungsventil entspannt wird oder der einem Poolfeuer ausgesetzt ist, während er abbläst. Es beantwortet die Fragen, die eine Druckentlastungsstudie im Sinne von API Standard 521 stellt: wie lange der Behälter braucht, um einen Zieldruck zu erreichen, wie niedrig die Temperaturen von Fluid und Metall werden (die Prüfung der minimalen Auslegungstemperatur des Metalls), welche Abblasrate ein Feuer erzwingt und wie heiß das unbenetzte Metall wird.
 
@@ -8369,7 +8597,7 @@ und wenn die Eigenschaft **Rigorous Energy Balance (UV)** eingeschaltet ist, än
 U_{1} = m_{0}\,h_{0} - P_{0}\,V
             + \sum_{\text{in}} \dot{m}_{i} h_{i}\,\Delta t
             - \sum_{\text{out}} \dot{m}_{o} h_{o}\,\Delta t
-            + Q\,\Delta t .\tag{209}
+            + Q\,\Delta t .\tag{215}
 \]
 
 
@@ -8394,7 +8622,7 @@ Das Entlastungsventil ist ein Ventilblock im Modus $K_v$ mit der Option **Use Or
 G(P_{t}) = \frac{\sqrt{2\,\left[h_{0} - h(P_{t}, s_{0})\right]}}
                     {v(P_{t}, s_{0})} ,
     \qquad
-    \dot{m} = C_d\,\frac{\pi d^{2}}{4}\,\max_{P_{2} \le P_{t} \le P_{1}} G(P_{t}) ,\tag{210}
+    \dot{m} = C_d\,\frac{\pi d^{2}}{4}\,\max_{P_{2} \le P_{t} \le P_{1}} G(P_{t}) ,\tag{216}
 \]
 
 
@@ -8414,7 +8642,7 @@ Ein ruhender Behälter hat keine erzwungene Konvektion, sodass die Filmkoeffizie
 \[
 \mathrm{Nu} = 0.13\,(\mathrm{Gr}\,\mathrm{Pr})^{1/3}
     \quad \Rightarrow \quad
-    h = 0.13\,k\left(\frac{g\,\beta\,|T_{w} - T|\,\rho^{2}}{\mu^{2}}\,\mathrm{Pr}\right)^{1/3} ,\tag{211}
+    h = 0.13\,k\left(\frac{g\,\beta\,|T_{w} - T|\,\rho^{2}}{\mu^{2}}\,\mathrm{Pr}\right)^{1/3} ,\tag{217}
 \]
 
 
@@ -8426,7 +8654,7 @@ Im Feuerfall folgt die von der Flüssigkeit aufgenommene Wärme API 521 ,
 <a id="eq:blowdown_fire"></a>
 
 \[
-Q_{\text{fire}} = C\,F\,A_{w}^{0.82} ,\tag{212}
+Q_{\text{fire}} = C\,F\,A_{w}^{0.82} ,\tag{218}
 \]
 
 
@@ -8460,7 +8688,7 @@ Wenn die Wand ausgeschaltet ist, muss der Inhalt bei einer Druckentlastung auf d
 
 ###### Stickstoff-Druckentlastung nach Haque et al. {#stickstoff-druckentlastung-nach-haque-et-al.}
 
-Haque, Richardson, Saville, Chamberlain und Shirvill entspannten Stickstoff von 150 bar und etwa 20 $^{\circ}$C in einem vertikalen Behälter mit 0.273 m Innendurchmesser $\times$ 1.524 m und einer 25 mm dicken Wand aus Kohlenstoffstahl über eine 6.35 mm große Blende am Kopf; der Verlauf ist im Übersichtsartikel von Shafiq et al. , Abb. 5b, als Änderungen gegenüber der Anfangstemperatur neu gezeichnet. Tabelle [10](#tab:blowdown_haque) vergleicht den Lauf mit der Abbildung. Die Wand wird reproduziert, der Druck wird reproduziert, und das Minimum des Gases fällt mit dem abgeschätzten Koeffizienten der natürlichen Konvektion 15 bis 20 K wärmer aus als gemessen; ein Faktor von 0.6 bis 0.7 auf den Koeffizienten reproduziert die gemessene Gaskurve, weshalb der Faktor zugänglich gemacht ist. Die adiabate Grenze ist zum Vergleich angegeben.
+Haque, Richardson, Saville, Chamberlain und Shirvill entspannten Stickstoff von 150 bar und etwa 20 $^{\circ}$C in einem vertikalen Behälter mit 0.273 m Innendurchmesser $\times$ 1.524 m und einer 25 mm dicken Wand aus Kohlenstoffstahl über eine 6.35 mm große Blende am Kopf; der Verlauf ist im Übersichtsartikel von Shafiq et al. , Abb. 5b, als Änderungen gegenüber der Anfangstemperatur neu gezeichnet. Tabelle [11](#tab:blowdown_haque) vergleicht den Lauf mit der Abbildung. Die Wand wird reproduziert, der Druck wird reproduziert, und das Minimum des Gases fällt mit dem abgeschätzten Koeffizienten der natürlichen Konvektion 15 bis 20 K wärmer aus als gemessen; ein Faktor von 0.6 bis 0.7 auf den Koeffizienten reproduziert die gemessene Gaskurve, weshalb der Faktor zugänglich gemacht ist. Die adiabate Grenze ist zum Vergleich angegeben.
 
 
 
@@ -8475,13 +8703,13 @@ Haque, Richardson, Saville, Chamberlain und Shirvill entspannten Stickstoff von 
 | Temperaturabfall der inneren Wand | 5.5 K | 4 K | 2.6 K | 0 |
 | Zeit bis zum Atmosphärendruck | $\approx$<!-- -->100 s | 2 bar bei 82 s, 1 bar bei 100 s | 2 bar bei 84 s | 2 bar bei 78 s |
 
-Tabelle 10: Stickstoff-Druckentlastung nach Haque et al. : 150 bar, 6.35 mm Blende, 0.0892 m$^3$, 25 mm Wand.
+Tabelle 11: Stickstoff-Druckentlastung nach Haque et al. : 150 bar, 6.35 mm Blende, 0.0892 m$^3$, 25 mm Wand.
 
 
 
 ###### CO$_2$-Druckentlastung nach Fredenhagen und Eggers
 
-Fredenhagen und Eggers entspannten CO$_2$ mit einer Stickstoffverunreinigung aus einem oben entlüfteten, vollständig mit Flüssigkeit gefüllten Behälter von 0.05 m$^3$ (0.242 m Innendurchmesser) bei 14 MPa und 298 K über eine Blende von 17 mm$^2$; die Transienten von Druck und Temperatur sind in , Abb. 10 und 11, neu gezeichnet. Der Stickstoffgehalt ist im Übersichtsartikel nicht angegeben und wurde aus dem Knick der Druckkurve bei 8 MPa abgeleitet, dem Ende der Phase mit vollständiger Flüssigkeitsfüllung: 6 mol% ergibt bei 286 K einen Blasendruck von 7.3 MPa, und die Siedekurve nach Peng-Robinson endet bei dieser Temperatur zwischen 7 und 8 %. Der Behälter wurde mit einer 25 mm dicken Wand aus Kohlenstoffstahl und $C_d = 0.8$ gerechnet. Tabelle [11](#tab:blowdown_co2) zeigt den Vergleich für reines CO$_2$ und für das abgeleitete Gemisch. Der Zweiphasenabschnitt, der von Interesse ist, wird bis 100 s auf 0.5 MPa und 5 K genau reproduziert. Die Dauer der Phase mit vollständiger Flüssigkeitsfüllung stimmt für reines CO$_2$ und ist für das Gemisch zu kurz, dessen dichte Phase Peng-Robinson nahe dem kritischen Ort zu kompressibel macht; am Ende des Laufs kühlt sich das Gemisch zu schnell ab, wenn es sich dem Tripelpunkt von CO$_2$ nähert, den das Modell nicht abbildet.
+Fredenhagen und Eggers entspannten CO$_2$ mit einer Stickstoffverunreinigung aus einem oben entlüfteten, vollständig mit Flüssigkeit gefüllten Behälter von 0.05 m$^3$ (0.242 m Innendurchmesser) bei 14 MPa und 298 K über eine Blende von 17 mm$^2$; die Transienten von Druck und Temperatur sind in , Abb. 10 und 11, neu gezeichnet. Der Stickstoffgehalt ist im Übersichtsartikel nicht angegeben und wurde aus dem Knick der Druckkurve bei 8 MPa abgeleitet, dem Ende der Phase mit vollständiger Flüssigkeitsfüllung: 6 mol% ergibt bei 286 K einen Blasendruck von 7.3 MPa, und die Siedekurve nach Peng-Robinson endet bei dieser Temperatur zwischen 7 und 8 %. Der Behälter wurde mit einer 25 mm dicken Wand aus Kohlenstoffstahl und $C_d = 0.8$ gerechnet. Tabelle [12](#tab:blowdown_co2) zeigt den Vergleich für reines CO$_2$ und für das abgeleitete Gemisch. Der Zweiphasenabschnitt, der von Interesse ist, wird bis 100 s auf 0.5 MPa und 5 K genau reproduziert. Die Dauer der Phase mit vollständiger Flüssigkeitsfüllung stimmt für reines CO$_2$ und ist für das Gemisch zu kurz, dessen dichte Phase Peng-Robinson nahe dem kritischen Ort zu kompressibel macht; am Ende des Laufs kühlt sich das Gemisch zu schnell ab, wenn es sich dem Tripelpunkt von CO$_2$ nähert, den das Modell nicht abbildet.
 
 
 
@@ -8496,13 +8724,13 @@ Fredenhagen und Eggers entspannten CO$_2$ mit einer Stickstoffverunreinigung aus
 | Temperatur bei 20 / 40 / 80 s, K | 277 / 270 / 255 | 279 / 271 / 257 | 275 / 266 / 251 |
 | Temperatur bei 150 s, K | 236 | 241 | 225 |
 
-Tabelle 11: CO$_2$-Druckentlastung nach Fredenhagen und Eggers : 0.05 m$^3$, 14 MPa, 298 K, Blende von 17 mm$^2$, vollständig mit Flüssigkeit gefüllt.
+Tabelle 12: CO$_2$-Druckentlastung nach Fredenhagen und Eggers : 0.05 m$^3$, 14 MPa, 298 K, Blende von 17 mm$^2$, vollständig mit Flüssigkeit gefüllt.
 
 
 
 ###### Ausströmen von Ethylen durch Löcher nach Saville, Richardson und Barker
 
-Saville, Richardson und Barker berechneten mit dem Programm BLOWDOWN den Durchsatz von Ethylen bei 10 $^{\circ}$C aus einer Rohrleitung durch Löcher von 10 und 50 mm in die Atmosphäre, wobei das Fluid überkritisch (90, 79, 69 und 59.6 bar) oder gasförmig (44 und 28 bar) war, und fanden das Loch selbst für die vollständig flüssige dichte Phase kritisch durchströmt, bei einem Halsdruck von 41 bis 45 bar, weit über dem kritischen Verhältnis des idealen Gases. Das sind Vorhersagen eines Modells im homogenen Gleichgewicht und keine Messungen, sodass der Vergleich in Tabelle [12](#tab:blowdown_ethylene) ein Vergleich zwischen zwei Implementierungen derselben Physik ist. Das Blendenmodell aus Gleichung ([210](#eq:blowdown_hem)) mit $C_d = 1$ reproduziert die Durchsätze auf 8 % genau für die dichte Phase und auf 3 % für das Gas und den Halsdruck der dichten Phase auf 4 bar genau. Das Modell liegt in der dichten Phase 3 bis 8 % zu hoch, was zur Dichte nach Peng-Robinson bei 90 bar passt (367 kg/m$^3$, etwa 6 % unter dem realen Wert). In den Gasfällen hat die Kurve der Massenstromdichte zwei Maxima, ein Maximum auf der Gasseite bei etwa 27 bar und ein Maximum mit zwei Phasen bei etwa 15 bar mit derselben Höhe; der Artikel gibt das Maximum mit zwei Phasen an.
+Saville, Richardson und Barker berechneten mit dem Programm BLOWDOWN den Durchsatz von Ethylen bei 10 $^{\circ}$C aus einer Rohrleitung durch Löcher von 10 und 50 mm in die Atmosphäre, wobei das Fluid überkritisch (90, 79, 69 und 59.6 bar) oder gasförmig (44 und 28 bar) war, und fanden das Loch selbst für die vollständig flüssige dichte Phase kritisch durchströmt, bei einem Halsdruck von 41 bis 45 bar, weit über dem kritischen Verhältnis des idealen Gases. Das sind Vorhersagen eines Modells im homogenen Gleichgewicht und keine Messungen, sodass der Vergleich in Tabelle [13](#tab:blowdown_ethylene) ein Vergleich zwischen zwei Implementierungen derselben Physik ist. Das Blendenmodell aus Gleichung ([216](#eq:blowdown_hem)) mit $C_d = 1$ reproduziert die Durchsätze auf 8 % genau für die dichte Phase und auf 3 % für das Gas und den Halsdruck der dichten Phase auf 4 bar genau. Das Modell liegt in der dichten Phase 3 bis 8 % zu hoch, was zur Dichte nach Peng-Robinson bei 90 bar passt (367 kg/m$^3$, etwa 6 % unter dem realen Wert). In den Gasfällen hat die Kurve der Massenstromdichte zwei Maxima, ein Maximum auf der Gasseite bei etwa 27 bar und ein Maximum mit zwei Phasen bei etwa 15 bar mit derselben Höhe; der Artikel gibt das Maximum mit zwei Phasen an.
 
 
 
@@ -8521,13 +8749,13 @@ Saville, Richardson und Barker berechneten mit dem Programm BLOWDOWN den Durchsa
 | 90 | 50 | dicht | 114 | 118 | +3.6 % | 45.4 | 37.8 |
 | 44 | 50 | Gas | 24 | 24.4 | +1.7 % | 17.7 | 27.4 |
 
-Tabelle 12: Ethylen bei 283 K durch ein Loch in die Atmosphäre, $C_d = 1$: Vorhersagen von BLOWDOWN im Vergleich zum Blendenmodell. $\dot{m}$ ist der Massenstrom und $P_t$ der Halsdruck.
+Tabelle 13: Ethylen bei 283 K durch ein Loch in die Atmosphäre, $C_d = 1$: Vorhersagen von BLOWDOWN im Vergleich zum Blendenmodell. $\dot{m}$ ist der Massenstrom und $P_t$ der Halsdruck.
 
 
 
 ###### Druckentlastung einer LPG-Rohrleitung nach Richardson und Saville
 
-Richardson und Saville verglichen BLOWDOWN mit den Versuchen von Isle of Grain, bei denen 100 m lange, mit LPG (95 mol% Propan, 5 % Butan) gefüllte Leitungen über Blenden an ihrem Ende entlastet wurden. Versuch P47 verwendete die Leitung mit 154 mm Innendurchmesser (7.3 mm Wand, 1.86 m$^3$) bei 21.3 bar und 14.6 $^{\circ}$C, Umgebung 15.4 $^{\circ}$C, mit einer Nennblende von 50 mm, für die der Artikel einen äquivalenten Durchmesser von 70.4 mm und $C_d = 0.80$ ansetzt. Die Blende ist klein gegenüber der Bohrung, und der Artikel stellt fest, dass die Drücke am offenen und am geschlossenen Ende in diesem Versuch nahezu übereinstimmen, sodass die Leitung als Behälter behandelt werden kann. BLOWDOWN nimmt die Strömung entlang der Leitung als homogen zweiphasig an, und Tabelle [13](#tab:blowdown_lpg) vergleicht den gemessenen Verlauf (Abb. 4 des Artikels, geschlossenes Ende) mit dem Modell, das auf dieselbe Weise gerechnet wurde, wobei der Austritt den mittleren Dampfgehalt aufnimmt, sowie mit dem geschichteten Lauf, bei dem das Loch die Phase auf seiner Höhe durchlässt. Der homogene Lauf folgt der Messung bis etwa 60 s auf 0.6 bar, 3 K und 0.07 t genau; danach leert er die Leitung, wie es auch die Vorhersage von BLOWDOWN tat, während der gemessene Inhalt einen Rest von etwa 0.1 t behält, weil die Blende wie ein Damm wirkt, und der gemessene Druck und die gemessene Temperatur langsamer auslaufen. Der geschichtete Lauf hält die Flüssigkeit unterhalb des Lochs zurück und lässt den Druck zu schnell fallen, weshalb es die homogene Option gibt.
+Richardson und Saville verglichen BLOWDOWN mit den Versuchen von Isle of Grain, bei denen 100 m lange, mit LPG (95 mol% Propan, 5 % Butan) gefüllte Leitungen über Blenden an ihrem Ende entlastet wurden. Versuch P47 verwendete die Leitung mit 154 mm Innendurchmesser (7.3 mm Wand, 1.86 m$^3$) bei 21.3 bar und 14.6 $^{\circ}$C, Umgebung 15.4 $^{\circ}$C, mit einer Nennblende von 50 mm, für die der Artikel einen äquivalenten Durchmesser von 70.4 mm und $C_d = 0.80$ ansetzt. Die Blende ist klein gegenüber der Bohrung, und der Artikel stellt fest, dass die Drücke am offenen und am geschlossenen Ende in diesem Versuch nahezu übereinstimmen, sodass die Leitung als Behälter behandelt werden kann. BLOWDOWN nimmt die Strömung entlang der Leitung als homogen zweiphasig an, und Tabelle [14](#tab:blowdown_lpg) vergleicht den gemessenen Verlauf (Abb. 4 des Artikels, geschlossenes Ende) mit dem Modell, das auf dieselbe Weise gerechnet wurde, wobei der Austritt den mittleren Dampfgehalt aufnimmt, sowie mit dem geschichteten Lauf, bei dem das Loch die Phase auf seiner Höhe durchlässt. Der homogene Lauf folgt der Messung bis etwa 60 s auf 0.6 bar, 3 K und 0.07 t genau; danach leert er die Leitung, wie es auch die Vorhersage von BLOWDOWN tat, während der gemessene Inhalt einen Rest von etwa 0.1 t behält, weil die Blende wie ein Damm wirkt, und der gemessene Druck und die gemessene Temperatur langsamer auslaufen. Der geschichtete Lauf hält die Flüssigkeit unterhalb des Lochs zurück und lässt den Druck zu schnell fallen, weshalb es die homogene Option gibt.
 
 
 
@@ -8536,7 +8764,7 @@ Richardson und Saville verglichen BLOWDOWN mit den Versuchen von Isle of Grain, 
 
 
 <table>
-<caption>Tabelle 13: Versuch P47 von Isle of Grain <span class="citation" data-cites="Richardson1996"></span>: LPG, 21.3 bar, 14.6 <span class="math inline">\(^{\circ}\)</span>C, äquivalente Blende von 70.4 mm, <span class="math inline">\(C_d = 0.80\)</span>. Druck und Temperatur am geschlossenen Ende; Inhalt in Tonnen. Der gemessene Druck bei 0 s ist der Wert nach der Expansion der komprimierten Flüssigkeit innerhalb einer Sekunde.</caption>
+<caption>Tabelle 14: Versuch P47 von Isle of Grain <span class="citation" data-cites="Richardson1996"></span>: LPG, 21.3 bar, 14.6 <span class="math inline">\(^{\circ}\)</span>C, äquivalente Blende von 70.4 mm, <span class="math inline">\(C_d = 0.80\)</span>. Druck und Temperatur am geschlossenen Ende; Inhalt in Tonnen. Der gemessene Druck bei 0 s ist der Wert nach der Expansion der komprimierten Flüssigkeit innerhalb einer Sekunde.</caption>
 <tbody>
 <tr>
 <td style="text-align: center;">Zeit (s)</td>
@@ -8629,7 +8857,7 @@ Der Inhalt besteht aus einer gut durchmischten Gaszone und einer gut durchmischt
 
 #### Kolonneneinbauten (Böden und Packungen) {#sec:column_internals}
 
-##### Überblick {#überblick-21}
+##### Überblick {#überblick-22}
 
 Das Werkzeug **Kolonneneinbauten** (**Column Internals**; Menü Hilfsprogramme (*Utilities*), sowohl in der klassischen als auch in der plattformübergreifenden Oberfläche) bewertet die Einbauten einer rigorosen Kolonne Stufe für Stufe, nachdem die Kolonne gelöst wurde. Für einen Bodenabschnitt gibt es den Flutanteil, den Druckverlust, die Reserve gegen Weepen, die anteilige Mitreißung, den Rückstau im Ablaufschacht und die Verweilzeit im Ablaufschacht jedes Bodens aus, dazu den Ventilzustand eines Ventilbodens und die Schlitzöffnung eines Glockenbodens; für einen gepackten Abschnitt gibt es den Flutanteil, den Druckverlust je Meter, den Flüssigkeitsholdup, das Benetzungsverhältnis, die HETP und die Betthöhe aus, die die Stufen des Abschnitts brauchen. Ein Abschnitt, dessen Durchmesser auf null belassen wird, wird so dimensioniert, dass seine ungünstigste Stufe bei einem Ziel-Flutanteil liegt; ein Abschnitt mit einem vorgegebenen Durchmesser wird so bewertet, wie er ist.
 
@@ -8879,7 +9107,7 @@ Falls der Abschnitt der Einbauten sie nicht vorgibt, stammen die Gasdiffusivitä
 
 ##### Validierung
 
-Die Bodenhydraulik gibt das Beispiel 11.11 von Towler und Sinnott wieder, den unteren Boden einer Aceton-Wasser-Kolonne (Tabelle [14](#tab:internals_towler)). Die Unterschiede ergeben sich aus den Diagrammablesungen des Buchs und aus seiner Rundung der Flächen (das Buch rundet die Nettofläche auf 0.44 m$^2$ und die Lochfläche auf 0.038 m$^2$).
+Die Bodenhydraulik gibt das Beispiel 11.11 von Towler und Sinnott wieder, den unteren Boden einer Aceton-Wasser-Kolonne (Tabelle [15](#tab:internals_towler)). Die Unterschiede ergeben sich aus den Diagrammablesungen des Buchs und aus seiner Rundung der Flächen (das Buch rundet die Nettofläche auf 0.44 m$^2$ und die Lochfläche auf 0.038 m$^2$).
 
 
 
@@ -8903,13 +9131,13 @@ Die Bodenhydraulik gibt das Beispiel 11.11 von Towler und Sinnott wieder, den un
 | Mitreißen $\psi$ | 0.018 | 0.016 |
 | Durchmesser für 85 % Flutung, m | 0.77 | 0.74 |
 
-Tabelle 14: Siebboden aus Beispiel 11.11 von Towler und Sinnott: 0.79 m Durchmesser, 0.5 m Abstand, 12 % Ablaufschacht, 50 mm Wehr, 5 mm Löcher bei 10 % der aktiven Fläche; Dampf 0.81 kg/s bei 0.72 kg/m$^3$, Flüssigkeit 4.06 kg/s bei 954 kg/m$^3$, $\sigma$ = 57 mN/m.
+Tabelle 15: Siebboden aus Beispiel 11.11 von Towler und Sinnott: 0.79 m Durchmesser, 0.5 m Abstand, 12 % Ablaufschacht, 50 mm Wehr, 5 mm Löcher bei 10 % der aktiven Fläche; Dampf 0.81 kg/s bei 0.72 kg/m$^3$, Flüssigkeit 4.06 kg/s bei 954 kg/m$^3$, $\sigma$ = 57 mN/m.
 
 
 
 Die Übergangshöhe nach Kister und Haas stimmt mit der ersten Annahme des Auslegungsbeispiels von Kister überein (Abschnitt 6.5 von ): Mit Löchern von 0.5 Zoll, 10 % Lochfläche und 6.45 gpm pro Zoll Wehr beträgt der Wert für Wasser 0.937 Zoll im Buch und hier 0.950 Zoll.
 
-Die Implementierung von Billet und Schultes gibt die durchgerechneten Beispiele von Seader und Henley wieder (Tabelle [15](#tab:internals_seader)). In Beispiel 6.15 gibt das Buch für die Pall-ähnlichen Ringe von 1.5 Zoll einen Holdup von 0.0128 an, während seine eigenen Gleichungen 6-97 und 6-101 mit den angegebenen Zahlen 0.0182 ergeben; die Übertragungseinheiten in der Tabelle wurden mit dem Holdup des Buchs geprüft, sodass die Gleichungen 6-132 und 6-133 für sich verglichen werden.
+Die Implementierung von Billet und Schultes gibt die durchgerechneten Beispiele von Seader und Henley wieder (Tabelle [16](#tab:internals_seader)). In Beispiel 6.15 gibt das Buch für die Pall-ähnlichen Ringe von 1.5 Zoll einen Holdup von 0.0128 an, während seine eigenen Gleichungen 6-97 und 6-101 mit den angegebenen Zahlen 0.0182 ergeben; die Übertragungseinheiten in der Tabelle wurden mit dem Holdup des Buchs geprüft, sodass die Gleichungen 6-132 und 6-133 für sich verglichen werden.
 
 
 
@@ -8930,7 +9158,7 @@ Die Implementierung von Billet und Schultes gibt die durchgerechneten Beispiele 
 | Bsp. 6.15, $H_L$, $H_G$, m | 0.26, 1.03 | 0.260, 1.031 |
 | Bsp. 6.15, $H_{OG}$, HETP, ft | 3.96, 4.73 | 3.97, 4.75 |
 
-Tabelle 15: Beispiele von Seader und Henley zu Billet und Schultes.
+Tabelle 16: Beispiele von Seader und Henley zu Billet und Schultes.
 
 
 

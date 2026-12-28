@@ -4,7 +4,7 @@ Dieser Abschnitt beschreibt eine Reihe von Shortcut-Modellen für Grundoperation
 
 #### Shortcut-Rohöldestillationsanlage (CDU)
 
-##### Überblick {#überblick-37}
+##### Überblick {#überblick-38}
 
 Die **Shortcut-CDU** (*Shortcut CDU*) bildet eine atmosphärische (optional mit Vakuum gekoppelte) Rohöldestillationskolonne als eine Reihe von Trennungen an TBP-Schnittpunkten ab. Das Rohölassay des Zulaufs wird durch eine Reihe von Pseudokomponenten charakterisiert, die aus der TBP-Kurve des Gesamtprodukts nach der Methode von Riazi und Daubert erzeugt werden. Es wird keine Berechnung Boden für Boden durchgeführt; die Kolonne wird als idealisierte Folge scharfer Schnitte behandelt, mit vom Benutzer vorgegebener Überlappung, die durch ein Unsicherheitsband der Schnittpunkte ausgedrückt wird.
 
@@ -71,7 +71,7 @@ mit einem Schritt zum Schließen der Massenbilanz, der die Verteilung so renormi
 
 #### Hydrodesulfurierungsreaktor (HDS)
 
-##### Überblick {#überblick-38}
+##### Überblick {#überblick-39}
 
 Das Modell **Shortcut-HDS** bildet einen Festbett-Hydrierreaktor ab, der mit Mitteldestillat-Zuläufen arbeitet. Der Schwefelumsatz folgt einem Potenzgesetz der Ordnung $n$ mit ausdrücklicher Abhängigkeit vom Wasserstoffpartialdruck , ausgewertet bei der Raumgeschwindigkeit der Flüssigkeit (LHSV). Die Stickstoffentfernung wird optional mit einem unabhängigen Arrhenius-Gesetz berechnet.
 
@@ -147,7 +147,7 @@ mit den stöchiometrischen Koeffizienten $\alpha_{\mathrm{S}}$ (mol H$_2$ / kg S
 
 #### Anlage zum katalytischen Cracken (FCC)
 
-##### Überblick {#überblick-39}
+##### Überblick {#überblick-40}
 
 Das **Shortcut-FCC** unterstützt zwei Methoden für die Ausbeuten: eine empirische *Ausbeutetabelle*, die nach der Qualität des Zulaufs (CCR) angepasst wird, und ein vereinfachtes *kinetisches Weekman-Modell* mit drei Lumps . Die Einheit bildet das Paar aus Riser und Regenerator als ein einziges Umsatzvolumen ab, das bei einer vorgegebenen Temperatur, einem vorgegebenen Druck und einem vorgegebenen Katalysator-Öl-Verhältnis arbeitet.
 
@@ -237,7 +237,7 @@ mit $\Delta H_{\mathrm{coke}}^{\mathrm{comb}}$ als vom Benutzer editierbarer Ver
 
 #### Hydrocracker (HCR)
 
-##### Überblick {#überblick-40}
+##### Überblick {#überblick-41}
 
 Das **Shortcut-HCR** wandelt VGO bzw. atmosphärischen Rückstand in Leichtsieder, Naphtha, Kerosin, Diesel und nicht umgesetztes Öl (UCO) um, entsprechend einem Zielumsatz und einer Ausbeutetabelle, die angepasst wird, wenn sich der Umsatz vom Referenzpunkt entfernt. Der Wasserstoffverbrauch wird aus dem Umsatz und der Reaktionswärme abgeleitet.
 
@@ -294,7 +294,7 @@ mit $\Delta H_{\mathrm{conv}}$ als der pro kg umgesetztem Gasöl freigesetzten E
 
 #### Delayed Coker
 
-##### Überblick {#überblick-41}
+##### Überblick {#überblick-42}
 
 Der **Shortcut-Coker** bildet eine Delayed-Coking-Trommel bei einer vorgegebenen Austrittstemperatur des Ofens und einem vorgegebenen Trommeldruck ab. Die Produktausbeuten werden aus empirischen, CCR-basierten Korrelationen im Stil von Gary, Handwerk & Kaiser berechnet, mit ausdrücklicher Aufteilung des Trockengases vom Gesamtgas und des LGO vom Gesamtgasöl.
 
@@ -350,7 +350,7 @@ Das Gesamtgas wird über den Anteil $\phi_{\mathrm{dg}}$ in Trockengas und LPG a
 
 #### Katalytischer Reformer
 
-##### Überblick {#überblick-42}
+##### Überblick {#überblick-43}
 
 Der **Shortcut-Reformer** bildet einen Festbett-Reformer ab, der mit schwerem Naphtha als Zulauf arbeitet. Die Produktausbeuten (H$_2$, Leichtsieder, Reformat) hängen von der Ziel-Schärfe der Oktanzahl (RON) ab; mit den Koeffizienten der RON-Empfindlichkeit kann der Benutzer das Modell auf eine bestimmte Katalysatorgeneration (semiregenerativ, zyklisch oder CCR) abstimmen.
 
@@ -388,7 +388,7 @@ wobei $s_i$ die RON-Empfindlichkeit ist (typisch $s_{\mathrm{H_2}}>0$, $s_{\math
 
 #### Aminwäscher
 
-##### Überblick {#überblick-43}
+##### Überblick {#überblick-44}
 
 Der **Vereinfachte Aminwäscher** (*Shortcut Amine Treater*) trennt H$_2$S und CO$_2$ aus einem Sauergas mit einem wässrigen Alkanolamin-Lösungsmittel ab. Statt das Dampf-Flüssigkeits-Gleichgewicht des reaktiven Systems H$_2$S/CO$_2$/Amin zu lösen, verwendet die Einheit vom Benutzer vorgegebene Abtrennanteile, die an rigorosen Kolonnensimulationen oder Betriebsdaten kalibriert wurden.
 
@@ -440,7 +440,7 @@ wobei $\lambda$ die vom Benutzer vorgegebene Aminumlaufmenge ist (L Aminlösung 
 
 #### Claus-Schwefelrückgewinnungsanlage
 
-##### Überblick {#überblick-44}
+##### Überblick {#überblick-45}
 
 Das **Shortcut-Claus** bildet eine zwei- oder dreistufige modifizierte Claus-Anlage (SRU) als konzentrierten Umsatzreaktor ab. Die Einheit nimmt Sauergas auf (H$_2$S + CO$_2$, typischerweise aus dem Amin-Regenerator) und wandelt H$_2$S mit einem vorgegebenen Rückgewinnungsanteil in elementaren Schwefel um, der die gesamten Gleichgewichts- und kinetischen Grenzen der Claus-Reaktoren und Kondensatoren widerspiegelt.
 
@@ -502,7 +502,7 @@ Die Reaktion setzt eine vom Benutzer einstellbare Wärme pro mol umgesetztem H$_
 
 #### Produktmischer
 
-##### Überblick {#überblick-45}
+##### Überblick {#überblick-46}
 
 Der **Produktmischer** (*Product Blender*) führt mehrere Stoffstrom-Eintritte zu einem einzigen Austritt zusammen und aggregiert dabei Masse, Energie, Zusammensetzung und Belastung durch Verunreinigungen. Er wird am häufigsten vor einem Lagertank oder zur Bildung eines kombinierten externen Zulaufs beim Schließen von TEA/LCA-Fließbildern verwendet.
 
@@ -604,7 +604,7 @@ Die gemischten Werte für RON, MON, Olefine, Aromaten und RVP werden unter dense
 
 #### Isomerisierungsanlage
 
-##### Überblick {#überblick-46}
+##### Überblick {#überblick-47}
 
 Die Einheit **Shortcut-Isomerisierung** wandelt leichtes Straight-Run-Naphtha (C$_5$–C$_6$) durch Umlagerung von $n$-Paraffin zu Isoparaffin an einem Pt/Al$_2$O$_3$-Cl- oder zeolithischen Katalysator in ein Isomerat mit hoher Oktanzahl um. Die Ausbeuten werden als Funktion der Oktanzahl-Steigerung von der RON des Zulaufs zur RON des Isomerats parametriert.
 
@@ -642,7 +642,7 @@ Die Ofenleistung ist $\dot Q = h_{\mathrm{heater}}\, \dot m_{\mathrm{feed}}$. Sc
 
 #### Alkylierungsanlage
 
-##### Überblick {#überblick-47}
+##### Überblick {#überblick-48}
 
 Die Einheit **Shortcut-Alkylierung** bildet die säurekatalysierte Alkylierung von Isobutan mit leichten Olefinen (Propylen und Butenen) zu einem Alkylat mit hoher Oktanzahl und niedrigem Schwefelgehalt ab. Das Modell ist eine konzentrierte Berechnung der Ausbeute aus dem Olefinumsatz bei einer vorgegebenen Reaktortemperatur, einem vorgegebenen Druck, einem Molverhältnis iC$_4$/Olefin und einem Olefinumsatz.
 

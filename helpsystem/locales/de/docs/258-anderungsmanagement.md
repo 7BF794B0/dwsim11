@@ -1,6 +1,6 @@
 # Änderungsmanagement
 
-#### Überblick {#überblick-77}
+#### Überblick {#überblick-78}
 
 Eine Anlage verändert sich nach ihren Gefahrenstudien: Ein Sollwert steigt, ein Alarm wird verschoben, ein Ventil wird ersetzt, eine Komponente kommt hinzu. OSHA 29 CFR 1910.119(l) \[1\] und die CCPS-Richtlinien \[2, 3\] verlangen vom Unternehmen, jede Änderung zu prüfen, bevor sie in Betrieb geht, und die Bediener zu schulen und die Anlage vor der Inbetriebnahme zu prüfen (die Sicherheitsüberprüfung vor der Inbetriebnahme nach 1910.119(i)). Damit die Prüfung möglich ist, muss bekannt sein, was die Änderung berührt.
 

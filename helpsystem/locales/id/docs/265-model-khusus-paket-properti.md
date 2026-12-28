@@ -82,7 +82,7 @@ Informasi lebih lanjut tentang CoolProp dapat ditemukan di <http://www.coolprop.
 
 #### NRTL Elektrolit (eNRTL) {#sec:enrtl}
 
-##### Ikhtisar {#ikhtisar-78}
+##### Ikhtisar {#ikhtisar-79}
 
 Model Electrolyte Non-Random Two-Liquid (eNRTL) menghitung koefisien aktivitas untuk larutan elektrolit berair dengan memisahkan energi Gibbs berlebih menjadi dua kontribusi yang bersifat aditif :
 
@@ -277,7 +277,7 @@ Jika garam yang ditemui saat runtime tidak memiliki entri $\tau$ di `enrtl_param
 
 #### UNIQUAC Diperluas {#sec:exuniquac}
 
-##### Ikhtisar {#ikhtisar-79}
+##### Ikhtisar {#ikhtisar-80}
 
 Model UNIQUAC Diperluas (*Extended UNIQUAC*) dari Thomsen dkk.  menghitung koefisien aktivitas untuk air dan spesies ionik dalam larutan elektrolit berair. Model ini menambahkan suku elektrostatik Debye–Hückel yang diperluas ke ekspresi UNIQUAC standar :
 
@@ -503,7 +503,7 @@ Untuk kation Fe$^{2+/3+}$, Cu$^{2+}$, Zn$^{2+}$, Ni$^{2+}$, Co$^{2+}$, Mn$^{2+}$
 
 #### Air Asam (Model Edwards) {#sec:sourwater}
 
-##### Ikhtisar {#ikhtisar-80}
+##### Ikhtisar {#ikhtisar-81}
 
 Model Air Asam (*Sour Water*) didasarkan pada kerangka VLE berbasis fugasitas dari Edwards, Maurer, Newman dan Prausnitz . Model ini ditujukan untuk sistem berair yang mengandung $\ce{H2S}$, $\ce{NH3}$, $\ce{CO2}$, dan $\ce{HCN}$ yang terlarut dalam air. Koefisien aktivitas untuk spesies molekuler terlarut dihitung dengan ekspresi Margules–Pitzer yang disederhanakan. Paket ini menemukan kelima senyawa berdasarkan nama (`Water`, `Hydrogen sulfide`, `Ammonia`, `Carbon dioxide`, `Hydrogen cyanide`); sebuah aliran dapat memuat sembarang subset dari senyawa tersebut, dalam urutan apa pun, bersama senyawa lain.
 
@@ -912,7 +912,7 @@ Untuk paket eNRTL dan UNIQUAC Diperluas, penjumlahan dilakukan atas semua spesie
 
 #### H$_2$O–HCl (Pitzer) {#sec:hcl_pitzer}
 
-##### Ikhtisar {#ikhtisar-81}
+##### Ikhtisar {#ikhtisar-82}
 
 Paket properti H$_2$O–HCl mengimplementasikan model interaksi ion Pitzer biner dengan fitting parameter suhu tinggi dari Ruaya & Seward , yang divalidasi secara eksperimental hingga 350 $^{\circ}$C dan HCl 3 mol/kg. HCl diperlakukan sebagai elektrolit kuat 1–1 yang terdisosiasi sepenuhnya ($\ce{HCl(aq) -> H+ + Cl-}$); model ini mengembalikan koefisien aktivitas ionik rata-rata dan koefisien aktivitas ion individual, aktivitas air, koefisien osmotik, pH larutan, tekanan parsial HCl, serta kalor larutan integral dan kapasitas panas molar semu HCl.
 
@@ -1333,7 +1333,7 @@ Untuk elektrolit 2–2, koefisien keempat $\beta^{2}$ disertakan dengan $\alpha_
 
 #### Penangkapan Karbon (eNRTL) {#sec:ccus_capture}
 
-##### Ikhtisar {#ikhtisar-82}
+##### Ikhtisar {#ikhtisar-83}
 
 Paket properti Penangkapan CO$_2$ menggambarkan pelarut amina berair yang termuati $\ce{CO2}$, seperti pada absorber dan stripper unit penangkapan pascapembakaran dan pengolahan gas. Paket ini mencakup lima pelarut: monoetanolamina (MEA), dietanolamina (DEA), metildietanolamina (MDEA), piperazina (PZ), dan campuran MDEA dengan piperazina.
 
@@ -2054,7 +2054,7 @@ MDEA + PZ: parameter setiap amina ditambah satu suku MDEA-PZ yang difitting terh
 
 #### Transportasi CO$_2$ (Span-Wagner / PR) {#sec:ccus_transport}
 
-##### Ikhtisar {#ikhtisar-83}
+##### Ikhtisar {#ikhtisar-84}
 
 Paket properti Transportasi CO$_2$ menyediakan properti termodinamika dan transpor berakurasi tinggi untuk aliran kaya CO$_2$ pada aplikasi pipa dan pengapalan. Dua rezim persamaan keadaan dipakai bergantung pada kemurnian aliran:
 
@@ -2186,7 +2186,7 @@ Densitas CO$_2$ murni dari Span–Wagner sesuai dengan data acuan NIST WebBook h
 
 #### Penyimpanan CO$_2$ (Duan–Sun) {#sec:ccus_storage}
 
-##### Ikhtisar {#ikhtisar-84}
+##### Ikhtisar {#ikhtisar-85}
 
 Paket properti Penyimpanan CO$_2$ menggambarkan $\ce{CO2}$ dengan air dan brine klorida pada kondisi penyimpanan geologis: injeksi akuifer salin, pemulihan minyak tingkat lanjut dengan CO$_2$, dan kimia brine yang mengarah ke penjebakan mineral. Senyawa semunya adalah air, $\ce{CO2}$, gas lain, dan ion atau garam pada brine. Ion dan garam bersifat tidak mudah menguap dan tetap berada di cairan.
 
@@ -2542,7 +2542,7 @@ Baris pertama setiap mineral adalah paket. Nilai llnl.dat dipindahkan ke basis C
 
 #### PC-SAFT untuk Polimer {#sec:pcsaft_polymers}
 
-##### Ikhtisar {#ikhtisar-85}
+##### Ikhtisar {#ikhtisar-86}
 
 Persamaan keadaan Perturbed-Chain SAFT  menuliskan energi Helmholtz residual suatu campuran sebagai jumlah acuan rantai keras, kontribusi dispersi dan, untuk spesies berikatan hidrogen, suku asosiasi :
 
@@ -2746,7 +2746,7 @@ Model polimer akurat untuk sistem polimer–pelarut non-asosiasi dan berinteraks
 
 #### Cairan Ionik (PC-SAFT) {#sec:ionic_liquids}
 
-##### Ikhtisar {#ikhtisar-86}
+##### Ikhtisar {#ikhtisar-87}
 
 Paket properti Cairan Ionik (PC-SAFT) (DWSIM Patreon) menggambarkan cairan ionik yang dipakai sebagai pelarut fisik untuk $\ce{CO2}$, $\ce{H2S}$, $\ce{CH4}$, $\ce{N2}$, $\ce{H2}$ dan air: penyisihan $\ce{CO2}$ dari gas alam, syngas atau biogas, tempat gas larut dalam cairan tanpa bereaksi dan dilepaskan kembali dengan menurunkan tekanan atau dengan pemanasan ringan . Paket ini adalah paket PC-SAFT pada Bagian [PC-SAFT untuk Polimer](#sec:pcsaft_polymers) dengan dua tabel parameter miliknya sendiri dan aturan viskositas untuk fasa yang memuat cairan ionik. Persamaan keadaan, flash dan properti kalorik sama dengan paket PC-SAFT.
 
@@ -2870,7 +2870,7 @@ Memfitting $m$, $\sigma$ dan $\varepsilon/k$ terhadap densitas cairan pada renta
 
 #### Asfaltena (PC-SAFT) {#sec:asphaltenes_pcsaft}
 
-##### Ikhtisar {#ikhtisar-87}
+##### Ikhtisar {#ikhtisar-88}
 
 Paket properti Asfaltena (PC-SAFT) (DWSIM Patreon) memprediksi kapan dan seberapa banyak asfaltena keluar dari minyak mentah sebagai fasa terpisah ketika tekanan, suhu, atau komposisinya berubah: penurunan tekanan minyak hidup di atas titik gelembungnya, injeksi $\ce{CO2}$, $\ce{N2}$ atau gas hidrokarbon, dan pengenceran minyak mati dengan pelarut parafinik. Paket ini mengikuti pendekatan Chapman dan rekan-rekannya . Minyak digambarkan dengan persamaan keadaan PC-SAFT pada Bagian [PC-SAFT untuk Polimer](#sec:pcsaft_polymers) tanpa suku asosiasi. Asfaltena adalah satu pseudokomponen dari molekul yang sudah teragregasi, 1700 g/mol secara bawaan, dan pengendapannya adalah pemisahan cair–cair minyak menjadi minyak yang tersisa dan fasa padat yang kaya asfaltena. Pada gambaran ini, pengendapan bersifat reversibel: fasa kaya asfaltena terbentuk di bawah tekanan awal atas, tumbuh hingga titik gelembung, dan larut kembali ketika gas keluar dari minyak, hingga tekanan awal bawah.
 
@@ -3187,7 +3187,7 @@ Penggunaan paket yang diharapkan dimulai dari analisis SARA saja. Untuk fluida 
 
 #### Subset Senyawa {#sec:compound-subset}
 
-##### Ikhtisar {#ikhtisar-88}
+##### Ikhtisar {#ikhtisar-89}
 
 Paket Subset Senyawa (*Compound Subset*) membungkus paket properti lain, yaitu paket dalam, dan membiarkannya menghitung hanya sebagian senyawa dalam flowsheet. Gunakan paket ini jika suatu paket cocok untuk sekelompok senyawa tetapi tidak memiliki parameter atau model untuk senyawa lainnya, misalnya Steam Tables untuk air dalam aliran yang juga membawa nitrogen dan metana, model koefisien aktivitas yang disesuaikan untuk air dan etanol dalam aliran yang juga membawa gas terlarut, atau paket elektrolit untuk spesies berair dalam aliran yang juga membawa hidrokarbon.
 
@@ -3292,7 +3292,7 @@ Tabel 34: Paket Subset Senyawa: kasus uji
 
 #### Persamaan Keadaan Patel–Teja {#sec:pt}
 
-##### Ikhtisar {#ikhtisar-89}
+##### Ikhtisar {#ikhtisar-90}
 
 Persamaan keadaan Patel–Teja (PT)  adalah EOS kubik tiga parameter yang menggeneralisasi bentuk Peng–Robinson dan Soave–Redlich–Kwong dengan memperkenalkan parameter translasi volume tambahan $c$:
 
@@ -3406,7 +3406,7 @@ Parameter EOS Patel–Teja
 
 #### Persamaan Keadaan Schmidt–Wenzel {#sec:sw}
 
-##### Ikhtisar {#ikhtisar-90}
+##### Ikhtisar {#ikhtisar-91}
 
 EOS Schmidt–Wenzel (SW)  adalah persamaan kubik tiga parameter yang memasukkan faktor asentrik $\omega$ secara langsung ke dalam suku volume tolak/tarik, sehingga menghasilkan satu bentuk EOS yang bergantung pada faktor asentrik:
 
@@ -3459,7 +3459,7 @@ Aturan pencampuran satu fluida van der Waals yang sama seperti pada Persamaan�
 
 #### Persamaan Keadaan Cubic-Plus-Association (CPA) {#sec:cpa}
 
-##### Ikhtisar {#ikhtisar-91}
+##### Ikhtisar {#ikhtisar-92}
 
 EOS Cubic-Plus-Association (CPA), yang diusulkan oleh Kontogeorgis dkk. , menggabungkan EOS kubik standar dengan suku asosiasi dari teori perturbasi orde pertama Wertheim . Dua varian tersedia bergantung pada kubik yang mendasarinya:
 
@@ -3567,7 +3567,7 @@ Setiap senyawa yang berasosiasi memerlukan lima parameter CPA: $a_{0}$ (J$\cdot$
 
 #### Teori Fluida Asosiasi Statistik Rantai Terperturbasi (PC-SAFT) {#sec:pcsaft}
 
-##### Ikhtisar {#ikhtisar-92}
+##### Ikhtisar {#ikhtisar-93}
 
 EOS Perturbed-Chain SAFT (PC-SAFT) dari Gross & Sadowski  memodelkan molekul sebagai rantai segmen bola keras dengan interaksi dispersif (van der Waals) dan asosiatif. Energi Helmholtz residual total per mol adalah
 
@@ -3638,7 +3638,7 @@ Setiap molekul yang tidak berasosiasi memerlukan tiga parameter komponen murni: 
 
 #### Persamaan Keadaan PC-SAFT Sederhana (SPC-SAFT) {#sec:spcsaft}
 
-##### Ikhtisar {#ikhtisar-93}
+##### Ikhtisar {#ikhtisar-94}
 
 SPC-SAFT  mempertahankan suku rantai dan asosiasi PC-SAFT tetapi mengganti dispersi perturbasi orde kedua penuh dengan ekspresi orde pertama yang disederhanakan berdasarkan pendekatan medan rata-rata. Energi Helmholtz residualnya adalah
 
@@ -3664,7 +3664,7 @@ Formulasi ini mengurangi biaya komputasi sekaligus mempertahankan akurasi untuk 
 
 #### Persamaan Keadaan SAFT-VR Mie {#sec:saftvrmie}
 
-##### Ikhtisar {#ikhtisar-94}
+##### Ikhtisar {#ikhtisar-95}
 
 EOS SAFT-VR Mie dari Lafitte dkk.  memakai potensial pasangan Mie umum sebagai pengganti potensial bola keras/sumur persegi pada varian SAFT sebelumnya. Hal ini memberikan derajat kebebasan tambahan dalam memodelkan “kelembutan” inti tolak dan rentang sumur tarik.
 
@@ -3747,7 +3747,7 @@ Parameter komponen murni SAFT-VR Mie
 
 #### Persamaan Keadaan SAFT-VRQ Mie {#sec:saftvrqmie}
 
-##### Ikhtisar {#ikhtisar-95}
+##### Ikhtisar {#ikhtisar-96}
 
 SAFT-VRQ Mie  memperluas SAFT-VR Mie ke efek mekanika kuantum yang relevan untuk molekul ringan seperti $\ce{H2}$, $\ce{D2}$, $\ce{He}$, dan $\ce{Ne}$. Koreksi kuantum dimasukkan melalui pendekatan perturbasi Feynman–Hibbs (FH) .
 
@@ -3794,7 +3794,7 @@ $Q$ yang lebih besar (massa lebih kecil, sumur potensial lebih kecil) menunjukka
 
 #### Persamaan Benedict–Webb–Rubin Termodifikasi (MBWR) {#sec:mbwr}
 
-##### Ikhtisar {#ikhtisar-96}
+##### Ikhtisar {#ikhtisar-97}
 
 Persamaan Modified Benedict–Webb–Rubin (MBWR) adalah EOS multiparameter berakurasi tinggi yang dinyatakan sebagai deret pangkat dalam densitas molar $\rho$. Dua varian tersedia di pustaka ThermoPack:
 
@@ -3856,7 +3856,7 @@ Semua properti termodinamika diturunkan secara analitik dari Persamaan [79](#eq
 
 #### Persamaan Keadaan Multiparameter NIST (NIST-MEOS) {#sec:nistmeos}
 
-##### Ikhtisar {#ikhtisar-97}
+##### Ikhtisar {#ikhtisar-98}
 
 Persamaan keadaan multiparameter NIST, yang dikembangkan terutama oleh Span, Lemmon, Wagner, dan rekan-rekannya , merepresentasikan akurasi termodinamika fluida murni yang paling mutakhir. Persamaan ini dirumuskan sebagai fungsi eksplisit dari energi Helmholtz tereduksi $\alpha(\delta,\tau)$:
 

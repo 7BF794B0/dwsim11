@@ -1,6 +1,6 @@
 # Sistemas de la planta y sistemas auxiliares
 
-#### Descripción general {#descripción-general-45}
+#### Descripción general {#descripción-general-46}
 
 Una planta de proceso es más que su proceso principal. A su alrededor están el sistema de alivio y antorcha, los drenajes, el tratamiento de efluentes y los servicios auxiliares: agua de enfriamiento, vapor, gas combustible, nitrógeno, aire de instrumentos y agua contra incendios. Cada uno de estos sistemas tiene sus propios diagramas de flujo, listas de líneas y hojas de datos, y los ingenieros que lo diseñan suelen trabajar en él por separado del proceso.
 

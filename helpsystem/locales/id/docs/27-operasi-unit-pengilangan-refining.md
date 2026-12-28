@@ -4,7 +4,7 @@ Bagian ini menjelaskan rangkaian model operasi unit shortcut yang ditujukan untu
 
 #### Unit Distilasi Minyak Mentah Shortcut (CDU)
 
-##### Ikhtisar {#ikhtisar-37}
+##### Ikhtisar {#ikhtisar-38}
 
 **Shortcut CDU** memodelkan menara distilasi minyak mentah atmosferik (secara opsional digabungkan dengan vakum) sebagai kumpulan pemisahan berdasarkan titik potong TBP. Assay minyak mentah umpan dikarakterisasi oleh sekumpulan pseudokomponen yang dibangkitkan dari kurva TBP curah mengikuti metode Riazi dan Daubert . Tidak ada perhitungan tray demi tray; menara diperlakukan sebagai urutan pemotongan tajam yang ideal dengan tumpang tindih yang ditentukan pengguna dan dinyatakan melalui pita ketidakpastian titik potong.
 
@@ -71,7 +71,7 @@ dengan langkah penutupan neraca massa yang menormalkan ulang distribusi sehingga
 
 #### Reaktor Hidrodesulfurisasi (HDS)
 
-##### Ikhtisar {#ikhtisar-38}
+##### Ikhtisar {#ikhtisar-39}
 
 Model **Shortcut HDS** mewakili reaktor hidrotreating unggun tetap yang beroperasi pada umpan distilat menengah. Konversi sulfur mengikuti ekspresi kinetika hukum pangkat orde ke-$n$ dengan ketergantungan tekanan parsial hidrogen yang eksplisit , dievaluasi pada liquid hourly space velocity (LHSV). Penghilangan nitrogen secara opsional dihitung menggunakan hukum Arrhenius yang independen.
 
@@ -147,7 +147,7 @@ dengan koefisien stoikiometri $\alpha_{\mathrm{S}}$ (mol H$_2$ / kg S) dan $\alp
 
 #### Unit Fluid Catalytic Cracking (FCC)
 
-##### Ikhtisar {#ikhtisar-39}
+##### Ikhtisar {#ikhtisar-40}
 
 **Shortcut FCC** mendukung dua metode yield: *yield-slate* empiris yang disesuaikan menurut kualitas umpan (CCR) dan model *kinetika Weekman* tiga-lump yang disederhanakan . Unit ini memodelkan pasangan riser/regenerator yang digabung sebagai satu volume konversi yang beroperasi pada temperatur, tekanan, dan rasio katalis-terhadap-minyak yang ditentukan.
 
@@ -237,7 +237,7 @@ dengan $\Delta H_{\mathrm{coke}}^{\mathrm{comb}}$ adalah kalor pembakaran kokas 
 
 #### Hydrocracker (HCR)
 
-##### Ikhtisar {#ikhtisar-40}
+##### Ikhtisar {#ikhtisar-41}
 
 **Shortcut HCR** mengonversi VGO / residu atmosferik menjadi fraksi ringan, nafta, kerosin, diesel, dan minyak tak terkonversi (UCO) menurut konversi target dan yield slate yang disesuaikan seiring konversi menjauhi titik acuan. Konsumsi hidrogen diturunkan dari konversi dan kalor reaksi.
 
@@ -294,7 +294,7 @@ dengan $\Delta H_{\mathrm{conv}}$ adalah entalpi yang dilepaskan per kg gas-oil 
 
 #### Delayed Coker
 
-##### Ikhtisar {#ikhtisar-41}
+##### Ikhtisar {#ikhtisar-42}
 
 **Shortcut Coker** memodelkan drum delayed-coking pada temperatur keluaran heater dan tekanan drum yang ditentukan. Yield produk dihitung dari korelasi empiris berbasis CCR dalam gaya Gary, Handwerk & Kaiser, dengan pemartisian eksplisit gas kering dari gas total dan LGO dari gas-oil total.
 
@@ -350,7 +350,7 @@ Gas total dibagi menjadi gas kering dan LPG melalui fraksi $\phi_{\mathrm{dg}}$;
 
 #### Catalytic Reformer
 
-##### Ikhtisar {#ikhtisar-42}
+##### Ikhtisar {#ikhtisar-43}
 
 **Shortcut Reformer** memodelkan catalytic reformer unggun tetap yang beroperasi pada umpan nafta berat. Yield produk (H$_2$, fraksi ringan, reformat) bergantung pada severity RON target; koefisien sensitivitas RON memungkinkan pengguna mengkalibrasi model untuk generasi katalis tertentu (semi-regeneratif, siklik, atau CCR).
 
@@ -388,7 +388,7 @@ dengan $s_i$ adalah sensitivitas RON (biasanya $s_{\mathrm{H_2}}>0$, $s_{\mathrm
 
 #### Amine Treater
 
-##### Ikhtisar {#ikhtisar-43}
+##### Ikhtisar {#ikhtisar-44}
 
 **Shortcut Amine Treater** (*Pengolah Amina Shortcut*) memisahkan H$_2$S dan CO$_2$ dari sour gas menggunakan pelarut alkanolamina berair. Alih-alih menyelesaikan kesetimbangan uap–cair dari sistem reaktif H$_2$S/CO$_2$/amina, unit ini menggunakan fraksi penghilangan yang ditentukan pengguna yang dikalibrasi terhadap simulasi kolom rigorus atau data operasi.
 
@@ -440,7 +440,7 @@ dengan $\lambda$ adalah sirkulasi amina yang ditentukan pengguna (L larutan amin
 
 #### Unit Pemulihan Sulfur Claus
 
-##### Ikhtisar {#ikhtisar-44}
+##### Ikhtisar {#ikhtisar-45}
 
 **Shortcut Claus** memodelkan SRU Claus termodifikasi dua atau tiga tahap sebagai reaktor konversi gabungan. Unit mengambil gas asam (H$_2$S + CO$_2$, biasanya dari regenerator Amine) dan mengonversi H$_2$S menjadi sulfur unsur pada fraksi pemulihan yang ditentukan, yang mencerminkan batas kesetimbangan global + kinetika dari reaktor dan kondensor Claus.
 
@@ -502,7 +502,7 @@ Reaksi melepaskan panas yang dapat disetel pengguna per mol H$_2$S yang bereaksi
 
 #### Product Blender
 
-##### Ikhtisar {#ikhtisar-45}
+##### Ikhtisar {#ikhtisar-46}
 
 **Product Blender** mengumpulkan beberapa masukan aliran material menjadi satu keluaran, mengagregasi massa, energi, komposisi, dan beban kontaminan. Blok ini paling umum digunakan di hulu tangki penyimpanan atau untuk membentuk umpan off-site gabungan pada penutupan flowsheet TEA/LCA.
 
@@ -604,7 +604,7 @@ RON, MON, olefin, aromatik, dan RVP campuran dituliskan ke properti tambahan ali
 
 #### Unit Isomerisasi
 
-##### Ikhtisar {#ikhtisar-46}
+##### Ikhtisar {#ikhtisar-47}
 
 Unit **Shortcut Isomerization** mengonversi nafta straight-run ringan (C$_5$–C$_6$) menjadi isomerat beroktan tinggi melalui penataan ulang $n$-parafin menjadi iso-parafin pada katalis Pt/Al$_2$O$_3$-Cl atau zeolit. Yield diparameterisasi sebagai fungsi kenaikan oktan dari RON umpan ke RON isomerat.
 
@@ -642,7 +642,7 @@ Beban heater adalah $\dot Q = h_{\mathrm{heater}}\, \dot m_{\mathrm{feed}}$. Sul
 
 #### Unit Alkilasi
 
-##### Ikhtisar {#ikhtisar-47}
+##### Ikhtisar {#ikhtisar-48}
 
 Unit **Shortcut Alkylation** memodelkan alkilasi isobutana yang dikatalisis asam dengan olefin ringan (propilena dan butena) untuk menghasilkan alkilat beroktan tinggi dan rendah sulfur. Modelnya adalah perhitungan yield konversi olefin gabungan pada temperatur reaktor, tekanan, rasio mol iC$_4$/olefin, dan konversi olefin yang ditentukan.
 
