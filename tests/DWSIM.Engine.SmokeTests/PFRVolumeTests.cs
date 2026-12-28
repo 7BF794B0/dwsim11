@@ -52,15 +52,16 @@ namespace DWSIM.Engine.SmokeTests
 
         // Depletion in the third segment used to add extra steps to the reactor
         // profile, eventually indexing past the end of the co-current coolant array.
-        [TestCase(0)]
-        [TestCase(4)]
-        public void ReactionRetriesKeepTheCoCurrentCoolantOnTheReactorGrid(int solver)
+        [TestCase(0, HeatExchangeCoolantMode.CoCurrent)]
+        [TestCase(4, HeatExchangeCoolantMode.CoCurrent)]
+        [TestCase(4, HeatExchangeCoolantMode.CounterCurrent)]
+        public void ReactionRetriesKeepTheCoolantOnTheReactorGrid(int solver, HeatExchangeCoolantMode coolantMode)
         {
             const double step = 0.3;
             var (fs, pfr) = CreateReactor(step, ButaneRate);
             pfr.InternalSolver = solver;
             pfr.ReactorOperationMode = OperationMode.HeatExchange;
-            pfr.HeatExchangeCoolantFlowDirection = HeatExchangeCoolantMode.CoCurrent;
+            pfr.HeatExchangeCoolantFlowDirection = coolantMode;
             pfr.OverallHeatTransferCoefficient = 20.0;
             pfr.CoolantInletTemperature = 600.0;
             pfr.CoolantMassFlowRate = 0.5;
@@ -68,6 +69,7 @@ namespace DWSIM.Engine.SmokeTests
             fs.Solve();
 
             AssertVolumeBalance(fs, pfr, step, ButaneRate);
+            Assert.That(pfr.points, Has.Count.EqualTo(pfr.Profile.Count));
             double coolantDuty = pfr.CoolantMassFlowRate * pfr.CoolantSpecificHeat
                 * (pfr.CoolantInletTemperature - pfr.CoolantOutletTemperature) / 1000.0;
             Assert.That(pfr.DeltaQ, Is.GreaterThan(0.0));
