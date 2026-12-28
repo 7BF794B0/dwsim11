@@ -1924,26 +1924,26 @@ Namespace SystemsOfUnits
                 Case "m3/d @ cntp"
                     Return value / (22.71 * 3600 * 24 / 1000.0)
                 Case "m3/d @ nc", "m3/d @ 0 c, 1 atm"
-                    Return value / (22.71 * 3600 * 24 / 1000.0)
+                    Return value / (22.414 * 3600 * 24 / 1000.0)
                 Case "m3/d @ sc", "m3/d @ 15.56 c, 1 atm"
                     Return value / (23.69 * 3600.0 * 24.0 / 1000.0)
                 Case "ft3/d @ 60 f, 14.7 psia"
                     Return value / (23.69 * 3600.0 * 24.0 / 1000.0) / 35.3147
                 Case "ft3/d @ 0 c, 1 atm"
-                    Return value / (22.71 * 3600.0 * 24.0 / 1000.0) / 35.3147
+                    Return value / (22.414 * 3600.0 * 24.0 / 1000.0) / 35.3147
 
                 Case "m3/h @ br", "m3/h @ 20 c, 1 atm"
                     Return value / (24.055 * 3600 / 1000.0)
                 Case "m3/h @ cntp"
                     Return value / (22.71 * 3600 / 1000.0)
                 Case "m3/h @ nc", "m3/h @ 0 c, 1 atm"
-                    Return value / (22.71 * 3600 / 1000.0)
+                    Return value / (22.414 * 3600 / 1000.0)
                 Case "m3/h @ sc", "m3/h @ 15.56 c, 1 atm"
                     Return value / (23.69 * 3600.0 / 1000.0)
                 Case "ft3/h @ 60 f, 14.7 psia"
                     Return value / (23.69 * 3600.0 / 1000.0) / 35.3147
                 Case "ft3/h @ 0 c, 1 atm"
-                    Return value / (22.71 * 3600.0 / 1000.0) / 35.3147
+                    Return value / (22.414 * 3600.0 / 1000.0) / 35.3147
 
 
                 Case "°f"
@@ -1975,7 +1975,7 @@ Namespace SystemsOfUnits
                 Case "mm3/d @ br"
                     Return value / (24.055 * 3600 * 24 / 1000) * 1000 * 1000
                 Case "mm3/d @ nc"
-                    Return value / (22.71 * 3600 * 24 / 1000) * 1000 * 1000
+                    Return value / (22.414 * 3600 * 24 / 1000) * 1000 * 1000
                 Case "mm3/d @ sc"
                     Return value / (23.69 * 3600 * 24 / 1000) * 1000 * 1000
                 Case "mmscfd"
@@ -2523,26 +2523,26 @@ Namespace SystemsOfUnits
                 Case "m3/d @ cntp"
                     Return value * (22.71 * 3600 * 24 / 1000)
                 Case "m3/d @ nc", "m3/d @ 0 c, 1 atm"
-                    Return value * (22.71 * 3600 * 24 / 1000)
+                    Return value * (22.414 * 3600 * 24 / 1000)
                 Case "m3/d @ sc", "m3/d @ 15.56 c, 1 atm"
                     Return value * (23.69 * 3600 * 24 / 1000)
                 Case "ft3/d @ 60 f, 14.7 psia"
                     Return value * (23.69 * 3600 * 24 / 1000) * 35.3147
                 Case "ft3/d @ 0 c, 1 atm"
-                    Return value * (22.71 * 3600 * 24 / 1000) * 35.3147
+                    Return value * (22.414 * 3600 * 24 / 1000) * 35.3147
 
                 Case "m3/h @ br", "m3/h @ 20 c, 1 atm"
                     Return value * (24.055 * 3600 / 1000)
                 Case "m3/h @ cntp"
                     Return value * (22.71 * 3600 / 1000)
                 Case "m3/h @ nc", "m3/h @ 0 c, 1 atm"
-                    Return value * (22.71 * 3600 / 1000)
+                    Return value * (22.414 * 3600 / 1000)
                 Case "m3/h @ sc", "m3/h @ 15.56 c, 1 atm"
                     Return value * (23.69 * 3600 / 1000)
                 Case "ft3/h @ 60 f, 14.7 psia"
                     Return value * (23.69 * 3600 / 1000) * 35.3147
                 Case "ft3/h @ 0 c, 1 atm"
-                    Return value * (22.71 * 3600 / 1000) * 35.3147
+                    Return value * (22.414 * 3600 / 1000) * 35.3147
 
                 Case "°f"
                     Return (value - 273.15) * 9 / 5 + 32
@@ -2571,7 +2571,7 @@ Namespace SystemsOfUnits
                 Case "mm3/d @ br"
                     Return value * (24.055 * 3600 * 24 / 1000) / 1000 / 1000
                 Case "mm3/d @ nc"
-                    Return value * (22.71 * 3600 * 24 / 1000) / 1000 / 1000
+                    Return value * (22.414 * 3600 * 24 / 1000) / 1000 / 1000
                 Case "mm3/d @ sc"
                     Return value * (23.69 * 3600 * 24 / 1000) / 1000 / 1000
                 Case "mmscfd"
