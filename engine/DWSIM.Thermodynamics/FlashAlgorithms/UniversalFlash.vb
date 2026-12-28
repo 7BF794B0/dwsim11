@@ -448,14 +448,7 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
                         IObj?.Paragraphs.Add("Selected Fail-Safe Flash Algorithm: Ideal VLE")
 
-                        Using IPP As New RaoultPropertyPackage()
-
-                            IPP.CurrentMaterialStream = PP.CurrentMaterialStream
-                            Dim nl = New NestedLoops
-                            nl.FlashSettings = FlashSettings
-                            result = nl.Flash_PH(Vz, P, H, Tref, IPP, False, Nothing)
-
-                        End Using
+                        result = FailSafePH(Vz, P, H, Tref, PP)
 
                     Case 2 'NoFlash
 
@@ -740,6 +733,34 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
             IObj?.Close()
 
             Return result
+
+        End Function
+
+        ''' <summary>
+        ''' Fail-safe calculation of the PH flash. The temperature comes from the enthalpies of the package itself,
+        ''' which are on the same reference as the specification, and the phases at each temperature come from the PT flash
+        ''' of this algorithm with its own fail-safe calculation. If that fails too, the phases come from the ideal
+        ''' vapour-liquid flash.
+        ''' </summary>
+        Private Function FailSafePH(Vz As Double(), P As Double, H As Double, Tref As Double, PP As PropertyPackage) As Object
+
+            Try
+                Dim nl As New NestedLoops With {.FlashSettings = FlashSettings, .PTFlashFunction = AddressOf Flash_PT}
+                Return nl.Flash_PH(Vz, P, H, Tref, PP, False, Nothing)
+            Catch ex As OperationCanceledException
+                Throw
+            Catch ex As Exception
+            End Try
+
+            Using IPP As New RaoultPropertyPackage()
+
+                IPP.CurrentMaterialStream = PP.CurrentMaterialStream
+                Dim ideal As New NestedLoops With {.FlashSettings = FlashSettings}
+                Dim nl As New NestedLoops With {.FlashSettings = FlashSettings,
+                    .PTFlashFunction = Function(z, Px, Tx, pkg, reuse, k) ideal.Flash_PT(z, Px, Tx, IPP, False, Nothing)}
+                Return nl.Flash_PH(Vz, P, H, Tref, PP, False, Nothing)
+
+            End Using
 
         End Function
 

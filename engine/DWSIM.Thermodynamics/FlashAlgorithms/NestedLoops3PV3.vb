@@ -156,7 +156,12 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
                     If L2 > 0.0 Then
 
-                        result = Flash_PT_3P(Vz, V, L1, L2, Vy, Vx1, Vx2, P, T, PP)
+                        result = TrySplit(Vz, V, L1, L2, Vy, Vx1, Vx2, P, T, PP)
+
+                        If result Is Nothing Then
+                            result = SolveVLE(Vz, P, T, PP, False, Nothing)
+                            nlres = result
+                        End If
 
                     Else
 
@@ -181,13 +186,10 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
                 'is solved from scratch; CheckPhases still tests the liquids for a vapour.
                 If prevres IsNot Nothing AndAlso Not (prevres.V > 0.0 AndAlso prevres.Vy IsNot Nothing AndAlso prevres.Vy.Sum() > 0.0) Then prevres = Nothing
 
-                If prevres IsNot Nothing Then
+                'jump to 3pflash
+                If prevres IsNot Nothing Then result = TrySplit(Vz, prevres.V, prevres.L1, prevres.L2, prevres.Vy, prevres.Vx1, prevres.Vx2, P, T, PP)
 
-                    'jump to 3pflash
-
-                    result = Flash_PT_3P(Vz, prevres.V, prevres.L1, prevres.L2, prevres.Vy, prevres.Vx1, prevres.Vx2, P, T, PP)
-
-                Else
+                If result Is Nothing Then
 
                     result = SolveVLE(Vz, P, T, PP, False, Nothing)
                     nlres = result
@@ -208,7 +210,7 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
                         If L2 > 0 Then
 
-                            result = Flash_PT_3P(Vz, V, L1, L2, Vy, Vx1, Vx2, P, T, PP)
+                            result = If(TrySplit(Vz, V, L1, L2, Vy, Vx1, Vx2, P, T, PP), nlres)
 
                         End If
 
@@ -220,6 +222,22 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
 
             Return CheckPhases(Vz, P, T, PP, nlres, result)
 
+        End Function
+
+        ''' <summary>
+        ''' Flash_PT_3P from the given estimates, or Nothing if it doesn't converge. Where the second liquid is about to
+        ''' appear the two liquids are nearly the feed and an almost empty phase, and the liquid split runs out of
+        ''' iterations; the two-phase answer is then the feed's, within the size of the phase that is left out.
+        ''' </summary>
+        Private Function TrySplit(Vz As Double(), Vest As Double, L1est As Double, L2est As Double, VyEST As Double(), Vx1EST As Double(), Vx2EST As Double(), P As Double, T As Double, PP As PropertyPackages.PropertyPackage) As Object
+            Try
+                Return Flash_PT_3P(Vz, Vest, L1est, L2est, VyEST, Vx1EST, Vx2EST, P, T, PP)
+            Catch ex As OperationCanceledException
+                Throw
+            Catch ex As Exception
+                prevres = Nothing
+                Return Nothing
+            End Try
         End Function
 
         ''' <summary>
