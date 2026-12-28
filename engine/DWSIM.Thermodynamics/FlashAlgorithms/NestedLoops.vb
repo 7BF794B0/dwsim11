@@ -392,6 +392,18 @@ Namespace PropertyPackages.Auxiliary.FlashAlgorithms
                 allLiquid = dglv <= 0.0#
                 'dglv is exactly zero when the feed has a single density root, and then it says nothing
                 allLiquidOneRoot = dglv = 0.0#
+                'the liquid root of a nearly pure feed has the lower Gibbs energy up to about the middle of its
+                'boiling range, so dglv alone put the first half of the range in the liquid (nitrogen with 1 %
+                'of argon, Peng-Robinson, 1.30 bar: bubble point 79.497 K, all liquid up to 79.525 K, then a
+                'vapour fraction of 0.62). Within a factor of 2 of P the shortcut stands only when the incipient
+                'vapour of the model says so, sum(z K) <= 1, and otherwise the split starts from its K values.
+                If allLiquid AndAlso Not allLiquidOneRoot AndAlso Not hasNonVol AndAlso vpMaxP > 0.5# * P Then
+                    Dim Kb As Double() = Nothing
+                    If EOSBubbleSum(Vz, Ki, T, P, PP, Kb) > 1.0# Then
+                        allLiquid = False
+                        Ki = Kb
+                    End If
+                End If
             End If
 
             If allLiquid Then
@@ -967,6 +979,53 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
         End Function
 
         ''' <summary>
+        ''' Bubble-point sum, sum(z K), of the feed as liquid against its incipient vapour on the model's own K
+        ''' values, by successive substitution from the K values K0. Above 1 the feed is above its bubble point,
+        ''' and Kout holds the K values of the incipient vapour. Returns 0 when the substitution reaches the
+        ''' trivial solution or fails, so the caller keeps its result.
+        ''' </summary>
+        Private Function EOSBubbleSum(Vz As Double(), K0 As Double(), T As Double, P As Double, PP As PropertyPackages.PropertyPackage, ByRef Kout As Double()) As Double
+            Dim n As Integer = Vz.Length - 1
+            Dim y(n) As Double
+            Dim s As Double = 0.0#
+            Kout = Nothing
+            Try
+                For j = 0 To n
+                    y(j) = If(Vz(j) > 0.0# AndAlso K0(j) > 0.0#, Vz(j) * K0(j), 0.0#)
+                Next
+                If y.SumY <= 0.0# Then Return 0.0#
+                y = y.NormalizeY()
+                Dim K As Double() = Nothing
+                For it As Integer = 1 To 50
+                    K = PP.DW_CalcKvalue(Vz, y, T, P)
+                    Dim yn(n) As Double
+                    Dim trivial As Boolean = True
+                    s = 0.0#
+                    For j = 0 To n
+                        If Vz(j) > 0.0# Then
+                            If Double.IsNaN(K(j)) OrElse Double.IsInfinity(K(j)) OrElse K(j) <= 0.0# Then Return 0.0#
+                            yn(j) = Vz(j) * K(j)
+                            s += yn(j)
+                            If Math.Abs(Log(K(j))) > 0.0001 Then trivial = False
+                        End If
+                    Next
+                    If trivial Then Return 0.0#
+                    Dim dy As Double = 0.0#
+                    For j = 0 To n
+                        yn(j) /= s
+                        dy = Math.Max(dy, Math.Abs(yn(j) - y(j)))
+                    Next
+                    y = yn
+                    If dy < 0.000001 Then Exit For
+                Next
+                Kout = K
+            Catch ex As Exception
+                Return 0.0#
+            End Try
+            Return s
+        End Function
+
+        ''' <summary>
         ''' Liquid or vapour, for one phase with a single root of the equation of state: liquid above the line
         ''' ln(P/Ppc) = 5.373 (1 + w) (T/Tpc - 1), with the Kay's-rule critical temperature Tpc, critical
         ''' pressure Ppc and acentric factor w of the feed.
@@ -1078,8 +1137,12 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
 
                     IObj2?.Paragraphs.Add(String.Format("Current value of the Rachford-Rice error function: {0}", F))
 
-                    ' Check R-R error first (primary convergence criterion), with the compositions settled
-                    If Abs(F) < etol Then
+                    ' Check R-R error first (primary convergence criterion), with the compositions settled. The
+                    ' residual is also taken as the Newton step it implies, F / dF: with K values near 1 the slope
+                    ' is small, and a residual below etol still left V far off (nitrogen with 1 % of argon,
+                    ' Peng-Robinson, 1.30 bar, 79.50 K: the loop stopped on its first pass at the starting V of 0.1,
+                    ' against 0.0964 at equilibrium).
+                    If Abs(F) < etol AndAlso (dF = 0.0# OrElse Abs(F / dF) < etol) Then
                         looseMet = True
                         If e1 + e2 < compTol Then Exit Do
                     End If

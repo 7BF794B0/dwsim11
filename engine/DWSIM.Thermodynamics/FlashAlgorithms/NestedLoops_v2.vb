@@ -815,8 +815,10 @@ out:        WriteDebugInfo("PT Flash [NL]: Converged in " & ecount & " iteration
 
                     IObj2?.Paragraphs.Add(String.Format("Current value of the Rachford-Rice error function: {0}", F))
 
-                    ' Check R-R error first (primary convergence criterion)
-                    If Abs(F) < etol Then Exit Do
+                    ' Check R-R error first (primary convergence criterion), also taken as the Newton step it
+                    ' implies, F / dF: with K values near 1 (a nearly pure feed inside its boiling range) the
+                    ' slope is small, and a residual below etol still left V far off
+                    If Abs(F) < etol AndAlso (dF = 0.0# OrElse Abs(F / dF) < etol) Then Exit Do
 
                     ' Secondary criterion: V stabilized
                     If Math.Abs(e3) < 0.000001 And ecount > 0 Then Exit Do
