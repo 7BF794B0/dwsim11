@@ -82,7 +82,7 @@ Weitere Informationen zu CoolProp finden Sie unter <http://www.coolprop.org>.
 
 #### Elektrolyt-NRTL (eNRTL) {#sec:enrtl}
 
-##### Überblick {#überblick-77}
+##### Überblick {#überblick-78}
 
 Das Elektrolyt-NRTL-Modell (eNRTL, *Electrolyte Non-Random Two-Liquid*) berechnet Aktivitätskoeffizienten für wässrige Elektrolytlösungen, indem es die Excess-Gibbs-Energie in zwei additive Beiträge aufteilt :
 
@@ -277,7 +277,7 @@ Wenn für ein Salz, auf das zur Laufzeit zugegriffen wird, kein Eintrag $\tau$ i
 
 #### Erweitertes UNIQUAC {#sec:exuniquac}
 
-##### Überblick {#überblick-78}
+##### Überblick {#überblick-79}
 
 Das Erweiterte UNIQUAC-Modell von Thomsen et al.  berechnet Aktivitätskoeffizienten für Wasser und ionische Spezies in wässrigen Elektrolyt­lösungen. Es ergänzt den üblichen UNIQUAC-Ausdruck  um einen erweiterten elektrostatischen Term nach Debye–Hückel:
 
@@ -503,7 +503,7 @@ Für Fe$^{2+/3+}$, Cu$^{2+}$, Zn$^{2+}$, Ni$^{2+}$, Co$^{2+}$, Mn$^{2+}$, Cd$^{2
 
 #### Saures Wasser (Edwards-Modell) {#sec:sourwater}
 
-##### Überblick {#überblick-79}
+##### Überblick {#überblick-80}
 
 Das Modell Saures Wasser (*Sour Water*) beruht auf dem fugazitätsbasierten VLE-Ansatz von Edwards, Maurer, Newman und Prausnitz . Es zielt auf wässrige Systeme, die $\ce{H2S}$, $\ce{NH3}$, $\ce{CO2}$ und $\ce{HCN}$ in Wasser gelöst enthalten. Die Aktivitätskoeffizienten der gelösten molekularen Spezies werden mit einem vereinfachten Margules–Pitzer-Ausdruck berechnet. Das Stoffdatenpaket findet die fünf Komponenten über ihren Namen (`Water`, `Hydrogen sulfide`, `Ammonia`, `Carbon dioxide`, `Hydrogen cyanide`); ein Strom kann eine beliebige Teilmenge davon in beliebiger Reihenfolge zusammen mit anderen Komponenten enthalten.
 
@@ -912,7 +912,7 @@ Bei den Paketen eNRTL und Extended UNIQUAC wird die Summe über alle ionischen S
 
 #### H$_2$O–HCl (Pitzer) {#sec:hcl_pitzer}
 
-##### Überblick {#überblick-80}
+##### Überblick {#überblick-81}
 
 Das Stoffdatenpaket H$_2$O–HCl implementiert das binäre Pitzer-Ionenwechselwirkungsmodell mit der Hochtemperatur-Parameteranpassung von Ruaya & Seward , die experimentell bis 350 $^{\circ}$C und 3 mol/kg HCl validiert wurde. HCl wird als vollständig dissoziierter starker 1–1-Elektrolyt behandelt ($\ce{HCl(aq) -> H+ + Cl-}$); das Modell liefert mittlere ionische und ionenindividuelle Aktivitätskoeffizienten, die Wasseraktivität, den osmotischen Koeffizienten, den pH-Wert der Lösung, den HCl-Partialdruck sowie die integrale Lösungswärme und die scheinbare molare Wärmekapazität von HCl.
 
@@ -1333,7 +1333,7 @@ Für 2–2-Elektrolyte ist ein vierter Koeffizient $\beta^{2}$ mit $\alpha_{1} =
 
 #### Kohlenstoffabscheidung (eNRTL) {#sec:ccus_capture}
 
-##### Überblick {#überblick-81}
+##### Überblick {#überblick-82}
 
 Das Stoffdatenpaket CO$_2$ Capture beschreibt wässrige Aminlösungsmittel, die mit $\ce{CO2}$ beladen sind, wie sie in den Absorbern und Strippern von Anlagen zur Abscheidung nach der Verbrennung und zur Gasbehandlung vorkommen. Es deckt fünf Lösungsmittel ab: Monoethanolamin (MEA), Diethanolamin (DEA), Methyldiethanolamin (MDEA), Piperazin (PZ) und die Mischung aus MDEA mit Piperazin.
 
@@ -2054,7 +2054,7 @@ MDEA + PZ: die Parameter jedes Amins plus ein MDEA-PZ-Term, der an die armen Mis
 
 #### CO$_2$-Transport (Span-Wagner / PR) {#sec:ccus_transport}
 
-##### Überblick {#überblick-82}
+##### Überblick {#überblick-83}
 
 Das Stoffdatenpaket CO$_2$ Transport liefert hochgenaue thermodynamische Eigenschaften und Transporteigenschaften für CO$_2$-reiche Ströme in Rohrleitungs- und Schiffstransportanwendungen. Je nach Reinheit des Stroms werden zwei Bereiche der Zustandsgleichung verwendet:
 
@@ -2186,7 +2186,7 @@ Die Dichte von reinem CO$_2$ nach Span–Wagner stimmt mit den Referenzdaten des
 
 #### CO$_2$-Speicherung (Duan–Sun) {#sec:ccus_storage}
 
-##### Überblick {#überblick-83}
+##### Überblick {#überblick-84}
 
 Das Stoffdatenpaket CO$_2$ Storage beschreibt $\ce{CO2}$ mit Wasser und Chloridsolen unter den Bedingungen der geologischen Speicherung: Injektion in salzhaltige Aquifere, CO$_2$-gestützte Erdölförderung und die Chemie der Sole, die zur Mineralbindung führt. Die scheinbaren Komponenten sind Wasser, $\ce{CO2}$, andere Gase und die Ionen oder Salze der Sole. Ionen und Salze sind nichtflüchtig und bleiben in der Flüssigkeit.
 
@@ -2542,7 +2542,7 @@ Die erste Zeile jedes Minerals ist das Paket. Die Werte aus llnl.dat werden mit 
 
 #### PC-SAFT für Polymere {#sec:pcsaft_polymers}
 
-##### Überblick {#überblick-84}
+##### Überblick {#überblick-85}
 
 Die Perturbed-Chain-SAFT-Zustandsgleichung  schreibt die residuelle Helmholtz-Energie einer Mischung als Summe aus einem Hartketten-Referenzterm, einem Dispersionsbeitrag und, für wasserstoffbrückenbildende Komponenten, einem Assoziationsterm :
 
@@ -2746,7 +2746,7 @@ Das Polymermodell ist genau für nicht assoziierende und schwach wechselwirkende
 
 #### Ionische Flüssigkeiten (PC-SAFT) {#sec:ionic_liquids}
 
-##### Überblick {#überblick-85}
+##### Überblick {#überblick-86}
 
 Das Stoffdatenpaket Ionische Flüssigkeiten (PC-SAFT) (*Ionic Liquids (PC-SAFT)*) (DWSIM Patreon) beschreibt ionische Flüssigkeiten, die als physikalische Lösungsmittel für $\ce{CO2}$, $\ce{H2S}$, $\ce{CH4}$, $\ce{N2}$, $\ce{H2}$ und Wasser verwendet werden: die Entfernung von $\ce{CO2}$ aus Erdgas, Synthesegas oder Biogas, wobei sich das Gas in der Flüssigkeit löst, ohne zu reagieren, und durch Druckabsenkung oder mildes Erwärmen wieder freigesetzt wird . Es ist das PC-SAFT-Paket aus Abschnitt [PC-SAFT für Polymere](#sec:pcsaft_polymers) mit zwei eigenen Parametertabellen und einer Viskositätsregel für Phasen, die eine ionische Flüssigkeit enthalten. Die Zustandsgleichung, der Flash und die kalorischen Eigenschaften sind die des PC-SAFT-Pakets.
 
@@ -2870,7 +2870,7 @@ Die Anpassung von $m$, $\sigma$ und $\varepsilon/k$ an Flüssigkeitsdichten übe
 
 #### Asphaltene (PC-SAFT) {#sec:asphaltenes_pcsaft}
 
-##### Überblick {#überblick-86}
+##### Überblick {#überblick-87}
 
 Das Stoffdatenpaket Asphaltene (PC-SAFT) (*Asphaltenes (PC-SAFT)*) (DWSIM Patreon) sagt vorher, wann und in welcher Menge Asphalten als eigene Phase aus einem Rohöl austritt, wenn sich dessen Druck, Temperatur oder Zusammensetzung ändern: die Druckabsenkung eines Lebendöls oberhalb seines Siedepunkts, die Injektion von $\ce{CO2}$, $\ce{N2}$ oder einem Kohlenwasserstoffgas und die Verdünnung eines Totöls mit einem paraffinischen Lösungsmittel. Es folgt dem Ansatz von Chapman und Mitarbeitern . Das Öl wird mit der PC-SAFT-Zustandsgleichung aus Abschnitt [PC-SAFT für Polymere](#sec:pcsaft_polymers) ohne den Assoziationsterm beschrieben. Das Asphalten ist eine einzelne Pseudokomponente aus voraggregierten Molekülen, standardmäßig 1700 g/mol, und seine Ausfällung ist eine Flüssig–flüssig-Aufspaltung des Öls in das verbleibende Öl und eine dichte, asphaltenreiche Phase. In diesem Bild ist die Ausfällung reversibel: Die asphaltenreiche Phase bildet sich unterhalb des oberen Onset-Drucks, wächst bis zum Siedepunkt an und löst sich wieder auf, wenn Gas das Öl verlässt, bis zum unteren Onset-Druck.
 
@@ -3187,7 +3187,7 @@ Die erwartete Verwendung des Pakets geht allein von der SARA-Analyse aus. Für F
 
 #### Komponenten-Teilmenge {#sec:compound-subset}
 
-##### Überblick {#überblick-87}
+##### Überblick {#überblick-88}
 
 Das Stoffdatenpaket Komponenten-Teilmenge (*Compound Subset*) umhüllt ein anderes Stoffdatenpaket, das innere Paket, und lässt es nur einen Teil der Komponenten des Fließbilds berechnen. Verwenden Sie es, wenn ein Paket zu einer Gruppe von Komponenten gut passt, für die anderen aber Parameter oder ein Modell fehlen: Dampftafeln für Wasser in einem Stoffstrom, der auch Stickstoff und Methan enthält, ein für Wasser und Ethanol angepasstes Aktivitätskoeffizientenmodell in einem Stoffstrom, der auch ein gelöstes Gas enthält, oder ein Elektrolytpaket für die wässrigen Spezies in einem Stoffstrom, der auch einen Kohlenwasserstoff enthält.
 
@@ -3292,7 +3292,7 @@ Tabelle 34: Stoffdatenpaket Komponenten-Teilmenge: Testfälle
 
 #### Patel–Teja-Zustandsgleichung {#sec:pt}
 
-##### Überblick {#überblick-88}
+##### Überblick {#überblick-89}
 
 Die Patel–Teja-Zustandsgleichung (PT)  ist eine kubische Zustandsgleichung mit drei Parametern, die die Formen von Peng–Robinson und Soave–Redlich–Kwong verallgemeinert, indem sie einen zusätzlichen Volumentranslationsparameter $c$ einführt:
 
@@ -3406,7 +3406,7 @@ Parameter der Patel–Teja-Zustandsgleichung
 
 #### Schmidt–Wenzel-Zustandsgleichung {#sec:sw}
 
-##### Überblick {#überblick-89}
+##### Überblick {#überblick-90}
 
 Die Schmidt–Wenzel-Zustandsgleichung (SW)  ist eine kubische Gleichung mit drei Parametern, die den azentrischen Faktor $\omega$ direkt in den abstoßenden/anziehenden Volumenterm einbezieht und so eine einzige, vom azentrischen Faktor abhängige Zustandsgleichung ergibt:
 
@@ -3459,7 +3459,7 @@ Es werden dieselben Ein-Fluid-Mischungsregeln von van der Waals wie in den Gle
 
 #### Cubic-Plus-Association-Zustandsgleichung (CPA) {#sec:cpa}
 
-##### Überblick {#überblick-90}
+##### Überblick {#überblick-91}
 
 Die Zustandsgleichung Cubic-Plus-Association (CPA), die von Kontogeorgis et al.  vorgeschlagen wurde, kombiniert eine übliche kubische Zustandsgleichung mit dem Assoziationsterm aus der Störungstheorie erster Ordnung von Wertheim . Je nach zugrunde liegender kubischer Gleichung sind zwei Varianten verfügbar:
 
@@ -3567,7 +3567,7 @@ Jede assoziierende Komponente benötigt fünf CPA-Parameter: $a_{0}$ (J$\cdot$m$
 
 #### Perturbed-Chain Statistical Associating Fluid Theory (PC-SAFT) {#sec:pcsaft}
 
-##### Überblick {#überblick-91}
+##### Überblick {#überblick-92}
 
 Die Zustandsgleichung Perturbed-Chain SAFT (PC-SAFT) von Gross & Sadowski  modelliert Moleküle als Ketten aus Segmenten harter Kugeln mit dispersiven (van der Waals) und assoziativen Wechselwirkungen. Die gesamte residuelle Helmholtz-Energie pro Mol beträgt
 
@@ -3638,7 +3638,7 @@ Jedes nicht assoziierende Molekül benötigt drei Reinstoffparameter: $m$ (Segme
 
 #### Vereinfachtes Perturbed-Chain-SAFT (SPC-SAFT) {#sec:spcsaft}
 
-##### Überblick {#überblick-92}
+##### Überblick {#überblick-93}
 
 SPC-SAFT  behält die Ketten- und Assoziationsterme von PC-SAFT bei, ersetzt aber die vollständige Dispersion mit Störung zweiter Ordnung durch einen vereinfachten Ausdruck erster Ordnung auf Basis einer Mean-Field-Näherung. Die residuelle Helmholtz-Energie beträgt
 
@@ -3664,7 +3664,7 @@ Diese Formulierung senkt den Rechenaufwand und erhält die Genauigkeit für indu
 
 #### SAFT-VR-Mie-Zustandsgleichung {#sec:saftvrmie}
 
-##### Überblick {#überblick-93}
+##### Überblick {#überblick-94}
 
 Die SAFT-VR-Mie-Zustandsgleichung von Lafitte et al.  verwendet das verallgemeinerte Mie-Paarpotenzial anstelle der Potenziale harter Kugeln und der Kastenpotenziale früherer SAFT-Varianten. Das bietet einen zusätzlichen Freiheitsgrad bei der Modellierung der “Weichheit” des abstoßenden Kerns und der Reichweite der anziehenden Mulde.
 
@@ -3747,7 +3747,7 @@ Reinstoffparameter von SAFT-VR Mie
 
 #### SAFT-VRQ-Mie-Zustandsgleichung {#sec:saftvrqmie}
 
-##### Überblick {#überblick-94}
+##### Überblick {#überblick-95}
 
 SAFT-VRQ Mie  erweitert SAFT-VR Mie um quantenmechanische Effekte, die für leichte Moleküle wie $\ce{H2}$, $\ce{D2}$, $\ce{He}$ und $\ce{Ne}$ relevant sind. Quantenkorrekturen werden über den Störungsansatz nach Feynman–Hibbs (FH) berücksichtigt .
 
@@ -3794,7 +3794,7 @@ Ein größeres $Q$ (kleinere Masse, kleinere Potenzialmulde) weist auf stärkere
 
 #### Modifizierte Benedict–Webb–Rubin-Gleichung (MBWR) {#sec:mbwr}
 
-##### Überblick {#überblick-95}
+##### Überblick {#überblick-96}
 
 Die Modifizierte Benedict–Webb–Rubin-Gleichung (MBWR) ist eine hochgenaue Mehrparameter-Zustandsgleichung, die als Potenzreihe in der molaren Dichte $\rho$ ausgedrückt wird. Zwei Varianten sind in der ThermoPack-Bibliothek verfügbar:
 
@@ -3856,7 +3856,7 @@ Alle thermodynamischen Eigenschaften werden aus den Gleichungen [79](#eq:mbwr19
 
 #### Mehrparameter-Zustandsgleichung des NIST (NIST-MEOS) {#sec:nistmeos}
 
-##### Überblick {#überblick-96}
+##### Überblick {#überblick-97}
 
 Die Mehrparameter-Zustandsgleichungen des NIST, die überwiegend von Span, Lemmon, Wagner und Mitarbeitern  entwickelt wurden, stellen den Stand der Technik bei der thermodynamischen Genauigkeit für Reinfluide dar. Sie sind als explizite Funktionen der reduzierten Helmholtz-Energie $\alpha(\delta,\tau)$ formuliert:
 

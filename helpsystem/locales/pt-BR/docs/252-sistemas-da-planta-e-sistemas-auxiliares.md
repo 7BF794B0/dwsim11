@@ -1,6 +1,6 @@
 # Sistemas da planta e sistemas auxiliares
 
-#### Visão geral {#visão-geral-72}
+#### Visão geral {#visão-geral-73}
 
 Uma planta de processo é mais do que o seu processo principal. Em torno dele estão o sistema de alívio e tocha, as drenagens, o tratamento de efluentes e as utilidades: água de resfriamento, vapor, gás combustível, nitrogênio, ar de instrumentos e água de incêndio. Cada um desses sistemas tem os seus próprios fluxogramas, listas de linhas e folhas de dados, e os engenheiros que o projetam costumam trabalhar nele separadamente do processo.
 

@@ -1,6 +1,6 @@
 # Estudo de LOPA
 
-#### Visão geral {#visão-geral-75}
+#### Visão geral {#visão-geral-76}
 
 Uma análise de camadas de proteção (LOPA) toma os cenários de um estudo de perigos com as piores consequências e atribui números a eles. Para cada cenário, ela parte da frequência do evento iniciador, multiplica-a pelas condições habilitadoras e pelos modificadores condicionais e, em seguida, pela probabilidade de falha sob demanda (PFD) de cada camada independente de proteção. O resultado é a frequência mitigada, que o estudo compara com a frequência tolerável da gravidade da consequência. Quando a frequência mitigada está acima da tolerável, a diferença fornece a redução de risco que uma função instrumentada de segurança (SIF) precisa proporcionar, e portanto o seu nível de integridade de segurança (SIL). O método é descrito nos livros do CCPS sobre LOPA \[1, 2, 3\], e a IEC 61511-1 \[4\] define os requisitos das SIFs.
 

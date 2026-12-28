@@ -4,7 +4,7 @@ Dieser Abschnitt fasst die bioprozessorientierten Grundoperationen zusammen, die
 
 #### Biomassevorbehandlung
 
-###### Überblick {#überblick-25-.unnumbered}
+###### Überblick {#überblick-26-.unnumbered}
 
 Der Block Vorbehandlung wandelt eine lignocellulosehaltige Aufschlämmung (Cellulose + Hemicellulose + Lignin) in eine vorbehandelte Aufschlämmung um, die sich für die nachgeschaltete enzymatische Hydrolyse oder die direkte Fermentation eignet. Über den Parameter **Technologie (*Technology*)** können vier Technologien gewählt werden: Verdünnte Säure (*Dilute Acid*), Dampfexplosion (*Steam Explosion*), alkalisch und Organosolv. Die Auswahl lädt einen typischen Satz von Umsatzanteilen vor, den der Benutzer überschreiben kann.
 
@@ -48,7 +48,7 @@ Der Block Vorbehandlung wandelt eine lignocellulosehaltige Aufschlämmung (Cellu
 
 #### Bioreaktor
 
-###### Überblick {#überblick-26-.unnumbered}
+###### Überblick {#überblick-27-.unnumbered}
 
 Der Bioreaktor bildet ein mikrobielles Kultursystem ab, in dem Biomasse (Zellen) auf einem limitierenden Substrat wächst und optional ein oder mehrere Stoffwechselprodukte bildet. Anders als die oben beschriebenen chemischen Reaktoren stützt sich der Bioreaktor nicht auf die Reaktionen, die in der Reaktionsverwaltung (*Reactions Manager*) des Fließbildes definiert sind. Stattdessen verwendet er kinetische Ausdrücke der Monod-Familie zusammen mit vom Benutzer gewählten Komponentenrollen (Biomasse, Substrat, Produkt, O $_{2}$ , CO $_{2}$ , N-Quelle, Wasser), um Zellwachstum, Substratverbrauch, Produktbildung und, bei aeroben Kulturen, Sauerstoffaufnahme und Kohlendioxidfreisetzung zu berechnen.
 
@@ -239,7 +239,7 @@ Jede Berechnung des Bioreaktors zeichnet jetzt den vollständigen internen Verla
 
 #### Reaktor für die CFB-Schnellpyrolyse
 
-###### Überblick {#überblick-27-.unnumbered}
+###### Überblick {#überblick-28-.unnumbered}
 
 Der Reaktor für die Schnellpyrolyse im zirkulierenden Wirbelbett (CFB-Schnellpyrolyse, *CFB Fast Pyrolysis*) bildet einen Reaktor mit verdünntem Steigrohr (Riser) für die schnelle thermochemische Umwandlung von trockener lignocellulosehaltiger Biomasse in Bioöl, nicht kondensierbares Gas und Koks ab. Heißer zirkulierender Sand (typischerweise Quarz oder Olivin) liefert die endotherme Pyrolysewärme. Der Sand wird entweder mit einer vom Benutzer festgelegten Temperatur zurückgeführt (externer Modus) oder durch Verbrennung des erzeugten Kokses in einem gekoppelten Regenerator wieder aufgeheizt (Modus mit internem Koksbrenner). Der Block ist als direkter Ersatz für Gleichgewichts-Blackboxen im Stil von Aspen und CHEMCAD gedacht, die axiale Temperatur-, Verweilzeit- oder Ausbeuteprofile nicht auflösen können.
 
@@ -261,7 +261,7 @@ Jede Berechnung zeichnet das vollständige axiale Profil auf: Temperatur $T(z)$ 
 
 #### Anaerober Faulbehälter
 
-###### Überblick {#überblick-28-.unnumbered}
+###### Überblick {#überblick-29-.unnumbered}
 
 Der Anaerobe Faulbehälter (*Anaerobic Digester*) wandelt eine einzelne vom Benutzer gewählte Komponente Organisches Substrat in Biogas (CH $_{4}$ + CO $_{2}$ ) plus Klärschlammbiomasse um, und zwar mit einer Stöchiometrie nach Buswell, die von der Summenformel des Substrats bestimmt und mit einem vom Benutzer vorgegebenen COD-Abbaugrad skaliert wird. Das Modell ist eine Black-Box-Darstellung der Stufe A, die für Stoff- und Energiebilanzen auf Fließbildebene und zur Abschätzung der Biogasausbeute geeignet ist.
 
@@ -452,7 +452,7 @@ Wenn die Population eines Sulfatreduzierers genau bei null beginnt, bleibt sie d
 
 #### Zentrifuge
 
-###### Überblick {#überblick-29-.unnumbered}
+###### Überblick {#überblick-30-.unnumbered}
 
 Die Zentrifuge ist ein Fest-Flüssig-Trenner, der typischerweise als erster nachgeschalteter Schritt nach einem Bioreaktor (Zellernte) oder zur Schlammentwässerung nach einem anaeroben Faulbehälter eingesetzt wird. Es stehen drei Technologievorgaben zur Verfügung: Tellerseparator (kontinuierliche Klärung), Dekanter (Entwässerung bei hohem Feststoffgehalt) und Rohrzentrifuge (hohe G-Zahl, kleiner Maßstab).
 
@@ -478,7 +478,7 @@ Jede Komponente wird über einen Anteil **RecoveryToHeavy** je Komponente $r_{i}
 
 #### Zellaufschluss / Hochdruckhomogenisator {#zellaufschluss-hochdruckhomogenisator}
 
-###### Überblick {#überblick-30-.unnumbered}
+###### Überblick {#überblick-31-.unnumbered}
 
 Die Einheit „Zellaufschluss“ (*Cell Lysis*) bildet die Freisetzung intrazellulärer Produkte (rekombinante Proteine, PHB, Pigmente, DNA) durch mechanischen, chemischen oder enzymatischen Aufschluss von Zellen ab. Zur Berechnung der Freisetzung in Abhängigkeit von der Anzahl der Durchgänge und vom Betriebsdruck wird das Freisetzungsmodell erster Ordnung nach Hetherington verwendet:
 
@@ -528,7 +528,7 @@ Dabei ist $P_{a}$ die akustische Leistungsdichte (W/mL), t die gesamte Beschallu
 
 #### Querstrom-Ultrafiltration / Diafiltration (UF/DF) {#querstrom-ultrafiltration-diafiltration-ufdf}
 
-###### Überblick {#überblick-31-.unnumbered}
+###### Überblick {#überblick-32-.unnumbered}
 
 Die Einheit „Querstrom-UF/DF“ (*Crossflow UF/DF*) konzentriert einen flüssigen Strom oder tauscht dessen Puffer aus, und zwar mit einer Membran, die durch Siebkoeffizienten je Komponente $\sigma_{i}\in[0,1]$ beschrieben wird (0 = vollständig zurückgehalten, 1 = frei durchlässig). Es werden zwei Betriebsmodi unterstützt.
 
@@ -564,7 +564,7 @@ Zwei zusätzliche Betriebsmodi, **ConcentrationDynamic** und **DiafiltrationDyna
 
 #### Chromatographie
 
-###### Überblick {#überblick-32-.unnumbered}
+###### Überblick {#überblick-33-.unnumbered}
 
 Die Einheit „Chromatographie“ bildet eine Festbettsäule mit Bindung nach Langmuir ab. Es stehen zwei Betriebsmodi und fünf Chemievorgaben zur Verfügung.
 
@@ -608,7 +608,7 @@ Dabei ist k $_{Th}$ die Thomas-Geschwindigkeitskonstante (`ThomasRateConstant_Lg
 
 #### Kristallisator
 
-###### Überblick {#überblick-33-.unnumbered}
+###### Überblick {#überblick-34-.unnumbered}
 
 Der Kristallisator teilt einen flüssigen Strom anhand der Löslichkeit eines ausgewählten gelösten Stoffs in einem ausgewählten Lösungsmittel auf einen Austritt „Kristalle“ und einen Austritt „Mutterlauge“ auf. Es stehen drei Betriebsmodi zur Verfügung.
 
@@ -668,7 +668,7 @@ Wenn der gelöste Stoff eine Liste fester Formen (Polymorphe) besitzt, die in de
 
 #### Biogasaufbereitung
 
-###### Überblick {#überblick-34-.unnumbered}
+###### Überblick {#überblick-35-.unnumbered}
 
 Die Biogasaufbereitung (*Biogas Upgrader*) verarbeitet einen Rohbiogasstrom (typischerweise 50–65 % CH $_{4}$ , 35–50 % CO $_{2}$ , Spuren von H $_{2}$ S und Wasser) zu erneuerbarem Erdgas (RNG) in Einspeisequalität. Es stehen vier Aufbereitungstechnologien zur Auswahl, die jeweils typische Abscheidegrade und CH $_{4}$ -Schlupfverluste vorbelegen: WaterScrubbing, Aminabsorption, Druckwechseladsorption (PSA) und MembraneSeparation.
 
@@ -706,7 +706,7 @@ Ein zweistufiges algebraisches Modell teilt jede Komponente auf einen Austritt �
 
 #### Alkoholfermenter {#sec:alcoholic_fermenter}
 
-##### Überblick {#überblick-35}
+##### Überblick {#überblick-36}
 
 Der **Alkoholfermenter** (*Alcoholic Fermenter*) bildet die Fermentation von Zuckerrohrmost in einer brasilianischen Destillerie über Ausbeuten ab, so wie die Anlage selbst sie bilanziert. Er invertiert die Saccharose, verbraucht einen vorgegebenen Anteil der gesamten reduzierenden Zucker (ART, *açúcares redutores totais*) und leitet den verbrauchten Zucker in vorgegebenen Anteilen zu Ethanol, Glycerin, Hefe, Essigsäure und höheren Alkoholen, während der Rest des verbrauchten Zuckers zu Milchsäure geht, die für die bakterielle Kontamination steht. Die Maische und das Gas verlassen den Block bei der Gärtemperatur, und die Wärme, die die Gärbottiche abgeben müssen, um bei dieser Temperatur zu bleiben, geht in einen Energiestrom.
 

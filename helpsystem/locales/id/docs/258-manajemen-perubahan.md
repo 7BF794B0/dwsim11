@@ -1,6 +1,6 @@
 # Manajemen Perubahan
 
-#### Ikhtisar {#ikhtisar-76}
+#### Ikhtisar {#ikhtisar-77}
 
 Sebuah pabrik berubah setelah studi bahayanya selesai: set point naik, alarm berpindah, katup diganti, atau senyawa baru masuk. OSHA 29 CFR 1910.119(l) \[1\] dan pedoman CCPS \[2, 3\] meminta perusahaan meninjau setiap perubahan sebelum perubahan itu beroperasi, serta melatih operator dan memeriksa pabrik sebelum start-up (tinjauan keselamatan pra-start-up pada 1910.119(i)). Peninjauan itu perlu mengetahui bagian mana yang disentuh oleh perubahan tersebut.
 

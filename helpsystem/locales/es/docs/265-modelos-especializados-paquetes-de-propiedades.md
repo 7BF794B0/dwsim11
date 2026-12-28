@@ -82,7 +82,7 @@ Puede encontrar más información sobre CoolProp en <http://www.coolprop.org>.
 
 #### NRTL de electrolitos (eNRTL) {#sec:enrtl}
 
-##### Descripción general {#descripción-general-49}
+##### Descripción general {#descripción-general-50}
 
 El modelo NRTL de electrolitos (eNRTL, *Electrolyte Non-Random Two-Liquid*) calcula coeficientes de actividad para soluciones acuosas de electrolitos dividiendo la energía de Gibbs de exceso en dos contribuciones aditivas :
 
@@ -277,7 +277,7 @@ Cuando una sal que aparece en tiempo de ejecución no tiene una entrada $\tau$ e
 
 #### UNIQUAC extendido {#sec:exuniquac}
 
-##### Descripción general {#descripción-general-50}
+##### Descripción general {#descripción-general-51}
 
 El modelo UNIQUAC extendido (*Extended UNIQUAC*) de Thomsen et al.  calcula coeficientes de actividad para el agua y las especies iónicas en soluciones acuosas de electrolitos. Agrega un término electrostático de Debye–Hückel extendido a la expresión UNIQUAC estándar :
 
@@ -503,7 +503,7 @@ Para Fe$^{2+/3+}$, Cu$^{2+}$, Zn$^{2+}$, Ni$^{2+}$, Co$^{2+}$, Mn$^{2+}$, Cd$^{2
 
 #### Agua ácida (modelo de Edwards) {#sec:sourwater}
 
-##### Descripción general {#descripción-general-51}
+##### Descripción general {#descripción-general-52}
 
 El modelo Agua ácida (*Sour Water*) se basa en el marco de equilibrio líquido–vapor basado en fugacidades de Edwards, Maurer, Newman y Prausnitz . Está orientado a sistemas acuosos que contienen $\ce{H2S}$, $\ce{NH3}$, $\ce{CO2}$ y $\ce{HCN}$ disueltos en agua. Los coeficientes de actividad de las especies moleculares disueltas se calculan mediante una expresión simplificada de Margules–Pitzer. El paquete encuentra los cinco compuestos por su nombre (`Water`, `Hydrogen sulfide`, `Ammonia`, `Carbon dioxide`, `Hydrogen cyanide`); una corriente puede contener cualquier subconjunto de ellos, en cualquier orden, junto con otros compuestos.
 
@@ -912,7 +912,7 @@ Para los paquetes eNRTL y UNIQUAC extendido (*Extended UNIQUAC*), la suma abarca
 
 #### H$_2$O–HCl (Pitzer) {#sec:hcl_pitzer}
 
-##### Descripción general {#descripción-general-52}
+##### Descripción general {#descripción-general-53}
 
 El paquete de propiedades H$_2$O–HCl implementa el modelo binario de interacción iónica de Pitzer con el ajuste de parámetros a alta temperatura de Ruaya & Seward , validado experimentalmente hasta 350 $^{\circ}$C y 3 mol/kg de HCl. El HCl se trata como un electrolito fuerte 1–1 totalmente disociado ($\ce{HCl(aq) -> H+ + Cl-}$); el modelo devuelve los coeficientes de actividad iónicos medios y de cada ion, la actividad del agua, el coeficiente osmótico, el pH de la solución, la presión parcial de HCl, y el calor integral de solución y la capacidad calorífica molar aparente del HCl.
 
@@ -1333,7 +1333,7 @@ Para los electrolitos 2–2 se incluye un cuarto coeficiente $\beta^{2}$ con $\a
 
 #### Captura de carbono (eNRTL) {#sec:ccus_capture}
 
-##### Descripción general {#descripción-general-53}
+##### Descripción general {#descripción-general-54}
 
 El paquete de propiedades Captura de CO$_2$ describe solventes acuosos de aminas cargados con $\ce{CO2}$, como los que se encuentran en los absorbedores y regeneradores de las unidades de captura poscombustión y de tratamiento de gas. Cubre cinco solventes: monoetanolamina (MEA), dietanolamina (DEA), metildietanolamina (MDEA), piperazina (PZ) y la mezcla de MDEA con piperazina.
 
@@ -2054,7 +2054,7 @@ MDEA + PZ: los parámetros de cada amina más un término MDEA-PZ ajustado a las
 
 #### Transporte de CO$_2$ (Span-Wagner / PR) {#sec:ccus_transport}
 
-##### Descripción general {#descripción-general-54}
+##### Descripción general {#descripción-general-55}
 
 El paquete de propiedades Transporte de CO$_2$ proporciona propiedades termodinámicas y de transporte de alta precisión para corrientes ricas en CO$_2$ en aplicaciones de tuberías y de transporte marítimo. Se usan dos regímenes de ecuación de estado según la pureza de la corriente:
 
@@ -2186,7 +2186,7 @@ La densidad del CO$_2$ puro calculada con Span–Wagner coincide con los datos d
 
 #### Almacenamiento de CO$_2$ (Duan–Sun) {#sec:ccus_storage}
 
-##### Descripción general {#descripción-general-55}
+##### Descripción general {#descripción-general-56}
 
 El paquete de propiedades Almacenamiento de CO$_2$ describe el $\ce{CO2}$ con agua y salmueras de cloruros en las condiciones del almacenamiento geológico: la inyección en acuíferos salinos, la recuperación mejorada de petróleo con CO$_2$ y la química de la salmuera que conduce al atrapamiento mineral. Los compuestos aparentes son el agua, el $\ce{CO2}$, otros gases y los iones o sales de la salmuera. Los iones y las sales no son volátiles y permanecen en el líquido.
 
@@ -2542,7 +2542,7 @@ La primera fila de cada mineral corresponde al paquete. Los valores de llnl.dat 
 
 #### PC-SAFT para polímeros {#sec:pcsaft_polymers}
 
-##### Descripción general {#descripción-general-56}
+##### Descripción general {#descripción-general-57}
 
 La ecuación de estado Perturbed-Chain SAFT  escribe la energía de Helmholtz residual de una mezcla como la suma de una referencia de cadena rígida, una contribución de dispersión y, para las especies que forman puentes de hidrógeno, un término de asociación :
 
@@ -2746,7 +2746,7 @@ El modelo de polímeros es preciso para sistemas polímero–disolvente no asoci
 
 #### Líquidos iónicos (PC-SAFT) {#sec:ionic_liquids}
 
-##### Descripción general {#descripción-general-57}
+##### Descripción general {#descripción-general-58}
 
 El paquete de propiedades Líquidos iónicos (PC-SAFT) (*Ionic Liquids (PC-SAFT)*), de DWSIM Patreon, describe los líquidos iónicos que se usan como disolventes físicos para $\ce{CO2}$, $\ce{H2S}$, $\ce{CH4}$, $\ce{N2}$, $\ce{H2}$ y agua: la eliminación de $\ce{CO2}$ del gas natural, el gas de síntesis o el biogás, en la que el gas se disuelve en el líquido sin reaccionar y se libera de nuevo al bajar la presión o con un calentamiento moderado . Es el paquete PC-SAFT de la Sección [PC-SAFT para polímeros](#sec:pcsaft_polymers) con dos tablas de parámetros propias y una regla de viscosidad para las fases que contienen un líquido iónico. La ecuación de estado, el flash y las propiedades calóricas son los del paquete PC-SAFT.
 
@@ -2870,7 +2870,7 @@ Si $m$, $\sigma$ y $\varepsilon/k$ se ajustan a densidades del líquido en funci
 
 #### Asfaltenos (PC-SAFT) {#sec:asphaltenes_pcsaft}
 
-##### Descripción general {#descripción-general-58}
+##### Descripción general {#descripción-general-59}
 
 El paquete de propiedades Asfaltenos (PC-SAFT) (*Asphaltenes (PC-SAFT)*), de DWSIM Patreon, predice cuándo y cuánto asfalteno sale de un petróleo crudo como fase separada cuando cambian su presión, su temperatura o su composición: la depleción de un petróleo vivo por encima de su punto de burbuja, la inyección de $\ce{CO2}$, $\ce{N2}$ o de un gas hidrocarburo, y la dilución de un petróleo muerto con un disolvente parafínico. Sigue el enfoque de Chapman y colaboradores . El petróleo se describe con la ecuación de estado PC-SAFT de la Sección [PC-SAFT para polímeros](#sec:pcsaft_polymers) sin el término de asociación. El asfalteno es un único pseudocomponente de moléculas preagregadas, de 1700 g/mol por defecto, y su precipitación es una separación líquido–líquido del petróleo en el petróleo restante y una fase densa rica en asfalteno. En esta descripción, la precipitación es reversible: la fase rica en asfalteno se forma por debajo de la presión de inicio superior, crece hasta el punto de burbuja y se disuelve de nuevo a medida que el gas sale del petróleo, hasta la presión de inicio inferior.
 
@@ -3187,7 +3187,7 @@ El uso previsto del paquete parte solo del análisis SARA. Para el fluido A, la
 
 #### Subconjunto de compuestos {#sec:compound-subset}
 
-##### Descripción general {#descripción-general-59}
+##### Descripción general {#descripción-general-60}
 
 El paquete Subconjunto de compuestos (*Compound Subset*) envuelve otro paquete de propiedades, el paquete interno, y le permite calcular solo algunos de los compuestos del diagrama de flujo. Se usa cuando un paquete se ajusta bien a un grupo de compuestos, pero carece de parámetros o de un modelo para los demás: las tablas de vapor para el agua en una corriente que también lleva nitrógeno y metano, un modelo de coeficientes de actividad ajustado para agua y etanol en una corriente que también lleva un gas disuelto, o un paquete de electrolitos para las especies acuosas en una corriente que también lleva un hidrocarburo.
 
@@ -3292,7 +3292,7 @@ Tabla 34: Paquete Subconjunto de compuestos: casos de prueba
 
 #### Ecuación de estado de Patel–Teja {#sec:pt}
 
-##### Descripción general {#descripción-general-60}
+##### Descripción general {#descripción-general-61}
 
 La ecuación de estado de Patel–Teja (PT)  es una EOS cúbica de tres parámetros que generaliza las formas de Peng–Robinson y Soave–Redlich–Kwong al introducir un parámetro adicional de traslación de volumen $c$:
 
@@ -3406,7 +3406,7 @@ Parámetros de la EOS de Patel–Teja
 
 #### Ecuación de estado de Schmidt–Wenzel {#sec:sw}
 
-##### Descripción general {#descripción-general-61}
+##### Descripción general {#descripción-general-62}
 
 La EOS de Schmidt–Wenzel (SW)  es una ecuación cúbica de tres parámetros que incorpora el factor acéntrico $\omega$ directamente en el término de volumen repulsivo/atractivo, lo que da una única forma de EOS dependiente del factor acéntrico:
 
@@ -3459,7 +3459,7 @@ Se usan las mismas reglas de mezcla de un fluido de van der Waals que en las E
 
 #### Ecuación de estado Cubic-Plus-Association (CPA) {#sec:cpa}
 
-##### Descripción general {#descripción-general-62}
+##### Descripción general {#descripción-general-63}
 
 La EOS Cubic-Plus-Association (CPA), propuesta por Kontogeorgis et al. , combina una EOS cúbica estándar con el término de asociación de la teoría de perturbaciones de primer orden de Wertheim . Hay dos variantes disponibles según la ecuación cúbica subyacente:
 
@@ -3567,7 +3567,7 @@ Cada compuesto asociante requiere cinco parámetros CPA: $a_{0}$ (J$\cdot$m$^{3}
 
 #### Teoría estadística de fluidos asociantes de cadena perturbada (PC-SAFT) {#sec:pcsaft}
 
-##### Descripción general {#descripción-general-63}
+##### Descripción general {#descripción-general-64}
 
 La EOS PC-SAFT (Perturbed-Chain SAFT) de Gross & Sadowski  modela las moléculas como cadenas de segmentos de esferas duras con interacciones dispersivas (de van der Waals) y asociativas. La energía de Helmholtz residual total por mol es
 
@@ -3638,7 +3638,7 @@ Cada molécula no asociante requiere tres parámetros de componente puro: $m$ (n
 
 #### SAFT de cadena perturbada simplificada (SPC-SAFT) {#sec:spcsaft}
 
-##### Descripción general {#descripción-general-64}
+##### Descripción general {#descripción-general-65}
 
 SPC-SAFT  conserva los términos de cadena y de asociación de PC-SAFT, pero sustituye la dispersión completa por perturbaciones de segundo orden por una expresión simplificada de primer orden basada en una aproximación de campo medio. La energía de Helmholtz residual es
 
@@ -3664,7 +3664,7 @@ Esta formulación reduce el coste computacional y conserva la precisión en cál
 
 #### Ecuación de estado SAFT-VR Mie {#sec:saftvrmie}
 
-##### Descripción general {#descripción-general-65}
+##### Descripción general {#descripción-general-66}
 
 La EOS SAFT-VR Mie de Lafitte et al.  usa el potencial de pares de Mie generalizado en lugar de los potenciales de esfera dura/pozo cuadrado de las variantes SAFT anteriores. Esto da un grado de libertad adicional para modelar la “suavidad” del núcleo repulsivo y el alcance del pozo atractivo.
 
@@ -3747,7 +3747,7 @@ Parámetros de componente puro de SAFT-VR Mie
 
 #### Ecuación de estado SAFT-VRQ Mie {#sec:saftvrqmie}
 
-##### Descripción general {#descripción-general-66}
+##### Descripción general {#descripción-general-67}
 
 SAFT-VRQ Mie  extiende SAFT-VR Mie a los efectos cuánticos relevantes para moléculas ligeras como $\ce{H2}$, $\ce{D2}$, $\ce{He}$ y $\ce{Ne}$. Las correcciones cuánticas se incorporan mediante el enfoque de perturbación de Feynman–Hibbs (FH) .
 
@@ -3794,7 +3794,7 @@ Un $Q$ mayor (masa menor, pozo de potencial menor) indica efectos cuánticos má
 
 #### Ecuación de Benedict–Webb–Rubin modificada (MBWR) {#sec:mbwr}
 
-##### Descripción general {#descripción-general-67}
+##### Descripción general {#descripción-general-68}
 
 La ecuación de Benedict–Webb–Rubin modificada (MBWR) es una EOS multiparamétrica de alta precisión expresada como una serie de potencias en la densidad molar $\rho$. En la biblioteca ThermoPack hay dos variantes disponibles:
 
@@ -3856,7 +3856,7 @@ Todas las propiedades termodinámicas se derivan analíticamente de las Ec. [79
 
 #### Ecuación de estado multiparamétrica de NIST (NIST-MEOS) {#sec:nistmeos}
 
-##### Descripción general {#descripción-general-68}
+##### Descripción general {#descripción-general-69}
 
 Las ecuaciones de estado multiparamétricas de NIST, desarrolladas principalmente por Span, Lemmon, Wagner y colaboradores , representan el estado del arte en precisión termodinámica para fluidos puros. Se formulan como funciones explícitas de la energía de Helmholtz reducida $\alpha(\delta,\tau)$:
 

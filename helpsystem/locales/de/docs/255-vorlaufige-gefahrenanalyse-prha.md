@@ -1,6 +1,6 @@
 # Vorläufige Gefahrenanalyse (PrHA)
 
-#### Überblick {#überblick-73}
+#### Überblick {#überblick-74}
 
 Eine vorläufige Gefahrenanalyse (PrHA, in Brasilien APR genannt) fragt, was in der Anlage gelagert wird, wie es austreten kann und was mit den Menschen, den Gebäuden und den Anlagen in der Umgebung geschieht, wenn es austritt. Jede Zeile ihres Arbeitsblatts ist eine Unfallhypothese: ein Leck bestimmter Größe an einem bestimmten Anlagenteil mit seinen Ursachen, der Art, wie das Bedienpersonal es erkennt, seinen Auswirkungen, seiner Häufigkeit, seiner Schwere und dem Risiko, das sich aus beiden ergibt. Die CCPS-Richtlinien \[1\] beschreiben die Methode.
 

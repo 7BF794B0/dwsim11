@@ -97,7 +97,7 @@ Propriedades de saída do Bloco de Reciclo
 
 #### Reciclo de Energia
 
-##### Visão geral {#visão-geral-47}
+##### Visão geral {#visão-geral-48}
 
 O bloco lógico Reciclo de Energia (*Energy Recycle*) é análogo ao bloco Reciclo, mas atua sobre correntes de energia em vez de correntes de matéria. Ele é usado quando uma corrente de energia de uma unidade a jusante precisa realimentar uma unidade a montante.
 
@@ -159,7 +159,7 @@ Parâmetros do bloco Reciclo de Energia
 
 #### Ajuste
 
-##### Visão geral {#visão-geral-48}
+##### Visão geral {#visão-geral-49}
 
 O bloco lógico Ajuste (*Adjust*) implementa um controlador por realimentação que manipula uma variável em um objeto para levar uma variável controlada em outro objeto a um set point desejado. Conceitualmente, ele equivale a um controlador de malha única e pode ser usado, por exemplo, para ajustar a carga de um aquecedor até que uma corrente atinja uma temperatura desejada.
 
@@ -210,7 +210,7 @@ Quando este modo está ativado, vários blocos Ajuste são resolvidos simultanea
 
 #### Especificação (Spec)
 
-##### Visão geral {#visão-geral-49}
+##### Visão geral {#visão-geral-50}
 
 O bloco lógico Especificação (*Specification*, Spec) estabelece uma relação algébrica entre uma variável de origem e uma variável de destino por meio de uma expressão matemática definida pelo usuário. Ao contrário do bloco Ajuste (que itera), o bloco Especificação calcula diretamente o valor da variável de destino a partir da expressão e o atribui. Um objeto pode ser a origem ou o destino de vários blocos Especificação, por exemplo, uma corrente de energia que alimenta tanto uma estimativa de eletricidade quanto uma de calor recuperado; cada bloco roda no seu próprio ponto de cálculo.
 
@@ -268,7 +268,7 @@ Parâmetros do bloco Especificação
 
 #### Portador de Informação
 
-##### Visão geral {#visão-geral-50}
+##### Visão geral {#visão-geral-51}
 
 O bloco lógico Portador de Informação (*Information Carrier*) transfere o valor de uma propriedade de um objeto de origem para até três objetos de destino. Ele é usado para propagar informações pelo fluxograma sem precisar de uma conexão física por corrente, o que permite fluxos de dados não convencionais entre operações unitárias.
 

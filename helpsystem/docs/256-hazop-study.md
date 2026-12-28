@@ -1,6 +1,6 @@
 # HAZOP Study
 
-#### Overview {#overview-74}
+#### Overview {#overview-75}
 
 A hazard and operability study (HAZOP) goes through a plant one part at a time and asks, for each process variable, what happens if it deviates from the design intent: more pressure, less flow, no level, reverse flow. For each deviation the team writes down the causes, the consequences, the safeguards that detect or stop it, the risk, and the recommendations. The method is described in IEC 61882 \[1\], and the CCPS guidelines \[2\] and the HAZOP guide of Crawley and Tyler \[3\] describe how a team runs it.
 

@@ -7121,6 +7121,223 @@ Después de un cálculo exitoso, los siguientes resultados están disponibles en
 
 - Evaporador y condensador: LMTD, $h$ del lado del refrigerante, $h$ del lado del fluido, $U$ global, resistencia por ensuciamiento, área de transferencia de calor requerida, temperaturas terminales.
 
+#### Columna de destilación reactiva {#sec:reactive_distillation}
+
+##### Descripción general
+
+La **Columna de destilación reactiva** (*Reactive Distillation Column*) es una columna rigurosa en la que ocurren reacciones químicas en algunas de las etapas. Calcula en conjunto el equilibrio de fases, los balances de materia y energía y las reacciones de todas las etapas. Los usos típicos son las esterificaciones y las eterificaciones, en las que la columna retira los productos del líquido que reacciona y lleva la conversión más allá del equilibrio de un solo reactor.
+
+El bloque forma parte de la edición Patreon, en la interfaz clásica y en la interfaz multiplataforma. Para guardar una simulación que lo contiene se necesita una suscripción Premium o Premium+.
+
+Cada etapa contiene una fase vapor y una fase líquida en equilibrio. El modelo no calcula una segunda fase líquida.
+
+##### Conexiones y estructura
+
+
+
+
+
+
+
+| **Puerto** | **Sentido** | **Tipo** | **Descripción** |
+|:---|:---|:---|:---|
+| Alimentación 1, 2, …(*Feed*) | Entrada | Materia | Alimentaciones, cada una en la etapa indicada en el editor |
+| Carga térmica del rehervidor (*Reboiler Duty*) | Entrada | Energía | Calor suministrado por el rehervidor |
+| Destilado (*Distillate*) | Salida | Materia | Producto de cabeza |
+| Fondos (*Bottoms*) | Salida | Materia | Producto de fondo |
+| Producto lateral (*Side Product*) | Salida | Materia | Un puerto para cada extracción lateral |
+| Carga térmica del condensador (*Condenser Duty*) | Salida | Energía | Calor retirado por el condensador |
+
+
+
+Las etapas se cuentan desde la cabeza, y el número de etapas incluye el condensador y el rehervidor cuando la columna los tiene. El condensador es la etapa 1 y el rehervidor es la última etapa. El condensador puede ser total, parcial o estar ausente, y el rehervidor puede ser de caldera (kettle) o estar ausente. Una columna sin condensador necesita una alimentación líquida en la cabeza, y una columna sin rehervidor necesita una alimentación de vapor en el fondo. Las alimentaciones pueden entrar en cualquier etapa. Las extracciones laterales salen de un plato, como líquido o como vapor, con un flujo molar fijo.
+
+La presión de la primera etapa, la caída de presión del condensador y la caída de presión de la columna definen la presión de cada etapa. La caída de presión de la columna se reparte de manera uniforme desde el primer plato hasta la última etapa.
+
+##### Reacciones y zonas reactivas
+
+La columna usa las reacciones activas del conjunto de reacciones seleccionado en la pestaña **Reacciones** (*Reactions*) (Figura [8](#fig:rdc_reactions)). Las reacciones ocurren en las zonas reactivas. Una zona va de una primera a una última etapa y puede incluir el condensador y el rehervidor, y una etapa no puede pertenecer a dos zonas. Las retenciones (*holdups*) de una zona son los valores de cada una de sus etapas, de modo que una zona de diez etapas con 0.1 m<sup>3</sup> de líquido contiene 1 m<sup>3</sup> en total.
+
+
+
+
+
+
+
+| **Tipo de reacción**    | **Retención que usa**           | **Unidad**    |
+|:------------------------|:--------------------------------|:--------------|
+| Equilibrio              | ninguna                         |               |
+| Cinética, en el líquido | volumen de líquido de la etapa  | m<sup>3</sup> |
+| Cinética, en el vapor   | volumen de vapor de la etapa    | m<sup>3</sup> |
+| Catalítica heterogénea  | masa de catalizador de la etapa | kg            |
+
+
+
+Cada reacción debe ocurrir en la fase líquida o en la fase vapor. La columna no admite reacciones de conversión ni velocidades que provengan de un script de Python. Si la retención que necesita una reacción cinética o catalítica es cero, la reacción no ocurre en esa zona.
+
+Si la temperatura de una etapa está fuera del intervalo de una reacción, la columna usa las constantes del límite más cercano y muestra una advertencia.
+
+
+
+<a id="fig:rdc_reactions"></a>
+![La pestaña Reacciones (<em>Reactions</em>) del editor, con una esterificación en equilibrio en las etapas 5 a 15.](images/screens_reactive/reactions.png)
+
+*Figura 8: La pestaña Reacciones (<em>Reactions</em>) del editor, con una esterificación en equilibrio en las etapas 5 a 15.*
+
+
+
+##### Ecuaciones del modelo
+
+El modelo es el modelo de etapas de equilibrio de la destilación reactiva, revisado por Taylor y Krishna , con una eficiencia de Murphree en los platos. Las incógnitas de la etapa $j$ son su temperatura $T_j$, los flujos por componente del vapor $v_{i,j}$ y del líquido $l_{i,j}$ que salen de la etapa, y el avance $\xi_{r,j}$ de cada reacción $r$.
+
+El balance del componente $i$ incluye la cantidad que producen las reacciones:
+
+
+<a id="eq:rdc:balance"></a>
+
+\[
+l_{i,j} + v_{i,j} = f_{i,j} + \left(1-\phi^{L}_{j-1}\right) l_{i,j-1}
+  + \left(1-\phi^{V}_{j+1}\right) v_{i,j+1} + \sum_{r} \nu_{i,r}\,\xi_{r,j},\tag{159}
+\]
+
+
+donde $f_{i,j}$ es el flujo del componente en las alimentaciones de la etapa (mol/s), $\nu_{i,r}$ es su coeficiente estequiométrico, negativo para un reactivo, y $\phi^{L}$ y $\phi^{V}$ son las fracciones del líquido y del vapor que salen de la etapa como extracciones laterales. Los flujos $l$ y $v$ y los avances están en mol/s.
+
+El vapor que sale de un plato se obtiene del equilibrio y de la eficiencia de Murphree del vapor $\eta$:
+
+
+<a id="eq:rdc:murphree"></a>
+
+\[
+y_{i,j} = \eta\,K_{i,j}\,x_{i,j} + (1-\eta)\,y_{i,j+1},\tag{160}
+\]
+
+
+donde $x$ y $y$ son las fracciones molares del líquido y del vapor y $K_{i,j}$ es la relación de equilibrio que da el paquete de propiedades. El condensador y el rehervidor son etapas de equilibrio ($\eta = 1$).
+
+El balance de energía de un plato es
+
+
+<a id="eq:rdc:energy"></a>
+
+\[
+L_j h_j + V_j H_j = F_j h^{F}_j + \left(1-\phi^{L}_{j-1}\right) L_{j-1} h_{j-1}
+  + \left(1-\phi^{V}_{j+1}\right) V_{j+1} H_{j+1} - \sum_{r} \Delta H_r\,\xi_{r,j},\tag{161}
+\]
+
+
+donde $L$ y $V$ son los flujos totales de líquido y de vapor (mol/s), $h$ y $H$ son sus entalpías molares (kJ/mol), $F_j h^{F}_j$ es el flujo de entalpía de las alimentaciones (kW) y $\Delta H_r$ es el calor de reacción (kJ/mol). El calor de reacción proviene de las entalpías de formación de gas ideal a 25 °C, corregidas según la referencia de entalpía del paquete de propiedades. En el condensador y en el rehervidor, la especificación ocupa el lugar de esta ecuación, y el balance da entonces la carga térmica.
+
+Una reacción cinética, o una catalítica heterogénea, da una ecuación en cada etapa reactiva:
+
+
+<a id="eq:rdc:rate"></a>
+
+\[
+\xi_{r,j} = \frac{R_{r,j}\,W_j}{\left|\nu_{b,r}\right|},\tag{162}
+\]
+
+
+donde $R_{r,j}$ es la velocidad de reacción del compuesto base $b$, en mol/(m<sup>3</sup> s) o mol/(kg s), y $W_j$ es la retención de la etapa, en m<sup>3</sup> o kg. Para una reacción en equilibrio, la ecuación es
+
+
+<a id="eq:rdc:equilibrium"></a>
+
+\[
+\prod_{i} a_{i,j}^{\,\nu_{i,r}} = K_{r}\left(T_j\right),\tag{163}
+\]
+
+
+donde $K_r$ es la constante de equilibrio y $a_{i,j}$ es la cantidad del compuesto en la base de la reacción (actividad, fugacidad, fracción molar o másica, concentración o presión parcial). Una constante calculada a partir de las energías de Gibbs de formación siempre se usa con fugacidades divididas por 1 atm, cualquiera que sea la base de la reacción.
+
+##### Especificaciones
+
+El condensador y el rehervidor llevan una especificación cada uno:
+
+- la relación de reflujo (condensador) o la relación de rehervido (rehervidor);
+
+- el flujo molar o el flujo másico del producto;
+
+- la fracción molar o la fracción másica de un compuesto en el producto;
+
+- el flujo molar de un compuesto en el producto;
+
+- la recuperación de un compuesto, en % de su alimentación total;
+
+- la carga térmica;
+
+- la temperatura.
+
+Los flujos del destilado y del fondo no se pueden especificar a la vez. La recuperación no está disponible para un compuesto que solo producen las reacciones, porque ese compuesto no está en la alimentación. En su lugar, use su flujo molar o su fracción.
+
+##### Cómo se resuelve la columna
+
+El método de Newton resuelve en conjunto las ecuaciones de todas las etapas. Una columna nueva se resuelve primero sin reacciones, con las especificaciones de pureza, recuperación, carga térmica y temperatura reemplazadas por una relación o por un flujo de producto. Después, las reacciones van de cero a su valor completo en pasos, y al final las especificaciones pasan a los valores del usuario. Si este camino no llega a una solución, la columna lo repite a partir de un perfil en el que la mayor parte de los reactivos ya está convertida.
+
+La pestaña **Parámetros** (*Parameters*) tiene el número máximo de iteraciones, la tolerancia y el tiempo máximo de un cálculo, que es de 60 s a menos que usted lo cambie.
+
+##### Múltiples estados estacionarios
+
+Una columna reactiva puede tener más de un estado estacionario para las mismas especificaciones, y el perfil inicial decide cuál de ellos encuentra el solver. Dos opciones de la pestaña **Parámetros** (*Parameters*) lo controlan:
+
+- **Partir de la última solución** (*Start from the last solution*): el cálculo parte del último perfil convergido, de modo que la columna permanece en el mismo estado estacionario mientras sea posible.
+
+- **Conversión supuesta al inicio** (*Conversion assumed at the start*): cuando el cálculo no parte de la última solución, el perfil inicial supone esta conversión de los reactivos. Con cero, el cálculo parte de la columna sin reacciones.
+
+Si sospecha que la columna tiene otro estado estacionario, desactive la primera opción y pruebe otros valores de la segunda.
+
+##### Resultados y gráficos
+
+La pestaña **Resultados** (*Results*) da los productos, las cargas térmicas, la conversión de los reactivos, los avances de las reacciones, el error del balance de masa y el registro del solver. La pestaña **Perfiles** (*Profiles*) (Figura [9](#fig:rdc_profiles)) tiene los gráficos y una tabla con los valores de cada etapa.
+
+Un objeto de gráfico (*Chart Object*) en el diagrama de flujo puede mostrar los mismos gráficos: la temperatura, la presión, el flujo de vapor, el flujo de líquido, ambos flujos juntos, la composición del líquido, la composición del vapor y los avances de las reacciones. Las etapas están en el eje vertical, con la etapa 1 en la parte superior, como en los gráficos de la columna de destilación rigurosa.
+
+
+
+<a id="fig:rdc_profiles"></a>
+![La pestaña Perfiles (<em>Profiles</em>), con el perfil de temperatura de una columna de acetato de etilo de 20 etapas.](images/screens_reactive/profiles.png)
+
+*Figura 9: La pestaña Perfiles (<em>Profiles</em>), con el perfil de temperatura de una columna de acetato de etilo de 20 etapas.*
+
+
+
+##### Validación
+
+La Tabla [9](#tab:rdc_mtbe) compara el bloque con el Ejemplo 11.9 de Seader y Henley , una columna de 17 etapas que produce metil terc-butil éter (MTBE) a partir de isobuteno y metanol. Los autores la resolvieron con RADFRAC. Ambos cálculos usan los mismos parámetros de UNIQUAC. El libro calcula el vapor con la ecuación de Redlich-Kwong y DWSIM lo toma como ideal en este caso, y las presiones de vapor provienen de bases de datos diferentes.
+
+
+
+<a id="tab:rdc_mtbe"></a>
+
+
+
+| Magnitud                      | Libro        | DWSIM       |
+|:------------------------------|:-------------|:------------|
+| Conversión de isobuteno       | 95.6 %       | 97.4 %      |
+| MTBE en el fondo              | 186.74 mol/s | 190.4 mol/s |
+| Carga térmica del condensador | 53.2 MW      | 51.8 MW     |
+| Carga térmica del rehervidor  | 40.4 MW      | 39.4 MW     |
+| Temperatura del condensador   | 347 K        | 348.3 K     |
+| Temperatura del rehervidor    | 420 K        | 420.1 K     |
+
+Tabla 9: Columna de MTBE de Seader y Henley, Ejemplo 11.9: 11 bar, relación de reflujo de 7, flujo de fondo de 197 mol/s, reacción en las etapas 4 a 11.
+
+
+
+La misma columna tiene dos estados estacionarios. Cuando la alimentación de metanol pasa de la etapa 11 a la etapa 12, la conversión en DWSIM cae de 95.4 % a 0.3 %, y el libro informa la caída en el mismo lugar. Cuando la alimentación vuelve a subir, la conversión alta regresa en la etapa 4 en DWSIM y en la etapa 9 en el libro.
+
+Una columna de acetato de etilo de 11 etapas con una reacción cinética, uno de los ejemplos que se instalan con ChemSep 8, da temperaturas de etapa que difieren en 0.04 K como máximo y velocidades de reacción que difieren en 0.7 % como máximo de los valores guardados en el ejemplo. Una etapa adiabática con la reacción en equilibrio da una temperatura que difiere en 0.02 K como máximo de la del reactor de Gibbs de DWSIM.
+
+##### Alcance y límites
+
+- La columna calcula una sola fase líquida. Si el líquido se separa en dos en algunas etapas, los resultados no lo representan.
+
+- Las etapas son etapas de equilibrio con una eficiencia. El bloque no calcula velocidades de transferencia de masa ni la difusión dentro de un catalizador, por lo que un factor de efectividad debe incluirse en la expresión de velocidad.
+
+- El bloque funciona en estado estacionario y no tiene un modelo dinámico.
+
+- El bloque no se ha comparado con datos experimentales, ni con un caso que tenga una reacción en la fase vapor.
+
 #### Aeroenfriador 2 {#sec:aircooler2}
 
 ##### Descripción general. {#descripción-general.}
@@ -7154,7 +7371,7 @@ El flujo volumétrico real de aire es proporcional a la velocidad del ventilador
 
 \[
 \dot{V}_{\mathrm{air}} = \dot{V}_{\mathrm{ref}}
-        \frac{N_{\mathrm{actual}}}{N_{\mathrm{ref}}}\tag{159}
+        \frac{N_{\mathrm{actual}}}{N_{\mathrm{ref}}}\tag{164}
 \]
 
 
@@ -7178,7 +7395,7 @@ Todos los modos usan las ecuaciones fundamentales de los intercambiadores de cal
 <a id="eq:ac_UAFLMTD"></a>
 
 \[
-Q = U A F \,\Delta T_{\mathrm{lm}}\tag{160}
+Q = U A F \,\Delta T_{\mathrm{lm}}\tag{165}
 \]
 
 
@@ -7188,7 +7405,7 @@ Q = U A F \,\Delta T_{\mathrm{lm}}\tag{160}
 
 \[
 Q = -\dot{m}_h \bigl(h_{h,\mathrm{out}} - h_{h,\mathrm{in}}\bigr)
-      =  \dot{m}_c \bigl(h_{c,\mathrm{out}} - h_{c,\mathrm{in}}\bigr)\tag{161}
+      =  \dot{m}_c \bigl(h_{c,\mathrm{out}} - h_{c,\mathrm{in}}\bigr)\tag{166}
 \]
 
 
@@ -7206,7 +7423,7 @@ La diferencia de temperatura media logarítmica para flujo en contracorriente es
         \frac{(T_{h,\mathrm{in}}-T_{c,\mathrm{out}})
             - (T_{h,\mathrm{out}}-T_{c,\mathrm{in}})}
              {\ln\!\dfrac{T_{h,\mathrm{in}}-T_{c,\mathrm{out}}}
-                         {T_{h,\mathrm{out}}-T_{c,\mathrm{in}}}}\tag{162}
+                         {T_{h,\mathrm{out}}-T_{c,\mathrm{in}}}}\tag{167}
 \]
 
 
@@ -7219,7 +7436,7 @@ El factor de corrección $F$ tiene en cuenta la geometría de varios pasos (1 pa
 R = \frac{T_{h,\mathrm{in}}-T_{h,\mathrm{out}}}
              {T_{c,\mathrm{out}}-T_{c,\mathrm{in}}}, \qquad
     P = \frac{T_{c,\mathrm{out}}-T_{c,\mathrm{in}}}
-             {T_{h,\mathrm{in}}-T_{c,\mathrm{in}}}\tag{163}
+             {T_{h,\mathrm{in}}-T_{c,\mathrm{in}}}\tag{168}
 \]
 
 
@@ -7231,7 +7448,7 @@ y la variable auxiliar $S = \dfrac{(1-RP)/(1-P)-1}{(1-RP)/(1-P)-R}$, el factor d
 \[
 F = \frac{\sqrt{R^2+1}\ln\!\dfrac{1-S}{1-RS}}
              {(R-1)\ln\!\dfrac{2-S\!\left(R+1-\sqrt{R^2+1}\right)}
-                              {2-S\!\left(R+1+\sqrt{R^2+1}\right)}}\tag{164}
+                              {2-S\!\left(R+1+\sqrt{R^2+1}\right)}}\tag{169}
 \]
 
 
@@ -7248,7 +7465,7 @@ El coeficiente interno de transferencia de calor $h_i$ (W m$^{-2}$ K$^{-1}$)
 \[
 h_i = \frac{k_h}{D_i}\,
           \frac{(f/8)(Re_t - 1000)\,Pr_t}
-               {1 + 12.7\sqrt{f/8}\,(Pr_t^{2/3}-1)}\tag{165}
+               {1 + 12.7\sqrt{f/8}\,(Pr_t^{2/3}-1)}\tag{170}
 \]
 
 
@@ -7262,7 +7479,7 @@ El factor de fricción de Darcy del lado de los tubos $f$ se calcula con una apr
 
 \[
 \Delta P_{\mathrm{tube}} = f\,\frac{L\,n_{\mathrm{pass}}}{D_i}
-        \,\frac{\rho_h u_t^2}{2}\tag{166}
+        \,\frac{\rho_h u_t^2}{2}\tag{171}
 \]
 
 
@@ -7276,7 +7493,7 @@ El coeficiente externo de transferencia de calor (lado del aire) $h_e$ (W m$^{
 <a id="eq:ac_he"></a>
 
 \[
-\frac{h_e D_e}{k_c} = 0.287\,Re_e^{0.61}\,Pr_c^{1/3}\tag{167}
+\frac{h_e D_e}{k_c} = 0.287\,Re_e^{0.61}\,Pr_c^{1/3}\tag{172}
 \]
 
 
@@ -7293,7 +7510,7 @@ El coeficiente global de transferencia de calor referido al área externa es
 \frac{1}{U} = \frac{D_e}{h_i D_i}
                 + r_f \frac{D_e}{D_i}
                 + \frac{D_e}{2k_t}\ln\frac{D_e}{D_i}
-                + \frac{1}{h_e}\tag{168}
+                + \frac{1}{h_e}\tag{173}
 \]
 
 
@@ -7306,7 +7523,7 @@ donde $r_f$ (m$^2$ K W$^{-1}$) es la resistencia por ensuciamiento del lado 
 <a id="eq:ac_area"></a>
 
 \[
-A = N_{\mathrm{tubes}}\,\pi D_e (L - 2D_e)\tag{169}
+A = N_{\mathrm{tubes}}\,\pi D_e (L - 2D_e)\tag{174}
 \]
 
 
@@ -7318,7 +7535,7 @@ Cuando se especifica $UA$, las temperaturas de salida se obtienen a partir del n
 <a id="eq:ac_ntu"></a>
 
 \[
-P = \frac{1 - \exp[(R-1)\,NTU]}{1 - R\exp[(R-1)\,NTU]}\tag{170}
+P = \frac{1 - \exp[(R-1)\,NTU]}{1 - R\exp[(R-1)\,NTU]}\tag{175}
 \]
 
 
@@ -7412,7 +7629,7 @@ La trayectoria de evaporación se divide en $N_{\mathrm{steps}}$ intervalos. En 
 <a id="eq:ffe_dQ"></a>
 
 \[
-\delta Q_i = \dot{m}\,(h_i - h_{i-1})\tag{171}
+\delta Q_i = \dot{m}\,(h_i - h_{i-1})\tag{176}
 \]
 
 
@@ -7423,7 +7640,7 @@ y la carga térmica total es
 
 \[
 Q = \sum_{i=1}^{N_{\mathrm{steps}}} \delta Q_i
-      = \dot{m}\,(h_{\mathrm{out}} - h_{\mathrm{in}})\tag{172}
+      = \dot{m}\,(h_{\mathrm{out}} - h_{\mathrm{in}})\tag{177}
 \]
 
 
@@ -7433,7 +7650,7 @@ La presión disminuye linealmente a lo largo del tubo:
 <a id="eq:ffe_P"></a>
 
 \[
-P_i = P_{\mathrm{in}} - \frac{\Delta P_{\mathrm{tube}}}{N_{\mathrm{steps}}}\,i\tag{173}
+P_i = P_{\mathrm{in}} - \frac{\Delta P_{\mathrm{tube}}}{N_{\mathrm{steps}}}\,i\tag{178}
 \]
 
 
@@ -7447,9 +7664,9 @@ Después de la integración, la corriente de salida se divide según la fracció
 \[
 \begin{align}
     \dot{m}_{\mathrm{vapour}} &= \dot{m}\,\psi_v
-    \tag{174}\\
+    \tag{179}\\
     \dot{m}_{\mathrm{liquid}} &= \dot{m}\,(1 - \psi_v)
-    \tag{175}
+    \tag{180}
 \end{align}
 \]
 
@@ -7493,7 +7710,7 @@ Hasta 6 entradas de energía; 1 salida de energía.
 <a id="eq:emix"></a>
 
 \[
-\dot{E}_{\mathrm{out}} = \sum_{i=1}^{N} \dot{E}_i\tag{176}
+\dot{E}_{\mathrm{out}} = \sum_{i=1}^{N} \dot{E}_i\tag{181}
 \]
 
 
@@ -7517,7 +7734,7 @@ El **Energy Splitter** divide una corriente de energía de entrada en hasta tres
 <a id="eq:esplit_ratio"></a>
 
 \[
-\dot{E}_i = r_i\,\dot{E}_{\mathrm{in}}\tag{177}
+\dot{E}_i = r_i\,\dot{E}_{\mathrm{in}}\tag{182}
 \]
 
 
@@ -7533,7 +7750,7 @@ El **Energy Splitter** divide una corriente de energía de entrada en hasta tres
                   \dot{E}_3 &= \dot{E}_{\mathrm{in}}
                                - \dot{E}_{1,\mathrm{spec}}
                                - \dot{E}_{2,\mathrm{spec}}
-                  \tag{178}
+                  \tag{183}
     \end{align}
 \]
 
@@ -7577,7 +7794,7 @@ La regla de enrutamiento es:
         0 & \text{otherwise}
     \end{cases}
     \quad
-    \dot{E}_{\mathrm{out\,2}} = \dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{out\,1}}\tag{179}
+    \dot{E}_{\mathrm{out\,2}} = \dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{out\,1}}\tag{184}
 \]
 
 
@@ -7629,7 +7846,7 @@ El **Interruptor de corriente de materia** (*Material Stream Switch*) envía una
     \text{Outlet 2} \leftarrow \begin{cases}
         \text{zero flow}    & \text{if expression is TRUE} \\
         \text{inlet stream} & \text{otherwise}
-    \end{cases}\tag{180}
+    \end{cases}\tag{185}
 \]
 
 
@@ -7684,7 +7901,7 @@ El **Asignador de corrientes de materia** (*Material Stream Mapper*) copia una c
                       \dot{n}_{c,\mathrm{spec}} M_c & \text{(Molar Flow mode)} \\
                       \dot{m}_c^{\mathrm{in}} \times v_c/100 &
                                   \text{(Percentage of Source mode)}
-                  \end{cases}\tag{181}
+                  \end{cases}\tag{186}
 \]
 
 
@@ -7699,7 +7916,7 @@ El **Asignador de corrientes de materia** (*Material Stream Mapper*) copia una c
 \dot{m}_{c_2}^{\mathrm{out}} \mathrel{+}=
                       \dot{m}_{c_1}^{\mathrm{in}},
                   \qquad
-                  \dot{m}_{c_1}^{\mathrm{out}} = 0\tag{182}
+                  \dot{m}_{c_1}^{\mathrm{out}} = 0\tag{187}
 \]
 
 
@@ -7750,7 +7967,7 @@ La corriente de salida es una copia directa de la corriente de entrada ($\text{o
 
 1.  **Aeroenfriador 2, suposición de aire puro**: el fluido del lado frío se trata como 100 % aire con el paquete de propiedades de Raoult. El modelo no admite aire húmedo ni otros medios de enfriamiento.
 
-2.  **Aeroenfriador 2, sin modelo de aletas**: el modelo actual calcula el área de la superficie externa del tubo liso (Ec. [169](#eq:ac_area)) y no tiene en cuenta las superficies extendidas (aletas). Si los usuarios tienen tubos aleteados, deben aplicar externamente a $A$ una corrección equivalente por eficiencia de aleta.
+2.  **Aeroenfriador 2, sin modelo de aletas**: el modelo actual calcula el área de la superficie externa del tubo liso (Ec. [174](#eq:ac_area)) y no tiene en cuenta las superficies extendidas (aletas). Si los usuarios tienen tubos aleteados, deben aplicar externamente a $A$ una corrección equivalente por eficiencia de aleta.
 
 3.  **Aeroenfriador 2, corrección por flujo cruzado**: el factor de corrección $F$ se deduce para una disposición de una carcasa y dos pasos por los tubos. Otras configuraciones requieren un ajuste manual de $F$.
 
@@ -7766,7 +7983,7 @@ La corriente de salida es una copia directa de la corriente de entrada ($\text{o
 
 #### Reactor de polimerización por radicales libres
 
-##### Descripción general {#descripción-general-9}
+##### Descripción general {#descripción-general-10}
 
 El **Reactor de polimerización** (*Polymerization Reactor*) modela una polimerización por radicales libres homogénea e isotérmica de uno o dos monómeros. Resuelve los balances de población en estado estacionario o transitorios por el *método de los momentos* e informa la conversión del monómero, las masas molares promedio en número y en peso ($M_n$, $M_w$), el índice de polidispersidad (PDI) y, para dos monómeros, la composición del copolímero. Un mismo recipiente puede operarse de cuatro formas:
 
@@ -7809,12 +8026,12 @@ Cada constante de velocidad tiene la forma de Arrhenius $k = A\,\exp(-E/RT)$, co
 \[
 \begin{align}
     \text{Initiation:}    &\quad \ce{I ->[k_d] 2R^{.}}, \qquad
-                                  \ce{R^{.} + M ->[k_i] P_1^{.}} \tag{183}\\
-    \text{Propagation:}   &\quad \ce{P_n^{.} + M ->[k_p] P_{n+1}^{.}} \tag{184}\\
+                                  \ce{R^{.} + M ->[k_i] P_1^{.}} \tag{188}\\
+    \text{Propagation:}   &\quad \ce{P_n^{.} + M ->[k_p] P_{n+1}^{.}} \tag{189}\\
     \text{Termination:}   &\quad \ce{P_n^{.} + P_m^{.} ->[k_{tc}] D_{n+m}}, \quad
-                                  \ce{P_n^{.} + P_m^{.} ->[k_{td}] D_n + D_m} \tag{185}\\
+                                  \ce{P_n^{.} + P_m^{.} ->[k_{td}] D_n + D_m} \tag{190}\\
     \text{Transfer:}      &\quad \ce{P_n^{.} + M ->[k_{trM}] D_n + P_1^{.}}, \quad
-                                  \ce{P_n^{.} + S ->[k_{trS}] D_n + P_1^{.}} \tag{186}
+                                  \ce{P_n^{.} + S ->[k_{trS}] D_n + P_1^{.}} \tag{191}
 \end{align}
 \]
 
@@ -7829,7 +8046,7 @@ La concentración de radicales vivos se obtiene con la suposición de estado cua
 <a id="eq:poly_mu0"></a>
 
 \[
-\mu_0 = \sqrt{\frac{f\,k_d\,[I]}{k_t}}\tag{187}
+\mu_0 = \sqrt{\frac{f\,k_d\,[I]}{k_t}}\tag{192}
 \]
 
 
@@ -7843,7 +8060,7 @@ En un reactor perfectamente mezclado de volumen $V$ alimentado a un caudal volum
 <a id="eq:poly_initiator"></a>
 
 \[
-[I] = \frac{[I]_{\mathrm{in}}}{1 + k_d\,\theta}\tag{188}
+[I] = \frac{[I]_{\mathrm{in}}}{1 + k_d\,\theta}\tag{193}
 \]
 
 
@@ -7857,7 +8074,7 @@ y el monómero, que se consume por propagación y por transferencia al monómero
     \qquad
     X = 1 - \frac{[M]}{[M]_{\mathrm{in}}},
     \qquad
-    R_p = k_p\,\mu_0\,[M]\tag{189}
+    R_p = k_p\,\mu_0\,[M]\tag{194}
 \]
 
 
@@ -7873,7 +8090,7 @@ Con el cierre de distribución más probable (exacto en el límite de cadenas la
 \[
 \alpha = \frac{k_p\,[M]}{k_p\,[M] + \Psi},
     \qquad
-    \Psi = k_t\,\mu_0 + k_{trM}\,[M] + k_{trS}\,[S]\tag{190}
+    \Psi = k_t\,\mu_0 + k_{trM}\,[M] + k_{trS}\,[S]\tag{195}
 \]
 
 
@@ -7885,7 +8102,7 @@ donde $\Psi$ es la velocidad total de detención de cadenas. Los dos primeros mo
 \[
 \mu_1 = \frac{\mu_0}{1-\alpha},
     \qquad
-    \mu_2 = \frac{\mu_0\,(1+\alpha)}{(1-\alpha)^2}\tag{191}
+    \mu_2 = \frac{\mu_0\,(1+\alpha)}{(1-\alpha)^2}\tag{196}
 \]
 
 
@@ -7897,11 +8114,11 @@ Las cadenas muertas se generan por terminación y por transferencia. Si se escri
 \[
 \begin{align}
     G_0 &= \tau\,\mu_0 + \left(k_{td} + \tfrac{1}{2}k_{tc}\right)\mu_0^2
-    \tag{192}\\
+    \tag{197}\\
     G_1 &= \tau\,\mu_1 + k_t\,\mu_0\,\mu_1
-    \tag{193}\\
+    \tag{198}\\
     G_2 &= \tau\,\mu_2 + k_t\,\mu_0\,\mu_2 + k_{tc}\,\mu_1^2
-    \tag{194}
+    \tag{199}
 \end{align}
 \]
 
@@ -7912,7 +8129,7 @@ El factor $\tfrac{1}{2}k_{tc}$ en $G_0$ cuenta una cadena muerta por cada evento
 <a id="eq:poly_deadmoments"></a>
 
 \[
-\lambda_k = \theta\,G_k\tag{195}
+\lambda_k = \theta\,G_k\tag{200}
 \]
 
 
@@ -7926,7 +8143,7 @@ M_n = M_0\,\frac{\lambda_1}{\lambda_0},
     \qquad
     M_w = M_0\,\frac{\lambda_2}{\lambda_1},
     \qquad
-    \mathrm{PDI} = \frac{\lambda_0\,\lambda_2}{\lambda_1^2}\tag{196}
+    \mathrm{PDI} = \frac{\lambda_0\,\lambda_2}{\lambda_1^2}\tag{201}
 \]
 
 
@@ -7942,7 +8159,7 @@ Con un segundo monómero, el reactor usa el modelo terminal, en el que la reacti
 \[
 r_1 = \frac{k_{p,11}}{k_{p,12}},
     \qquad
-    r_2 = \frac{k_{p,22}}{k_{p,21}}\tag{197}
+    r_2 = \frac{k_{p,22}}{k_{p,21}}\tag{202}
 \]
 
 
@@ -7952,7 +8169,7 @@ La fracción de radicales que terminan en el monómero 1 se obtiene del estado 
 <a id="eq:poly_phi"></a>
 
 \[
-\phi_1 = \frac{k_{p,21}\,[M_1]}{k_{p,21}\,[M_1] + k_{p,12}\,[M_2]}\tag{198}
+\phi_1 = \frac{k_{p,21}\,[M_1]}{k_{p,21}\,[M_1] + k_{p,12}\,[M_2]}\tag{203}
 \]
 
 
@@ -7963,11 +8180,11 @@ y la composición instantánea del copolímero es la ecuación de Mayo-Lewis
 
 \[
 F_1 = \frac{r_1 f_1^2 + f_1 f_2}
-               {r_1 f_1^2 + 2 f_1 f_2 + r_2 f_2^2}\tag{199}
+               {r_1 f_1^2 + 2 f_1 f_2 + r_2 f_2^2}\tag{204}
 \]
 
 
-donde $f_i = [M_i]/([M_1]+[M_2])$ es la fracción molar del monómero y $F_1$ es la fracción molar del monómero 1 en el copolímero formado. El reactor obtiene $F_1$ directamente de las velocidades de consumo de los monómeros, por lo que es idéntica a la Ec. [199](#eq:poly_mayolewis) por construcción.
+donde $f_i = [M_i]/([M_1]+[M_2])$ es la fracción molar del monómero y $F_1$ es la fracción molar del monómero 1 en el copolímero formado. El reactor obtiene $F_1$ directamente de las velocidades de consumo de los monómeros, por lo que es idéntica a la Ec. [204](#eq:poly_mayolewis) por construcción.
 
 ###### Masa molar por el método pseudocinético
 
@@ -7977,11 +8194,11 @@ Los promedios de la masa molar se obtienen al tratar la copolimerización como u
 <a id="eq:poly_mbar"></a>
 
 \[
-\bar{M} = F_1\,M_{0,1} + (1 - F_1)\,M_{0,2}\tag{200}
+\bar{M} = F_1\,M_{0,1} + (1 - F_1)\,M_{0,2}\tag{205}
 \]
 
 
-Las Ecuaciones [190](#eq:poly_alpha)–[196](#eq:poly_mnmw) se aplican entonces con $k_p \to \bar{k}_p$, $M_0 \to \bar{M}$ y los términos de transferencia construidos a partir de las constantes promediadas. La transferencia de cadena y el efecto gel no cambian las relaciones de reactividad, por lo que la composición y la masa molar están desacopladas: la composición siempre sigue la Ec. [199](#eq:poly_mayolewis), mientras que la transferencia y el efecto gel actúan solo sobre la longitud de la cadena.
+Las Ecuaciones [195](#eq:poly_alpha)–[201](#eq:poly_mnmw) se aplican entonces con $k_p \to \bar{k}_p$, $M_0 \to \bar{M}$ y los términos de transferencia construidos a partir de las constantes promediadas. La transferencia de cadena y el efecto gel no cambian las relaciones de reactividad, por lo que la composición y la masa molar están desacopladas: la composición siempre sigue la Ec. [204](#eq:poly_mayolewis), mientras que la transferencia y el efecto gel actúan solo sobre la longitud de la cadena.
 
 ##### Efecto gel (Trommsdorff) {#sec:poly_gel}
 
@@ -7991,7 +8208,7 @@ A conversión elevada, el medio se espesa y la terminación de las cadenas pasa 
 <a id="eq:poly_gel"></a>
 
 \[
-g(X) = \exp\!\left[-\left(c_1 X + c_2 X^2 + c_3 X^3\right)\right]\tag{201}
+g(X) = \exp\!\left[-\left(c_1 X + c_2 X^2 + c_3 X^3\right)\right]\tag{206}
 \]
 
 
@@ -8005,7 +8222,7 @@ Un reactor de flujo pistón (o, de forma equivalente, un reactor por lotes, si e
 <a id="eq:poly_cumcomp"></a>
 
 \[
-F_1^{\mathrm{cum}} = \frac{\Psi_1}{\Psi_1 + \Psi_2}\tag{202}
+F_1^{\mathrm{cum}} = \frac{\Psi_1}{\Psi_1 + \Psi_2}\tag{207}
 \]
 
 
@@ -8027,11 +8244,11 @@ El calor liberado por la polimerización es proporcional al monómero convertido
 <a id="eq:poly_qgen"></a>
 
 \[
-\dot{Q}_{\mathrm{gen}} = \dot{n}_{\mathrm{conv}}\,(-\Delta H_p)\tag{203}
+\dot{Q}_{\mathrm{gen}} = \dot{n}_{\mathrm{conv}}\,(-\Delta H_p)\tag{208}
 \]
 
 
-donde $\dot{n}_{\mathrm{conv}}$ es la velocidad molar de monómero incorporado a las cadenas (ambos monómeros en el modo de copolímero) y $\Delta H_p < 0$ es el calor de polimerización por mol de monómero. En la operación isotérmica o de temperatura de salida, la carga térmica mantiene el reactor a la temperatura fijada, $\dot{Q} = \dot{m}\,c_p\,(T_r - T_{\mathrm{in}}) - \dot{Q}_{\mathrm{gen}}$ (negativa cuando se extrae calor, el caso habitual de una polimerización exotérmica). En la operación adiabática no se extrae calor, y el aumento de temperatura y la conversión están acoplados mediante la Ec. [203](#eq:poly_qgen) y las constantes de Arrhenius; se resuelven juntos hasta un punto fijo.
+donde $\dot{n}_{\mathrm{conv}}$ es la velocidad molar de monómero incorporado a las cadenas (ambos monómeros en el modo de copolímero) y $\Delta H_p < 0$ es el calor de polimerización por mol de monómero. En la operación isotérmica o de temperatura de salida, la carga térmica mantiene el reactor a la temperatura fijada, $\dot{Q} = \dot{m}\,c_p\,(T_r - T_{\mathrm{in}}) - \dot{Q}_{\mathrm{gen}}$ (negativa cuando se extrae calor, el caso habitual de una polimerización exotérmica). En la operación adiabática no se extrae calor, y el aumento de temperatura y la conversión están acoplados mediante la Ec. [208](#eq:poly_qgen) y las constantes de Arrhenius; se resuelven juntos hasta un punto fijo.
 
 ###### Balance de masa
 
@@ -8066,13 +8283,13 @@ Cada constante se introduce como un factor preexponencial $A$ y una energía de 
 
 ###### Efecto gel y distribución
 
-El modelo de gel está desactivado de forma predeterminada. Cuando se activa, el usuario suministra los coeficientes de terminación $c_1$, $c_2$, $c_3$ (y, opcionalmente, los coeficientes de propagación) de la Ec. [201](#eq:poly_gel). La emisión de la distribución se controla con el número de cortes y la forma de la distribución.
+El modelo de gel está desactivado de forma predeterminada. Cuando se activa, el usuario suministra los coeficientes de terminación $c_1$, $c_2$, $c_3$ (y, opcionalmente, los coeficientes de propagación) de la Ec. [206](#eq:poly_gel). La emisión de la distribución se controla con el número de cortes y la forma de la distribución.
 
 ##### Supuestos y limitaciones
 
 1.  **Medio homogéneo e isotérmico**: el contenido del reactor es una sola fase perfectamente mezclada (CSTR, semicontinuo, dinámico) o una corriente en flujo pistón (PFR), a una temperatura uniforme. El modelo no representa las polimerizaciones en emulsión, en suspensión ni por precipitación.
 
-2.  **Radicales en estado cuasiestacionario**: la población de radicales vivos sigue la Ec. [187](#eq:poly_mu0); se supone que la vida de los radicales es mucho más corta que el tiempo del reactor o del paso.
+2.  **Radicales en estado cuasiestacionario**: la población de radicales vivos sigue la Ec. [192](#eq:poly_mu0); se supone que la vida de los radicales es mucho más corta que el tiempo del reactor o del paso.
 
 3.  **Cierre de cadenas largas / más probable**: los momentos de los radicales vivos se cierran con la distribución más probable, exacta en el límite de cadenas largas.
 
@@ -8080,7 +8297,7 @@ El modelo de gel está desactivado de forma predeterminada. Cuando se activa, el
 
 5.  **Densidad constante**: el flujo volumétrico (y, en semicontinuo, el volumen retenido) es aditivo en la alimentación; se desprecia el cambio de volumen por la reacción.
 
-6.  **Efecto gel empírico**: los factores de gel y vítreo son una correlación empírica en la conversión (Ec. [201](#eq:poly_gel)); los coeficientes son específicos de cada sistema y se deben ajustar a datos.
+6.  **Efecto gel empírico**: los factores de gel y vítreo son una correlación empírica en la conversión (Ec. [206](#eq:poly_gel)); los coeficientes son específicos de cada sistema y se deben ajustar a datos.
 
 ##### Procedimiento de solución numérica
 
@@ -8090,15 +8307,15 @@ El modelo de gel está desactivado de forma predeterminada. Cuando se activa, el
 
 3.  Se resuelve la cinética a $T_r$:
 
-    1.  *CSTR:* los balances en forma cerrada (Ecs. [188](#eq:poly_initiator)–[195](#eq:poly_deadmoments)), con un punto fijo externo para los factores de gel y, en el modo de copolímero, una iteración interna para los balances acoplados de los monómeros.
+    1.  *CSTR:* los balances en forma cerrada (Ecs. [193](#eq:poly_initiator)–[200](#eq:poly_deadmoments)), con un punto fijo externo para los factores de gel y, en el modo de copolímero, una iteración interna para los balances acoplados de los monómeros.
 
     2.  *PFR / por lotes:* se integran los balances a lo largo del tiempo de residencia por Runge-Kutta.
 
     3.  *Semicontinuo / dinámico:* se integran en el tiempo los balances de cantidades totales, y se añade la alimentación en cada paso.
 
-4.  Se forman $M_n$, $M_w$, el PDI (Ec. [196](#eq:poly_mnmw)) y, en el modo de copolímero, la composición (Ec. [199](#eq:poly_mayolewis) o [202](#eq:poly_cumcomp)).
+4.  Se forman $M_n$, $M_w$, el PDI (Ec. [201](#eq:poly_mnmw)) y, en el modo de copolímero, la composición (Ec. [204](#eq:poly_mayolewis) o [207](#eq:poly_cumcomp)).
 
-5.  Se aplica el balance de energía (Ec. [203](#eq:poly_qgen)) y se fija la carga térmica.
+5.  Se aplica el balance de energía (Ec. [208](#eq:poly_qgen)) y se fija la carga térmica.
 
 6.  Se escribe la salida: monómero(s) e iniciador sin reaccionar, más el polímero (el monómero que reaccionó y el iniciador consumido, y el polímero de la alimentación con su propia masa) como un compuesto agrupado a $M_n$ o como la distribución emitida.
 
@@ -8122,7 +8339,7 @@ Una polimerización de estireno en masa iniciada con AIBN a 60 °C en un CSTR 
 
 #### Despresurización de recipientes (blowdown) {#sec:vessel_depressurization}
 
-##### Descripción general {#descripción-general-10}
+##### Descripción general {#descripción-general-11}
 
 La herramienta **Despresurización de recipientes** (*Vessel Depressurization*) (menú Dinámica (*Dynamics*), tanto en la interfaz clásica como en la multiplataforma) calcula la historia de la presión, la temperatura, el flujo liberado y la temperatura de la pared de un recipiente que se despresuriza a través de un orificio de restricción o de una válvula de blowdown, o que está expuesto a un incendio de charco mientras alivia. Responde a las preguntas que plantea un estudio de despresurización en el sentido de la norma API Standard 521 : cuánto tarda el recipiente en llegar a una presión objetivo, cuáles son las temperaturas mínimas del fluido y del metal (la verificación de la temperatura mínima de diseño del metal), qué caudal de alivio impone un incendio y cuánto se calienta el metal no mojado.
 
@@ -8150,7 +8367,7 @@ y, con la propiedad **Rigorous Energy Balance (UV)** activada, la energía inter
 U_{1} = m_{0}\,h_{0} - P_{0}\,V
             + \sum_{\text{in}} \dot{m}_{i} h_{i}\,\Delta t
             - \sum_{\text{out}} \dot{m}_{o} h_{o}\,\Delta t
-            + Q\,\Delta t .\tag{204}
+            + Q\,\Delta t .\tag{209}
 \]
 
 
@@ -8175,7 +8392,7 @@ La válvula de blowdown es un bloque Válvula (*Valve*) en modo $K_v$ con la opc
 G(P_{t}) = \frac{\sqrt{2\,\left[h_{0} - h(P_{t}, s_{0})\right]}}
                     {v(P_{t}, s_{0})} ,
     \qquad
-    \dot{m} = C_d\,\frac{\pi d^{2}}{4}\,\max_{P_{2} \le P_{t} \le P_{1}} G(P_{t}) ,\tag{205}
+    \dot{m} = C_d\,\frac{\pi d^{2}}{4}\,\max_{P_{2} \le P_{t} \le P_{1}} G(P_{t}) ,\tag{210}
 \]
 
 
@@ -8195,7 +8412,7 @@ Un recipiente en reposo no tiene convección forzada, por lo que los coeficiente
 \[
 \mathrm{Nu} = 0.13\,(\mathrm{Gr}\,\mathrm{Pr})^{1/3}
     \quad \Rightarrow \quad
-    h = 0.13\,k\left(\frac{g\,\beta\,|T_{w} - T|\,\rho^{2}}{\mu^{2}}\,\mathrm{Pr}\right)^{1/3} ,\tag{206}
+    h = 0.13\,k\left(\frac{g\,\beta\,|T_{w} - T|\,\rho^{2}}{\mu^{2}}\,\mathrm{Pr}\right)^{1/3} ,\tag{211}
 \]
 
 
@@ -8207,7 +8424,7 @@ En el caso de incendio, el calor absorbido por el líquido sigue API 521 ,
 <a id="eq:blowdown_fire"></a>
 
 \[
-Q_{\text{fire}} = C\,F\,A_{w}^{0.82} ,\tag{207}
+Q_{\text{fire}} = C\,F\,A_{w}^{0.82} ,\tag{212}
 \]
 
 
@@ -8241,7 +8458,7 @@ Con la pared desactivada, el contenido de un blowdown debe mantenerse sobre la i
 
 ###### Blowdown de nitrógeno de Haque et al. {#blowdown-de-nitrógeno-de-haque-et-al.}
 
-Haque, Richardson, Saville, Chamberlain y Shirvill despresurizaron nitrógeno desde 150 bar y unos 20 $^{\circ}$C en un recipiente vertical de 0.273 m DI $\times$ 1.524 m con una pared de acero al carbono de 25 mm a través de un orificio superior de 6.35 mm; el registro se reproduce en la revisión de Shafiq et al. , Fig. 5b, como variaciones respecto de la temperatura inicial. La Tabla [9](#tab:blowdown_haque) compara la ejecución con la figura. La pared se reproduce, la presión se reproduce, y el mínimo del gas resulta entre 15 y 20 K más caliente que el medido con el coeficiente de convección natural estimado; un factor de 0.6 a 0.7 sobre el coeficiente reproduce la curva medida del gas, y por eso el factor está expuesto. El límite adiabático se da como referencia.
+Haque, Richardson, Saville, Chamberlain y Shirvill despresurizaron nitrógeno desde 150 bar y unos 20 $^{\circ}$C en un recipiente vertical de 0.273 m DI $\times$ 1.524 m con una pared de acero al carbono de 25 mm a través de un orificio superior de 6.35 mm; el registro se reproduce en la revisión de Shafiq et al. , Fig. 5b, como variaciones respecto de la temperatura inicial. La Tabla [10](#tab:blowdown_haque) compara la ejecución con la figura. La pared se reproduce, la presión se reproduce, y el mínimo del gas resulta entre 15 y 20 K más caliente que el medido con el coeficiente de convección natural estimado; un factor de 0.6 a 0.7 sobre el coeficiente reproduce la curva medida del gas, y por eso el factor está expuesto. El límite adiabático se da como referencia.
 
 
 
@@ -8256,13 +8473,13 @@ Haque, Richardson, Saville, Chamberlain y Shirvill despresurizaron nitrógeno de
 | Descenso de la temperatura de la pared interior | 5.5 K | 4 K | 2.6 K | 0 |
 | Tiempo hasta la presión atmosférica | $\approx$<!-- -->100 s | 2 bar a 82 s, 1 bar a 100 s | 2 bar a 84 s | 2 bar a 78 s |
 
-Tabla 9: Blowdown de nitrógeno de Haque et al. : 150 bar, orificio de 6.35 mm, 0.0892 m$^3$, pared de 25 mm.
+Tabla 10: Blowdown de nitrógeno de Haque et al. : 150 bar, orificio de 6.35 mm, 0.0892 m$^3$, pared de 25 mm.
 
 
 
 ###### Blowdown de CO$_2$ de Fredenhagen y Eggers
 
-Fredenhagen y Eggers despresurizaron CO$_2$ con una impureza de nitrógeno desde un recipiente de 0.05 m$^3$ lleno de líquido y venteado por arriba (0.242 m DI) a 14 MPa y 298 K a través de un orificio de 17 mm$^2$; los transitorios de presión y temperatura se reproducen en , Figs. 10 y 11. La revisión no indica el contenido de nitrógeno, y se dedujo del quiebre del registro de presión a 8 MPa, el final de la etapa en que el recipiente está lleno de líquido: un 6 mol% da una presión de burbuja de 7.3 MPa a 286 K, y la curva de burbuja de Peng-Robinson termina entre el 7 y el 8 % a esa temperatura. El recipiente se simuló con una pared de acero al carbono de 25 mm y $C_d = 0.8$. La Tabla [10](#tab:blowdown_co2) presenta la comparación para CO$_2$ puro y para la mezcla deducida. La etapa bifásica, que es la de interés, se reproduce con un error inferior a 0.5 MPa y 5 K hasta 100 s. La duración de la etapa llena de líquido es correcta para CO$_2$ puro y demasiado corta para la mezcla, cuya fase densa Peng-Robinson hace demasiado compresible cerca del lugar crítico; al final de la ejecución, la mezcla se enfría demasiado rápido a medida que se acerca al punto triple del CO$_2$, que el modelo no representa.
+Fredenhagen y Eggers despresurizaron CO$_2$ con una impureza de nitrógeno desde un recipiente de 0.05 m$^3$ lleno de líquido y venteado por arriba (0.242 m DI) a 14 MPa y 298 K a través de un orificio de 17 mm$^2$; los transitorios de presión y temperatura se reproducen en , Figs. 10 y 11. La revisión no indica el contenido de nitrógeno, y se dedujo del quiebre del registro de presión a 8 MPa, el final de la etapa en que el recipiente está lleno de líquido: un 6 mol% da una presión de burbuja de 7.3 MPa a 286 K, y la curva de burbuja de Peng-Robinson termina entre el 7 y el 8 % a esa temperatura. El recipiente se simuló con una pared de acero al carbono de 25 mm y $C_d = 0.8$. La Tabla [11](#tab:blowdown_co2) presenta la comparación para CO$_2$ puro y para la mezcla deducida. La etapa bifásica, que es la de interés, se reproduce con un error inferior a 0.5 MPa y 5 K hasta 100 s. La duración de la etapa llena de líquido es correcta para CO$_2$ puro y demasiado corta para la mezcla, cuya fase densa Peng-Robinson hace demasiado compresible cerca del lugar crítico; al final de la ejecución, la mezcla se enfría demasiado rápido a medida que se acerca al punto triple del CO$_2$, que el modelo no representa.
 
 
 
@@ -8277,13 +8494,13 @@ Fredenhagen y Eggers despresurizaron CO$_2$ con una impureza de nitrógeno desde
 | Temperatura a 20 / 40 / 80 s, K | 277 / 270 / 255 | 279 / 271 / 257 | 275 / 266 / 251 |
 | Temperatura a 150 s, K | 236 | 241 | 225 |
 
-Tabla 10: Blowdown de CO$_2$ de Fredenhagen y Eggers : 0.05 m$^3$, 14 MPa, 298 K, orificio de 17 mm$^2$, lleno de líquido.
+Tabla 11: Blowdown de CO$_2$ de Fredenhagen y Eggers : 0.05 m$^3$, 14 MPa, 298 K, orificio de 17 mm$^2$, lleno de líquido.
 
 
 
 ###### Flujos de etileno por orificios de Saville, Richardson y Barker
 
-Saville, Richardson y Barker calcularon con el programa BLOWDOWN el flujo de etileno a 10 $^{\circ}$C desde una tubería a través de orificios de 10 y 50 mm hacia la atmósfera, con el fluido supercrítico (90, 79, 69 y 59.6 bar) o gaseoso (44 y 28 bar), y encontraron que el orificio estaba bloqueado incluso para la fase densa totalmente líquida, a una presión en la garganta de 41 a 45 bar, muy por encima de la relación crítica del gas ideal. Son predicciones de un modelo de equilibrio homogéneo y no mediciones, por lo que la comparación de la Tabla [11](#tab:blowdown_ethylene) es entre dos implementaciones de la misma física. El modelo de orificio de la ecuación ([205](#eq:blowdown_hem)) con $C_d = 1$ reproduce los flujos con un error inferior al 8 % para la fase densa y al 3 % para el gas, y la garganta de la fase densa con un error inferior a 4 bar. El modelo da valores entre un 3 y un 8 % más altos en la fase densa, lo que es coherente con la densidad de Peng-Robinson a 90 bar (367 kg/m$^3$, alrededor de un 6 % por debajo del valor real). En los casos de gas, la curva del flujo por unidad de área es bimodal, con un máximo del lado del gas cerca de 27 bar y uno bifásico cerca de 15 bar de la misma altura; el artículo informa el bifásico.
+Saville, Richardson y Barker calcularon con el programa BLOWDOWN el flujo de etileno a 10 $^{\circ}$C desde una tubería a través de orificios de 10 y 50 mm hacia la atmósfera, con el fluido supercrítico (90, 79, 69 y 59.6 bar) o gaseoso (44 y 28 bar), y encontraron que el orificio estaba bloqueado incluso para la fase densa totalmente líquida, a una presión en la garganta de 41 a 45 bar, muy por encima de la relación crítica del gas ideal. Son predicciones de un modelo de equilibrio homogéneo y no mediciones, por lo que la comparación de la Tabla [12](#tab:blowdown_ethylene) es entre dos implementaciones de la misma física. El modelo de orificio de la ecuación ([210](#eq:blowdown_hem)) con $C_d = 1$ reproduce los flujos con un error inferior al 8 % para la fase densa y al 3 % para el gas, y la garganta de la fase densa con un error inferior a 4 bar. El modelo da valores entre un 3 y un 8 % más altos en la fase densa, lo que es coherente con la densidad de Peng-Robinson a 90 bar (367 kg/m$^3$, alrededor de un 6 % por debajo del valor real). En los casos de gas, la curva del flujo por unidad de área es bimodal, con un máximo del lado del gas cerca de 27 bar y uno bifásico cerca de 15 bar de la misma altura; el artículo informa el bifásico.
 
 
 
@@ -8302,13 +8519,13 @@ Saville, Richardson y Barker calcularon con el programa BLOWDOWN el flujo de eti
 | 90 | 50 | denso | 114 | 118 | +3.6 % | 45.4 | 37.8 |
 | 44 | 50 | gas | 24 | 24.4 | +1.7 % | 17.7 | 27.4 |
 
-Tabla 11: Etileno a 283 K a través de un orificio hacia la atmósfera, $C_d = 1$: predicciones de BLOWDOWN frente al modelo de orificio. $\dot{m}$ es el flujo másico y $P_t$ la presión en la garganta.
+Tabla 12: Etileno a 283 K a través de un orificio hacia la atmósfera, $C_d = 1$: predicciones de BLOWDOWN frente al modelo de orificio. $\dot{m}$ es el flujo másico y $P_t$ la presión en la garganta.
 
 
 
 ###### Blowdown de una tubería de GLP de Richardson y Saville
 
-Richardson y Saville compararon BLOWDOWN con los ensayos de Isle of Grain, en los que líneas de 100 m llenas de GLP (95 mol% de propano, 5 % de butano) se despresurizaron a través de orificios en su extremo. El ensayo P47 usó la línea de 154 mm DI (pared de 7.3 mm, 1.86 m$^3$) a 21.3 bar y 14.6 $^{\circ}$C, con 15.4 $^{\circ}$C de temperatura ambiente y un orificio nominal de 50 mm para el que el artículo adopta un diámetro equivalente de 70.4 mm y $C_d = 0.80$. El orificio es pequeño frente al diámetro interior, y el artículo señala que las presiones del extremo abierto y del extremo cerrado casi coinciden en este ensayo, por lo que la línea se puede tratar como un recipiente. BLOWDOWN considera el flujo a lo largo de la línea como bifásico homogéneo, y la Tabla [12](#tab:blowdown_lpg) compara el registro medido (Fig. 4 del artículo, extremo cerrado) con el modelo ejecutado de la misma manera, con la salida tomando la calidad global, y con la ejecución estratificada, en la que el orificio deja pasar la fase que está a su nivel. La ejecución homogénea sigue la medición hasta unos 60 s, con errores inferiores a 0.6 bar, 3 K y 0.07 t; luego vacía la línea, como también hizo la predicción de BLOWDOWN, mientras que el inventario medido conserva un residuo de unas 0.1 t porque el orificio actúa como una presa, y la presión y la temperatura medidas decaen más lentamente. La ejecución estratificada retiene el líquido por debajo del orificio y deja caer la presión demasiado rápido, y por eso existe la opción homogénea.
+Richardson y Saville compararon BLOWDOWN con los ensayos de Isle of Grain, en los que líneas de 100 m llenas de GLP (95 mol% de propano, 5 % de butano) se despresurizaron a través de orificios en su extremo. El ensayo P47 usó la línea de 154 mm DI (pared de 7.3 mm, 1.86 m$^3$) a 21.3 bar y 14.6 $^{\circ}$C, con 15.4 $^{\circ}$C de temperatura ambiente y un orificio nominal de 50 mm para el que el artículo adopta un diámetro equivalente de 70.4 mm y $C_d = 0.80$. El orificio es pequeño frente al diámetro interior, y el artículo señala que las presiones del extremo abierto y del extremo cerrado casi coinciden en este ensayo, por lo que la línea se puede tratar como un recipiente. BLOWDOWN considera el flujo a lo largo de la línea como bifásico homogéneo, y la Tabla [13](#tab:blowdown_lpg) compara el registro medido (Fig. 4 del artículo, extremo cerrado) con el modelo ejecutado de la misma manera, con la salida tomando la calidad global, y con la ejecución estratificada, en la que el orificio deja pasar la fase que está a su nivel. La ejecución homogénea sigue la medición hasta unos 60 s, con errores inferiores a 0.6 bar, 3 K y 0.07 t; luego vacía la línea, como también hizo la predicción de BLOWDOWN, mientras que el inventario medido conserva un residuo de unas 0.1 t porque el orificio actúa como una presa, y la presión y la temperatura medidas decaen más lentamente. La ejecución estratificada retiene el líquido por debajo del orificio y deja caer la presión demasiado rápido, y por eso existe la opción homogénea.
 
 
 
@@ -8317,7 +8534,7 @@ Richardson y Saville compararon BLOWDOWN con los ensayos de Isle of Grain, en lo
 
 
 <table>
-<caption>Tabla 12: Ensayo P47 de Isle of Grain <span class="citation" data-cites="Richardson1996"></span>: GLP, 21.3 bar, 14.6 <span class="math inline">\(^{\circ}\)</span>C, orificio equivalente de 70.4 mm, <span class="math inline">\(C_d = 0.80\)</span>. Presión y temperatura en el extremo cerrado; inventario en toneladas. La presión medida a 0 s es el valor después de la expansión en menos de un segundo del líquido comprimido.</caption>
+<caption>Tabla 13: Ensayo P47 de Isle of Grain <span class="citation" data-cites="Richardson1996"></span>: GLP, 21.3 bar, 14.6 <span class="math inline">\(^{\circ}\)</span>C, orificio equivalente de 70.4 mm, <span class="math inline">\(C_d = 0.80\)</span>. Presión y temperatura en el extremo cerrado; inventario en toneladas. La presión medida a 0 s es el valor después de la expansión en menos de un segundo del líquido comprimido.</caption>
 <tbody>
 <tr>
 <td style="text-align: center;">Tiempo (s)</td>
@@ -8410,7 +8627,7 @@ El contenido es una zona de gas perfectamente mezclada y una zona de líquido pe
 
 #### Internos de la columna (platos y rellenos) {#sec:column_internals}
 
-##### Descripción general {#descripción-general-11}
+##### Descripción general {#descripción-general-12}
 
 La herramienta **Internos de la columna** (*Column Internals*) (menú Utilidades (*Utilities*), tanto en la interfaz clásica como en la multiplataforma) evalúa los internos de una columna rigurosa etapa por etapa después de que la columna se ha resuelto. Para una sección de platos, informa la fracción de inundación, la caída de presión, el margen de lloriqueo, el arrastre fraccional, el retroceso en el bajante y el tiempo de residencia en el bajante de cada plato, además del estado de las válvulas de un plato de válvulas y la apertura de las ranuras de un plato de campanas; para una sección de relleno, informa la fracción de inundación, la caída de presión por metro, la retención de líquido, la relación de mojado, la HETP y la altura de lecho que necesitan las etapas de la sección. Si el diámetro de una sección se deja en cero, la sección se dimensiona para que su peor etapa quede en una fracción de inundación objetivo; si una sección tiene un diámetro, se evalúa tal como está.
 
@@ -8660,7 +8877,7 @@ Si la sección de internos no las proporciona, las difusividades del gas se obti
 
 ##### Validación
 
-La hidráulica de platos reproduce el Ejemplo 11.11 de Towler y Sinnott , el plato inferior de una columna de acetona-agua (Tabla [13](#tab:internals_towler)). Las diferencias provienen de las lecturas de gráficos del libro y de su redondeo de las áreas (el libro redondea el área neta a 0.44 m$^2$ y el área de los orificios a 0.038 m$^2$).
+La hidráulica de platos reproduce el Ejemplo 11.11 de Towler y Sinnott , el plato inferior de una columna de acetona-agua (Tabla [14](#tab:internals_towler)). Las diferencias provienen de las lecturas de gráficos del libro y de su redondeo de las áreas (el libro redondea el área neta a 0.44 m$^2$ y el área de los orificios a 0.038 m$^2$).
 
 
 
@@ -8684,13 +8901,13 @@ La hidráulica de platos reproduce el Ejemplo 11.11 de Towler y Sinnott , el pla
 | Arrastre $\psi$                                  | 0.018    | 0.016      |
 | Diámetro para el 85 % de inundación, m             | 0.77     | 0.74       |
 
-Tabla 13: Plato perforado del Ejemplo 11.11 de Towler y Sinnott: diámetro de 0.79 m, espaciado de 0.5 m, bajante del 12 %, vertedero de 50 mm, orificios de 5 mm en el 10 % del área activa; vapor de 0.81 kg/s a 0.72 kg/m$^3$, líquido de 4.06 kg/s a 954 kg/m$^3$, $\sigma$ = 57 mN/m.
+Tabla 14: Plato perforado del Ejemplo 11.11 de Towler y Sinnott: diámetro de 0.79 m, espaciado de 0.5 m, bajante del 12 %, vertedero de 50 mm, orificios de 5 mm en el 10 % del área activa; vapor de 0.81 kg/s a 0.72 kg/m$^3$, líquido de 4.06 kg/s a 954 kg/m$^3$, $\sigma$ = 57 mN/m.
 
 
 
 La altura de transición de Kister y Haas coincide con el primer intento del ejemplo de dimensionamiento de Kister (sección 6.5 de ): con orificios de 0.5 in, un área de orificios del 10 % y 6.45 gpm por pulgada de vertedero, el valor para agua es 0.937 in en el libro y 0.950 in aquí.
 
-La implementación de Billet y Schultes reproduce los ejemplos resueltos de Seader y Henley (Tabla [14](#tab:internals_seader)). En el Ejemplo 6.15 el libro indica una retención de 0.0128 para los anillos de 1.5 in similares a Pall, mientras que sus propias ecuaciones 6-97 y 6-101 con los números indicados dan 0.0182; las unidades de transferencia de la tabla se verificaron con la retención del libro, para que las ecuaciones 6-132 y 6-133 se comparen por sí solas.
+La implementación de Billet y Schultes reproduce los ejemplos resueltos de Seader y Henley (Tabla [15](#tab:internals_seader)). En el Ejemplo 6.15 el libro indica una retención de 0.0128 para los anillos de 1.5 in similares a Pall, mientras que sus propias ecuaciones 6-97 y 6-101 con los números indicados dan 0.0182; las unidades de transferencia de la tabla se verificaron con la retención del libro, para que las ecuaciones 6-132 y 6-133 se comparen por sí solas.
 
 
 
@@ -8711,7 +8928,7 @@ La implementación de Billet y Schultes reproduce los ejemplos resueltos de Sead
 | Ej. 6.15, $H_L$, $H_G$, m | 0.26, 1.03 | 0.260, 1.031 |
 | Ej. 6.15, $H_{OG}$, HETP, ft | 3.96, 4.73 | 3.97, 4.75 |
 
-Tabla 14: Ejemplos de Billet y Schultes de Seader y Henley.
+Tabla 15: Ejemplos de Billet y Schultes de Seader y Henley.
 
 
 

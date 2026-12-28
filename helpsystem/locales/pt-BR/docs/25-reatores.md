@@ -30,7 +30,7 @@ No DWSIM, as reações Catalíticas Heterogêneas (*Heterogeneous Catalytic*) pr
 
 O DWSIM oferece dois modelos de reatores cinéticos para simular sistemas governados por expressões de taxa de reação: o Reator de Tanque Agitado Contínuo (CSTR) e o Reator de Fluxo Pistonado (PFR). Os dois aceitam reações cinéticas e catalíticas heterogêneas e podem operar em vários modos térmicos.
 
-##### Visão geral {#visão-geral-21}
+##### Visão geral {#visão-geral-22}
 
 ###### Tipos de reação disponíveis {#tipos-de-reação-disponíveis-.unnumbered}
 
@@ -380,7 +380,7 @@ O CSTR modela um reator de mistura ideal, em que a composição e a temperatura 
 
 
 
-###### Equações do modelo {#equações-do-modelo-.unnumbered}
+###### Equações do modelo {#equações-do-modelo-1-.unnumbered}
 
 Em estado estacionário, o balanço molar de cada componente i no reator é
 
@@ -911,7 +911,7 @@ V=N_{t}\cdot\frac{\pi D^{2}}{4}\cdot L\tag{20}
 
 e $L$ ou $D$ pode ser calculado a partir das outras duas grandezas.
 
-###### Equações do modelo {#equações-do-modelo-1-.unnumbered}
+###### Equações do modelo {#equações-do-modelo-2-.unnumbered}
 
 A vazão molar de cada componente i varia ao longo do volume do reator de acordo com
 
@@ -1235,7 +1235,7 @@ Tabela 6: Comparação resumida dos modelos CSTR e PFR no DWSIM.
 
 ##### Reator de Conversão (*Conversion Reactor*)
 
-###### Visão geral {#visão-geral-22-.unnumbered}
+###### Visão geral {#visão-geral-23-.unnumbered}
 
 O Reator de Conversão (*Conversion Reactor*) é o modelo de reação mais simples disponível no DWSIM. O usuário especifica diretamente a conversão fracionária de uma ou mais reações, e o modelo calcula a composição de saída e o balanço de energia resultantes. Como ele não exige expressões cinéticas nem dados de equilíbrio, é ideal para estudos preliminares, verificação de balanços de massa ou situações em que só se conhece a conversão global.
 
@@ -1333,7 +1333,7 @@ Tabela 7: Modos de operação do Reator de Conversão
 
 ##### Reator de Equilíbrio (*Equilibrium Reactor*)
 
-###### Visão geral {#visão-geral-23-.unnumbered}
+###### Visão geral {#visão-geral-24-.unnumbered}
 
 O Reator de Equilíbrio (*Equilibrium Reactor*) calcula a composição de saída com base no equilíbrio químico. Em vez de especificar com que rapidez ou até onde uma reação avança, o usuário define a relação de equilíbrio, e o modelo encontra o conjunto de extensões de reação que satisfaz essas condições de equilíbrio simultaneamente.
 
@@ -1432,7 +1432,7 @@ O balanço de energia funciona da mesma forma que no Reator de Conversão (*Conv
 
 ##### Reator de Gibbs
 
-###### Visão geral {#visão-geral-24-.unnumbered}
+###### Visão geral {#visão-geral-25-.unnumbered}
 
 O Reator de Gibbs (*Gibbs Reactor*) encontra a composição de saída que minimiza a energia de Gibbs total do sistema, sujeita às restrições de balanço de elementos. Ao contrário do Reator de Equilíbrio (*Equilibrium Reactor*), ele não exige que o usuário especifique quais reações ocorrem: o modelo determina a composição de equilíbrio automaticamente com base em princípios termodinâmicos.
 

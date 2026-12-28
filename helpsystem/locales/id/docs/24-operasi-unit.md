@@ -7121,6 +7121,223 @@ Setelah perhitungan berhasil, hasil berikut tersedia dalam laporan operasi unit 
 
 - Evaporator dan kondensor: LMTD, $h$ sisi refrigeran, $h$ sisi fluida, $U$ keseluruhan, tahanan fouling, luas perpindahan panas yang diperlukan, temperatur terminal.
 
+#### Kolom Distilasi Reaktif {#sec:reactive_distillation}
+
+##### Ikhtisar
+
+**Kolom Distilasi Reaktif** (*Reactive Distillation Column*) adalah kolom rigorous tempat reaksi kimia berlangsung pada sebagian tahapnya. Kolom ini menghitung kesetimbangan fasa, neraca massa dan energi, serta reaksi pada semua tahap secara bersamaan. Penggunaan yang umum adalah esterifikasi dan eterifikasi, ketika kolom mengeluarkan produk dari cairan yang bereaksi dan membawa konversi melampaui kesetimbangan satu reaktor tunggal.
+
+Blok ini merupakan bagian dari edisi Patreon, pada antarmuka Klasik dan Lintas Platform. Untuk menyimpan simulasi yang memuat blok ini, diperlukan langganan Premium atau Premium+.
+
+Setiap tahap memuat satu fasa uap dan satu fasa cair dalam kesetimbangan. Model tidak menghitung fasa cair kedua.
+
+##### Koneksi dan Struktur
+
+
+
+
+
+
+
+| **Port** | **Arah** | **Tipe** | **Deskripsi** |
+|:---|:---|:---|:---|
+| Umpan 1, 2, … | Masukan | Material | Umpan, masing-masing pada tahap yang diberikan di editor |
+| Beban Panas Reboiler | Masukan | Energi | Panas yang dipasok oleh reboiler |
+| Distilat | Keluaran | Material | Produk atas |
+| Produk Bawah | Keluaran | Material | Produk bawah |
+| Produk Samping | Keluaran | Material | Satu port untuk setiap pengambilan samping |
+| Beban Panas Kondensor | Keluaran | Energi | Panas yang dikeluarkan oleh kondensor |
+
+
+
+Tahap dihitung dari puncak, dan jumlah tahap mencakup kondensor dan reboiler jika kolom memilikinya. Kondensor adalah tahap 1 dan reboiler adalah tahap terakhir. Kondensor dapat berupa kondensor total, parsial, atau ditiadakan, dan reboiler dapat berupa reboiler ketel atau ditiadakan. Kolom tanpa kondensor memerlukan umpan cair di puncak, dan kolom tanpa reboiler memerlukan umpan uap di dasar. Umpan dapat masuk ke tahap mana pun. Pengambilan samping keluar dari sebuah tray, sebagai cairan atau sebagai uap, dengan laju alir molar yang tetap.
+
+Tekanan tahap pertama, penurunan tekanan kondensor, dan penurunan tekanan kolom menentukan tekanan setiap tahap. Penurunan tekanan kolom dibagi merata dari tray pertama sampai tahap terakhir.
+
+##### Reaksi dan Zona Reaktif
+
+Kolom menggunakan reaksi aktif dari set reaksi yang dipilih di tab **Reaksi** (*Reactions*) (Gambar [8](#fig:rdc_reactions)). Reaksi tersebut berlangsung di zona reaktif. Sebuah zona membentang dari tahap pertama sampai tahap terakhirnya dan dapat mencakup kondensor dan reboiler, dan satu tahap tidak dapat termasuk dalam dua zona. Holdup suatu zona adalah nilai untuk setiap tahapnya, sehingga zona dengan sepuluh tahap dan 0.1 m<sup>3</sup> cairan per tahap menampung total 1 m<sup>3</sup>.
+
+
+
+
+
+
+
+| **Tipe reaksi**       | **Holdup yang digunakan** | **Satuan**    |
+|:----------------------|:--------------------------|:--------------|
+| Kesetimbangan         | tidak ada                 |               |
+| Kinetik, dalam cairan | volume cairan pada tahap  | m<sup>3</sup> |
+| Kinetik, dalam uap    | volume uap pada tahap     | m<sup>3</sup> |
+| Katalitik heterogen   | massa katalis pada tahap  | kg            |
+
+
+
+Setiap reaksi harus berlangsung dalam fasa cair atau fasa uap. Kolom tidak menerima reaksi konversi atau laju yang berasal dari skrip Python. Jika holdup yang diperlukan reaksi kinetik atau katalitik bernilai nol, reaksi tersebut tidak berlangsung di zona itu.
+
+Jika temperatur suatu tahap berada di luar rentang suatu reaksi, kolom menggunakan konstanta pada batas terdekat dan menampilkan peringatan.
+
+
+
+<a id="fig:rdc_reactions"></a>
+![Tab Reaksi (<em>Reactions</em>) pada editor, dengan esterifikasi pada kesetimbangan di tahap 5 sampai 15.](images/screens_reactive/reactions.png)
+
+*Gambar 8: Tab Reaksi (<em>Reactions</em>) pada editor, dengan esterifikasi pada kesetimbangan di tahap 5 sampai 15.*
+
+
+
+##### Persamaan Model
+
+Model ini adalah model tahap kesetimbangan untuk distilasi reaktif, yang diulas oleh Taylor dan Krishna , dengan efisiensi Murphree pada tray. Variabel yang tidak diketahui pada tahap $j$ adalah temperaturnya $T_j$, laju alir komponen dalam uap $v_{i,j}$ dan dalam cairan $l_{i,j}$ yang meninggalkan tahap, serta tingkat reaksi $\xi_{r,j}$ dari setiap reaksi $r$.
+
+Neraca komponen $i$ mencakup jumlah yang dihasilkan reaksi:
+
+
+<a id="eq:rdc:balance"></a>
+
+\[
+l_{i,j} + v_{i,j} = f_{i,j} + \left(1-\phi^{L}_{j-1}\right) l_{i,j-1}
+  + \left(1-\phi^{V}_{j+1}\right) v_{i,j+1} + \sum_{r} \nu_{i,r}\,\xi_{r,j},\tag{159}
+\]
+
+
+dengan $f_{i,j}$ adalah laju alir komponen dalam umpan tahap tersebut (mol/s), $\nu_{i,r}$ adalah koefisien stoikiometrinya, yang bernilai negatif untuk reaktan, serta $\phi^{L}$ dan $\phi^{V}$ adalah fraksi cairan dan fraksi uap yang meninggalkan tahap sebagai pengambilan samping. Laju alir $l$ dan $v$ serta tingkat reaksi dinyatakan dalam mol/s.
+
+Uap yang meninggalkan sebuah tray diperoleh dari kesetimbangan dan efisiensi uap Murphree $\eta$:
+
+
+<a id="eq:rdc:murphree"></a>
+
+\[
+y_{i,j} = \eta\,K_{i,j}\,x_{i,j} + (1-\eta)\,y_{i,j+1},\tag{160}
+\]
+
+
+dengan $x$ dan $y$ adalah fraksi mol cairan dan uap, dan $K_{i,j}$ adalah rasio kesetimbangan dari paket properti. Kondensor dan reboiler adalah tahap kesetimbangan ($\eta = 1$).
+
+Neraca energi sebuah tray adalah
+
+
+<a id="eq:rdc:energy"></a>
+
+\[
+L_j h_j + V_j H_j = F_j h^{F}_j + \left(1-\phi^{L}_{j-1}\right) L_{j-1} h_{j-1}
+  + \left(1-\phi^{V}_{j+1}\right) V_{j+1} H_{j+1} - \sum_{r} \Delta H_r\,\xi_{r,j},\tag{161}
+\]
+
+
+dengan $L$ dan $V$ adalah laju alir total cairan dan uap (mol/s), $h$ dan $H$ adalah entalpi molarnya (kJ/mol), $F_j h^{F}_j$ adalah laju alir entalpi umpan (kW), dan $\Delta H_r$ adalah panas reaksi (kJ/mol). Panas reaksi berasal dari entalpi pembentukan gas ideal pada 25 °C, yang dikoreksi terhadap acuan entalpi paket properti. Pada kondensor dan reboiler, spesifikasi menggantikan persamaan ini, dan neraca tersebut kemudian menghasilkan beban panasnya.
+
+Reaksi kinetik, atau reaksi katalitik heterogen, menghasilkan satu persamaan pada setiap tahap reaktif:
+
+
+<a id="eq:rdc:rate"></a>
+
+\[
+\xi_{r,j} = \frac{R_{r,j}\,W_j}{\left|\nu_{b,r}\right|},\tag{162}
+\]
+
+
+dengan $R_{r,j}$ adalah laju senyawa basis $b$, dalam mol/(m<sup>3</sup> s) atau mol/(kg s), dan $W_j$ adalah holdup tahap, dalam m<sup>3</sup> atau kg. Untuk reaksi pada kesetimbangan, persamaannya adalah
+
+
+<a id="eq:rdc:equilibrium"></a>
+
+\[
+\prod_{i} a_{i,j}^{\,\nu_{i,r}} = K_{r}\left(T_j\right),\tag{163}
+\]
+
+
+dengan $K_r$ adalah konstanta kesetimbangan dan $a_{i,j}$ adalah besaran senyawa dalam basis reaksi (aktivitas, fugasitas, fraksi mol atau massa, konsentrasi, atau tekanan parsial). Konstanta yang dihitung dari energi Gibbs pembentukan selalu digunakan dengan fugasitas dibagi 1 atm, apa pun basis reaksinya.
+
+##### Spesifikasi
+
+Kondensor dan reboiler masing-masing menerima satu spesifikasi:
+
+- rasio refluks (kondensor) atau rasio boil-up (reboiler);
+
+- laju alir molar atau laju alir massa produk;
+
+- fraksi mol atau fraksi massa suatu senyawa dalam produk;
+
+- laju alir molar suatu senyawa dalam produk;
+
+- perolehan suatu senyawa, dalam % dari total umpannya;
+
+- beban panas;
+
+- temperatur.
+
+Laju alir distilat dan laju alir produk bawah tidak dapat ditentukan sekaligus. Perolehan tidak tersedia untuk senyawa yang hanya dihasilkan oleh reaksi, karena senyawa itu tidak ada dalam umpan. Sebagai gantinya, gunakan laju alir molar atau fraksinya.
+
+##### Cara Kolom Diselesaikan
+
+Metode Newton menyelesaikan persamaan semua tahap secara bersamaan. Kolom baru terlebih dahulu diselesaikan tanpa reaksi, dengan spesifikasi kemurnian, perolehan, beban panas, dan temperatur digantikan oleh rasio atau laju alir produk. Reaksi kemudian dinaikkan secara bertahap dari nol sampai nilai penuhnya, dan pada akhirnya spesifikasi bergeser ke nilai yang diberikan pengguna. Jika jalur ini tidak mencapai solusi, kolom mengulanginya dari profil yang sebagian besar reaktannya sudah terkonversi.
+
+Tab **Parameter** (*Parameters*) memuat jumlah iterasi maksimum, toleransi, dan waktu maksimum perhitungan, yaitu 60 s kecuali jika Anda mengubahnya.
+
+##### Keadaan Tunak Ganda
+
+Kolom reaktif dapat memiliki lebih dari satu keadaan tunak untuk spesifikasi yang sama, dan profil awal menentukan keadaan tunak mana yang ditemukan solver. Dua opsi di tab **Parameter** (*Parameters*) mengendalikan hal ini:
+
+- **Mulai dari solusi terakhir** (*Start from the last solution*): perhitungan dimulai dari profil konvergen terakhir, sehingga kolom tetap pada keadaan tunak yang sama selama hal itu memungkinkan.
+
+- **Konversi yang diasumsikan di awal** (*Conversion assumed at the start*): ketika perhitungan tidak dimulai dari solusi terakhir, profil awal mengasumsikan konversi reaktan sebesar nilai ini. Nilai nol memulai perhitungan dari kolom tanpa reaksi.
+
+Jika Anda menduga bahwa kolom memiliki keadaan tunak lain, nonaktifkan opsi pertama dan coba nilai lain untuk opsi kedua.
+
+##### Hasil dan Grafik
+
+Tab **Hasil** (*Results*) memberikan produk, beban panas, konversi reaktan, tingkat reaksi, galat neraca massa, dan log solver. Tab **Profil** (*Profiles*) (Gambar [9](#fig:rdc_profiles)) memuat grafik dan tabel dengan nilai setiap tahap.
+
+Objek grafik pada diagram alir dapat menampilkan grafik yang sama: temperatur, tekanan, laju alir uap, laju alir cairan, kedua laju alir sekaligus, komposisi cairan, komposisi uap, dan tingkat reaksi. Tahap berada pada sumbu vertikal, dengan tahap 1 di bagian atas, seperti pada grafik Kolom Distilasi Rigorous.
+
+
+
+<a id="fig:rdc_profiles"></a>
+![Tab Profil (<em>Profiles</em>), dengan profil temperatur kolom etil asetat dengan 20 tahap.](images/screens_reactive/profiles.png)
+
+*Gambar 9: Tab Profil (<em>Profiles</em>), dengan profil temperatur kolom etil asetat dengan 20 tahap.*
+
+
+
+##### Validasi
+
+Tabel [9](#tab:rdc_mtbe) membandingkan blok ini dengan Contoh 11.9 dari Seader dan Henley , yaitu kolom dengan 17 tahap yang menghasilkan metil tert-butil eter (MTBE) dari isobutena dan metanol. Para penulisnya menyelesaikan kolom itu dengan RADFRAC. Kedua perhitungan menggunakan parameter UNIQUAC yang sama. Buku tersebut menghitung uap dengan persamaan Redlich-Kwong, sedangkan DWSIM menganggapnya ideal dalam kasus ini, dan tekanan uapnya berasal dari basis data yang berbeda.
+
+
+
+<a id="tab:rdc_mtbe"></a>
+
+
+
+| Kuantitas               | Buku         | DWSIM       |
+|:------------------------|:-------------|:------------|
+| Konversi isobutena      | 95.6 %       | 97.4 %      |
+| MTBE dalam produk bawah | 186.74 mol/s | 190.4 mol/s |
+| Beban panas kondensor   | 53.2 MW      | 51.8 MW     |
+| Beban panas reboiler    | 40.4 MW      | 39.4 MW     |
+| Temperatur kondensor    | 347 K        | 348.3 K     |
+| Temperatur reboiler     | 420 K        | 420.1 K     |
+
+Tabel 9: Kolom MTBE dari Seader dan Henley, Contoh 11.9: 11 bar, rasio refluks 7, laju alir produk bawah 197 mol/s, reaksi pada tahap 4 sampai 11.
+
+
+
+Kolom yang sama memiliki dua keadaan tunak. Ketika umpan metanol berpindah dari tahap 11 ke tahap 12, konversi di DWSIM turun dari 95.4 % menjadi 0.3 %, dan buku tersebut melaporkan penurunan di tempat yang sama. Ketika umpan dipindahkan kembali ke atas, konversi tinggi muncul lagi pada tahap 4 di DWSIM dan pada tahap 9 di buku.
+
+Kolom etil asetat dengan 11 tahap dan reaksi kinetik, yang merupakan salah satu contoh yang terpasang bersama ChemSep 8, menghasilkan temperatur tahap dengan selisih paling besar 0.04 K dan laju reaksi dengan selisih paling besar 0.7 % dari nilai yang tersimpan dalam contoh tersebut. Satu tahap adiabatik dengan reaksi pada kesetimbangan menghasilkan temperatur dengan selisih paling besar 0.02 K dari reaktor Gibbs DWSIM.
+
+##### Cakupan dan batas
+
+- Kolom menghitung satu fasa cair. Jika cairan terpisah menjadi dua pada sebagian tahap, hasilnya tidak merepresentasikan hal itu.
+
+- Tahap-tahapnya adalah tahap kesetimbangan dengan efisiensi. Blok tidak menghitung laju perpindahan massa atau difusi di dalam katalis, sehingga faktor efektivitas harus disertakan dalam ekspresi laju.
+
+- Blok bekerja pada keadaan tunak dan tidak memiliki model dinamis.
+
+- Blok belum dibandingkan dengan data eksperimen, atau dengan kasus yang memiliki reaksi dalam fasa uap.
+
 #### Pendingin Udara 2 (*Air Cooler 2*) {#sec:aircooler2}
 
 ##### Ikhtisar. {#ikhtisar.}
@@ -7154,7 +7371,7 @@ Laju alir udara volumetrik aktual sebanding dengan kecepatan fan relatif terhada
 
 \[
 \dot{V}_{\mathrm{air}} = \dot{V}_{\mathrm{ref}}
-        \frac{N_{\mathrm{actual}}}{N_{\mathrm{ref}}}\tag{159}
+        \frac{N_{\mathrm{actual}}}{N_{\mathrm{ref}}}\tag{164}
 \]
 
 
@@ -7178,7 +7395,7 @@ Semua mode menggunakan persamaan penukar panas yang mendasar:
 <a id="eq:ac_UAFLMTD"></a>
 
 \[
-Q = U A F \,\Delta T_{\mathrm{lm}}\tag{160}
+Q = U A F \,\Delta T_{\mathrm{lm}}\tag{165}
 \]
 
 
@@ -7188,7 +7405,7 @@ Q = U A F \,\Delta T_{\mathrm{lm}}\tag{160}
 
 \[
 Q = -\dot{m}_h \bigl(h_{h,\mathrm{out}} - h_{h,\mathrm{in}}\bigr)
-      =  \dot{m}_c \bigl(h_{c,\mathrm{out}} - h_{c,\mathrm{in}}\bigr)\tag{161}
+      =  \dot{m}_c \bigl(h_{c,\mathrm{out}} - h_{c,\mathrm{in}}\bigr)\tag{166}
 \]
 
 
@@ -7206,7 +7423,7 @@ Beda temperatur rata-rata logaritmik untuk aliran berlawanan arah adalah
         \frac{(T_{h,\mathrm{in}}-T_{c,\mathrm{out}})
             - (T_{h,\mathrm{out}}-T_{c,\mathrm{in}})}
              {\ln\!\dfrac{T_{h,\mathrm{in}}-T_{c,\mathrm{out}}}
-                         {T_{h,\mathrm{out}}-T_{c,\mathrm{in}}}}\tag{162}
+                         {T_{h,\mathrm{out}}-T_{c,\mathrm{in}}}}\tag{167}
 \]
 
 
@@ -7219,7 +7436,7 @@ Faktor koreksi $F$ memperhitungkan geometri multi-lintasan (1 shell–2 lintasan
 R = \frac{T_{h,\mathrm{in}}-T_{h,\mathrm{out}}}
              {T_{c,\mathrm{out}}-T_{c,\mathrm{in}}}, \qquad
     P = \frac{T_{c,\mathrm{out}}-T_{c,\mathrm{in}}}
-             {T_{h,\mathrm{in}}-T_{c,\mathrm{in}}}\tag{163}
+             {T_{h,\mathrm{in}}-T_{c,\mathrm{in}}}\tag{168}
 \]
 
 
@@ -7231,7 +7448,7 @@ dan variabel bantu $S = \dfrac{(1-RP)/(1-P)-1}{(1-RP)/(1-P)-R}$, faktor koreksi 
 \[
 F = \frac{\sqrt{R^2+1}\ln\!\dfrac{1-S}{1-RS}}
              {(R-1)\ln\!\dfrac{2-S\!\left(R+1-\sqrt{R^2+1}\right)}
-                              {2-S\!\left(R+1+\sqrt{R^2+1}\right)}}\tag{164}
+                              {2-S\!\left(R+1+\sqrt{R^2+1}\right)}}\tag{169}
 \]
 
 
@@ -7248,7 +7465,7 @@ Koefisien perpindahan panas internal $h_i$ (W m$^{-2}$ K$^{-1}$) dievaluasi 
 \[
 h_i = \frac{k_h}{D_i}\,
           \frac{(f/8)(Re_t - 1000)\,Pr_t}
-               {1 + 12.7\sqrt{f/8}\,(Pr_t^{2/3}-1)}\tag{165}
+               {1 + 12.7\sqrt{f/8}\,(Pr_t^{2/3}-1)}\tag{170}
 \]
 
 
@@ -7262,7 +7479,7 @@ Faktor gesekan Darcy sisi tube $f$ dihitung menggunakan pendekatan eksplisit ; 
 
 \[
 \Delta P_{\mathrm{tube}} = f\,\frac{L\,n_{\mathrm{pass}}}{D_i}
-        \,\frac{\rho_h u_t^2}{2}\tag{166}
+        \,\frac{\rho_h u_t^2}{2}\tag{171}
 \]
 
 
@@ -7276,7 +7493,7 @@ Koefisien perpindahan panas eksternal (sisi udara) $h_e$ (W m$^{-2}$ K$^{-1}
 <a id="eq:ac_he"></a>
 
 \[
-\frac{h_e D_e}{k_c} = 0.287\,Re_e^{0.61}\,Pr_c^{1/3}\tag{167}
+\frac{h_e D_e}{k_c} = 0.287\,Re_e^{0.61}\,Pr_c^{1/3}\tag{172}
 \]
 
 
@@ -7293,7 +7510,7 @@ Koefisien perpindahan panas keseluruhan berdasarkan luas eksternal adalah
 \frac{1}{U} = \frac{D_e}{h_i D_i}
                 + r_f \frac{D_e}{D_i}
                 + \frac{D_e}{2k_t}\ln\frac{D_e}{D_i}
-                + \frac{1}{h_e}\tag{168}
+                + \frac{1}{h_e}\tag{173}
 \]
 
 
@@ -7306,7 +7523,7 @@ dengan $r_f$ (m$^2$ K W$^{-1}$) adalah tahanan fouling sisi tube dan $k_t$ (
 <a id="eq:ac_area"></a>
 
 \[
-A = N_{\mathrm{tubes}}\,\pi D_e (L - 2D_e)\tag{169}
+A = N_{\mathrm{tubes}}\,\pi D_e (L - 2D_e)\tag{174}
 \]
 
 
@@ -7318,7 +7535,7 @@ Jika $UA$ ditentukan, temperatur keluaran dicari dari jumlah unit transfer $NTU 
 <a id="eq:ac_ntu"></a>
 
 \[
-P = \frac{1 - \exp[(R-1)\,NTU]}{1 - R\exp[(R-1)\,NTU]}\tag{170}
+P = \frac{1 - \exp[(R-1)\,NTU]}{1 - R\exp[(R-1)\,NTU]}\tag{175}
 \]
 
 
@@ -7412,7 +7629,7 @@ Jalur penguapan dibagi menjadi $N_{\mathrm{steps}}$ interval. Pada setiap langka
 <a id="eq:ffe_dQ"></a>
 
 \[
-\delta Q_i = \dot{m}\,(h_i - h_{i-1})\tag{171}
+\delta Q_i = \dot{m}\,(h_i - h_{i-1})\tag{176}
 \]
 
 
@@ -7423,7 +7640,7 @@ dan beban panas total adalah
 
 \[
 Q = \sum_{i=1}^{N_{\mathrm{steps}}} \delta Q_i
-      = \dot{m}\,(h_{\mathrm{out}} - h_{\mathrm{in}})\tag{172}
+      = \dot{m}\,(h_{\mathrm{out}} - h_{\mathrm{in}})\tag{177}
 \]
 
 
@@ -7433,7 +7650,7 @@ Tekanan menurun secara linear di sepanjang panjang tube:
 <a id="eq:ffe_P"></a>
 
 \[
-P_i = P_{\mathrm{in}} - \frac{\Delta P_{\mathrm{tube}}}{N_{\mathrm{steps}}}\,i\tag{173}
+P_i = P_{\mathrm{in}} - \frac{\Delta P_{\mathrm{tube}}}{N_{\mathrm{steps}}}\,i\tag{178}
 \]
 
 
@@ -7447,9 +7664,9 @@ Setelah integrasi, aliran keluaran dipisahkan pada fraksi massa uap keluar $\psi
 \[
 \begin{align}
     \dot{m}_{\mathrm{vapour}} &= \dot{m}\,\psi_v
-    \tag{174}\\
+    \tag{179}\\
     \dot{m}_{\mathrm{liquid}} &= \dot{m}\,(1 - \psi_v)
-    \tag{175}
+    \tag{180}
 \end{align}
 \]
 
@@ -7493,7 +7710,7 @@ Hingga 6 masukan energi; 1 keluaran energi.
 <a id="eq:emix"></a>
 
 \[
-\dot{E}_{\mathrm{out}} = \sum_{i=1}^{N} \dot{E}_i\tag{176}
+\dot{E}_{\mathrm{out}} = \sum_{i=1}^{N} \dot{E}_i\tag{181}
 \]
 
 
@@ -7517,7 +7734,7 @@ dengan $N \le 6$ adalah jumlah aliran masukan yang terhubung dan $\dot{E}_i$ (kW
 <a id="eq:esplit_ratio"></a>
 
 \[
-\dot{E}_i = r_i\,\dot{E}_{\mathrm{in}}\tag{177}
+\dot{E}_i = r_i\,\dot{E}_{\mathrm{in}}\tag{182}
 \]
 
 
@@ -7533,7 +7750,7 @@ dengan $N \le 6$ adalah jumlah aliran masukan yang terhubung dan $\dot{E}_i$ (kW
                   \dot{E}_3 &= \dot{E}_{\mathrm{in}}
                                - \dot{E}_{1,\mathrm{spec}}
                                - \dot{E}_{2,\mathrm{spec}}
-                  \tag{178}
+                  \tag{183}
     \end{align}
 \]
 
@@ -7577,7 +7794,7 @@ Aturan pengarahannya adalah:
         0 & \text{otherwise}
     \end{cases}
     \quad
-    \dot{E}_{\mathrm{out\,2}} = \dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{out\,1}}\tag{179}
+    \dot{E}_{\mathrm{out\,2}} = \dot{E}_{\mathrm{in}} - \dot{E}_{\mathrm{out\,1}}\tag{184}
 \]
 
 
@@ -7629,7 +7846,7 @@ Operator aritmetika dan perbandingan standar (`+`, `-`, `*`, `/`, `>`, `<`, `=`,
     \text{Outlet 2} \leftarrow \begin{cases}
         \text{zero flow}    & \text{if expression is TRUE} \\
         \text{inlet stream} & \text{otherwise}
-    \end{cases}\tag{180}
+    \end{cases}\tag{185}
 \]
 
 
@@ -7684,7 +7901,7 @@ Semua properti aliran (komposisi, temperatur, tekanan, entalpi) disalin ke kelua
                       \dot{n}_{c,\mathrm{spec}} M_c & \text{(Molar Flow mode)} \\
                       \dot{m}_c^{\mathrm{in}} \times v_c/100 &
                                   \text{(Percentage of Source mode)}
-                  \end{cases}\tag{181}
+                  \end{cases}\tag{186}
 \]
 
 
@@ -7699,7 +7916,7 @@ Semua properti aliran (komposisi, temperatur, tekanan, entalpi) disalin ke kelua
 \dot{m}_{c_2}^{\mathrm{out}} \mathrel{+}=
                       \dot{m}_{c_1}^{\mathrm{in}},
                   \qquad
-                  \dot{m}_{c_1}^{\mathrm{out}} = 0\tag{182}
+                  \dot{m}_{c_1}^{\mathrm{out}} = 0\tag{187}
 \]
 
 
@@ -7750,7 +7967,7 @@ Aliran keluaran adalah salinan langsung aliran masukan ($\text{outlet} \leftarro
 
 1.  **Pendingin Udara 2, asumsi udara murni**: fluida sisi dingin diperlakukan sebagai 100 % udara menggunakan paket properti Raoult. Udara lembap atau media pendingin alternatif tidak didukung.
 
-2.  **Pendingin Udara 2, tanpa model sirip**: model saat ini menghitung luas permukaan eksternal tube polos (Persamaan [169](#eq:ac_area)) dan tidak memperhitungkan permukaan yang diperluas (sirip). Pengguna dengan tube bersirip harus menerapkan koreksi efisiensi sirip yang setara pada $A$ secara eksternal.
+2.  **Pendingin Udara 2, tanpa model sirip**: model saat ini menghitung luas permukaan eksternal tube polos (Persamaan [174](#eq:ac_area)) dan tidak memperhitungkan permukaan yang diperluas (sirip). Pengguna dengan tube bersirip harus menerapkan koreksi efisiensi sirip yang setara pada $A$ secara eksternal.
 
 3.  **Pendingin Udara 2, koreksi aliran silang**: faktor koreksi $F$ diturunkan untuk susunan satu shell dan dua lintasan tube. Konfigurasi lain memerlukan penyesuaian $F$ secara manual.
 
@@ -7766,7 +7983,7 @@ Aliran keluaran adalah salinan langsung aliran masukan ($\text{outlet} \leftarro
 
 #### Reaktor Polimerisasi Radikal Bebas
 
-##### Ikhtisar {#ikhtisar-18}
+##### Ikhtisar {#ikhtisar-19}
 
 **Reaktor Polimerisasi** (*Polymerization Reactor*) memodelkan polimerisasi radikal bebas yang homogen dan isotermal dari satu atau dua monomer. Reaktor ini menyelesaikan neraca populasi keadaan tunak atau transien dengan *metode momen* dan melaporkan konversi monomer, massa molar rata-rata jumlah dan rata-rata berat ($M_n$, $M_w$), indeks polidispersitas (PDI), dan, untuk dua monomer, komposisi kopolimer. Satu bejana dapat dioperasikan dengan empat cara:
 
@@ -7809,12 +8026,12 @@ Setiap konstanta laju berbentuk Arrhenius $k = A\,\exp(-E/RT)$, dengan faktor pr
 \[
 \begin{align}
     \text{Initiation:}    &\quad \ce{I ->[k_d] 2R^{.}}, \qquad
-                                  \ce{R^{.} + M ->[k_i] P_1^{.}} \tag{183}\\
-    \text{Propagation:}   &\quad \ce{P_n^{.} + M ->[k_p] P_{n+1}^{.}} \tag{184}\\
+                                  \ce{R^{.} + M ->[k_i] P_1^{.}} \tag{188}\\
+    \text{Propagation:}   &\quad \ce{P_n^{.} + M ->[k_p] P_{n+1}^{.}} \tag{189}\\
     \text{Termination:}   &\quad \ce{P_n^{.} + P_m^{.} ->[k_{tc}] D_{n+m}}, \quad
-                                  \ce{P_n^{.} + P_m^{.} ->[k_{td}] D_n + D_m} \tag{185}\\
+                                  \ce{P_n^{.} + P_m^{.} ->[k_{td}] D_n + D_m} \tag{190}\\
     \text{Transfer:}      &\quad \ce{P_n^{.} + M ->[k_{trM}] D_n + P_1^{.}}, \quad
-                                  \ce{P_n^{.} + S ->[k_{trS}] D_n + P_1^{.}} \tag{186}
+                                  \ce{P_n^{.} + S ->[k_{trS}] D_n + P_1^{.}} \tag{191}
 \end{align}
 \]
 
@@ -7829,7 +8046,7 @@ Konsentrasi radikal hidup diperoleh dari asumsi keadaan kuasi-tunak (waktu hidup
 <a id="eq:poly_mu0"></a>
 
 \[
-\mu_0 = \sqrt{\frac{f\,k_d\,[I]}{k_t}}\tag{187}
+\mu_0 = \sqrt{\frac{f\,k_d\,[I]}{k_t}}\tag{192}
 \]
 
 
@@ -7843,7 +8060,7 @@ Dalam reaktor tercampur sempurna dengan volume $V$ yang diumpankan pada laju vol
 <a id="eq:poly_initiator"></a>
 
 \[
-[I] = \frac{[I]_{\mathrm{in}}}{1 + k_d\,\theta}\tag{188}
+[I] = \frac{[I]_{\mathrm{in}}}{1 + k_d\,\theta}\tag{193}
 \]
 
 
@@ -7857,7 +8074,7 @@ dan monomer, yang dikonsumsi oleh propagasi dan transfer ke monomer, mengikuti
     \qquad
     X = 1 - \frac{[M]}{[M]_{\mathrm{in}}},
     \qquad
-    R_p = k_p\,\mu_0\,[M]\tag{189}
+    R_p = k_p\,\mu_0\,[M]\tag{194}
 \]
 
 
@@ -7873,7 +8090,7 @@ Dengan closure paling mungkin (eksak pada limit rantai panjang), momen hidup dit
 \[
 \alpha = \frac{k_p\,[M]}{k_p\,[M] + \Psi},
     \qquad
-    \Psi = k_t\,\mu_0 + k_{trM}\,[M] + k_{trS}\,[S]\tag{190}
+    \Psi = k_t\,\mu_0 + k_{trM}\,[M] + k_{trS}\,[S]\tag{195}
 \]
 
 
@@ -7885,7 +8102,7 @@ dengan $\Psi$ adalah laju penghentian rantai total. Dua momen hidup pertama adal
 \[
 \mu_1 = \frac{\mu_0}{1-\alpha},
     \qquad
-    \mu_2 = \frac{\mu_0\,(1+\alpha)}{(1-\alpha)^2}\tag{191}
+    \mu_2 = \frac{\mu_0\,(1+\alpha)}{(1-\alpha)^2}\tag{196}
 \]
 
 
@@ -7897,11 +8114,11 @@ Rantai mati dihasilkan oleh terminasi dan transfer. Dengan menuliskan laju trans
 \[
 \begin{align}
     G_0 &= \tau\,\mu_0 + \left(k_{td} + \tfrac{1}{2}k_{tc}\right)\mu_0^2
-    \tag{192}\\
+    \tag{197}\\
     G_1 &= \tau\,\mu_1 + k_t\,\mu_0\,\mu_1
-    \tag{193}\\
+    \tag{198}\\
     G_2 &= \tau\,\mu_2 + k_t\,\mu_0\,\mu_2 + k_{tc}\,\mu_1^2
-    \tag{194}
+    \tag{199}
 \end{align}
 \]
 
@@ -7912,7 +8129,7 @@ Faktor $\tfrac{1}{2}k_{tc}$ pada $G_0$ menghitung satu rantai mati per kejadian 
 <a id="eq:poly_deadmoments"></a>
 
 \[
-\lambda_k = \theta\,G_k\tag{195}
+\lambda_k = \theta\,G_k\tag{200}
 \]
 
 
@@ -7926,7 +8143,7 @@ M_n = M_0\,\frac{\lambda_1}{\lambda_0},
     \qquad
     M_w = M_0\,\frac{\lambda_2}{\lambda_1},
     \qquad
-    \mathrm{PDI} = \frac{\lambda_0\,\lambda_2}{\lambda_1^2}\tag{196}
+    \mathrm{PDI} = \frac{\lambda_0\,\lambda_2}{\lambda_1^2}\tag{201}
 \]
 
 
@@ -7942,7 +8159,7 @@ Dengan monomer kedua, reaktor menggunakan model terminal, yang reaktivitas ranta
 \[
 r_1 = \frac{k_{p,11}}{k_{p,12}},
     \qquad
-    r_2 = \frac{k_{p,22}}{k_{p,21}}\tag{197}
+    r_2 = \frac{k_{p,22}}{k_{p,21}}\tag{202}
 \]
 
 
@@ -7952,7 +8169,7 @@ Fraksi radikal yang berakhir pada monomer 1 diperoleh dari keadaan tunak pada t
 <a id="eq:poly_phi"></a>
 
 \[
-\phi_1 = \frac{k_{p,21}\,[M_1]}{k_{p,21}\,[M_1] + k_{p,12}\,[M_2]}\tag{198}
+\phi_1 = \frac{k_{p,21}\,[M_1]}{k_{p,21}\,[M_1] + k_{p,12}\,[M_2]}\tag{203}
 \]
 
 
@@ -7963,11 +8180,11 @@ dan komposisi kopolimer sesaat adalah persamaan Mayo-Lewis
 
 \[
 F_1 = \frac{r_1 f_1^2 + f_1 f_2}
-               {r_1 f_1^2 + 2 f_1 f_2 + r_2 f_2^2}\tag{199}
+               {r_1 f_1^2 + 2 f_1 f_2 + r_2 f_2^2}\tag{204}
 \]
 
 
-dengan $f_i = [M_i]/([M_1]+[M_2])$ adalah fraksi mol monomer dan $F_1$ adalah fraksi mol monomer 1 dalam kopolimer yang terbentuk. Reaktor memulihkan $F_1$ langsung dari laju konsumsi monomer, sehingga secara konstruksi identik dengan Persamaan [199](#eq:poly_mayolewis).
+dengan $f_i = [M_i]/([M_1]+[M_2])$ adalah fraksi mol monomer dan $F_1$ adalah fraksi mol monomer 1 dalam kopolimer yang terbentuk. Reaktor memulihkan $F_1$ langsung dari laju konsumsi monomer, sehingga secara konstruksi identik dengan Persamaan [204](#eq:poly_mayolewis).
 
 ###### Massa molar dengan metode pseudo-kinetik
 
@@ -7977,11 +8194,11 @@ Massa molar rata-rata diperoleh dengan memperlakukan kopolimerisasi sebagai homo
 <a id="eq:poly_mbar"></a>
 
 \[
-\bar{M} = F_1\,M_{0,1} + (1 - F_1)\,M_{0,2}\tag{200}
+\bar{M} = F_1\,M_{0,1} + (1 - F_1)\,M_{0,2}\tag{205}
 \]
 
 
-Persamaan [190](#eq:poly_alpha)–[196](#eq:poly_mnmw) kemudian berlaku dengan $k_p \to \bar{k}_p$, $M_0 \to \bar{M}$, dan suku transfer yang dibangun dari konstanta rata-rata. Rasio reaktivitas tidak berubah oleh transfer rantai maupun efek gel, sehingga komposisi dan massa molar tidak saling terkait: komposisi selalu mengikuti Persamaan [199](#eq:poly_mayolewis), sementara transfer dan efek gel hanya bekerja pada panjang rantai.
+Persamaan [195](#eq:poly_alpha)–[201](#eq:poly_mnmw) kemudian berlaku dengan $k_p \to \bar{k}_p$, $M_0 \to \bar{M}$, dan suku transfer yang dibangun dari konstanta rata-rata. Rasio reaktivitas tidak berubah oleh transfer rantai maupun efek gel, sehingga komposisi dan massa molar tidak saling terkait: komposisi selalu mengikuti Persamaan [204](#eq:poly_mayolewis), sementara transfer dan efek gel hanya bekerja pada panjang rantai.
 
 ##### Efek Gel (Trommsdorff) {#sec:poly_gel}
 
@@ -7991,7 +8208,7 @@ Pada konversi tinggi, medium mengental dan terminasi rantai menjadi dikendalikan
 <a id="eq:poly_gel"></a>
 
 \[
-g(X) = \exp\!\left[-\left(c_1 X + c_2 X^2 + c_3 X^3\right)\right]\tag{201}
+g(X) = \exp\!\left[-\left(c_1 X + c_2 X^2 + c_3 X^3\right)\right]\tag{206}
 \]
 
 
@@ -8005,7 +8222,7 @@ Reaktor aliran sumbat (setara dengan reaktor batch, dengan waktu tinggal dibaca 
 <a id="eq:poly_cumcomp"></a>
 
 \[
-F_1^{\mathrm{cum}} = \frac{\Psi_1}{\Psi_1 + \Psi_2}\tag{202}
+F_1^{\mathrm{cum}} = \frac{\Psi_1}{\Psi_1 + \Psi_2}\tag{207}
 \]
 
 
@@ -8027,11 +8244,11 @@ Panas yang dilepaskan oleh polimerisasi sebanding dengan monomer yang terkonvers
 <a id="eq:poly_qgen"></a>
 
 \[
-\dot{Q}_{\mathrm{gen}} = \dot{n}_{\mathrm{conv}}\,(-\Delta H_p)\tag{203}
+\dot{Q}_{\mathrm{gen}} = \dot{n}_{\mathrm{conv}}\,(-\Delta H_p)\tag{208}
 \]
 
 
-dengan $\dot{n}_{\mathrm{conv}}$ adalah laju molar monomer yang ditambahkan ke rantai (kedua monomer dalam mode kopolimer) dan $\Delta H_p < 0$ adalah kalor polimerisasi per mol monomer. Pada operasi isotermal atau temperatur keluaran, beban panas menjaga reaktor pada temperatur yang ditetapkan, $\dot{Q} = \dot{m}\,c_p\,(T_r - T_{\mathrm{in}}) - \dot{Q}_{\mathrm{gen}}$ (negatif jika panas dibuang, kasus yang lazim untuk polimerisasi eksotermik). Pada operasi adiabatik, tidak ada panas yang dibuang dan kenaikan temperatur serta konversi saling terkait melalui Persamaan [203](#eq:poly_qgen) dan konstanta Arrhenius; keduanya diselesaikan bersama sampai titik tetap.
+dengan $\dot{n}_{\mathrm{conv}}$ adalah laju molar monomer yang ditambahkan ke rantai (kedua monomer dalam mode kopolimer) dan $\Delta H_p < 0$ adalah kalor polimerisasi per mol monomer. Pada operasi isotermal atau temperatur keluaran, beban panas menjaga reaktor pada temperatur yang ditetapkan, $\dot{Q} = \dot{m}\,c_p\,(T_r - T_{\mathrm{in}}) - \dot{Q}_{\mathrm{gen}}$ (negatif jika panas dibuang, kasus yang lazim untuk polimerisasi eksotermik). Pada operasi adiabatik, tidak ada panas yang dibuang dan kenaikan temperatur serta konversi saling terkait melalui Persamaan [208](#eq:poly_qgen) dan konstanta Arrhenius; keduanya diselesaikan bersama sampai titik tetap.
 
 ###### Neraca massa
 
@@ -8066,13 +8283,13 @@ Setiap konstanta dimasukkan sebagai faktor pra-eksponensial $A$ dan energi aktiv
 
 ###### Efek gel dan distribusi
 
-Model gel dinonaktifkan secara bawaan. Jika diaktifkan, koefisien terminasi $c_1$, $c_2$, $c_3$ (dan secara opsional koefisien propagasi) pada Persamaan [201](#eq:poly_gel) diberikan oleh pengguna. Emisi distribusi dikendalikan oleh jumlah potongan dan bentuk distribusi.
+Model gel dinonaktifkan secara bawaan. Jika diaktifkan, koefisien terminasi $c_1$, $c_2$, $c_3$ (dan secara opsional koefisien propagasi) pada Persamaan [206](#eq:poly_gel) diberikan oleh pengguna. Emisi distribusi dikendalikan oleh jumlah potongan dan bentuk distribusi.
 
 ##### Asumsi dan Keterbatasan
 
 1.  **Medium homogen dan isotermal**: isi reaktor adalah satu fasa yang tercampur sempurna (CSTR, semibatch, dinamis) atau aliran sumbat (PFR), pada temperatur seragam. Polimerisasi emulsi, suspensi, dan presipitasi tidak diwakili.
 
-2.  **Radikal keadaan kuasi-tunak**: populasi radikal hidup mengikuti Persamaan [187](#eq:poly_mu0); waktu hidup radikal diasumsikan jauh lebih pendek daripada waktu reaktor atau waktu langkah.
+2.  **Radikal keadaan kuasi-tunak**: populasi radikal hidup mengikuti Persamaan [192](#eq:poly_mu0); waktu hidup radikal diasumsikan jauh lebih pendek daripada waktu reaktor atau waktu langkah.
 
 3.  **Closure rantai panjang / paling mungkin**: momen radikal hidup ditutup dengan distribusi paling mungkin, yang eksak pada limit rantai panjang.
 
@@ -8080,7 +8297,7 @@ Model gel dinonaktifkan secara bawaan. Jika diaktifkan, koefisien terminasi $c_1
 
 5.  **Densitas konstan**: laju alir volumetrik (dan, pada semibatch, volume holdup) bersifat aditif terhadap umpan; perubahan volume akibat reaksi diabaikan.
 
-6.  **Efek gel empiris**: faktor gel dan kaca merupakan korelasi empiris terhadap konversi (Persamaan [201](#eq:poly_gel)); koefisiennya spesifik untuk sistem dan harus dicocokkan dengan data.
+6.  **Efek gel empiris**: faktor gel dan kaca merupakan korelasi empiris terhadap konversi (Persamaan [206](#eq:poly_gel)); koefisiennya spesifik untuk sistem dan harus dicocokkan dengan data.
 
 ##### Prosedur Penyelesaian Numerik
 
@@ -8090,15 +8307,15 @@ Model gel dinonaktifkan secara bawaan. Jika diaktifkan, koefisien terminasi $c_1
 
 3.  Selesaikan kinetika pada $T_r$:
 
-    1.  *CSTR:* neraca bentuk tertutup (Persamaan [188](#eq:poly_initiator)–[195](#eq:poly_deadmoments)), dengan titik tetap luar untuk faktor gel dan, dalam mode kopolimer, iterasi dalam untuk neraca monomer yang berpasangan.
+    1.  *CSTR:* neraca bentuk tertutup (Persamaan [193](#eq:poly_initiator)–[200](#eq:poly_deadmoments)), dengan titik tetap luar untuk faktor gel dan, dalam mode kopolimer, iterasi dalam untuk neraca monomer yang berpasangan.
 
     2.  *PFR / batch:* integrasikan neraca sepanjang waktu tinggal dengan Runge-Kutta.
 
     3.  *Semibatch / dinamis:* integrasikan neraca jumlah total terhadap waktu, dengan menambahkan umpan pada setiap langkah.
 
-4.  Bentuk $M_n$, $M_w$, PDI (Persamaan [196](#eq:poly_mnmw)) dan, dalam mode kopolimer, komposisi (Persamaan [199](#eq:poly_mayolewis) atau [202](#eq:poly_cumcomp)).
+4.  Bentuk $M_n$, $M_w$, PDI (Persamaan [201](#eq:poly_mnmw)) dan, dalam mode kopolimer, komposisi (Persamaan [204](#eq:poly_mayolewis) atau [207](#eq:poly_cumcomp)).
 
-5.  Terapkan neraca energi (Persamaan [203](#eq:poly_qgen)) dan tetapkan beban panas.
+5.  Terapkan neraca energi (Persamaan [208](#eq:poly_qgen)) dan tetapkan beban panas.
 
 6.  Tuliskan keluaran: monomer dan inisiator yang tidak bereaksi, ditambah polimer (monomer yang bereaksi dan inisiator yang dikonsumsi, serta polimer umpan apa pun pada massanya sendiri) sebagai senyawa gabungan pada $M_n$ atau sebagai distribusi yang dikeluarkan.
 
@@ -8122,7 +8339,7 @@ Polimerisasi stirena massal yang diinisiasi oleh AIBN pada 60 °C dalam CSTR d
 
 #### Depresurisasi Bejana (Blowdown) (*Vessel Depressurization*) {#sec:vessel_depressurization}
 
-##### Ikhtisar {#ikhtisar-19}
+##### Ikhtisar {#ikhtisar-20}
 
 Alat **Depresurisasi Bejana** (*Vessel Depressurization*) (menu Dinamika, baik pada antarmuka klasik maupun lintas platform) menghitung riwayat tekanan, temperatur, laju alir yang dilepaskan, dan temperatur dinding sebuah bejana yang di-blowdown melalui orifis pembatas atau katup blowdown, atau yang terpapar kebakaran kolam (pool fire) sementara bejana tersebut melepaskan tekanan. Alat ini menjawab pertanyaan yang diajukan oleh sebuah kajian depresurisasi dalam arti API Standard 521 : berapa lama bejana mencapai tekanan target, berapa temperatur fluida dan logam terendah (pemeriksaan temperatur logam desain minimum), berapa laju pelepasan yang dikenakan oleh kebakaran, dan seberapa panas logam yang tidak terbasahi.
 
@@ -8150,7 +8367,7 @@ dan, dengan properti **Neraca Energi Rigorus (UV)** (*Rigorous Energy Balance (U
 U_{1} = m_{0}\,h_{0} - P_{0}\,V
             + \sum_{\text{in}} \dot{m}_{i} h_{i}\,\Delta t
             - \sum_{\text{out}} \dot{m}_{o} h_{o}\,\Delta t
-            + Q\,\Delta t .\tag{204}
+            + Q\,\Delta t .\tag{209}
 \]
 
 
@@ -8175,7 +8392,7 @@ Katup blowdown adalah blok Katup dalam mode $K_v$ dengan opsi **Gunakan Aliran O
 G(P_{t}) = \frac{\sqrt{2\,\left[h_{0} - h(P_{t}, s_{0})\right]}}
                     {v(P_{t}, s_{0})} ,
     \qquad
-    \dot{m} = C_d\,\frac{\pi d^{2}}{4}\,\max_{P_{2} \le P_{t} \le P_{1}} G(P_{t}) ,\tag{205}
+    \dot{m} = C_d\,\frac{\pi d^{2}}{4}\,\max_{P_{2} \le P_{t} \le P_{1}} G(P_{t}) ,\tag{210}
 \]
 
 
@@ -8195,7 +8412,7 @@ Bejana yang diam tidak memiliki konveksi paksa, sehingga koefisien film adalah k
 \[
 \mathrm{Nu} = 0.13\,(\mathrm{Gr}\,\mathrm{Pr})^{1/3}
     \quad \Rightarrow \quad
-    h = 0.13\,k\left(\frac{g\,\beta\,|T_{w} - T|\,\rho^{2}}{\mu^{2}}\,\mathrm{Pr}\right)^{1/3} ,\tag{206}
+    h = 0.13\,k\left(\frac{g\,\beta\,|T_{w} - T|\,\rho^{2}}{\mu^{2}}\,\mathrm{Pr}\right)^{1/3} ,\tag{211}
 \]
 
 
@@ -8207,7 +8424,7 @@ Pada kasus kebakaran, panas yang diserap cairan mengikuti API 521 ,
 <a id="eq:blowdown_fire"></a>
 
 \[
-Q_{\text{fire}} = C\,F\,A_{w}^{0.82} ,\tag{207}
+Q_{\text{fire}} = C\,F\,A_{w}^{0.82} ,\tag{212}
 \]
 
 
@@ -8241,7 +8458,7 @@ Dengan dinding dinonaktifkan, isi blowdown harus tetap berada pada isentrop pake
 
 ###### Blowdown nitrogen oleh Haque dkk. {#blowdown-nitrogen-oleh-haque-dkk.}
 
-Haque, Richardson, Saville, Chamberlain, dan Shirvill me-blowdown nitrogen dari 150 bar dan sekitar 20 $^{\circ}$C dalam bejana vertikal berdiameter dalam 0.273 m $\times$ 1.524 m dengan dinding baja karbon 25 mm melalui orifis atas 6.35 mm; rekamannya digambar ulang dalam tinjauan Shafiq dkk. , Gambar 5b, sebagai perubahan dari temperatur awal. Tabel [9](#tab:blowdown_haque) membandingkan hasil proses dengan gambar tersebut. Dinding terreproduksi, tekanan terreproduksi, dan minimum gas keluar 15 sampai 20 K lebih hangat daripada yang terukur dengan koefisien konveksi alami seperti yang diperkirakan; faktor 0.6 sampai 0.7 pada koefisien mereproduksi kurva gas terukur, itulah sebabnya faktor ini diekspos. Batas adiabatik diberikan sebagai acuan.
+Haque, Richardson, Saville, Chamberlain, dan Shirvill me-blowdown nitrogen dari 150 bar dan sekitar 20 $^{\circ}$C dalam bejana vertikal berdiameter dalam 0.273 m $\times$ 1.524 m dengan dinding baja karbon 25 mm melalui orifis atas 6.35 mm; rekamannya digambar ulang dalam tinjauan Shafiq dkk. , Gambar 5b, sebagai perubahan dari temperatur awal. Tabel [10](#tab:blowdown_haque) membandingkan hasil proses dengan gambar tersebut. Dinding terreproduksi, tekanan terreproduksi, dan minimum gas keluar 15 sampai 20 K lebih hangat daripada yang terukur dengan koefisien konveksi alami seperti yang diperkirakan; faktor 0.6 sampai 0.7 pada koefisien mereproduksi kurva gas terukur, itulah sebabnya faktor ini diekspos. Batas adiabatik diberikan sebagai acuan.
 
 
 
@@ -8256,13 +8473,13 @@ Haque, Richardson, Saville, Chamberlain, dan Shirvill me-blowdown nitrogen dari 
 | Penurunan temperatur dinding dalam | 5.5 K | 4 K | 2.6 K | 0 |
 | Waktu sampai tekanan atmosfer | $\approx$<!-- -->100 s | 2 bar pada 82 s, 1 bar pada 100 s | 2 bar pada 84 s | 2 bar pada 78 s |
 
-Tabel 9: Blowdown nitrogen oleh Haque dkk. : 150 bar, orifis 6.35 mm, 0.0892 m$^3$, dinding 25 mm.
+Tabel 10: Blowdown nitrogen oleh Haque dkk. : 150 bar, orifis 6.35 mm, 0.0892 m$^3$, dinding 25 mm.
 
 
 
 ###### Blowdown CO$_2$ oleh Fredenhagen dan Eggers
 
-Fredenhagen dan Eggers me-blowdown CO$_2$ dengan pengotor nitrogen dari bejana 0.05 m$^3$ yang diventilasi di atas dan penuh cairan (diameter dalam 0.242 m) pada 14 MPa dan 298 K melalui orifis 17 mm$^2$; transien tekanan dan temperatur digambar ulang dalam , Gambar 10 dan 11. Kandungan nitrogen tidak diberikan dalam tinjauan tersebut dan disimpulkan dari tekukan rekaman tekanan pada 8 MPa, akhir tahap penuh cairan: 6 mol% menghasilkan tekanan gelembung 7.3 MPa pada 286 K, dan kurva gelembung Peng-Robinson berakhir antara 7 dan 8 % pada temperatur itu. Bejana dijalankan dengan dinding baja karbon 25 mm dan $C_d = 0.8$. Tabel [10](#tab:blowdown_co2) memberikan perbandingan untuk CO$_2$ murni dan untuk campuran yang disimpulkan. Tahap dua fasa, yang merupakan tahap yang diminati, terreproduksi dalam 0.5 MPa dan 5 K sampai 100 s. Durasi tahap penuh cairan tepat untuk CO$_2$ murni dan terlalu pendek untuk campuran, yang fasa padatnya dibuat Peng-Robinson terlalu mudah dikompresi di dekat lokus kritis; pada akhir proses, campuran mendingin terlalu cepat saat mendekati titik tripel CO$_2$, yang tidak diwakili model.
+Fredenhagen dan Eggers me-blowdown CO$_2$ dengan pengotor nitrogen dari bejana 0.05 m$^3$ yang diventilasi di atas dan penuh cairan (diameter dalam 0.242 m) pada 14 MPa dan 298 K melalui orifis 17 mm$^2$; transien tekanan dan temperatur digambar ulang dalam , Gambar 10 dan 11. Kandungan nitrogen tidak diberikan dalam tinjauan tersebut dan disimpulkan dari tekukan rekaman tekanan pada 8 MPa, akhir tahap penuh cairan: 6 mol% menghasilkan tekanan gelembung 7.3 MPa pada 286 K, dan kurva gelembung Peng-Robinson berakhir antara 7 dan 8 % pada temperatur itu. Bejana dijalankan dengan dinding baja karbon 25 mm dan $C_d = 0.8$. Tabel [11](#tab:blowdown_co2) memberikan perbandingan untuk CO$_2$ murni dan untuk campuran yang disimpulkan. Tahap dua fasa, yang merupakan tahap yang diminati, terreproduksi dalam 0.5 MPa dan 5 K sampai 100 s. Durasi tahap penuh cairan tepat untuk CO$_2$ murni dan terlalu pendek untuk campuran, yang fasa padatnya dibuat Peng-Robinson terlalu mudah dikompresi di dekat lokus kritis; pada akhir proses, campuran mendingin terlalu cepat saat mendekati titik tripel CO$_2$, yang tidak diwakili model.
 
 
 
@@ -8277,13 +8494,13 @@ Fredenhagen dan Eggers me-blowdown CO$_2$ dengan pengotor nitrogen dari bejana 0
 | Temperatur pada 20 / 40 / 80 s, K | 277 / 270 / 255 | 279 / 271 / 257 | 275 / 266 / 251 |
 | Temperatur pada 150 s, K | 236 | 241 | 225 |
 
-Tabel 10: Blowdown CO$_2$ oleh Fredenhagen dan Eggers : 0.05 m$^3$, 14 MPa, 298 K, orifis 17 mm$^2$, penuh cairan.
+Tabel 11: Blowdown CO$_2$ oleh Fredenhagen dan Eggers : 0.05 m$^3$, 14 MPa, 298 K, orifis 17 mm$^2$, penuh cairan.
 
 
 
 ###### Aliran lubang etilena oleh Saville, Richardson, dan Barker
 
-Saville, Richardson, dan Barker menghitung dengan program BLOWDOWN aliran etilena pada 10 $^{\circ}$C dari sebuah pipa melalui lubang 10 dan 50 mm ke atmosfer, dengan fluida superkritis (90, 79, 69, dan 59.6 bar) atau berupa gas (44 dan 28 bar), dan menemukan lubang tersedak bahkan untuk fasa padat yang seluruhnya cair, pada tekanan throat 41 sampai 45 bar, jauh di atas rasio kritis gas ideal. Ini merupakan prediksi model kesetimbangan homogen dan bukan pengukuran, sehingga perbandingan dalam Tabel [11](#tab:blowdown_ethylene) dilakukan antara dua implementasi dari fisika yang sama. Model orifis pada persamaan ([205](#eq:blowdown_hem)) dengan $C_d = 1$ mereproduksi laju alir dalam 8 % untuk fasa padat dan 3 % untuk gas, dan throat fasa padat dalam 4 bar. Model ini menghasilkan nilai 3 sampai 8 % lebih tinggi pada fasa padat, sejalan dengan densitas Peng-Robinson pada 90 bar (367 kg/m$^3$, sekitar 6 % di bawah nilai nyata). Pada kasus gas, kurva fluks bersifat bimodal, dengan maksimum sisi gas di dekat 27 bar dan maksimum dua fasa di dekat 15 bar dengan tinggi yang sama; makalah tersebut melaporkan yang dua fasa.
+Saville, Richardson, dan Barker menghitung dengan program BLOWDOWN aliran etilena pada 10 $^{\circ}$C dari sebuah pipa melalui lubang 10 dan 50 mm ke atmosfer, dengan fluida superkritis (90, 79, 69, dan 59.6 bar) atau berupa gas (44 dan 28 bar), dan menemukan lubang tersedak bahkan untuk fasa padat yang seluruhnya cair, pada tekanan throat 41 sampai 45 bar, jauh di atas rasio kritis gas ideal. Ini merupakan prediksi model kesetimbangan homogen dan bukan pengukuran, sehingga perbandingan dalam Tabel [12](#tab:blowdown_ethylene) dilakukan antara dua implementasi dari fisika yang sama. Model orifis pada persamaan ([210](#eq:blowdown_hem)) dengan $C_d = 1$ mereproduksi laju alir dalam 8 % untuk fasa padat dan 3 % untuk gas, dan throat fasa padat dalam 4 bar. Model ini menghasilkan nilai 3 sampai 8 % lebih tinggi pada fasa padat, sejalan dengan densitas Peng-Robinson pada 90 bar (367 kg/m$^3$, sekitar 6 % di bawah nilai nyata). Pada kasus gas, kurva fluks bersifat bimodal, dengan maksimum sisi gas di dekat 27 bar dan maksimum dua fasa di dekat 15 bar dengan tinggi yang sama; makalah tersebut melaporkan yang dua fasa.
 
 
 
@@ -8302,13 +8519,13 @@ Saville, Richardson, dan Barker menghitung dengan program BLOWDOWN aliran etilen
 | 90 | 50 | rapat | 114 | 118 | +3.6 % | 45.4 | 37.8 |
 | 44 | 50 | gas | 24 | 24.4 | +1.7 % | 17.7 | 27.4 |
 
-Tabel 11: Etilena pada 283 K melalui lubang ke atmosfer, $C_d = 1$: prediksi BLOWDOWN terhadap model orifis. $\dot{m}$ adalah laju alir massa dan $P_t$ adalah tekanan throat.
+Tabel 12: Etilena pada 283 K melalui lubang ke atmosfer, $C_d = 1$: prediksi BLOWDOWN terhadap model orifis. $\dot{m}$ adalah laju alir massa dan $P_t$ adalah tekanan throat.
 
 
 
 ###### Blowdown pipa LPG oleh Richardson dan Saville
 
-Richardson dan Saville membandingkan BLOWDOWN dengan pengujian Isle of Grain, tempat jalur sepanjang 100 m yang penuh LPG (95 mol% propana, 5 % butana) di-blowdown melalui orifis di ujungnya. Pengujian P47 menggunakan jalur berdiameter dalam 154 mm (dinding 7.3 mm, 1.86 m$^3$) pada 21.3 bar dan 14.6 $^{\circ}$C, ambien 15.4 $^{\circ}$C, dengan orifis nominal 50 mm yang diameter ekuivalennya diadopsi makalah sebesar 70.4 mm dan $C_d = 0.80$. Orifis kecil dibandingkan diameter pipa, dan makalah mencatat bahwa tekanan ujung terbuka dan ujung tertutup hampir berimpit pada pengujian ini, sehingga jalur dapat diperlakukan sebagai bejana. BLOWDOWN menganggap aliran sepanjang jalur sebagai dua fasa homogen, dan Tabel [12](#tab:blowdown_lpg) membandingkan rekaman terukur (Gambar 4 makalah, ujung tertutup) dengan proses model yang dijalankan dengan cara yang sama, yaitu keluaran mengambil kualitas curah, dan dengan proses terstratifikasi tempat lubang melewatkan fasa pada levelnya. Proses homogen mengikuti pengukuran sampai sekitar 60 s, dalam 0.6 bar, 3 K, dan 0.07 t; setelah itu jalur dikosongkan, seperti prediksi BLOWDOWN, sedangkan inventori terukur mempertahankan sisa sekitar 0.1 t karena orifis bertindak sebagai bendungan, dan tekanan serta temperatur terukur menurun lebih lambat. Proses terstratifikasi menahan cairan di bawah lubang dan membiarkan tekanan turun terlalu cepat, itulah sebabnya opsi homogen ada.
+Richardson dan Saville membandingkan BLOWDOWN dengan pengujian Isle of Grain, tempat jalur sepanjang 100 m yang penuh LPG (95 mol% propana, 5 % butana) di-blowdown melalui orifis di ujungnya. Pengujian P47 menggunakan jalur berdiameter dalam 154 mm (dinding 7.3 mm, 1.86 m$^3$) pada 21.3 bar dan 14.6 $^{\circ}$C, ambien 15.4 $^{\circ}$C, dengan orifis nominal 50 mm yang diameter ekuivalennya diadopsi makalah sebesar 70.4 mm dan $C_d = 0.80$. Orifis kecil dibandingkan diameter pipa, dan makalah mencatat bahwa tekanan ujung terbuka dan ujung tertutup hampir berimpit pada pengujian ini, sehingga jalur dapat diperlakukan sebagai bejana. BLOWDOWN menganggap aliran sepanjang jalur sebagai dua fasa homogen, dan Tabel [13](#tab:blowdown_lpg) membandingkan rekaman terukur (Gambar 4 makalah, ujung tertutup) dengan proses model yang dijalankan dengan cara yang sama, yaitu keluaran mengambil kualitas curah, dan dengan proses terstratifikasi tempat lubang melewatkan fasa pada levelnya. Proses homogen mengikuti pengukuran sampai sekitar 60 s, dalam 0.6 bar, 3 K, dan 0.07 t; setelah itu jalur dikosongkan, seperti prediksi BLOWDOWN, sedangkan inventori terukur mempertahankan sisa sekitar 0.1 t karena orifis bertindak sebagai bendungan, dan tekanan serta temperatur terukur menurun lebih lambat. Proses terstratifikasi menahan cairan di bawah lubang dan membiarkan tekanan turun terlalu cepat, itulah sebabnya opsi homogen ada.
 
 
 
@@ -8317,7 +8534,7 @@ Richardson dan Saville membandingkan BLOWDOWN dengan pengujian Isle of Grain, te
 
 
 <table>
-<caption>Tabel 12: Pengujian Isle of Grain P47 <span class="citation" data-cites="Richardson1996"></span>: LPG, 21.3 bar, 14.6 <span class="math inline">\(^{\circ}\)</span>C, orifis ekuivalen 70.4 mm, <span class="math inline">\(C_d = 0.80\)</span>. Tekanan dan temperatur ujung tertutup; inventori dalam ton. Tekanan terukur pada 0 s adalah nilai setelah ekspansi kurang dari satu detik dari cairan terkompresi.</caption>
+<caption>Tabel 13: Pengujian Isle of Grain P47 <span class="citation" data-cites="Richardson1996"></span>: LPG, 21.3 bar, 14.6 <span class="math inline">\(^{\circ}\)</span>C, orifis ekuivalen 70.4 mm, <span class="math inline">\(C_d = 0.80\)</span>. Tekanan dan temperatur ujung tertutup; inventori dalam ton. Tekanan terukur pada 0 s adalah nilai setelah ekspansi kurang dari satu detik dari cairan terkompresi.</caption>
 <tbody>
 <tr>
 <td style="text-align: center;">Waktu (s)</td>
@@ -8410,7 +8627,7 @@ Isi bejana adalah satu zona gas yang tercampur sempurna dan satu zona cairan yan
 
 #### Internal Kolom (Tray dan Packing) (*Column Internals*) {#sec:column_internals}
 
-##### Ikhtisar {#ikhtisar-20}
+##### Ikhtisar {#ikhtisar-21}
 
 Alat **Internal Kolom** (*Column Internals*) (menu Utilitas, baik pada antarmuka klasik maupun lintas platform) mengevaluasi internal kolom rigorus tahap demi tahap setelah kolom diselesaikan. Untuk seksi bertray, alat ini melaporkan fraksi flooding, penurunan tekanan, margin weeping, entrainment fraksional, backup downcomer, dan waktu tinggal downcomer pada setiap tray, ditambah keadaan katup pada tray katup dan bukaan slot pada tray bubble-cap; untuk seksi berpacking, alat ini melaporkan fraksi flooding, penurunan tekanan per meter, holdup cairan, rasio pembasahan, HETP, dan tinggi bed yang diperlukan oleh tahap-tahap seksi tersebut. Seksi yang diameternya dibiarkan nol ditentukan ukurannya sehingga tahap terburuknya berada pada fraksi flooding target; seksi yang memiliki diameter dievaluasi apa adanya.
 
@@ -8660,7 +8877,7 @@ Jika seksi internal tidak memberikannya, difusivitas gas berasal dari Fuller, Sc
 
 ##### Validasi
 
-Hidrolika tray mereproduksi Contoh 11.11 dari Towler dan Sinnott , pelat dasar kolom aseton-air (Tabel [13](#tab:internals_towler)). Perbedaannya berasal dari pembacaan diagram dalam buku dan pembulatan luasnya (buku membulatkan luas bersih menjadi 0.44 m$^2$ dan luas lubang menjadi 0.038 m$^2$).
+Hidrolika tray mereproduksi Contoh 11.11 dari Towler dan Sinnott , pelat dasar kolom aseton-air (Tabel [14](#tab:internals_towler)). Perbedaannya berasal dari pembacaan diagram dalam buku dan pembulatan luasnya (buku membulatkan luas bersih menjadi 0.44 m$^2$ dan luas lubang menjadi 0.038 m$^2$).
 
 
 
@@ -8684,13 +8901,13 @@ Hidrolika tray mereproduksi Contoh 11.11 dari Towler dan Sinnott , pelat dasar k
 | Entrainment $\psi$                           | 0.018    | 0.016      |
 | Diameter untuk flood 85 %, m                   | 0.77     | 0.74       |
 
-Tabel 13: Pelat sieve pada Contoh 11.11 Towler dan Sinnott: diameter 0.79 m, jarak 0.5 m, downcomer 12 %, weir 50 mm, lubang 5 mm pada 10 % luas aktif; uap 0.81 kg/s pada 0.72 kg/m$^3$, cairan 4.06 kg/s pada 954 kg/m$^3$, $\sigma$ = 57 mN/m.
+Tabel 14: Pelat sieve pada Contoh 11.11 Towler dan Sinnott: diameter 0.79 m, jarak 0.5 m, downcomer 12 %, weir 50 mm, lubang 5 mm pada 10 % luas aktif; uap 0.81 kg/s pada 0.72 kg/m$^3$, cairan 4.06 kg/s pada 954 kg/m$^3$, $\sigma$ = 57 mN/m.
 
 
 
 Tinggi transisi Kister dan Haas sesuai dengan percobaan pertama contoh penentuan ukuran Kister (bagian 6.5 dari ): dengan lubang 0.5 in, luas lubang 10 %, dan 6.45 gpm per inci weir, nilai air adalah 0.937 in dalam buku dan 0.950 in di sini.
 
-Implementasi Billet dan Schultes mereproduksi contoh terselesaikan dari Seader dan Henley (Tabel [14](#tab:internals_seader)). Pada Contoh 6.15, buku mencetak holdup 0.0128 untuk cincin mirip Pall 1.5 in, sedangkan persamaan 6-97 dan 6-101 miliknya sendiri dengan angka yang dinyatakan memberikan 0.0182; satuan transfer dalam tabel diperiksa dengan holdup buku sehingga persamaan 6-132 dan 6-133 dibandingkan secara tersendiri.
+Implementasi Billet dan Schultes mereproduksi contoh terselesaikan dari Seader dan Henley (Tabel [15](#tab:internals_seader)). Pada Contoh 6.15, buku mencetak holdup 0.0128 untuk cincin mirip Pall 1.5 in, sedangkan persamaan 6-97 dan 6-101 miliknya sendiri dengan angka yang dinyatakan memberikan 0.0182; satuan transfer dalam tabel diperiksa dengan holdup buku sehingga persamaan 6-132 dan 6-133 dibandingkan secara tersendiri.
 
 
 
@@ -8711,7 +8928,7 @@ Implementasi Billet dan Schultes mereproduksi contoh terselesaikan dari Seader d
 | Cont. 6.15, $H_L$, $H_G$, m | 0.26, 1.03 | 0.260, 1.031 |
 | Cont. 6.15, $H_{OG}$, HETP, ft | 3.96, 4.73 | 3.97, 4.75 |
 
-Tabel 14: Contoh Billet dan Schultes dari Seader dan Henley.
+Tabel 15: Contoh Billet dan Schultes dari Seader dan Henley.
 
 
 

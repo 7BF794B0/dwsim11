@@ -1,6 +1,6 @@
 # Studi HAZOP
 
-#### Ikhtisar {#ikhtisar-74}
+#### Ikhtisar {#ikhtisar-75}
 
 Studi bahaya dan operabilitas (HAZOP) menelusuri pabrik satu bagian dalam satu waktu dan menanyakan, untuk setiap variabel proses, apa yang terjadi jika variabel tersebut menyimpang dari maksud rancangan: tekanan lebih tinggi, aliran lebih kecil, tanpa level, aliran balik. Untuk setiap penyimpangan, tim menuliskan penyebab, konsekuensi, pengaman yang mendeteksi atau menghentikannya, risiko, dan rekomendasi. Metode ini dijelaskan dalam IEC 61882 \[1\], dan pedoman CCPS \[2\] serta panduan HAZOP oleh Crawley dan Tyler \[3\] menjelaskan cara tim menjalankannya.
 

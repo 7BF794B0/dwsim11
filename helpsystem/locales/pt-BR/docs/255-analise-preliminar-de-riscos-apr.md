@@ -1,6 +1,6 @@
 # Análise Preliminar de Riscos (APR)
 
-#### Visão geral {#visão-geral-73}
+#### Visão geral {#visão-geral-74}
 
 Uma análise preliminar de riscos (APR; em inglês, APR) pergunta o que está armazenado na planta, como pode escapar e o que acontece com as pessoas, as edificações e os equipamentos ao redor quando escapa. Cada linha da sua planilha é uma hipótese acidental: um vazamento de um dado tamanho em um dado item, com as suas causas, como os operadores o detectam, os seus efeitos, a sua frequência, a sua severidade e o risco que o par dá. As diretrizes do CCPS \[1\] descrevem o método.
 

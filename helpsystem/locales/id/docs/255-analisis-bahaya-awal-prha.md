@@ -1,6 +1,6 @@
 # Analisis Bahaya Awal (PrHA)
 
-#### Ikhtisar {#ikhtisar-73}
+#### Ikhtisar {#ikhtisar-74}
 
 Analisis bahaya awal (PrHA, disebut APR di Brasil) menanyakan apa yang disimpan di pabrik, bagaimana hal itu dapat keluar, dan apa yang terjadi pada manusia, bangunan, dan peralatan di sekitarnya ketika hal itu terjadi. Setiap baris lembar kerjanya adalah hipotesis kecelakaan: kebocoran dengan ukuran tertentu dari item tertentu, dengan penyebabnya, cara operator mendeteksinya, efeknya, frekuensinya, tingkat keparahannya, dan risiko yang diberikan oleh pasangan tersebut. Pedoman CCPS \[1\] menjelaskan metodenya.
 

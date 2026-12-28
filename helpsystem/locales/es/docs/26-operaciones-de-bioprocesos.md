@@ -706,7 +706,7 @@ Un modelo algebraico de dos etapas divide cada compuesto entre una salida de gas
 
 #### Fermentador alcohólico {#sec:alcoholic_fermenter}
 
-##### Descripción general {#descripción-general-12}
+##### Descripción general {#descripción-general-13}
 
 El **Fermentador alcohólico** (*Alcoholic Fermenter*) modela la fermentación del mosto de caña en una destilería brasileña por rendimientos, de la misma forma en que la propia planta la contabiliza. Invierte la sacarosa, consume una fracción fijada de los azúcares reductores totales (ART, *açúcares redutores totais*) y envía el azúcar consumido a etanol, glicerol, levadura, ácido acético y alcoholes superiores en proporciones fijadas, mientras que el resto del azúcar consumido se convierte en ácido láctico, que representa la contaminación bacteriana. El vino y el gas salen a la temperatura de fermentación, y el calor que las cubas deben perder para mantenerse a esa temperatura va a una corriente de energía.
 

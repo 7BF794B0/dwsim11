@@ -1,6 +1,6 @@
 # Estudo de HAZOP
 
-#### Visão geral {#visão-geral-74}
+#### Visão geral {#visão-geral-75}
 
 Um estudo de perigos e operabilidade (HAZOP) percorre uma planta uma parte de cada vez e pergunta, para cada variável de processo, o que acontece se ela se desviar da intenção de projeto: mais pressão, menos vazão, ausência de nível, fluxo reverso. Para cada desvio, a equipe anota as causas, as consequências, as salvaguardas que o detectam ou o interrompem, o risco e as recomendações. O método é descrito na IEC 61882 \[1\], e as diretrizes do CCPS \[2\] e o guia de HAZOP de Crawley e Tyler \[3\] descrevem como uma equipe o conduz.
 

@@ -1,6 +1,6 @@
 # Solver simultáneo del diagrama de flujo
 
-#### Descripción general {#descripción-general-24}
+#### Descripción general {#descripción-general-25}
 
 El solver secuencial-modular hace converger un diagrama de flujo un bloque a la vez: cada reciclo itera sobre su propia corriente de corte (por sustitución sucesiva o con aceleración de Wegstein o de Broyden), y cada ajuste ejecuta su propio lazo, anidado dentro de los lazos de reciclo que lo rodean. En los diagramas de flujo donde varios reciclos comparten compuestos, o donde un ajuste actúa sobre una variable dentro de un reciclo, los lazos anidados interactúan y pueden requerir muchas pasadas o no converger.
 

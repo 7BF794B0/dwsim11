@@ -1,6 +1,6 @@
 # HAZOP-Studie
 
-#### Überblick {#überblick-74}
+#### Überblick {#überblick-75}
 
 Eine Gefahren- und Betriebsfähigkeitsstudie (HAZOP) geht eine Anlage Teil für Teil durch und fragt für jede Prozessgröße, was geschieht, wenn sie von der Auslegungsabsicht abweicht: mehr Druck, weniger Durchfluss, kein Füllstand, Rückfluss. Für jede Abweichung schreibt das Team die Ursachen, die Folgen, die Schutzmaßnahmen, die sie erkennen oder stoppen, das Risiko und die Empfehlungen auf. Die Methode ist in IEC 61882 \[1\] beschrieben, und die CCPS-Richtlinien \[2\] sowie der HAZOP-Leitfaden von Crawley und Tyler \[3\] beschreiben, wie ein Team sie durchführt.
 

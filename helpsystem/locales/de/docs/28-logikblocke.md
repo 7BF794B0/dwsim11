@@ -97,7 +97,7 @@ Ausgabeeigenschaften des Rückführungsblocks
 
 #### Energierückführung
 
-##### Überblick {#überblick-47}
+##### Überblick {#überblick-48}
 
 Der Logikblock „Energierückführung“ (*Energy Recycle*) entspricht dem Rückführungsblock, arbeitet aber mit Energieströmen statt mit Stoffströmen. Er wird verwendet, wenn ein Energiestrom einer nachgeschalteten Einheit zu einer vorgeschalteten Einheit zurückgeführt werden muss.
 
@@ -159,7 +159,7 @@ Parameter des Energie-Rückführungsblocks
 
 #### Anpassung
 
-##### Überblick {#überblick-48}
+##### Überblick {#überblick-49}
 
 Der Logikblock „Anpassung“ (*Adjust*) implementiert einen Rückkopplungsregler, der eine Variable in einem Objekt verändert, um eine geregelte Variable in einem anderen Objekt auf einen gewünschten Sollwert zu bringen. Er entspricht konzeptionell einem Einschleifenregler und kann zum Beispiel verwendet werden, um die Leistung eines Erhitzers so lange anzupassen, bis ein Strom eine Zieltemperatur erreicht.
 
@@ -210,7 +210,7 @@ Wenn dieser Modus aktiviert ist, werden mehrere Anpassungsblöcke gleichzeitig a
 
 #### Spezifikation (Spec)
 
-##### Überblick {#überblick-49}
+##### Überblick {#überblick-50}
 
 Der Logikblock „Spezifikation“ (Spec) stellt mit einem benutzerdefinierten mathematischen Ausdruck eine algebraische Beziehung zwischen einer Quellvariablen und einer Zielvariablen her. Anders als der Anpassungsblock (der iteriert) berechnet der Spec-Block den Wert der Zielvariablen direkt aus dem Ausdruck und weist ihn zu. Ein Objekt kann die Quelle oder das Ziel mehrerer Spec-Blöcke sein, zum Beispiel ein Energiestrom, der sowohl eine Schätzung der Elektrizität als auch eine der zurückgewonnenen Wärme speist; jeder Block läuft an seinem eigenen Berechnungspunkt.
 
@@ -268,7 +268,7 @@ Parameter des Spec-Blocks
 
 #### Informationsträger
 
-##### Überblick {#überblick-50}
+##### Überblick {#überblick-51}
 
 Der Logikblock „Informationsträger“ (*Information Carrier*) überträgt den Wert einer Eigenschaft von einem Quellobjekt auf bis zu drei Zielobjekte. Er dient dazu, Informationen im Fließbild weiterzugeben, ohne dass eine physische Stromverbindung nötig ist, und ermöglicht so nicht standardmäßige Datenflüsse zwischen Grundoperationen.
 

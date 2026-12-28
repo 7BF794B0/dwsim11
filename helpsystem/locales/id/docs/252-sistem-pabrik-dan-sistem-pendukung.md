@@ -1,6 +1,6 @@
 # Sistem Pabrik dan Sistem Pendukung
 
-#### Ikhtisar {#ikhtisar-72}
+#### Ikhtisar {#ikhtisar-73}
 
 Sebuah pabrik proses tidak hanya terdiri atas proses utamanya. Di sekitarnya terdapat sistem pelepasan tekanan dan flare, drainase, pengolahan limbah cair, dan utilitas: air pendingin, steam, gas bahan bakar, nitrogen, udara instrumen, dan air pemadam kebakaran. Masing-masing sistem ini memiliki diagram alir, daftar jalur, dan lembar data sendiri, dan para insinyur yang merancangnya biasanya mengerjakannya secara terpisah dari proses.
 

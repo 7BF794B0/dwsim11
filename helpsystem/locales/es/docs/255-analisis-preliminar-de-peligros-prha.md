@@ -1,6 +1,6 @@
 # Análisis preliminar de peligros (PrHA)
 
-#### Descripción general {#descripción-general-45}
+#### Descripción general {#descripción-general-46}
 
 Un análisis preliminar de peligros (PrHA, llamado APR en Brasil) pregunta qué se almacena en la planta, cómo puede escapar y qué les ocurre a las personas, a los edificios y a los equipos de su alrededor cuando escapa. Cada línea de su hoja de trabajo es una hipótesis de accidente: una fuga de un tamaño dado desde un elemento dado, con sus causas, cómo la detectan los operadores, sus efectos, su frecuencia, su gravedad y el riesgo que da el par. Las guías del CCPS \[1\] describen el método.
 

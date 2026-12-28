@@ -4,7 +4,7 @@ Esta seção reúne as operações unitárias voltadas a bioprocessos que foram 
 
 #### Pré-tratamento de biomassa
 
-###### Visão geral {#visão-geral-25-.unnumbered}
+###### Visão geral {#visão-geral-26-.unnumbered}
 
 O bloco Pré-tratamento (*Pretreatment*) converte uma suspensão lignocelulósica (celulose + hemicelulose + lignina) em uma suspensão pré-tratada adequada para a hidrólise enzimática a jusante ou para a fermentação direta. Quatro tecnologias podem ser selecionadas pelo parâmetro **Tecnologia** (*Technology*): Ácido Diluído (*Dilute Acid*), Explosão a Vapor (*Steam Explosion*), Alcalino (*Alkaline*) e Organosolv. Quando você seleciona uma delas, o modelo carrega um conjunto típico de frações de conversão que o usuário pode alterar.
 
@@ -48,7 +48,7 @@ O bloco Pré-tratamento (*Pretreatment*) converte uma suspensão lignocelulósic
 
 #### Biorreator (*Bioreactor*)
 
-###### Visão geral {#visão-geral-26-.unnumbered}
+###### Visão geral {#visão-geral-27-.unnumbered}
 
 O Biorreator modela um sistema de cultura microbiana em que a biomassa (células) cresce sobre um substrato limitante e, opcionalmente, produz um ou mais produtos metabólicos. Ao contrário dos reatores químicos descritos acima, o Biorreator não usa as reações definidas no Gerenciador de Reações (*Reactions Manager*) do fluxograma. Em vez disso, ele usa expressões cinéticas da família de Monod junto com funções de componentes selecionadas pelo usuário (biomassa, substrato, produto, O $_{2}$ , CO $_{2}$ , fonte de N, água) para calcular o crescimento celular, o consumo de substrato, a formação de produto e, em culturas aeróbias, o consumo de oxigênio e a produção de dióxido de carbono.
 
@@ -239,7 +239,7 @@ Cada cálculo do Biorreator agora registra a trajetória interna completa do int
 
 #### Reator de Pirólise Rápida CFB
 
-###### Visão geral {#visão-geral-27-.unnumbered}
+###### Visão geral {#visão-geral-28-.unnumbered}
 
 O Reator de Pirólise Rápida CFB (*CFB Fast Pyrolysis*), de leito fluidizado circulante, modela um reator do tipo riser diluído para a conversão termoquímica rápida de biomassa lignocelulósica seca em bio-óleo, gás não condensável e carvão (char). A areia quente circulante (normalmente sílica ou olivina) fornece o calor endotérmico da pirólise; a areia retorna a uma temperatura fixada pelo usuário (modo externo) ou é reaquecida pela combustão do carvão produzido em um regenerador acoplado (modo de combustor interno de carvão). O bloco foi pensado para substituir diretamente as caixas-pretas de equilíbrio no estilo do Aspen/CHEMCAD, que não conseguem resolver perfis axiais de temperatura, de tempo de residência ou de rendimento.
 
@@ -261,7 +261,7 @@ Cada cálculo registra o perfil axial completo, a temperatura $T(z)$ , o tempo d
 
 #### Digestor Anaeróbio
 
-###### Visão geral {#visão-geral-28-.unnumbered}
+###### Visão geral {#visão-geral-29-.unnumbered}
 
 O Digestor Anaeróbio (*Anaerobic Digester*) converte um único componente de Substrato Orgânico (*Organic Substrate*), selecionado pelo usuário, em biogás (CH $_{4}$ + CO $_{2}$ ) e biomassa de lodo, com uma estequiometria do tipo Buswell definida pela fórmula elementar do substrato e escalada por uma eficiência de remoção de DQO especificada pelo usuário. O modelo é uma representação caixa-preta de nível A (Tier-A), adequada para balanços de massa e energia no nível do fluxograma e para a estimativa do rendimento de biogás.
 
@@ -452,7 +452,7 @@ Se uma população redutora de sulfato começa exatamente em zero, ela permanece
 
 #### Centrífuga
 
-###### Visão geral {#visão-geral-29-.unnumbered}
+###### Visão geral {#visão-geral-30-.unnumbered}
 
 A Centrífuga (*Centrifuge*) é um separador sólido/líquido normalmente usado como a primeira etapa a jusante de um biorreator (colheita de células) ou para o desaguamento de lodo a jusante de um digestor anaeróbio. Há três tecnologias predefinidas: De Discos (*Disk-Stack*) (clarificação contínua), Decantadora (*Decanter*) (desaguamento com alto teor de sólidos) e Tubular (alta força G em pequena escala).
 
@@ -478,7 +478,7 @@ Cada componente é dividido entre uma saída Pesado (*Heavy*) (concentrado) e um
 
 #### Lise Celular / Homogeneizador de Alta Pressão {#lise-celular-homogeneizador-de-alta-pressão}
 
-###### Visão geral {#visão-geral-30-.unnumbered}
+###### Visão geral {#visão-geral-31-.unnumbered}
 
 A unidade Lise Celular (*Cell Lysis*) modela a liberação de produtos intracelulares (proteínas recombinantes, PHB, pigmentos, DNA) por ruptura mecânica, química ou enzimática das células. O modelo de liberação de primeira ordem de Hetherington é usado para calcular a liberação em função do número de passes e da pressão de operação:
 
@@ -528,7 +528,7 @@ em que $P_{a}$ é a densidade de potência acústica (W/mL), t é o tempo total 
 
 #### Ultrafiltração / diafiltração de fluxo tangencial (UF/DF) {#ultrafiltração-diafiltração-de-fluxo-tangencial-ufdf}
 
-###### Visão geral {#visão-geral-31-.unnumbered}
+###### Visão geral {#visão-geral-32-.unnumbered}
 
 A unidade UF/DF de Fluxo Tangencial (*Crossflow UF/DF*) concentra uma corrente líquida ou faz a troca do seu tampão com uma membrana descrita por coeficientes de peneiramento por componente $\sigma_{i}\in[0,1]$ (0 = totalmente retido, 1 = passa livremente). Há dois modos de operação.
 
@@ -564,7 +564,7 @@ Dois modos de operação adicionais, **ConcentrationDynamic** e **DiafiltrationD
 
 #### Cromatografia
 
-###### Visão geral {#visão-geral-32-.unnumbered}
+###### Visão geral {#visão-geral-33-.unnumbered}
 
 A unidade Cromatografia (*Chromatography*) modela uma coluna de leito recheado com adsorção do tipo Langmuir. Há dois modos de operação e cinco químicas predefinidas.
 
@@ -608,7 +608,7 @@ em que k $_{Th}$ é a constante de taxa de Thomas (`ThomasRateConstant_Lgs`, L/(
 
 #### Cristalizador
 
-###### Visão geral {#visão-geral-33-.unnumbered}
+###### Visão geral {#visão-geral-34-.unnumbered}
 
 O Cristalizador (*Crystallizer*) divide uma corrente líquida entre uma saída Crystals e uma saída Licor-mãe (*Mother Liquor*), com base na solubilidade de um soluto selecionado em um solvente selecionado. Há três modos de operação.
 
@@ -668,7 +668,7 @@ Quando o soluto tem uma lista de formas sólidas (polimorfos), inserida no grupo
 
 #### Purificador de Biogás
 
-###### Visão geral {#visão-geral-34-.unnumbered}
+###### Visão geral {#visão-geral-35-.unnumbered}
 
 O Purificador de Biogás (*Biogas Upgrader*) processa uma corrente de biogás bruto (normalmente 50–65 % de CH $_{4}$ , 35–50 % de CO $_{2}$ , traços de H $_{2}$ S e água) para produzir gás natural renovável (RNG) com especificação de gasoduto. Há quatro tecnologias de purificação selecionáveis, e cada uma carrega eficiências de remoção e perdas de CH $_{4}$ (slip) típicas: Lavagem com Água (*WaterScrubbing*), absorção com Amina (*Amine*), adsorção por variação de pressão (PSA) e Separação por Membranas (*MembraneSeparation*).
 
@@ -706,7 +706,7 @@ Um modelo algébrico de dois estágios divide cada componente entre uma saída d
 
 #### Fermentador alcoólico {#sec:alcoholic_fermenter}
 
-##### Visão geral {#visão-geral-35}
+##### Visão geral {#visão-geral-36}
 
 O **Fermentador Alcoólico** (*Alcoholic Fermenter*) modela a fermentação do mosto de cana em uma destilaria brasileira por rendimentos, da forma como a própria usina a contabiliza. Ele inverte a sacarose, consome uma fração definida dos açúcares redutores totais (ART, *açúcares redutores totais*) e envia o açúcar consumido para etanol, glicerol, levedura, ácido acético e álcoois superiores em parcelas definidas, enquanto o resto do açúcar consumido vai para ácido lático, que representa a contaminação bacteriana. O vinho e o gás saem na temperatura de fermentação, e o calor que as dornas precisam perder para permanecer nessa temperatura vai para uma corrente de energia.
 

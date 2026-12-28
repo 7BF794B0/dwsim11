@@ -4,7 +4,7 @@ Esta sección describe un conjunto de modelos simplificados (shortcut) de operac
 
 #### Unidad de destilación de crudo simplificada (CDU)
 
-##### Descripción general {#descripción-general-13}
+##### Descripción general {#descripción-general-14}
 
 La **CDU shortcut** (*Shortcut CDU*) modela una torre de destilación de crudo atmosférica (opcionalmente acoplada a una de vacío) como un conjunto de separaciones por puntos de corte TBP. El ensayo del crudo de alimentación se caracteriza mediante un conjunto de pseudocomponentes generados a partir de la curva TBP global según el método de Riazi y Daubert . No se realiza un cálculo plato a plato; la torre se trata como una secuencia idealizada de cortes nítidos con un solapamiento especificado por el usuario, expresado mediante una banda de incertidumbre del punto de corte.
 
@@ -71,7 +71,7 @@ con un paso de cierre del balance de masa que renormaliza la distribución para 
 
 #### Reactor de hidrodesulfuración (HDS)
 
-##### Descripción general {#descripción-general-14}
+##### Descripción general {#descripción-general-15}
 
 El modelo **HDS shortcut** (*Shortcut HDS*) representa un reactor de hidrotratamiento de lecho fijo que opera con alimentaciones de destilados medios. La conversión de azufre sigue una expresión cinética de ley de potencia de orden $n$ con dependencia explícita de la presión parcial de hidrógeno , evaluada a la velocidad espacial horaria del líquido (LHSV). La remoción de nitrógeno se calcula opcionalmente con una ley de Arrhenius independiente.
 
@@ -147,7 +147,7 @@ con los coeficientes estequiométricos $\alpha_{\mathrm{S}}$ (mol H$_2$ / kg S) 
 
 #### Unidad de craqueo catalítico fluidizado (FCC)
 
-##### Descripción general {#descripción-general-15}
+##### Descripción general {#descripción-general-16}
 
 La **Unidad FCC simplificada** (*Shortcut FCC*) admite dos métodos de rendimiento: una *tabla de rendimientos* empírica ajustada según la calidad de la alimentación (CCR) y un modelo simplificado de tres lumps de *cinética de Weekman* . La unidad modela el par riser/regenerador agrupado como un único volumen de conversión que opera a una temperatura, una presión y una relación catalizador/aceite especificadas.
 
@@ -237,7 +237,7 @@ con $\Delta H_{\mathrm{coke}}^{\mathrm{comb}}$ un calor de combustión del coque
 
 #### Hidrocraqueador (HCR)
 
-##### Descripción general {#descripción-general-16}
+##### Descripción general {#descripción-general-17}
 
 El **Hidrocraqueador simplificado** (*Shortcut HCR*) convierte VGO / residuo atmosférico en livianos, nafta, queroseno, diésel y aceite no convertido (UCO) según una conversión objetivo y una tabla de rendimientos que se ajusta a medida que la conversión se aleja del punto de referencia. El consumo de hidrógeno se deriva de la conversión y del calor de reacción.
 
@@ -294,7 +294,7 @@ con $\Delta H_{\mathrm{conv}}$ la entalpía liberada por kg de gasóleo converti
 
 #### Coquizador retardado
 
-##### Descripción general {#descripción-general-17}
+##### Descripción general {#descripción-general-18}
 
 El **Coquizador retardado simplificado** (*Shortcut Coker*) modela un tambor de coquización retardada a una temperatura de salida del horno y una presión del tambor especificadas. Los rendimientos de los productos se calculan con correlaciones empíricas basadas en el CCR al estilo de Gary, Handwerk & Kaiser, con un reparto explícito del gas seco a partir del gas total y del LGO a partir del gasóleo total.
 
@@ -350,7 +350,7 @@ El gas total se divide en gas seco y GLP mediante la fracción $\phi_{\mathrm{dg
 
 #### Reformador catalítico
 
-##### Descripción general {#descripción-general-18}
+##### Descripción general {#descripción-general-19}
 
 El **Reformador catalítico shortcut** (*Shortcut Reformer*) modela un reformador catalítico de lecho fijo que opera con alimentación de nafta pesada. Los rendimientos de los productos (H$_2$, livianos, reformado) dependen de la severidad RON objetivo; los coeficientes de sensibilidad al RON permiten al usuario calibrar el modelo para una generación de catalizador específica (semirregenerativo, cíclico o CCR).
 
@@ -388,7 +388,7 @@ donde $s_i$ es la sensibilidad al RON (típicamente $s_{\mathrm{H_2}}>0$, $s_{\m
 
 #### Tratador de aminas
 
-##### Descripción general {#descripción-general-19}
+##### Descripción general {#descripción-general-20}
 
 El **Tratador de aminas simplificado** (*Shortcut Amine Treater*) separa H$_2$S y CO$_2$ de un gas ácido mediante un disolvente acuoso de alcanolamina. En lugar de resolver el equilibrio líquido–vapor del sistema reactivo H$_2$S/CO$_2$/amina, la unidad usa fracciones de remoción especificadas por el usuario, calibradas con simulaciones rigurosas de columnas o con datos de operación.
 
@@ -440,7 +440,7 @@ donde $\lambda$ es la circulación de amina especificada por el usuario (L de so
 
 #### Unidad de recuperación de azufre Claus
 
-##### Descripción general {#descripción-general-20}
+##### Descripción general {#descripción-general-21}
 
 La **SRU Claus simplificada** (*Shortcut Claus*) modela una SRU Claus modificada de dos o tres etapas como un reactor de conversión agrupado. La unidad recibe gas ácido (H$_2$S + CO$_2$, típicamente del regenerador de aminas) y convierte el H$_2$S en azufre elemental con una fracción de recuperación especificada que refleja las limitaciones globales de equilibrio + cinéticas de los reactores y condensadores Claus.
 
@@ -502,7 +502,7 @@ La reacción libera un calor ajustable por el usuario por mol de H$_2$S que reac
 
 #### Mezclador de productos
 
-##### Descripción general {#descripción-general-21}
+##### Descripción general {#descripción-general-22}
 
 El **Mezclador de productos** (*Product Blender*) reúne varias entradas de corrientes de materia en una única salida, sumando la masa, la energía, la composición y la carga de contaminantes. Se usa con mayor frecuencia aguas arriba de un tanque de almacenamiento o para formar una alimentación combinada fuera del sitio en cierres de diagramas de flujo de TEA/LCA.
 
@@ -604,7 +604,7 @@ El RON, el MON, las olefinas, los aromáticos y la RVP de la mezcla se escriben 
 
 #### Unidad de isomerización
 
-##### Descripción general {#descripción-general-22}
+##### Descripción general {#descripción-general-23}
 
 La **Unidad de isomerización shortcut** (*Shortcut Isomerization*) convierte la nafta liviana de destilación directa (C$_5$–C$_6$) en un isomerizado de alto octanaje mediante el reordenamiento de parafinas $n$ a isoparafinas sobre un catalizador de Pt/Al$_2$O$_3$-Cl o zeolítico. Los rendimientos se parametrizan en función del aumento de octanaje desde el RON de la alimentación hasta el RON del isomerizado.
 
@@ -642,7 +642,7 @@ La carga térmica del horno es $\dot Q = h_{\mathrm{heater}}\, \dot m_{\mathrm{f
 
 #### Unidad de alquilación
 
-##### Descripción general {#descripción-general-23}
+##### Descripción general {#descripción-general-24}
 
 La **Unidad simplificada de alquilación** (*Shortcut Alkylation*) modela la alquilación catalizada por ácido del isobutano con olefinas livianas (propileno y butenos) para producir un alquilado de alto octanaje y bajo contenido de azufre. El modelo es un cálculo agrupado de rendimiento por conversión de olefinas a una temperatura del reactor, una presión, una relación molar iC$_4$/olefina y una conversión de olefinas especificadas.
 
