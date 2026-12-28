@@ -498,6 +498,7 @@ Namespace Reactors
 
             ResetExpressionCache()
             ResetReferenceEnthalpies()
+            WarnAboutMissingFormationData()
 
             Dim ims As MaterialStream
 

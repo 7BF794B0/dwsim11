@@ -240,6 +240,22 @@ Namespace Reactors
 
         End Function
 
+        ''' <summary>Shows a warning when a compound of an active reaction doesn't have an enthalpy of formation.</summary>
+        Protected Sub WarnAboutMissingFormationData()
+            If FlowSheet Is Nothing OrElse Not FlowSheet.ReactionSets.ContainsKey(ReactionSetID) Then Return
+            Dim missing As New List(Of String)
+            For Each rs In FlowSheet.ReactionSets(ReactionSetID).Reactions.Values
+                If Not rs.IsActive OrElse Not FlowSheet.Reactions.ContainsKey(rs.ReactionID) Then Continue For
+                For Each c In FlowSheet.Reactions(rs.ReactionID).Components.Values
+                    If c.StoichCoeff <> 0.0 AndAlso FlowSheet.SelectedCompounds.ContainsKey(c.CompName) AndAlso Not missing.Contains(c.CompName) AndAlso
+                        CompoundEditing.CompoundValidator.LacksEnthalpyOfFormation(FlowSheet.SelectedCompounds(c.CompName)) Then missing.Add(c.CompName)
+                Next
+            Next
+            If missing.Count > 0 Then
+                FlowSheet.ShowMessage(L10n.T("{0}: these compounds don't have an enthalpy of formation, so the heat of their reactions is wrong: {1}.", GraphicObject?.Tag, String.Join(", ", missing)), IFlowsheet.MessageType.Warning)
+            End If
+        End Sub
+
         ''' <summary>Enthalpy of formation of a compound at 25 C on the enthalpy reference of the property package (kJ/kmol).</summary>
         Protected Function FormationEnthalpy(cp As ICompoundConstantProperties) As Double
             Dim h As Double = 0.0

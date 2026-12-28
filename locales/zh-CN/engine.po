@@ -25016,6 +25016,11 @@ msgid "Time (d)"
 msgstr "时间（d）"
 
 #: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
+#, csharp-format
+msgid "{0}: these compounds don't have an enthalpy of formation, so the heat of their reactions is wrong: {1}."
+msgstr "{0}：这些化合物没有生成焓，因此其反应热不正确：{1}。"
+
+#: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
 msgid "Associated Python Script for Kinetics not found."
 msgstr "未找到与动力学关联的Python脚本。"
 

@@ -338,6 +338,7 @@ Namespace Reactors
 
             ResetExpressionCache()
             ResetReferenceEnthalpies()
+            WarnAboutMissingFormationData()
 
             Dim dynamics As Boolean = False
 

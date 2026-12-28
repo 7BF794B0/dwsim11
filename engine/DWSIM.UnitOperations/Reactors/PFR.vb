@@ -811,6 +811,7 @@ Namespace Reactors
 
             ResetExpressionCache()
             ResetReferenceEnthalpies()
+            WarnAboutMissingFormationData()
 
             Calculate_Internal(1.0, args)
 

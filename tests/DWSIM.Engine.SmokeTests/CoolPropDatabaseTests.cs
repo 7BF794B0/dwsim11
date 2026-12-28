@@ -26,6 +26,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using DWSIM.Thermodynamics.BaseClasses;
+using DWSIM.Thermodynamics.CompoundEditing;
 using NUnit.Framework;
 
 namespace DWSIM.Engine.SmokeTests
@@ -92,6 +93,48 @@ namespace DWSIM.Engine.SmokeTests
                 if (c.Name != "CarbonDioxide" && c.Name != "SulfurHexafluoride")
                     Assert.That(c.GetVaporPressure(c.Normal_Boiling_Point, ref message), Is.EqualTo(101325.0).Within(1.5).Percent, c.Name);
                 Assert.That(c.HVap_A, Is.GreaterThan(0.0), c.Name);
+            }
+        }
+
+        [TestCase("CarbonDioxide", -393.51, -394.37)]
+        [TestCase("n-Butane", -125.79, -16.70)]
+        [TestCase("1-Butene", -0.50, 70.41)]
+        [TestCase("Deuterium", 0.0, 0.0)]
+        public void TheFormationDataComeFromChemSep(string name, double enthalpy, double gibbs)
+        {
+            // kJ/mol; an element in its reference state has zero
+            var c = _compounds[name];
+            Assert.That(c.IG_Enthalpy_of_Formation_25C * c.Molar_Weight / 1000.0, Is.EqualTo(enthalpy).Within(0.01));
+            Assert.That(c.IG_Gibbs_Energy_of_Formation_25C * c.Molar_Weight / 1000.0, Is.EqualTo(gibbs).Within(0.01));
+        }
+
+        [Test]
+        public void AReactorWarnsAboutACompoundWithoutTheEnthalpyOfFormation()
+        {
+            Assert.That(CompoundValidator.LacksEnthalpyOfFormation(_compounds["R134a"]), Is.True);
+            Assert.That(CompoundValidator.LacksEnthalpyOfFormation(_compounds["n-Butane"]), Is.False);
+            Assert.That(CompoundValidator.LacksEnthalpyOfFormation(_compounds["Deuterium"]), Is.False);
+
+            foreach (bool known in new[] { true, false })
+            {
+                var fs = DWSIM.Automation.FluentAPI.Flowsheet.Create("warning").WithCompounds("Isobutane", "N-butane").WithPropertyPackage("Peng-Robinson (PR)");
+                var product = (ConstantProperties)fs.Inner.SelectedCompounds["Isobutane"];
+                double saved = product.IG_Enthalpy_of_Formation_25C;
+                string db = product.OriginalDB;
+                if (!known) { product.IG_Enthalpy_of_Formation_25C = 0.0; product.OriginalDB = "User"; }
+                try
+                {
+                    var messages = new List<string>();
+                    fs.Inner.SetMessageListener((text, type) => messages.Add(text));
+                    var orders = new Dictionary<string, double> { { "N-butane", -1.0 }, { "Isobutane", 1.0 } };
+                    fs.ReactionSet("DefaultSet").Add(fs.DefineConversionReaction("Isomerization", orders, "N-butane", "Vapor", "50"));
+                    var feed = fs.AddMaterialStream("Feed").WithTemperature(DWSIM.Automation.FluentAPI.Q.Kelvin(400.0)).WithPressure(DWSIM.Automation.FluentAPI.Q.Atm(1.0)).SetCompoundMolarFlow("N-butane", 10.0);
+                    fs.AddConversionReactor("R-1").ConnectFeed(feed, 0).ConnectProduct(fs.AddMaterialStream("Gas"), 0).ConnectProduct(fs.AddMaterialStream("Liquid"), 1)
+                        .ConnectEnergyFeed(fs.AddEnergyStream("Q"), 1);
+                    fs.TrySolve();
+                    Assert.That(messages.Count(m => m.Contains("enthalpy of formation") && m.Contains("Isobutane")), known ? Is.EqualTo(0) : Is.GreaterThan(0), string.Join(Environment.NewLine, messages));
+                }
+                finally { product.IG_Enthalpy_of_Formation_25C = saved; product.OriginalDB = db; }
             }
         }
     }

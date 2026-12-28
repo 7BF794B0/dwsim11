@@ -25053,6 +25053,11 @@ msgid "Time (d)"
 msgstr "Tiempo (d)"
 
 #: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
+#, csharp-format
+msgid "{0}: these compounds don't have an enthalpy of formation, so the heat of their reactions is wrong: {1}."
+msgstr "{0}: estos compuestos no tienen entalpía de formación, por lo que el calor de sus reacciones es incorrecto: {1}."
+
+#: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
 msgid "Associated Python Script for Kinetics not found."
 msgstr "No se encontró el script de Python asociado para la cinética."
 

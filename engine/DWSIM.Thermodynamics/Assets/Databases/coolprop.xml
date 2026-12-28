@@ -19,7 +19,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C4H8</Formula>
@@ -37,8 +37,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-8.911652021</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>1254.938838</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>61.16639871</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-4210.335333</Vapor_Pressure_Constant_B>
@@ -184,7 +184,7 @@ Vapor thermal conductivity: 0.17 % (233 K to 1000 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The compound does not have a liquid at 1 atm, so the normal boiling point given here is the triple point.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1O2</Formula>
@@ -202,8 +202,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-8941.417593</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-8960.958696</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>47.38905816</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-2853.293074</Vapor_Pressure_Constant_B>
@@ -337,7 +337,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1O1</Formula>
@@ -355,8 +355,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-3946.076594</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-4896.448067</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>39.37717922</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-1012.796618</Vapor_Pressure_Constant_B>
@@ -490,7 +490,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1O1S1</Formula>
@@ -508,8 +508,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-2303.949556</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-2816.474712</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>58.40633891</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-3385.956509</Vapor_Pressure_Constant_B>
@@ -645,7 +645,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C6H12</Formula>
@@ -663,8 +663,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1465.075592</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>379.161088</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>66.20293593</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-5829.451059</Vapor_Pressure_Constant_B>
@@ -803,7 +803,8 @@ Liquid density: 0.00 % (273 K to 397 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is the temperature at which the vapor pressure curve reaches 1 atm, below the range of CoolProp.</Comments>
+The normal boiling point is the temperature at which the vapor pressure curve reaches 1 atm, below the range of CoolProp.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C3H6</Formula>
@@ -955,7 +956,8 @@ Liquid density: 0.03 % (290 K to 584 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C8H24O4Si4</Formula>
@@ -1107,7 +1109,8 @@ Liquid density: 0.04 % (247 K to 615 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C10H30O5Si5</Formula>
@@ -1259,7 +1262,8 @@ Liquid density: 0.13 % (270 K to 643 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C12H36O6Si6</Formula>
@@ -1429,8 +1433,8 @@ The normal boiling point is at 1 atm.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>110089.37</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>91828.797</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>15.02701218</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-142.2133657</Vapor_Pressure_Constant_B>
@@ -1564,7 +1568,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C3H6O3</Formula>
@@ -1582,8 +1586,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-6328.966372</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-5022.31957</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>67.83110785</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-6470.405037</Vapor_Pressure_Constant_B>
@@ -1723,7 +1727,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2H6O1</Formula>
@@ -1741,8 +1745,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-3996.22822</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-2448.530925</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>60.88064818</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-4025.035496</Vapor_Pressure_Constant_B>
@@ -1886,7 +1890,7 @@ Vapor thermal conductivity: 0.54 % (189 K to 700 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C8H10</Formula>
@@ -1904,8 +1908,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>281.8254604</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>1231.385108</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>77.4768672</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-7373.020385</Vapor_Pressure_Constant_B>
@@ -2048,7 +2052,8 @@ Liquid density: 0.05 % (240 K to 376 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2F3H3O1</Formula>
@@ -2357,7 +2362,7 @@ Vapor thermal conductivity: 0.12 % (23 K to 1000 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>He1</Formula>
@@ -2512,7 +2517,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>H2S1</Formula>
@@ -2530,8 +2535,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-605.3247451</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-981.1953212</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>48.93334954</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-3124.311308</Vapor_Pressure_Constant_B>
@@ -2667,7 +2672,7 @@ Vapor thermal conductivity: 0.09 % (150 K to 575 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C4H10</Formula>
@@ -2685,8 +2690,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-2322.520483</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-368.8779847</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>67.28082411</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-4189.362588</Vapor_Pressure_Constant_B>
@@ -2828,7 +2833,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C4H8</Formula>
@@ -2846,8 +2851,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-304.7784991</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>1035.177499</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>70.28103662</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-4406.212944</Vapor_Pressure_Constant_B>
@@ -2989,7 +2994,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C6H14</Formula>
@@ -3007,8 +3012,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-2025.520984</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-61.9434604</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>70.26752501</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-5645.274462</Vapor_Pressure_Constant_B>
@@ -3151,7 +3156,8 @@ Liquid density: 0.17 % (240 K to 596 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C10H30O3Si4</Formula>
@@ -3303,7 +3309,8 @@ Liquid density: 0.04 % (251 K to 625 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C12H36O4Si5</Formula>
@@ -3455,7 +3462,8 @@ Liquid density: 0.03 % (261 K to 650 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C14H42O5Si6</Formula>
@@ -3607,7 +3615,8 @@ Liquid density: 0.04 % (226 K to 563 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C8H24O2Si3</Formula>
@@ -3759,7 +3768,8 @@ Liquid density: 0.06 % (207 K to 516 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C6H18O1Si2</Formula>
@@ -3912,7 +3922,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C19H34O2</Formula>
@@ -3930,8 +3940,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1760.200951</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-329.0483314</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>225.4029596</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-20775.32983</Vapor_Pressure_Constant_B>
@@ -4077,7 +4087,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C19H32O2</Formula>
@@ -4095,8 +4105,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1371.52171</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-62.4001859</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>166.5142879</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-18821.79967</Vapor_Pressure_Constant_B>
@@ -4242,7 +4252,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C19H36O2</Formula>
@@ -4260,8 +4270,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-2121.502817</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-394.6197609</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>177.360047</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-18889.77673</Vapor_Pressure_Constant_B>
@@ -4407,7 +4417,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C17H34O2</Formula>
@@ -4425,8 +4435,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-2590.860751</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-939.1731564</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>152.4810419</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-16574.849</Vapor_Pressure_Constant_B>
@@ -4570,7 +4580,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C19H38O2</Formula>
@@ -4588,8 +4598,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-2485.395329</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-811.3799013</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>152.418791</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-17613.37327</Vapor_Pressure_Constant_B>
@@ -4733,7 +4743,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>N2O1</Formula>
@@ -4751,8 +4761,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>1864.230406</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>2366.584266</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>44.59126282</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-2673.434873</Vapor_Pressure_Constant_B>
@@ -5500,7 +5510,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is the temperature at which the vapor pressure curve reaches 1 atm, below the range of CoolProp.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C3H4</Formula>
@@ -5518,8 +5528,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>4615.576635</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>4838.741887</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>24.41004474</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-2658.723418</Vapor_Pressure_Constant_B>
@@ -5661,7 +5671,8 @@ Vapor viscosity: 0.15 % (238 K to 559 K)
 Vapor thermal conductivity: 0.03 % (238 K to 559 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1Cl3F1</Formula>
@@ -5812,7 +5823,8 @@ Liquid density: 0.03 % (237 K to 485 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2Cl3F3</Formula>
@@ -5963,7 +5975,8 @@ Liquid density: 0.02 % (273 K to 419 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2Cl2F4</Formula>
@@ -6116,7 +6129,8 @@ Vapor viscosity: 0.09 % (178 K to 425 K)
 Vapor thermal conductivity: 0.03 % (178 K to 425 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2F6</Formula>
@@ -6269,7 +6283,8 @@ Vapor viscosity: 0.31 % (150 K to 525 K)
 Vapor thermal conductivity: 0.17 % (150 K to 525 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1Cl2F2</Formula>
@@ -6422,7 +6437,8 @@ Vapor viscosity: 0.10 % (175 K to 600 K)
 Vapor thermal conductivity: 1.83 % (175 K to 600 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2Cl2F3H1</Formula>
@@ -6576,7 +6592,8 @@ Vapor viscosity: 0.15 % (202 K to 550 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid thermal conductivity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>
@@ -6731,7 +6748,8 @@ Vapor viscosity: 0.04 % (224 K to 410 K)
 Vapor thermal conductivity: 0.05 % (224 K to 410 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>
@@ -6886,7 +6904,8 @@ Vapor viscosity: 0.10 % (174 K to 420 K)
 Vapor thermal conductivity: 0.62 % (174 K to 420 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>
@@ -7039,7 +7058,8 @@ Liquid density: 0.02 % (273 K to 421 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>
@@ -7193,7 +7213,8 @@ Vapor viscosity: 0.17 % (150 K to 470 K)
 Vapor thermal conductivity: 0.04 % (150 K to 470 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2Cl1F4H1</Formula>
@@ -7346,7 +7367,8 @@ Vapor viscosity: 0.15 % (179 K to 500 K)
 Vapor thermal conductivity: 0.04 % (179 K to 500 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2F5H1</Formula>
@@ -7499,7 +7521,8 @@ Vapor viscosity: 0.08 % (162 K to 450 K)
 Vapor thermal conductivity: 0.09 % (162 K to 450 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1Cl1F3</Formula>
@@ -7653,7 +7676,8 @@ Vapor viscosity: 0.04 % (176 K to 455 K)
 Vapor thermal conductivity: 0.82 % (176 K to 455 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2F4H2</Formula>
@@ -7806,7 +7830,8 @@ Vapor viscosity: 0.07 % (150 K to 517 K)
 Vapor thermal conductivity: 0.57 % (150 K to 517 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1F4</Formula>
@@ -7960,7 +7985,8 @@ Vapor viscosity: 0.00 % (372 K to 500 K)
 Vapor thermal conductivity: 0.00 % (372 K to 500 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2Cl2F1H3</Formula>
@@ -8114,7 +8140,8 @@ Vapor viscosity: 0.01 % (307 K to 470 K)
 Vapor thermal conductivity: 0.00 % (307 K to 470 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2Cl1F2H3</Formula>
@@ -8268,7 +8295,8 @@ Vapor viscosity: 0.18 % (201 K to 650 K)
 Vapor thermal conductivity: 0.21 % (201 K to 650 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2F3H3</Formula>
@@ -8422,7 +8450,8 @@ Vapor viscosity: 0.20 % (162 K to 500 K)
 Vapor thermal conductivity: 0.05 % (162 K to 500 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2F2H4</Formula>
@@ -8574,7 +8603,8 @@ Liquid density: 0.21 % (150 K to 373 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C2F1H5</Formula>
@@ -8725,7 +8755,8 @@ Liquid density: 0.03 % (200 K to 450 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1Cl2F1H1</Formula>
@@ -8878,7 +8909,8 @@ Vapor viscosity: 0.03 % (280 K to 440 K)
 Vapor thermal conductivity: 0.00 % (280 K to 440 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C3F8</Formula>
@@ -9031,7 +9063,8 @@ Vapor viscosity: 0.30 % (150 K to 550 K)
 Vapor thermal conductivity: 0.17 % (166 K to 509 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1Cl1F2H1</Formula>
@@ -9185,7 +9218,8 @@ Vapor viscosity: 0.02 % (249 K to 475 K)
 Vapor thermal conductivity: 0.03 % (249 K to 475 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C3F7H1</Formula>
@@ -9338,7 +9372,8 @@ Vapor viscosity: 0.00 % (150 K to 475 K)
 Vapor thermal conductivity: 0.07 % (150 K to 475 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1F3H1</Formula>
@@ -9492,7 +9527,8 @@ Vapor viscosity: 0.03 % (246 K to 412 K)
 Vapor thermal conductivity: 0.08 % (246 K to 412 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C3F6H2</Formula>
@@ -9646,7 +9682,8 @@ Vapor viscosity: 0.10 % (184 K to 400 K)
 Vapor thermal conductivity: 0.03 % (184 K to 400 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C3F6H2</Formula>
@@ -9800,7 +9837,8 @@ Vapor viscosity: 0.08 % (177 K to 440 K)
 Vapor thermal conductivity: 0.26 % (182 K to 440 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C3F5H3</Formula>
@@ -9953,7 +9991,8 @@ Vapor viscosity: 0.17 % (150 K to 435 K)
 Vapor thermal conductivity: 0.06 % (208 K to 435 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1F2H2</Formula>
@@ -10105,7 +10144,8 @@ Liquid density: 0.04 % (239 K to 458 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C4F5H5</Formula>
@@ -10259,7 +10299,8 @@ Vapor viscosity: 0.02 % (206 K to 500 K)
 Vapor thermal conductivity: 0.13 % (206 K to 500 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>
@@ -10414,7 +10455,8 @@ Vapor viscosity: 0.01 % (206 K to 500 K)
 Vapor thermal conductivity: 0.20 % (206 K to 500 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>
@@ -10566,7 +10608,8 @@ Liquid density: 0.06 % (130 K to 316 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C1F1H3</Formula>
@@ -10720,7 +10763,8 @@ Vapor viscosity: 0.02 % (206 K to 500 K)
 Vapor thermal conductivity: 0.15 % (206 K to 500 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>
@@ -10875,7 +10919,8 @@ Vapor viscosity: 0.02 % (206 K to 500 K)
 Vapor thermal conductivity: 0.13 % (206 K to 500 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>
@@ -11029,7 +11074,8 @@ Vapor viscosity: 0.03 % (297 K to 623 K)
 Vapor thermal conductivity: 0.01 % (297 K to 623 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C4F8</Formula>
@@ -11180,7 +11226,8 @@ Liquid density: 0.03 % (200 K to 448 K)
 CoolProp doesn't have a model for these properties, so DWSIM estimates them: liquid viscosity, liquid thermal conductivity, vapor viscosity, vapor thermal conductivity.
 
 The temperature of fusion is the triple point temperature of CoolProp.
-The normal boiling point is at 1 atm.</Comments>
+The normal boiling point is at 1 atm.
+The enthalpy and the Gibbs energy of formation aren't available, so the heat of a reaction with this compound is wrong until you enter them.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>
@@ -11334,7 +11381,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>O2S1</Formula>
@@ -11352,8 +11399,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-4633.505974</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-4684.704935</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>66.02850781</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-4676.515059</Vapor_Pressure_Constant_B>
@@ -11489,7 +11536,7 @@ Vapor thermal conductivity: 0.07 % (232 K to 625 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The compound does not have a liquid at 1 atm, so the normal boiling point given here is the triple point.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>F6S1</Formula>
@@ -11507,8 +11554,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-8277.679847</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-7567.67538</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>42.8333723</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-2820.069689</Vapor_Pressure_Constant_B>
@@ -11642,7 +11689,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C4H8</Formula>
@@ -11660,8 +11707,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-131.8924499</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>1164.931152</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>73.83205355</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-4737.559915</Vapor_Pressure_Constant_B>
@@ -11805,7 +11852,7 @@ Vapor thermal conductivity: 0.36 % (235 K to 700 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C8H10</Formula>
@@ -11823,8 +11870,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>163.1422785</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>1118.636085</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>87.2706516</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-7709.588558</Vapor_Pressure_Constant_B>
@@ -11968,7 +12015,7 @@ Vapor thermal conductivity: 0.12 % (150 K to 575 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C4H10</Formula>
@@ -11986,8 +12033,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-2164.233288</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-287.325669</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>68.88815766</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-4438.607475</Vapor_Pressure_Constant_B>
@@ -12131,7 +12178,7 @@ Vapor thermal conductivity: 1.11 % (252 K to 675 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C10H22</Formula>
@@ -12149,8 +12196,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1753.282643</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>233.1993831</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>100.2254365</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-9380.327288</Vapor_Pressure_Constant_B>
@@ -12294,7 +12341,7 @@ Vapor thermal conductivity: 0.27 % (273 K to 700 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C12H26</Formula>
@@ -12312,8 +12359,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1706.75594</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>292.4240279</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>116.3680612</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-11244.2628</Vapor_Pressure_Constant_B>
@@ -12457,7 +12504,7 @@ Vapor thermal conductivity: 0.48 % (191 K to 600 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C7H16</Formula>
@@ -12475,8 +12522,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1872.717111</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>81.48539949</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>92.8462778</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-7178.747321</Vapor_Pressure_Constant_B>
@@ -12620,7 +12667,7 @@ Vapor thermal conductivity: 0.98 % (186 K to 600 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C6H14</Formula>
@@ -12638,8 +12685,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1937.212679</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-0.7698256207</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>85.27362315</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-6279.054945</Vapor_Pressure_Constant_B>
@@ -12783,7 +12830,7 @@ Vapor thermal conductivity: 1.26 % (227 K to 600 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C9H20</Formula>
@@ -12801,8 +12848,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1783.476836</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>194.7680833</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>94.81286309</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-8584.476326</Vapor_Pressure_Constant_B>
@@ -12946,7 +12993,7 @@ Vapor thermal conductivity: 1.07 % (227 K to 730 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C8H18</Formula>
@@ -12964,8 +13011,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1827.477381</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>140.0701226</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>86.35818604</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-7648.154534</Vapor_Pressure_Constant_B>
@@ -13109,7 +13156,7 @@ Vapor thermal conductivity: 0.56 % (150 K to 650 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C5H12</Formula>
@@ -13127,8 +13174,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-2034.13003</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-122.1503676</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>75.76588604</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-5312.057572</Vapor_Pressure_Constant_B>
@@ -13272,7 +13319,7 @@ Vapor thermal conductivity: 0.09 % (150 K to 650 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C3H8</Formula>
@@ -13290,8 +13337,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-2373.931923</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>-553.1161598</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>61.77862115</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-3558.193755</Vapor_Pressure_Constant_B>
@@ -13433,7 +13480,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C11H24</Formula>
@@ -13451,8 +13498,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-1730.106905</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>263.3258153</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>111.9372379</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-10464.38993</Vapor_Pressure_Constant_B>
@@ -13596,7 +13643,7 @@ Vapor thermal conductivity: 0.30 % (257 K to 700 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C8H10</Formula>
@@ -13614,8 +13661,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>179.7202468</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>1149.154618</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>75.21448754</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-7414.735673</Vapor_Pressure_Constant_B>
@@ -13759,7 +13806,7 @@ Vapor thermal conductivity: 0.18 % (295 K to 700 K)
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C8H10</Formula>
@@ -13777,8 +13824,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>169.8299816</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>1143.503038</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>76.11886222</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-7328.927245</Vapor_Pressure_Constant_B>
@@ -13919,7 +13966,7 @@ CoolProp doesn't have a model for these properties, so DWSIM estimates them: liq
 
 The temperature of fusion is the triple point temperature of CoolProp.
 The normal boiling point is at 1 atm.
-The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
+The enthalpy and the Gibbs energy of formation and the UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CompCreatorStudyFile>
     </CompCreatorStudyFile>
     <Formula>C4H8</Formula>
@@ -13937,8 +13984,8 @@ The UNIQUAC and UNIFAC parameters come from ChemSep.</Comments>
     <CS_Acentric_Factor>0</CS_Acentric_Factor>
     <CS_Solubility_Parameter>0</CS_Solubility_Parameter>
     <CS_Liquid_Molar_Volume>0</CS_Liquid_Molar_Volume>
-    <IG_Enthalpy_of_Formation_25C>0</IG_Enthalpy_of_Formation_25C>
-    <IG_Gibbs_Energy_of_Formation_25C>0</IG_Gibbs_Energy_of_Formation_25C>
+    <IG_Enthalpy_of_Formation_25C>-196.0563445</IG_Enthalpy_of_Formation_25C>
+    <IG_Gibbs_Energy_of_Formation_25C>1126.432815</IG_Gibbs_Energy_of_Formation_25C>
     <Vapor_Pressure_Constant_EqNo>101</Vapor_Pressure_Constant_EqNo>
     <Vapor_Pressure_Constant_A>59.72086489</Vapor_Pressure_Constant_A>
     <Vapor_Pressure_Constant_B>-4275.152175</Vapor_Pressure_Constant_B>

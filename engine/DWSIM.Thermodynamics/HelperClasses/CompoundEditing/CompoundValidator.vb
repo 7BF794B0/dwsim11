@@ -209,6 +209,15 @@ Namespace CompoundEditing
             End If
         End Sub
 
+        ''' <summary>
+        ''' True when a compound doesn't have the enthalpy of formation that the heat of a reaction needs. Zero is the right
+        ''' value for an element, and the ChemSep database has the data of its compounds.
+        ''' </summary>
+        Public Function LacksEnthalpyOfFormation(cp As ICompoundConstantProperties) As Boolean
+            If cp.IG_Enthalpy_of_Formation_25C <> 0.0 OrElse cp.OriginalDB = "ChemSep" OrElse cp.IsIon OrElse cp.IsSalt Then Return False
+            Return Not System.Text.RegularExpressions.Regex.IsMatch(If(cp.Formula, "").Trim(), "^[A-Z][a-z]?\d*$")
+        End Function
+
         Private Sub CheckFormationData(cp As ICompoundConstantProperties, issues As List(Of CompoundIssue))
             If cp.IG_Enthalpy_of_Formation_25C = 0.0 Then
                 Add(issues, CompoundIssueSeverity.Info, "HF_IG_MISSING", "IG_Enthalpy_of_Formation_25C",
