@@ -372,7 +372,8 @@ Namespace UnitOperations
         ''' <summary>
         ''' Reads the performance map at a flow and a speed. The curves of every measured speed
         ''' are interpolated along their own flow axis (actual volumetric flow when the unit of
-        ''' that axis carries the @ P,T suffix, molar flow otherwise), and the readings are then
+        ''' that axis is a volumetric flow at P,T, molar flow when it is a molar unit or a volume
+        ''' at reference conditions), and the readings are then
         ''' interpolated across the measured speeds. Head, power and efficiency come back in SI
         ''' (m, kW, fraction), and NaN where the machine has no enabled curve of that kind.
         ''' </summary>
@@ -425,7 +426,7 @@ Namespace UnitOperations
         ''' <summary>The flow the abscissa of a curve is written against.</summary>
         Private Shared Function FlowFor(c As PumpOps.Curve, qactual As Double, qmolar As Double) As Double
 
-            If c.xunit.Contains("@ P,T") Then Return qactual
+            If PumpOps.Curve.ReadsActualFlow(c.xunit) Then Return qactual
 
             Return qmolar
 
@@ -639,6 +640,7 @@ Namespace UnitOperations
                 Try
                     Dim maphead, mappower, mapeff As Double
                     ReadCurveMap(Wi / rho_dyn, AccumulationStream.GetMolarFlow(), currentSpeed, maphead, mappower, mapeff)
+                    CurveFlow = Wi / rho_dyn
                     If Not Double.IsNaN(maphead) Then
                         maphead_dyn = maphead
                     ElseIf Not Double.IsNaN(mappower) Then
@@ -1025,6 +1027,8 @@ Namespace UnitOperations
                         ReadCurveMap(ims.Phases(0).Properties.volumetric_flow.GetValueOrDefault,
                                      ims.Phases(0).Properties.molarflow.GetValueOrDefault,
                                      Convert.ToDouble(Speed), maphead, mappower, mapeff)
+
+                        Me.CurveFlow = ims.Phases(0).Properties.volumetric_flow.GetValueOrDefault
 
                         If Double.IsNaN(maphead) AndAlso Double.IsNaN(mappower) Then
                             Throw New ArgumentException(L10n.T("A performance curve isn't enabled on this machine. Enable the head, power or efficiency curve of at least one rotation speed to run in Performance Curves mode."))
@@ -1913,7 +1917,7 @@ Namespace UnitOperations
                 End If
             Next
             If xunitRef = "" AndAlso yunitRef = "" Then Return Nothing
-            Dim actualFlowAxis As Boolean = xunitRef.Contains("@ P,T")
+            Dim actualFlowAxis As Boolean = PumpOps.Curve.ReadsActualFlow(xunitRef)
             Dim xunitBase As String = xunitRef.Replace(" @ P,T", "").Replace("@ P,T", "").Trim()
             Dim yunitDisplay As String = If(key = "EFF", "%", yunitRef)
 

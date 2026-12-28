@@ -206,6 +206,20 @@ Namespace UnitOperations.Auxiliary.PumpOps
             End Set
         End Property
 
+        Private Shared ReadOnly UnitTypes As New SystemsOfUnits.SI()
+
+        ''' <summary>
+        ''' True when the flow axis of a compressor or expander curve is the actual volumetric flow at the
+        ''' inlet. That is the case for a unit with the "@ P,T" suffix and for a volumetric flow unit without
+        ''' reference conditions (m3/s, m3/h...). Units at reference conditions (m3/d @ 0 C, 1 atm...) and
+        ''' molar units are read against the molar flow.
+        ''' </summary>
+        Public Shared Function ReadsActualFlow(xunit As String) As Boolean
+            If String.IsNullOrWhiteSpace(xunit) Then Return False
+            If xunit.Contains("@ P,T") Then Return True
+            Return UnitTypes.GetUnitType(xunit.Trim()) = UnitOfMeasure.volumetricFlow
+        End Function
+
         ''' <summary>Gets or sets the unit string for the X-axis values of this curve.</summary>
         Public Property xunit() As String
             Get
