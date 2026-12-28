@@ -18,6 +18,7 @@
 
 Imports System.Math
 Imports DWSIM.Interfaces.Enums
+Imports DWSIM.Localization
 
 Namespace PropertyPackages
 
@@ -50,6 +51,59 @@ Namespace PropertyPackages
         Public m_lk As New PropertyPackages.Auxiliary.LeeKesler
 
         Public m_act As PropertyPackages.Auxiliary.IActivityCoefficientBase
+
+#Region "Estimation of interaction parameters"
+
+        ''' <summary>
+        ''' Fits the two interaction parameters of a pair to the activity coefficients that a group contribution model gives.
+        ''' The search starts from zero, the ideal pair, and tries the other starting points only while the fit isn't close.
+        ''' </summary>
+        ''' <param name="objective">Sum of the squared deviations of the activity coefficients, for a set of parameters.</param>
+        ''' <param name="farStart">The largest starting value, cal/mol.</param>
+        ''' <param name="fitError">The sum of the squared deviations of the parameters returned.</param>
+        Protected Shared Function FitPairParameters(objective As Func(Of Double(), Double), farStart As Double, ByRef fitError As Double) As Double()
+
+            Const CloseFit As Double = 0.001
+
+            Dim best As Double() = New Double() {0.0, 0.0}
+            fitError = objective(best)
+            If Double.IsNaN(fitError) OrElse Double.IsInfinity(fitError) Then Throw New ArithmeticException(L10n.T("the activity coefficients of the pair can't be calculated"))
+
+            For Each start1 In New Double() {0.0, -500.0, 500.0, -farStart, farStart}
+                For Each start2 In New Double() {0.0, -500.0, 500.0, -farStart, farStart}
+
+                    If fitError < CloseFit Then Exit For
+
+                    Try
+
+                        Dim solver As New MathEx.Optimization.IPOPTSolver
+                        solver.MaxIterations = 100
+                        solver.Tolerance = 0.0001
+                        Dim result = solver.Solve(objective, Nothing, New Double() {start1, start2},
+                                                  New Double() {-10000.0, -10000.0}, New Double() {10000.0, 10000.0})
+
+                        'the last point that the solver evaluated isn't always the one it returns
+                        Dim deviation = objective(result)
+                        If deviation < fitError Then
+                            fitError = deviation
+                            best = result
+                        End If
+
+                    Catch ex As Exception
+                        'the solver didn't converge from this point: the next one is tried
+                    End Try
+
+                Next
+            Next
+
+            'a pair with both parameters equal to zero counts as missing
+            If best(0) = 0.0 AndAlso best(1) = 0.0 Then best = New Double() {0.0000000001, 0.0000000001}
+
+            Return best
+
+        End Function
+
+#End Region
 
 #Region "Initialization"
 

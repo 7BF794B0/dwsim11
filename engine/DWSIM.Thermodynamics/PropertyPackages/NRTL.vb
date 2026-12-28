@@ -212,51 +212,15 @@ Namespace PropertyPackages
                                 actu(4) = a2(1)
                                 actu(5) = a3(1)
 
-                                Dim x1s = New Double() {-2000, -500, 0, 500, 2000}
-                                Dim x2s = New Double() {-2000, -500, 0, 500, 2000}
+                                Dim fitError As Double
+                                Dim fitted = FitPairParameters(AddressOf FunctionValue, 2000.0, fitError)
 
-                                Dim fvals As New List(Of Double)
-                                Dim xvals As New List(Of Double())
-
-                                Dim OK As Boolean = False
-
-                                For Each x1 In x1s
-                                    For Each x2 In x2s
-
-                                        Dim initval2() As Double = New Double() {x1, x2}
-                                        Dim lconstr2() As Double = New Double() {-10000.0#, -10000.0#}
-                                        Dim uconstr2() As Double = New Double() {+10000.0#, +10000.0#}
-                                        Dim finalval2() As Double = Nothing
-
-                                        Dim solver As New MathEx.Optimization.IPOPTSolver
-                                        solver.MaxIterations = 100
-                                        solver.Tolerance = 0.0001
-                                        finalval2 = solver.Solve(AddressOf FunctionValue, Nothing, initval2, lconstr2, uconstr2)
-
-                                        Dim avgerr As Double = 0.0#
-                                        For i As Integer = 0 To 5
-                                            avgerr += (actn(i) - actu(i)) ^ 2
-                                        Next
-
-                                        xvals.Add(finalval2)
-                                        fvals.Add(avgerr)
-
-                                        If avgerr < 1.0 Then OK = True
-
-                                        If OK Then Exit For
-
-                                    Next
-
-                                    If OK Then Exit For
-
-                                Next
-
-                                If fvals.Min > 1.0 Then
+                                If fitError > 1.0 Then
                                     Throw New Exception(L10n.T("Modified UNIFAC (NIST) was unable to estimate a valid set of NRTL parameters"))
                                 End If
 
-                                ipset.Value.A12 = xvals(fvals.IndexOf(fvals.Min))(0)
-                                ipset.Value.A21 = xvals(fvals.IndexOf(fvals.Min))(1)
+                                ipset.Value.A12 = fitted(0)
+                                ipset.Value.A21 = fitted(1)
 
                                 ipset.Value.alpha12 = 0.2
 

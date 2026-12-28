@@ -23470,6 +23470,10 @@ msgstr "Erro ao ajustar o parâmetro de Rackett de {0}: {1}"
 msgid "Enter a valid copolymer Mn."
 msgstr "Informe um Mn válido para o copolímero."
 
+#: engine/DWSIM.Thermodynamics/PropertyPackages/ActivityCoefficientBase.vb
+msgid "the activity coefficients of the pair can't be calculated"
+msgstr "não foi possível calcular os coeficientes de atividade do par"
+
 #: engine/DWSIM.Thermodynamics/PropertyPackages/Base/PropertyPackage.vb
 #, csharp-format
 msgid "Compound '{0}' is missing its Molar Weight, equilibrium calculations may fail"

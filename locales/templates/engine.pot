@@ -23413,6 +23413,10 @@ msgstr ""
 msgid "Enter a valid copolymer Mn."
 msgstr ""
 
+#: engine/DWSIM.Thermodynamics/PropertyPackages/ActivityCoefficientBase.vb
+msgid "the activity coefficients of the pair can't be calculated"
+msgstr ""
+
 #: engine/DWSIM.Thermodynamics/PropertyPackages/Base/PropertyPackage.vb
 #, csharp-format
 msgid "Compound '{0}' is missing its Molar Weight, equilibrium calculations may fail"

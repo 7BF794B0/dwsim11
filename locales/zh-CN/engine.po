@@ -23434,6 +23434,10 @@ msgstr "拟合{0}的Rackett参数时出错：{1}"
 msgid "Enter a valid copolymer Mn."
 msgstr "请输入有效的共聚物 Mn。"
 
+#: engine/DWSIM.Thermodynamics/PropertyPackages/ActivityCoefficientBase.vb
+msgid "the activity coefficients of the pair can't be calculated"
+msgstr "无法计算该组分对的活度系数"
+
 #: engine/DWSIM.Thermodynamics/PropertyPackages/Base/PropertyPackage.vb
 #, csharp-format
 msgid "Compound '{0}' is missing its Molar Weight, equilibrium calculations may fail"
