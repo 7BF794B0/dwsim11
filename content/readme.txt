@@ -1,6 +1,6 @@
 ==================================================
 DWSIM - Open Source Process Simulator
-Version 11.1.0
+Version 11.2.0
 Copyright (c) 2017-2026 Daniel Wagner and contributors
 Copyright (c) 2008-2016 Daniel Wagner, Gregor Reichert, Gustavo Leon
 ==================================================
@@ -38,6 +38,21 @@ VERSION HISTORY / CHANGELOG
 ==================================================
 
 The full changelog including souce code changes can be viewed at https://github.com/DanWBR/dwsim11/commits/windows
+
+Version 11.2.0
+
+- [NEW] Reactive Distillation Column (Plus): distillation and equilibrium, kinetic or catalytic reactions on the stages of one column, calculated together
+- [NEW] Reactive Distillation Column (Plus): the profiles of temperature, pressure, flows, compositions and reaction extents can be shown on the flowsheet
+- [NEW] User Guide: sections on the Reactive Distillation Column and on the Divided-Wall Column
+- [NEW] Tutorials and Case Library: ethyl acetate in a reactive column, and an MTBE plant by reactive distillation
+- [CHG] Gibbs reactor: fewer flashes, so a calculation with NRTL and a possible second liquid takes about a third of the time
+- [FIX] CoolProp database: vapor pressure, density, heat capacity, viscosity and thermal conductivity of the 90 compounds fitted again to CoolProp 7.2.0
+- [FIX] CoolProp database: 37 compounds have the enthalpy and the Gibbs energy of formation of the ChemSep database, and the reactors warn when a compound doesn't have them
+- [FIX] UNIQUAC, NRTL and Wilson: the parameters estimated from UNIFAC could be far from the UNIFAC values
+- [FIX] Pressure-enthalpy flash: wrong temperature without a message near the onset of a second liquid phase
+- [FIX] Reactors: the heat of reaction didn't follow the enthalpy reference of the activity coefficient packages
+- [FIX] Reactors: the conversion factors of the mass concentration and mass fraction bases were inverted
+- [FIX] Gibbs reactor: the energy balance of the adiabatic mode could stay open without a message
 
 Version 11.1.0
 
