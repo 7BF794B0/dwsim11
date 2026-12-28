@@ -13932,6 +13932,16 @@ msgstr "Setiap aliran material dispesifikasikan berdasarkan tekanan; laju alir t
 msgid "Mark the feed by flow if you meant to fix its flow rate."
 msgstr "Tandai umpan berdasarkan laju alir jika Anda bermaksud menetapkan laju alirnya."
 
+#. {0} and {1} are the tags of a valve, compressor or pump on each side of a mixer or splitter.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "This junction doesn't hold any material, so {0} and {1}, on either side of it, calculate flows that don't have to agree."
+msgstr "Sambungan ini tidak menahan material, sehingga {0} dan {1}, di kedua sisinya, menghitung laju alir yang tidak harus sama."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Put a vessel or a tank at the junction, so that the pressure there is held."
+msgstr "Pasang bejana atau tangki pada sambungan, agar tekanan di sana tertahan."
+
 #: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
 #, csharp-format
 msgid "{0} doesn't have a dynamic model; it is solved at steady state on every step."

@@ -49,6 +49,7 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                 // still be checked, and a wizard needs those pages populated on the first pass.
                 CheckSteadyState(flowsheet, issues);
                 CheckPressureFlowNetwork(flowsheet, issues);
+                CheckSeriesJunctions(flowsheet, issues);
                 CheckObjects(flowsheet, issues);
                 CheckControllers(flowsheet, issues);
                 return Rank(issues);
@@ -79,6 +80,7 @@ namespace DWSIM.Automation.DynamicRunner.Setup
             CheckIntegrator(integrator, issues);
             CheckSchedule(flowsheet, schedule, issues);
             CheckPressureFlowNetwork(flowsheet, issues);
+            CheckSeriesJunctions(flowsheet, issues);
             CheckObjects(flowsheet, issues);
             CheckControllers(flowsheet, issues);
 
@@ -206,6 +208,60 @@ namespace DWSIM.Automation.DynamicRunner.Setup
                     L10n.T("Mark the feed by flow if you meant to fix its flow rate."))
                 { Category = DynamicsIssueCategory.BoundarySpecs });
             }
+        }
+
+        /// <summary>
+        /// A mixer or a splitter doesn't hold any material in dynamics. When valves or machines that pass the flow
+        /// through sit on both sides of one, nothing holds the pressure at the junction, so the elements on either side
+        /// calculate flows that don't have to agree. Lines of valves and machines in series are solved together, but a
+        /// line that branches at a junction isn't.
+        /// </summary>
+        private static void CheckSeriesJunctions(IFlowsheet flowsheet, List<DynamicsIssue> issues)
+        {
+            foreach (var obj in flowsheet.SimulationObjects.Values)
+            {
+                if (!(obj is Mixer) && !(obj is Splitter)) continue;
+                var graphic = obj.GraphicObject;
+                if (graphic == null || !graphic.Active) continue;
+
+                var before = graphic.InputConnectors
+                    .Where(c => c.IsAttached && c.AttachedConnector != null)
+                    .Select(c => ElementBeyond(flowsheet, c.AttachedConnector.AttachedFrom, true))
+                    .FirstOrDefault(o => o != null);
+                var after = graphic.OutputConnectors
+                    .Where(c => c.IsAttached && c.AttachedConnector != null)
+                    .Select(c => ElementBeyond(flowsheet, c.AttachedConnector.AttachedTo, false))
+                    .FirstOrDefault(o => o != null);
+                if (before == null || after == null) continue;
+
+                issues.Add(new DynamicsIssue
+                {
+                    Code = "SERIES_LINE_JUNCTION",
+                    Severity = DynamicsIssueSeverity.Warning,
+                    ObjectId = obj.Name,
+                    ObjectTag = graphic.Tag,
+                    Category = DynamicsIssueCategory.Hydraulics,
+                    // L10n: {0} and {1} are the tags of a valve, compressor or pump on each side of a mixer or splitter.
+                    Message = L10n.T("This junction doesn't hold any material, so {0} and {1}, on either side of it, calculate flows that don't have to agree.",
+                                     before.GraphicObject.Tag, after.GraphicObject.Tag),
+                    Fix = L10n.T("Put a vessel or a tank at the junction, so that the pressure there is held.")
+                });
+            }
+        }
+
+        /// <summary>The valve or pass-through machine on the far side of a stream that joins a mixer or splitter, or null.</summary>
+        private static ISimulationObject ElementBeyond(IFlowsheet flowsheet, IGraphicObject streamGraphic, bool upstream)
+        {
+            if (streamGraphic == null) return null;
+            var connectors = upstream ? streamGraphic.InputConnectors : streamGraphic.OutputConnectors;
+            foreach (var c in connectors)
+            {
+                if (!c.IsAttached || c.AttachedConnector == null) continue;
+                var g = upstream ? c.AttachedConnector.AttachedFrom : c.AttachedConnector.AttachedTo;
+                ISimulationObject o;
+                if (g != null && flowsheet.SimulationObjects.TryGetValue(g.Name, out o) && SeriesLines.IsSeriesElement(o)) return o;
+            }
+            return null;
         }
 
         private static void CheckObjects(IFlowsheet flowsheet, List<DynamicsIssue> issues)

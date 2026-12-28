@@ -480,6 +480,12 @@ namespace DWSIM.Automation.DynamicRunner
                         integrator,
                         () =>
                         {
+                            // valves and machines in series share one flow: the line is solved first, and the
+                            // elements then calculate that flow on the step
+                            if (integrator.ShouldCalculatePressureFlow)
+                                SeriesLines.Solve(flowsheet, integrator.RealTime
+                                    ? Convert.ToDouble(integrator.RealTimeStepMs) / 1000.0
+                                    : integrator.IntegrationStep.TotalSeconds);
                             stepErrors = options.Solver != null
                                 ? options.Solver.SolveFlowsheet(flowsheet)
                                 : FlowsheetSolver.FlowsheetSolver.SolveFlowsheet(

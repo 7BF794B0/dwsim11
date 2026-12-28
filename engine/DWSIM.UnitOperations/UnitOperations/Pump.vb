@@ -823,6 +823,105 @@ Namespace UnitOperations
         ''' </summary>
         <Xml.Serialization.XmlIgnore> <NonSerialized> Private LastInletDensity As Double = 0.0
 
+        'set while a pressure-flow solver reads the curves, so that its trial flows don't fill the log with messages
+        <Xml.Serialization.XmlIgnore> <NonSerialized> Private QuietCurveReads As Boolean = False
+
+        ''' <summary>
+        ''' True when the pump runs in dynamics as a pressure-flow element: a centrifugal pump without a casing
+        ''' holdup, whose flow is the flow of the line and which adds its head to it. A positive displacement pump
+        ''' sets the flow of the line, and a pump with a casing holdup is a capacity.
+        ''' </summary>
+        Public ReadOnly Property PassesFlowThroughInDynamics As Boolean
+            Get
+                Return Not CBool(GetDynamicProperty("Integrate Casing Holdup")) AndAlso CalcMode <> CalculationMode.PositiveDisplacement
+            End Get
+        End Property
+
+        ''' <summary>
+        ''' Density of the inlet (kg/m3) that the dynamic model works with. On the steps between two equilibrium
+        ''' calculations the inlet may carry no density, and a stream left without flow reports an infinite one; then
+        ''' the last density the model saw stands in for it, or the head comes out NaN and so does the outlet
+        ''' pressure. Nothing on the pump changes.
+        ''' </summary>
+        Public Function DynamicInletDensity() As Double
+            Dim ims = GetInletMaterialStream(0)
+            Dim rho = If(ims Is Nothing, 0.0, ims.Phases(0).Properties.density.GetValueOrDefault)
+            If rho > 0.0 AndAlso Not Double.IsNaN(rho) AndAlso Not Double.IsInfinity(rho) Then Return rho
+            Return LastInletDensity
+        End Function
+
+        ''' <summary>
+        ''' Rotor speed (RPM) at the end of a dynamic step of <paramref name="timestep"/> seconds: the current speed
+        ''' moves towards the target at the rate that the motor torque and the inertia allow, or takes the target at
+        ''' once when either is zero. Nothing on the pump changes.
+        ''' </summary>
+        Public Function DynamicSpeedAfterStep(timestep As Double) As Double
+            Dim J As Double = GetDynamicProperty("Rotational Inertia")
+            Dim currentSpeed As Double = GetDynamicProperty("Current Speed")
+            Dim targetSpeed As Double = GetDynamicProperty("Target Speed")
+            Dim motorTorque As Double = GetDynamicProperty("Motor Torque")
+            If J > 0 AndAlso motorTorque > 0 Then
+                Dim omega = currentSpeed * 2.0 * Math.PI / 60.0
+                Dim omegaTarget = targetSpeed * 2.0 * Math.PI / 60.0
+                Dim accel = Math.Sign(omegaTarget - omega) * motorTorque / J
+                omega = omega + accel * timestep
+                If Math.Sign(omega - omegaTarget) = Math.Sign(accel) Then omega = omegaTarget
+                currentSpeed = omega * 60.0 / (2.0 * Math.PI)
+                If currentSpeed < 0 Then currentSpeed = 0
+                Return currentSpeed
+            End If
+            Return targetSpeed
+        End Function
+
+        ''' <summary>
+        ''' The curves read at a flow (m3/s) and a speed (RPM) in dynamics. Past the end of the measured curve the
+        ''' end is read instead (a flat extension), because the conductance grows with the square of the flow and
+        ''' ran the head away.
+        ''' </summary>
+        Private Function ReadDynamicOperatingPoint(q As Double, speed As Double) As CurveReading
+            Try
+                Return ReadOperatingPoint(q, speed)
+            Catch exr As ArgumentException
+                Dim qc = ClampToHeadCurve(q, speed)
+                If Double.IsNaN(qc) Then Throw
+                Return ReadOperatingPoint(qc, speed)
+            End Try
+        End Function
+
+        ''' <summary>
+        ''' Pressure rise (Pa) for a head (m): the head times the inlet density, or, when the head is NaN, the flow
+        ''' conductance scaled by the square of the speed ratio.
+        ''' </summary>
+        Private Function PressureRiseFromHead(head As Double, Wi As Double, rho As Double, speed As Double) As Double
+            If Not Double.IsNaN(head) Then Return head * 9.81 * rho
+            Dim Kr As Double = GetDynamicProperty("Flow Conductance")
+            Dim dp As Double = (Wi / Kr) ^ 2
+            Dim ratedSpeed As Double = GetDynamicProperty("Rated Speed")
+            If ratedSpeed > 0.0 Then dp *= (speed / ratedSpeed) ^ 2
+            Return dp
+        End Function
+
+        ''' <summary>
+        ''' Pressure rise (Pa) that the pump makes in dynamics, as a pressure-flow element, when it passes
+        ''' <paramref name="Wi"/> kg/s of a fluid of density <paramref name="rho"/> (kg/m3) at <paramref name="speed"/>
+        ''' RPM. This is the rise that the dynamic model adds to the inlet pressure. Nothing on the pump changes, so a
+        ''' pressure-flow solver can call it as often as it needs.
+        ''' </summary>
+        Public Function DynamicPressureRise(Wi As Double, rho As Double, speed As Double) As Double
+            Dim head As Double = If(speed <= 0.0, 0.0, Double.NaN)
+            If CalcMode = CalculationMode.Curves AndAlso rho > 0.0 AndAlso Wi >= 0.0 AndAlso speed > 0.0 Then
+                QuietCurveReads = True
+                Try
+                    head = ReadDynamicOperatingPoint(Wi / rho, speed).Head
+                Catch ex As Exception
+                    head = Double.NaN
+                Finally
+                    QuietCurveReads = False
+                End Try
+            End If
+            Return PressureRiseFromHead(head, Wi, rho, speed)
+        End Function
+
         Private Sub RunDynamicModelAsPressureFlowElement(currentSpeed As Double)
 
             Dim ims As MaterialStream = Me.GetInletMaterialStream(0)
@@ -837,14 +936,8 @@ Namespace UnitOperations
 
             Dim Wi = ims.GetMassFlow()
             Dim Pi = ims.GetPressure()
-            Dim rho = ims.Phases(0).Properties.density.GetValueOrDefault
-            'on the steps between two equilibrium calculations the inlet may carry no density, and a stream left without
-            'flow reports an infinite one: keep the last one, or the head comes out NaN and so does the outlet pressure
-            If rho > 0.0 AndAlso Not Double.IsNaN(rho) AndAlso Not Double.IsInfinity(rho) Then
-                LastInletDensity = rho
-            ElseIf LastInletDensity > 0.0 Then
-                rho = LastInletDensity
-            End If
+            Dim rho = DynamicInletDensity()
+            If rho > 0.0 Then LastInletDensity = rho
 
             Dim head As Double = Double.NaN
             Dim eff As Double = Me.Eficiencia.GetValueOrDefault / 100
@@ -854,16 +947,7 @@ Namespace UnitOperations
 
             If CalcMode = CalculationMode.Curves AndAlso rho > 0.0 AndAlso Wi >= 0.0 AndAlso currentSpeed > 0.0 Then
                 Try
-                    Dim reading As CurveReading
-                    Try
-                        reading = ReadOperatingPoint(Wi / rho, currentSpeed)
-                    Catch exr As ArgumentException
-                        'past the end of the measured curve: read its end instead (a flat extension). The
-                        'conductance below grows with the square of the flow and ran the head away.
-                        Dim q = ClampToHeadCurve(Wi / rho, currentSpeed)
-                        If Double.IsNaN(q) Then Throw
-                        reading = ReadOperatingPoint(q, currentSpeed)
-                    End Try
+                    Dim reading As CurveReading = ReadDynamicOperatingPoint(Wi / rho, currentSpeed)
                     head = reading.Head
                     CurveHead = reading.Head
                     CurveSysHead = reading.Head
@@ -879,17 +963,9 @@ Namespace UnitOperations
                 End Try
             End If
 
-            Dim DeltaPdyn As Double
+            Dim DeltaPdyn As Double = PressureRiseFromHead(head, Wi, rho, currentSpeed)
 
-            If Double.IsNaN(head) Then
-                Dim Kr As Double = GetDynamicProperty("Flow Conductance")
-                DeltaPdyn = (Wi / Kr) ^ 2
-                Dim ratedSpeed As Double = GetDynamicProperty("Rated Speed")
-                If ratedSpeed > 0.0 Then DeltaPdyn *= (currentSpeed / ratedSpeed) ^ 2
-                If rho > 0.0 Then head = DeltaPdyn / 9.81 / rho
-            Else
-                DeltaPdyn = head * 9.81 * rho
-            End If
+            If Double.IsNaN(head) AndAlso rho > 0.0 Then head = DeltaPdyn / 9.81 / rho
 
             If eff <= 0.0 Then eff = 0.75
 
@@ -985,24 +1061,8 @@ Namespace UnitOperations
             Dim timestep = integrator.IntegrationStep.TotalSeconds
             If integrator.RealTime Then timestep = Convert.ToDouble(integrator.RealTimeStepMs) / 1000.0
 
-            Dim J As Double = GetDynamicProperty("Rotational Inertia")
-            Dim currentSpeed As Double = GetDynamicProperty("Current Speed")
-            Dim targetSpeed As Double = GetDynamicProperty("Target Speed")
-            Dim motorTorque As Double = GetDynamicProperty("Motor Torque")
-
-            If J > 0 AndAlso motorTorque > 0 Then
-                Dim omega = currentSpeed * 2.0 * Math.PI / 60.0
-                Dim omegaTarget = targetSpeed * 2.0 * Math.PI / 60.0
-                Dim accel = Math.Sign(omegaTarget - omega) * motorTorque / J
-                omega = omega + accel * timestep
-                If Math.Sign(omega - omegaTarget) = Math.Sign(accel) Then omega = omegaTarget
-                currentSpeed = omega * 60.0 / (2.0 * Math.PI)
-                If currentSpeed < 0 Then currentSpeed = 0
-                SetDynamicProperty("Current Speed", currentSpeed)
-            Else
-                currentSpeed = targetSpeed
-                SetDynamicProperty("Current Speed", currentSpeed)
-            End If
+            Dim currentSpeed As Double = DynamicSpeedAfterStep(timestep)
+            SetDynamicProperty("Current Speed", currentSpeed)
 
             'The casing of a pump is a small volume full of liquid. Integrating it against a rigid
             'volume makes the machine a capacity, and with a liquid inside, any mismatch between the
@@ -1328,7 +1388,7 @@ Namespace UnitOperations
                 Dim nearest = If(speed <= lowest.Key, lowest, highest)
                 Dim sratio = speed / nearest.Key
 
-                If sratio <> 1.0 Then
+                If sratio <> 1.0 AndAlso Not QuietCurveReads Then
                     FlowSheet?.ShowMessage(L10n.T("{0}: {1} RPM is outside the measured curve sets ({2} to {3} RPM). The set at {4} RPM was scaled with the affinity laws.", GraphicObject?.Tag, speed, lowest.Key, highest.Key, nearest.Key),
                                            IFlowsheet.MessageType.Warning)
                 End If

@@ -13934,6 +13934,16 @@ msgstr "Все материальные потоки заданы по давл�
 msgid "Mark the feed by flow if you meant to fix its flow rate."
 msgstr "Задайте поток питания по расходу, если вы хотели зафиксировать его расход."
 
+#. {0} and {1} are the tags of a valve, compressor or pump on each side of a mixer or splitter.
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+#, csharp-format
+msgid "This junction doesn't hold any material, so {0} and {1}, on either side of it, calculate flows that don't have to agree."
+msgstr "Этот узел не удерживает вещество, поэтому {0} и {1} по обе стороны от него рассчитывают расходы, которые не обязаны совпадать."
+
+#: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
+msgid "Put a vessel or a tank at the junction, so that the pressure there is held."
+msgstr "Установите аппарат или резервуар в этом узле, чтобы давление в нём удерживалось."
+
 #: engine/DWSIM.Automation.DynamicRunner/Setup/DynamicsReadiness.cs
 #, csharp-format
 msgid "{0} doesn't have a dynamic model; it is solved at steady state on every step."

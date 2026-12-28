@@ -322,7 +322,8 @@ Namespace UnitOperations
 
         ''' <summary>
         ''' True when what is upstream of a stream decides its flow, so that the line answers with a pressure. False when it
-        ''' holds the pressure (a boundary stream on pressure, a vessel, a centrifugal pump that draws from one) and the line answers with a flow.
+        ''' holds the pressure (a boundary stream on pressure, a vessel, a centrifugal pump or a compressor that draws from
+        ''' one) and the line answers with a flow.
         ''' </summary>
         Private Function FlowComesFromUpstream(stream As MaterialStream, Optional depth As Integer = 0) As Boolean
             If stream.DynamicsSpec = Dynamics.DynamicsSpecType.Flow Then Return True
@@ -333,6 +334,11 @@ Namespace UnitOperations
                 Dim pump = DirectCast(source, Pump)
                 If pump.CalcMode = Pump.CalculationMode.PositiveDisplacement Then Return True
                 Dim suction = pump.GetInletMaterialStream(0)
+                If suction Is Nothing OrElse depth > 20 Then Return True
+                Return FlowComesFromUpstream(suction, depth + 1)
+            End If
+            If TypeOf source Is Compressor AndAlso DirectCast(source, Compressor).PassesFlowThroughInDynamics Then
+                Dim suction = DirectCast(source, Compressor).GetInletMaterialStream(0)
                 If suction Is Nothing OrElse depth > 20 Then Return True
                 Return FlowComesFromUpstream(suction, depth + 1)
             End If

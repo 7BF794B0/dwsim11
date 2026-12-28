@@ -462,6 +462,98 @@ Namespace UnitOperations
         ''' </summary>
         <Xml.Serialization.XmlIgnore> <NonSerialized> Private LastInletDensity As Double = 0.0
 
+        ''' <summary>
+        ''' True when the compressor runs in dynamics as a pressure-flow element, without a casing holdup: the flow
+        ''' through it is the flow of the line, and it adds a pressure rise to it.
+        ''' </summary>
+        Public ReadOnly Property PassesFlowThroughInDynamics As Boolean
+            Get
+                Return Not CBool(GetDynamicProperty("Integrate Casing Holdup"))
+            End Get
+        End Property
+
+        ''' <summary>
+        ''' Density of the inlet (kg/m3) that the dynamic model works with. On the steps between two equilibrium
+        ''' calculations the inlet may carry no density, and then the last one the model saw stands in for it, or the
+        ''' head comes out NaN and so does the outlet enthalpy. Nothing on the compressor changes.
+        ''' </summary>
+        Public Function DynamicInletDensity() As Double
+            Dim ims = GetInletMaterialStream(0)
+            Dim rho = If(ims Is Nothing, 0.0, ims.Phases(0).Properties.density.GetValueOrDefault)
+            If rho > 0.0 AndAlso Not Double.IsNaN(rho) AndAlso Not Double.IsInfinity(rho) Then Return rho
+            Return LastInletDensity
+        End Function
+
+        ''' <summary>
+        ''' Rotor speed (RPM) at the end of a dynamic step of <paramref name="timestep"/> seconds: the current speed
+        ''' moves towards the target at the rate that the motor torque and the inertia allow, or takes the target at
+        ''' once when either is zero. Nothing on the compressor changes.
+        ''' </summary>
+        Public Function DynamicSpeedAfterStep(timestep As Double) As Double
+            Dim J As Double = GetDynamicProperty("Rotational Inertia")
+            Dim currentSpeed As Double = GetDynamicProperty("Current Speed")
+            Dim targetSpeed As Double = GetDynamicProperty("Target Speed")
+            Dim motorTorque As Double = GetDynamicProperty("Motor Torque")
+            If J > 0 AndAlso motorTorque > 0 Then
+                Dim omega = currentSpeed * 2.0 * Math.PI / 60.0
+                Dim omegaTarget = targetSpeed * 2.0 * Math.PI / 60.0
+                Dim accel = Math.Sign(omegaTarget - omega) * motorTorque / J
+                omega = omega + accel * timestep
+                If Math.Sign(omega - omegaTarget) = Math.Sign(accel) Then omega = omegaTarget
+                currentSpeed = omega * 60.0 / (2.0 * Math.PI)
+                If currentSpeed < 0 Then currentSpeed = 0
+                Return currentSpeed
+            End If
+            Return targetSpeed
+        End Function
+
+        ''' <summary>
+        ''' Head (m) that the performance map gives at a mass flow (kg/s), inlet density (kg/m3), molar flow (mol/s)
+        ''' and speed (RPM): from the head curves, or from the power curves when the map doesn't have a head curve.
+        ''' NaN when the map doesn't give either. The power and efficiency read off the map come back too.
+        ''' </summary>
+        Private Function DynamicMapHead(Wi As Double, rho As Double, molarFlow As Double, speed As Double,
+                                        ByRef mappower As Double, ByRef mapeff As Double) As Double
+            Dim maphead As Double
+            ReadCurveMap(Wi / rho, molarFlow, speed, maphead, mappower, mapeff)
+            If Not Double.IsNaN(maphead) Then Return maphead
+            If Not Double.IsNaN(mappower) Then Return mappower * 1000.0 / Wi / 9.8
+            Return Double.NaN
+        End Function
+
+        ''' <summary>
+        ''' Pressure rise (Pa) for a head (m): the head times the inlet density, or, when the head is NaN, the flow
+        ''' conductance scaled by the square of the speed ratio.
+        ''' </summary>
+        Private Function PressureRiseFromHead(head As Double, Wi As Double, rho As Double, speed As Double) As Double
+            If Not Double.IsNaN(head) Then Return head * 9.81 * rho
+            Dim Kr As Double = GetDynamicProperty("Flow Conductance")
+            Dim dp As Double = If(Kr > 0.0, (Wi / Kr) ^ 2, 0.0)
+            Dim ratedSpeed As Double = GetDynamicProperty("Rated Speed")
+            If ratedSpeed > 0.0 Then dp *= (speed / ratedSpeed) ^ 2
+            Return dp
+        End Function
+
+        ''' <summary>
+        ''' Pressure rise (Pa) that the compressor makes in dynamics, as a pressure-flow element, when it passes
+        ''' <paramref name="Wi"/> kg/s of a fluid of density <paramref name="rho"/> (kg/m3) and molar flow
+        ''' <paramref name="molarFlow"/> (mol/s) at <paramref name="speed"/> RPM. This is the rise that the dynamic
+        ''' model adds to the inlet pressure. Nothing on the compressor changes, so a pressure-flow solver can call it
+        ''' as often as it needs.
+        ''' </summary>
+        Public Function DynamicPressureRise(Wi As Double, rho As Double, molarFlow As Double, speed As Double) As Double
+            Dim head As Double = Double.NaN
+            If CalcMode = CalculationMode.Curves AndAlso rho > 0.0 AndAlso Wi > 0.0 Then
+                Try
+                    Dim mappower, mapeff As Double
+                    head = DynamicMapHead(Wi, rho, molarFlow, speed, mappower, mapeff)
+                Catch ex As Exception
+                    head = Double.NaN
+                End Try
+            End If
+            Return PressureRiseFromHead(head, Wi, rho, speed)
+        End Function
+
         Private Sub RunDynamicModelAsPressureFlowElement(currentSpeed As Double)
 
             Dim ims As MaterialStream = Me.GetInletMaterialStream(0)
@@ -471,14 +563,8 @@ Namespace UnitOperations
 
             Dim Wi = ims.GetMassFlow()
             Dim Pi = ims.GetPressure()
-            Dim rho = ims.Phases(0).Properties.density.GetValueOrDefault
-            'on the steps between two equilibrium calculations the inlet may carry no density: keep the last one,
-            'or the head comes out NaN and so does the outlet enthalpy
-            If rho > 0.0 AndAlso Not Double.IsNaN(rho) Then
-                LastInletDensity = rho
-            ElseIf LastInletDensity > 0.0 Then
-                rho = LastInletDensity
-            End If
+            Dim rho = DynamicInletDensity()
+            If rho > 0.0 Then LastInletDensity = rho
 
             Dim head As Double = Double.NaN
             ' the efficiency that goes with the head of the selected process path
@@ -489,13 +575,8 @@ Namespace UnitOperations
 
             If CalcMode = CalculationMode.Curves AndAlso rho > 0.0 AndAlso Wi > 0.0 Then
                 Try
-                    Dim maphead, mappower, mapeff As Double
-                    ReadCurveMap(Wi / rho, ims.GetMolarFlow(), currentSpeed, maphead, mappower, mapeff)
-                    If Not Double.IsNaN(maphead) Then
-                        head = maphead
-                    ElseIf Not Double.IsNaN(mappower) Then
-                        head = mappower * 1000.0 / Wi / 9.8
-                    End If
+                    Dim mappower, mapeff As Double
+                    head = DynamicMapHead(Wi, rho, ims.GetMolarFlow(), currentSpeed, mappower, mapeff)
                     powerFromMap = Not Double.IsNaN(mappower)
                     If Not Double.IsNaN(head) Then
                         CurveHead = head
@@ -512,17 +593,9 @@ Namespace UnitOperations
                 End Try
             End If
 
-            Dim DeltaPdyn As Double
+            Dim DeltaPdyn As Double = PressureRiseFromHead(head, Wi, rho, currentSpeed)
 
-            If Double.IsNaN(head) Then
-                Dim Kr As Double = GetDynamicProperty("Flow Conductance")
-                DeltaPdyn = If(Kr > 0.0, (Wi / Kr) ^ 2, 0.0)
-                Dim ratedSpeed As Double = GetDynamicProperty("Rated Speed")
-                If ratedSpeed > 0.0 Then DeltaPdyn *= (currentSpeed / ratedSpeed) ^ 2
-                head = If(rho > 0.0, DeltaPdyn / 9.81 / rho, 0.0)
-            Else
-                DeltaPdyn = head * 9.81 * rho
-            End If
+            If Double.IsNaN(head) Then head = If(rho > 0.0, DeltaPdyn / 9.81 / rho, 0.0)
 
             If eff <= 0.0 Then eff = 0.75
 
@@ -611,24 +684,8 @@ Namespace UnitOperations
             Dim timestep = integrator.IntegrationStep.TotalSeconds
             If integrator.RealTime Then timestep = Convert.ToDouble(integrator.RealTimeStepMs) / 1000.0
 
-            Dim J As Double = GetDynamicProperty("Rotational Inertia")
-            Dim currentSpeed As Double = GetDynamicProperty("Current Speed")
-            Dim targetSpeed As Double = GetDynamicProperty("Target Speed")
-            Dim motorTorque As Double = GetDynamicProperty("Motor Torque")
-
-            If J > 0 AndAlso motorTorque > 0 Then
-                Dim omega = currentSpeed * 2.0 * Math.PI / 60.0
-                Dim omegaTarget = targetSpeed * 2.0 * Math.PI / 60.0
-                Dim accel = Math.Sign(omegaTarget - omega) * motorTorque / J
-                omega = omega + accel * timestep
-                If Math.Sign(omega - omegaTarget) = Math.Sign(accel) Then omega = omegaTarget
-                currentSpeed = omega * 60.0 / (2.0 * Math.PI)
-                If currentSpeed < 0 Then currentSpeed = 0
-                SetDynamicProperty("Current Speed", currentSpeed)
-            Else
-                currentSpeed = targetSpeed
-                SetDynamicProperty("Current Speed", currentSpeed)
-            End If
+            Dim currentSpeed As Double = DynamicSpeedAfterStep(timestep)
+            SetDynamicProperty("Current Speed", currentSpeed)
 
             'The casing of a compressor is a small volume of gas. Integrated as a capacity it holds
             'a few grams, and its outlet flow is whatever the last steady state left on the outlet
