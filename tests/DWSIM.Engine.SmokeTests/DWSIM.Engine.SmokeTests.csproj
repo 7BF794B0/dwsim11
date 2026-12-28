@@ -34,6 +34,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="coolprop-reference.csv" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Include="..\Shared\TestTiming.cs" Link="TestTiming.cs" />
     <Compile Include="..\Shared\ColumnCases.cs" Link="ColumnCases.cs" />
   </ItemGroup>

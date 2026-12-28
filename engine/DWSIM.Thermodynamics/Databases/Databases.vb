@@ -2162,6 +2162,22 @@ Namespace Databases
                                 .Solid_Density_Tmin = Double.Parse(node2.InnerText, nf)
                             Case "Solid_Density_TMax"
                                 .Solid_Density_Tmax = Double.Parse(node2.InnerText, nf)
+                            Case "HVap_A"
+                                'kJ/kg, at the normal boiling point
+                                .HVap_A = Double.Parse(node2.InnerText, nf)
+                            Case "UNIQUAC_r"
+                                .UNIQUAC_R = Double.Parse(node2.InnerText, nf)
+                            Case "UNIQUAC_q"
+                                .UNIQUAC_Q = Double.Parse(node2.InnerText, nf)
+                            Case "UNIFAC"
+                                For Each node3 As XmlNode In node2.ChildNodes
+                                    .UNIFACGroups.Add(node3.Attributes("ID").InnerText, Integer.Parse(node3.InnerText))
+                                Next
+                            Case "MODFAC"
+                                For Each node3 As XmlNode In node2.ChildNodes
+                                    .MODFACGroups.Add(node3.Attributes("ID").InnerText, Integer.Parse(node3.InnerText))
+                                    .NISTMODFACGroups.Add(node3.Attributes("ID").InnerText, Integer.Parse(node3.InnerText))
+                                Next
                             Case "Normal_Boiling_Point"
                                 .Normal_Boiling_Point = Double.Parse(node2.InnerText, nf)
                             Case "Temperature_of_fusion"
