@@ -27267,6 +27267,11 @@ msgstr "Se calculó un flujo molar negativo para la corriente {0}, compuesto {1}
 msgid "Select the outlet stream to which the specified separation values will be applied to."
 msgstr "Seleccione la corriente de salida a la que se aplicarán los valores de separación especificados."
 
+#: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb
+#, csharp-format
+msgid "The compressor is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr "El compresor opera fuera del rango de su {0} a {1} RPM (caudal: {2} {5}, rango de la curva: {3} a {4} {5})."
+
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Flow conductance (inverse of resistance)."
 msgstr "Conductancia de flujo (inversa de la resistencia)."
@@ -27950,6 +27955,11 @@ msgid "{0}: doesn't have any flow"
 msgstr "{0}: no tiene flujo"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
+#, csharp-format
+msgid "The expander is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr "El expansor opera fuera del rango de su {0} a {1} RPM (caudal: {2} {5}, rango de la curva: {3} a {4} {5})."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Internal volume of the expander casing."
 msgstr "Volumen interno de la carcasa del expansor."
 
@@ -28573,6 +28583,18 @@ msgstr "Si está marcado, continúa el cálculo aunque la LMTD calculada no sea 
 #: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Enter the total Heat Loss on this exchanger."
 msgstr "Introduzca la pérdida de calor total en este intercambiador."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "head curve"
+msgstr "curva de altura manométrica"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "power curve"
+msgstr "curva de potencia"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "efficiency curve"
+msgstr "curva de eficiencia"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/OrificePlate.vb
 msgid "Error: Negative Pressure! Orifice Plate to small for inlet stream."

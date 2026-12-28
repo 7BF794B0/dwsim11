@@ -27230,6 +27230,11 @@ msgstr "Laju alir molar yang dihitung bernilai negatif untuk aliran {0}, senyawa
 msgid "Select the outlet stream to which the specified separation values will be applied to."
 msgstr "Pilih aliran keluaran tempat nilai pemisahan yang ditentukan akan diterapkan."
 
+#: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb
+#, csharp-format
+msgid "The compressor is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr "Kompresor beroperasi di luar rentang {0} pada {1} RPM (laju alir: {2} {5}, rentang kurva: {3} hingga {4} {5})."
+
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Flow conductance (inverse of resistance)."
 msgstr "Konduktansi aliran (kebalikan dari resistansi)."
@@ -27913,6 +27918,11 @@ msgid "{0}: doesn't have any flow"
 msgstr "{0}: tidak memiliki laju alir"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
+#, csharp-format
+msgid "The expander is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr "Ekspander beroperasi di luar rentang {0} pada {1} RPM (laju alir: {2} {5}, rentang kurva: {3} hingga {4} {5})."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Internal volume of the expander casing."
 msgstr "Volume internal casing ekspander."
 
@@ -28536,6 +28546,18 @@ msgstr "Jika dicentang, penyelesaian tetap berlanjut meskipun LMTD yang dihitung
 #: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Enter the total Heat Loss on this exchanger."
 msgstr "Masukkan total kehilangan panas pada penukar panas ini."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "head curve"
+msgstr "kurva head"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "power curve"
+msgstr "kurva daya"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "efficiency curve"
+msgstr "kurva efisiensi"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/OrificePlate.vb
 msgid "Error: Negative Pressure! Orifice Plate to small for inlet stream."

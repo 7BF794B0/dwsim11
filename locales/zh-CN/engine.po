@@ -27230,6 +27230,11 @@ msgstr "物流 {0} 的组分 {1} 计算得到负的摩尔流量 [{2} mol/s]。"
 msgid "Select the outlet stream to which the specified separation values will be applied to."
 msgstr "选择应用指定分离值的出口物流。"
 
+#: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb
+#, csharp-format
+msgid "The compressor is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr "压缩机在 {1} RPM 下超出其{0}的范围运行（流量：{2} {5}，曲线范围：{3}至{4} {5}）。"
+
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Flow conductance (inverse of resistance)."
 msgstr "流动传导率（阻力的倒数）。"
@@ -27913,6 +27918,11 @@ msgid "{0}: doesn't have any flow"
 msgstr "{0}：没有流量"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
+#, csharp-format
+msgid "The expander is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr "膨胀机在 {1} RPM 下超出其{0}的范围运行（流量：{2} {5}，曲线范围：{3}至{4} {5}）。"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Internal volume of the expander casing."
 msgstr "膨胀机壳体的内部容积。"
 
@@ -28536,6 +28546,18 @@ msgstr "勾选后，即使计算出的LMTD无效，也继续求解。"
 #: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Enter the total Heat Loss on this exchanger."
 msgstr "输入此换热器的总热损失。"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "head curve"
+msgstr "扬程曲线"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "power curve"
+msgstr "功率曲线"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "efficiency curve"
+msgstr "效率曲线"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/OrificePlate.vb
 msgid "Error: Negative Pressure! Orifice Plate to small for inlet stream."

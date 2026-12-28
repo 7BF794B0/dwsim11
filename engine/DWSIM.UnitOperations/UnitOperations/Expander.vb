@@ -373,97 +373,21 @@ Namespace UnitOperations
         ''' Reads the performance map at a flow and a speed. The curves of every measured speed
         ''' are interpolated along their own flow axis (actual volumetric flow when the unit of
         ''' that axis is a volumetric flow at P,T, molar flow when it is a molar unit or a volume
-        ''' at reference conditions), and the readings are then
-        ''' interpolated across the measured speeds. Head, power and efficiency come back in SI
-        ''' (m, kW, fraction), and NaN where the machine has no enabled curve of that kind.
+        ''' at reference conditions), and the readings are then interpolated across the measured
+        ''' speeds. Head, power and efficiency come back in SI (m, kW, fraction), and NaN where the
+        ''' machine doesn't have an enabled curve of that kind. When the flow is outside the range
+        ''' of a curve that the reading depends on, the reading stops with an error, or, when
+        ''' <paramref name="clampToCurves"/> is true (in dynamics), it takes the end of the curve.
         ''' </summary>
         Public Sub ReadCurveMap(qactual As Double, qmolar As Double, atspeed As Double,
-                                ByRef head As Double, ByRef power As Double, ByRef efficiency As Double)
+                                ByRef head As Double, ByRef power As Double, ByRef efficiency As Double,
+                                Optional clampToCurves As Boolean = False)
 
-            head = Double.NaN
-            power = Double.NaN
-            efficiency = Double.NaN
-
-            If Curves Is Nothing OrElse Curves.Count = 0 Then Exit Sub
-
-            Dim LHeadSpeed, LHead, LPowerSpeed, LPower, LEffSpeed, LEff As New List(Of Double)
-
-            For Each datapair In Curves
-
-                Dim chead = datapair.Value("HEAD")
-                Dim cpower = datapair.Value("POWER")
-                Dim ceff = datapair.Value("EFF")
-
-                If chead.Enabled AndAlso chead.x.Count > 0 Then
-                    Dim x, y As New List(Of Double)
-                    ReadPoints(chead, x, y, False)
-                    LHeadSpeed.Add(datapair.Key)
-                    LHead.Add(Interpolation.Interpolate(x.ToArray(), y.ToArray(), FlowFor(chead, qactual, qmolar)))
-                End If
-
-                If cpower.Enabled AndAlso cpower.x.Count > 0 Then
-                    Dim x, y As New List(Of Double)
-                    ReadPoints(cpower, x, y, False)
-                    LPowerSpeed.Add(datapair.Key)
-                    LPower.Add(Interpolation.Interpolate(x.ToArray(), y.ToArray(), FlowFor(cpower, qactual, qmolar)))
-                End If
-
-                If ceff.Enabled AndAlso ceff.x.Count > 0 Then
-                    Dim x, y As New List(Of Double)
-                    ReadPoints(ceff, x, y, True)
-                    LEffSpeed.Add(datapair.Key)
-                    LEff.Add(Interpolation.Interpolate(x.ToArray(), y.ToArray(), FlowFor(ceff, qactual, qmolar)))
-                End If
-
-            Next
-
-            head = AcrossSpeeds(LHeadSpeed, LHead, atspeed)
-            power = AcrossSpeeds(LPowerSpeed, LPower, atspeed)
-            efficiency = AcrossSpeeds(LEffSpeed, LEff, atspeed)
+            MachineCurveMaps.ReadMap(Curves, qactual, qmolar, atspeed, clampToCurves,
+                                     Function(curve, speed, flow, lowest, highest, unit) L10n.T("The expander is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5}).", curve, speed, flow, lowest, highest, unit),
+                                     head, power, efficiency)
 
         End Sub
-
-        ''' <summary>The flow the abscissa of a curve is written against.</summary>
-        Private Shared Function FlowFor(c As PumpOps.Curve, qactual As Double, qmolar As Double) As Double
-
-            If PumpOps.Curve.ReadsActualFlow(c.xunit) Then Return qactual
-
-            Return qmolar
-
-        End Function
-
-        ''' <summary>The points of a curve in SI, efficiency as a fraction.</summary>
-        Private Shared Sub ReadPoints(c As PumpOps.Curve, x As List(Of Double), y As List(Of Double), isefficiency As Boolean)
-
-            For i As Integer = 0 To Math.Min(c.x.Count, c.y.Count) - 1
-                If Double.TryParse(c.x(i), New Double) And Double.TryParse(c.y(i), New Double) Then
-                    x.Add(SystemsOfUnits.Converter.ConvertToSI(c.xunit.Replace(" @ P,T", ""), c.x(i)))
-                    If isefficiency AndAlso c.yunit = "%" Then
-                        y.Add(c.y(i) / 100)
-                    Else
-                        y.Add(SystemsOfUnits.Converter.ConvertToSI(c.yunit, c.y(i)))
-                    End If
-                End If
-            Next
-
-        End Sub
-
-        ''' <summary>
-        ''' The same quantity read at several speeds, interpolated to the speed the machine runs
-        ''' at. A single measured speed is scaled proportionally, which is all one curve supports.
-        ''' </summary>
-        Private Shared Function AcrossSpeeds(speeds As List(Of Double), values As List(Of Double), atspeed As Double) As Double
-
-            If values.Count = 0 Then Return Double.NaN
-
-            If values.Count = 1 Then
-                If speeds(0) = 0.0 Then Return values(0)
-                Return atspeed / speeds(0) * values(0)
-            End If
-
-            Return MathNet.Numerics.Interpolate.Linear(speeds.ToArray(), values.ToArray()).Interpolate(atspeed)
-
-        End Function
 
         ''' <summary>
         ''' Creates an empty set of performance curves for one rotational speed: head ("HEAD"), efficiency ("EFF")
@@ -639,7 +563,7 @@ Namespace UnitOperations
                 'speed controller moves a real variable instead of nothing. The expander drops it, so the head read off the map is taken out.
                 Try
                     Dim maphead, mappower, mapeff As Double
-                    ReadCurveMap(Wi / rho_dyn, AccumulationStream.GetMolarFlow(), currentSpeed, maphead, mappower, mapeff)
+                    ReadCurveMap(Wi / rho_dyn, AccumulationStream.GetMolarFlow(), currentSpeed, maphead, mappower, mapeff, True)
                     CurveFlow = Wi / rho_dyn
                     If Not Double.IsNaN(maphead) Then
                         maphead_dyn = maphead

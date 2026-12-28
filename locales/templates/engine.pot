@@ -27209,6 +27209,11 @@ msgstr ""
 msgid "Select the outlet stream to which the specified separation values will be applied to."
 msgstr ""
 
+#: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb
+#, csharp-format
+msgid "The compressor is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr ""
+
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Flow conductance (inverse of resistance)."
 msgstr ""
@@ -27892,6 +27897,11 @@ msgid "{0}: doesn't have any flow"
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
+#, csharp-format
+msgid "The expander is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Internal volume of the expander casing."
 msgstr ""
 
@@ -28514,6 +28524,18 @@ msgstr ""
 
 #: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Enter the total Heat Loss on this exchanger."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "head curve"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "power curve"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "efficiency curve"
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/UnitOperations/OrificePlate.vb

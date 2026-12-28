@@ -125,6 +125,58 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(heads[2], Is.InRange(460.7, 540.4), "950 kg/h sits near the right end of the curve");
         }
 
+        [Test]
+        public void AFlowOutsideTheCurveStopsTheCompressorAndTheExpanderWithAnError()
+        {
+            var compressor = new CompressorUO();
+            compressor.Curves.Clear();
+            compressor.Curves[2895] = HeadCurve(compressor.CreateCurves(), "m3/s @ P,T");
+            var expander = new ExpanderUO();
+            expander.Curves.Clear();
+            expander.Curves[2895] = HeadCurve(expander.CreateCurves(), "m3/s @ P,T");
+            double head = 0.0, power = 0.0, efficiency = 0.0;
+
+            var ex = Assert.Throws<System.ArgumentException>(() => compressor.ReadCurveMap(0.30, 10.0, 2895.0, ref head, ref power, ref efficiency));
+            TestContext.WriteLine(ex!.Message);
+            Assert.That(ex.Message, Does.Contain("compressor").And.Contain("2895").And.Contain("0.3").And.Contain("0.1361").And.Contain("0.25"));
+            Assert.Throws<System.ArgumentException>(() => compressor.ReadCurveMap(0.10, 10.0, 2895.0, ref head, ref power, ref efficiency), "below the first point too");
+            ex = Assert.Throws<System.ArgumentException>(() => expander.ReadCurveMap(0.30, 10.0, 2895.0, ref head, ref power, ref efficiency));
+            Assert.That(ex!.Message, Does.Contain("expander"));
+
+            // in dynamics the end of the curve is read instead
+            compressor.ReadCurveMap(0.30, 10.0, 2895.0, ref head, ref power, ref efficiency, true);
+            Assert.That(head, Is.EqualTo(460.7).Within(1e-6));
+            compressor.ReadCurveMap(0.10, 10.0, 2895.0, ref head, ref power, ref efficiency, true);
+            Assert.That(head, Is.EqualTo(727.9).Within(1e-6));
+        }
+
+        [Test]
+        public void OnlyTheSpeedsThatAReadingDependsOnAreChecked()
+        {
+            // two measured speeds whose flow ranges don't overlap
+            var compressor = new CompressorUO();
+            compressor.Curves.Clear();
+            compressor.Curves[2895] = HeadCurve(compressor.CreateCurves(), "m3/s @ P,T");
+            var low = compressor.CreateCurves();
+            var h = low["HEAD"];
+            h.Enabled = true; h.xunit = "m3/s @ P,T"; h.yunit = "m";
+            h.X = new List<double> { 0.0544, 0.0711, 0.0844, 0.1 };
+            h.Y = new List<double> { 116.5, 102.3, 89.8, 73.7 };
+            compressor.Curves[1158] = low;
+            double head = 0.0, power = 0.0, efficiency = 0.0;
+
+            // at a measured speed only that set counts
+            compressor.ReadCurveMap(0.08, 4.0, 1158.0, ref head, ref power, ref efficiency);
+            Assert.That(head, Is.InRange(89.8, 102.3));
+            compressor.ReadCurveMap(0.24, 9.3, 2895.0, ref head, ref power, ref efficiency);
+            Assert.That(head, Is.InRange(475.6, 497.5));
+            Assert.Throws<System.ArgumentException>(() => compressor.ReadCurveMap(0.24, 9.3, 1158.0, ref head, ref power, ref efficiency));
+
+            // between the two speeds both sets are read at the same flow, and here no flow lies on both
+            var ex = Assert.Throws<System.ArgumentException>(() => compressor.ReadCurveMap(0.12, 5.0, 2000.0, ref head, ref power, ref efficiency));
+            Assert.That(ex!.Message, Does.Contain("1158"));
+        }
+
         private static Dictionary<string, Curve> HeadCurve(Dictionary<string, Curve> set, string xunit)
         {
             var h = set["HEAD"];

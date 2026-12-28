@@ -27304,6 +27304,11 @@ msgstr "Рассчитан отрицательный мольный расхо�
 msgid "Select the outlet stream to which the specified separation values will be applied to."
 msgstr "Выберите выходной поток, к которому будут применены заданные значения разделения."
 
+#: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb
+#, csharp-format
+msgid "The compressor is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr "Компрессор работает вне диапазона своей кривой ({0}) при {1} об/мин (расход: {2} {5}, диапазон кривой: от {3} до {4} {5})."
+
 #: engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Flow conductance (inverse of resistance)."
 msgstr "Проводимость потока (величина, обратная сопротивлению)."
@@ -27987,6 +27992,11 @@ msgid "{0}: doesn't have any flow"
 msgstr "{0}: нет расхода"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
+#, csharp-format
+msgid "The expander is operating outside the range of its {0} at {1} RPM (flow rate: {2} {5}, curve range: {3} to {4} {5})."
+msgstr "Детандер работает вне диапазона своей кривой ({0}) при {1} об/мин (расход: {2} {5}, диапазон кривой: от {3} до {4} {5})."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/Expander.vb
 msgid "Internal volume of the expander casing."
 msgstr "Внутренний объем корпуса детандера."
 
@@ -28610,6 +28620,18 @@ msgstr "Если флажок установлен, расчет продолж�
 #: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Enter the total Heat Loss on this exchanger."
 msgstr "Введите общие теплопотери этого теплообменника."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "head curve"
+msgstr "напор"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "power curve"
+msgstr "мощность"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/MachineCurveMaps.vb
+msgid "efficiency curve"
+msgstr "КПД"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/OrificePlate.vb
 msgid "Error: Negative Pressure! Orifice Plate to small for inlet stream."
