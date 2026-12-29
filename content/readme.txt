@@ -53,6 +53,7 @@ Version 11.2.0
 - [FIX] Reactors: the heat of reaction didn't follow the enthalpy reference of the activity coefficient packages
 - [FIX] Reactors: the conversion factors of the mass concentration and mass fraction bases were inverted
 - [FIX] Gibbs reactor: the energy balance of the adiabatic mode could stay open without a message
+- [FIX] Divided-Wall Column: the options of the lists showed in English in every language, and so did the parameters and results of the Classic editor
 
 Version 11.1.0
 
