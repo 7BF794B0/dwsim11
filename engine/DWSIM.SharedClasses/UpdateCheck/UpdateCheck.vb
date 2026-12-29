@@ -250,9 +250,33 @@ Public Class UpdateCheck
         Dim file = Path.Combine(Path.GetDirectoryName(arg1), "install-update.sh")
         IO.File.WriteAllText(file, script.Replace(vbCrLf, vbLf))
         Dim psi As New ProcessStartInfo("/bin/bash") With {.UseShellExecute = False}
-        psi.Arguments = String.Join(" ", {file, Process.GetCurrentProcess().Id.ToString(), arg1, arg2}.Select(Function(a) "'" & a.Replace("'", "'\''") & "'"))
+        psi.Arguments = String.Join(" ", {file, Process.GetCurrentProcess().Id.ToString(), arg1, arg2}.Select(Function(a) QuoteArgument(a)))
         Process.Start(psi)
     End Sub
+
+    ''' <summary>
+    ''' One argument for <see cref="ProcessStartInfo.Arguments"/>. .NET splits that string by the rules of the
+    ''' Windows command line on every platform, so on macOS and Linux too an argument goes in double quotes, with
+    ''' the backslashes before a quote doubled; single quotes would reach the program as part of the argument.
+    ''' </summary>
+    Public Shared Function QuoteArgument(a As String) As String
+        If a.Length > 0 AndAlso a.IndexOfAny({" "c, ControlChars.Tab, ControlChars.Quote}) < 0 Then Return a
+        Dim sb As New Text.StringBuilder(ControlChars.Quote)
+        Dim backslashes = 0
+        For Each ch In a
+            If ch = "\"c Then
+                backslashes += 1
+            ElseIf ch = ControlChars.Quote Then
+                sb.Append("\"c, backslashes * 2 + 1).Append(ControlChars.Quote)
+                backslashes = 0
+            Else
+                sb.Append("\"c, backslashes).Append(ch)
+                backslashes = 0
+            End If
+        Next
+        sb.Append("\"c, backslashes * 2).Append(ControlChars.Quote)
+        Return sb.ToString()
+    End Function
 
     ' $1 = DWSIM process id, $2 = disk image, $3 = installed DWSIM.app. The bundle is replaced in place
     ' (ditto keeps the signature); an app run from the disk image itself or from a translocated path

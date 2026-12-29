@@ -1,6 +1,6 @@
 ==================================================
 DWSIM - Open Source Process Simulator
-Version 11.2.0
+Version 11.1.1
 Copyright (c) 2017-2026 Daniel Wagner and contributors
 Copyright (c) 2008-2016 Daniel Wagner, Gregor Reichert, Gustavo Leon
 ==================================================
@@ -39,7 +39,7 @@ VERSION HISTORY / CHANGELOG
 
 The full changelog including souce code changes can be viewed at https://github.com/DanWBR/dwsim11/commits/windows
 
-Version 11.2.0
+Version 11.1.1
 
 - [NEW] Reactive Distillation Column (Plus): distillation and equilibrium, kinetic or catalytic reactions on the stages of one column, calculated together
 - [NEW] Reactive Distillation Column (Plus): the profiles of temperature, pressure, flows, compositions and reaction extents can be shown on the flowsheet
@@ -80,9 +80,11 @@ Version 11.2.0
 - [FIX] Cross-platform interface: Delete removed only the last of the selected objects
 - [FIX] Cross-platform interface: an Input object linked to a diameter showed 32 mm as 32000 mm
 - [FIX] Cross-platform interface: the Decimals list of the spreadsheet didn't follow the selected cell
+- [FIX] Flowsheet: the View in 3D button covered the legend of the plant systems
 - [FIX] Copy and paste: objects pasted into another simulation didn't bring their compounds, and a pasted column lost the stages of its streams
 - [FIX] Column editors: the feed position Above or Below looked like a setting, but the column solvers didn't use it
 - [FIX] Installers: two questions could stop a silent installation or removal
+- [FIX] macOS and Linux: after Install Update, DWSIM closed and the update didn't install
 - [FIX] Classic installer: it didn't find the previous version, and it deleted the Orange Tools plug-in
 - [FIX] The changelog, the help pages and the Fired Heater schematic loaded fonts or scripts from the internet
 
