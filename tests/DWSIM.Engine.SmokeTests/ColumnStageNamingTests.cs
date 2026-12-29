@@ -105,6 +105,20 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(column.IsAutomaticStageName("Solvent inlet"), Is.False);
         }
 
+        // an absorber doesn't have a condenser or a reboiler: its end stages say which is the top (DanWBR/dwsim11#207)
+        [Test]
+        public void TheEndsOfAnAbsorberSayTopAndBottom()
+        {
+            var fs = DWSIM.Automation.FluentAPI.Flowsheet.Create("AbsorberNames").WithCompounds("Water", "Nitrogen")
+                .WithPropertyPackage(DWSIM.Automation.FluentAPI.PropertyPackages.NRTL);
+            var column = fs.AddAbsorptionColumn("ABS-1").WithNumberOfStages(6).Object;
+            Assert.That(column.Stages.Select(st => st.Name),
+                Is.EqualTo(new[] { "Stage1 (top)", "Stage2", "Stage3", "Stage4", "Stage5", "Stage6 (bottom)" }));
+            Assert.That(column.StageIndexOf("Stage1"), Is.EqualTo(0));
+            Assert.That(column.StageIndexOf("Stage6"), Is.EqualTo(5));
+            Assert.That(column.IsAutomaticStageName("Stage6 (bottom)"), Is.True);
+        }
+
         [Test]
         public void AStreamAttachedByAnOldNameFollowsItsStageThroughARenumbering()
         {

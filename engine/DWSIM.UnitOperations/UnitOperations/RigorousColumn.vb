@@ -3792,8 +3792,6 @@ Namespace UnitOperations
             Return t
         End Function
 
-        ''' <summary>The name a stage at this position gets when nobody typed one: Stage1 to StageN counted from the top,
-        ''' the condenser being stage 1 and the reboiler stage N, each with its role in parentheses.</summary>
         ''' <summary>The zero-based index of the stage named as the editor shows it: "Stage10", "Stage1 (Condenser)"
         ''' or a name the user typed.</summary>
         Public Function StageIndexOf(stageName As String) As Integer
@@ -3805,6 +3803,9 @@ Namespace UnitOperations
             Throw New ArgumentException(L10n.T("The column doesn't have a stage named '{0}'. Its stages are Stage1 to Stage{1}.", stageName, Stages.Count))
         End Function
 
+        ''' <summary>The name a stage at this position gets when nobody typed one: Stage1 to StageN counted from the top,
+        ''' the condenser being stage 1 and the reboiler stage N, each with its role in parentheses; without a condenser
+        ''' or a reboiler, the end stages say top and bottom.</summary>
         Public Function StageNameFor(index As Integer, count As Integer) As String
             Dim n = "Stage" & (index + 1)
             If ColumnType = ColType.DistillationColumn Then
@@ -3814,6 +3815,9 @@ Namespace UnitOperations
                 If index = 0 AndAlso Not noCondenser Then Return n & " (" & TranslatedOr("DCCondenser", "Condenser") & ")"
                 If index = count - 1 AndAlso Not noReboiler Then Return n & " (" & TranslatedOr("DCReboiler", "Reboiler") & ")"
             End If
+            ' the ends of a column without a condenser or a reboiler say which is which: Stage1 is the top
+            If count > 1 AndAlso index = 0 Then Return L10n.T("{0} (top)", n)
+            If count > 1 AndAlso index = count - 1 Then Return L10n.T("{0} (bottom)", n)
             Return n
         End Function
 
