@@ -18,7 +18,7 @@ namespace DWSIM.UI.Desktop.Editors
         /// <summary>Steady-state axial dispersion reactor editor and profile viewer.</summary>
         public static Control Build(Reactor_ADR reactor)
         {
-            return UnitOpEditor.Build(reactor,
+            var editor = UnitOpEditor.Build(reactor,
                 input: panel =>
                 {
                     var general = new AvaloniaEditorPanel().AutoSolveOnEdit(reactor);
@@ -121,6 +121,8 @@ namespace DWSIM.UI.Desktop.Editors
                     }
                     AddAxialProfile(reactor, panel);
                 });
+            editor.SetValue(AvaloniaEditorPanel.StackLabelsWhenNarrowProperty, true);
+            return editor;
         }
 
         private static void AddNumber(Reactor_ADR reactor, AvaloniaEditorPanel panel, string label,

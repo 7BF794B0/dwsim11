@@ -3527,7 +3527,19 @@ public partial class FlowsheetView : UserControl
 
     /// <summary>One object of the palette: its name, icon and description, the Patreon access level
     /// it needs (0 for one that anyone can use) and the industries it belongs to (none for a general one).</summary>
-    private sealed record PaletteItem(string name, byte[]? icon, string? tip, int level = 0, string[]? industries = null, Type? type = null);
+    private sealed record PaletteItem(string name, byte[]? icon, string? tip, int level = 0, string[]? industries = null, Type? type = null)
+    {
+        public bool Matches(string query, string category)
+        {
+            if (query.Length == 0) return true;
+            // Search the labels users see as well as the stable keys and abbreviations such as ADR.
+            var key = type?.Name ?? PaletteNameToObjectType(name)?.ToString() ?? "";
+            var groups = industries ?? Array.Empty<string>();
+            return DWSIM.SharedClasses.Utility.PaletteSearchMatches(query,
+                key, name, L10n.T(name), tip ?? "", string.IsNullOrEmpty(tip) ? "" : L10n.T(tip),
+                category, L10n.T(category), string.Join(" ", groups), string.Join(" ", groups.Select(g => L10n.T(g))));
+        }
+    }
 
     /// <summary>A collapsible section of the palette, with its cells, for the search and the industry filter.</summary>
     private sealed class PaletteSection
@@ -3927,7 +3939,7 @@ public partial class FlowsheetView : UserControl
             {
                 var inds = it.industries ?? Array.Empty<string>();
                 bool show = (_paletteIndustry == null || inds.Length == 0 || inds.Contains(_paletteIndustry, cmp))
-                            && DWSIM.SharedClasses.Utility.PaletteSearchMatches(query, it.name, it.tip ?? "", s.Category, string.Join(" ", inds));
+                            && it.Matches(query, s.Category);
                 cell.IsVisible = show;
                 if (show) visible++;
             }

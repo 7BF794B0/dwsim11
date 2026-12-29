@@ -84,6 +84,10 @@ public class AvaloniaEditorPanel : StackPanel
         };
     }
 
+    /// <summary>Opt an editor and its nested panels into placing captions above controls in a narrow dock.</summary>
+    public static readonly AttachedProperty<bool> StackLabelsWhenNarrowProperty =
+        AvaloniaProperty.RegisterAttached<AvaloniaEditorPanel, Control, bool>("StackLabelsWhenNarrow", inherits: true);
+
     /// <summary>Creates a two-column row: label on the left, control fixed-width on the right.</summary>
     public static Grid MakeLabelControlRow(string label, Control control, bool boldLabel = false)
     {
@@ -108,6 +112,21 @@ public class AvaloniaEditorPanel : StackPanel
         Grid.SetColumn(control, 1);
         grid.Children.Add(control);
 
+        // A value and its unit picker can use nearly the entire width of the dock.
+        // Keep the existing controls and focus when the user resizes the panel.
+        var alignment = control.HorizontalAlignment;
+        grid.SizeChanged += (_, e) =>
+        {
+            if (!grid.GetValue(StackLabelsWhenNarrowProperty)) return;
+            var narrow = e.NewSize.Width < UiScale.Size(360);
+            lbl.TextWrapping = TextWrapping.Wrap;
+            if (Grid.GetRow(control) == (narrow ? 1 : 0)) return;
+            grid.ColumnDefinitions = new ColumnDefinitions(narrow ? "*" : "*,Auto");
+            grid.RowDefinitions = new RowDefinitions(narrow ? "Auto,Auto" : "Auto");
+            Grid.SetColumn(control, narrow ? 0 : 1);
+            Grid.SetRow(control, narrow ? 1 : 0);
+            control.HorizontalAlignment = narrow && !double.IsNaN(control.Width) ? HorizontalAlignment.Left : alignment;
+        };
         return grid;
     }
 
