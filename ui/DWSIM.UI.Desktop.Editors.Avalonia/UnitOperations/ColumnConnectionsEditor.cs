@@ -129,18 +129,6 @@ namespace DWSIM.UI.Desktop.Editors
                 }
             }
 
-            public string Position
-            {
-                get { return _info.StreamPosition == StreamInformation.Position.Above ? "Above" : "Below"; }
-                set
-                {
-                    _info.StreamPosition = value == "Above"
-                        ? StreamInformation.Position.Above
-                        : StreamInformation.Position.Below;
-                    Raise("Position");
-                }
-            }
-
             public event PropertyChangedEventHandler PropertyChanged;
             private void Raise(string name)
             {
@@ -287,8 +275,6 @@ namespace DWSIM.UI.Desktop.Editors
             associationGrid.Columns.Add(TextColumn("Type", "Kind", 1.0, readOnly: true));
             associationGrid.Columns.Add(TextColumn("Stream", "Stream", 1.4, readOnly: true));
             associationGrid.Columns.Add(ComboColumn("Stage", "Stage", stageNames, 1.4));
-            associationGrid.Columns.Add(ComboColumn("Position", "Position",
-                new List<string> { "Above", "Below" }, 1.0));
 
             tabs.Items.Add(new TabItem { Header = "Stage Associations", Content = associationGrid });
 

@@ -378,7 +378,7 @@ namespace DWSIM.MCPServer.Tools.UnitOps
             [McpParam("Stream tag")] string stream,
             [McpParam("feed, top_product, vapor_product, distillate, bottoms, condenser_duty or reboiler_duty")] string role,
             [McpParam("Stage of a feed, as 'Stage5' or 5 (Stage1 is the top). Products and duties go to the top or the bottom stage by themselves.", Required = false)] string stage = null,
-            [McpParam("For a feed: 'above' (default) or 'below' the stage", Required = false)] string position = null)
+            [McpParam("Not used: a feed enters the stage itself. Kept so that older calls still work.", Required = false)] string position = null)
         {
             var fs = _sessions.GetFlowsheet(flowsheet_id);
             var col = FindByTag(fs, column, "unit operation") as Column
@@ -433,13 +433,6 @@ namespace DWSIM.MCPServer.Tools.UnitOps
                     ? $"{stream} is a material stream; a {key} is an energy stream."
                     : $"{stream} is an energy stream; a {key} is a material stream.");
 
-            var where = StreamInformation.Position.Above;
-            if (!string.IsNullOrWhiteSpace(position))
-            {
-                if (string.Equals(position.Trim(), "below", StringComparison.OrdinalIgnoreCase)) where = StreamInformation.Position.Below;
-                else if (!string.Equals(position.Trim(), "above", StringComparison.OrdinalIgnoreCase))
-                    throw new ArgumentException($"'{position}' isn't a position: use 'above' or 'below'.");
-            }
 
             var list = energy ? col.EnergyStreams : col.MaterialStreams;
             var info = list.Values.FirstOrDefault(i => i.StreamID == s.Name);
@@ -473,7 +466,6 @@ namespace DWSIM.MCPServer.Tools.UnitOps
             info.StreamType = energy ? StreamInformation.Type.Energy : StreamInformation.Type.Material;
             info.StreamBehavior = behavior;
             info.AssociatedStage = col.Stages[stageIndex].ID;
-            if (key == "feed") info.StreamPosition = where;
 
             return new JObject
             {
@@ -556,8 +548,7 @@ namespace DWSIM.MCPServer.Tools.UnitOps
                     ["stream"] = so?.GraphicObject?.Tag ?? info.StreamID,
                     ["role"] = info.StreamBehavior.ToString(),
                     ["type"] = info.StreamType.ToString(),
-                    ["stage"] = stg?.Name ?? "(none)",
-                    ["position"] = info.StreamPosition.ToString()
+                    ["stage"] = stg?.Name ?? "(none)"
                 });
             }
             return arr;
