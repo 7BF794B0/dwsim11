@@ -1246,7 +1246,7 @@ msgstr "Bilan aux limites du schéma de procédé (entrées vs sorties)"
 msgid "Refresh"
 msgstr "Actualiser"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BalanceSummaryWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml
+#: ui/DWSIM.UI.Desktop.Avalonia/BalanceSummaryWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs
 msgid "Copy"
 msgstr "Copier"
 
@@ -4287,11 +4287,11 @@ msgstr "Sélection multiple"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Auto-Connect:"
-msgstr ""
+msgstr "Connexion automatique :"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "When you add an object from the palette, Yes puts a new stream on each of its main ports, and Smart connects the free streams and blocks nearby first. Saved with the flowsheet."
-msgstr ""
+msgstr "Quand vous ajoutez un objet depuis la palette, Oui place un nouveau courant sur chacun de ses ports principaux, et Intelligent connecte d'abord les courants et les blocs libres à proximité. Enregistré avec le schéma."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Align:"
@@ -4520,7 +4520,7 @@ msgstr "L'état du schéma de procédé '{0}' a été supprimé."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Smart"
-msgstr ""
+msgstr "Intelligent"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Layout locked: objects cannot be moved."
@@ -4875,8 +4875,8 @@ msgstr "Erreur lors de l'exécution de {0}: {1}"
 #, csharp-format
 msgid "Deleted {0} object."
 msgid_plural "Deleted {0} objects."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{0} objet supprimé."
+msgstr[1] "{0} objets supprimés."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
@@ -9705,6 +9705,10 @@ msgid "Solid Heat Capacity"
 msgstr "Capacité calorifique du solide"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs
+msgid "Paste"
+msgstr "Coller"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs
 msgid "Amount"
 msgstr "Quantité"
 
@@ -9868,6 +9872,19 @@ msgid "Total: {0}"
 msgstr "Total: {0}"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Accept Changes normalizes the fractions so that they add up to 100 %."
+msgstr "Accepter les modifications normalise les fractions pour que leur somme fasse 100 %."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Accept Changes normalizes the fractions so that they add up to 1."
+msgstr "Accepter les modifications normalise les fractions pour que leur somme fasse 1."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+#, csharp-format
+msgid "These lines of the clipboard don't match a compound of the stream: {0}"
+msgstr "Ces lignes du presse-papiers ne correspondent à aucun composé du courant : {0}"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 #, csharp-format
 msgid "Could not apply the compound amounts: {0}"
 msgstr "Impossible d'appliquer les quantités des constituants: {0}"
@@ -9879,6 +9896,10 @@ msgstr "Calculé"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Not calculated"
 msgstr "Non calculé"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Show as %"
+msgstr "Afficher en %"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Compound Amounts"
@@ -12761,7 +12782,7 @@ msgstr "Interrupteur activé"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/InputValueEditor.cs
 msgid "Input Value"
-msgstr ""
+msgstr "Valeur d'entrée"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
 #, csharp-format

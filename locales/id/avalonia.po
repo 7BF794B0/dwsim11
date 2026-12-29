@@ -1246,7 +1246,7 @@ msgstr "Neraca pada batas diagram alir (masukan vs. keluaran)"
 msgid "Refresh"
 msgstr "Segarkan"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BalanceSummaryWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml
+#: ui/DWSIM.UI.Desktop.Avalonia/BalanceSummaryWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs
 msgid "Copy"
 msgstr "Salin"
 
@@ -4285,11 +4285,11 @@ msgstr "Pilih Banyak"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Auto-Connect:"
-msgstr ""
+msgstr "Sambung otomatis:"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "When you add an object from the palette, Yes puts a new stream on each of its main ports, and Smart connects the free streams and blocks nearby first. Saved with the flowsheet."
-msgstr ""
+msgstr "Saat Anda menambahkan objek dari palet, Ya memasang aliran baru di setiap port utamanya, dan Cerdas terlebih dahulu menyambungkan aliran dan blok bebas di dekatnya. Disimpan bersama diagram alir."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Align:"
@@ -4518,7 +4518,7 @@ msgstr "Keadaan diagram alir '{0}' dihapus."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Smart"
-msgstr ""
+msgstr "Cerdas"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Layout locked: objects cannot be moved."
@@ -4873,7 +4873,7 @@ msgstr "Kesalahan saat menjalankan {0}: {1}"
 #, csharp-format
 msgid "Deleted {0} object."
 msgid_plural "Deleted {0} objects."
-msgstr[0] ""
+msgstr[0] "{0} objek dihapus."
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
@@ -9696,6 +9696,10 @@ msgid "Solid Heat Capacity"
 msgstr "Kapasitas Panas Padatan"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs
+msgid "Paste"
+msgstr "Tempel"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs
 msgid "Amount"
 msgstr "Jumlah"
 
@@ -9859,6 +9863,19 @@ msgid "Total: {0}"
 msgstr "Total: {0}"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Accept Changes normalizes the fractions so that they add up to 100 %."
+msgstr "Terima Perubahan menormalkan fraksi sehingga jumlahnya 100 %."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Accept Changes normalizes the fractions so that they add up to 1."
+msgstr "Terima Perubahan menormalkan fraksi sehingga jumlahnya 1."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+#, csharp-format
+msgid "These lines of the clipboard don't match a compound of the stream: {0}"
+msgstr "Baris papan klip ini tidak cocok dengan senyawa apa pun dari aliran: {0}"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 #, csharp-format
 msgid "Could not apply the compound amounts: {0}"
 msgstr "Tidak dapat menerapkan jumlah senyawa: {0}"
@@ -9870,6 +9887,10 @@ msgstr "Terhitung"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Not calculated"
 msgstr "Belum dihitung"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Show as %"
+msgstr "Tampilkan dalam %"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Compound Amounts"
@@ -12752,7 +12773,7 @@ msgstr "Sakelar Hidup"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/InputValueEditor.cs
 msgid "Input Value"
-msgstr ""
+msgstr "Nilai Masukan"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
 #, csharp-format

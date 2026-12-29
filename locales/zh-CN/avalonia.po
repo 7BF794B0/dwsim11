@@ -1246,7 +1246,7 @@ msgstr "流程图边界衡算（入口与出口对比）"
 msgid "Refresh"
 msgstr "刷新"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/BalanceSummaryWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml
+#: ui/DWSIM.UI.Desktop.Avalonia/BalanceSummaryWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/ReactionManagerWindow.axaml ui/DWSIM.UI.Desktop.Avalonia/TrueCriticalPointWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs
 msgid "Copy"
 msgstr "复制"
 
@@ -4285,11 +4285,11 @@ msgstr "多选"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Auto-Connect:"
-msgstr ""
+msgstr "自动连接："
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "When you add an object from the palette, Yes puts a new stream on each of its main ports, and Smart connects the free streams and blocks nearby first. Saved with the flowsheet."
-msgstr ""
+msgstr "从面板添加对象时，“是”会在其每个主端口上放置一个新物流，“智能”会先连接附近空闲的物流和模块。随流程图一起保存。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml
 msgid "Align:"
@@ -4518,7 +4518,7 @@ msgstr "已删除流程图状态'{0}'。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Smart"
-msgstr ""
+msgstr "智能"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 msgid "Layout locked: objects cannot be moved."
@@ -4873,7 +4873,7 @@ msgstr "运行{0}出错：{1}"
 #, csharp-format
 msgid "Deleted {0} object."
 msgid_plural "Deleted {0} objects."
-msgstr[0] ""
+msgstr[0] "已删除 {0} 个对象。"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/FlowsheetView.axaml.cs
 #, csharp-format
@@ -9696,6 +9696,10 @@ msgid "Solid Heat Capacity"
 msgstr "固体热容"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs
+msgid "Paste"
+msgstr "粘贴"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs
 msgid "Amount"
 msgstr "数量"
 
@@ -9859,6 +9863,19 @@ msgid "Total: {0}"
 msgstr "合计：{0}"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Accept Changes normalizes the fractions so that they add up to 100 %."
+msgstr "“接受更改”会对分数进行归一化，使其总和为 100 %。"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Accept Changes normalizes the fractions so that they add up to 1."
+msgstr "“接受更改”会对分数进行归一化，使其总和为 1。"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+#, csharp-format
+msgid "These lines of the clipboard don't match a compound of the stream: {0}"
+msgstr "剪贴板中的以下行与物流的任何组分都不匹配：{0}"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 #, csharp-format
 msgid "Could not apply the compound amounts: {0}"
 msgstr "无法应用组分的量：{0}"
@@ -9870,6 +9887,10 @@ msgstr "已计算"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Not calculated"
 msgstr "未计算"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+msgid "Show as %"
+msgstr "以 % 显示"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
 msgid "Compound Amounts"
@@ -12752,7 +12773,7 @@ msgstr "开关已接通"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/InputValueEditor.cs
 msgid "Input Value"
-msgstr ""
+msgstr "输入值"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs
 #, csharp-format

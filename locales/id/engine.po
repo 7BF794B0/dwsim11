@@ -25785,17 +25785,17 @@ msgstr "Dengan satu keluaran, reaksi fasa campuran berlangsung di volume reaktor
 #: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
 #, csharp-format
 msgid "RK45 stopped at x = {0} before reaching x = {1}."
-msgstr ""
+msgstr "RK45 berhenti pada x = {0} sebelum mencapai x = {1}."
 
 #: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
 #, csharp-format
 msgid "RK45 encountered NaN or infinity at x = {0} with step size {1}."
-msgstr ""
+msgstr "RK45 menemukan NaN atau tak hingga pada x = {0} dengan ukuran langkah {1}."
 
 #: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
 #, csharp-format
 msgid "The initial state or derivative of RK45 contains NaN or infinity at x = {0}."
-msgstr ""
+msgstr "Keadaan awal atau turunan RK45 mengandung NaN atau tak hingga pada x = {0}."
 
 #: engine/DWSIM.UnitOperations/Reactors/EquationOriented.vb
 #, csharp-format
@@ -29213,6 +29213,16 @@ msgstr "vektor komposisi uap harus memiliki {0} elemen"
 #, csharp-format
 msgid "The column doesn't have a stage named '{0}'. Its stages are Stage1 to Stage{1}."
 msgstr "Kolom tidak memiliki tahap bernama '{0}'. Tahapnya adalah Stage1 hingga Stage{1}."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
+#, csharp-format
+msgid "{0} (top)"
+msgstr "{0} (atas)"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
+#, csharp-format
+msgid "{0} (bottom)"
+msgstr "{0} (bawah)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
 msgid "The absorber needs a feed stream connected to the first stage."

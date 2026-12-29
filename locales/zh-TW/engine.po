@@ -25785,17 +25785,17 @@ msgstr "只有一個出口時，若為True，混合相反應發生在反應器�
 #: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
 #, csharp-format
 msgid "RK45 stopped at x = {0} before reaching x = {1}."
-msgstr ""
+msgstr "RK45 在 x = {0} 處停止，未到達 x = {1}。"
 
 #: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
 #, csharp-format
 msgid "RK45 encountered NaN or infinity at x = {0} with step size {1}."
-msgstr ""
+msgstr "RK45 在 x = {0} 處以步長 {1} 遇到 NaN 或無窮大。"
 
 #: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
 #, csharp-format
 msgid "The initial state or derivative of RK45 contains NaN or infinity at x = {0}."
-msgstr ""
+msgstr "RK45 的初始狀態或導數在 x = {0} 處包含 NaN 或無窮大。"
 
 #: engine/DWSIM.UnitOperations/Reactors/EquationOriented.vb
 #, csharp-format
@@ -29213,6 +29213,16 @@ msgstr "氣相組成向量需要有{0}個元素"
 #, csharp-format
 msgid "The column doesn't have a stage named '{0}'. Its stages are Stage1 to Stage{1}."
 msgstr "該塔沒有名為「{0}」的塔板。其塔板為Stage1至Stage{1}。"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
+#, csharp-format
+msgid "{0} (top)"
+msgstr "{0} (塔頂)"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
+#, csharp-format
+msgid "{0} (bottom)"
+msgstr "{0} (塔底)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
 msgid "The absorber needs a feed stream connected to the first stage."

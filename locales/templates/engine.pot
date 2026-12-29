@@ -29194,6 +29194,16 @@ msgid "The column doesn't have a stage named '{0}'. Its stages are Stage1 to Sta
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
+#, csharp-format
+msgid "{0} (top)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
+#, csharp-format
+msgid "{0} (bottom)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
 msgid "The absorber needs a feed stream connected to the first stage."
 msgstr ""
 

@@ -25822,17 +25822,17 @@ msgstr "Avec une seule sortie, les réactions en phase mélange ont lieu dans le
 #: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
 #, csharp-format
 msgid "RK45 stopped at x = {0} before reaching x = {1}."
-msgstr ""
+msgstr "RK45 s'est arrêté à x = {0} avant d'atteindre x = {1}."
 
 #: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
 #, csharp-format
 msgid "RK45 encountered NaN or infinity at x = {0} with step size {1}."
-msgstr ""
+msgstr "RK45 a rencontré NaN ou l'infini à x = {0} avec un pas de {1}."
 
 #: engine/DWSIM.UnitOperations/Reactors/DormandPrince45.vb
 #, csharp-format
 msgid "The initial state or derivative of RK45 contains NaN or infinity at x = {0}."
-msgstr ""
+msgstr "L'état initial ou la dérivée de RK45 contient NaN ou l'infini à x = {0}."
 
 #: engine/DWSIM.UnitOperations/Reactors/EquationOriented.vb
 #, csharp-format
@@ -29250,6 +29250,16 @@ msgstr "les vecteurs de composition de la vapeur doivent contenir {0} éléments
 #, csharp-format
 msgid "The column doesn't have a stage named '{0}'. Its stages are Stage1 to Stage{1}."
 msgstr "La colonne n'a pas d'étage nommé '{0}'. Ses étages vont de Stage1 à Stage{1}."
+
+#: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
+#, csharp-format
+msgid "{0} (top)"
+msgstr "{0} (tête)"
+
+#: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
+#, csharp-format
+msgid "{0} (bottom)"
+msgstr "{0} (pied)"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/RigorousColumn.vb
 msgid "The absorber needs a feed stream connected to the first stage."

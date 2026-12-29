@@ -6,7 +6,9 @@
 - [NEW] Tutorials and Case Library: ethyl acetate in a reactive column, and an MTBE plant by reactive distillation
 - [NEW] MCP server: a tool that connects the feeds, products and duties of a column and puts each feed on its stage
 - [NEW] Cross-platform interface: a click on an Input object opens a box to type its value
+- [NEW] Cross-platform interface: paste and copy a composition in the stream editor, and show the fractions as percentages
 - [CHG] Gibbs reactor: fewer flashes, so a calculation with NRTL and a possible second liquid takes about a third of the time
+- [CHG] Absorbers: the end stages are named Stage1 (top) and StageN (bottom)
 - [FIX] CoolProp database: vapor pressure, density, heat capacity, viscosity and thermal conductivity of the 90 compounds fitted again to CoolProp 7.2.0
 - [FIX] CoolProp database: 37 compounds have the enthalpy and the Gibbs energy of formation of the ChemSep database, and the reactors warn when a compound doesn't have them
 - [FIX] UNIQUAC, NRTL and Wilson: the parameters estimated from UNIFAC could be far from the UNIFAC values
@@ -38,6 +40,7 @@
 - [FIX] Cross-platform interface: an Input object linked to a diameter showed 32 mm as 32000 mm
 - [FIX] Cross-platform interface: the Decimals list of the spreadsheet didn't follow the selected cell
 - [FIX] Copy and paste: objects pasted into another simulation didn't bring their compounds, and a pasted column lost the stages of its streams
+- [FIX] Column editors: the feed position Above or Below looked like a setting, but the column solvers didn't use it
 - [FIX] Installers: two questions could stop a silent installation or removal
 - [FIX] Classic installer: it didn't find the previous version, and it deleted the Orange Tools plug-in
 - [FIX] The changelog, the help pages and the Fired Heater schematic loaded fonts or scripts from the internet
