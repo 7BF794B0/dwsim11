@@ -162,6 +162,9 @@ namespace DWSIM.UI.Desktop.Editors
 
             var phaseTotal = BuildPhaseTotalGrid();
 
+            // the two fraction bases as percentages, as the WinForms editor offers
+            var resultsPercent = PercentBox();
+
             Action updatePhaseTotal = () =>
             {
                 var index = Math.Max(0, amountsTabs.SelectedIndex);
@@ -169,8 +172,11 @@ namespace DWSIM.UI.Desktop.Editors
                 var basis = (CompoundAmounts.Basis)Math.Max(0, amountsBasis.SelectedIndex);
                 var units = CompoundAmounts.Units(basis, su);
 
+                var percent = resultsPercent.IsChecked == true && CompoundGrid.IsFraction(basis);
+                if (percent) units = "%";
+
                 double total;
-                try { total = CompoundAmounts.PhaseTotal(ms, phase, basis, su); }
+                try { total = CompoundAmounts.PhaseTotal(ms, phase, basis, su, percent); }
                 catch (Exception) { total = double.NaN; }
 
                 phaseTotal.ItemsSource = new[]
@@ -187,7 +193,15 @@ namespace DWSIM.UI.Desktop.Editors
             {
                 var basis = (CompoundAmounts.Basis)Math.Max(0, amountsBasis.SelectedIndex);
                 foreach (var item in resultGrids) item.Grid.Basis = basis;
-                amountsUnits.Text = CompoundAmounts.Units(basis, su);
+                resultsPercent.IsEnabled = CompoundGrid.IsFraction(basis);
+                amountsUnits.Text = resultsPercent.IsEnabled && resultsPercent.IsChecked == true ? "%" : CompoundAmounts.Units(basis, su);
+                updatePhaseTotal();
+            };
+            resultsPercent.IsCheckedChanged += (s, e) =>
+            {
+                foreach (var item in resultGrids) item.Grid.ShowAsPercentage = resultsPercent.IsChecked == true;
+                var basis = (CompoundAmounts.Basis)Math.Max(0, amountsBasis.SelectedIndex);
+                amountsUnits.Text = CompoundGrid.IsFraction(basis) && resultsPercent.IsChecked == true ? "%" : CompoundAmounts.Units(basis, su);
                 updatePhaseTotal();
             };
             amountsTabs.SelectionChanged += (s, e) => updatePhaseTotal();
@@ -205,6 +219,8 @@ namespace DWSIM.UI.Desktop.Editors
             });
             amountsHeader.Children.Add(amountsBasis);
             amountsHeader.Children.Add(amountsUnits);
+            resultsPercent.Margin = new Thickness(12, 0, 0, 0);
+            amountsHeader.Children.Add(resultsPercent);
 
             var amountsHost = new DockPanel();
             DockPanel.SetDock(amountsHeader, global::Avalonia.Controls.Dock.Top);
@@ -389,19 +405,44 @@ namespace DWSIM.UI.Desktop.Editors
                 TextWrapping = TextWrapping.Wrap
             };
 
+            // Accept Changes normalizes the fractions, which the line under the grid says, so a typo shows in the total
+            var note = new TextBlock
+            {
+                FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(12),
+                Opacity = 0.85,
+                Margin = new Thickness(4, 4, 4, 4),
+                TextWrapping = TextWrapping.Wrap
+            };
+
+            var percent = PercentBox();
+
             Action updateTotal = () =>
             {
-                var units = grid.Units;
+                var fraction = CompoundGrid.IsFraction(grid.Basis);
+                var units = fraction && grid.FullScale == 100.0 ? "%" : grid.Units;
                 total.Text = L10n.T("Total: {0}", grid.Total.ToString(nf) + (string.IsNullOrEmpty(units) ? "" : " " + units));
+                note.IsVisible = fraction;
+                note.Text = grid.FullScale == 100.0
+                    ? L10n.T("Accept Changes normalizes the fractions so that they add up to 100 %.")
+                    : L10n.T("Accept Changes normalizes the fractions so that they add up to 1.");
             };
 
             grid.Edited += () => updateTotal();
+            grid.PasteSkipped += lines => flowsheet.ShowMessage(
+                L10n.T("These lines of the clipboard don't match a compound of the stream: {0}", string.Join("; ", lines)),
+                IFlowsheet.MessageType.Warning);
 
             basis.SelectionChanged += (s, e) =>
             {
                 var selected = (CompoundAmounts.Basis)Math.Max(0, basis.SelectedIndex);
                 grid.Basis = selected;
                 solvent.IsEnabled = CompoundAmounts.NeedsSolvent(selected);
+                percent.IsEnabled = CompoundGrid.IsFraction(selected);
+                updateTotal();
+            };
+            percent.IsCheckedChanged += (s, e) =>
+            {
+                grid.ShowAsPercentage = percent.IsChecked == true;
                 updateTotal();
             };
 
@@ -409,7 +450,7 @@ namespace DWSIM.UI.Desktop.Editors
             var header = new Grid
             {
                 ColumnDefinitions = new ColumnDefinitions("Auto,*"),
-                RowDefinitions = new RowDefinitions("Auto,Auto"),
+                RowDefinitions = new RowDefinitions("Auto,Auto,Auto"),
                 Margin = new Thickness(4, 6, 4, 6)
             };
             var basisLabel = new TextBlock { Text = "Basis", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 2, 8, 2) };
@@ -422,6 +463,8 @@ namespace DWSIM.UI.Desktop.Editors
             header.Children.Add(basis);
             header.Children.Add(solventLabel);
             header.Children.Add(solvent);
+            Grid.SetRow(percent, 2); Grid.SetColumn(percent, 1);
+            header.Children.Add(percent);
 
             // The auxiliary buttons scroll when the editor pane is short; Accept Changes is pinned
             // to the bottom of the column below so it is always reachable. On a short pane (seen on
@@ -478,7 +521,7 @@ namespace DWSIM.UI.Desktop.Editors
             updateTotal();
 
             // Accept Changes pinned at the bottom, the auxiliary buttons scrolling above it.
-            var actions = new DockPanel { Margin = new Thickness(6, 0, 4, 0), Width = 110 };
+            var actions = new DockPanel { Margin = new Thickness(6, 0, 4, 0), MinWidth = 110 };
             DockPanel.SetDock(accept, global::Avalonia.Controls.Dock.Bottom);
             actions.Children.Add(accept);
             actions.Children.Add(new ScrollViewer
@@ -491,8 +534,10 @@ namespace DWSIM.UI.Desktop.Editors
             var host = new DockPanel();
             DockPanel.SetDock(header, global::Avalonia.Controls.Dock.Top);
             DockPanel.SetDock(actions, global::Avalonia.Controls.Dock.Right);
+            DockPanel.SetDock(note, global::Avalonia.Controls.Dock.Bottom);
             host.Children.Add(header);
             host.Children.Add(actions);
+            host.Children.Add(note);
             host.Children.Add(grid);
             return host;
         }
@@ -725,6 +770,18 @@ namespace DWSIM.UI.Desktop.Editors
             });
 
             return grid;
+        }
+
+        /// <summary>The check box that shows the two fraction bases as percentages.</summary>
+        private static CheckBox PercentBox()
+        {
+            return new CheckBox
+            {
+                Content = L10n.T("Show as %"),
+                FontSize = DWSIM.UI.Shared.Avalonia.UiScale.Font(12),
+                VerticalAlignment = VerticalAlignment.Center,
+                Margin = new Thickness(0, 2, 0, 2)
+            };
         }
 
         private static Button ActionButton(string caption, Action action)
