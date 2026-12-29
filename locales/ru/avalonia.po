@@ -13269,39 +13269,39 @@ msgstr "Данные о загрузке катализатора необход
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 #, csharp-format
 msgid "Enter an integer from 1 to {0}."
-msgstr ""
+msgstr "Введите целое число от 1 до {0}."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "ODE solver limits"
-msgstr ""
+msgstr "Лимиты решателя ОДУ"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Counts restart for each reaction group, volume step and temperature iteration. An accepted step resets only the rejection count."
-msgstr ""
+msgstr "Счётчики ведутся отдельно для каждой группы реакций, шага по объёму и итерации по температуре. Принятый шаг обнуляет только счётчик отказов подряд."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Total solver calls"
-msgstr ""
+msgstr "Всего вызовов решателя"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Consecutive rejections"
-msgstr ""
+msgstr "Отказов подряд"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Temperature iteration limits"
-msgstr ""
+msgstr "Лимиты итераций по температуре"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Counts restart for each reaction group and volume step. A new minimum in the absolute temperature change counts as an improvement."
-msgstr ""
+msgstr "Счётчики ведутся отдельно для каждой группы реакций и каждого шага по объёму. Улучшением считается новый минимум модуля изменения температуры."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Total iterations"
-msgstr ""
+msgstr "Всего итераций"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Iterations without improvement"
-msgstr ""
+msgstr "Итераций без улучшения"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Feed Roles"

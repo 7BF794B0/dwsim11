@@ -26003,7 +26003,7 @@ msgstr "Невязка баланса элементов"
 
 #: engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "PFR solver limits must be positive integers."
-msgstr ""
+msgstr "Лимиты решателя PFR должны быть целыми положительными числами."
 
 #: engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "PFR ODE solver failed to find a solution."
@@ -26060,17 +26060,17 @@ msgstr "Введите порозность слоя катализатора в
 #, csharp-format
 msgid "The PFR reached the limit of {0} ODE solver call before completing the current volume step."
 msgid_plural "The PFR reached the limit of {0} ODE solver calls before completing the current volume step."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "PFR не завершил текущий шаг по объёму. Достигнут лимит в {0} вызов решателя ОДУ."
+msgstr[1] "PFR не завершил текущий шаг по объёму. Достигнут лимит в {0} вызова решателя ОДУ."
+msgstr[2] "PFR не завершил текущий шаг по объёму. Достигнут лимит в {0} вызовов решателя ОДУ."
 
 #: engine/DWSIM.UnitOperations/Reactors/PFR.vb
 #, csharp-format
 msgid "The temperature in the current PFR volume step did not converge after {0} iteration."
 msgid_plural "The temperature in the current PFR volume step did not converge after {0} iterations."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] "На текущем шаге по объёму в PFR расчёт температуры не сошёлся за {0} итерацию."
+msgstr[1] "На текущем шаге по объёму в PFR расчёт температуры не сошёлся за {0} итерации."
+msgstr[2] "На текущем шаге по объёму в PFR расчёт температуры не сошёлся за {0} итераций."
 
 #: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
 msgid "The reactor is not attached to a flowsheet."
