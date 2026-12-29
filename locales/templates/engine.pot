@@ -13403,7 +13403,7 @@ msgstr ""
 msgid "Add at least one compound."
 msgstr ""
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Compound"
 msgstr ""
 
@@ -13716,6 +13716,63 @@ msgstr ""
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr ""
 
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+#, csharp-format
+msgid "Yield Reactor (RYield) {0}"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Solve the flowsheet to obtain the product distribution."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "After excluding the inerts, {0} of feed is available for the products."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "Molar yields are multiplied by molecular weight. A factor of {0} then scales all mass yields to conserve mass."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Product Mass Flows"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Feed"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Specified Yield"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Normalized Mass Yield"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Outlet"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Inert"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Element data are incomplete. The element balance could not be checked."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "The relative element balance error for {0} is {1}%."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "The outlet temperature is {0} and the heat duty is {1}."
+msgstr ""
+
 #: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
 #, csharp-format
 msgid "Axial Dispersion Reactor {0}"
@@ -13743,26 +13800,13 @@ msgstr ""
 msgid "At the inlet, convection and dispersion together carry the feed flow of each compound. At the outlet the dispersive flux is zero."
 msgstr ""
 
-#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
-#, csharp-format
-msgid "The outlet temperature is {0} and the heat duty is {1}."
-msgstr ""
-
 #: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
 #, csharp-format
 msgid "Molar flow ({0})"
 msgstr ""
 
-#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
-msgid "Feed"
-msgstr ""
-
 #: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
 msgid "Inside the inlet"
-msgstr ""
-
-#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
-msgid "Outlet"
 msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
@@ -17377,7 +17421,7 @@ msgstr ""
 msgid "between two units"
 msgstr ""
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Product"
 msgstr ""
 
@@ -19179,6 +19223,26 @@ msgid "{0}: Reaction Extent"
 msgstr ""
 
 #: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
+#, csharp-format
+msgid "{0}: Yield Basis"
+msgstr ""
+
+#: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
+#, csharp-format
+msgid "{0}: Specified Yield"
+msgstr ""
+
+#: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
+#, csharp-format
+msgid "{0}: Normalized Mass Yield"
+msgstr ""
+
+#: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
+#, csharp-format
+msgid "{0}: Product Mass Flow"
+msgstr ""
+
+#: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
 msgid "Error Loading Flowsheet Settings"
 msgstr ""
 
@@ -19410,7 +19474,7 @@ msgstr ""
 msgid "Head"
 msgstr ""
 
-#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Heat Duty"
 msgstr ""
 
@@ -20388,6 +20452,14 @@ msgid "An absorber doesn't have a condenser or reboiler, so stages and pressures
 msgstr ""
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Product yields"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "Enter at least one positive yield for the non-inert feed."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Reaction set"
 msgstr ""
 
@@ -20481,6 +20553,10 @@ msgid "The conversion of each reaction is set on the reaction itself, in the rea
 msgstr ""
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Yields distribute the non-inert feed mass among the products. Inert compounds pass through unchanged."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "The equilibrium constants come from the reactions; the reactor adds only the thermal mode."
 msgstr ""
 
@@ -20494,6 +20570,10 @@ msgstr ""
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Kinetic reactor: the rate expressions on the reactions and the volume fix the conversion."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Yield Reactor (RYield)"
 msgstr ""
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20713,7 +20793,7 @@ msgstr ""
 msgid "Open the simulation settings and add the compounds. Add every species that appears anywhere in the process, including products of reactions."
 msgstr ""
 
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "No property package"
 msgstr ""
 
@@ -24686,19 +24766,19 @@ msgstr ""
 msgid "Molar concentration ({0})"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Isothermic"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Adiabatic"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Define Outlet Temperature"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Specified Heat Duty"
 msgstr ""
 
@@ -24706,7 +24786,7 @@ msgstr ""
 msgid "Heat Exchange"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "Calculation Mode"
 msgstr ""
 
@@ -24726,7 +24806,7 @@ msgstr ""
 msgid "Catalyst Loading"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "Pressure Drop"
 msgstr ""
 
@@ -24746,7 +24826,7 @@ msgstr ""
 msgid "Residence Time"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb
 msgid "Outlet Temperature"
 msgstr ""
 
@@ -24790,7 +24870,7 @@ msgstr ""
 msgid "The axial dispersion reactor requires a positive feed flow."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "The pressure drop must be nonnegative and below the inlet pressure."
 msgstr ""
 
@@ -24806,11 +24886,11 @@ msgstr ""
 msgid "The axial dispersion coefficient must be nonnegative and finite."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "Specify a positive outlet temperature in kelvin."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "Connect an energy stream and specify its heat duty."
 msgstr ""
 
@@ -24822,7 +24902,7 @@ msgstr ""
 msgid "Coolant temperature, heat transfer coefficient and heat transfer area must be positive."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "Select a valid reactor calculation mode."
 msgstr ""
 
@@ -24860,15 +24940,15 @@ msgstr ""
 msgid "Reaction '{0}' returned a nonfinite rate."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "A feed material stream isn't connected."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "A product material stream isn't connected."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "The calculated heat duty is not finite."
 msgstr ""
 
@@ -26671,6 +26751,163 @@ msgstr ""
 
 #: engine/DWSIM.UnitOperations/Reactors/ReaktoroGibbs.vb
 msgid "Mineral Phase"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "Compound '{0}' needs a positive molecular weight."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "Select a mass or molar yield, or mark '{0}' as inert."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Multiplier applied to all specified yields after conversion to kg/kg."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Sum of the specified yields in kg/kg before normalization."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Feed mass flow available for redistribution after excluding inerts."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Product mass or amount per kilogram of non-inert feed."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Product mass per kilogram of non-inert feed after normalization."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Basis"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Normalized mass yield (kg/kg)"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+#, csharp-format
+msgid "Feed mass flow ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+#, csharp-format
+msgid "Product mass flow ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+#, csharp-format
+msgid "Mass flow ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Temperature Difference"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Non-inert Feed Mass Flow"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Normalization Factor"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Specified Product Yields"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Normalized Mass Yields"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+msgid "Element Balance Errors"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "Select a compound."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "The yield of '{0}' must be finite and nonnegative."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "Inert compound '{0}' cannot also have a product yield."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "Add compounds to the flowsheet before specifying product yields."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "Compound '{0}' is no longer selected. Remove its yield or add the compound again."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "The total mass yield must be finite."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "The total mass yield is too small to normalize. Check the yield units."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "The yield reactor requires a positive feed mass flow."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "Check the feed temperature and enthalpy. Recalculate the feed."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "The feed and product streams must contain all the compounds selected in the flowsheet."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "Check the feed mass flow of '{0}'."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "The feed component flows do not add up to its mass flow. Recalculate the feed."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "{0}: the mass yields total {1} kg/kg. They were multiplied by {2} to conserve mass."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "{0}: enthalpy of formation is missing for {1}. The energy balance may be inaccurate."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "Check the feed enthalpy and the enthalpies of formation."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "The yield reactor could not calculate a valid product state."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "{0}: the element balance could not be checked because '{1}' has no element data."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#, csharp-format
+msgid "{0}: the specified yields do not conserve these elements: {1}. Check the product distribution."
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/Switches/Switch.vb

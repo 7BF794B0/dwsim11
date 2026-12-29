@@ -57,6 +57,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             ("Columns", "Reboiled Absorber", ObjectType.ReboiledAbsorber),
             ("Columns", "Shortcut Column", ObjectType.ShortcutColumn),
             ("Reactors", "Conversion Reactor", ObjectType.RCT_Conversion),
+            ("Reactors", "Yield Reactor (RYield)", ObjectType.RCT_Yield),
             ("Reactors", "Equilibrium Reactor", ObjectType.RCT_Equilibrium),
             ("Reactors", "Gibbs Reactor", ObjectType.RCT_Gibbs),
             ("Reactors", "CSTR", ObjectType.RCT_CSTR),
@@ -85,6 +86,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             // the refluxed and reboiled absorbers do not have a class of their own: the absorber's icon
             { ObjectType.RefluxedAbsorber, "AbsorptionColumn" }, { ObjectType.ReboiledAbsorber, "AbsorptionColumn" },
             { ObjectType.ShortcutColumn, "ShortcutColumn" }, { ObjectType.RCT_Conversion, "Reactor_Conversion" },
+            { ObjectType.RCT_Yield, "Reactor_Yield" },
             { ObjectType.RCT_Equilibrium, "Reactor_Equilibrium" }, { ObjectType.RCT_Gibbs, "Reactor_Gibbs" },
             { ObjectType.RCT_CSTR, "Reactor_CSTR" }, { ObjectType.RCT_PFR, "Reactor_PFR" },
             { ObjectType.RCT_ADR, "Reactor_ADR" }, { ObjectType.Pipe, "Pipe" },

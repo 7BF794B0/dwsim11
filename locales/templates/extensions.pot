@@ -651,6 +651,10 @@ msgstr ""
 msgid "Oil-water separator (API 421): {0} m³/h"
 msgstr ""
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrawingImportBuilder.cs
+msgid "Specify the product yields and thermal mode before solving."
+msgstr ""
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
 msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
@@ -1853,11 +1857,6 @@ msgstr ""
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 #, csharp-format
 msgid "{0} items and {1} lines in the saved reading."
-msgstr ""
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
-#, csharp-format
-msgid "Mass flow ({0})"
 msgstr ""
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs

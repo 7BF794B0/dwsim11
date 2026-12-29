@@ -651,6 +651,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.AirCooler2: return Symbol.AirCooler;
                 case ObjectType.Valve: return Symbol.Valve;
                 case ObjectType.RCT_Conversion:
+                case ObjectType.RCT_Yield:
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_GibbsReaktoro:
@@ -1315,6 +1316,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.RCT_CSTR:
                 case ObjectType.RCT_PFR:
                 case ObjectType.RCT_ADR:
+                case ObjectType.RCT_Yield:
                 case ObjectType.RCT_Conversion:
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_Gibbs:

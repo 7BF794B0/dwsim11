@@ -895,6 +895,8 @@ Public Module General
                 Return "Adiabatic Pumps"
             Case GraphicObjects.ObjectType.RCT_Conversion
                 Return "Conversion Reactors"
+            Case GraphicObjects.ObjectType.RCT_Yield
+                Return "Yield Reactors"
             Case GraphicObjects.ObjectType.RCT_CSTR
                 Return "CSTRs"
             Case GraphicObjects.ObjectType.RCT_Polymerization

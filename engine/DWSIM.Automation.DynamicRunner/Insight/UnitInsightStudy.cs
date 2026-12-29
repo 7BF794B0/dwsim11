@@ -112,6 +112,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                 case ObjectType.RCT_CSTR:
                 case ObjectType.RCT_PFR:
                 case ObjectType.RCT_ADR:
+                case ObjectType.RCT_Yield:
                 case ObjectType.ShortcutColumn:
                 case ObjectType.DistillationColumn:
                 case ObjectType.AbsorptionColumn:
@@ -165,6 +166,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                     case ObjectType.RCT_CSTR:
                     case ObjectType.RCT_PFR: ExplainReactor(ctx); break;
                     case ObjectType.RCT_ADR: ExplainAxialDispersion(ctx); break;
+                    case ObjectType.RCT_Yield: ExplainYield(ctx); break;
                     case ObjectType.ShortcutColumn: ExplainShortcutColumn(ctx); break;
                     case ObjectType.DistillationColumn:
                     case ObjectType.AbsorptionColumn:
@@ -861,6 +863,40 @@ namespace DWSIM.Automation.DynamicRunner.Insight
         }
 
         // ------------------------------------------------------------------ reactors
+
+        private static void ExplainYield(Ctx c)
+        {
+            var reactor = (Reactor_Yield)c.Obj;
+            c.R.Title = L10n.T("Yield Reactor (RYield) {0}", c.R.ObjectTag);
+            var feed = c.Inlets().FirstOrDefault();
+            if (feed == null || reactor.ProductMassFlows.Count == 0 ||
+                reactor.ProductMassFlows.Keys.Any(name => !feed.Phases[0].Compounds.ContainsKey(name) ||
+                    (reactor.GetYield(name).Basis != Reactor_Yield.YieldBasis.Inert && !reactor.NormalizedMassYields.ContainsKey(name))))
+            {
+                c.Warn(L10n.T("Solve the flowsheet to obtain the product distribution."));
+                return;
+            }
+
+            c.Line(L10n.T("After excluding the inerts, {0} of feed is available for the products.", c.M(reactor.NonInertFeedMassFlow)));
+            c.Line(L10n.T("Molar yields are multiplied by molecular weight. A factor of {0} then scales all mass yields to conserve mass.",
+                c.N(reactor.NormalizationFactor, "G8")));
+            var table = Table(c, L10n.T("Product Mass Flows"), L10n.T("Compound"), L10n.T("Feed"),
+                L10n.T("Specified Yield"), L10n.T("Normalized Mass Yield"), L10n.T("Outlet"));
+            foreach (var item in reactor.ProductMassFlows)
+            {
+                var name = item.Key;
+                var input = feed.Phases[0].Compounds[name].MassFlow.GetValueOrDefault();
+                var spec = reactor.GetYield(name);
+                var inert = spec.Basis == Reactor_Yield.YieldBasis.Inert;
+                table.Rows.Add(new[] { name, c.M(input), inert ? L10n.T("Inert") : L10n.T("{0} {1}", c.N(spec.Value, "G8"), spec.Unit),
+                    inert ? "" : L10n.T("{0} {1}", c.N(reactor.NormalizedMassYields[name], "G8"), "kg/kg"), c.M(item.Value) });
+            }
+            if (!reactor.ElementBalanceAvailable)
+                c.Warn(L10n.T("Element data are incomplete. The element balance could not be checked."));
+            foreach (var error in reactor.ElementErrors.Where(e => Math.Abs(e.Value) > Reactor_Yield.ElementTolerance))
+                c.Warn(L10n.T("The relative element balance error for {0} is {1}%.", error.Key, c.N(100 * error.Value, "G5")));
+            c.Line(L10n.T("The outlet temperature is {0} and the heat duty is {1}.", c.T(reactor.OutletTemperature), c.Q(reactor.DeltaQ.GetValueOrDefault())));
+        }
 
         private static void ExplainAxialDispersion(Ctx c)
         {

@@ -167,6 +167,10 @@ Adds a Pump unit operation tagged `tag` and returns its fluent builder.
 
 Adds a Reaktoro Gibbs Reactor unit operation tagged `tag` and returns its fluent builder.
 
+### `AddRYield(string)`
+
+Short form of [`AddYieldReactor`](dwsim-automation-fluentapi-flowsheet.md).
+
 ### `AddSeparator(string)`
 
 Adds a Separator unit operation tagged `tag` and returns its fluent builder.
@@ -206,6 +210,10 @@ Adds a Water Electrolyzer unit operation tagged `tag` and returns its fluent bui
 ### `AddWindTurbine(string)`
 
 Adds a Wind Turbine unit operation tagged `tag` and returns its fluent builder.
+
+### `AddYieldReactor(string)`
+
+Adds a steady-state reactor with specified product yields and one mixed outlet.
 
 ### `AutoLayout`
 

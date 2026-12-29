@@ -361,6 +361,7 @@ namespace DWSIM.Extensions.SolidCraft
                     }
                 case ObjectType.DistillationColumn:
                 case ObjectType.AbsorptionColumn:
+                case ObjectType.RCT_Yield:
                     list.Add(dropZone("internals", box[5]));
                     break;
                 case ObjectType.RCT_Conversion:

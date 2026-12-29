@@ -55,6 +55,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             { ObjectType.Pipe, "advanced/04-natural-gas-processing.html" },
             { ObjectType.OrificePlate, "advanced/04-natural-gas-processing.html" },
             { ObjectType.RCT_Conversion, "intermediate/03-reaction-systems.html" },
+            { ObjectType.RCT_Yield, "intermediate/03-reaction-systems.html" },
             { ObjectType.RCT_Equilibrium, "intermediate/03-reaction-systems.html" },
             { ObjectType.RCT_Gibbs, "intermediate/03-reaction-systems.html" },
             { ObjectType.RCT_GibbsReaktoro, "intermediate/03-reaction-systems.html" },

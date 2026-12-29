@@ -53,6 +53,21 @@ public sealed class ResultsTable : Border
         Child = _grid;
 
         if (header) AddHeader();
+        // In editors with a narrow layout, let the actual numbers and units set the
+        // widths. A translated header can otherwise take up the entire property column.
+        SizeChanged += (_, e) =>
+        {
+            if (!GetValue(AvaloniaEditorPanel.StackLabelsWhenNarrowProperty)) return;
+            var compact = e.NewSize.Width < UiScale.Size(360);
+            if (header)
+            {
+                _grid.RowDefinitions[0].MinHeight = compact ? 0 : RowHeight;
+                foreach (var cell in _grid.Children.Where(c => Grid.GetRow(c) == 0))
+                    cell.IsVisible = !compact;
+            }
+            _grid.ColumnDefinitions[1].MinWidth = compact ? 0 : 90;
+            _grid.ColumnDefinitions[2].MinWidth = compact ? 0 : 70;
+        };
     }
 
     /// <summary>The number of result rows, the header left out.</summary>

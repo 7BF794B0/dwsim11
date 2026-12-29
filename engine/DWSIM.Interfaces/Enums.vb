@@ -854,6 +854,7 @@ Namespace Enums.GraphicObjects
         GO_MarkdownText
 
         RCT_ADR
+        RCT_Yield
 
     End Enum
 
@@ -882,6 +883,7 @@ Namespace Enums.GraphicObjects
         ComponentSeparator
         OrificePlate
         RCT_ADR
+        RCT_Yield
 
     End Enum
 

@@ -599,7 +599,7 @@ namespace DWSIM.UI.Desktop.Editors
 
             if (nonAdiabatic)
             {
-                modes.Add(reactor is DWSIM.UnitOperations.Reactors.Reactor_ADR
+                modes.Add(reactor is DWSIM.UnitOperations.Reactors.Reactor_ADR or DWSIM.UnitOperations.Reactors.Reactor_Yield
                     ? L10n.T("Specified Heat Duty") : L10n.T("Non-Adiabatic Non-Isothermal"));
                 order.Add(OperationMode.NonIsothermalNonAdiabatic);
             }

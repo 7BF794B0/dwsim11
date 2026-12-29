@@ -34,6 +34,56 @@ namespace DWSIM.Automation.FluentAPI.Builders
         internal ConversionReactorBuilder(Flowsheet f, Reactor_Conversion o) : base(f, o) { }
     }
 
+    /// <summary>Distributes non-inert feed mass by yield. No reaction set is needed.</summary>
+    public sealed class YieldReactorBuilder : ReactorBuilder<Reactor_Yield, YieldReactorBuilder>
+    {
+        internal YieldReactorBuilder(Flowsheet f, Reactor_Yield o) : base(f, o) { }
+
+        /// <summary>Sets the yield in kg of product per kg of non-inert feed.</summary>
+        public YieldReactorBuilder WithMassYield(string compound, double kgPerKg)
+        {
+            Object.SetYield(compound, kgPerKg);
+            return this;
+        }
+
+        /// <summary>Sets the yield in kmol of product per kg of non-inert feed.</summary>
+        public YieldReactorBuilder WithMolarYield(string compound, double kmolPerKg)
+        {
+            Object.SetYield(compound, kmolPerKg, Reactor_Yield.YieldBasis.Molar);
+            return this;
+        }
+
+        /// <summary>Passes the compound through unchanged and excludes it from the yield basis.</summary>
+        public YieldReactorBuilder WithInert(string compound)
+        {
+            Object.SetYield(compound, 0, Reactor_Yield.YieldBasis.Inert);
+            return this;
+        }
+
+        /// <summary>Specifies the outlet temperature and calculates the required duty.</summary>
+        public YieldReactorBuilder WithOutletTemperature(Quantity temperature)
+        {
+            Object.ReactorOperationMode = OperationMode.OutletTemperature;
+            Object.OutletTemperature = temperature.SI;
+            return this;
+        }
+
+        /// <summary>Connects an energy stream at port 1 without changing the thermal mode.</summary>
+        public YieldReactorBuilder ConnectEnergyFeed(EnergyStreamBuilder stream) => base.ConnectEnergyFeed(stream, 1);
+
+        /// <summary>Uses the duty of this energy stream to calculate the outlet temperature.</summary>
+        public YieldReactorBuilder WithHeatDuty(EnergyStreamBuilder stream)
+        {
+            Object.ReactorOperationMode = OperationMode.NonIsothermalNonAdiabatic;
+            return ConnectEnergyFeed(stream);
+        }
+
+        /// <summary>Normalized yields in kg/kg after solving, excluding inerts.</summary>
+        public IReadOnlyDictionary<string, double> NormalizedMassYields => Object.NormalizedMassYields;
+        /// <summary>Outlet mass flow of each compound in kg/s after solving, including inerts.</summary>
+        public IReadOnlyDictionary<string, double> ProductMassFlows => Object.ProductMassFlows;
+    }
+
     /// <summary>Fluent builder for the Equilibrium Reactor unit operation. Call <see cref="Flowsheet.AddEquilibriumReactor"/> to obtain one.</summary>
     public sealed class EquilibriumReactorBuilder : ReactorBuilder<Reactor_Equilibrium, EquilibriumReactorBuilder>
     {

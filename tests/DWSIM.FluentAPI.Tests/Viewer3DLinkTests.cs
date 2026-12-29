@@ -474,6 +474,21 @@ namespace DWSIM.FluentAPI.Tests
         }
 
         [Test]
+        public void YieldReactorHasOneMixedOutletAndADutyPortInThe3DScene()
+        {
+            var fs = Flowsheet.Create("RYield").WithCompound("Water").WithPropertyPackage(PropertyPackages.SteamTables);
+            var link = new FlowsheetLink(fs.Inner);
+            var added = link.Handle(Command(SceneProtocol.Add, new { objectType = "RCT_Yield", x = 0, y = 0 }));
+            Assert.That((string)added["type"], Is.EqualTo(SceneProtocol.Added), (string)added["message"]);
+            link.Sync();
+            var ports = Item(link.Scene, (string)added["id"])["ports"];
+            Assert.That(ports.Select(p => (string)p["k"]), Is.EquivalentTo(new[] { "in", "out", "ein" }));
+            var reactor = PlantModelBuilder.Build(fs.Inner, "RYield").Equipment.Single();
+            Assert.That(reactor.Parts, Is.Not.Empty);
+            Assert.That(reactor.Properties.ContainsKey("Tubes"), Is.False);
+        }
+
+        [Test]
         public void AxialDispersionReactorIsASingleTubeSizedFromItsBedVolumeAndLength()
         {
             var fs = Flowsheet.Create("ADR").WithCompound("Water").WithPropertyPackage(PropertyPackages.SteamTables);

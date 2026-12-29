@@ -9,6 +9,22 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Yield Reactor (RYield)"
+msgstr "Реактор с заданными выходами (RYield)"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Yield Reactors"
+msgstr "Реакторы с заданными выходами"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Distributes the non-inert feed among products using specified mass or molar yields."
+msgstr "Распределяет массу сырья без инертных компонентов между продуктами по заданным массовым или молярным выходам."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Total Mass Yield"
+msgstr "Суммарный массовый выход"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
 msgid "Axial Dispersion Reactor"
 msgstr "Реактор с продольной дисперсией"
 
@@ -44,7 +60,7 @@ msgstr "Выход"
 msgid "Dispersion Specification"
 msgstr "Способ задания дисперсии"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Heat Duty"
 msgstr "Тепловая нагрузка"
 
@@ -472,7 +488,7 @@ msgstr "Частичный"
 msgid "Heat Added/Removed"
 msgstr "Подведенное/отведенное тепло"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Outlet Temperature"
 msgstr "Температура на выходе"
 
@@ -2600,7 +2616,7 @@ msgstr "Показывать пояснение под каждым полем"
 msgid "Compound Properties"
 msgstr "Свойства компонента"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Compound"
 msgstr "Компонент"
 
@@ -7766,7 +7782,7 @@ msgstr "Фаза"
 msgid "Conversion [%, f(T)] = (T in K)"
 msgstr "Конверсия [%, f(T)] = (T в K)"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Basis"
 msgstr "Базис"
 
@@ -13310,7 +13326,7 @@ msgstr "Теплопроводность изоляции"
 msgid "Pressure Difference"
 msgstr "Разность давлений"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Temperature Difference"
 msgstr "Разность температур"
 
@@ -14431,6 +14447,91 @@ msgstr "Открытие (%)"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Kv/Kvmax (%)"
 msgstr "Kv/Kvmax (%)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Connect an energy stream and specify its heat duty."
+msgstr "Подключите энергетический поток и задайте тепловую нагрузку."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Non-inert Feed Mass Flow"
+msgstr "Расход сырья без инертных компонентов"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Product Mass Flows"
+msgstr "Массовые расходы продуктов"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Copy yields and flows"
+msgstr "Копировать выходы и расходы"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Element data are incomplete. The element balance could not be checked."
+msgstr "Недостаточно данных об элементном составе для проверки баланса элементов."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Element Balance Errors"
+msgstr "Невязки баланса элементов"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "The yields conserve total mass but change the amount of the following elements."
+msgstr "Общая масса сохраняется, но заданные выходы изменяют количество перечисленных ниже элементов."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Specified Product Yields"
+msgstr "Заданные выходы продуктов"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Add compounds to the flowsheet before specifying product yields."
+msgstr "Перед заданием выходов продуктов добавьте компоненты в схему."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Enter yields per kilogram of non-inert feed. Include any unconverted feed as a product. Inerts pass through unchanged."
+msgstr "Задайте выходы на килограмм сырья без инертных компонентов. Включите непрореагировавшее сырьё в состав продуктов. Инертные компоненты проходят без изменений."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Inert"
+msgstr "Инертный"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "All compounds pass through unchanged."
+msgstr "Все компоненты проходят без изменений."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Enter at least one positive yield for the non-inert feed."
+msgstr "Для сырья без инертных компонентов задайте хотя бы один положительный выход."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "Total mass yield is {0} kg/kg. The normalization factor is {1}."
+msgstr "Суммарный массовый выход равен {0} кг/кг. Коэффициент нормировки равен {1}."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Yield"
+msgstr "Выход"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Normalized (kg/kg)"
+msgstr "После нормировки (кг/кг)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "Specified yield of {0}"
+msgstr "Заданный выход компонента {0}"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "Yield basis for {0}"
+msgstr "Базис выхода компонента {0}"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "The yield of '{0}' must be finite and nonnegative."
+msgstr "Выход компонента «{0}» должен быть конечным неотрицательным числом."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "Remove yield for '{0}'"
+msgstr "Удалить выход компонента «{0}»"
 
 #: ui/DWSIM.UI.Shared.Avalonia/AvaloniaEditorExtensions.cs
 #, csharp-format

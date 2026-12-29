@@ -199,7 +199,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             ObjectType.Valve, ObjectType.Pipe, ObjectType.OrificePlate,
             ObjectType.Tank, ObjectType.Vessel, ObjectType.TPVessel,
             ObjectType.ComponentSeparator, ObjectType.SolidSeparator, ObjectType.Filter,
-            ObjectType.RCT_Conversion, ObjectType.RCT_Equilibrium, ObjectType.RCT_Gibbs, ObjectType.RCT_GibbsReaktoro,
+            ObjectType.RCT_Conversion, ObjectType.RCT_Yield, ObjectType.RCT_Equilibrium, ObjectType.RCT_Gibbs, ObjectType.RCT_GibbsReaktoro,
             ObjectType.RCT_CSTR, ObjectType.RCT_PFR, ObjectType.RCT_ADR, ObjectType.RCT_Polymerization,
             ObjectType.ShortcutColumn, ObjectType.DistillationColumn, ObjectType.AbsorptionColumn,
             ObjectType.RefluxedAbsorber, ObjectType.ReboiledAbsorber

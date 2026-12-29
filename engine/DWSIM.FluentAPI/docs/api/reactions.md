@@ -1,7 +1,8 @@
 # Reactions
 
-Reactions are defined on the `Flowsheet` and grouped into reaction sets;
-reactor builders bind to a set by id.
+Reactions are defined on the `Flowsheet` and grouped into reaction sets.
+Reactor builders that use reactions bind to a set by id. If you have product
+yields, use [RYield](unit-operations/reactors.md#yield-reactor-ryield) without a reaction set.
 
 ## Defining reactions
 

@@ -190,6 +190,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     case ObjectType.RefluxedAbsorber:
                         return RigorousColumn(obj, tag, type);
                     case ObjectType.RCT_Conversion:
+                    case ObjectType.RCT_Yield:
                     case ObjectType.RCT_Equilibrium:
                     case ObjectType.RCT_Gibbs:
                     case ObjectType.RCT_CSTR:
@@ -742,14 +743,23 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             var mode = Text(obj, "ReactorOperationMode");
             var slots = new List<SpecificationSlot>();
 
-            var setId = Text(obj, "ReactionSetID");
-            var reactions = ActiveReactions(flowsheet, setId, type == ObjectType.RCT_ADR);
-            var active = reactions.Length;
-            var gibbs = type == ObjectType.RCT_Gibbs;
-
-            slots.Add(new SpecificationSlot(L10n.T("Reaction set"), "ReactionSetID", active, "", !gibbs, active > 0,
-                gibbs ? L10n.T("A Gibbs reactor can minimise over the elements alone, without any reactions listed.") :
-                        L10n.T("{0} active reaction(s) in the set.", active)));
+            var reactions = Array.Empty<IReaction>();
+            if (type == ObjectType.RCT_Yield)
+            {
+                var total = Num(obj, "TotalMassYield");
+                slots.Add(new SpecificationSlot(L10n.T("Product yields"), "TotalMassYield", total, "kg/kg", true,
+                    total > 0 || (total == 0 && Bool(obj, "IsFeedInert")),
+                    L10n.T("Enter at least one positive yield for the non-inert feed.")));
+            }
+            else
+            {
+                reactions = ActiveReactions(flowsheet, Text(obj, "ReactionSetID"), type == ObjectType.RCT_ADR);
+                var active = reactions.Length;
+                var gibbs = type == ObjectType.RCT_Gibbs;
+                slots.Add(new SpecificationSlot(L10n.T("Reaction set"), "ReactionSetID", active, "", !gibbs, active > 0,
+                    gibbs ? L10n.T("A Gibbs reactor can minimise over the elements alone, without any reactions listed.") :
+                            L10n.T("{0} active reaction(s) in the set.", active)));
+            }
 
             switch (mode)
             {
@@ -758,7 +768,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     slots.Add(new SpecificationSlot(L10n.T("Outlet temperature"), "OutletTemperature", tOut, "K", true, tOut.HasValue && tOut.Value > 0, ""));
                     break;
                 case "NonIsothermalNonAdiabatic":
-                    var duty = type == ObjectType.RCT_ADR ? EnergyInlet(obj, requireValue: true) : Num(obj, "DeltaQ");
+                    var duty = type == ObjectType.RCT_ADR || type == ObjectType.RCT_Yield ? EnergyInlet(obj, requireValue: true) : Num(obj, "DeltaQ");
                     slots.Add(new SpecificationSlot(L10n.T("Heat duty"), "DeltaQ", duty, "kW", true, duty.HasValue, L10n.T("Positive heats the reactor, negative cools it.")));
                     break;
                 case "HeatExchange":
@@ -820,12 +830,13 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
 
             var kind = type.ToString().Replace("RCT_", "");
             var note = kind == "Conversion" ? L10n.T("The conversion of each reaction is set on the reaction itself, in the reaction manager.")
+                     : kind == "Yield" ? L10n.T("Yields distribute the non-inert feed mass among the products. Inert compounds pass through unchanged.")
                      : kind == "Equilibrium" ? L10n.T("The equilibrium constants come from the reactions; the reactor adds only the thermal mode.")
                      : kind == "Gibbs" ? L10n.T("Minimises Gibbs energy at the outlet temperature and pressure.")
                      : kind == "ADR" ? L10n.T("The reaction rates, residence time and axial dispersion determine the conversion.")
                      : L10n.T("Kinetic reactor: the rate expressions on the reactions and the volume fix the conversion.");
 
-            return new ObjectDegreesOfFreedom(tag, kind + " reactor", mode, true, slots, note);
+            return new ObjectDegreesOfFreedom(tag, type == ObjectType.RCT_Yield ? L10n.T("Yield Reactor (RYield)") : kind + " reactor", mode, true, slots, note);
         }
 
         internal static IReaction[] ActiveReactions(IFlowsheet flowsheet, string setId, bool kineticOnly)

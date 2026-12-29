@@ -137,6 +137,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                 case ObjectType.Expander:
                 case ObjectType.CompressorExpander: return "compressor";
                 case ObjectType.RCT_Conversion:
+                case ObjectType.RCT_Yield:
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_CSTR:

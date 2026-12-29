@@ -82,6 +82,7 @@ sections.
 - [`Builders.ValveBuilder`](dwsim-automation-fluentapi-builders-valvebuilder.md)
 - [`Builders.VesselBuilder`](dwsim-automation-fluentapi-builders-vesselbuilder.md)
 - [`Builders.VesselOrientation`](dwsim-automation-fluentapi-builders-vesselorientation.md)
+- [`Builders.YieldReactorBuilder`](dwsim-automation-fluentapi-builders-yieldreactorbuilder.md)
 
 ## `DWSIM.Automation.FluentAPI.Builders.Bioprocess`
 

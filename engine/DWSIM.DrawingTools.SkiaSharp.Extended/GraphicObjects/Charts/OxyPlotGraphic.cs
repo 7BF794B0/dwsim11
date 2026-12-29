@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using DWSIM.Drawing.SkiaSharp.GraphicObjects;
 using OxyPlot;
+using OxyPlot.Axes;
 using OxyPlot.Series;
 using SkiaSharp;
 using DWSIM.Localization;
@@ -245,6 +246,26 @@ namespace DWSIM.Drawing.SkiaSharp.GraphicObjects.Charts
                     sb.AppendLine(p.X + "\t" + p.Y);
                 }
                 sb.AppendLine();
+            }
+
+            // A grouped bar chart (e.g. RYield) has one value per category in each series.
+            var categories = model.Axes.OfType<CategoryAxis>().FirstOrDefault();
+            if (categories != null)
+            {
+                var axis = model.Axes.FirstOrDefault(a => a != categories);
+                foreach (var bars in model.Series.OfType<BarSeries>())
+                {
+                    sb.AppendLine(bars.Title);
+                    sb.Append(categories.Title).Append('\t').AppendLine(axis?.Title);
+                    for (int i = 0; i < bars.Items.Count; i++)
+                    {
+                        var bar = bars.Items[i];
+                        int index = bar.CategoryIndex < 0 ? i : bar.CategoryIndex;
+                        if (index < categories.Labels.Count)
+                            sb.Append(categories.Labels[index]).Append('\t').AppendLine(bar.Value.ToString("G12"));
+                    }
+                    sb.AppendLine();
+                }
             }
 
             return sb.ToString();

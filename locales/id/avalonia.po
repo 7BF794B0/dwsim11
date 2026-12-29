@@ -9,6 +9,22 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Yield Reactor (RYield)"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Yield Reactors"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Distributes the non-inert feed among products using specified mass or molar yields."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Total Mass Yield"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
 msgid "Axial Dispersion Reactor"
 msgstr ""
 
@@ -44,7 +60,7 @@ msgstr ""
 msgid "Dispersion Specification"
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Heat Duty"
 msgstr "Beban Panas"
 
@@ -472,7 +488,7 @@ msgstr "Parsial"
 msgid "Heat Added/Removed"
 msgstr "Panas Ditambahkan/Dikeluarkan"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Outlet Temperature"
 msgstr "Suhu Keluaran"
 
@@ -2598,7 +2614,7 @@ msgstr "Tampilkan penjelasan di bawah setiap isian"
 msgid "Compound Properties"
 msgstr "Properti Senyawa"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/CompoundPropertyEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/EosExplorerWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/CompoundPropertyGrid.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Compound"
 msgstr "Senyawa"
 
@@ -7752,7 +7768,7 @@ msgstr "Fasa"
 msgid "Conversion [%, f(T)] = (T in K)"
 msgstr "Konversi [%, f(T)] = (T dalam K)"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/Reactions/ReactionEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Basis"
 msgstr "Basis"
 
@@ -13292,7 +13308,7 @@ msgstr "Konduktivitas termal insulasi"
 msgid "Pressure Difference"
 msgstr "Beda Tekanan"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Temperature Difference"
 msgstr "Selisih Suhu"
 
@@ -14413,6 +14429,91 @@ msgstr "Bukaan (%)"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ValveEditor.cs
 msgid "Kv/Kvmax (%)"
 msgstr "Kv/Kvmax (%)"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Connect an energy stream and specify its heat duty."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Non-inert Feed Mass Flow"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Product Mass Flows"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Copy yields and flows"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Element data are incomplete. The element balance could not be checked."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Element Balance Errors"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "The yields conserve total mass but change the amount of the following elements."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Specified Product Yields"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Add compounds to the flowsheet before specifying product yields."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Enter yields per kilogram of non-inert feed. Include any unconverted feed as a product. Inerts pass through unchanged."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Inert"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "All compounds pass through unchanged."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Enter at least one positive yield for the non-inert feed."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "Total mass yield is {0} kg/kg. The normalization factor is {1}."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Yield"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+msgid "Normalized (kg/kg)"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "Specified yield of {0}"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "Yield basis for {0}"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "The yield of '{0}' must be finite and nonnegative."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#, csharp-format
+msgid "Remove yield for '{0}'"
+msgstr ""
 
 #: ui/DWSIM.UI.Shared.Avalonia/AvaloniaEditorExtensions.cs
 #, csharp-format

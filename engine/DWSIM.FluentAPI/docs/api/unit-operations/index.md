@@ -26,7 +26,7 @@ correctly typed across chains):
 - **[Core](core.md)** — mixers, splitters, heaters, coolers, pumps,
   compressors, expanders, valves, pipes, heat exchangers, separators,
   tanks, filters.
-- **[Reactors](reactors.md)** — conversion, equilibrium, Gibbs, CSTR, PFR, axial dispersion (ADR),
+- **[Reactors](reactors.md)** — conversion, yield (RYield), equilibrium, Gibbs, CSTR, PFR, axial dispersion (ADR),
   Reaktoro Gibbs.
 - **[Columns](columns.md)** — shortcut, rigorous distillation, absorption.
 - **[Bioprocess](bioprocess.md)** — bioreactor, anaerobic digester,

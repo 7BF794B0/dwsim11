@@ -1,6 +1,6 @@
 # Reactors
 
-DWSIM’s reactor models solve systems of chemical reactions coupled with material and energy balances. Select a model according to the reaction data and the mixing pattern.
+DWSIM’s reactor models couple material and energy balances with reaction data or a specified product distribution. Select a model according to the available data and the mixing pattern.
 
 - Continuous Stirred Tank Reactor (CSTR)
 
@@ -14,9 +14,11 @@ DWSIM’s reactor models solve systems of chemical reactions coupled with materi
 
 - Conversion Reactor
 
+- [Yield Reactor (RYield)](#ryield)
+
 - Bioreactor
 
-To run a simulation of a reactor, the user needs to define the chemical reactions which will take place in the reactor. This is done through the **Reactions Manager**, accessible through the **Simulation Settings** panel (Classic UI) or from **Tools \> Reaction Manager** (Cross-Platform UI), which is also the **Reactions** tab of the Simulation Settings window.
+For conversion, equilibrium and kinetic reactors, define the reactions in the **Reactions Manager**. Open **Simulation Settings** in the Classic UI or **Tools \> Reaction Manager** in the cross-platform UI. RYield uses product yields directly. A Gibbs reactor can calculate equilibrium from the selected compounds.
 
 Reactions can be of Equilibrium, Conversion, Kinetic, or Heterogeneous Catalytic type. One or more reactions are grouped into a Reaction Set, which is then assigned to a reactor block. A reactor solves only the reactions contained in its assigned reaction set.
 
@@ -27,6 +29,37 @@ Conversion reactions are defined by the fractional conversion of a designated ba
 Kinetic reactions are defined by rate expressions (typically power-law or Arrhenius forms). The CSTR, PFR and ADR support these reactions.
 
 Heterogeneous catalytic reactions in DWSIM use a Langmuir–Hinshelwood expression for reactions on a solid catalyst surface. The CSTR, PFR and ADR multiply the rate per unit catalyst mass by the catalyst mass.
+
+#### Yield Reactor (RYield) {#ryield}
+
+Use the steady-state **Yield Reactor (RYield)** when you know the distribution of products, for example from measured outlet flows. The reactor needs no reaction set, stoichiometric coefficients or rate constants.
+
+1. Select the feed and product compounds and a property package. Add **RYield** from **Reactors** and connect one feed and one mixed outlet. Use a downstream separator if you need separate vapor and liquid streams.
+2. Set the pressure drop and the thermal mode. The feed mass flow and outlet pressure must be positive. The pressure drop must be nonnegative.
+3. Under **Specified Product Yields**, mark any carrier that passes through unchanged as **Inert**. Give a yield for each product, including any unconverted feed. Yields default to zero. Enter at least one positive yield unless the entire feed is inert.
+4. Choose **kg/kg** for a mass yield or **kmol/kg** for a molar yield. Both refer to one kilogram of feed **after excluding inerts**. You can mix the two bases in one reactor. Changing between the units converts the value using the compound's molecular weight.
+
+**Example.** A 1 kg/s feed contains 0.8 kg/s of n-butane and 0.2 kg/s of nitrogen. Set nitrogen to **Inert** and enter 0.25 kg/kg for n-butane and 0.75 kg/kg for isobutane. The outlet contains 0.2, 0.6 and 0.2 kg/s of n-butane, isobutane and nitrogen respectively. Set the n-butane yield to zero only for complete conversion.
+
+##### Normalization and element balance
+
+For each non-inert compound $i$, the mass yield $w_i$ is the entered value in kg/kg or the molar yield in kmol/kg multiplied by the molecular weight in kg/kmol. With non-inert feed rate $\dot m_r$, RYield calculates
+
+\[
+S=\sum_i w_i,\qquad \dot m_{i,\mathrm{out}}=\dot m_r\,\frac{w_i}{S}.
+\]
+
+The editor shows the normalized yields and the factor $1/S$. The original inputs are retained. The solver warns if $|S-1|>10^{-6}$. Inerts keep their inlet flows. If the feed is entirely inert, the thermal and pressure specifications still apply.
+
+Normalization conserves total mass. Check the element balance before accepting the distribution. RYield reports the signed difference between the outlet and inlet atom flows divided by the larger of the two flows, excluding inerts. It warns if the absolute difference exceeds 0.01% or if the element data are missing. It leaves the specified distribution in place.
+
+##### Heat duty
+
+**Isothermic** keeps the inlet temperature. **Define Outlet Temperature** sets a target. Both modes calculate the duty. **Adiabatic** sets the duty to zero. **Specified Heat Duty** takes it from a connected energy stream. The latter two modes calculate the outlet temperature. In the first three modes, the optional energy stream receives the calculated duty.
+
+The duty is the outlet enthalpy flow minus the inlet enthalpy flow, including the change in enthalpy of formation on the property package's reference basis. Positive duty adds heat. Check the formation data if the solver warns about missing values. Use the **Product Mass Flows** chart to compare inlet and outlet component flows in the flowsheet units.
+
+Select **Copy yields and flows** in the results to transfer one row per compound to a spreadsheet. The table includes the original yield, its basis, the normalized mass yield and the inlet and outlet mass flows.
 
 #### Kinetic Reactors
 

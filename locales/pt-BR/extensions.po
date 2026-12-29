@@ -652,6 +652,10 @@ msgstr "Tanque de slop"
 msgid "Oil-water separator (API 421): {0} m³/h"
 msgstr "Separador água-óleo (API 421): {0} m³/h"
 
+#: extensions/DWSIM.Extensions.SolidCraft/DrawingImportBuilder.cs
+msgid "Specify the product yields and thermal mode before solving."
+msgstr ""
+
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportClient.cs
 #, csharp-format
 msgid "Reading a DXF or DWG drawing needs CADCraft: download and install it from {0}, or export the drawing as PDF or PNG."
@@ -1855,11 +1859,6 @@ msgstr "Leituras de desenhos"
 #, csharp-format
 msgid "{0} items and {1} lines in the saved reading."
 msgstr "{0} itens e {1} linhas na leitura salva."
-
-#: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
-#, csharp-format
-msgid "Mass flow ({0})"
-msgstr "Vazão mássica ({0})"
 
 #: extensions/DWSIM.Extensions.SolidCraft/UI/Avalonia/DrawingImportWindow.cs extensions/DWSIM.Extensions.SolidCraft/UI/WinForms/DrawingImportWizard.cs
 #, csharp-format
@@ -4364,6 +4363,10 @@ msgstr "Exportar Planta 3D (GLB, IFC, Página Web, OBJ)..."
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "O DWSIM 3D fechou inesperadamente com Vulkan ou Direct3D, o que acontece com alguns drivers de vídeo. Ele abre de novo com OpenGL, e o DWSIM vai usar OpenGL no DWSIM 3D daqui em diante. Você pode mudar isso nas configurações."
+
+#, csharp-format
+#~ msgid "Mass flow ({0})"
+#~ msgstr "Vazão mássica ({0})"
 
 #~ msgid "Make"
 #~ msgstr "Fazer"

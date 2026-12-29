@@ -368,6 +368,7 @@ namespace DWSIM.Extensions.SolidCraft
                     }
 
                 case ObjectType.RCT_Conversion:
+                case ObjectType.RCT_Yield:
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_GibbsReaktoro:

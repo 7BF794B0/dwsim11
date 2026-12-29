@@ -34,6 +34,52 @@ fs.AddConversionReactor("R-1")
 `Object.ComponentConversions` exposes the per-compound conversion after
 `Solve`.
 
+## Yield reactor (RYield)
+
+`AddYieldReactor(tag)` and `AddRYield(tag)` create a steady-state reactor with
+one feed and one mixed outlet. Specify the distribution of products directly.
+No reaction set is required.
+
+```csharp
+var fs = Flowsheet.Create()
+    .WithCompounds("N-butane", "Isobutane", "Nitrogen")
+    .WithPropertyPackage(PropertyPackages.PengRobinson);
+var feed = fs.AddMaterialStream("Feed").At(450.Kelvin(), 2.Bar())
+    .WithMassFlow(1.KgPerSecond())
+    .WithComposition(c => c.Mass("N-butane", 0.8).Mass("Nitrogen", 0.2));
+var product = fs.AddMaterialStream("Product");
+var reactor = fs.AddRYield("RYield-1").Isothermal()
+    .WithMassYield("N-butane", 0.25)
+    .WithMassYield("Isobutane", 0.75)
+    .WithInert("Nitrogen")
+    .WithPressureDrop(0.1.Bar())
+    .ConnectFeed(feed).ConnectProduct(product)
+    .ConnectEnergyFeed(fs.AddEnergyStream("Duty"));
+fs.Solve();
+double isobutane = reactor.ProductMassFlows["Isobutane"];  // 0.6 kg/s
+double duty = reactor.HeatDutyKW;                         // about -96.71 kW
+```
+
+Both `WithMassYield` (kg/kg) and `WithMolarYield` (kmol/kg) use one kilogram
+of non-inert feed as the denominator. They can be used together. The reactor
+converts molar yields to mass yields and divides each by their total. Include
+unreacted material explicitly. Omitted compounds have zero yield. In this example,
+0.8 kg/s is distributed and 0.2 kg/s of nitrogen passes through unchanged.
+
+The default mode is isothermal. Use `Adiabatic()` for zero heat input or
+`WithOutletTemperature(475.Kelvin())` to calculate the required duty. In those
+modes an optional energy stream connected to input 1 receives the duty. To
+supply a duty and solve for temperature, use
+`WithHeatDuty(fs.AddEnergyStream("Q").WithEnergyFlow(25.Kilowatts()))`
+in place of `ConnectEnergyFeed`. A positive duty adds heat.
+
+After solving, `NormalizedMassYields` contains kg/kg values for the non-inerts,
+and `ProductMassFlows` contains all outlet flows in kg/s. Use
+`Object.ElementBalanceAvailable` and `Object.ElementErrors` to check the
+relative element imbalances. The model conserves mass even when the specified
+yields violate an element balance. See the [builder reference](../../api-reference/dwsim-automation-fluentapi-builders-yieldreactorbuilder.md)
+for the full list of yield methods.
+
 ## Equilibrium / Gibbs reactor
 
 `AddEquilibriumReactor`, `AddGibbsReactor`, `AddReaktoroGibbsReactor` —

@@ -335,6 +335,10 @@ namespace DWSIM.Automation.FluentAPI
         // Reactors
         /// <summary>Adds a Conversion Reactor unit operation tagged <paramref name="tag"/> and returns its fluent builder.</summary>
         public ConversionReactorBuilder AddConversionReactor(string tag) => Make<Reactor_Conversion, ConversionReactorBuilder>(ObjectType.RCT_Conversion, tag, (f, o) => new ConversionReactorBuilder(f, o));
+        /// <summary>Adds a steady-state reactor with specified product yields and one mixed outlet.</summary>
+        public YieldReactorBuilder AddYieldReactor(string tag) => Make<Reactor_Yield, YieldReactorBuilder>(ObjectType.RCT_Yield, tag, (f, o) => new YieldReactorBuilder(f, o));
+        /// <summary>Short form of <see cref="AddYieldReactor"/>.</summary>
+        public YieldReactorBuilder AddRYield(string tag) => AddYieldReactor(tag);
         /// <summary>Adds a Equilibrium Reactor unit operation tagged <paramref name="tag"/> and returns its fluent builder.</summary>
         public EquilibriumReactorBuilder AddEquilibriumReactor(string tag) => Make<Reactor_Equilibrium, EquilibriumReactorBuilder>(ObjectType.RCT_Equilibrium, tag, (f, o) => new EquilibriumReactorBuilder(f, o));
         /// <summary>Adds a Gibbs Reactor unit operation tagged <paramref name="tag"/> and returns its fluent builder.</summary>

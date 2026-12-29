@@ -181,6 +181,8 @@ namespace DWSIM.UI.Desktop.Editors
                     return PipeEditor.Build(pipe);
                 case DWSIM.UnitOperations.Reactors.Reactor_Conversion conversion:
                     return ReactorEditors.Build(conversion);
+                case DWSIM.UnitOperations.Reactors.Reactor_Yield yields:
+                    return ReactorEditors.Build(yields);
                 case DWSIM.UnitOperations.Reactors.Reactor_Equilibrium equilibrium:
                     return ReactorEditors.Build(equilibrium);
                 case DWSIM.UnitOperations.Reactors.Reactor_Gibbs gibbs:

@@ -20,6 +20,7 @@ using System.IO;
 using System.Linq;
 using DWSIM.Interfaces;
 using DWSIM.Interfaces.Enums.GraphicObjects;
+using DWSIM.Localization;
 using DWSIM.SharedClasses.SystemsOfUnits;
 using DWSIM.Thermodynamics.Streams;
 using DWSIM.UnitOperations.Reactors;
@@ -628,6 +629,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.Expander:
                 case ObjectType.ShortcutColumn:
                 case ObjectType.RCT_Conversion:
+                case ObjectType.RCT_Yield:
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_CSTR:
@@ -1002,6 +1004,10 @@ namespace DWSIM.Extensions.SolidCraft
                     break;
                 case ShortcutColumn sc:
                     SpecifyColumn(fs, sc, outs, u, res);
+                    break;
+                case Reactor_Yield _:
+                    res.Issues.Add(new ImportIssue(ImportIssue.Levels.Warning, tag,
+                        L10n.T("Specify the product yields and thermal mode before solving.")));
                     break;
                 case Reactor_Conversion _:
                 case Reactor_Equilibrium _:

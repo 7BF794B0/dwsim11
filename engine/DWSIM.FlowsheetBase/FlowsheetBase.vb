@@ -713,14 +713,23 @@ Imports DWSIM.Localization
 
         ' These reactor property IDs include a user-supplied compound or reaction name.
         ' Translate the label as a whole and keep the original name and the persisted ID.
-        Const conversion As String = ": Conversion"
-        Const extent As String = ": Reaction Extent"
-        If text IsNot Nothing AndAlso text.EndsWith(conversion, StringComparison.Ordinal) Then
-            Dim compound = text.Substring(0, text.Length - conversion.Length)
-            Return If(translator Is L10n.Current, L10n.T("{0}: Conversion", compound), translator.T("{0}: Conversion", compound))
-        ElseIf text IsNot Nothing AndAlso text.EndsWith(extent, StringComparison.Ordinal) Then
-            Dim reaction = text.Substring(0, text.Length - extent.Length)
-            Return If(translator Is L10n.Current, L10n.T("{0}: Reaction Extent", reaction), translator.T("{0}: Reaction Extent", reaction))
+        Dim separator = If(text Is Nothing, -1, text.LastIndexOf(": ", StringComparison.Ordinal))
+        If separator > 0 Then
+            Dim item = text.Substring(0, separator)
+            Select Case text.Substring(separator + 2)
+                Case "Conversion"
+                    Return If(translator Is L10n.Current, L10n.T("{0}: Conversion", item), translator.T("{0}: Conversion", item))
+                Case "Reaction Extent"
+                    Return If(translator Is L10n.Current, L10n.T("{0}: Reaction Extent", item), translator.T("{0}: Reaction Extent", item))
+                Case "Yield Basis"
+                    Return If(translator Is L10n.Current, L10n.T("{0}: Yield Basis", item), translator.T("{0}: Yield Basis", item))
+                Case "Specified Yield"
+                    Return If(translator Is L10n.Current, L10n.T("{0}: Specified Yield", item), translator.T("{0}: Specified Yield", item))
+                Case "Normalized Mass Yield"
+                    Return If(translator Is L10n.Current, L10n.T("{0}: Normalized Mass Yield", item), translator.T("{0}: Normalized Mass Yield", item))
+                Case "Product Mass Flow"
+                    Return If(translator Is L10n.Current, L10n.T("{0}: Product Mass Flow", item), translator.T("{0}: Product Mass Flow", item))
+            End Select
         End If
 
         If rm Is Nothing Then
@@ -1031,6 +1040,10 @@ Imports DWSIM.Localization
 
                 Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_Conversion, x, y, tag,,, CreateConnected))
 
+            Case "Yield Reactor (RYield)", "Yield Reactor", "RYield"
+
+                Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_Yield, x, y, tag,,, CreateConnected))
+
             Case "Equilibrium Reactor"
 
                 Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_Equilibrium, x, y, tag,,, CreateConnected))
@@ -1211,6 +1224,7 @@ Imports DWSIM.Localization
          "Pipe Segment",
          "Valve",
          "Conversion Reactor",
+         "Yield Reactor (RYield)",
          "Equilibrium Reactor",
          "Gibbs Reactor",
          "Plug-Flow Reactor (PFR)",
@@ -1328,6 +1342,10 @@ Imports DWSIM.Localization
             Case "Conversion Reactor"
 
                 Return AddObject(ObjectType.RCT_Conversion, 50, 50, objname)
+
+            Case "Yield Reactor (RYield)", "Yield Reactor", "RYield"
+
+                Return AddObject(ObjectType.RCT_Yield, 50, 50, objname)
 
             Case "Equilibrium Reactor"
 
@@ -1954,6 +1972,17 @@ Imports DWSIM.Localization
                 Dim myCOVALVE As Valve = New Valve(myValve.Name, "Vlvula")
                 myCOVALVE.GraphicObject = myValve
                 SimulationObjects.Add(myValve.Name, myCOVALVE)
+
+            Case ObjectType.RCT_Yield
+
+                Dim ry As New YieldReactorGraphic(mpx, mpy, 42, 48) With {
+                    .LineWidth = 2, .Fill = True, .Tag = If(tag = "", "RYield-" & objindex, tag)
+                }
+                gObj = ry
+                CheckTag(gObj)
+                ry.Name = If(id = "", "RYield-" & Guid.NewGuid().ToString(), id)
+                GraphicObjects.Add(ry.Name, ry)
+                SimulationObjects.Add(ry.Name, New Reactor_Yield(ry.Name, ry.Description) With {.GraphicObject = ry})
 
             Case ObjectType.RCT_Conversion
 

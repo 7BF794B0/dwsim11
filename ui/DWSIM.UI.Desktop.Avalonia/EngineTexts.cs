@@ -8,6 +8,13 @@ namespace DWSIM.UI.Desktop.Avalonia;
 /// </summary>
 internal static class EngineTexts
 {
+    internal static readonly string[] YieldReactor =
+    {
+        "Yield Reactor (RYield)", "Yield Reactors",
+        "Distributes the non-inert feed among products using specified mass or molar yields.",
+        "Total Mass Yield"
+    };
+
     internal static readonly string[] AxialDispersion =
     {
         "Axial Dispersion Reactor", "Axial Dispersion Reactors",
