@@ -1,4 +1,4 @@
-﻿Version 11.2.0
+﻿Version 11.1.1
 
 - [NEW] Reactive Distillation Column (Plus): distillation and equilibrium, kinetic or catalytic reactions on the stages of one column, calculated together
 - [NEW] Reactive Distillation Column (Plus): the profiles of temperature, pressure, flows, compositions and reaction extents can be shown on the flowsheet

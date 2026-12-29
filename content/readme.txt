@@ -1,6 +1,6 @@
 ==================================================
 DWSIM - Open Source Process Simulator
-Version 11.2.0
+Version 11.1.1
 Copyright (c) 2017-2026 Daniel Wagner and contributors
 Copyright (c) 2008-2016 Daniel Wagner, Gregor Reichert, Gustavo Leon
 ==================================================
@@ -39,7 +39,7 @@ VERSION HISTORY / CHANGELOG
 
 The full changelog including souce code changes can be viewed at https://github.com/DanWBR/dwsim11/commits/windows
 
-Version 11.2.0
+Version 11.1.1
 
 - [NEW] Reactive Distillation Column (Plus): distillation and equilibrium, kinetic or catalytic reactions on the stages of one column, calculated together
 - [NEW] Reactive Distillation Column (Plus): the profiles of temperature, pressure, flows, compositions and reaction extents can be shown on the flowsheet
