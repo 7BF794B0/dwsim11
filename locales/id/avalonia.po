@@ -9772,7 +9772,7 @@ msgstr "Jumlah"
 msgid "Property ({0})"
 msgstr "Properti ({0})"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Inactive"
 msgstr "Tidak aktif"
 
@@ -9948,7 +9948,7 @@ msgstr "Tidak dapat menerapkan jumlah senyawa: {0}"
 msgid "Calculated"
 msgstr "Terhitung"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamTabbedEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/UnitOpEditor.cs
 msgid "Not calculated"
 msgstr "Belum dihitung"
 

@@ -55,16 +55,22 @@ public sealed class ResultsTable : Border
         if (header) AddHeader();
         // In editors with a narrow layout, let the actual numbers and units set the
         // widths. A translated header can otherwise take up the entire property column.
+        bool compact = false;
         SizeChanged += (_, e) =>
         {
             if (!GetValue(AvaloniaEditorPanel.StackLabelsWhenNarrowProperty)) return;
-            var compact = e.NewSize.Width < UiScale.Size(360);
+            var narrow = e.NewSize.Width < UiScale.Size(360);
+            if (narrow == compact) return;
+            compact = narrow;
             if (header)
             {
                 _grid.RowDefinitions[0].MinHeight = compact ? 0 : RowHeight;
                 foreach (var cell in _grid.Children.Where(c => Grid.GetRow(c) == 0))
                     cell.IsVisible = !compact;
             }
+            // A shared group retains the widest header measured before a resize.
+            _grid.ColumnDefinitions[1].SharedSizeGroup = compact ? null : ValueGroup;
+            _grid.ColumnDefinitions[2].SharedSizeGroup = compact ? null : UnitGroup;
             _grid.ColumnDefinitions[1].MinWidth = compact ? 0 : 90;
             _grid.ColumnDefinitions[2].MinWidth = compact ? 0 : 70;
         };

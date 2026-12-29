@@ -88,6 +88,10 @@ public class AvaloniaEditorPanel : StackPanel
     public static readonly AttachedProperty<bool> StackLabelsWhenNarrowProperty =
         AvaloniaProperty.RegisterAttached<AvaloniaEditorPanel, Control, bool>("StackLabelsWhenNarrow", inherits: true);
 
+    /// <summary>Lets a host update just the results of the open editor after a solve.</summary>
+    public static readonly AttachedProperty<Action?> RefreshResultsProperty =
+        AvaloniaProperty.RegisterAttached<AvaloniaEditorPanel, Control, Action?>("RefreshResults");
+
     /// <summary>Creates a two-column row: label on the left, control fixed-width on the right.</summary>
     public static Grid MakeLabelControlRow(string label, Control control, bool boldLabel = false)
     {

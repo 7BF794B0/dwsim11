@@ -43,11 +43,20 @@ namespace DWSIM.UI.Desktop.Editors
                                     Action<AvaloniaEditorPanel> results = null,
                                     bool propertyPackage = true,
                                     IEnumerable<(string Header, Control Content)> extras = null,
-                                    bool connections = true)
+                                    bool connections = true) =>
+            Build(simobj, liveResults: false, input, results, propertyPackage, extras, connections);
+
+        internal static Control Build(ISimulationObject simobj, bool liveResults,
+                                      Action<AvaloniaEditorPanel> input,
+                                      Action<AvaloniaEditorPanel> results,
+                                      bool propertyPackage = true,
+                                      IEnumerable<(string Header, Control Content)> extras = null,
+                                      bool connections = true)
         {
             var stack = new StackPanel { Margin = new Thickness(6) };
+            var editor = new ScrollViewer { Content = stack };
 
-            stack.Children.Add(Group("General Info", BuildIdentification(simobj)));
+            stack.Children.Add(Group("General Info", BuildIdentification(simobj, out var statusRow)));
             if (connections)
                 stack.Children.Add(Group("Connections", AvaloniaTabBuilders.BuildConnections(simobj)));
 
@@ -73,7 +82,30 @@ namespace DWSIM.UI.Desktop.Editors
             {
                 var panel = new AvaloniaEditorPanel();
                 results(panel);
-                if (panel.Children.Count > 0) stack.Children.Add(Group("Results", panel));
+                if (panel.Children.Count > 0 || liveResults)
+                {
+                    var group = Group("Results", panel);
+                    group.IsVisible = panel.Children.Count > 0;
+                    stack.Children.Add(group);
+                    if (liveResults)
+                    {
+                        // The host can redraw many times during a solve. Leave the input fields,
+                        // keyboard focus and scroll position intact when new results arrive.
+                        var shown = (simobj.LastUpdated, simobj.Calculated, simobj.ErrorMessage);
+                        editor.SetValue(AvaloniaEditorPanel.RefreshResultsProperty, () =>
+                        {
+                            var current = (simobj.LastUpdated, simobj.Calculated, simobj.ErrorMessage);
+                            if (current == shown) return;
+                            shown = current;
+                            var status = StatusOf(simobj);
+                            statusRow.Text = status.Text;
+                            statusRow.Foreground = new SolidColorBrush(status.Color);
+                            panel.Children.Clear();
+                            results(panel);
+                            group.IsVisible = panel.Children.Count > 0;
+                        });
+                    }
+                }
             }
 
             if (extras != null)
@@ -89,7 +121,7 @@ namespace DWSIM.UI.Desktop.Editors
 
             // the panels commit as they are edited; the host arms this after the editor is in
             // the tree so the events Avalonia raises while building do not solve the flowsheet
-            return new ScrollViewer { Content = stack };
+            return editor;
         }
 
         /// <summary>
@@ -130,7 +162,7 @@ namespace DWSIM.UI.Desktop.Editors
         // General Info
         // ---------------------------------------------------------------------
 
-        private static Control BuildIdentification(ISimulationObject simobj)
+        private static Control BuildIdentification(ISimulationObject simobj, out TextBlock statusRow)
         {
             var flowsheet = simobj.GetFlowsheet();
             var panel = new AvaloniaEditorPanel();
@@ -153,7 +185,7 @@ namespace DWSIM.UI.Desktop.Editors
             };
 
             var status = StatusOf(simobj);
-            var statusRow = panel.CreateAndAddTwoLabelsRow("Status", status.Text);
+            statusRow = panel.CreateAndAddTwoLabelsRow("Status", status.Text);
             statusRow.Foreground = new SolidColorBrush(status.Color);
             // the date of the last calculation or an error message doesn't fit in the width of a value
             statusRow.Width = 240;
@@ -202,12 +234,12 @@ namespace DWSIM.UI.Desktop.Editors
                 return (L10n.T("Calculated ({0})", simobj.LastUpdated), Colors.Blue);
 
             if (!simobj.GraphicObject.Active)
-                return ("Inactive", Colors.Gray);
+                return (L10n.T("Inactive"), Colors.Gray);
 
             if (!string.IsNullOrEmpty(simobj.ErrorMessage))
                 return (simobj.ErrorMessage, Colors.Red);
 
-            return ("Not calculated", Colors.Black);
+            return (L10n.T("Not calculated"), Colors.Black);
         }
 
         /// <summary>The spec or adjust block driving this object, as the Windows editors show.</summary>
@@ -384,14 +416,19 @@ namespace DWSIM.UI.Desktop.Editors
                 new SolidColorBrush(TryParse(value.Text, out _) || (allowEmpty && string.IsNullOrWhiteSpace(value.Text))
                     ? Colors.Blue : Colors.Red);
 
+            // Enter already committed the value. Committing it again when the editor
+            // loses focus can overwrite the snapshot that Undo just restored.
+            var displayed = value.Text;
+            value.GotFocus += (s, e) => displayed = value.Text;
             value.KeyDown += (s, e) =>
             {
                 if (e.Key != global::Avalonia.Input.Key.Enter) return;
                 Commit();
+                displayed = value.Text;
                 e.Handled = true;
             };
 
-            value.LostFocus += (s, e) => Commit();
+            value.LostFocus += (s, e) => { if (value.Text != displayed) Commit(); };
             picker.SelectionChanged += (s, e) => { if (picker.IsFocused) Commit(); };
 
             var line = new DockPanel();

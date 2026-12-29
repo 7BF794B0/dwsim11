@@ -1000,6 +1000,16 @@ public partial class FlowsheetView : UserControl
         if (!string.IsNullOrEmpty(name)) OpenEditorFor(name!);
     }
 
+    private void RefreshFlowsheetControls()
+    {
+        Canvas.Refresh();
+        // UpdateInterface is also the engine's post-solve signal for live editors.
+        DWSIM.UI.Desktop.Editors.MaterialStreamTabbedEditor.RefreshAll();
+        if (EditorHolder.CurrentEditor?.Content is Control editor)
+            editor.GetValue(AvaloniaEditorPanel.RefreshResultsProperty)?.Invoke();
+        _watchPanel.RefreshValues();
+    }
+
     // -------------------------------------------------------------------------
     // Phase 6: simulation file open + engine wiring
     // -------------------------------------------------------------------------
@@ -1058,13 +1068,7 @@ public partial class FlowsheetView : UserControl
 
         var fs = new AvaloniaFlowsheet();
         fs.OnLogMessage = (msg, type, eid) => AppendLog(msg, type, eid);
-        fs.OnUpdateInterface = () =>
-        {
-            Canvas.Refresh();
-            // open object editors hold live grids; this is the engine's post-solve signal
-            DWSIM.UI.Desktop.Editors.MaterialStreamTabbedEditor.RefreshAll();
-            _watchPanel.RefreshValues();
-        };
+        fs.OnUpdateInterface = RefreshFlowsheetControls;
         fs.OnUpdateOpenEditForms = RefreshSelectedObjectEditor;
         fs.OnCloseOpenEditForms = CloseAllEditors;
         // an extension asking for a page from a local server gets a docked panel here
@@ -1221,13 +1225,7 @@ public partial class FlowsheetView : UserControl
     {
         var fs = new AvaloniaFlowsheet();
         fs.OnLogMessage = (msg, type, eid) => AppendLog(msg, type, eid);
-        fs.OnUpdateInterface = () =>
-        {
-            Canvas.Refresh();
-            // open object editors hold live grids; this is the engine's post-solve signal
-            DWSIM.UI.Desktop.Editors.MaterialStreamTabbedEditor.RefreshAll();
-            _watchPanel.RefreshValues();
-        };
+        fs.OnUpdateInterface = RefreshFlowsheetControls;
         fs.OnUpdateOpenEditForms = RefreshSelectedObjectEditor;
         fs.OnCloseOpenEditForms = CloseAllEditors;
         // an extension asking for a page from a local server gets a docked panel here

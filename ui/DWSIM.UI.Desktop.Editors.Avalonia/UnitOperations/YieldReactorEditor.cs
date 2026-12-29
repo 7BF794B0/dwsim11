@@ -20,12 +20,13 @@ namespace DWSIM.UI.Desktop.Editors
     {
         public static Control Build(Reactor_Yield reactor)
         {
-            var editor = UnitOpEditor.Build(reactor,
+            UnitOpEditorRows.ValueRow outlet = null;
+            var editor = UnitOpEditor.Build(reactor, liveResults: true,
                 input: panel =>
                 {
                     var hint = new TextBlock { TextWrapping = TextWrapping.Wrap };
                     void UpdateMode() => hint.IsVisible = reactor.ReactorOperationMode == OperationMode.NonIsothermalNonAdiabatic;
-                    AddOperationModeRows(reactor, panel, nonAdiabatic: true, modeChanged: UpdateMode);
+                    outlet = AddOperationModeRows(reactor, panel, nonAdiabatic: true, modeChanged: UpdateMode);
                     hint.Text = L10n.T("Connect an energy stream and specify its heat duty.");
                     panel.Children.Add(hint);
                     UpdateMode();
@@ -33,7 +34,9 @@ namespace DWSIM.UI.Desktop.Editors
                 },
                 results: panel =>
                 {
-                    if (reactor.ProductMassFlows.Count == 0) return;
+                    if (reactor.ProductMassFlows.Count == 0 || !string.IsNullOrEmpty(reactor.ErrorMessage)) return;
+                    if (reactor.ReactorOperationMode != OperationMode.OutletTemperature)
+                        outlet.Refresh(reactor.OutletTemperature);
                     panel.CreateAndAddResultRow(reactor, L10n.T("Outlet Temperature"), UnitOfMeasure.temperature, reactor.OutletTemperature);
                     panel.CreateAndAddResultRow(reactor, L10n.T("Temperature Difference"), UnitOfMeasure.deltaT, reactor.DeltaT);
                     panel.CreateAndAddResultRow(reactor, L10n.T("Heat Duty"), UnitOfMeasure.heatflow, reactor.DeltaQ);
@@ -165,19 +168,19 @@ namespace DWSIM.UI.Desktop.Editors
                 previews.Add(compound, normalized);
                 AddRow(new TextBlock { Text = compound, TextWrapping = TextWrapping.Wrap }, value, basis, normalized);
 
-                string Display()
-                {
-                    var spec = reactor.GetYield(compound);
-                    return spec.Basis == Basis.Inert ? "" : spec.Value.ToString("G12", CultureInfo.CurrentCulture);
-                }
+                // Undo restores the object before the previous editor loses focus.
+                // Only commit text the user has edited since this field was populated.
+                string displayed = null;
                 void Refresh()
                 {
-                    value.IsEnabled = reactor.GetYield(compound).Basis != Basis.Inert;
-                    value.Text = Display();
+                    var spec = reactor.GetYield(compound);
+                    value.IsEnabled = spec.Basis != Basis.Inert;
+                    displayed = value.IsEnabled ? spec.Value.ToString("G12", CultureInfo.CurrentCulture) : "";
+                    value.Text = displayed;
                 }
                 void Commit()
                 {
-                    if (!value.IsEnabled || value.Text == Display()) return;
+                    if (!value.IsEnabled || value.Text == displayed) return;
                     if (!UnitOpEditorRows.TryParse(value.Text, out var number) || number < 0 ||
                         double.IsNaN(number) || double.IsInfinity(number))
                     {
