@@ -13258,6 +13258,43 @@ msgid "Catalyst Loading information are required when dealing with Heterogeneous
 msgstr "Les informations de charge de catalyseur sont requises pour les réactions catalytiques hétérogènes."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+#, csharp-format
+msgid "Enter an integer from 1 to {0}."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "ODE solver limits"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Counts restart for each reaction group, volume step and temperature iteration. An accepted step resets only the rejection count."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Total solver calls"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Consecutive rejections"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Temperature iteration limits"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Counts restart for each reaction group and volume step. A new minimum in the absolute temperature change counts as an improvement."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Total iterations"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Iterations without improvement"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Feed Roles"
 msgstr "Rôles des alimentations"
 

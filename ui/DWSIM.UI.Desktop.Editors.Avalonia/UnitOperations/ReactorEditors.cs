@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Avalonia.Controls;
+using Avalonia.Input;
 using DWSIM.Interfaces;
 using DWSIM.Interfaces.Enums;
 using DWSIM.UI.Shared.Avalonia;
@@ -495,6 +496,9 @@ namespace DWSIM.UI.Desktop.Editors
                             if (dd.SelectedIndex < 0) return;
                             reactor.SlurryViscosityMode = dd.SelectedIndex;
                         });
+                    var limits = new AvaloniaEditorPanel().AutoSolveOnEdit(reactor);
+                    AddPfrSolverLimits(limits, reactor);
+                    advanced.Children.Add(limits);
 
                     tabs.Items.Add(new TabItem { Header = "General", Content = general });
                     tabs.Items.Add(new TabItem { Header = "Dimensions", Content = dimensions });
@@ -513,6 +517,54 @@ namespace DWSIM.UI.Desktop.Editors
                     panel.CreateAndAddResultRow(reactor, "Pressure Drop", UnitOfMeasure.deltaP,
                         reactor.DeltaP.GetValueOrDefault());
                 });
+        }
+
+        internal static void AddPfrSolverLimits(AvaloniaEditorPanel panel, Reactor_PFR reactor)
+        {
+            void AddLimit(string label, int current, Action<int> set)
+            {
+                // Commit the entire number once. A partially typed limit can be as small as one.
+                var editor = panel.CreateAndAddTextBoxRow("F0", label, current, null);
+                bool TryLimit(out int value) => int.TryParse(editor.Text, out value) && value > 0;
+                editor.TextChanged += (_, _) => DataValidationErrors.SetErrors(editor,
+                    TryLimit(out _) ? null : new[] { L10n.T("Enter an integer from 1 to {0}.", int.MaxValue) });
+
+                void FinishEdit(bool apply)
+                {
+                    if (apply && TryLimit(out var value) && value != current)
+                    {
+                        reactor.GetFlowsheet()?.RegisterSnapshot(SnapshotType.ObjectData, reactor);
+                        set(value);
+                        current = value;
+                        panel.OnAfterEdit?.Invoke();
+                    }
+                    editor.Text = current.ToString(IC.CurrentCulture);
+                }
+
+                editor.LostFocus += (_, _) => FinishEdit(true);
+                editor.KeyDown += (_, e) =>
+                {
+                    if (e.Key != Key.Enter && e.Key != Key.Escape) return;
+                    FinishEdit(e.Key == Key.Enter);
+                    e.Handled = true;
+                };
+            }
+
+            panel.CreateAndAddLabelRow(L10n.T("ODE solver limits"));
+            panel.CreateAndAddDescriptionRow(L10n.T(
+                "Counts restart for each reaction group, volume step and temperature iteration. An accepted step resets only the rejection count."));
+            AddLimit(L10n.T("Total solver calls"), reactor.MaximumOdeSolverCalls,
+                value => reactor.MaximumOdeSolverCalls = value);
+            AddLimit(L10n.T("Consecutive rejections"), reactor.MaximumConsecutiveRejections,
+                value => reactor.MaximumConsecutiveRejections = value);
+
+            panel.CreateAndAddLabelRow(L10n.T("Temperature iteration limits"));
+            panel.CreateAndAddDescriptionRow(L10n.T(
+                "Counts restart for each reaction group and volume step. A new minimum in the absolute temperature change counts as an improvement."));
+            AddLimit(L10n.T("Total iterations"), reactor.MaximumTemperatureIterations,
+                value => reactor.MaximumTemperatureIterations = value);
+            AddLimit(L10n.T("Iterations without improvement"), reactor.MaximumStalledTemperatureIterations,
+                value => reactor.MaximumStalledTemperatureIterations = value);
         }
 
         // ---------------------------------------------------------------------

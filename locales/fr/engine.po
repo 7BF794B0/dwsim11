@@ -25965,6 +25965,10 @@ msgid "Element Balance Residue"
 msgstr "Résidu du bilan des éléments"
 
 #: engine/DWSIM.UnitOperations/Reactors/PFR.vb
+msgid "PFR solver limits must be positive integers."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "PFR ODE solver failed to find a solution."
 msgstr "Le solveur ODE du PFR n'a pas trouvé de solution."
 
@@ -26014,6 +26018,20 @@ msgstr "Saisissez le diamètre de la sphère de catalyseur (réactions HetCat un
 #: engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "Enter the void fraction of the catalyst bed in the reactor (for HetCat reactions only)."
 msgstr "Saisissez la fraction de vide du lit de catalyseur dans le réacteur (réactions HetCat uniquement)."
+
+#: engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#, csharp-format
+msgid "The PFR reached the limit of {0} ODE solver call before completing the current volume step."
+msgid_plural "The PFR reached the limit of {0} ODE solver calls before completing the current volume step."
+msgstr[0] ""
+msgstr[1] ""
+
+#: engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#, csharp-format
+msgid "The temperature in the current PFR volume step did not converge after {0} iteration."
+msgid_plural "The temperature in the current PFR volume step did not converge after {0} iterations."
+msgstr[0] ""
+msgstr[1] ""
 
 #: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
 msgid "The reactor is not attached to a flowsheet."

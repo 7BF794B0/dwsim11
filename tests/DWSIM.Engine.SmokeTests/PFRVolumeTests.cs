@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using DWSIM.Automation.FluentAPI;
 using DWSIM.GlobalSettings;
 using DWSIM.Interfaces;
@@ -25,6 +26,45 @@ namespace DWSIM.Engine.SmokeTests
             Settings.AutomationMode = true;
             Settings.InspectorEnabled = false;
             Settings.CultureInfo = "en";
+        }
+
+        [Test]
+        public void SolverLimitsBelongToEachReactorAndOlderFilesKeepTheDefaults()
+        {
+            static (int, int, int, int) Limits(Reactor_PFR reactor) =>
+                (reactor.MaximumOdeSolverCalls, reactor.MaximumConsecutiveRejections,
+                    reactor.MaximumTemperatureIterations, reactor.MaximumStalledTemperatureIterations);
+
+            var saved = new Reactor_PFR
+            {
+                MaximumOdeSolverCalls = 20000,
+                MaximumConsecutiveRejections = 5,
+                MaximumTemperatureIterations = 300,
+                MaximumStalledTemperatureIterations = 12
+            };
+            var data = saved.SaveData();
+            var loaded = new Reactor_PFR();
+            loaded.LoadData(data);
+            Assert.That(Limits(loaded), Is.EqualTo((20000, 5, 300, 12)));
+
+            data.RemoveAll(e => e.Name.LocalName is nameof(Reactor_PFR.MaximumOdeSolverCalls)
+                or nameof(Reactor_PFR.MaximumConsecutiveRejections) or nameof(Reactor_PFR.MaximumTemperatureIterations)
+                or nameof(Reactor_PFR.MaximumStalledTemperatureIterations));
+            var legacy = new Reactor_PFR();
+            legacy.LoadData(data);
+            Assert.That(Limits(legacy), Is.EqualTo((10000, 30, 100000, 100)));
+            Assert.That(Limits(loaded), Is.EqualTo(Limits(saved)));
+        }
+
+        [TestCase(0)]
+        [TestCase(-1)]
+        public void SolverLimitsMustBePositive(int value)
+        {
+            var pfr = new Reactor_PFR();
+            Assert.Throws<ArgumentOutOfRangeException>(() => pfr.MaximumOdeSolverCalls = value);
+            Assert.Throws<ArgumentOutOfRangeException>(() => pfr.MaximumConsecutiveRejections = value);
+            Assert.Throws<ArgumentOutOfRangeException>(() => pfr.MaximumTemperatureIterations = value);
+            Assert.Throws<ArgumentOutOfRangeException>(() => pfr.MaximumStalledTemperatureIterations = value);
         }
 
         // Radau can reach its minimum step when depletion coincides with the end
@@ -140,20 +180,24 @@ namespace DWSIM.Engine.SmokeTests
             AssertVolumeBalance(fs, pfr, 1.0, butaneRate);
         }
 
-        // After 29 rejections, accepting even part of the next trial resets the count.
-        [TestCase(-1.0, 30)]
-        [TestCase(0.0, 60)]
-        [TestCase(-5e-7, 60)]
-        public void ConsecutiveRejectionsStopWithoutAdvancingTheProfile(double flowOnAttempt30, int expectedCalls)
+        // Accepting even part of the last available trial resets the rejection count.
+        [TestCase(30, -1.0, 30)]
+        [TestCase(30, 0.0, 60)]
+        [TestCase(30, -5e-7, 60)]
+        [TestCase(1, -1.0, 1)]
+        [TestCase(4, -5e-7, 8)]
+        public void ConsecutiveRejectionsStopWithoutAdvancingTheProfile(
+            int limit, double flowOnLastAttempt, int expectedCalls)
         {
             int attempts = 0;
             var solver = new ExternalSolver((_, y0, _, _, xf, report) =>
             {
                 if (++attempts > expectedCalls) throw new ArithmeticException();
-                y0[0] = attempts == 30 ? flowOnAttempt30 : -1.0;
+                y0[0] = attempts == limit ? flowOnLastAttempt : -1.0;
                 report(xf, y0);
             });
             var (fs, pfr) = CreateReactor(0.25, ButaneRate, solver);
+            pfr.MaximumConsecutiveRejections = limit;
             var errors = fs.TrySolve();
 
             Assert.That(solver.Calls, Is.EqualTo(expectedCalls));
@@ -161,6 +205,190 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(errors[0].GetBaseException(), Is.TypeOf<InvalidOperationException>());
             Assert.That(errors[0].GetBaseException().Message, Is.EqualTo(fs.Inner.GetTranslatedString("PFRMassBalanceError")));
             Assert.That(pfr.Profile, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void LargeRejectionLimitCannotPassAZeroStepToTheSolver()
+        {
+            double lastInterval = 0.0;
+            var solver = new ExternalSolver((_, y0, _, dx, xf, report) =>
+            {
+                if (dx <= 0.0) throw new ArithmeticException();
+                lastInterval = xf;
+                y0[0] = -1.0;
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(1.0, ButaneRate, solver);
+            pfr.MaximumConsecutiveRejections = int.MaxValue;
+            pfr.MaximumOdeSolverCalls = int.MaxValue;
+            var errors = fs.TrySolve();
+
+            Assert.That(lastInterval, Is.Positive);
+            Assert.That(0.01 * (lastInterval / 2), Is.Zero);
+            Assert.That(errors.Single().GetBaseException().Message, Is.EqualTo(fs.Inner.GetTranslatedString("PFRMassBalanceError")));
+            Assert.That(pfr.Profile, Has.Count.EqualTo(1));
+        }
+
+        // After three halvings the solver alternately accepts 1/8 and rejects 1/4.
+        // The last permitted call may be accepted or rejected.
+        [TestCase(1)]
+        [TestCase(6)]
+        [TestCase(7)]
+        public void TinyAdvancesCannotBypassTheTotalTrialLimit(int limit)
+        {
+            int attempts = 0;
+            var solver = new ExternalSolver((_, y0, _, _, xf, report) =>
+            {
+                if (++attempts > limit) throw new ArithmeticException();
+                if (xf > 0.125) y0[0] = -1.0;
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(1.0, ButaneRate, solver);
+            pfr.MaximumOdeSolverCalls = limit;
+            var errors = fs.TrySolve();
+
+            Assert.That(solver.Calls, Is.EqualTo(limit));
+            Assert.That(errors, Has.Count.EqualTo(1));
+            var failure = errors[0].GetBaseException();
+            Assert.That(failure, Is.TypeOf<InvalidOperationException>());
+            Assert.That(failure.Message, Is.EqualTo(L10n.N(
+                "The PFR reached the limit of {0} ODE solver call before completing the current volume step.",
+                "The PFR reached the limit of {0} ODE solver calls before completing the current volume step.",
+                limit, limit)));
+            Assert.That(pfr.Profile, Has.Count.EqualTo(1));
+        }
+
+        [TestCase(1)]
+        [TestCase(13)] // 8192 accepted substeps need more calls than the default permits.
+        public void LastAllowedTrialCanFinishOneSegmentAndTheNextGetsAFreshLimit(int halvings)
+        {
+            const double step = 0.5;
+            int substeps = 1 << halvings;
+            var solver = new ExternalSolver((f, y0, x0, _, xf, report) =>
+            {
+                if (xf > step / substeps)
+                    y0[0] = -1.0;
+                else
+                {
+                    var rate = f(x0, y0);
+                    for (int i = 0; i < y0.Length; i++) y0[i] += rate[i] * (xf - x0);
+                }
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(step, 1.0, solver);
+            // After the initial halvings, doubling fails after all but the last two substeps.
+            int callsPerSegment = halvings + substeps + (substeps - 2);
+            pfr.MaximumOdeSolverCalls = callsPerSegment;
+            fs.Solve();
+
+            Assert.That(solver.Calls, Is.EqualTo(2 * callsPerSegment));
+            AssertVolumeBalance(fs, pfr, step, 1.0);
+        }
+
+        [TestCase(1)]
+        [TestCase(5)]
+        [NonParallelizable]
+        public void ExternalSolverCancellationTakesPrecedenceOverATrialFailure(int cancelOnCall)
+        {
+            using var stop = new CancellationTokenSource();
+            int calls = 0;
+            var solver = new ExternalSolver((_, y0, _, _, xf, report) =>
+            {
+                if (++calls == cancelOnCall)
+                {
+                    stop.Cancel();
+                    return;
+                }
+                y0[0] = -1.0;
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(1.0, ButaneRate, solver);
+            pfr.MaximumOdeSolverCalls = 5;
+            // A flowsheet solve can replace the global cancellation source on completion.
+            var feed = (MaterialStream)fs.Inner.GetFlowsheetSimulationObject("Feed");
+            feed.PropertyPackage.CurrentMaterialStream = feed;
+            feed.Calculate();
+            var previous = Settings.TaskCancellationTokenSource;
+            try
+            {
+                Settings.TaskCancellationTokenSource = stop;
+                Assert.Throws<OperationCanceledException>(() => pfr.Calculate());
+                Assert.That(solver.Calls, Is.EqualTo(cancelOnCall));
+                Assert.That(pfr.Profile, Has.Count.EqualTo(1));
+            }
+            finally
+            {
+                Settings.TaskCancellationTokenSource = previous;
+            }
+        }
+
+        [TestCase(OperationMode.Adiabatic, 100, 1000, 102)]
+        [TestCase(OperationMode.HeatExchange, 4, 1000, 5)]
+        [TestCase(OperationMode.HeatExchange, 4, 1, 1)]
+        public void OscillatingTemperatureCannotAdvanceTheProfile(
+            OperationMode mode, int stallLimit, int iterationLimit, int expectedCalls)
+        {
+            int calls = 0;
+            var solver = new ExternalSolver((_, y0, _, _, xf, report) =>
+            {
+                if (++calls > expectedCalls) throw new ArithmeticException();
+                // Every trial covers the whole segment. Alternating full and zero
+                // conversion of butane keeps the heat of reaction oscillating.
+                if (calls % 2 == 1)
+                {
+                    y0[1] += y0[0];
+                    y0[0] = 0.0;
+                }
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(1.0, 1.0, solver);
+            pfr.ReactorOperationMode = mode;
+            pfr.MaximumTemperatureIterations = iterationLimit;
+            pfr.MaximumStalledTemperatureIterations = stallLimit;
+            pfr.HeatExchangeCoolantFlowDirection = HeatExchangeCoolantMode.ConstantTemperature;
+            pfr.OverallHeatTransferCoefficient = 20.0;
+            pfr.CoolantInletTemperature = 450.0;
+            var errors = fs.TrySolve();
+
+            Assert.That(solver.Calls, Is.EqualTo(expectedCalls));
+            Assert.That(errors, Has.Count.EqualTo(1));
+            var failure = errors[0].GetBaseException();
+            Assert.That(failure, Is.TypeOf<InvalidOperationException>());
+            Assert.That(failure.Message, Is.EqualTo(L10n.N(
+                "The temperature in the current PFR volume step did not converge after {0} iteration.",
+                "The temperature in the current PFR volume step did not converge after {0} iterations.",
+                solver.Calls, solver.Calls)));
+            Assert.That(pfr.Profile, Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void SlowlyConvergingTemperatureCanFinishTheSegment()
+        {
+            // A single Euler step integrates both zero-order reactions exactly.
+            int calls = 0;
+            var solver = new ExternalSolver((f, y0, x0, _, xf, report) =>
+            {
+                if (++calls > 1000) throw new ArithmeticException();
+                var rate = f(x0, y0);
+                for (int i = 0; i < y0.Length; i++) y0[i] += rate[i] * (xf - x0);
+                report(xf, y0);
+            });
+            var (fs, pfr) = CreateReactor(1.0, 1.0, solver);
+            pfr.ReactorOperationMode = OperationMode.HeatExchange;
+            pfr.MaximumOdeSolverCalls = 1;
+            pfr.HeatExchangeCoolantFlowDirection = HeatExchangeCoolantMode.ConstantTemperature;
+            pfr.HeatExchangeAreaCalculationMode = HeatExchangeAreaMode.UserSpecified;
+            pfr.HeatExchangeArea = 1.0;
+            pfr.OverallHeatTransferCoefficient = 615.0;
+            pfr.CoolantInletTemperature = 470.0;
+            fs.Solve();
+
+            Assert.That(solver.Calls, Is.GreaterThan(100));
+            // The final duty uses the temperature from the previous iteration.
+            double ua = pfr.OverallHeatTransferCoefficient * pfr.HeatExchangeArea;
+            double previousTemperature = pfr.CoolantInletTemperature - 1000.0 * pfr.DeltaQ.Value / ua;
+            Assert.That(pfr.Profile.Last().Item2, Is.EqualTo(previousTemperature).Within(0.5));
+            AssertVolumeBalance(fs, pfr, 1.0, 1.0);
         }
 
         [TestCase("no callbacks")]

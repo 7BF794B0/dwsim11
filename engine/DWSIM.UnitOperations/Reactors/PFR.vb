@@ -202,6 +202,57 @@ Namespace Reactors
         ''' <summary>Gets or sets the internal ODE solver: 0 = implicit Runge-Kutta, 1 = explicit Runge-Kutta, 2 = Adams-Moulton, 3 = Gear's BDF, 4 = Dormand-Prince RK45.</summary>
         Public Property InternalSolver As Integer = 0
 
+        ' Per-reactor work limits. Older flowsheets omit these properties and use the defaults.
+        Private _maximumOdeSolverCalls As Integer = 10000
+        Private _maximumConsecutiveRejections As Integer = 30
+        Private _maximumTemperatureIterations As Integer = 100000
+        Private _maximumStalledTemperatureIterations As Integer = 100
+
+        ''' <summary>Maximum accepted and rejected ODE trials for one reaction group in one volume step and temperature iteration.</summary>
+        Public Property MaximumOdeSolverCalls As Integer
+            Get
+                Return _maximumOdeSolverCalls
+            End Get
+            Set(value As Integer)
+                _maximumOdeSolverCalls = PositiveSolverLimit(value, NameOf(MaximumOdeSolverCalls))
+            End Set
+        End Property
+
+        ''' <summary>Maximum consecutive rejected trials before giving up. Any accepted progress resets the count.</summary>
+        Public Property MaximumConsecutiveRejections As Integer
+            Get
+                Return _maximumConsecutiveRejections
+            End Get
+            Set(value As Integer)
+                _maximumConsecutiveRejections = PositiveSolverLimit(value, NameOf(MaximumConsecutiveRejections))
+            End Set
+        End Property
+
+        ''' <summary>Maximum temperature iterations for one reaction group in one volume step.</summary>
+        Public Property MaximumTemperatureIterations As Integer
+            Get
+                Return _maximumTemperatureIterations
+            End Get
+            Set(value As Integer)
+                _maximumTemperatureIterations = PositiveSolverLimit(value, NameOf(MaximumTemperatureIterations))
+            End Set
+        End Property
+
+        ''' <summary>Maximum iterations without a new minimum absolute temperature change.</summary>
+        Public Property MaximumStalledTemperatureIterations As Integer
+            Get
+                Return _maximumStalledTemperatureIterations
+            End Get
+            Set(value As Integer)
+                _maximumStalledTemperatureIterations = PositiveSolverLimit(value, NameOf(MaximumStalledTemperatureIterations))
+            End Set
+        End Property
+
+        Private Shared Function PositiveSolverLimit(value As Integer, propertyName As String) As Integer
+            If value < 1 Then Throw New ArgumentOutOfRangeException(propertyName, L10n.T("PFR solver limits must be positive integers."))
+            Return value
+        End Function
+
         ''' <summary>Initializes a new default instance of the <see cref="Reactor_PFR"/> class.</summary>
         Public Sub New()
 
@@ -821,15 +872,22 @@ Namespace Reactors
         ' the same output buffer for every callback, including intermediate points.
         Private Function SolveReactionInterval(inlet As Double(), interval As Double, external As IExternalODESolver) As Double()
 
+            ' Repeated halvings with a large rejection limit can underflow the solver step.
+            Dim initialStep = 0.01 * interval
+            If initialStep <= 0.0 Then Throw New InvalidOperationException(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
+
             Dim outlet As Double() = Nothing
             If external IsNot Nothing Then
+                FlowSheet.CheckStatus()
                 ' A rejected trial must not change the initial values of the next attempt.
                 Dim initial = DirectCast(inlet.Clone(), Double())
                 external.InitializeODEs(AddressOf ODEFunc, initial.Length, 0.0, initial)
-                external.Solve(initial, 0.0, 0.01 * interval, interval,
+                external.Solve(initial, 0.0, initialStep, interval,
                                Sub(x, y)
                                    If Abs(x - interval) <= 1.0E-12 * interval Then outlet = DirectCast(y?.Clone(), Double())
                                End Sub, 0.00000001)
+                ' A cancelled plug-in may return without calling ODEFunc or reporting an endpoint.
+                FlowSheet.CheckStatus()
             Else
                 Select Case InternalSolver
                     Case 0, 1
@@ -859,7 +917,7 @@ Namespace Reactors
                         outlet = solver.Solve(interval)
                     Case 4
                         outlet = DormandPrince45.Integrate(AddressOf ODEFunc, 0.0, inlet, interval,
-                                                           0.01 * interval, 1.0E-10, 0.1 * interval).Last()
+                                                           initialStep, 1.0E-10, 0.1 * interval).Last()
                 End Select
             End If
 
@@ -903,22 +961,26 @@ Namespace Reactors
 
         Private Function IntegrateReactionVolume(inlet As Double(), reactionVolume As Double, external As IExternalODESolver) As Double()
 
+            Dim maxConsecutiveRejections = MaximumConsecutiveRejections
+            Dim maxTrials = MaximumOdeSolverCalls
+
             ' Subdivide only the reaction solve. All reaction groups, temperature iterations
             ' and the heat and pressure balances must cover the same reactor segment.
             Dim remaining = reactionVolume
             Dim interval = remaining
             Dim consecutiveRejections = 0
-            Do
+            ' A solver can keep accepting tiny steps and rejecting every attempt to double them.
+            For trial As Integer = 0 To maxTrials - 1
                 Dim outlet = SolveReactionInterval(inlet, interval, external)
                 Dim fraction = GetAcceptedFraction(inlet, outlet)
 
                 If fraction = 0.0 Then
                     consecutiveRejections += 1
-                    If consecutiveRejections >= 30 Then
+                    If consecutiveRejections >= maxConsecutiveRejections Then
                         Throw New InvalidOperationException(FlowSheet.GetTranslatedString("PFRMassBalanceError"))
                     End If
                     interval /= 2
-                    Continue Do
+                    Continue For
                 End If
 
                 Dim advanced = fraction * interval
@@ -928,7 +990,12 @@ Namespace Reactors
                 remaining -= advanced
                 consecutiveRejections = 0
                 interval = Min(remaining, 2 * interval)
-            Loop
+            Next
+
+            Throw New InvalidOperationException(L10n.N(
+                "The PFR reached the limit of {0} ODE solver call before completing the current volume step.",
+                "The PFR reached the limit of {0} ODE solver calls before completing the current volume step.",
+                maxTrials, maxTrials))
 
         End Function
 
@@ -1366,8 +1433,6 @@ Namespace Reactors
                             vfrac = CatalystVoidFraction
                         End If
 
-                        'converge temperature
-
                         Dim esolv As IExternalODESolver = Nothing
                         If FlowSheet.ExternalSolvers.ContainsKey(ExternalSolverID) Then
                             esolv = FlowSheet.ExternalSolvers(ExternalSolverID)
@@ -1377,7 +1442,13 @@ Namespace Reactors
                         Dim stepHeatExchanged As Double = 0.0
                         Dim stepUA As Double = 0.0
 
-                        Do
+                        ' Each temperature iteration can finish the reaction solve even when
+                        ' the temperature oscillates. Allow slow convergence while it improves.
+                        Dim maxTemperatureIterations = MaximumTemperatureIterations
+                        Dim maxStalledIterations = MaximumStalledTemperatureIterations
+                        Dim bestChange = Double.PositiveInfinity
+                        Dim lastImprovement = 0
+                        For temperatureIteration As Integer = 1 To maxTemperatureIterations
 
                             Qf = GetReactionPhaseVolumetricFlow(FlowSheet.Reactions(Me.Reactions(0)).ReactionPhase)
 
@@ -1617,7 +1688,21 @@ Namespace Reactors
                             ims.PropertyPackage.CurrentMaterialStream = ims
                             ims.Calculate(True, True)
 
-                        Loop Until Abs(T - Tant) < 0.5
+                            Dim change = Abs(T - Tant)
+                            If change < 0.5 Then Exit For
+                            If change < bestChange Then
+                                bestChange = change
+                                lastImprovement = temperatureIteration
+                            End If
+                            If temperatureIteration - lastImprovement >= maxStalledIterations OrElse
+                               temperatureIteration = maxTemperatureIterations OrElse
+                               Double.IsNaN(change) OrElse Double.IsInfinity(change) Then
+                                Throw New InvalidOperationException(L10n.N(
+                                    "The temperature in the current PFR volume step did not converge after {0} iteration.",
+                                    "The temperature in the current PFR volume step did not converge after {0} iterations.",
+                                    temperatureIteration, temperatureIteration))
+                            End If
+                        Next
 
                         segmentHeat += stepHeatExchanged
                         segmentUA += stepUA

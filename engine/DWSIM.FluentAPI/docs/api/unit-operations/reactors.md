@@ -69,3 +69,28 @@ fs.AddCSTR("CSTR-1")
 ```
 
 See [Reactions](../reactions.md) for the full reaction-definition reference.
+
+### PFR solver limits
+
+Set a positive integer on the reactor or edit the same value on its **Advanced** tab.
+The flowsheet saves each reactor's limits. Older files use the defaults below.
+
+| Property | Default | What it counts |
+|---|---:|---|
+| `MaximumOdeSolverCalls` | 10,000 | All accepted and rejected calls for one reaction group in one volume step and temperature iteration |
+| `MaximumConsecutiveRejections` | 30 | Rejections since the last full or partial advance |
+| `MaximumTemperatureIterations` | 100,000 | Temperature iterations for one reaction group in one volume step |
+| `MaximumStalledTemperatureIterations` | 100 | Iterations since the smallest absolute temperature change so far |
+
+These defaults bound the work a calculation can do. Increasing a limit leaves the volume
+step and convergence tolerances unchanged. A calculation can finish on the last allowed call.
+
+For example, a solver that accepts at most 1/8,192 of a volume step needs 16,395 calls
+to cover it. The PFR halves the step 13 times, accepts 8,192 substeps and makes 8,190
+unsuccessful attempts to double them. To allow this solver to finish, raise the total
+call limit for that reactor.
+
+```csharp
+var pfr = fs.AddPFR("PFR-1").WithVolume(1.0.CubicMeters()).Object;
+pfr.MaximumOdeSolverCalls = 20_000;
+```
