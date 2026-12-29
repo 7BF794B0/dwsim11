@@ -13461,7 +13461,7 @@ msgstr "Utilisez les noms de la base de données des composés, par exemple Meth
 msgid "Add at least one compound."
 msgstr "Ajoutez au moins un composé."
 
-#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/DepressurizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/NewSimulationWizard.cs
 msgid "Compound"
 msgstr "Composé"
 
@@ -13773,6 +13773,64 @@ msgstr "Une unité de déshydratation du gaz naturel au triéthylène glycol"
 #: engine/DWSIM.Automation.DynamicRunner/DynamicSimulationWizard.cs
 msgid "A methanol synthesis loop with a recycle and a purge"
 msgstr "Une boucle de synthèse du méthanol avec un recyclage et une purge"
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#, csharp-format
+msgid "Axial Dispersion Reactor {0}"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Solve the flowsheet to obtain the axial profile."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "The fluid volume divided by the inlet volumetric flow gives a residence time of {0}."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "With zero axial dispersion, the fluid enters the tube at the feed composition and follows plug flow."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "The inlet Péclet number is {0} and the axial dispersion coefficient is {1} {2}."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "At the inlet, convection and dispersion together carry the feed flow of each compound. At the outlet the dispersive flux is zero."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "The outlet temperature is {0} and the heat duty is {1}."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#, csharp-format
+msgid "Molar flow ({0})"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
+msgid "Feed"
+msgstr "Alimentation"
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Inside the inlet"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Outlet"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Molar Flow Profile"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#, csharp-format
+msgid "Axial position ({0})"
+msgstr ""
 
 #: engine/DWSIM.Automation.DynamicRunner/IntegratorRunner.cs
 #, csharp-format
@@ -15420,7 +15478,7 @@ msgstr "La pression critique est très faible. Vérifiez qu'elle est exprimée d
 msgid "The acentric factor and the Chao-Seader parameters follow from the boiling point and the critical point, so they change when you change those values."
 msgstr "Le facteur acentrique et les paramètres de Chao-Seader découlent du point d'ébullition et du point critique, ils changent donc lorsque vous modifiez ces valeurs."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
 msgid "Temperature"
 msgstr "Température"
 
@@ -15450,7 +15508,7 @@ msgstr "Saisissez au moins {0} points de la propriété '{1}', ou laissez le mot
 msgid "The property can't be calculated yet. Give the compound its constants first."
 msgstr "La propriété ne peut pas encore être calculée. Donnez d'abord ses constantes au composé."
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
 #, csharp-format
 msgid "Temperature ({0})"
 msgstr "Température ({0})"
@@ -16545,7 +16603,7 @@ msgid "Best so far"
 msgstr "Meilleure valeur jusqu'ici"
 
 #. the dynamic specification of a stream that holds its pressure.
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/DataRegressionWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
 msgid "Pressure"
 msgstr "Pression"
 
@@ -17376,10 +17434,6 @@ msgstr "sur un produit"
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "between two units"
 msgstr "entre deux opérations"
-
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
-msgid "Feed"
-msgstr "Alimentation"
 
 #: engine/DWSIM.Automation.DynamicRunner/Wizards/DynamicsSetupWizard.Design.cs
 msgid "Product"
@@ -19173,6 +19227,16 @@ msgid "Invalid join type."
 msgstr "Type de jointure non valide."
 
 #: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
+#, csharp-format
+msgid "{0}: Conversion"
+msgstr ""
+
+#: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
+#, csharp-format
+msgid "{0}: Reaction Extent"
+msgstr ""
+
+#: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
 msgid "Error Loading Flowsheet Settings"
 msgstr "Erreur lors du chargement des paramètres du schéma de procédé"
 
@@ -19404,7 +19468,7 @@ msgstr "Rendement"
 msgid "Head"
 msgstr "Hauteur manométrique"
 
-#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb
+#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
 msgid "Heat Duty"
 msgstr "Puissance thermique"
 
@@ -20406,6 +20470,10 @@ msgstr "Une valeur positive chauffe le réacteur, une valeur négative le refroi
 msgid "Coolant inlet temperature"
 msgstr "Température d'entrée du fluide de refroidissement"
 
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
+msgid "Heat Transfer Area"
+msgstr "Surface d'échange thermique"
+
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Thermal mode"
 msgstr "Mode thermique"
@@ -20442,6 +20510,30 @@ msgstr "Charge de catalyseur"
 msgid "Read by heterogeneous kinetics only."
 msgstr "Lue uniquement par la cinétique hétérogène."
 
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Catalyst Void Fraction"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb
+msgid "Fraction of the reactor volume occupied by fluid. Use one for an empty tube."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Axial Dispersion Coefficient"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Zero gives plug flow."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Péclet Number"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "A smaller value means stronger axial mixing."
+msgstr ""
+
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "The conversion of each reaction is set on the reaction itself, in the reaction manager."
 msgstr "La conversion de chaque réaction est définie sur la réaction elle-même, dans le gestionnaire de réactions."
@@ -20453,6 +20545,10 @@ msgstr "Les constantes d'équilibre proviennent des réactions; le réacteur ajo
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Minimises Gibbs energy at the outlet temperature and pressure."
 msgstr "Minimise l'énergie de Gibbs à la température et à la pression de sortie."
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "The reaction rates, residence time and axial dispersion determine the conversion."
+msgstr ""
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Kinetic reactor: the rate expressions on the reactions and the volume fix the conversion."
@@ -21444,6 +21540,14 @@ msgstr "La somme des taux de division des {0} sortie(s) raccordée(s) vaut {1}, 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 msgid "Set one ratio per outlet, between 0 and 1, adding up to 1; the outlet flows are the feed times each ratio."
 msgstr "Définissez un taux par sortie, entre 0 et 1, avec une somme égale à 1; les débits de sortie sont l'alimentation multipliée par chaque taux."
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
+msgid "The axial dispersion reactor has no active kinetic or heterogeneous catalytic reactions."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Select a set with at least one active kinetic or heterogeneous catalytic reaction."
+msgstr ""
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 msgid "This reactor doesn't have an active reaction to compute, so it can only pass its feed through."
@@ -24579,6 +24683,253 @@ msgstr "Minimum de la variable cible"
 msgid "Target Variable Maximum"
 msgstr "Maximum de la variable cible"
 
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Balances.vb
+msgid "Check the reactor dimensions, feed flow and dispersion specification."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Balances.vb
+msgid "The local molar flow must be positive."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Balances.vb
+msgid "The local volumetric flow and temperature must be positive."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Select the Péclet number or the axial dispersion coefficient."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb
+#, csharp-format
+msgid "Enter an integer from {0} to {1}."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb
+msgid "The Péclet number is the inlet velocity times the reactor length divided by the axial dispersion coefficient. A smaller value means stronger mixing."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb
+msgid "The axial dispersion coefficient is constant along the tube. Zero gives plug flow."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb
+msgid "Double the number of axial sections to check the accuracy of the profile."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb
+msgid "Fluid volume divided by the inlet volumetric flow."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb
+msgid "Mass of catalyst per unit of total bed volume."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#, csharp-format
+msgid "Pressure ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#, csharp-format
+msgid "{0} molar concentration ({1})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#, csharp-format
+msgid "{0} molar flow ({1})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#, csharp-format
+msgid "Molar concentration ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Isothermic"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb
+msgid "Adiabatic"
+msgstr "Adiabatique"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Define Outlet Temperature"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Specified Heat Duty"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Heat Exchange"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+msgid "Calculation Mode"
+msgstr "Mode de calcul"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
+msgid "Reactor Volume"
+msgstr "Volume du réacteur"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Reactor Length"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Reactor Diameter"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Catalyst Loading"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+msgid "Pressure Drop"
+msgstr "Perte de charge"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Inlet Péclet Number"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Calculated Axial Dispersion Coefficient"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Axial Sections"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
+msgid "Residence Time"
+msgstr "Temps de séjour"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb
+msgid "Outlet Temperature"
+msgstr "Température de sortie"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Coolant Temperature"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
+msgid "Overall Heat Transfer Coefficient"
+msgstr "Coefficient global de transfert de chaleur"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Calculated Heat Transfer Area"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Solver Iterations"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+msgid "Residual Norm"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
+msgid "Compound Conversions"
+msgstr "Conversions des composés"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
+msgid "Reaction Extents"
+msgstr "Avancements des réactions"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Reactor volume and length must be positive finite values."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Enter a void fraction above zero and at most one, and a nonnegative catalyst loading."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "The axial dispersion reactor requires a positive feed flow."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "The pressure drop must be nonnegative and below the inlet pressure."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Use 2 to 10000 axial sections, a positive iteration limit and a tolerance strictly between zero and one."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "The Péclet number must be positive and finite."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "The axial dispersion coefficient must be nonnegative and finite."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Specify a positive outlet temperature in kelvin."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Connect an energy stream and specify its heat duty."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "The axial dispersion reactor uses a constant coolant temperature and a specified overall heat transfer coefficient."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Coolant temperature, heat transfer coefficient and heat transfer area must be positive."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Select a valid reactor calculation mode."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "Select a reaction set."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#, csharp-format
+msgid "The selected set refers to a missing reaction '{0}'."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#, csharp-format
+msgid "A base reactant isn't defined for reaction '{0}'."
+msgstr "Aucun réactif de base n'est défini pour la réaction '{0}'."
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
+#, csharp-format
+msgid "Compound '{0}' is not present in the feed."
+msgstr "Le composé '{0}' est absent de l'alimentation."
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#, csharp-format
+msgid "Set a positive catalyst loading for reaction '{0}'."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#, csharp-format
+msgid "Select the mixture, vapor or liquid phase for reaction '{0}'."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#, csharp-format
+msgid "Reaction '{0}' returned a nonfinite rate."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
+msgid "A feed material stream isn't connected."
+msgstr "Aucun courant de matière d'alimentation n'est connecté."
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
+msgid "A product material stream isn't connected."
+msgstr "Aucun courant de matière de produit n'est connecté."
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+msgid "The calculated heat duty is not finite."
+msgstr ""
+
 #: engine/DWSIM.UnitOperations/Reactors/AnaerobicDigester.vb
 msgid "AnaerobicDigester: Organic Substrate compound not selected."
 msgstr "AnaerobicDigester: composé de substrat organique non sélectionné."
@@ -25052,10 +25403,22 @@ msgstr "Q métabolique"
 msgid "Time (d)"
 msgstr "Temps (d)"
 
+#: engine/DWSIM.UnitOperations/Reactors/AxialDispersionSolver.vb
+#, csharp-format
+msgid "The axial dispersion reactor did not converge after {0} iteration (residual {1:G4}). Check the reaction rates and refine the axial grid."
+msgid_plural "The axial dispersion reactor did not converge after {0} iterations (residual {1:G4}). Check the reaction rates and refine the axial grid."
+msgstr[0] ""
+msgstr[1] ""
+
 #: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
 #, csharp-format
 msgid "{0}: these compounds don't have an enthalpy of formation, so the heat of their reactions is wrong: {1}."
 msgstr "{0} : ces composés n'ont pas d'enthalpie de formation, la chaleur de leurs réactions est donc fausse : {1}."
+
+#: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
+#, csharp-format
+msgid "The rate script for reaction '{0}' failed."
+msgstr ""
 
 #: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
 msgid "Associated Python Script for Kinetics not found."
@@ -25336,10 +25699,6 @@ msgid "Isothermal"
 msgstr "Isotherme"
 
 #: engine/DWSIM.UnitOperations/Reactors/BioReactor.vb
-msgid "Adiabatic"
-msgstr "Adiabatique"
-
-#: engine/DWSIM.UnitOperations/Reactors/BioReactor.vb
 msgid "Defined Outlet Temperature"
 msgstr "Température de sortie définie"
 
@@ -25590,10 +25949,6 @@ msgstr "Pression de fonctionnement actuelle"
 msgid "Current Liquid Level"
 msgstr "Niveau de liquide actuel"
 
-#: engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
-msgid "Reactor Volume"
-msgstr "Volume du réacteur"
-
 #: engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb
 msgid "Available Height for Liquid"
 msgstr "Hauteur disponible pour le liquide"
@@ -25609,11 +25964,6 @@ msgstr "Initialise l'espace disponible du réacteur avec les informations du cou
 #: engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb engine/DWSIM.UnitOperations/UnitOperations/ComponentSeparator.vb engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb engine/DWSIM.UnitOperations/UnitOperations/Tank.vb engine/DWSIM.UnitOperations/UnitOperations/Vessel.vb
 msgid "Discards the current holdup at the next run step and builds it again as on a first run (see Initialize using Inlet Stream)."
 msgstr "Abandonne la rétention actuelle au prochain pas d'exécution et la reconstruit comme lors d'une première exécution (voir Initialiser avec le courant d'entrée)."
-
-#: engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
-#, csharp-format
-msgid "A base reactant isn't defined for reaction '{0}'."
-msgstr "Aucun réactif de base n'est défini pour la réaction '{0}'."
 
 #: engine/DWSIM.UnitOperations/Reactors/Conversion.vb
 #, csharp-format
@@ -25648,26 +25998,10 @@ msgstr "Chaleur ajoutée/retirée: {0} {1}"
 msgid "Reaction Conversions"
 msgstr "Conversions des réactions"
 
-#: engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
-msgid "Compound Conversions"
-msgstr "Conversions des composés"
-
 #: engine/DWSIM.UnitOperations/Reactors/Conversion.vb
 #, csharp-format
 msgid "Results Report for Conversion Reactor '{0}'"
 msgstr "Rapport de résultats du réacteur de conversion '{0}'"
-
-#: engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
-msgid "Calculation Mode"
-msgstr "Mode de calcul"
-
-#: engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
-msgid "Pressure Drop"
-msgstr "Perte de charge"
-
-#: engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb
-msgid "Outlet Temperature"
-msgstr "Température de sortie"
 
 #: engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "Heat Added/Removed"
@@ -25766,10 +26100,6 @@ msgstr "Coefficient global de transfert calculé: {0} W/m2.K"
 msgid "Residence Time: {0} {1}"
 msgstr "Temps de séjour: {0} {1}"
 
-#: engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
-msgid "Reaction Extents"
-msgstr "Avancements des réactions"
-
 #: engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "Reaction Rates"
 msgstr "Vitesses de réaction"
@@ -25790,10 +26120,6 @@ msgstr "Chaleur échangée"
 #: engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "Coolant Outlet Temperature"
 msgstr "Température de sortie du fluide de refroidissement"
-
-#: engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
-msgid "Heat Transfer Area"
-msgstr "Surface d'échange thermique"
 
 #: engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "Calculated Overall HTC"
@@ -26000,10 +26326,6 @@ msgid "Results Report for Plug Flow Reactor '{0}'"
 msgstr "Rapport de résultats du réacteur piston '{0}'"
 
 #: engine/DWSIM.UnitOperations/Reactors/PFR.vb
-msgid "Residence Time"
-msgstr "Temps de séjour"
-
-#: engine/DWSIM.UnitOperations/Reactors/PFR.vb
 msgid "Define the active length of this reactor."
 msgstr "Définissez la longueur active de ce réacteur."
 
@@ -26046,14 +26368,6 @@ msgid "The polymer product is not a standard compound."
 msgstr "Le produit polymère n'est pas un composé standard."
 
 #: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
-msgid "A feed material stream isn't connected."
-msgstr "Aucun courant de matière d'alimentation n'est connecté."
-
-#: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
-msgid "A product material stream isn't connected."
-msgstr "Aucun courant de matière de produit n'est connecté."
-
-#: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
 msgid "A monomer compound isn't selected."
 msgstr "Aucun composé monomère n'est sélectionné."
 
@@ -26068,11 +26382,6 @@ msgstr "Aucun composé de produit polymère n'est sélectionné."
 #: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
 msgid "Reactor volume must be greater than zero."
 msgstr "Le volume du réacteur doit être supérieur à zéro."
-
-#: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
-#, csharp-format
-msgid "Compound '{0}' is not present in the feed."
-msgstr "Le composé '{0}' est absent de l'alimentation."
 
 #: engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
 #, csharp-format
@@ -28514,10 +28823,6 @@ msgstr "Surface d'échange"
 #: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Cold Fluid Outlet Temperature"
 msgstr "Température de sortie du fluide froid"
-
-#: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
-msgid "Overall Heat Transfer Coefficient"
-msgstr "Coefficient global de transfert de chaleur"
 
 #: engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Outlet Vapor Fraction 1"

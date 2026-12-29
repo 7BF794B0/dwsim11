@@ -632,6 +632,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_CSTR:
                 case ObjectType.RCT_PFR:
+                case ObjectType.RCT_ADR:
                     break;
                 default:
                     return;
@@ -1006,6 +1007,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case Reactor_Equilibrium _:
                 case Reactor_CSTR _:
                 case Reactor_PFR _:
+                case Reactor_ADR _:
                     res.Issues.Add(new ImportIssue(ImportIssue.Levels.Warning, tag, "add the reactions and the reactor's specifications before solving"));
                     break;
             }
@@ -1099,6 +1101,9 @@ namespace DWSIM.Extensions.SolidCraft
                     break;
                 case Reactor_PFR pfr:
                     if (V("volume") is double vp && vp > 0) { pfr.Volume = vp; used.Add("volume"); }
+                    break;
+                case Reactor_ADR adr:
+                    if (V("volume") is double va && va > 0) { adr.Volume = va; used.Add("volume"); }
                     break;
             }
             if (used.Count == 0) return;

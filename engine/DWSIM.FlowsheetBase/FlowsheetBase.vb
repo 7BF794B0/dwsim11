@@ -711,6 +711,18 @@ Imports DWSIM.Localization
     ''' </summary>
     Private Function GetTranslatedString(text As String, translator As Global.DWSIM.Localization.Translator) As String
 
+        ' These reactor property IDs include a user-supplied compound or reaction name.
+        ' Translate the label as a whole and keep the original name and the persisted ID.
+        Const conversion As String = ": Conversion"
+        Const extent As String = ": Reaction Extent"
+        If text IsNot Nothing AndAlso text.EndsWith(conversion, StringComparison.Ordinal) Then
+            Dim compound = text.Substring(0, text.Length - conversion.Length)
+            Return If(translator Is L10n.Current, L10n.T("{0}: Conversion", compound), translator.T("{0}: Conversion", compound))
+        ElseIf text IsNot Nothing AndAlso text.EndsWith(extent, StringComparison.Ordinal) Then
+            Dim reaction = text.Substring(0, text.Length - extent.Length)
+            Return If(translator Is L10n.Current, L10n.T("{0}: Reaction Extent", reaction), translator.T("{0}: Reaction Extent", reaction))
+        End If
+
         If rm Is Nothing Then
             rm = New Resources.ResourceManager("DWSIM.FlowsheetBase.Strings", Assembly.GetExecutingAssembly())
         End If
@@ -1031,6 +1043,10 @@ Imports DWSIM.Localization
 
                 Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_PFR, x, y, tag,,, CreateConnected))
 
+            Case "Axial Dispersion Reactor", "Axial Dispersion Reactor (ADR)"
+
+                Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_ADR, x, y, tag,,, CreateConnected))
+
             Case "Continuous Stirred Tank Reactor (CSTR)"
 
                 Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_CSTR, x, y, tag,,, CreateConnected))
@@ -1198,6 +1214,7 @@ Imports DWSIM.Localization
          "Equilibrium Reactor",
          "Gibbs Reactor",
          "Plug-Flow Reactor (PFR)",
+         "Axial Dispersion Reactor",
          "Continuous Stirred Tank Reactor (CSTR)",
          "Heat Exchanger",
          "Shortcut Column",
@@ -1323,6 +1340,10 @@ Imports DWSIM.Localization
             Case "Plug-Flow Reactor (PFR)"
 
                 Return AddObject(ObjectType.RCT_PFR, 50, 50, objname)
+
+            Case "Axial Dispersion Reactor", "Axial Dispersion Reactor (ADR)"
+
+                Return AddObject(ObjectType.RCT_ADR, 50, 50, objname)
 
             Case "Continuous Stirred Tank Reactor (CSTR)"
 
@@ -2032,6 +2053,17 @@ Imports DWSIM.Localization
                 Dim myCOPFR As Reactor_PFR = New Reactor_PFR(myRpfr.Name, "ReatorPFR")
                 myCOPFR.GraphicObject = myRpfr
                 SimulationObjects.Add(myRpfr.Name, myCOPFR)
+
+            Case ObjectType.RCT_ADR
+
+                Dim adr As New ADRGraphic(mpx, mpy, 80, 30) With {
+                    .LineWidth = 2, .Fill = True, .Tag = If(tag = "", "ADR-" & objindex, tag)
+                }
+                gObj = adr
+                CheckTag(gObj)
+                adr.Name = If(id = "", "ADR-" & Guid.NewGuid().ToString(), id)
+                GraphicObjects.Add(adr.Name, adr)
+                SimulationObjects.Add(adr.Name, New Reactor_ADR(adr.Name, adr.Description) With {.GraphicObject = adr})
 
             Case ObjectType.HeatExchanger
 

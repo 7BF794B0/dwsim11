@@ -8,6 +8,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Axial Dispersion Reactor"
+msgstr "Реактор с продольной дисперсией"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Axial Dispersion Reactors"
+msgstr "Реакторы с продольной дисперсией"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Tubular reactor with axial mixing, kinetic reactions and Danckwerts boundary conditions."
+msgstr "Трубчатый реактор с продольным перемешиванием, кинетическими реакциями и граничными условиями Данквертса."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Concentration Profile"
+msgstr "Профиль концентраций"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Molar Flow Profile"
+msgstr "Профиль молярного расхода"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Temperature Profile"
+msgstr "Профиль температуры"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
+msgid "Pressure Profile"
+msgstr "Профиль давления"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Outlet"
+msgstr "Выход"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Dispersion Specification"
+msgstr "Способ задания дисперсии"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+msgid "Heat Duty"
+msgstr "Тепловая нагрузка"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Péclet Number"
+msgstr "Число Пекле"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs
+msgid "Convergence Tolerance"
+msgstr "Допуск сходимости"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Streams"
 msgstr "Потоки"
@@ -424,7 +472,7 @@ msgstr "Частичный"
 msgid "Heat Added/Removed"
 msgstr "Подведенное/отведенное тепло"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Outlet Temperature"
 msgstr "Температура на выходе"
 
@@ -768,7 +816,7 @@ msgstr "Извлечение компонента"
 msgid "Compound Fraction"
 msgstr "Доля компонента"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Temperature"
 msgstr "Температура"
 
@@ -2782,7 +2830,7 @@ msgstr "Пиковый сбрасываемый расход является н
 msgid "The lowest content and wall temperatures are what the material of the vessel and of the downstream piping must tolerate (MDMT); the wall lags the gas because the metal has thermal mass."
 msgstr "Наименьшие температуры содержимого и стенки должен выдерживать материал сосуда и трубопроводов ниже по потоку (MDMT); стенка отстает от газа, потому что металл обладает тепловой инерцией."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
 msgid "Pressure"
 msgstr "Давление"
 
@@ -3259,10 +3307,6 @@ msgstr "Допуск по погрешности"
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Max Iterations (Implicit)"
 msgstr "Макс. итераций (неявный)"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs
-msgid "Convergence Tolerance"
-msgstr "Допуск сходимости"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Minimum Step (ms)"
@@ -7136,7 +7180,7 @@ msgstr "Выбрать папку SolidCraft..."
 msgid "Add Dataset..."
 msgstr "Добавить набор данных..."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
 msgid "Solver"
 msgstr "Решатель"
 
@@ -7339,7 +7383,7 @@ msgstr "Параметры бинарного взаимодействия (kij 
 msgid "Pure-Compound PRSV2 Parameters (kappa1, kappa2, kappa3)"
 msgstr "Параметры PRSV2 чистых компонентов (kappa1, kappa2, kappa3)"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "General"
 msgstr "Общие"
 
@@ -9194,6 +9238,10 @@ msgstr "Сохранить систему единиц"
 msgid "Load System of Units"
 msgstr "Загрузить систему единиц"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/SimulationSetupShared.cs
+msgid "Diffusivity"
+msgstr "Коэффициент диффузии"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/SplashWindow.axaml
 msgid "This software is released under the terms of the GNU General Public License (GPL) version 3. See specific licenses for external components on the 'About' box."
 msgstr "Это программное обеспечение распространяется на условиях GNU General Public License (GPL) версии 3. Лицензии внешних компонентов см. в окне 'О программе'."
@@ -10231,6 +10279,130 @@ msgstr "Открыть инструмент кривых разгонки..."
 msgid "Open the column internals tool..."
 msgstr "Открыть инструмент внутренних устройств колонны..."
 
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Heat Exchange"
+msgstr "Теплообмен"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Temperature varies linearly from the feed to the specified outlet temperature."
+msgstr "Температура меняется линейно от температуры питания до заданной температуры на выходе."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Connect an energy stream and specify its heat duty. The duty is distributed evenly along the tube."
+msgstr "Подключите энергетический поток и задайте его тепловую нагрузку. Нагрузка распределяется равномерно по длине трубы."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Set the coolant temperature and heat transfer coefficient on the Heat Exchange tab."
+msgstr "На вкладке «Теплообмен» задайте температуру теплоносителя и коэффициент теплопередачи."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Reactor Volume"
+msgstr "Объем реактора"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Reactor Length"
+msgstr "Длина реактора"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Catalyst Loading"
+msgstr "Загрузка катализатора"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Catalyst Void Fraction"
+msgstr "Порозность слоя катализатора"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "The coolant temperature is constant along the tube."
+msgstr "Температура теплоносителя постоянна по длине трубы."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Coolant Temperature"
+msgstr "Температура теплоносителя"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Overall Heat Transfer Coefficient"
+msgstr "Общий коэффициент теплопередачи"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Calculate heat transfer area from tube dimensions"
+msgstr "Рассчитать площадь теплообмена по размерам трубы"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs
+msgid "Heat Transfer Area"
+msgstr "Площадь теплообмена"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Axial Sections"
+msgstr "Число секций по длине"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Maximum Iterations"
+msgstr "Максимальное число итераций"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "Catalyst"
+msgstr "Катализатор"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Reactor Conditions"
+msgstr "Параметры реактора"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Reactor Diameter"
+msgstr "Диаметр реактора"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Residence Time"
+msgstr "Время пребывания"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Inlet Péclet Number"
+msgstr "Число Пекле на входе"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Calculated Axial Dispersion Coefficient"
+msgstr "Расчетный коэффициент продольной дисперсии"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Solver Iterations"
+msgstr "Число итераций решателя"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Residual Norm"
+msgstr "Норма невязки"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Reaction Extents"
+msgstr "Степени полноты реакций"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Coefficient"
+msgstr "Коэффициент"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Axial Dispersion Coefficient"
+msgstr "Коэффициент продольной дисперсии"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Concentration"
+msgstr "Концентрация"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Molar Flow"
+msgstr "Молярный расход"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Axial Profile"
+msgstr "Профиль по длине"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "The first point is inside the reactor. Axial mixing can make it differ from the feed."
+msgstr "Первая точка находится внутри реактора. Из-за продольного перемешивания состав здесь может отличаться от состава питания."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Copy all profiles"
+msgstr "Копировать все профили"
+
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "The particulate compounds (cells, debris, solids) are recovered by Stokes settling over the effective Sigma; the other compounds keep the recovery fractions. The Sigma factor is the value at the reference speed (0 = at the bowl speed) and scales with the square of the speed."
 msgstr "Дисперсные компоненты (клетки, обломки, твердые частицы) извлекаются осаждением по Стоксу на эффективной Sigma; остальные компоненты сохраняют свои доли извлечения. Коэффициент Sigma — это значение при опорной скорости (0 = при скорости барабана), и он изменяется пропорционально квадрату скорости."
@@ -10339,10 +10511,6 @@ msgstr "Трансмембранное давление"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Operating Temperature"
 msgstr "Рабочая температура"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Residence Time"
-msgstr "Время пребывания"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Outlet Temperature (optional)"
@@ -10503,10 +10671,6 @@ msgstr "Маточный раствор"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Vapor (evaporated solvent)"
 msgstr "Пар (испаренный растворитель)"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
-msgid "Heat Duty"
-msgstr "Тепловая нагрузка"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Cellulose"
@@ -11833,10 +11997,6 @@ msgid "Sizing"
 msgstr "Расчет размеров"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "Catalyst"
-msgstr "Катализатор"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Reactive Compounds"
 msgstr "Реагирующие компоненты"
 
@@ -12041,10 +12201,6 @@ msgid "ODE Volume Step (0-1)"
 msgstr "Шаг по объему для ОДУ (0-1)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Catalyst Void Fraction"
-msgstr "Порозность слоя катализатора"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Catalyst Particle Sphericity"
 msgstr "Сферичность частиц катализатора"
 
@@ -12167,10 +12323,6 @@ msgstr "Относительная влажность осадка (доля)"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Filter Cycle Time (s)"
 msgstr "Время цикла фильтра (s)"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Maximum Iterations"
-msgstr "Максимальное число итераций"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Smoothing Factor"
@@ -13179,10 +13331,6 @@ msgid "Select..."
 msgstr "Выбрать..."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
-msgid "Pressure Profile"
-msgstr "Профиль давления"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
 msgid "Solve the pipe segment to see its profiles."
 msgstr "Выполните расчет участка трубопровода, чтобы увидеть его профили."
 
@@ -13302,6 +13450,18 @@ msgstr "Всего итераций"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Iterations without improvement"
 msgstr "Итераций без улучшения"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Define Outlet Temperature"
+msgstr "Задать температуру на выходе"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Specified Heat Duty"
+msgstr "Заданная тепловая нагрузка"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Non-Adiabatic Non-Isothermal"
+msgstr "Неадиабатический неизотермический"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Feed Roles"
@@ -13564,20 +13724,12 @@ msgid "Generate distribution cuts"
 msgstr "Создать фракции распределения"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Reactor Volume"
-msgstr "Объем реактора"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Reactor Headspace"
 msgstr "Газовое пространство реактора"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Reactor Pressure Drop"
 msgstr "Перепад давления в реакторе"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Reactor Diameter"
-msgstr "Диаметр реактора"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Catalyst Amount"
@@ -13598,10 +13750,6 @@ msgstr "Длина труб"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Tube Diameter"
 msgstr "Диаметр труб"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Catalyst Loading"
-msgstr "Загрузка катализатора"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Catalyst Particle Diameter"
@@ -13651,10 +13799,6 @@ msgstr "Материальный баланс (элементы)"
 msgid "Coolant Outlet Temperature"
 msgstr "Температура хладагента на выходе"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs
-msgid "Heat Transfer Area"
-msgstr "Площадь теплообмена"
-
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Calculated Overall HTC"
 msgstr "Расчетный общий коэф. теплопередачи"
@@ -13666,10 +13810,6 @@ msgstr "Сходимость"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Elements"
 msgstr "Элементы"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Heat Exchange"
-msgstr "Теплообмен"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Kinetics"

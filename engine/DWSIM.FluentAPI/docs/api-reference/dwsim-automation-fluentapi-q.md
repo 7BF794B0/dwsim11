@@ -174,6 +174,10 @@ Time: seconds → s.
 
 Time: seconds → s (int overload).
 
+### `SquareMetersPerSecond(double)`
+
+Diffusivity or axial dispersion coefficient in m²/s.
+
 ### `Watts(double)`
 
 Power: watt → kW.

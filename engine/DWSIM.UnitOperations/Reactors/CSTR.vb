@@ -556,15 +556,12 @@ Namespace Reactors
             Dim BC As String = "" 'Base Component of Reaction
             Dim ErrCode As String
 
-            'conversion factors for different basis other than molar concentrations
-            Dim convfactors As New Dictionary(Of String, Double)
-
             'scBC = stoichiometric coeff of the base comp
             'DHr = reaction heat (total)
             'Hr = reaction enthalpy
             'Hr0 = initial reactant enthalpy
             'Hp = products enthalpy
-            Dim scBC, DHr, Hr, Hr0, Hp, T, T0, P, P0, W, Q, QL, QS, QV, Qr, Rx, IErr, OErr As Double
+            Dim scBC, DHr, Hr, Hr0, Hp, T, T0, P, P0, W, Q, QL, QS, QV, Qr, IErr, OErr As Double
             Dim ReactorMode As EReactorMode = EReactorMode.SingleOutlet
             Dim dT, MaxChange As Double 'Time step in seconds; MaxChange = max relative change of a component
             Dim i, NIter As Integer
@@ -808,8 +805,6 @@ Namespace Reactors
                     BC = rxn.BaseReactant
                     scBC = Math.Abs(rxn.Components(BC).StoichCoeff)
 
-                    convfactors = Me.GetConvFactors(rxn, ims)
-
                     'Read component concentrations in phase of reaction 
 
                     C.Clear()
@@ -893,141 +888,8 @@ Namespace Reactors
 
                     End Select
 
-                    If rxn.ReactionKinetics = ReactionKinetics.Expression Then
-
-                        'calculate reaction constants
-
-                        If rxn.ReactionType = ReactionType.Kinetic Then
-
-                            Dim kxf, kxr As Double
-
-                            If rxn.ReactionKinFwdType = ReactionKineticType.Arrhenius Then
-
-                                kxf = rxn.A_Forward * Exp(-SystemsOfUnits.Converter.Convert(rxn.E_Forward_Unit, "J/mol", rxn.E_Forward) / (8.314 * T))
-
-                            Else
-
-                                SetExpressionVariable(GetExpressionContext(rxn.ID), "T",
-                                                      ims.Phases(0).Properties.temperature.GetValueOrDefault)
-
-                                kxf = GetCompiledExpression(rxn.ID, rxn.ReactionKinFwdExpression).Evaluate
-
-                            End If
-
-                            If rxn.ReactionKinRevType = ReactionKineticType.Arrhenius Then
-
-                                kxr = rxn.A_Reverse * Exp(-SystemsOfUnits.Converter.Convert(rxn.E_Reverse_Unit, "J/mol", rxn.E_Reverse) / (8.314 * T))
-
-                            Else
-
-                                SetExpressionVariable(GetExpressionContext(rxn.ID), "T",
-                                                      ims.Phases(0).Properties.temperature.GetValueOrDefault)
-
-                                kxr = GetCompiledExpression(rxn.ID, rxn.ReactionKinRevExpression).Evaluate
-
-                            End If
-
-                            If T < rxn.Tmin Or T > rxn.Tmax Then
-                                kxf = 0.0#
-                                kxr = 0.0#
-                            End If
-
-                            Dim rxf As Double = 1.0#
-                            Dim rxr As Double = 1.0#
-
-                            'kinetic expression
-                            For Each sb As ReactionStoichBase In rxn.Components.Values
-                                rxf *= (C(sb.CompName) * convfactors(sb.CompName)) ^ sb.DirectOrder
-                                rxr *= (C(sb.CompName) * convfactors(sb.CompName)) ^ sb.ReverseOrder
-                            Next
-
-                            'calculate total reaction rate (units of reaction definition)
-                            Rx = kxf * rxf - kxr * rxr
-
-                            'convert to internal SI units - RxiT: mol/s
-                            Rxi(rxn.ID) = SystemsOfUnits.Converter.ConvertToSI(rxn.VelUnit, Rx)
-                            RxiT.Add(rxn.ID, Rxi(rxn.ID) / scBC * Qr)
-
-                        ElseIf rxn.ReactionType = ReactionType.Heterogeneous_Catalytic Then
-
-                            If T < rxn.Tmin Or T > rxn.Tmax Then
-
-                                Rx = 0.0
-
-                            Else
-
-                                Dim numval, denmval As Double
-
-                                Dim context = GetExpressionContext(rxn.ID)
-
-                                SetExpressionVariable(context, "T", ims.Phases(0).Properties.temperature.GetValueOrDefault)
-
-                                Dim ir As Integer = 1
-                                Dim ip As Integer = 1
-
-                                For Each sb As ReactionStoichBase In rxn.Components.Values
-                                    If sb.StoichCoeff < 0 Then
-                                        SetExpressionVariable(context, "R" & ir.ToString, C(sb.CompName) * convfactors(sb.CompName))
-                                        ir += 1
-                                    ElseIf sb.StoichCoeff > 0 Then
-                                        SetExpressionVariable(context, "P" & ip.ToString, C(sb.CompName) * convfactors(sb.CompName))
-                                        ip += 1
-                                    End If
-                                Next
-
-                                numval = GetCompiledExpression(rxn.ID, rxn.RateEquationNumerator).Evaluate
-
-                                denmval = GetCompiledExpression(rxn.ID, rxn.RateEquationDenominator).Evaluate
-
-                                'calculate reaction rate & convert to internal SI units
-                                Rx = SystemsOfUnits.Converter.ConvertToSI(rxn.VelUnit, numval / denmval)
-
-                            End If
-
-                            Rxi(rxn.ID) = Rx
-                            'RxiT: mol/s
-                            RxiT.Add(rxn.ID, Rxi(rxn.ID) / scBC * CatalystAmount)
-
-                        End If
-
-                    Else
-
-                        ' python script
-                        Dim ir As Integer = 1
-                        Dim ip As Integer = 1
-                        Dim ine As Integer = 1
-
-                        Dim vars As New Dictionary(Of String, Double)
-                        Dim amounts As New Dictionary(Of String, Double)
-
-                        For Each sb As ReactionStoichBase In rxn.Components.Values
-                            If sb.StoichCoeff < 0 Then
-                                vars.Add("R" & ir.ToString, C(sb.CompName) * convfactors(sb.CompName))
-                                ir += 1
-                            ElseIf sb.StoichCoeff > 0 Then
-                                vars.Add("P" & ip.ToString, C(sb.CompName) * convfactors(sb.CompName))
-                                ip += 1
-                            ElseIf sb.StoichCoeff = 0 Then
-                                vars.Add("N" & ine.ToString, C(sb.CompName) * convfactors(sb.CompName))
-                                ine += 1
-                            End If
-                            amounts.Add(sb.CompName, C(sb.CompName) * convfactors(sb.CompName))
-                        Next
-
-                        Dim r = ProcessAdvancedKineticReactionRate(rxn.ScriptTitle, Me, rxn, T, P, vars, amounts)
-
-                        'calculate reaction rate & convert to internal SI units
-                        Rx = SystemsOfUnits.Converter.ConvertToSI(rxn.VelUnit, r)
-
-                        Rxi(rxn.ID) = Rx
-                        'RxiT: mol/s, with the same volume or catalyst amount as Ri below
-                        If rxn.ReactionType = ReactionType.Kinetic Then
-                            RxiT.Add(rxn.ID, Rxi(rxn.ID) / scBC * Qr)
-                        Else
-                            RxiT.Add(rxn.ID, Rxi(rxn.ID) / scBC * CatalystAmount)
-                        End If
-
-                    End If
+                    Rxi(rxn.ID) = EvaluateKineticRate(rxn, ims, C, T, P)
+                    RxiT.Add(rxn.ID, Rxi(rxn.ID) / scBC * If(rxn.ReactionType = ReactionType.Kinetic, Qr, CatalystAmount))
 
                     'calculate total compound production rates - Ri: mol/s
                     For Each sb As ReactionStoichBase In rxn.Components.Values

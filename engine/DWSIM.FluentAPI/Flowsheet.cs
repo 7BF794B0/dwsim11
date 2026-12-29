@@ -343,6 +343,10 @@ namespace DWSIM.Automation.FluentAPI
         public CSTRBuilder AddCSTR(string tag) => Make<Reactor_CSTR, CSTRBuilder>(ObjectType.RCT_CSTR, tag, (f, o) => new CSTRBuilder(f, o));
         /// <summary>Adds a PFR unit operation tagged <paramref name="tag"/> and returns its fluent builder.</summary>
         public PFRBuilder AddPFR(string tag) => Make<Reactor_PFR, PFRBuilder>(ObjectType.RCT_PFR, tag, (f, o) => new PFRBuilder(f, o));
+        /// <summary>Adds a steady-state axial dispersion reactor and returns its fluent builder.</summary>
+        public ADRBuilder AddAxialDispersionReactor(string tag) => Make<Reactor_ADR, ADRBuilder>(ObjectType.RCT_ADR, tag, (f, o) => new ADRBuilder(f, o));
+        /// <summary>Short form of <see cref="AddAxialDispersionReactor"/>.</summary>
+        public ADRBuilder AddADR(string tag) => AddAxialDispersionReactor(tag);
 
         /// <summary>
         /// Generic escape hatch for any unit operation in the <see cref="ObjectType"/> enum that

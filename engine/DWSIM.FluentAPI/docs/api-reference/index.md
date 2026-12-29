@@ -39,6 +39,7 @@ sections.
 ## `DWSIM.Automation.FluentAPI.Builders`
 
 - [`Builders.AbsorptionColumnBuilder`](dwsim-automation-fluentapi-builders-absorptioncolumnbuilder.md)
+- [`Builders.ADRBuilder`](dwsim-automation-fluentapi-builders-adrbuilder.md)
 - [`Builders.CSTRBuilder`](dwsim-automation-fluentapi-builders-cstrbuilder.md)
 - [`Builders.CauseAndEffectItemBuilder`](dwsim-automation-fluentapi-builders-causeandeffectitembuilder.md)
 - [`Builders.CauseAndEffectMatrixBuilder`](dwsim-automation-fluentapi-builders-causeandeffectmatrixbuilder.md)

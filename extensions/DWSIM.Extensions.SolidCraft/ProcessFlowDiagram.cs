@@ -658,7 +658,8 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.RCT_CSTR:
                 case ObjectType.RCT_Polymerization:
                     return Symbol.Cstr;
-                case ObjectType.RCT_PFR: return Symbol.Pfr;
+                case ObjectType.RCT_PFR:
+                case ObjectType.RCT_ADR: return Symbol.Pfr;
                 case ObjectType.Filter: return Symbol.Filter;
                 case ObjectType.ComponentSeparator:
                 case ObjectType.SolidSeparator:
@@ -1313,6 +1314,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.HeaterCooler:
                 case ObjectType.RCT_CSTR:
                 case ObjectType.RCT_PFR:
+                case ObjectType.RCT_ADR:
                 case ObjectType.RCT_Conversion:
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_Gibbs:

@@ -79,4 +79,48 @@ namespace DWSIM.Automation.FluentAPI.Builders
         /// <summary>Number of axial points in the profile (0 if not yet calculated).</summary>
         public int ProfilePointCount => Object.Profile?.Count ?? 0;
     }
+
+    /// <summary>Steady-state axial dispersion reactor. Choose either inlet Pe or Dax.</summary>
+    public sealed class ADRBuilder : ReactorBuilder<Reactor_ADR, ADRBuilder>
+    {
+        internal ADRBuilder(Flowsheet f, Reactor_ADR o) : base(f, o) { }
+
+        /// <summary>Sets the total bed volume.</summary>
+        public ADRBuilder WithVolume(Quantity volume) { Object.Volume = volume.SI; return this; }
+        /// <summary>Sets the tube length. Diameter follows from volume and length.</summary>
+        public ADRBuilder WithLength(Quantity length) { Object.Length = length.SI; return this; }
+        /// <summary>Sets the number of equal axial intervals.</summary>
+        public ADRBuilder WithSections(int sections) { Object.NumberOfSections = sections; return this; }
+        /// <summary>Sets the fluid fraction of the bed and catalyst mass per total bed volume.</summary>
+        public ADRBuilder WithCatalystBed(double voidFraction, double loadingKgPerCubicMeter)
+        {
+            Object.CatalystVoidFraction = voidFraction;
+            Object.CatalystLoading = loadingKgPerCubicMeter;
+            return this;
+        }
+        /// <summary>Connects the duty stream to the reactor's energy inlet.</summary>
+        public ADRBuilder ConnectEnergyFeed(EnergyStreamBuilder stream) => base.ConnectEnergyFeed(stream, 1);
+        /// <summary>Specifies the Péclet number at the inlet.</summary>
+        public ADRBuilder WithPecletNumber(double pe)
+        {
+            Object.DispersionMode = Reactor_ADR.DispersionSpecification.PecletNumber;
+            Object.PecletNumber = pe;
+            return this;
+        }
+        /// <summary>Specifies the axial dispersion coefficient. Zero gives plug flow.</summary>
+        public ADRBuilder WithAxialDispersionCoefficient(Quantity coefficient)
+        {
+            Object.DispersionMode = Reactor_ADR.DispersionSpecification.DispersionCoefficient;
+            Object.AxialDispersionCoefficient = coefficient.SI;
+            return this;
+        }
+        /// <summary>Axial position (m), temperature (K), pressure (Pa) and local compound data, starting just inside the inlet.</summary>
+        public List<System.Tuple<double, double, double, List<ProfileItem>>> Profile => Object.Profile;
+        /// <summary>Number of nodes in the last converged profile.</summary>
+        public int ProfilePointCount => Object.Profile.Count;
+        /// <summary>Inlet Péclet number after the last solve. Infinite in plug flow.</summary>
+        public double InletPecletNumber => Object.CalculatedPecletNumber;
+        /// <summary>Axial dispersion coefficient in m²/s after the last solve.</summary>
+        public double DispersionCoefficientM2PerSecond => Object.CalculatedDispersionCoefficient;
+    }
 }

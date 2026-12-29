@@ -7,6 +7,7 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using DWSIM.Interfaces;
 using DWSIM.Interfaces.Enums;
+using DWSIM.Localization;
 using DWSIM.SharedClasses.SystemsOfUnits;
 using DWSIM.Thermodynamics.BaseClasses;
 using DWSIM.Thermodynamics.PropertyPackages;
@@ -121,6 +122,7 @@ internal static class UnitSystemEditor
         ("Heat Capacity", UnitOfMeasure.heatCapacityCp, "heatCapacityCp"),
         ("Thermal Conductivity", UnitOfMeasure.thermalConductivity, "thermalConductivity"),
         ("Kinematic Viscosity", UnitOfMeasure.cinematic_viscosity, "cinematic_viscosity"),
+        (L10n.T("Diffusivity"), UnitOfMeasure.diffusivity, "diffusivity"),
         ("Dynamic Viscosity", UnitOfMeasure.viscosity, "viscosity"),
         ("Temperature Difference", UnitOfMeasure.deltaT, "deltaT"),
         ("Pressure Difference", UnitOfMeasure.deltaP, "deltaP"),

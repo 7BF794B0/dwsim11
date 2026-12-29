@@ -59,6 +59,9 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(fb.GetTranslatedString("PROP_MS_0"), Is.EqualTo("Temperatura"));
             Assert.That(fb.GetTranslatedString("PROP_MS_0", "en"), Is.EqualTo("Temperature"));
             Assert.That(fb.GetTranslatedString("PROP_MS_0", ""), Is.EqualTo("Temperatura"));
+            Assert.That(fb.GetTranslatedString("N-butane: Conversion", "ru"), Is.EqualTo("Конверсия N-butane"));
+            Assert.That(fb.GetTranslatedString("A/B: Reaction Extent", "ru"), Is.EqualTo("Степень полноты реакции A/B"));
+            Assert.That(fb.GetTranslatedString("N-butane: Conversion", "en"), Is.EqualTo("N-butane: Conversion"));
             // a key that the resources don't have comes back as it is
             Assert.That(fb.GetTranslatedString("not a key"), Is.EqualTo("not a key"));
         }

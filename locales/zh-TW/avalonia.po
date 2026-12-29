@@ -8,6 +8,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Axial Dispersion Reactor"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Axial Dispersion Reactors"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Tubular reactor with axial mixing, kinetic reactions and Danckwerts boundary conditions."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Concentration Profile"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Molar Flow Profile"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Temperature Profile"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
+msgid "Pressure Profile"
+msgstr "壓力剖面"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Outlet"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Dispersion Specification"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+msgid "Heat Duty"
+msgstr "熱負荷"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Péclet Number"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs
+msgid "Convergence Tolerance"
+msgstr "收斂容差"
+
 #: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Streams"
 msgstr "物流"
@@ -424,7 +472,7 @@ msgstr "部分"
 msgid "Heat Added/Removed"
 msgstr "加入/移出熱量"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Outlet Temperature"
 msgstr "出口溫度"
 
@@ -768,7 +816,7 @@ msgstr "組分回收率"
 msgid "Compound Fraction"
 msgstr "組分分數"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Avalonia/PsvSizingWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Temperature"
 msgstr "溫度"
 
@@ -2780,7 +2828,7 @@ msgstr "峰值洩放流量是本案例的洩放負荷；最高幹壁溫度用於
 msgid "The lowest content and wall temperatures are what the material of the vessel and of the downstream piping must tolerate (MDMT); the wall lags the gas because the metal has thermal mass."
 msgstr "內容物和壁面的最低溫度是容器及下游管道材料必須能夠承受的溫度（MDMT）；由於金屬具有熱質量，壁溫滯後於氣體溫度。"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/DepressurizationWindow.cs ui/DWSIM.UI.Desktop.Avalonia/HydratesWindow.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/MaterialStream/MaterialStreamAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
 msgid "Pressure"
 msgstr "壓力"
 
@@ -3255,10 +3303,6 @@ msgstr "誤差容限"
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Max Iterations (Implicit)"
 msgstr "最大迭代次數（隱式）"
-
-#: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs
-msgid "Convergence Tolerance"
-msgstr "收斂容差"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/DynamicsManagerPanel.cs
 msgid "Minimum Step (ms)"
@@ -7122,7 +7166,7 @@ msgstr "瀏覽SolidCraft資料夾..."
 msgid "Add Dataset..."
 msgstr "新增資料集..."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
 msgid "Solver"
 msgstr "求解器"
 
@@ -7325,7 +7369,7 @@ msgstr "二元交互參數（kij / kji）"
 msgid "Pure-Compound PRSV2 Parameters (kappa1, kappa2, kappa3)"
 msgstr "純組分PRSV2參數（kappa1, kappa2, kappa3）"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/PropertyPackageEditorWindow.cs ui/DWSIM.UI.Desktop.Avalonia/SimulationSettingsWindow.axaml ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ColumnEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ControllerEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "General"
 msgstr "常規"
 
@@ -9180,6 +9224,10 @@ msgstr "儲存單位制"
 msgid "Load System of Units"
 msgstr "載入單位制"
 
+#: ui/DWSIM.UI.Desktop.Avalonia/SimulationSetupShared.cs
+msgid "Diffusivity"
+msgstr ""
+
 #: ui/DWSIM.UI.Desktop.Avalonia/SplashWindow.axaml
 msgid "This software is released under the terms of the GNU General Public License (GPL) version 3. See specific licenses for external components on the 'About' box."
 msgstr "本軟體根據 GNU 通用公共許可證（GPL）第 3 版的條款釋出。外部元件的具體許可證請參見「關於」對話方塊。"
@@ -10213,6 +10261,130 @@ msgstr "開啟蒸餾曲線工具..."
 msgid "Open the column internals tool..."
 msgstr "開啟塔內件工具..."
 
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Heat Exchange"
+msgstr "換熱"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Temperature varies linearly from the feed to the specified outlet temperature."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Connect an energy stream and specify its heat duty. The duty is distributed evenly along the tube."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Set the coolant temperature and heat transfer coefficient on the Heat Exchange tab."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Reactor Volume"
+msgstr "反應器體積"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Reactor Length"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Catalyst Loading"
+msgstr "催化劑裝填量"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Catalyst Void Fraction"
+msgstr "催化劑空隙率"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "The coolant temperature is constant along the tube."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Coolant Temperature"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Overall Heat Transfer Coefficient"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Calculate heat transfer area from tube dimensions"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs
+msgid "Heat Transfer Area"
+msgstr "傳熱面積"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Axial Sections"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Maximum Iterations"
+msgstr "最大迭代次數"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
+msgid "Catalyst"
+msgstr "催化劑"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Reactor Conditions"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Reactor Diameter"
+msgstr "反應器直徑"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Residence Time"
+msgstr "停留時間"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Inlet Péclet Number"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Calculated Axial Dispersion Coefficient"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Solver Iterations"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Residual Norm"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Reaction Extents"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Coefficient"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Axial Dispersion Coefficient"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Concentration"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Molar Flow"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Axial Profile"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "The first point is inside the reactor. Axial mixing can make it differ from the feed."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Copy all profiles"
+msgstr ""
+
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "The particulate compounds (cells, debris, solids) are recovered by Stokes settling over the effective Sigma; the other compounds keep the recovery fractions. The Sigma factor is the value at the reference speed (0 = at the bowl speed) and scales with the square of the speed."
 msgstr "顆粒組分（細胞、碎片、固體）按有效 Sigma 通過斯托克斯沉降回收；其他組分保持其回收率。Sigma 因子是參考轉速下的數值（0 = 轉鼓轉速下），並與轉速的平方成比例變化。"
@@ -10321,10 +10493,6 @@ msgstr "跨膜壓力"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Operating Temperature"
 msgstr "操作溫度"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Residence Time"
-msgstr "停留時間"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Outlet Temperature (optional)"
@@ -10485,10 +10653,6 @@ msgstr "母液"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Vapor (evaporated solvent)"
 msgstr "蒸氣（蒸發的溶劑）"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
-msgid "Heat Duty"
-msgstr "熱負荷"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Cellulose"
@@ -11815,10 +11979,6 @@ msgid "Sizing"
 msgstr "尺寸設計"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
-msgid "Catalyst"
-msgstr "催化劑"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Reactive Compounds"
 msgstr "反應組分"
 
@@ -12023,10 +12183,6 @@ msgid "ODE Volume Step (0-1)"
 msgstr "ODE 體積步長 (0-1)"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Catalyst Void Fraction"
-msgstr "催化劑空隙率"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Catalyst Particle Sphericity"
 msgstr "催化劑顆粒球形度"
 
@@ -12149,10 +12305,6 @@ msgstr "濾餅相對溼度（分數）"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Filter Cycle Time (s)"
 msgstr "過濾週期時間 (s)"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/LogicalBlockEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Maximum Iterations"
-msgstr "最大迭代次數"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/GeneralAvalonia.cs
 msgid "Smoothing Factor"
@@ -13161,10 +13313,6 @@ msgid "Select..."
 msgstr "選擇..."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
-msgid "Pressure Profile"
-msgstr "壓力剖面"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PipeProfilesViewer.cs
 msgid "Solve the pipe segment to see its profiles."
 msgstr "請求解管段以檢視其剖面。"
 
@@ -13283,6 +13431,18 @@ msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Iterations without improvement"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Define Outlet Temperature"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Specified Heat Duty"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Non-Adiabatic Non-Isothermal"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
@@ -13546,20 +13706,12 @@ msgid "Generate distribution cuts"
 msgstr "生成分佈切割點"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Reactor Volume"
-msgstr "反應器體積"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Reactor Headspace"
 msgstr "反應器氣相空間"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Reactor Pressure Drop"
 msgstr "反應器壓降"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Reactor Diameter"
-msgstr "反應器直徑"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Catalyst Amount"
@@ -13580,10 +13732,6 @@ msgstr "管長"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Tube Diameter"
 msgstr "管徑"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Catalyst Loading"
-msgstr "催化劑裝填量"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Catalyst Particle Diameter"
@@ -13633,10 +13781,6 @@ msgstr "質量平衡（元素）"
 msgid "Coolant Outlet Temperature"
 msgstr "冷卻介質出口溫度"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs
-msgid "Heat Transfer Area"
-msgstr "傳熱面積"
-
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Calculated Overall HTC"
 msgstr "計算的總 HTC"
@@ -13648,10 +13792,6 @@ msgstr "收斂"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Elements"
 msgstr "元素"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
-msgid "Heat Exchange"
-msgstr "換熱"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Kinetics"

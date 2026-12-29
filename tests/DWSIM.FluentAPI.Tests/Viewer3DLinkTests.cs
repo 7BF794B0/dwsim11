@@ -474,6 +474,18 @@ namespace DWSIM.FluentAPI.Tests
         }
 
         [Test]
+        public void AxialDispersionReactorIsASingleTubeSizedFromItsBedVolumeAndLength()
+        {
+            var fs = Flowsheet.Create("ADR").WithCompound("Water").WithPropertyPackage(PropertyPackages.SteamTables);
+            fs.AddADR("ADR-1").WithLength(4.0.Meters()).WithVolume((Math.PI / 4).CubicMeters());
+            var item = PlantModelBuilder.Build(fs.Inner, "ADR").Equipment.Single(e => e.Tag == "ADR-1");
+            Assert.That(item.Properties["Tubes"], Is.EqualTo("1"));
+            Assert.That(item.Properties["Tube length (m)"], Is.EqualTo("4"));
+            Assert.That(item.Properties["Tube diameter (mm)"], Is.EqualTo("500"));
+            Assert.That(Palette.Entries.Any(e => e.Type.ToString() == "RCT_ADR"), Is.True);
+        }
+
+        [Test]
         public void ThePaletteCarriesTheIconsAndDescriptionsOfThe2DPalette()
         {
             var palette = Palette.ToJson();

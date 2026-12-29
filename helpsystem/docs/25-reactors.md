@@ -1,10 +1,12 @@
 # Reactors
 
-DWSIM’s reactor models solve systems of chemical reactions coupled with material and energy balances. Six reactor types are available, each suited to different classes of reactions and modeling needs:
+DWSIM’s reactor models solve systems of chemical reactions coupled with material and energy balances. Select a model according to the reaction data and the mixing pattern.
 
 - Continuous Stirred Tank Reactor (CSTR)
 
 - Plug Flow Reactor (PFR)
+
+- Axial Dispersion Reactor (ADR)
 
 - Gibbs Minimization Reactor
 
@@ -22,19 +24,19 @@ Equilibrium reactions are characterized by an equilibrium constant $K$ . The equ
 
 Conversion reactions are defined by the fractional conversion of a designated base reactant. The conversion can be a fixed value or a function of the system temperature. Conversion reactions are used exclusively in the Conversion reactor.
 
-Kinetic reactions are defined by rate expressions (typically power-law or Arrhenius forms). These reactions are supported by the CSTR and PFR reactors.
+Kinetic reactions are defined by rate expressions (typically power-law or Arrhenius forms). The CSTR, PFR and ADR support these reactions.
 
-Heterogeneous Catalytic reactions in DWSIM must obey the Langmuir–Hinshelwood mechanism, where compounds react over a solid catalyst surface. In this model, reaction rates are a function of catalyst amount (i.e. mol/kg cat.s). These reactions are supported by the PFR and CSTR reactors.
+Heterogeneous catalytic reactions in DWSIM use a Langmuir–Hinshelwood expression for reactions on a solid catalyst surface. The CSTR, PFR and ADR multiply the rate per unit catalyst mass by the catalyst mass.
 
 #### Kinetic Reactors
 
-DWSIM provides two kinetic reactor models for simulating systems governed by reaction rate expressions: the Continuous Stirred-Tank Reactor (CSTR) and the Plug Flow Reactor (PFR). Both support kinetic and heterogeneous catalytic reactions and can operate in multiple thermal modes.
+The CSTR assumes perfect mixing, the PFR assumes plug flow, and the ADR allows mixing along the tube. All three models support multiple thermal modes.
 
 ##### Overview {#overview-23}
 
 ###### Supported Reaction Types {#supported-reaction-types-.unnumbered}
 
-Both the CSTR and PFR support the following reaction types:
+The CSTR, PFR and ADR support the following reaction types.
 
 - Kinetic reactions: defined by forward and reverse rate constants and power-law concentration dependences.
 
@@ -42,7 +44,7 @@ Both the CSTR and PFR support the following reaction types:
 
 - Script-based kinetics: user-defined IronPython scripts that return the reaction rate given concentrations and temperature.
 
-Equilibrium and conversion reactions are not supported by these two reactor models; they are handled by the Equilibrium, Gibbs, and Conversion reactor unit operations.
+Use the Equilibrium, Gibbs or Conversion reactor for equilibrium or conversion calculations.
 
 ###### Reaction Rate Expressions {#reaction-rate-expressions-.unnumbered}
 
@@ -1200,7 +1202,63 @@ X_{i}=\frac{|\dot{n}_{i,\text{in}}-\dot{n}_{i,\text{out}}|}{\dot{n}_{i,\text{in}
 
 The PFR records concentration, temperature, and pressure at each volume step, producing axial profiles that can be visualized in the DWSIM graphical interface.
 
-##### Comparison of CSTR and PFR
+##### Axial Dispersion Reactor (ADR)
+
+Use the ADR for a steady tubular reactor in which material mixes along the flow direction. Axial mixing can carry product back toward the inlet. Each cross section has a single bulk temperature, pressure and overall composition.
+
+1. Add **Axial Dispersion Reactor** from **Reactors**. Connect one feed and one product stream.
+2. Select a set with active kinetic or heterogeneous catalytic reactions. The ADR evaluates these reactions simultaneously regardless of rank. Choose the mixture, vapor or liquid as the reaction phase. An absent phase contributes zero rate.
+3. Enter total bed volume $V$, length $L$ and the total pressure drop. Pressure falls linearly. For an empty tube leave the void fraction $\varepsilon$ at 1. For a packed bed enter the fluid fraction and the catalyst loading in mass per total bed volume.
+4. Choose **Péclet Number** to fix the mixing intensity relative to the feed, or **Coefficient** to fix $D_\mathrm{ax}$ in the selected diffusivity unit. The calculated value of each quantity appears in the results.
+
+###### Flow and boundary conditions
+
+The cross-sectional area is $A=V/L$. For local volumetric flow $Q$ the interstitial velocity is $u=Q/(\varepsilon A)$. The reported residence time is the inlet space time. With a specified inlet Péclet number, DWSIM recalculates $D_\mathrm{ax}$ each time the feed changes.
+
+$$
+\tau=\frac{\varepsilon V}{Q_\mathrm{in}},\qquad
+\mathrm{Pe}_\mathrm{in}=\frac{u_\mathrm{in} L}{D_\mathrm{ax}}
+=\frac{L^2}{\tau D_\mathrm{ax}}.
+$$
+
+The model uses one constant dispersion coefficient for all compounds and total enthalpy. Let $x=z/L$, $F_i$ be the local convective molar flow, and $J_i$ the net molar flow including dispersion. With $\mathrm{Pe}(x)=u(x)L/D_\mathrm{ax}$ the component balance is
+
+$$
+J_i=F_i-\frac{1}{\mathrm{Pe}(x)}\frac{dF_i}{dx},\qquad
+\frac{dJ_i}{dx}=\sum_j \nu_{ij} R_j(x).
+$$
+
+$R_j$ is the extent rate per unit $x$. DWSIM converts the local base-reactant rate to an extent rate using the absolute base stoichiometric coefficient. For homogeneous reactions the multiplier is $\varepsilon V$ times the phase fraction of the volumetric flow. For catalytic reactions it is the mass of catalyst in the bed. The property package calculates phase equilibrium at each node.
+
+This form also applies when the gas expands. For a mass-conserving reaction, the total mass flow is constant and $F_i$ is proportional to the mass fraction of component $i$. The local velocity enters through $\mathrm{Pe}(x)$. At constant volumetric flow the balance reduces to the usual convection–dispersion equation in concentrations.
+
+The [Danckwerts boundary conditions](https://public.websites.umich.edu/~elements/5e/18chap/Fogler_Web_Ch18_final.pdf#page=13) fix the incoming net flow and set the outgoing dispersive flux to zero.
+
+$$
+J_i(0)=F_{i,\mathrm{feed}},\qquad J_i(1)=F_i(1).
+$$
+
+The first profile point is inside the reactor, so its composition may differ from the feed. The final point gives the product. A smaller positive Pe increases mixing. A zero coefficient gives plug flow and the reported Pe is infinite.
+
+###### Thermal modes
+
+| Mode | Temperature or duty |
+|---|---|
+| Isothermic | The feed temperature is maintained throughout the tube. |
+| Adiabatic | The total enthalpy flow, including formation enthalpies, is conserved. |
+| Define Outlet Temperature | A linear temperature profile connects the feed to the specified outlet temperature. |
+| Specified Heat Duty | Connect an energy stream. Its duty is distributed evenly along the tube. Positive duty adds heat. |
+| Heat Exchange | The local heat input per unit $x$ is $U A_h(T_c-T)$. Specify constant coolant temperature $T_c$ and overall coefficient $U$. The heat transfer area $A_h$ can be specified or calculated as $\pi d L$ from the tube diameter $d$. |
+
+In the other four modes the optional energy stream receives the calculated duty. The ADR uses a single mixed stream at the outlet. It does not model transient operation, separate phase velocities or a varying coolant temperature.
+
+###### Checking a solution
+
+The solver uses a uniform grid with 50 sections by default and includes both ends in the profiles. It integrates the net flow balance by the trapezoidal rule and the dispersive correction backwards with exponential weights. A damped Newton iteration solves the coupled equations. The residual norm measures convergence on the current grid. Double the number of sections to check spatial accuracy, especially for fast reactions. **Copy all profiles** exports position, temperature, pressure, molar concentrations and molar flows as a tab-separated table.
+
+For an illustrative isothermal first-order reaction with constant volumetric flow and $k\tau=1.06915$, the conversion at $\mathrm{Pe}=10$ is about 62.55%. The complete-mixing and plug-flow limits are $k\tau/(1+k\tau)$ (51.67%) and $1-\exp(-k\tau)$ (65.67%).
+
+##### Comparison of CSTR, PFR and ADR
 
 
 
@@ -1208,26 +1266,26 @@ The PFR records concentration, temperature, and pressure at each volume step, pr
 
 
 
-| **Feature** | **CSTR** | **PFR** |
-|:---|:---|:---|
-| Mixing assumption | Perfectly mixed | No axial mixing |
-| Solution method | Pseudo-transient iteration | ODE integration over volume |
-| Spatial variation | None (uniform) | Along reactor length |
-| ODE solver options | N/A | 5 solvers available |
-| Two-outlet (V/L split) | Yes | No |
-| Headspace volume | Yes | No |
-| Dynamic mode | Yes | No |
-| Pressure drop | User-specified | Ergun / Beggs & Brill |
-| Catalyst specification | Total mass (kg) | Loading (kg m$^{-3}$) |
-| Axial profiles | N/A | T, P, composition vs. volume |
-| Heat exchange | $U\!\cdot\!A\!\cdot\!(T_c-T)$ | $U\!\cdot\!\delta A\!\cdot\!(T_c-T)$ per step |
-| Coolant flow configs | Const. $T_c$, co/counter-current | Const. $T_c$, co/counter-current |
-| Utility stream | Optional | Optional |
-| Wall thermal resistance | $1/U = 1/h_i +\delta_w/k_w + 1/h_o$ | Same |
-| Auto internal HTC | Stirred vessel (Nu $= C\,\text{Re}_{imp}^{2/3}\,\text{Pr}^{1/3}$) | Dittus–Boelter (tube side) |
-| Auto external HTC | Annular jacket (Dittus–Boelter) | Annular jacket (Dittus–Boelter) |
+| **Feature** | **CSTR** | **PFR** | **ADR** |
+|:---|:---|:---|:---|
+| Mixing assumption | Perfectly mixed | No axial mixing | Axial dispersion |
+| Solution method | Pseudo-transient iteration | ODE integration over volume | Boundary value problem, Newton iteration |
+| Spatial variation | None (uniform) | Along reactor length | Along reactor length |
+| ODE solver options | N/A | 5 solvers available | N/A |
+| Two-outlet (V/L split) | Yes | No | No |
+| Headspace volume | Yes | No | No |
+| Dynamic mode | Yes | Yes, for selected thermal modes | No |
+| Pressure drop | User-specified | Ergun / Beggs & Brill | Specified, linear |
+| Catalyst specification | Total mass (kg) | Loading (kg m$^{-3}$) | Loading (kg m$^{-3}$) and void fraction |
+| Axial profiles | N/A | T, P, composition vs. volume | T, P, molar concentrations and flows vs. length |
+| Heat exchange | $U\!\cdot\!A\!\cdot\!(T_c-T)$ | $U\!\cdot\!\delta A\!\cdot\!(T_c-T)$ per step | $U A_h (T_c-T)$ per unit $x$ |
+| Coolant flow configs | Const. $T_c$, co/counter-current | Const. $T_c$, co/counter-current | Constant $T_c$ |
+| Utility stream | Optional | Optional | No |
+| Wall thermal resistance | $1/U = 1/h_i +\delta_w/k_w + 1/h_o$ | Same | Included in the specified $U$ |
+| Auto internal HTC | Stirred vessel (Nu $= C\,\text{Re}_{imp}^{2/3}\,\text{Pr}^{1/3}$) | Dittus–Boelter (tube side) | No |
+| Auto external HTC | Annular jacket (Dittus–Boelter) | Annular jacket (Dittus–Boelter) | No |
 
-Table 6: Summary comparison of the CSTR and PFR models in DWSIM.
+Table 6. CSTR, PFR and ADR models in DWSIM.
 
 
 

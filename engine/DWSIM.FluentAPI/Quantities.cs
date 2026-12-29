@@ -110,6 +110,9 @@ namespace DWSIM.Automation.FluentAPI
         /// <summary>Length: inch → m.</summary>
         public static Quantity Inches(this double v) => new Quantity(v * 0.0254, "L");
 
+        /// <summary>Diffusivity or axial dispersion coefficient in m²/s.</summary>
+        public static Quantity SquareMetersPerSecond(this double v) => new Quantity(v, "Diffusivity");
+
         /// <summary>Volume: cubic meter → m³.</summary>
         public static Quantity CubicMeters(this double v) => new Quantity(v, "V");
         /// <summary>Volume: liter → m³.</summary>

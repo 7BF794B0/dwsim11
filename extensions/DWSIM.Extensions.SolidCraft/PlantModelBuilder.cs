@@ -338,11 +338,13 @@ namespace DWSIM.Extensions.SolidCraft
                     }
 
                 case ObjectType.RCT_PFR:
+                case ObjectType.RCT_ADR:
                     {
                         var pfr = obj as Reactor_PFR;
+                        var adr = obj as Reactor_ADR;
                         var n = Math.Max(1, pfr?.NumberOfTubes ?? 1);
-                        var l = (pfr?.Length ?? 1) * 1000;
-                        var dt = (pfr?.Diameter ?? 0.1) * 1000;
+                        var l = (pfr?.Length ?? adr?.Length ?? 1) * 1000;
+                        var dt = (pfr?.Diameter ?? adr?.Diameter ?? 0.1) * 1000;
                         EquipmentItem item;
                         if (n > 1)
                         {

@@ -194,6 +194,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     case ObjectType.RCT_Gibbs:
                     case ObjectType.RCT_CSTR:
                     case ObjectType.RCT_PFR:
+                    case ObjectType.RCT_ADR:
                         return Reactor(flowsheet, obj, tag, type);
                     case ObjectType.ComponentSeparator: return ComponentSeparator(obj, tag);
                     case ObjectType.OT_Adjust: return Adjust(obj, tag);
@@ -742,7 +743,8 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             var slots = new List<SpecificationSlot>();
 
             var setId = Text(obj, "ReactionSetID");
-            var active = ActiveReactions(flowsheet, setId);
+            var reactions = ActiveReactions(flowsheet, setId, type == ObjectType.RCT_ADR);
+            var active = reactions.Length;
             var gibbs = type == ObjectType.RCT_Gibbs;
 
             slots.Add(new SpecificationSlot(L10n.T("Reaction set"), "ReactionSetID", active, "", !gibbs, active > 0,
@@ -756,7 +758,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     slots.Add(new SpecificationSlot(L10n.T("Outlet temperature"), "OutletTemperature", tOut, "K", true, tOut.HasValue && tOut.Value > 0, ""));
                     break;
                 case "NonIsothermalNonAdiabatic":
-                    var duty = Num(obj, "DeltaQ");
+                    var duty = type == ObjectType.RCT_ADR ? EnergyInlet(obj, requireValue: true) : Num(obj, "DeltaQ");
                     slots.Add(new SpecificationSlot(L10n.T("Heat duty"), "DeltaQ", duty, "kW", true, duty.HasValue, L10n.T("Positive heats the reactor, negative cools it.")));
                     break;
                 case "HeatExchange":
@@ -764,6 +766,11 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     var tc = Num(obj, "CoolantInletTemperature");
                     slots.Add(new SpecificationSlot(L10n.T("Overall heat transfer coefficient"), "OverallHeatTransferCoefficient", ua, "W/[m2.K]", true, ua.HasValue && ua.Value > 0, ""));
                     slots.Add(new SpecificationSlot(L10n.T("Coolant inlet temperature"), "CoolantInletTemperature", tc, "K", true, tc.HasValue && tc.Value > 0, ""));
+                    if (type == ObjectType.RCT_ADR && Text(obj, "HeatExchangeAreaCalculationMode") == "UserSpecified")
+                    {
+                        var area = Num(obj, "HeatExchangeArea");
+                        slots.Add(new SpecificationSlot(L10n.T("Heat Transfer Area"), "HeatExchangeArea", area, "m2", true, area > 0, ""));
+                    }
                     break;
                 default:
                     slots.Add(new SpecificationSlot(L10n.T("Thermal mode"), "ReactorOperationMode", null, "", false, true,
@@ -778,14 +785,35 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                 slots.Add(new SpecificationSlot(L10n.T("Reactor volume"), "Volume", volume, "m3", true, volume.HasValue && volume.Value > 0, ""));
                 slots.Add(Optional("Headspace", "Headspace", Num(obj, "Headspace"), "m3", L10n.T("Vapour space above the liquid.")));
             }
-            else if (type == ObjectType.RCT_PFR)
+            else if (type == ObjectType.RCT_PFR || type == ObjectType.RCT_ADR)
             {
                 var volume = Num(obj, "Volume");
                 var length = Num(obj, "Length");
                 slots.Add(new SpecificationSlot(L10n.T("Reactor volume"), "Volume", volume, "m3", true, volume.HasValue && volume.Value > 0, ""));
                 slots.Add(new SpecificationSlot(L10n.T("Reactor length"), "Length", length, "m", true, length.HasValue && length.Value > 0,
                     L10n.T("Volume and length together fix the diameter.")));
-                slots.Add(Optional(L10n.T("Catalyst loading"), "CatalystLoading", Num(obj, "CatalystLoading"), "kg/m3", L10n.T("Read by heterogeneous kinetics only.")));
+                var loading = Num(obj, "CatalystLoading");
+                var catalystRequired = type == ObjectType.RCT_ADR && reactions.Any(r => r.ReactionType == ReactionType.Heterogeneous_Catalytic);
+                slots.Add(new SpecificationSlot(L10n.T("Catalyst loading"), "CatalystLoading", loading, "kg/m3",
+                    catalystRequired, !catalystRequired || loading > 0, L10n.T("Read by heterogeneous kinetics only.")));
+                if (type == ObjectType.RCT_ADR)
+                {
+                    var porosity = Num(obj, "CatalystVoidFraction");
+                    slots.Add(new SpecificationSlot(L10n.T("Catalyst Void Fraction"), "CatalystVoidFraction",
+                        porosity, "", true, porosity > 0 && porosity <= 1, L10n.T("Fraction of the reactor volume occupied by fluid. Use one for an empty tube.")));
+                    if (Text(obj, "DispersionMode") == "DispersionCoefficient")
+                    {
+                        var dax = Num(obj, "AxialDispersionCoefficient");
+                        slots.Add(new SpecificationSlot(L10n.T("Axial Dispersion Coefficient"), "AxialDispersionCoefficient",
+                            dax, "m2/s", true, dax.HasValue && dax.Value >= 0, L10n.T("Zero gives plug flow.")));
+                    }
+                    else
+                    {
+                        var pe = Num(obj, "PecletNumber");
+                        slots.Add(new SpecificationSlot(L10n.T("Péclet Number"), "PecletNumber", pe, "",
+                            true, pe.HasValue && pe.Value > 0, L10n.T("A smaller value means stronger axial mixing.")));
+                    }
+                }
             }
 
             slots.Add(Optional(L10n.T("Pressure drop"), "DeltaP", Num(obj, "DeltaP"), "Pa", L10n.T("0 by default.")));
@@ -794,23 +822,27 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             var note = kind == "Conversion" ? L10n.T("The conversion of each reaction is set on the reaction itself, in the reaction manager.")
                      : kind == "Equilibrium" ? L10n.T("The equilibrium constants come from the reactions; the reactor adds only the thermal mode.")
                      : kind == "Gibbs" ? L10n.T("Minimises Gibbs energy at the outlet temperature and pressure.")
+                     : kind == "ADR" ? L10n.T("The reaction rates, residence time and axial dispersion determine the conversion.")
                      : L10n.T("Kinetic reactor: the rate expressions on the reactions and the volume fix the conversion.");
 
             return new ObjectDegreesOfFreedom(tag, kind + " reactor", mode, true, slots, note);
         }
 
-        private static int ActiveReactions(IFlowsheet flowsheet, string setId)
+        internal static IReaction[] ActiveReactions(IFlowsheet flowsheet, string setId, bool kineticOnly)
         {
             try
             {
-                if (string.IsNullOrEmpty(setId)) return 0;
+                if (string.IsNullOrEmpty(setId)) return Array.Empty<IReaction>();
                 IReactionSet set;
-                if (!flowsheet.ReactionSets.TryGetValue(setId, out set) || set == null) return 0;
-                return set.Reactions.Values.Count(r => r.IsActive && flowsheet.Reactions.ContainsKey(r.ReactionID));
+                if (!flowsheet.ReactionSets.TryGetValue(setId, out set) || set == null) return Array.Empty<IReaction>();
+                return set.Reactions.Values.Where(r => r.IsActive && flowsheet.Reactions.ContainsKey(r.ReactionID))
+                    .Select(r => flowsheet.Reactions[r.ReactionID])
+                    .Where(r => !kineticOnly || r.ReactionType == ReactionType.Kinetic || r.ReactionType == ReactionType.Heterogeneous_Catalytic)
+                    .ToArray();
             }
             catch (Exception)
             {
-                return 0;
+                return Array.Empty<IReaction>();
             }
         }
 
@@ -889,7 +921,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
         }
 
         /// <summary>The duty the energy stream attached to a unit's energy inlet carries, if any.</summary>
-        private static double? EnergyInlet(ISimulationObject obj)
+        private static double? EnergyInlet(ISimulationObject obj, bool requireValue = false)
         {
             var flowsheet = FlowsheetOf(obj);
             foreach (var port in obj.GraphicObject.InputConnectors.Where(c => c.IsAttached && c.Type == ConType.ConEn))
@@ -900,6 +932,8 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                 if (!flowsheet.SimulationObjects.TryGetValue(connector.AttachedFrom.Name, out stream)) continue;
                 var energy = stream as IEnergyStream;
                 if (energy == null) continue;
+                // GetEnergyFlow() maps an unspecified duty to zero. An explicit zero is a valid specification.
+                if (requireValue) return Num(stream, "EnergyFlow");
                 try { return energy.GetEnergyFlow(); } catch (Exception) { return null; }
             }
             return null;

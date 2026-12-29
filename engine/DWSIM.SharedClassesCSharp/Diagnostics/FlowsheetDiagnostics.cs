@@ -200,7 +200,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             ObjectType.Tank, ObjectType.Vessel, ObjectType.TPVessel,
             ObjectType.ComponentSeparator, ObjectType.SolidSeparator, ObjectType.Filter,
             ObjectType.RCT_Conversion, ObjectType.RCT_Equilibrium, ObjectType.RCT_Gibbs, ObjectType.RCT_GibbsReaktoro,
-            ObjectType.RCT_CSTR, ObjectType.RCT_PFR, ObjectType.RCT_Polymerization,
+            ObjectType.RCT_CSTR, ObjectType.RCT_PFR, ObjectType.RCT_ADR, ObjectType.RCT_Polymerization,
             ObjectType.ShortcutColumn, ObjectType.DistillationColumn, ObjectType.AbsorptionColumn,
             ObjectType.RefluxedAbsorber, ObjectType.ReboiledAbsorber
         };
@@ -548,22 +548,21 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_CSTR:
                 case ObjectType.RCT_PFR:
+                case ObjectType.RCT_ADR:
                     break;
                 default:
                     return;
             }
 
             var setId = Text(obj, "ReactionSetID");
-            var active = 0;
-            try
+            if (DegreesOfFreedomAnalysis.ActiveReactions(flowsheet, setId, type == ObjectType.RCT_ADR).Length > 0) return;
+            if (type == ObjectType.RCT_ADR)
             {
-                IReactionSet set;
-                if (!string.IsNullOrEmpty(setId) && flowsheet.ReactionSets.TryGetValue(setId, out set) && set != null)
-                    active = set.Reactions.Values.Count(r => r.IsActive && flowsheet.Reactions.ContainsKey(r.ReactionID));
+                findings.Add(new Finding(FlowsheetCodes.ReactorNoReactions, DiagnosticSeverity.Blocker, tag,
+                    L10n.T("The axial dispersion reactor has no active kinetic or heterogeneous catalytic reactions."),
+                    L10n.T("Select a set with at least one active kinetic or heterogeneous catalytic reaction.")));
+                return;
             }
-            catch (Exception) { return; }
-
-            if (active > 0) return;
 
             findings.Add(new Finding(FlowsheetCodes.ReactorNoReactions, DiagnosticSeverity.Blocker, tag,
                 L10n.T("This reactor doesn't have an active reaction to compute, so it can only pass its feed through."),

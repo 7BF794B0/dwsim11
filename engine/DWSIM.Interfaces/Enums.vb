@@ -853,6 +853,8 @@ Namespace Enums.GraphicObjects
 
         GO_MarkdownText
 
+        RCT_ADR
+
     End Enum
 
     Public Enum ShapeIcon
@@ -879,6 +881,7 @@ Namespace Enums.GraphicObjects
         AbsorptionColumn
         ComponentSeparator
         OrificePlate
+        RCT_ADR
 
     End Enum
 

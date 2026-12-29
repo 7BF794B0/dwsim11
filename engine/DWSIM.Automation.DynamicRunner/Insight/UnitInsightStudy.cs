@@ -24,6 +24,7 @@ using System.Text;
 using DWSIM.Interfaces;
 using DWSIM.Interfaces.Enums;
 using DWSIM.Interfaces.Enums.GraphicObjects;
+using DWSIM.Localization;
 using DWSIM.SharedClasses.SystemsOfUnits;
 using DWSIM.Thermodynamics.PropertyPackages;
 using DWSIM.UnitOperations.Reactors;
@@ -110,6 +111,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_CSTR:
                 case ObjectType.RCT_PFR:
+                case ObjectType.RCT_ADR:
                 case ObjectType.ShortcutColumn:
                 case ObjectType.DistillationColumn:
                 case ObjectType.AbsorptionColumn:
@@ -162,6 +164,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                     case ObjectType.RCT_Gibbs:
                     case ObjectType.RCT_CSTR:
                     case ObjectType.RCT_PFR: ExplainReactor(ctx); break;
+                    case ObjectType.RCT_ADR: ExplainAxialDispersion(ctx); break;
                     case ObjectType.ShortcutColumn: ExplainShortcutColumn(ctx); break;
                     case ObjectType.DistillationColumn:
                     case ObjectType.AbsorptionColumn:
@@ -858,6 +861,44 @@ namespace DWSIM.Automation.DynamicRunner.Insight
         }
 
         // ------------------------------------------------------------------ reactors
+
+        private static void ExplainAxialDispersion(Ctx c)
+        {
+            var reactor = (Reactor_ADR)c.Obj;
+            c.R.Title = L10n.T("Axial Dispersion Reactor {0}", c.R.ObjectTag);
+            var feed = c.Inlets().FirstOrDefault();
+            if (feed == null || reactor.Profile.Count == 0)
+            {
+                c.Warn(L10n.T("Solve the flowsheet to obtain the axial profile."));
+                return;
+            }
+
+            var unit = c.Su.GetCurrentUnits(UnitOfMeasure.diffusivity);
+            c.Line(L10n.T("The fluid volume divided by the inlet volumetric flow gives a residence time of {0}.",
+                c.U(reactor.ResidenceTime, c.Su.time)));
+            if (reactor.CalculatedDispersionCoefficient == 0)
+                c.Line(L10n.T("With zero axial dispersion, the fluid enters the tube at the feed composition and follows plug flow."));
+            else
+            {
+                c.Line(L10n.T("The inlet Péclet number is {0} and the axial dispersion coefficient is {1} {2}.",
+                    c.N(reactor.CalculatedPecletNumber, "G6"), c.N(c.C(reactor.CalculatedDispersionCoefficient, unit), "G6"), unit));
+                c.Line(L10n.T("At the inlet, convection and dispersion together carry the feed flow of each compound. At the outlet the dispersive flux is zero."));
+            }
+            c.Line(L10n.T("The outlet temperature is {0} and the heat duty is {1}.", c.T(reactor.OutletTemperature), c.Q(reactor.DeltaQ.GetValueOrDefault())));
+
+            var label = L10n.T("Molar flow ({0})", c.Su.molarflow);
+            var table = Table(c, label, L10n.T("Compound"), L10n.T("Feed"), L10n.T("Inside the inlet"), L10n.T("Outlet"));
+            var plot = Chart(c, L10n.T("Molar Flow Profile"), L10n.T("Axial position ({0})", c.Su.distance), label);
+            var x = reactor.Profile.Select(p => c.C(p.Item1, c.Su.distance)).ToArray();
+            for (var i = 0; i < reactor.Profile[0].Item4.Count; i++)
+            {
+                var name = reactor.Profile[0].Item4[i].Compound;
+                var inlet = feed.Phases[0].Compounds[name].MolarFlow.GetValueOrDefault();
+                var y = reactor.Profile.Select(p => c.C(p.Item4[i].MolarFlow, c.Su.molarflow)).ToArray();
+                table.Rows.Add(new[] { name, c.N(c.C(inlet, c.Su.molarflow)), c.N(y.First()), c.N(y.Last()) });
+                Series(plot, name, x, y);
+            }
+        }
 
         private static void ExplainReactor(Ctx c)
         {

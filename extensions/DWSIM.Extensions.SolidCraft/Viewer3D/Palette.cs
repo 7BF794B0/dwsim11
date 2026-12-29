@@ -61,6 +61,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             ("Reactors", "Gibbs Reactor", ObjectType.RCT_Gibbs),
             ("Reactors", "CSTR", ObjectType.RCT_CSTR),
             ("Reactors", "PFR", ObjectType.RCT_PFR),
+            ("Reactors", "Axial Dispersion Reactor", ObjectType.RCT_ADR),
             ("Lines", "Pipe Segment", ObjectType.Pipe),
             ("Logical blocks", "Adjust", ObjectType.OT_Adjust),
             ("Logical blocks", "Specification", ObjectType.OT_Spec),
@@ -85,7 +86,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             { ObjectType.RefluxedAbsorber, "AbsorptionColumn" }, { ObjectType.ReboiledAbsorber, "AbsorptionColumn" },
             { ObjectType.ShortcutColumn, "ShortcutColumn" }, { ObjectType.RCT_Conversion, "Reactor_Conversion" },
             { ObjectType.RCT_Equilibrium, "Reactor_Equilibrium" }, { ObjectType.RCT_Gibbs, "Reactor_Gibbs" },
-            { ObjectType.RCT_CSTR, "Reactor_CSTR" }, { ObjectType.RCT_PFR, "Reactor_PFR" }, { ObjectType.Pipe, "Pipe" },
+            { ObjectType.RCT_CSTR, "Reactor_CSTR" }, { ObjectType.RCT_PFR, "Reactor_PFR" },
+            { ObjectType.RCT_ADR, "Reactor_ADR" }, { ObjectType.Pipe, "Pipe" },
             { ObjectType.OT_Adjust, "Adjust" }, { ObjectType.OT_Spec, "Spec" }, { ObjectType.OT_Recycle, "Recycle" },
             { ObjectType.OT_EnergyRecycle, "EnergyRecycle" }, { ObjectType.Controller_PID, "PIDController" },
         };

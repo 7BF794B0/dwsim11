@@ -383,7 +383,8 @@ namespace DWSIM.Extensions.SolidCraft
                     case ObjectType.RCT_Gibbs:
                     case ObjectType.RCT_GibbsReaktoro:
                     case ObjectType.RCT_CSTR:
-                    case ObjectType.RCT_PFR: return "ReactingChemicals";
+                    case ObjectType.RCT_PFR:
+                    case ObjectType.RCT_ADR: return "ReactingChemicals";
                     case ObjectType.Vessel:
                     case ObjectType.TPVessel: return "SeparatingByFlash";
                     case ObjectType.Tank: return "StoringInTank";
@@ -468,9 +469,10 @@ namespace DWSIM.Extensions.SolidCraft
                         }
                         break;
                     case "ReactingChemicals":
+                        var tubular = type == ObjectType.RCT_PFR || type == ObjectType.RCT_ADR;
                         step.Data("Method", Enum("Process/Enumerations.ReactionProcessType." +
-                            (type == ObjectType.RCT_CSTR ? "Tank" : type == ObjectType.RCT_PFR ? "Tubular" : "Unspecified")));
-                        var volume = type == ObjectType.RCT_CSTR || type == ObjectType.RCT_PFR ? Num(unit, "Volume") : null;
+                            (type == ObjectType.RCT_CSTR ? "Tank" : tubular ? "Tubular" : "Unspecified")));
+                        var volume = type == ObjectType.RCT_CSTR || tubular ? Num(unit, "Volume") : null;
                         if (volume > 0) Put("Volume", "VolumeUnit.MetreCubed", volume);
                         break;
                     case "RegulatingFlow":

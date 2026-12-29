@@ -724,6 +724,7 @@ public partial class FlowsheetView : UserControl
         "Continuous Stirred Tank Reactor (CSTR)" => ObjectType.RCT_CSTR,
         "PFR Reactor"          => ObjectType.RCT_PFR,
         "Plug-Flow Reactor (PFR)" => ObjectType.RCT_PFR,
+        "Axial Dispersion Reactor" => ObjectType.RCT_ADR,
         "Conversion Reactor"   => ObjectType.RCT_Conversion,
         "Equilibrium Reactor"  => ObjectType.RCT_Equilibrium,
         "Gibbs Reactor"        => ObjectType.RCT_Gibbs,
@@ -901,6 +902,7 @@ public partial class FlowsheetView : UserControl
             case "Reactor_Gibbs": return ObjectType.RCT_Gibbs;
             case "Reactor_CSTR": return ObjectType.RCT_CSTR;
             case "Reactor_PFR": return ObjectType.RCT_PFR;
+            case "Reactor_ADR": return ObjectType.RCT_ADR;
             case "Reactor_Polymerization": return ObjectType.RCT_Polymerization;
             case "Reactor_ReaktoroGibbs": return ObjectType.RCT_GibbsReaktoro;
             case "SolidsSeparator": return ObjectType.SolidSeparator;
@@ -3332,7 +3334,7 @@ public partial class FlowsheetView : UserControl
                     ("Separators", new[] { "Flash Vessel", "Distillation Column" }),
                     ("Mixers/Splitters", new[] { "Mixer", "Splitter" }),
                     ("Heat Exchangers", new[] { "Heater", "Cooler", "Heat Exchanger" }),
-                    ("Reactors", new[] { "Conversion Reactor", "Equilibrium Reactor", "Gibbs Reactor" }),
+                    ("Reactors", new[] { "Conversion Reactor", "Equilibrium Reactor", "Gibbs Reactor", "Axial Dispersion Reactor" }),
                     ("Logical", new[] { "Recycle", "Adjust", "Spec" }),
                 };
                 foreach (var (catHeader, items) in categories)
@@ -3557,7 +3559,7 @@ public partial class FlowsheetView : UserControl
         ("Mixers/Splitters",  new[] { "Mixer", "Splitter" }),
         ("Heat Exchangers",   new[] { "Heater", "Cooler", "Heat Exchanger" }),
         ("Columns",           new[] { "Distillation Column", "Absorption Column", "Refluxed Absorber", "Reboiled Absorber" }),
-        ("Reactors",          new[] { "Conversion Reactor", "Equilibrium Reactor", "Gibbs Reactor", "PFR Reactor", "CSTR Reactor" }),
+        ("Reactors",          new[] { "Conversion Reactor", "Equilibrium Reactor", "Gibbs Reactor", "PFR Reactor", "CSTR Reactor", "Axial Dispersion Reactor" }),
         ("Solids",            new[] { "Filter" }),
         ("Logical",           new[] { "Recycle", "Energy Recycle", "Adjust", "Spec", "PID Controller", "Switch", "Input" }),
         ("Other",             new[] { "Text Block", "Property Table", "Chart Object", "Spreadsheet Table", "Master Table" }),

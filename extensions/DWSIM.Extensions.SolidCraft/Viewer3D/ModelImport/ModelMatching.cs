@@ -141,6 +141,7 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D.ModelImport
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_CSTR:
                 case ObjectType.RCT_PFR:
+                case ObjectType.RCT_ADR:
                 case ObjectType.RCT_GibbsReaktoro: return "reactor";
                 case ObjectType.Filter:
                 case ObjectType.ComponentSeparator:

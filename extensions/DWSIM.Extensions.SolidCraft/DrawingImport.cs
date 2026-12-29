@@ -600,7 +600,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case "Relief": return new[] { "ReliefValve", "Valve" };
                 case "Reactor": return new[] { "RCT_Conversion", "RCT_Equilibrium", "RCT_Gibbs" };
                 case "Cstr": return new[] { "RCT_CSTR", "RCT_Conversion" };
-                case "Pfr": return new[] { "RCT_PFR", "RCT_Conversion" };
+                case "Pfr": return new[] { "RCT_PFR", "RCT_ADR", "RCT_Conversion" };
                 case "Filter": return new[] { "Filter", "ComponentSeparator" };
                 case "Separator": return new[] { "ComponentSeparator", "Vessel" };
                 case "Pipe": return new[] { "Pipe" };

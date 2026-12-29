@@ -56,7 +56,7 @@ var rxn = fs.DefineKineticReaction(
     "R-Kin",
     stoichiometry, directOrders, reverseOrders,
     baseCompound: "Methane", phase: "Vapor",
-    basis: "Activity", amountUnits: "mol/L", rateUnits: "mol/[L.min]",
+    basis: "Molar Concentration", amountUnits: "mol/L", rateUnits: "mol/[L.min.]",
     aForward: 1.0e10, eForward: 80_000);
 fs.ReactionSet("Kinetic").Add(rxn);
 
@@ -94,3 +94,61 @@ call limit for that reactor.
 var pfr = fs.AddPFR("PFR-1").WithVolume(1.0.CubicMeters()).Object;
 pfr.MaximumOdeSolverCalls = 20_000;
 ```
+
+## Axial dispersion reactor (ADR)
+
+`AddAxialDispersionReactor(tag)` and `AddADR(tag)` create the same steady-state
+tubular reactor. Specify the total bed volume, length and either the inlet
+Péclet number or a constant axial dispersion coefficient. Lower Péclet numbers
+give stronger backmixing.
+
+The following illustrative first-order isomerization gives about 62.55%
+conversion at Pe = 10. The rate constant is an example value.
+
+```csharp
+using System;
+using System.Collections.Generic;
+using DWSIM.Automation.FluentAPI;
+
+const string a = "N-butane", b = "Isobutane";
+var fs = Flowsheet.Create().WithCompounds(a, b).WithPropertyPackage(PropertyPackages.Raoult);
+var rxn = fs.DefineKineticReaction("Isomerization",
+    new Dictionary<string, double> { [a] = -1, [b] = 1 },
+    new Dictionary<string, double> { [a] = 1, [b] = 0 },
+    new Dictionary<string, double> { [a] = 0, [b] = 0 },
+    a, "Vapor", "Molar Concentration", "mol/m3", "mol/[m3.s]", 0.1, 0);
+var reactions = fs.ReactionSet("DefaultSet").Add(rxn);
+var feed = fs.AddMaterialStream("Feed").At(450.Kelvin(), 1.Bar())
+    .WithMolarFlow(1.MolPerSecond()).WithComposition(c => c.Mole(a, 1));
+var adr = fs.AddADR("ADR-1").Isothermal().WithReactionSet(reactions)
+    .WithVolume(0.4.CubicMeters()).WithLength(2.0.Meters())
+    .WithPecletNumber(10).WithSections(80)
+    .ConnectFeed(feed).ConnectProduct(fs.AddMaterialStream("Product"))
+    .ConnectEnergyFeed(fs.AddEnergyStream("Duty"));
+fs.AutoLayout().Solve();
+Console.WriteLine(adr.Object.ComponentConversions[a]);
+Console.WriteLine(adr.DispersionCoefficientM2PerSecond);
+fs.AddChart("Profile", 500, 100).ForObject("ADR-1", "Molar Flow Profile");
+fs.Save("ADR.dwxml", compressed: false);
+```
+
+Use `adr.WithAxialDispersionCoefficient(0.01.SquareMetersPerSecond())` to
+switch to a fixed coefficient, then call `fs.Solve()` again. Zero gives
+plug flow. With a fixed inlet Pe, the coefficient is recalculated when
+the feed changes. `adr.InletPecletNumber` returns the resulting Pe.
+
+For heterogeneous catalytic reactions, call `WithCatalystBed(voidFraction,
+loadingKgPerCubicMeter)`. The void fraction multiplies the bed volume when
+computing the residence time. The catalyst loading refers to total bed volume.
+All active kinetic and heterogeneous catalytic reactions run simultaneously.
+
+The energy stream connects to port 1. In `NonIsothermalNonAdiabatic` mode it
+supplies the specified duty. In other modes the stream is optional and receives
+the calculated duty. `HeatExchange` uses a constant coolant temperature.
+
+`adr.Profile` holds one tuple per node, including both ends. Each tuple contains
+position in m, temperature in K, pressure in Pa and the local compound data.
+The first point is just inside the tube. Its composition can differ from the
+feed under the Danckwerts inlet condition. `adr.Object.ReactionExtents` gives
+integrated extents in mol/s by reaction ID. Double the number of sections
+to check that the outlet and profile are insensitive to the grid.

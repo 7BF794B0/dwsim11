@@ -366,6 +366,77 @@ Namespace Reactors
 
         End Function
 
+        ''' <summary>
+        ''' Local rate of base reactant consumption in mol/(m³ s) or mol/(kg catalyst s).
+        ''' The calling reactor supplies the concentrations in mol/m³ and applies its own
+        ''' phase volume, catalyst amount and stoichiometric coefficients.
+        ''' </summary>
+        Protected Function EvaluateKineticRate(rxn As Reaction, stream As IMaterialStream,
+                                               concentrations As Dictionary(Of String, Double),
+                                               temperature As Double, pressure As Double) As Double
+            Dim factors = GetConvFactors(rxn, stream)
+            Dim script = rxn.ReactionKinetics = ReactionKinetics.PythonScript
+            Dim rate As Double
+            If Not script AndAlso rxn.ReactionType = ReactionType.Kinetic Then
+                Dim forward, reverse As Double
+                If rxn.ReactionKinFwdType = ReactionKineticType.Arrhenius Then
+                    forward = rxn.A_Forward * Math.Exp(-SystemsOfUnits.Converter.Convert(rxn.E_Forward_Unit, "J/mol", rxn.E_Forward) / (8.314 * temperature))
+                Else
+                    SetExpressionVariable(GetExpressionContext(rxn.ID), "T", stream.Phases(0).Properties.temperature.GetValueOrDefault())
+                    forward = GetCompiledExpression(rxn.ID, rxn.ReactionKinFwdExpression).Evaluate()
+                End If
+                If rxn.ReactionKinRevType = ReactionKineticType.Arrhenius Then
+                    reverse = rxn.A_Reverse * Math.Exp(-SystemsOfUnits.Converter.Convert(rxn.E_Reverse_Unit, "J/mol", rxn.E_Reverse) / (8.314 * temperature))
+                Else
+                    SetExpressionVariable(GetExpressionContext(rxn.ID), "T", stream.Phases(0).Properties.temperature.GetValueOrDefault())
+                    reverse = GetCompiledExpression(rxn.ID, rxn.ReactionKinRevExpression).Evaluate()
+                End If
+                If temperature < rxn.Tmin OrElse temperature > rxn.Tmax Then
+                    forward = 0.0
+                    reverse = 0.0
+                End If
+                Dim directProduct = 1.0, reverseProduct = 1.0
+                For Each term In rxn.Components.Values
+                    Dim amount = concentrations(term.CompName) * factors(term.CompName)
+                    directProduct *= amount ^ term.DirectOrder
+                    reverseProduct *= amount ^ term.ReverseOrder
+                Next
+                rate = forward * directProduct - reverse * reverseProduct
+            Else
+                If Not script AndAlso (temperature < rxn.Tmin OrElse temperature > rxn.Tmax) Then Return 0.0
+                Dim variables As New Dictionary(Of String, Double)
+                Dim amounts As New Dictionary(Of String, Double)
+                Dim reactants = 0, products = 0, inerts = 0
+                For Each term In rxn.Components.Values
+                    Dim value = concentrations(term.CompName) * factors(term.CompName)
+                    amounts.Add(term.CompName, value)
+                    If term.StoichCoeff < 0 Then
+                        reactants += 1
+                        variables.Add("R" & reactants, value)
+                    ElseIf term.StoichCoeff > 0 Then
+                        products += 1
+                        variables.Add("P" & products, value)
+                    Else
+                        inerts += 1
+                        variables.Add("N" & inerts, value)
+                    End If
+                Next
+                If script Then
+                    rate = ProcessAdvancedKineticReactionRate(rxn.ScriptTitle, Me, rxn, temperature, pressure, variables, amounts)
+                    If rate = Double.MinValue Then Throw New InvalidOperationException(L10n.T("The rate script for reaction '{0}' failed.", rxn.Name))
+                Else
+                    Dim context = GetExpressionContext(rxn.ID)
+                    SetExpressionVariable(context, "T", stream.Phases(0).Properties.temperature.GetValueOrDefault())
+                    For Each variable In variables
+                        SetExpressionVariable(context, variable.Key, variable.Value)
+                    Next
+                    rate = GetCompiledExpression(rxn.ID, rxn.RateEquationNumerator).Evaluate() /
+                           GetCompiledExpression(rxn.ID, rxn.RateEquationDenominator).Evaluate()
+                End If
+            End If
+            Return SystemsOfUnits.Converter.ConvertToSI(rxn.VelUnit, rate)
+        End Function
+
         Private scope As ScriptScope
         Private engine As ScriptEngine
 

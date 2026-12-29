@@ -26,13 +26,8 @@ namespace DWSIM.UI.Desktop.Editors
     /// Reactor editors, laid out as the Windows forms do. The conversion, equilibrium and Gibbs
     /// reactors share EditingForm_ReactorConvEqGibbs; the CSTR and the PFR have one each.
     /// </summary>
-    public static class ReactorEditors
+    public static partial class ReactorEditors
     {
-
-        private static readonly List<string> Modes = new List<string>
-        {
-            "Isothermic", "Adiabatic", "Define Outlet Temperature"
-        };
 
         private static readonly OperationMode[] ModeOrder =
         {
@@ -584,8 +579,8 @@ namespace DWSIM.UI.Desktop.Editors
                 (dd, e) =>
                 {
                     if (dd.SelectedIndex < 0 || dd.SelectedIndex >= sets.Count) return;
+                    flowsheet.RegisterSnapshot(SnapshotType.ObjectData, reactor);
                     reactor.ReactionSetID = sets[dd.SelectedIndex].ID;
-                    panel.OnAfterEdit?.Invoke();
                 });
 
             // the Gibbs reactor takes every compound into account, not a reaction set
@@ -597,20 +592,21 @@ namespace DWSIM.UI.Desktop.Editors
         /// and the PFR carry are appended in the order their Windows forms add them.
         /// </summary>
         private static UnitOpEditorRows.ValueRow AddOperationModeRows(Reactor reactor,
-            AvaloniaEditorPanel panel, bool nonAdiabatic = false, bool heatExchange = false)
+            AvaloniaEditorPanel panel, bool nonAdiabatic = false, bool heatExchange = false, Action modeChanged = null)
         {
-            var modes = new List<string>(Modes);
+            var modes = new List<string> { L10n.T("Isothermic"), L10n.T("Adiabatic"), L10n.T("Define Outlet Temperature") };
             var order = new List<OperationMode>(ModeOrder);
 
             if (nonAdiabatic)
             {
-                modes.Add("Non-Adiabatic Non-Isothermal");
+                modes.Add(reactor is DWSIM.UnitOperations.Reactors.Reactor_ADR
+                    ? L10n.T("Specified Heat Duty") : L10n.T("Non-Adiabatic Non-Isothermal"));
                 order.Add(OperationMode.NonIsothermalNonAdiabatic);
             }
 
             if (heatExchange)
             {
-                modes.Add("Heat Exchange");
+                modes.Add(L10n.T("Heat Exchange"));
                 order.Add(OperationMode.HeatExchange);
             }
 
@@ -629,9 +625,10 @@ namespace DWSIM.UI.Desktop.Editors
                 Math.Max(0, order.IndexOf(reactor.ReactorOperationMode)), (dd, e) =>
                 {
                     if (dd.SelectedIndex < 0 || dd.SelectedIndex >= order.Count) return;
+                    reactor.GetFlowsheet().RegisterSnapshot(SnapshotType.ObjectData, reactor);
                     reactor.ReactorOperationMode = order[dd.SelectedIndex];
                     Apply();
-                    panel.OnAfterEdit?.Invoke();
+                    modeChanged?.Invoke();
                 });
 
             outletT = panel.CreateAndAddValueUnitRow(reactor, "Outlet Temperature",

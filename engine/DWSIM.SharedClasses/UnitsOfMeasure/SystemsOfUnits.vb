@@ -431,8 +431,10 @@ Namespace SystemsOfUnits
                     Return heatCapacityCp
                 Case Enums.UnitOfMeasure.thermalConductivity
                     Return thermalConductivity
-                Case Enums.UnitOfMeasure.cinematic_viscosity, Enums.UnitOfMeasure.diffusivity
+                Case Enums.UnitOfMeasure.cinematic_viscosity
                     Return cinematic_viscosity
+                Case Enums.UnitOfMeasure.diffusivity
+                    Return If(String.IsNullOrEmpty(diffusivity), "m2/s", diffusivity)
                 Case Enums.UnitOfMeasure.viscosity
                     Return viscosity
                 Case Enums.UnitOfMeasure.deltaP

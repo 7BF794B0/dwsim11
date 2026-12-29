@@ -905,6 +905,8 @@ Public Module General
                 Return "Gibbs Reactors"
             Case GraphicObjects.ObjectType.RCT_PFR
                 Return "PFRs"
+            Case GraphicObjects.ObjectType.RCT_ADR
+                Return "Axial Dispersion Reactors"
             Case GraphicObjects.ObjectType.ReboiledAbsorber
                 Return "Reboiled Absorbers"
             Case GraphicObjects.ObjectType.RefluxedAbsorber

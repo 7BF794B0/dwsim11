@@ -43,7 +43,7 @@ instantiation, see [Property Packages](property-packages.md).
 |---|---|
 | Core | `AddMixer`, `AddSplitter`, `AddHeater`, `AddCooler`, `AddPump`, `AddCompressor`, `AddExpander`, `AddValve`, `AddPipe`, `AddHeatExchanger`, `AddComponentSeparator`, `AddTank`, `AddSeparator`, `AddOrificePlate`, `AddFilter`, `AddSolidsSeparator` |
 | Columns | `AddShortcutColumn`, `AddDistillationColumn`, `AddAbsorptionColumn` |
-| Reactors | `AddConversionReactor`, `AddEquilibriumReactor`, `AddGibbsReactor`, `AddCSTR`, `AddPFR`, `AddReaktoroGibbsReactor` |
+| Reactors | `AddConversionReactor`, `AddEquilibriumReactor`, `AddGibbsReactor`, `AddCSTR`, `AddPFR`, `AddAxialDispersionReactor` (`AddADR`), `AddReaktoroGibbsReactor` |
 | Bioprocess (free) | `AddBioReactor`, `AddAnaerobicDigester`, `AddCFBFastPyrolysisReactor`, `AddPretreatmentReactor`, `AddBiogasUpgrader`, `AddCellLysis`, `AddCentrifuge`, `AddChromatographyColumn`, `AddCrossflowUF`, `AddCrystallizer` |
 | Refining (Plus) | `AddAlkylation`, `AddAmineTreater`, `AddBlender`, `AddClausSRU`, `AddCoker`, `AddFCC`, `AddHydrocracker`, `AddHDS`, `AddIsomerization`, `AddReformer`, `AddShortcutCDU` |
 | Electrolyte (Plus) | `AddIonExchange`, `AddNeutralizationReactor`, `AddPrecipitationReactor`, `AddReverseOsmosis` |

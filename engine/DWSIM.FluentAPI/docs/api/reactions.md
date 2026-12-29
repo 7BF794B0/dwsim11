@@ -46,13 +46,17 @@ var r3 = fs.DefineKineticReaction(
     directOrders: directOrders,
     reverseOrders: reverseOrders,
     baseCompound: "A", phase: "Vapor",
-    basis: "Activity", amountUnits: "mol/L", rateUnits: "mol/[L.min]",
+    basis: "Molar Concentration", amountUnits: "mol/L", rateUnits: "mol/[L.min.]",
     aForward: 1.0e10, eForward: 80_000,
     aReverse: 0.0,    eReverse: 0.0);
 ```
 
 Use `forwardExpression` / `reverseExpression` (string) to override the rate
 law if the Arrhenius form is not enough.
+
+The [axial dispersion reactor](unit-operations/reactors.md#axial-dispersion-reactor-adr)
+evaluates each active kinetic or heterogeneous catalytic reaction at the local
+temperature, pressure and phase composition along the tube.
 
 ### Heterogeneous catalytic (Langmuir-Hinshelwood)
 

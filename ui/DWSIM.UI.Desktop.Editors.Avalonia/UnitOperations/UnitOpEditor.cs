@@ -316,7 +316,9 @@ namespace DWSIM.UI.Desktop.Editors
         {
             var flowsheet = simobj.GetFlowsheet();
             var su = flowsheet.FlowsheetOptions.SelectedUnitSystem;
-            var nf = flowsheet.FlowsheetOptions.NumberFormat;
+            // A small dispersion coefficient must survive a focus change even in a
+            // flowsheet with few fixed decimal places. Zero means plug flow.
+            var nf = measure == UnitOfMeasure.diffusivity ? "G12" : flowsheet.FlowsheetOptions.NumberFormat;
 
             var unit = UnitOf(su, measure);
             var units = Units(su, measure);

@@ -8,6 +8,14 @@ namespace DWSIM.UI.Desktop.Avalonia;
 /// </summary>
 internal static class EngineTexts
 {
+    internal static readonly string[] AxialDispersion =
+    {
+        "Axial Dispersion Reactor", "Axial Dispersion Reactors",
+        "Tubular reactor with axial mixing, kinetic reactions and Danckwerts boundary conditions.",
+        "Concentration Profile", "Molar Flow Profile", "Temperature Profile", "Pressure Profile",
+        "Outlet", "Dispersion Specification", "Heat Duty", "Péclet Number", "Convergence Tolerance",
+    };
+
     internal static readonly string[] PaletteGroups =
     {
         "Streams", "Refining", "Biochemical", "Premium", "Pressure Changers", "Separators",

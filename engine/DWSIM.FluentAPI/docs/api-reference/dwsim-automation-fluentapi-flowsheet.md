@@ -10,9 +10,17 @@ Root of the Fluent API. Wraps an `DWSIM.Interfaces.IFlowsheet` and exposes build
 
 Adds a Absorption Column unit operation tagged `tag` and returns its fluent builder.
 
+### `AddADR(string)`
+
+Short form of [`AddAxialDispersionReactor`](dwsim-automation-fluentapi-flowsheet.md).
+
 ### `AddAnaerobicDigester(string)`
 
 Adds a Anaerobic Digester unit operation tagged `tag` and returns its fluent builder.
+
+### `AddAxialDispersionReactor(string)`
+
+Adds a steady-state axial dispersion reactor and returns its fluent builder.
 
 ### `AddBiogasUpgrader(string)`
 
