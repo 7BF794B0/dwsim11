@@ -169,8 +169,9 @@ Namespace UnitOperations
                     results.HeatTransferred = Q / dt
                     results.HTC = U
                     results.Internal_Temperature = T
-                    results.Wall_Temperature = T + Q / dt / (results.HTC_pipewall * Math.PI * (Math.Log(seg.DE / seg.DI) * seg.DI * 0.0254) * L)
-                    results.Insulation_Temperature = results.Wall_Temperature + Q / dt / (results.HTC_insulation * Math.PI * (Math.Log((seg.DE + ThermalProfile.Espessura / 0.0254) / seg.DE) * seg.DE * 0.0254) * L)
+                    Dim qflux = Q / dt * 1000 / (Math.PI * seg.DE * 0.0254 * L)
+                    results.Wall_Temperature = LayerTemperature(T, qflux, results.HTC_internal, results.HTC_pipewall)
+                    results.Insulation_Temperature = LayerTemperature(results.Wall_Temperature, qflux, results.HTC_insulation)
                 End If
 
             End If

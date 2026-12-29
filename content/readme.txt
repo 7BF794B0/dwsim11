@@ -64,6 +64,7 @@ Version 11.2.0
 - [FIX] Compressor and expander: curves in a volumetric unit without "@ P,T" were read at the molar flow
 - [FIX] Compressor and expander: a flow outside the curves was extrapolated without a message
 - [FIX] Heat exchanger: a shell and tube rating with a temperature cross converged with an invalid correction factor
+- [FIX] Pipe and vessel: with an estimated heat transfer coefficient, the wall and the insulation conducted half of the heat, and the film coefficients were referred to the inside area
 - [FIX] PFR: the heat exchanged was counted more than once in each volume step
 - [FIX] PFR: part of the volume could be skipped when a reactant ran out, and a failed integration could end without a message
 - [FIX] Dynamic mode: valves and machines in series could carry different flows

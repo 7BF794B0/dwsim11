@@ -1262,8 +1262,8 @@ Namespace UnitOperations
                                                 If Math.Abs(DQ) > Math.Abs(DQmax) Then DQ = DQmax
 
                                                 results.Internal_Temperature = (Tout + Tin) / 2
-                                                results.Wall_Temperature = results.Internal_Temperature + DQ / (results.HTC_pipewall * Math.PI * (Math.Log(.DE / .DI) * .DI * 0.0254) * Lcell)
-                                                results.Insulation_Temperature = results.Wall_Temperature + DQ / (results.HTC_insulation * Math.PI * (Math.Log((.DE + ThermalProfile.Espessura / 0.0254) / .DE) * .DE * 0.0254) * Lcell)
+                                                results.Wall_Temperature = LayerTemperature(results.Internal_Temperature, DQ * 1000 / A, results.HTC_internal, results.HTC_pipewall)
+                                                results.Insulation_Temperature = LayerTemperature(results.Wall_Temperature, DQ * 1000 / A, results.HTC_insulation)
 
                                             Else
                                                 DQ = 0.0#
@@ -2064,6 +2064,23 @@ Namespace UnitOperations
         ''' <param name="hexterno"><c>True</c> to include the external medium coefficient.</param>
         ''' <returns>An array with the overall coefficient, the internal film coefficient, the wall coefficient,
         ''' the insulation coefficient and the external coefficient, all in W/(m2.K).</returns>
+        ''' <summary>
+        ''' Returns the temperature on the far side of one or more layers in series, when a heat flux crosses them
+        ''' toward the fluid. Every coefficient is referred to the outside area of the pipe, as the ones that
+        ''' <see cref="CalcOverallHeatTransferCoefficient"/> returns; a zero coefficient is a layer that isn't there.
+        ''' </summary>
+        ''' <param name="T">Temperature on the fluid side of the layers, in K.</param>
+        ''' <param name="q">Heat flux into the fluid, on the outside area of the pipe, in W/m2.</param>
+        ''' <param name="U">The coefficients of the layers, in W/(m2.K).</param>
+        ''' <returns>The temperature on the outer side of the layers, in K.</returns>
+        Public Shared Function LayerTemperature(T As Double, q As Double, ParamArray U As Double()) As Double
+            Dim R = 0.0
+            For Each coefficient In U
+                If coefficient > 0.0 AndAlso Not Double.IsInfinity(coefficient) Then R += 1 / coefficient
+            Next
+            Return T + q * R
+        End Function
+
         Function CalcOverallHeatTransferCoefficient(ByVal section As PipeSection, ByVal materialparede As String, ByVal EL As Double, ByVal L As Double,
                             ByVal Dint As Double, ByVal Dext As Double, ByVal rugosidade As Double,
                             ByVal T As Double, ByVal Text As Double, ByVal vel_g As Double, ByVal vel_l As Double,
@@ -2135,8 +2152,8 @@ Namespace UnitOperations
                 'Internal h calc
                 Dim h_int = hint_petukhov(k, Dint, ffint, Re_int, Pr_int)
 
-                'Internal h contribution
-                U_int = h_int
+                'Internal h contribution, on the outside area of the pipe
+                U_int = h_int * Dint / Dext
 
             End If
 
@@ -2145,7 +2162,9 @@ Namespace UnitOperations
 
             If parede = True Then
 
-                U_parede = k_parede(materialparede, T, section) / (Math.Log(Dext / Dint) * Dint)
+                'conduction through a cylindrical wall, R = ln(r2/r1)/(2.pi.L.k) (Incropera et al., Fundamentals of
+                'Heat and Mass Transfer, Table 3.3), on the outside area of the pipe, pi.Dext.L
+                U_parede = 2 * k_parede(materialparede, T, section) / (Math.Log(Dext / Dint) * Dext)
                 If Dext = Dint Then U_parede = 0.0#
 
             End If
@@ -2157,7 +2176,7 @@ Namespace UnitOperations
             If isolamento = True Then
 
                 esp_isol = ThermalProfile.Espessura 'm
-                U_isol = ThermalProfile.Condtermica / (Math.Log((Dext + 2 * esp_isol) / Dext) * Dext)
+                U_isol = 2 * ThermalProfile.Condtermica / (Math.Log((Dext + 2 * esp_isol) / Dext) * Dext)
 
             End If
 
@@ -2175,7 +2194,8 @@ Namespace UnitOperations
                     Dim Rs = (Dext + 2 * esp_isol) / (2 * k_terreno(ThermalProfile.Meio)) * Math.Log((2 * Zb + (4 * Zb ^ 2 - (Dext + 2 * esp_isol) ^ 2) ^ 0.5) / (Dext + 2 * esp_isol))
 
                     If Zb > 0 Then
-                        U_ext = 1 / Rs
+                        'Rs is the resistance of the soil on the outside area of the insulation
+                        U_ext = 1 / Rs * (Dext + 2 * esp_isol) / Dext
                     Else
                         U_ext = 1000000.0
                     End If
@@ -2244,7 +2264,7 @@ Namespace UnitOperations
                     Dim h_ext = h_conv + h_rad
 
                     'External HTC contribution
-                    U_ext = h_ext * Dout_tot / Dint
+                    U_ext = h_ext * Dout_tot / Dext
 
                 ElseIf ThermalProfile.Meio = 1 Then 'Water
 
@@ -2266,7 +2286,7 @@ Namespace UnitOperations
                     Dim h_ext = hext_holman(k2, (Dext + 2 * esp_isol), Re_ext, Pr_ext)
 
                     'External HTC contribution
-                    U_ext = h_ext * (Dext + 2 * esp_isol) / Dint
+                    U_ext = h_ext * (Dext + 2 * esp_isol) / Dext
 
                 End If
 

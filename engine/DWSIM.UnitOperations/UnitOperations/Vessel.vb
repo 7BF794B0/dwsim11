@@ -2276,13 +2276,15 @@ Namespace UnitOperations
             'Internal h calc
             Dim h_int = Pipe.hint_petukhov(k, Dint, ffint, Re_int, Pr_int)
 
-            'Internal h contribution
-            U_int = h_int
+            'Internal h contribution, on the outside area of the vessel
+            U_int = h_int * Dint / Dext
 
-            'Pipe wall HTC contribution
+            'Wall HTC contribution: the wall temperature is taken at the middle of the wall, so each side has half
+            'of the conduction resistance of a cylindrical wall, R = ln(r2/r1)/(2.pi.L.k) (Incropera et al.,
+            'Fundamentals of Heat and Mass Transfer, Table 3.3), on the outside area of the vessel, pi.Dext.L
             Dim U_parede = 0.0#
 
-            U_parede = Kwall(T) / (Math.Log(Dext / Dint) * Dint)
+            U_parede = 4 * Kwall(T) / (Math.Log(Dext / Dint) * Dext)
             If Dext = Dint Then U_parede = 0.0#
 
             'Calculate overall HTC
@@ -2319,10 +2321,10 @@ Namespace UnitOperations
         Function CalcOverallExternalHeatTransferCoefficient(Dint As Double, Dext As Double, rugosidade As Double,
                             T As Double, Text As Double, isolamento As Boolean) As Double()
 
-            'Pipe wall HTC contribution
+            'Wall HTC contribution: the outer half of the wall (see CalcOverallInternalHeatTransferCoefficient)
             Dim U_parede = 0.0#
 
-            U_parede = Kwall(T) / (Math.Log(Dext / Dint) * Dint)
+            U_parede = 4 * Kwall(T) / (Math.Log(Dext / Dint) * Dext)
             If Dext = Dint Then U_parede = 0.0#
 
             'Insulation HTC contribution
@@ -2332,7 +2334,7 @@ Namespace UnitOperations
             If isolamento = True Then
 
                 esp_isol = ThermalProperties.Espessura 'm
-                U_isol = ThermalProperties.Condtermica / (Math.Log((Dext + 2 * esp_isol) / Dext) * Dext)
+                U_isol = 2 * ThermalProperties.Condtermica / (Math.Log((Dext + 2 * esp_isol) / Dext) * Dext)
 
             End If
 
@@ -2363,7 +2365,7 @@ Namespace UnitOperations
             Dim h_ext = Pipe.hext_holman(k2, (Dext + 2 * esp_isol), Re_ext, Pr_ext)
 
             'External HTC contribution
-            U_ext = h_ext * (Dext + 2 * esp_isol) / Dint
+            U_ext = h_ext * (Dext + 2 * esp_isol) / Dext
 
             'Calculate overall HTC
             Dim _U As Double

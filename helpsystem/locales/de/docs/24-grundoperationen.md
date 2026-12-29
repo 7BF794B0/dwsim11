@@ -725,7 +725,7 @@ Wenn $U$ vom Benutzer vorgegeben wurde, wird der Wert direkt aus der Eingabe gel
 
 
 \[
-\frac{1}{U}=\frac{1}{h_{i}}+\frac{D_{i}}{\log\left(\frac{D_{e}}{D_{i}}\right)k_{wall}}+\frac{D_{e}}{\ln\left(\frac{D_{e}+2L_{ins}}{D_{e}}\right)k_{ins}}+\frac{D_{i}}{\left(D_{e}+2L_{ins}\right)h_{e}}
+\frac{1}{U}=\frac{D_{e}}{D_{i}h_{i}}+\frac{D_{e}\ln\left(\frac{D_{e}}{D_{i}}\right)}{2k_{wall}}+\frac{D_{e}\ln\left(\frac{D_{e}+2L_{ins}}{D_{e}}\right)}{2k_{ins}}+\frac{D_{e}}{\left(D_{e}+2L_{ins}\right)h_{e}}
 \]
 
 
