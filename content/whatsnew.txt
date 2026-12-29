@@ -26,6 +26,7 @@
 - [FIX] Pipe and vessel: with an estimated heat transfer coefficient, the wall and the insulation conducted half of the heat, and the film coefficients were referred to the inside area
 - [FIX] PFR: the heat exchanged was counted more than once in each volume step
 - [FIX] PFR: part of the volume could be skipped when a reactant ran out, and a failed integration could end without a message
+- [FIX] PFR: in counter-current mode, the coolant also gained the heat that the process absorbed
 - [FIX] Dynamic mode: valves and machines in series could carry different flows
 - [FIX] DWSIM 3D: the fence, the woods, the lawns and the roads of the site could cross the buildings
 - [FIX] Pipe Network: the rating of a flare network changed the relief streams and the inputs of the devices
