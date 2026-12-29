@@ -56,7 +56,6 @@ Namespace GraphicObjects
                         .IsAntialias = GlobalSettings.Settings.DrawingAntiAlias
                         .Color = If(GraphicsSurface.DarkCanvas, SKColors.LightSteelBlue, Color)
                         .IsStroke = False
-                        .Typeface = GetFont()
                     End With
                 Else
                     With tpaint
@@ -64,13 +63,12 @@ Namespace GraphicObjects
                         .IsAntialias = GlobalSettings.Settings.DrawingAntiAlias
                         .Color = SKColors.Black
                         .IsStroke = False
-                        .Typeface = GetFont()
                     End With
                 End If
 
                 Dim newtext = ReplaceVars(Text)
 
-                Dim lines = newtext.Split(vbLf)
+                Dim lines = newtext.Replace(vbCrLf, vbLf).Split(vbLf)
 
                 Dim newy As Integer = Y
 
@@ -78,8 +76,11 @@ Namespace GraphicObjects
                     Height = 0
                     Width = 0
                     For Each l As String In lines
+                        tpaint.Typeface = GetLabelFont(l)
                         Dim trect As New SKRect(0, 0, 2, 2)
-                        tpaint.GetTextPath(l, 0, 0).GetBounds(trect)
+                        Using path = tpaint.GetTextPath(l, 0, 0)
+                            path.GetBounds(trect)
+                        End Using
                         newy += trect.Height + 2
                         Height += trect.Height + 2
                         Width = Math.Max(Width, trect.Width)

@@ -266,14 +266,19 @@ Namespace GraphicObjects.Tables
 
             If items.Count > 0 Then
 
+                Dim labels = items.Select(Function(i) Flowsheet.GetTranslatedString(i.Item2)).ToArray()
+                Dim tags = items.Select(Function(i) Flowsheet.SimulationObjects(i.Item1).GraphicObject.Tag).ToArray()
+                tpaint.Typeface = GetLabelFont(HeaderText & String.Join("", tags) & String.Join("", labels))
+                tpaint2.Typeface = tpaint.Typeface
+
                 For Each item In items
 
-                    size = MeasureString(Me.Flowsheet.SimulationObjects(item.Item1).GraphicObject.Tag, tpaint)
+                    size = MeasureString(tags(count - 1), tpaint)
 
                     If size.Width > maxL0 Then maxL0 = size.Width
                     If size.Height > maxH Then maxH = size.Height
 
-                    propstring = Me.Flowsheet.GetTranslatedString(item.Item2)
+                    propstring = labels(count - 1)
                     pval0 = Me.Flowsheet.SimulationObjects(item.Item1).GetPropertyValue(item.Item2, Me.Flowsheet.FlowsheetOptions.SelectedUnitSystem)
                     If TypeOf pval0 Is Double Then
                         propval = Convert.ToDouble(pval0).ToString(Me.Flowsheet.FlowsheetOptions.NumberFormat)
@@ -286,7 +291,7 @@ Namespace GraphicObjects.Tables
                     End If
                     propunit = Me.Flowsheet.SimulationObjects(item.Item1).GetPropertyUnit(item.Item2, Me.Flowsheet.FlowsheetOptions.SelectedUnitSystem)
 
-                    size = MeasureString(Flowsheet.GetTranslatedString(propstring), tpaint)
+                    size = MeasureString(propstring, tpaint)
                     If size.Width > maxL1 Then maxL1 = size.Width
                     If size.Height > maxH Then maxH = size.Height
 
@@ -326,9 +331,9 @@ Namespace GraphicObjects.Tables
 
                 For Each item In items
 
-                    canvas.DrawText(Me.Flowsheet.SimulationObjects(item.Item1).GraphicObject.Tag, X + Padding, Y + n * maxH + Padding + size.Height, tpaint)
+                    canvas.DrawText(tags(n - 1), X + Padding, Y + n * maxH + Padding + size.Height, tpaint)
 
-                    propstring = Me.Flowsheet.GetTranslatedString(item.Item2)
+                    propstring = labels(n - 1)
                     Try
                         pval0 = Me.Flowsheet.SimulationObjects(item.Item1).GetPropertyValue(item.Item2, Me.Flowsheet.FlowsheetOptions.SelectedUnitSystem)
                     Catch ex As Exception
@@ -350,7 +355,7 @@ Namespace GraphicObjects.Tables
                     canvas.DrawText(propunit, X + maxL0 + maxL1 + maxL2 + 2 * Padding, Y + n * maxH + Padding + size.Height, tpaint)
                     canvas.DrawLine(X, Y + n * maxH, X + Width, Y + n * maxH, bpaint)
 
-                    ClipboardData += Me.Flowsheet.SimulationObjects(item.Item1).GraphicObject.Tag + vbTab + propstring + vbTab + propval + vbTab + propunit + vbCrLf
+                    ClipboardData += tags(n - 1) + vbTab + propstring + vbTab + propval + vbTab + propunit + vbCrLf
 
                     n += 1
 
@@ -363,12 +368,14 @@ Namespace GraphicObjects.Tables
 
             Else
 
-                size = MeasureString(Flowsheet.GetTranslatedString("DoubleClickToEdit"), tpaint)
+                Dim prompt = Flowsheet.GetTranslatedString("DoubleClickToEdit")
+                tpaint.Typeface = GetLabelFont(prompt)
+                size = MeasureString(prompt, tpaint)
 
                 Me.Width = 20 + size.Width
                 Me.Height = 80 + size.Height
 
-                canvas.DrawText(Flowsheet.GetTranslatedString("DoubleClickToEdit"), X + 10, Y + 40, tpaint)
+                canvas.DrawText(prompt, X + 10, Y + 40, tpaint)
 
                 canvas.DrawRect(New SKRect(X, Y, X + Width, Y + Height), bpaint)
 

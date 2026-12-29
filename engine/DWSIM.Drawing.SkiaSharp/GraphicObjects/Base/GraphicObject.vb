@@ -13,6 +13,22 @@ Namespace GraphicObjects
 
         Private Shared _rtp, _btp, _itp, _bitp, _ttp As SKTypeface
 
+        ' The default flowsheet font lacks Cyrillic and some scientific symbols.
+        ' Measure and draw a label with the same embedded fallback when needed.
+        Private Shared ReadOnly labelFallback As New Lazy(Of SKTypeface)(
+            Function()
+                Using source = GetType(GraphicObject).Assembly.GetManifestResourceStream("DWSIM.Drawing.SkiaSharp.NotoSansDisplay-Regular.ttf")
+                    Return If(source Is Nothing, Nothing, SKTypeface.FromStream(source))
+                End Using
+            End Function)
+
+        Protected Function GetLabelFont(text As String) As SKTypeface
+            Dim face = GetFont()
+            If face Is Nothing OrElse String.IsNullOrEmpty(text) OrElse face.ContainsGlyphs(text) Then Return face
+            Dim fallback = labelFallback.Value
+            Return If(fallback IsNot Nothing AndAlso fallback.ContainsGlyphs(text), fallback, face)
+        End Function
+
         Public Shared Sub SetGlobalTypeface(gtext As String)
 
             _ttp = SKFontManager.Default.MatchCharacter(gtext(0))
