@@ -1261,9 +1261,10 @@ Namespace UnitOperations
                                                 If Double.IsNaN(DQ) Then DQ = 0.0#
                                                 If Math.Abs(DQ) > Math.Abs(DQmax) Then DQ = DQmax
 
+                                                Dim qflux = If(A > 0.0, DQ * 1000 / A, 0.0)
                                                 results.Internal_Temperature = (Tout + Tin) / 2
-                                                results.Wall_Temperature = LayerTemperature(results.Internal_Temperature, DQ * 1000 / A, results.HTC_internal, results.HTC_pipewall)
-                                                results.Insulation_Temperature = LayerTemperature(results.Wall_Temperature, DQ * 1000 / A, results.HTC_insulation)
+                                                results.Wall_Temperature = LayerTemperature(results.Internal_Temperature, qflux, results.HTC_internal, results.HTC_pipewall)
+                                                results.Insulation_Temperature = LayerTemperature(results.Wall_Temperature, qflux, results.HTC_insulation)
 
                                             Else
                                                 DQ = 0.0#
@@ -1444,6 +1445,7 @@ Namespace UnitOperations
                                                                                                    .HTC_internal = results.HTC_internal,
                                                                                                    .HTC_insulation = results.HTC_insulation,
                                                                                                    .HTC_pipewall = results.HTC_pipewall,
+                                                                                                   .Internal_Temperature = results.Internal_Temperature,
                                                                                                    .External_Temperature = results.External_Temperature,
                                                                                                    .Insulation_Temperature = results.Insulation_Temperature,
                                                                                                    .Wall_Temperature = results.Wall_Temperature,
@@ -2033,6 +2035,21 @@ Namespace UnitOperations
         End Function
 
         ''' <summary>
+        ''' Returns the temperature beyond the layers for a heat flux into the fluid.
+        ''' A disabled layer has a zero coefficient and contributes no resistance.
+        ''' </summary>
+        ''' <param name="T">Temperature on the fluid side of the layers, in K.</param>
+        ''' <param name="q">Heat flux into the fluid on the outside area of the pipe, in W/m2.</param>
+        ''' <param name="U">Layer coefficients on the same area, in W/(m2.K).</param>
+        Public Shared Function LayerTemperature(T As Double, q As Double, ParamArray U As Double()) As Double
+            Dim R = 0.0
+            For Each coefficient In U
+                If coefficient > 0.0 AndAlso Not Double.IsInfinity(coefficient) Then R += 1 / coefficient
+            Next
+            Return T + q * R
+        End Function
+
+        ''' <summary>
         ''' Calculates the overall heat transfer coefficient between the fluid and the surroundings as a series
         ''' of resistances: internal film (Petukhov correlation with holdup-weighted mixture properties), pipe
         ''' wall conduction, insulation layer and the external medium from the thermal profile (air with forced,
@@ -2063,24 +2080,7 @@ Namespace UnitOperations
         ''' <param name="parede"><c>True</c> to include the pipe wall conduction resistance.</param>
         ''' <param name="hexterno"><c>True</c> to include the external medium coefficient.</param>
         ''' <returns>An array with the overall coefficient, the internal film coefficient, the wall coefficient,
-        ''' the insulation coefficient and the external coefficient, all in W/(m2.K).</returns>
-        ''' <summary>
-        ''' Returns the temperature on the far side of one or more layers in series, when a heat flux crosses them
-        ''' toward the fluid. Every coefficient is referred to the outside area of the pipe, as the ones that
-        ''' <see cref="CalcOverallHeatTransferCoefficient"/> returns; a zero coefficient is a layer that isn't there.
-        ''' </summary>
-        ''' <param name="T">Temperature on the fluid side of the layers, in K.</param>
-        ''' <param name="q">Heat flux into the fluid, on the outside area of the pipe, in W/m2.</param>
-        ''' <param name="U">The coefficients of the layers, in W/(m2.K).</param>
-        ''' <returns>The temperature on the outer side of the layers, in K.</returns>
-        Public Shared Function LayerTemperature(T As Double, q As Double, ParamArray U As Double()) As Double
-            Dim R = 0.0
-            For Each coefficient In U
-                If coefficient > 0.0 AndAlso Not Double.IsInfinity(coefficient) Then R += 1 / coefficient
-            Next
-            Return T + q * R
-        End Function
-
+        ''' the insulation coefficient and the external coefficient, all in W/(m2.K) on the outside pipe area.</returns>
         Function CalcOverallHeatTransferCoefficient(ByVal section As PipeSection, ByVal materialparede As String, ByVal EL As Double, ByVal L As Double,
                             ByVal Dint As Double, ByVal Dext As Double, ByVal rugosidade As Double,
                             ByVal T As Double, ByVal Text As Double, ByVal vel_g As Double, ByVal vel_l As Double,

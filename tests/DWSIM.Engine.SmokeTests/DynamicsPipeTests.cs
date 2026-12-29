@@ -351,6 +351,37 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(350.0 - c.Outlet.GetTemperature(), Is.EqualTo(350.0 - tout).Within(0.1 * (350.0 - tout)));
         }
 
+        [Test]
+        public void DynamicLayerTemperaturesFollowTheHeatTransferredPerSecond()
+        {
+            var c = Build(t: 298.15, increments: 2);
+            var section = c.Pipe.Profile.Sections[1];
+            section.Material = "PVC"; // k = 0.16 W/(m.K)
+            var th = c.Pipe.ThermalProfile;
+            th.TipoPerfil = ThermalEditorDefinitions.ThermalProfileType.Estimar_CGTC;
+            th.Temp_amb_estimar = 323.15;
+            th.Incluir_cti = th.Incluir_paredes = th.Incluir_isolamento = true;
+            th.Incluir_cte = false;
+            th.Espessura = 0.01;
+            th.Condtermica = 0.045;
+            Run(c, step: 2.0, duration: 4.0);
+
+            double length = section.Comprimento / section.Incrementos;
+            double de = section.DE * 0.0254, area = Math.PI * de * length;
+            double wall = Math.Log(section.DE / section.DI) / (2 * Math.PI * length * 0.16);
+            double insulation = Math.Log((de + 2 * th.Espessura) / de) / (2 * Math.PI * length * th.Condtermica);
+            Assert.That(section.Results, Has.Count.EqualTo(section.Incrementos));
+            foreach (var r in section.Results)
+            {
+                double watts = r.HeatTransferred.GetValueOrDefault() * 1000;
+                Assert.That(watts, Is.Positive);
+                Assert.That(r.HTC_internal, Is.Positive);
+                double film = 1 / (area * r.HTC_internal);
+                Assert.That(r.Wall_Temperature, Is.EqualTo(r.Internal_Temperature + watts * (film + wall)).Within(1e-8));
+                Assert.That(r.Insulation_Temperature, Is.EqualTo(r.Wall_Temperature + watts * insulation).Within(1e-8));
+            }
+        }
+
         // Hot water enters a cold line: it arrives after the time the flow takes to replace the content, and the
         // energy that the line gains is the one that came in less the one that left.
         [Test]

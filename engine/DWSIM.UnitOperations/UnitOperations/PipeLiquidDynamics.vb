@@ -156,7 +156,8 @@ Namespace UnitOperations
                 If U > 0.0 Then
                     Dim cp = cell.Phases(0).Properties.heatCapacityCp.GetValueOrDefault
                     If Double.IsNaN(cp) OrElse cp <= 0.0 Then cp = holdup * results.Cpl.GetValueOrDefault + (1.0 - holdup) * results.Cpv.GetValueOrDefault
-                    Dim UA = U / 1000.0 * Math.PI * (seg.DE * 0.0254) * L 'kW/K
+                    Dim area = Math.PI * (seg.DE * 0.0254) * L
+                    Dim UA = U / 1000.0 * area 'kW/K
                     Q = ExponentialDuty(T, results.External_Temperature, UA, m / dt, cp) * dt
                     If ThermalProfile.IncludeSolarRadiation Then
                         Dim SR = ThermalProfile.SolarRadiationAbsorptionEfficiency *
@@ -169,7 +170,7 @@ Namespace UnitOperations
                     results.HeatTransferred = Q / dt
                     results.HTC = U
                     results.Internal_Temperature = T
-                    Dim qflux = Q / dt * 1000 / (Math.PI * seg.DE * 0.0254 * L)
+                    Dim qflux = If(area > 0.0, Q / dt * 1000 / area, 0.0)
                     results.Wall_Temperature = LayerTemperature(T, qflux, results.HTC_internal, results.HTC_pipewall)
                     results.Insulation_Temperature = LayerTemperature(results.Wall_Temperature, qflux, results.HTC_insulation)
                 End If
