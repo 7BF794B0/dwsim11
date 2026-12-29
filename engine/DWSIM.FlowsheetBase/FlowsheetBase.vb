@@ -6311,8 +6311,8 @@ Label_00CC:
             If Not AvailableCompounds.ContainsKey(comp.Name) Then AvailableCompounds.Add(comp.Name, comp)
             Options.SelectedComponents.Add(comp.Name, comp)
             If Options.NotSelectedComponents.ContainsKey(comp.Name) Then Options.NotSelectedComponents.Remove(comp.Name)
-            For Each ms In SimulationObjects.Values.OfType(Of Streams.MaterialStream)()
-                For Each phase In ms.Phases.Values
+            For Each existing In SimulationObjects.Values.OfType(Of Streams.MaterialStream)()
+                For Each phase In existing.Phases.Values
                     If Not phase.Compounds.ContainsKey(comp.Name) Then phase.Compounds.Add(comp.Name, New Compound(comp.Name, "") With {.ConstantProperties = comp})
                 Next
             Next
