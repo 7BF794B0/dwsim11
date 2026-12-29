@@ -37,6 +37,7 @@
 - [FIX] Cross-platform interface: Delete removed only the last of the selected objects
 - [FIX] Cross-platform interface: an Input object linked to a diameter showed 32 mm as 32000 mm
 - [FIX] Cross-platform interface: the Decimals list of the spreadsheet didn't follow the selected cell
+- [FIX] Copy and paste: objects pasted into another simulation didn't bring their compounds, and a pasted column lost the stages of its streams
 - [FIX] Installers: two questions could stop a silent installation or removal
 - [FIX] Classic installer: it didn't find the previous version, and it deleted the Orange Tools plug-in
 - [FIX] The changelog, the help pages and the Fired Heater schematic loaded fonts or scripts from the internet

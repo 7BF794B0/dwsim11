@@ -6304,11 +6304,18 @@ Label_00CC:
             complist.Add(obj)
         Next
 
+        ' the compounds of the pasted objects join the simulation, with the data they had where they were copied;
+        ' a compound the simulation already has keeps its own data, and the streams already there get the new ones
         For Each comp In complist
-            If Not AvailableCompounds.ContainsKey(comp.Name) Then
-                AvailableCompounds.Add(comp.Name, comp)
-                AddCompound(comp.Name)
-            End If
+            If Options.SelectedComponents.ContainsKey(comp.Name) Then Continue For
+            If Not AvailableCompounds.ContainsKey(comp.Name) Then AvailableCompounds.Add(comp.Name, comp)
+            Options.SelectedComponents.Add(comp.Name, comp)
+            If Options.NotSelectedComponents.ContainsKey(comp.Name) Then Options.NotSelectedComponents.Remove(comp.Name)
+            For Each ms In SimulationObjects.Values.OfType(Of Streams.MaterialStream)()
+                For Each phase In ms.Phases.Values
+                    If Not phase.Compounds.ContainsKey(comp.Name) Then phase.Compounds.Add(comp.Name, New Compound(comp.Name, "") With {.ConstantProperties = comp})
+                Next
+            Next
         Next
 
         ' the property package of each pasted object: the flowsheet's own when it has it (a paste within the same
@@ -6345,7 +6352,9 @@ Label_00CC:
         ' the editors and DeleteSelectedObject look an object up by its graphic name, so the copy would be
         ' unreachable ("object not found", KeyNotFoundException on delete). Rename the copies in the XML to the
         ' names their graphics got, and move the references to other objects of the same paste along with them,
-        ' so a copied Adjust keeps controlling the copy rather than the original.
+        ' so a copied Adjust keeps controlling the copy and a copied column keeps its streams on their stages.
+        ' The names are unique identifiers, so any value or ID attribute that is exactly one of them is a
+        ' reference: the connections, the targets of an Adjust or a Spec and the streams of a column.
         Dim copiedNames As New HashSet(Of String)(data.Select(Function(xel2) xel2.<Name>.Value))
 
         For Each xel As XElement In data
@@ -6354,17 +6363,11 @@ Label_00CC:
             Dim componentName = xel.Element("ComponentName")
             If componentName IsNot Nothing Then componentName.Value = objectName
             For Each reference In xel.Descendants()
-                If reference.Name.LocalName.EndsWith("ObjectData") Then
-                    Dim referencedId = reference.Attribute("ID")
-                    If referencedId IsNot Nothing AndAlso copiedNames.Contains(referencedId.Value) Then
-                        referencedId.Value = pkey & referencedId.Value
-                    End If
+                Dim referencedId = reference.Attribute("ID")
+                If referencedId IsNot Nothing AndAlso copiedNames.Contains(referencedId.Value) Then
+                    referencedId.Value = pkey & referencedId.Value
                 End If
-            Next
-            For Each referenceName In {"SelectedObjectID", "ReferenceObjectID", "ObjectID", "SimulationObjectID",
-                                       "AttachedAdjustId", "AttachedSpecId", "AttachedInfoCarrierId"}
-                Dim reference = xel.Element(referenceName)
-                If reference IsNot Nothing AndAlso copiedNames.Contains(reference.Value) Then
+                If Not reference.HasElements AndAlso copiedNames.Contains(reference.Value) Then
                     reference.Value = pkey & reference.Value
                 End If
             Next
@@ -6393,10 +6396,16 @@ Label_00CC:
             ' the data carries the name of the copied object: the copy goes by the name of its graphic object
             obj.Name = id
             If TypeOf obj Is Streams.MaterialStream Then
+                ' the compounds of a pasted stream in the order of the simulation, which the property packages
+                ' and the compositions follow, with the ones it didn't have at zero
                 For Each phase As BaseClasses.Phase In DirectCast(obj, Streams.MaterialStream).Phases.Values
+                    Dim loaded = New Dictionary(Of String, ICompound)(phase.Compounds)
+                    phase.Compounds.Clear()
                     For Each c As ConstantProperties In Options.SelectedComponents.Values
-                        If Not phase.Compounds.ContainsKey(c.Name) Then phase.Compounds.Add(c.Name, New Compound(c.Name, "") With {.ConstantProperties = c})
-                        phase.Compounds(c.Name).ConstantProperties = c
+                        Dim compound As ICompound = Nothing
+                        If Not loaded.TryGetValue(c.Name, compound) Then compound = New Compound(c.Name, "")
+                        compound.ConstantProperties = c
+                        phase.Compounds.Add(c.Name, compound)
                     Next
                 Next
             End If
