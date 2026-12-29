@@ -88,7 +88,8 @@ namespace DWSIM.Extensions.SolidCraft.Viewer3D
             while (host.Running)
             {
                 TcpClient c;
-                try { c = host.Listener.AcceptTcpClient(); }
+                // On macOS a blocking accept can keep Stop() waiting until another client connects.
+                try { c = host.Listener.AcceptTcpClientAsync().GetAwaiter().GetResult(); }
                 catch (Exception) { break; }
                 lock (host.Screens)
                 {
