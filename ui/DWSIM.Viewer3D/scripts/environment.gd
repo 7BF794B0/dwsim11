@@ -538,6 +538,9 @@ func set_quality(q: int) -> void:
 			RenderingServer.directional_shadow_atlas_set_size(8192, true)
 	if main.builder != null:
 		main.builder.set_detail(q != Quality.LOW)
+	ControlRoomModel.shadows = q != Quality.LOW
+	if main.room != null and main.room.has_method("set_shadows"):
+		main.room.set_shadows(q != Quality.LOW)
 	var k := 0.35 if q == Quality.LOW else (1.0 if q == Quality.MEDIUM else 1.5)
 	_rain.amount = int(6000 * k)
 	_snow.amount = int(3000 * k)

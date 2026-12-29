@@ -61,6 +61,10 @@ static func building_key() -> String:
 	return JSON.stringify(d)
 
 static var _mats := {}
+## Whether the lights of the rooms cast shadows: off at the Low quality (the environment sets it).
+static var shadows := true
+## The energy of each room light by day (the night shift dims it, see room.gd).
+const LIGHT_ENERGY := 0.62
 static var _shaders := {}
 
 
@@ -1054,8 +1058,19 @@ static func _corridor(b: Batch, interior: Node3D, inner: Vector2, depth: float, 
 	b.add("exit", INTERIOR_LAYER, _xf(Vector3(0.16, 0.5, 0.16), ext_at + Vector3(0, 0.25, 0)))
 
 
-## Light panels in the ceiling of each room, and a few lights without shadows that light the inside
-## only.
+## Turns the shadows of a room light on or off. The shadows fade out beyond 25 m, so a plant with
+## several buildings draws them only for the building the camera is in or next to.
+static func shade(light: OmniLight3D, on: bool) -> void:
+	light.shadow_enabled = on
+	light.shadow_bias = 0.04
+	light.distance_fade_enabled = true
+	light.distance_fade_begin = 400.0
+	light.distance_fade_shadow = 25.0
+	light.distance_fade_length = 20.0
+
+
+## Light panels in the ceiling of each room, and a few lights that light the inside only. They cast
+## shadows when the camera is near, so the people, the desks and the chairs stand on the floor.
 static func _lights(b: Batch, interior: Node3D, info: Dictionary) -> void:
 	var rooms: Dictionary = info["rooms"]
 	for rk in rooms.keys():
@@ -1075,9 +1090,9 @@ static func _lights(b: Batch, interior: Node3D, info: Dictionary) -> void:
 			light.position = Vector3(r.position.x + r.size.x * s.x, FLOOR + HEIGHT - 0.35, r.position.z + r.size.z * s.z)
 			light.omni_range = maxf(r.size.x, r.size.z) * (0.75 if lights > 1 else 1.0) + 1.0
 			light.omni_attenuation = 0.8
-			light.light_energy = 0.5
+			light.light_energy = LIGHT_ENERGY
 			light.light_color = Color(1.0, 0.97, 0.92)
-			light.shadow_enabled = false
+			shade(light, shadows)
 			light.light_cull_mask = INTERIOR_LAYER
 			light.layers = INTERIOR_LAYER
 			interior.add_child(light)

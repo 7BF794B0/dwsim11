@@ -29,6 +29,7 @@
 - [FIX] PFR: in counter-current mode, the coolant also gained the heat that the process absorbed
 - [FIX] Dynamic mode: valves and machines in series could carry different flows
 - [FIX] DWSIM 3D: the fence, the woods, the lawns and the roads of the site could cross the buildings
+- [FIX] DWSIM 3D: the lights of the control room didn't cast shadows
 - [FIX] Pipe Network: the rating of a flare network changed the relief streams and the inputs of the devices
 - [FIX] Pipe Network: the relief scenarios and the flare reports showed in English in every language
 - [FIX] OPC UA client: an unknown server certificate was trusted without asking

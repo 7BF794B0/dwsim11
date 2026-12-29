@@ -331,7 +331,7 @@ func _interior_env() -> Environment:
 	# the sky of the window stays behind the windows; the light inside is the lamps' and an even ambient
 	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	e.ambient_light_color = Color(0.9, 0.9, 0.92)
-	e.ambient_light_energy = 0.28
+	e.ambient_light_energy = 0.18
 	e.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
 	e.volumetric_fog_enabled = false
 	e.sdfgi_enabled = false
@@ -509,6 +509,15 @@ func _in_the_way(person: Node3D, to: Vector3) -> bool:
 	return d.length() < 0.2 or d.normalized().dot(dir.normalized()) > 0.3
 
 
+## The shadows of the room lights, on or off for every building (off at the Low quality).
+func set_shadows(on: bool) -> void:
+	ControlRoomModel.shadows = on
+	for b in buildings():
+		for l in info(b).get("lights", []):
+			if l is OmniLight3D and is_instance_valid(l):
+				ControlRoomModel.shade(l as OmniLight3D, on)
+
+
 ## The lights of the rooms come down a little at night, as the people of a night shift keep them so
 ## that the monitors stand out (ISO 11064-6 asks for lighting that can be dimmed).
 func _night_lights() -> void:
@@ -521,7 +530,7 @@ func _night_lights() -> void:
 		b.set_meta("dimmed", night)
 		for l in info(b).get("lights", []):
 			if l is OmniLight3D and is_instance_valid(l):
-				(l as OmniLight3D).light_energy = 0.5 * (0.65 if night else 1.0)
+				(l as OmniLight3D).light_energy = ControlRoomModel.LIGHT_ENERGY * (0.65 if night else 1.0)
 	if night == night_dimmed:
 		return
 	night_dimmed = night
