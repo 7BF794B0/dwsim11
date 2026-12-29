@@ -287,6 +287,10 @@ Public Class GraphicsSurface
     ''' bitmap has another density sets it.</summary>
     Public Property OverlayScale As Single = 0.0
 
+    ''' <summary>Interface pixels kept free at the bottom right of the view, under the legend of the plant systems:
+    ''' the host sets it to the height of what it puts in that corner (the View in 3D button).</summary>
+    Public Property LegendBottomInset As Single = 0.0
+
     Public Overridable Property ShowGrid() As Boolean = False
 
     Public Property GridColor() As SKColor
@@ -752,7 +756,7 @@ Public Class GraphicsSurface
             StreamColoring.DrawLegend(DrawingCanvas, Flowsheet, bounds.Width, bounds.Height,
                                       DarkCanvas, RegularTypeFace, overlay)
             PlantSystemOverlay.DrawLegend(DrawingCanvas, Flowsheet, bounds.Width, bounds.Height,
-                                          DarkCanvas, RegularTypeFace, overlay)
+                                          DarkCanvas, RegularTypeFace, overlay, LegendBottomInset)
         End If
 
         RaiseEvent FinishedDrawing(DrawingCanvas)

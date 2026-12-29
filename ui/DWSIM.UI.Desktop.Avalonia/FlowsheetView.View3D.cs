@@ -163,6 +163,15 @@ public partial class FlowsheetView
         var fs = _flowsheet;
         var show = Settings.Open3DView != null && Settings.Show3DViewButton && fs != null && fs.SimulationObjects.Count > 0;
         _view3DLayer.IsVisible = show;
+        // the legend of the plant systems, which the canvas draws in the same corner, stands above the button
+        // (and above the note while it shows)
+        var inset = show ? (float)(_view3DLayer.Bounds.Height + _view3DLayer.Margin.Bottom + 8) : 0f;
+        if (show && inset < 30f) inset = 62f;
+        if (_surface != null && Math.Abs(_surface.LegendBottomInset - inset) >= 0.5f)
+        {
+            _surface.LegendBottomInset = inset;
+            Canvas?.Refresh();
+        }
         if (!show) return;
         var open = false;
         try { open = Settings.Is3DViewOpen?.Invoke(fs) ?? false; } catch (Exception) { }

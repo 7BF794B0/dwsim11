@@ -101,10 +101,12 @@ Public Class PlantSystemOverlay
 
     ''' <summary>
     ''' The legend of the systems, at the bottom right of the view in screen pixels: each system that has objects, with
-    ''' its colour, code and name. When one system is shown, only that one.
+    ''' its colour, code and name. When one system is shown, only that one. It stands <paramref name="bottomInset"/>
+    ''' interface pixels above the bottom, over what the host puts in that corner.
     ''' </summary>
     Public Shared Sub DrawLegend(canvas As SKCanvas, flowsheet As IFlowsheet, viewWidth As Single, viewHeight As Single,
-                                 darkMode As Boolean, typeface As SKTypeface, Optional scale As Single = 1.0F)
+                                 darkMode As Boolean, typeface As SKTypeface, Optional scale As Single = 1.0F,
+                                 Optional bottomInset As Single = 0.0F)
 
         Dim view = ViewOf(flowsheet)
         If view = PlantSystemView.Off Then Return
@@ -137,7 +139,7 @@ Public Class PlantSystemOverlay
                     Dim boxWidth = widest + 2 * pad
                     Dim boxHeight = pad + 16 + pad + rows.Count * rowHeight + pad - 4
                     Dim left = viewWidth / scale - margin - boxWidth
-                    Dim top = viewHeight / scale - margin - boxHeight
+                    Dim top = viewHeight / scale - Math.Max(margin, bottomInset) - boxHeight
 
                     canvas.Save()
                     canvas.ResetMatrix()
