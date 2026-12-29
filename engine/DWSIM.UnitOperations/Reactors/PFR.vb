@@ -1134,12 +1134,16 @@ Namespace Reactors
 
             ' Heat exchange tracking variables
             Dim _coolantTempProfile As Double() = Nothing
+            Dim counterCurrentSteps As List(Of (DutyW As Double, UA As Double)) = Nothing
+            Dim counterCurrentInlet As Double = CoolantInletTemperature
+            Dim counterCurrentCapacityRate As Double = CoolantMassFlowRate * CoolantSpecificHeat
             Dim lastCoCurrentCoolantIndex As Integer = 0
             Dim _totalHeatExchanged As Double = 0.0
             Dim _counterCurrentConverged As Boolean = False
             Dim _counterCurrentIter As Integer = 0
             Dim _maxCounterCurrentIter As Integer = 50
-            Dim _counterCurrentTolerance As Double = 0.1 ' K
+            ' At low coolant flows the temperature approach can be much smaller than 0.1 K.
+            Const counterCurrentTolerance As Double = 0.0001 ' K
             Dim _savedImsState As MaterialStream = Nothing
 
             If ReactorOperationMode = OperationMode.HeatExchange Then
@@ -1162,10 +1166,19 @@ Namespace Reactors
                     ' Coolant enters at same end as process fluid
                     _coolantTempProfile(0) = CoolantInletTemperature
                 Else
-                    ' Counter-current: coolant enters at reactor outlet end
-                    ' Initial guess: linear profile between inlet and inlet (will iterate)
+                    If UseUtilityStream AndAlso Me.GraphicObject.InputConnectors.Count > 2 Then
+                        Dim utility = GetInletMaterialStream(2)
+                        If utility IsNot Nothing Then
+                            counterCurrentInlet = utility.GetTemperature()
+                            Dim specificHeat = utility.GetPhase("Mixture").Properties.heatCapacityCp.GetValueOrDefault
+                            counterCurrentCapacityRate = utility.GetMassFlow() * specificHeat * 1000.0
+                        End If
+                    End If
+
+                    ' Start the counter-current iteration at the coolant inlet temperature.
+                    counterCurrentSteps = New List(Of (Double, Double))(nSteps)
                     For idx = 0 To nSteps - 1
-                        _coolantTempProfile(idx) = CoolantInletTemperature
+                        _coolantTempProfile(idx) = counterCurrentInlet
                     Next
                     ' Save initial state for counter-current iterations
                     _savedImsState = DirectCast(ims.CloneXML(), MaterialStream)
@@ -1217,7 +1230,9 @@ Namespace Reactors
                     Ri.Clear()
                     Rxi.Clear()
 
-                    'loop through reactions
+                    ' All reaction groups in this volume segment share one coolant temperature.
+                    Dim segmentHeat As Double = 0.0
+                    Dim segmentUA As Double = 0.0
 
                     For Each ar In Me.ReactionsSequence
 
@@ -1358,8 +1373,9 @@ Namespace Reactors
                             esolv = FlowSheet.ExternalSolvers(ExternalSolverID)
                         End If
 
-                        ' heat exchanged in this step, from the last iteration of the temperature loop
+                        ' Use the heat and conductance from the last temperature iteration.
                         Dim stepHeatExchanged As Double = 0.0
+                        Dim stepUA As Double = 0.0
 
                         Do
 
@@ -1522,9 +1538,9 @@ Namespace Reactors
                                     Dim Tc_local As Double
                                     If HeatExchangeCoolantFlowDirection = HeatExchangeCoolantMode.ConstantTemperature Then
                                         Tc_local = CoolantInletTemperature
-                                    ElseIf HeatExchangeCoolantFlowDirection = HeatExchangeCoolantMode.CoCurrent Then
-                                        Tc_local = _coolantTempProfile(counter)
-                                    Else ' CounterCurrent
+                                    Else
+                                        ' At the process inlet to this segment the coolant enters in
+                                        ' co-current flow and leaves in counter-current flow.
                                         Tc_local = _coolantTempProfile(counter)
                                     End If
 
@@ -1562,7 +1578,8 @@ Namespace Reactors
                                     CalculatedOverallHTC = U_eff
 
                                     ' Q = U * A * (Tc - T) in Watts, convert to kW
-                                    Dim Q_local As Double = U_eff * dA * (Tc_local - T) / 1000.0
+                                    stepUA = U_eff * dA
+                                    stepHeatExchanged = stepUA * (Tc_local - T) / 1000.0
 
                                     ' Update coolant temperature for co-current flow
                                     If HeatExchangeCoolantFlowDirection = HeatExchangeCoolantMode.CoCurrent Then
@@ -1575,14 +1592,12 @@ Namespace Reactors
                                         End If
                                         If mCp > 0 Then
                                             lastCoCurrentCoolantIndex = counter + 1
-                                            _coolantTempProfile(lastCoCurrentCoolantIndex) = Tc_local - Q_local * 1000.0 / mCp
+                                            _coolantTempProfile(lastCoCurrentCoolantIndex) = Tc_local - stepHeatExchanged * 1000.0 / mCp
                                         End If
                                     End If
 
                                     ' Products Enthalpy (kJ/kg * kg/s = kW)
-                                    Hp = Hr - DHr + Q_local
-
-                                    stepHeatExchanged = Q_local
+                                    Hp = Hr - DHr + stepHeatExchanged
 
                                     IObj2?.SetCurrent()
 
@@ -1604,11 +1619,15 @@ Namespace Reactors
 
                         Loop Until Abs(T - Tant) < 0.5
 
-                        _totalHeatExchanged += stepHeatExchanged
+                        segmentHeat += stepHeatExchanged
+                        segmentUA += stepUA
 
                         DHRT.Add(DHr)
 
                     Next
+
+                    _totalHeatExchanged += segmentHeat
+                    counterCurrentSteps?.Add((segmentHeat * 1000.0, segmentUA))
 
                     'Volume = PI * Diameter ^ 2 / 4 * Length
                     If ReactorSizingType = SizingType.Length Then
@@ -1741,96 +1760,35 @@ Namespace Reactors
                 If ReactorOperationMode = OperationMode.HeatExchange AndAlso
                    HeatExchangeCoolantFlowDirection = HeatExchangeCoolantMode.CounterCurrent Then
 
-                    ' For counter-current: coolant enters at reactor outlet (last step),
-                    ' so _coolantTempProfile(nloops) = CoolantInletTemperature.
-                    ' After forward integration, we have reactor T at each step.
-                    ' Now compute coolant profile backwards from outlet to inlet.
-                    Dim nSteps As Integer = CInt(1.0 / deltaVNominal) + 2
-                    Dim mCp As Double = CoolantMassFlowRate * CoolantSpecificHeat
-                    If UseUtilityStream AndAlso Me.GraphicObject.InputConnectors.Count > 2 Then
-                        Dim utilStream = GetInletMaterialStream(2)
-                        If utilStream IsNot Nothing Then
-                            mCp = utilStream.GetMassFlow() * utilStream.GetPhase("Mixture").Properties.heatCapacityCp.GetValueOrDefault * 1000
-                        End If
-                    End If
-
-                    ' Build new coolant profile from reactor outlet backwards
-                    Dim newCoolantProfile As Double() = New Double(nSteps - 1) {}
-                    Dim nloopsCC As Integer = CInt(1.0 / deltaVNominal)
-                    newCoolantProfile(nloopsCC) = CoolantInletTemperature ' coolant enters at reactor outlet
-
-                    ' We need the reactor temperature at each step - use the profile we just computed
-                    ' The reactor profile temperatures are in the Profile list
-                    For step_idx = nloopsCC - 1 To 0 Step -1
-                        Dim dA As Double
-                        If HeatExchangeAreaCalculationMode = HeatExchangeAreaMode.AutoFromGeometry Then
-                            dA = Math.PI * Diameter * Length * deltaVNominal * NumberOfTubes
-                        Else
-                            dA = HeatExchangeArea * deltaVNominal
-                        End If
-                        ' Reactor T at this step from profile (step_idx corresponds to profile index + 1)
-                        Dim T_react As Double
-                        If Profile IsNot Nothing AndAlso step_idx + 1 < Profile.Count Then
-                            T_react = Profile(step_idx + 1).Item2
-                        Else
-                            T_react = T0
-                        End If
-                        ' Auto-calculate HTCs for counter-current pass
-                        If CalculateInternalHTC Then
-                            Dim rho_p As Double = ims.Phases(0).Properties.density.GetValueOrDefault
-                            Dim mu_p As Double = ims.Phases(0).Properties.viscosity.GetValueOrDefault
-                            Dim Cp_p As Double = ims.Phases(0).Properties.heatCapacityCp.GetValueOrDefault * 1000
-                            Dim k_p As Double = ims.Phases(0).Properties.thermalConductivity.GetValueOrDefault
-                            Dim isHeating As Boolean = (newCoolantProfile(step_idx + 1) > T_react)
-                            CalculatedInternalHTC = DittusBoelterHTC(Diameter, rho_p, mu_p, Cp_p, k_p, W, NumberOfTubes, isHeating)
-                        End If
-                        If CalculateExternalHTC Then
-                            Dim D_outer_cc As Double = Diameter + 2.0 * WallThickness
-                            Dim rho_c_cc As Double = CoolantDensity
-                            Dim mu_c_cc As Double = CoolantViscosity
-                            Dim Cp_c_cc As Double = CoolantSpecificHeat
-                            Dim k_c_cc As Double = CoolantThermalConductivity
-                            Dim mFlow_c_cc As Double = CoolantMassFlowRate
-                            If UseUtilityStream AndAlso Me.GraphicObject.InputConnectors.Count > 2 Then
-                                Dim utilStr_cc = GetInletMaterialStream(2)
-                                If utilStr_cc IsNot Nothing Then
-                                    rho_c_cc = utilStr_cc.GetPhase("Mixture").Properties.density.GetValueOrDefault
-                                    mu_c_cc = utilStr_cc.GetPhase("Mixture").Properties.viscosity.GetValueOrDefault
-                                    Cp_c_cc = utilStr_cc.GetPhase("Mixture").Properties.heatCapacityCp.GetValueOrDefault * 1000
-                                    k_c_cc = utilStr_cc.GetPhase("Mixture").Properties.thermalConductivity.GetValueOrDefault
-                                    mFlow_c_cc = utilStr_cc.GetMassFlow()
-                                End If
-                            End If
-                            CalculatedExternalHTC = AnnularJacketHTC(D_outer_cc, JacketDiameter, rho_c_cc, mu_c_cc, Cp_c_cc, k_c_cc, mFlow_c_cc)
-                        End If
-                        Dim U_eff_cc As Double = If(UseWallProperties, ComputeEffectiveHTC(T_react), OverallHeatTransferCoefficient)
-                        Dim Q_step As Double = U_eff_cc * dA * (newCoolantProfile(step_idx + 1) - T_react)
-                        If mCp > 0 Then
-                            newCoolantProfile(step_idx) = newCoolantProfile(step_idx + 1) + Q_step / mCp
-                        Else
-                            newCoolantProfile(step_idx) = newCoolantProfile(step_idx + 1)
-                        End If
-                    Next
-
-                    ' Check convergence: compare old and new coolant profiles
+                    ' Follow the coolant from the reactor outlet back to the inlet. The coolant
+                    ' loses exactly the heat gained by the process, including any partial last step.
+                    Dim mCp As Double = counterCurrentCapacityRate
+                    Dim coolantTemperature As Double = counterCurrentInlet
+                    Dim nextPassTemperature As Double = counterCurrentInlet
                     Dim maxDiff As Double = 0.0
-                    For step_idx = 0 To nloopsCC
-                        Dim diff = Math.Abs(newCoolantProfile(step_idx) - _coolantTempProfile(step_idx))
-                        If diff > maxDiff Then maxDiff = diff
+                    Const relaxation As Double = 0.5
+                    For step_idx = counterCurrentSteps.Count - 1 To 0 Step -1
+                        Dim segment = counterCurrentSteps(step_idx)
+                        Dim previous = _coolantTempProfile(step_idx)
+                        If mCp > 0 Then
+                            coolantTemperature -= segment.DutyW / mCp
+
+                            ' For the next pass, account for the change in duty with coolant outlet
+                            ' temperature: mCp * (Tin - Tout) = Q + UA * (Tout - previous).
+                            Dim correction = (mCp * (nextPassTemperature - previous) - segment.DutyW) / (mCp + segment.UA)
+                            nextPassTemperature = previous + correction
+                            _coolantTempProfile(step_idx) += relaxation * correction
+                        End If
+                        maxDiff = Math.Max(maxDiff, Math.Abs(coolantTemperature - previous))
                     Next
 
                     _counterCurrentIter += 1
 
-                    If maxDiff < _counterCurrentTolerance OrElse _counterCurrentIter >= _maxCounterCurrentIter Then
+                    If maxDiff < counterCurrentTolerance OrElse _counterCurrentIter >= _maxCounterCurrentIter Then
                         _counterCurrentConverged = True
-                        _coolantTempProfile = newCoolantProfile
-                        CoolantOutletTemperature = _coolantTempProfile(0) ' coolant exits at reactor inlet end
+                        CoolantOutletTemperature = coolantTemperature
                     Else
-                        ' Update coolant profile with relaxation and re-run
-                        Dim relaxation As Double = 0.5
-                        For step_idx = 0 To nloopsCC
-                            _coolantTempProfile(step_idx) = (1 - relaxation) * _coolantTempProfile(step_idx) + relaxation * newCoolantProfile(step_idx)
-                        Next
+                        counterCurrentSteps.Clear()
                         ' Reset reactor state for next iteration
                         ims = DirectCast(_savedImsState.CloneXML(), MaterialStream)
                         ims.SetPropertyPackage(PropertyPackage)
@@ -1845,7 +1803,9 @@ Namespace Reactors
                         T0 = ims.Phases(0).Properties.temperature.GetValueOrDefault
                         P0 = ims.Phases(0).Properties.pressure.GetValueOrDefault
                         DHRT.Clear()
-                        Profile = New List(Of Tuple(Of Double, Double, Double, List(Of ProfileItem)))
+                        ' Profile keeps the inlet. The chart rebuilds its inlet when points is empty.
+                        Profile.RemoveRange(1, Profile.Count - 1)
+                        If Not dynamics Then points.Clear()
                     End If
                 Else
                     _counterCurrentConverged = True
