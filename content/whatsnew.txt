@@ -4,6 +4,8 @@
 - [NEW] Reactive Distillation Column (Plus): the profiles of temperature, pressure, flows, compositions and reaction extents can be shown on the flowsheet
 - [NEW] User Guide: sections on the Reactive Distillation Column and on the Divided-Wall Column
 - [NEW] Tutorials and Case Library: ethyl acetate in a reactive column, and an MTBE plant by reactive distillation
+- [NEW] MCP server: a tool that connects the feeds, products and duties of a column and puts each feed on its stage
+- [NEW] Cross-platform interface: a click on an Input object opens a box to type its value
 - [CHG] Gibbs reactor: fewer flashes, so a calculation with NRTL and a possible second liquid takes about a third of the time
 - [FIX] CoolProp database: vapor pressure, density, heat capacity, viscosity and thermal conductivity of the 90 compounds fitted again to CoolProp 7.2.0
 - [FIX] CoolProp database: 37 compounds have the enthalpy and the Gibbs energy of formation of the ChemSep database, and the reactors warn when a compound doesn't have them
@@ -12,4 +14,26 @@
 - [FIX] Reactors: the heat of reaction didn't follow the enthalpy reference of the activity coefficient packages
 - [FIX] Reactors: the conversion factors of the mass concentration and mass fraction bases were inverted
 - [FIX] Gibbs reactor: the energy balance of the adiabatic mode could stay open without a message
-- [FIX] Divided-Wall Column: the options of the lists showed in English in every language, and so did the parameters and results of the Classic editor
+- [FIX] Divided-Wall Column: the options of the lists showed in English in every language, and so did the parameters and results of the Classic editor and the reports
+- [FIX] Units: conversion factors of 33 units, among them lbmol, ft3/lbmol, BTU/lbmol, ftH2O, gallons, kgf and kcal/s
+- [FIX] Units: normal volumes at 0 C and 1 atm and at NC used the molar volume at 1 bar, 1.3 % too high
+- [FIX] Nested Loops flash: a nearly pure mixture could stay liquid inside its boiling range without a message
+- [FIX] Nested Loops flashes at given entropy, and Nested Loops v2 at given enthalpy or entropy, could stop before they met the tolerance
+- [FIX] KDB search in the cross-platform edition failed on computers that don't use a proxy
+- [FIX] Compressor and expander: curves in a volumetric unit without "@ P,T" were read at the molar flow
+- [FIX] Compressor and expander: a flow outside the curves was extrapolated without a message
+- [FIX] Heat exchanger: a shell and tube rating with a temperature cross converged with an invalid correction factor
+- [FIX] PFR: the heat exchanged was counted more than once in each volume step
+- [FIX] PFR: part of the volume could be skipped when a reactant ran out, and a failed integration could end without a message
+- [FIX] Dynamic mode: valves and machines in series could carry different flows
+- [FIX] DWSIM 3D: the fence, the woods, the lawns and the roads of the site could cross the buildings
+- [FIX] Pipe Network: the rating of a flare network changed the relief streams and the inputs of the devices
+- [FIX] Pipe Network: the relief scenarios and the flare reports showed in English in every language
+- [FIX] OPC UA client: an unknown server certificate was trusted without asking
+- [FIX] Simulation wizard: lists cut off their options, and fields changed by a check kept showing the old value
+- [FIX] Cross-platform interface: Delete removed only the last of the selected objects
+- [FIX] Cross-platform interface: an Input object linked to a diameter showed 32 mm as 32000 mm
+- [FIX] Cross-platform interface: the Decimals list of the spreadsheet didn't follow the selected cell
+- [FIX] Installers: two questions could stop a silent installation or removal
+- [FIX] Classic installer: it didn't find the previous version, and it deleted the Orange Tools plug-in
+- [FIX] The changelog, the help pages and the Fired Heater schematic loaded fonts or scripts from the internet
