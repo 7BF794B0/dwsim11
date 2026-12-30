@@ -325,10 +325,12 @@ namespace DWSIM.Extensions.SolidCraft
                     return CreatePipeSegment(obj as Pipe);
 
                 case ObjectType.RCT_CSTR:
+                case ObjectType.RCT_SemiBatch:
                     {
-                        var v = (obj as Reactor_CSTR)?.Volume ?? 0;
+                        var batch = obj as Reactor_SemiBatch;
+                        var v = (obj as Reactor_CSTR)?.Volume ?? batch?.Volume ?? 0;
                         var estimated = !(v > 0);
-                        if (estimated) v = 1;
+                        if (estimated) v = batch?.PeakVolume > 0 ? batch.PeakVolume : 1;
                         var d = Clamp(Math.Pow(4 * v / (1.5 * Math.PI), 1.0 / 3), 0.5, 8) * 1000;
                         var item = EquipmentTemplates.VerticalVessel(d, 1.5 * d, 1000 + d / 2, EquipmentTemplates.Reactor, 0.5);
                         var top = item.Envelope.ZTop;

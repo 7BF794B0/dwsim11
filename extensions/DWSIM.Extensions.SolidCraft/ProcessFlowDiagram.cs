@@ -657,6 +657,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.RCT_GibbsReaktoro:
                     return Symbol.Reactor;
                 case ObjectType.RCT_CSTR:
+                case ObjectType.RCT_SemiBatch:
                 case ObjectType.RCT_Polymerization:
                     return Symbol.Cstr;
                 case ObjectType.RCT_PFR:
@@ -1314,6 +1315,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.Cooler:
                 case ObjectType.HeaterCooler:
                 case ObjectType.RCT_CSTR:
+                case ObjectType.RCT_SemiBatch:
                 case ObjectType.RCT_PFR:
                 case ObjectType.RCT_ADR:
                 case ObjectType.RCT_Yield:

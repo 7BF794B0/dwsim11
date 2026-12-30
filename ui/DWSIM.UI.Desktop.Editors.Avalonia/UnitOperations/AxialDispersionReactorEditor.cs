@@ -1,15 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
 using Avalonia.Controls;
 using DWSIM.Interfaces;
 using DWSIM.Interfaces.Enums;
 using DWSIM.Localization;
 using DWSIM.UI.Shared.Avalonia;
 using DWSIM.UnitOperations.Reactors;
-using OxyPlot;
-using OxyPlot.Series;
 
 namespace DWSIM.UI.Desktop.Editors
 {
@@ -119,26 +116,13 @@ namespace DWSIM.UI.Desktop.Editors
                             panel.CreateAndAddResultRow(reactor, reactions.TryGetValue(extent.Key, out var r) ? r.Name : extent.Key,
                                 UnitOfMeasure.molarflow, extent.Value);
                     }
-                    AddAxialProfile(reactor, panel);
+                    AddReactorProfile(reactor, panel, L10n.T("Axial Profile"),
+                        new List<string> { L10n.T("Concentration"), L10n.T("Molar Flow"), L10n.T("Temperature"), L10n.T("Pressure") },
+                        () => reactor.GetProfileTable(su, CultureInfo.CurrentCulture),
+                        L10n.T("The first point is inside the reactor. Axial mixing can make it differ from the feed."));
                 });
             editor.SetValue(AvaloniaEditorPanel.StackLabelsWhenNarrowProperty, true);
             return editor;
-        }
-
-        private static void AddNumber(Reactor_ADR reactor, AvaloniaEditorPanel panel, string label,
-            double value, Action<double> set)
-        {
-            panel.CreateAndAddTextBoxRow("G12", label, value, (tb, _) =>
-            {
-                if (!UnitOpEditorRows.TryParse(tb.Text, out var number) || double.IsNaN(number) || double.IsInfinity(number))
-                {
-                    tb.Text = value.ToString("G12");
-                    return;
-                }
-                reactor.GetFlowsheet().RegisterSnapshot(SnapshotType.ObjectData, reactor);
-                value = number;
-                set(number);
-            });
         }
 
         private static void AddDispersionRows(Reactor_ADR reactor, AvaloniaEditorPanel panel)
@@ -169,35 +153,6 @@ namespace DWSIM.UI.Desktop.Editors
             panel.Children.Add(pe);
             panel.Children.Add(dax);
             Apply();
-        }
-
-        private static void AddAxialProfile(Reactor_ADR reactor, AvaloniaEditorPanel panel)
-        {
-            var names = reactor.GetChartModelNames();
-            var plot = new XYPlot { Height = 290 };
-            void Show(int index)
-            {
-                if (index < 0 || reactor.GetChartModel(names[index]) is not PlotModel model) return;
-                plot.Clear();
-                plot.XAxisTitle = model.Axes[0].Title;
-                plot.YAxisTitle = model.Axes[1].Title;
-                foreach (var line in model.Series.OfType<LineSeries>())
-                    plot.AddSeries(line.Title, line.Points.Select(p => p.X).ToArray(), line.Points.Select(p => p.Y).ToArray());
-                plot.InvalidateVisual();
-            }
-            var quantities = new List<string> { L10n.T("Concentration"), L10n.T("Molar Flow"), L10n.T("Temperature"), L10n.T("Pressure") };
-            panel.CreateAndAddDropDownRow(L10n.T("Axial Profile"), quantities, 0,
-                (dd, _) => Show(dd.SelectedIndex));
-            Show(0);
-            panel.Children.Add(plot);
-            panel.CreateAndAddDescriptionRow(L10n.T("The first point is inside the reactor. Axial mixing can make it differ from the feed."));
-            panel.CreateAndAddButtonRow(L10n.T("Copy all profiles"), null, async (_, _) =>
-            {
-                var clipboard = TopLevel.GetTopLevel(plot)?.Clipboard;
-                if (clipboard != null)
-                    await clipboard.SetTextAsync(reactor.GetProfileTable(reactor.GetFlowsheet().FlowsheetOptions.SelectedUnitSystem,
-                        CultureInfo.CurrentCulture));
-            });
         }
     }
 }

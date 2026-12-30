@@ -61,6 +61,9 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(fb.GetTranslatedString("PROP_MS_0", ""), Is.EqualTo("Temperatura"));
             Assert.That(fb.GetTranslatedString("N-butane: Conversion", "ru"), Is.EqualTo("Конверсия N-butane"));
             Assert.That(fb.GetTranslatedString("A/B: Reaction Extent", "ru"), Is.EqualTo("Степень полноты реакции A/B"));
+            Assert.That(fb.GetTranslatedString("Semi-Batch Reactor", "ru"), Is.EqualTo("Полупериодический реактор"));
+            Assert.That(fb.GetTranslatedString("A/B: Final Amount", "ru"), Is.EqualTo("Конечное количество вещества A/B"));
+            Assert.That(fb.GetTranslatedString("A/B: Final Amount", "en"), Is.EqualTo("A/B: Final Amount"));
             Assert.That(fb.GetTranslatedString("N-butane: Conversion", "en"), Is.EqualTo("N-butane: Conversion"));
             Assert.That(fb.GetTranslatedString("A/B: Specified Yield", "ru"), Is.EqualTo("Заданный выход A/B"));
             Assert.That(fb.GetTranslatedString("Water: Normalized Mass Yield", "ru"), Is.EqualTo("Нормированный массовый выход Water"));

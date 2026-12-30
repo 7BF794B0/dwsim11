@@ -445,6 +445,8 @@ Namespace SystemsOfUnits
                     Return distance
                 Case Enums.UnitOfMeasure.heatflow
                     Return heatflow
+                Case Enums.UnitOfMeasure.heat
+                    Return If(String.IsNullOrEmpty(heat), "kJ", heat)
                 Case Enums.UnitOfMeasure.time
                     Return time
                 Case Enums.UnitOfMeasure.volume

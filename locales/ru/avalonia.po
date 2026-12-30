@@ -9,6 +9,58 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Semi-Batch Reactor"
+msgstr "Полупериодический реактор"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Semi-Batch Reactors"
+msgstr "Полупериодические реакторы"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Stirred reactor with an initial charge, a metered feed and a final batch discharge."
+msgstr "Реактор с мешалкой, начальной загрузкой, дозированной подачей и выгрузкой в конце партии."
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Initial Charge"
+msgstr "Начальная загрузка"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Metered Feed"
+msgstr "Дозируемый поток"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Batch Product"
+msgstr "Продукт партии"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Amount Profile"
+msgstr "Количество вещества"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Volume Profile"
+msgstr "Объём"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Cumulative Feed"
+msgstr "Масса поданной дозы"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Cumulative Heat"
+msgstr "Теплота с начала партии"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Dosing Rate"
+msgstr "Расход при подаче"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Maximum Rate Evaluations"
+msgstr "Предел числа расчётов скоростей"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Relative Tolerance"
+msgstr "Относительный допуск"
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
 msgid "Yield Reactor (RYield)"
 msgstr "Реактор с заданными выходами (RYield)"
 
@@ -60,7 +112,7 @@ msgstr "Выход"
 msgid "Dispersion Specification"
 msgstr "Способ задания дисперсии"
 
-#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Heat Duty"
 msgstr "Тепловая нагрузка"
 
@@ -488,7 +540,7 @@ msgstr "Частичный"
 msgid "Heat Added/Removed"
 msgstr "Подведенное/отведенное тепло"
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Outlet Temperature"
 msgstr "Температура на выходе"
 
@@ -7196,7 +7248,7 @@ msgstr "Выбрать папку SolidCraft..."
 msgid "Add Dataset..."
 msgstr "Добавить набор данных..."
 
-#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Solver"
 msgstr "Решатель"
 
@@ -10331,11 +10383,11 @@ msgstr "Порозность слоя катализатора"
 msgid "The coolant temperature is constant along the tube."
 msgstr "Температура теплоносителя постоянна по длине трубы."
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Coolant Temperature"
 msgstr "Температура теплоносителя"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Overall Heat Transfer Coefficient"
 msgstr "Общий коэффициент теплопередачи"
 
@@ -10343,7 +10395,7 @@ msgstr "Общий коэффициент теплопередачи"
 msgid "Calculate heat transfer area from tube dimensions"
 msgstr "Рассчитать площадь теплообмена по размерам трубы"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Heat Transfer Area"
 msgstr "Площадь теплообмена"
 
@@ -10387,17 +10439,13 @@ msgstr "Число итераций решателя"
 msgid "Residual Norm"
 msgstr "Норма невязки"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Reaction Extents"
 msgstr "Степени полноты реакций"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
-msgid "Coefficient"
-msgstr "Коэффициент"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
-msgid "Axial Dispersion Coefficient"
-msgstr "Коэффициент продольной дисперсии"
+msgid "Axial Profile"
+msgstr "Профиль по длине"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
 msgid "Concentration"
@@ -10408,16 +10456,16 @@ msgid "Molar Flow"
 msgstr "Молярный расход"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
-msgid "Axial Profile"
-msgstr "Профиль по длине"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
 msgid "The first point is inside the reactor. Axial mixing can make it differ from the feed."
 msgstr "Первая точка находится внутри реактора. Из-за продольного перемешивания состав здесь может отличаться от состава питания."
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
-msgid "Copy all profiles"
-msgstr "Копировать все профили"
+msgid "Coefficient"
+msgstr "Коэффициент"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Axial Dispersion Coefficient"
+msgstr "Коэффициент продольной дисперсии"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "The particulate compounds (cells, debris, solids) are recovered by Stokes settling over the effective Sigma; the other compounds keep the recovery fractions. The Sigma factor is the value at the reference speed (0 = at the bowl speed) and scales with the square of the speed."
@@ -10532,9 +10580,9 @@ msgstr "Рабочая температура"
 msgid "Outlet Temperature (optional)"
 msgstr "Температура на выходе (необязательно)"
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Batch Duration"
-msgstr "Длительность цикла"
+msgstr "Длительность партии"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
 msgid "Riser Height"
@@ -13480,6 +13528,10 @@ msgid "Non-Adiabatic Non-Isothermal"
 msgstr "Неадиабатический неизотермический"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Copy all profiles"
+msgstr "Копировать все профили"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Feed Roles"
 msgstr "Роли питающих потоков"
 
@@ -14051,6 +14103,146 @@ msgstr "Объект CAPE-OPEN"
 msgid "Object / CAPE-OPEN Version"
 msgstr "Объект / версия CAPE-OPEN"
 
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Use cycle-average flows for both inlets. The initial charge enters at time zero. The product leaves at the end of the batch."
+msgstr "На обоих входах задайте средние расходы за цикл. Начальная загрузка поступает в момент ноль. Продукт выгружается в конце партии."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Turnaround Time"
+msgstr "Время между партиями"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Feed Start Time"
+msgstr "Начало подачи"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Feed Duration"
+msgstr "Длительность подачи"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Feed Pattern"
+msgstr "Режим подачи"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Constant Rate"
+msgstr "Постоянный расход"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Linear Increase"
+msgstr "Линейный рост"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Linear Decrease"
+msgstr "Линейное снижение"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Reactor"
+msgstr "Реактор"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Vessel Capacity"
+msgstr "Вместимость аппарата"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Catalyst Mass"
+msgstr "Масса катализатора"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "The reactor stays at the temperature of the initial charge."
+msgstr "Температура в реакторе равна температуре начальной загрузки."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Temperature varies linearly from the initial charge to the specified discharge temperature."
+msgstr "Температура линейно изменяется от температуры начальной загрузки до заданной температуры выгрузки."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Specify the cycle-average duty in the energy stream. Heat is applied uniformly during the batch."
+msgstr "Задайте в энергетическом потоке среднюю за цикл тепловую нагрузку. Во время партии мощность постоянна."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "The jacket temperature and heat transfer area stay constant throughout the batch."
+msgstr "Температура рубашки и площадь теплообмена постоянны в течение всей партии."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "No heat enters or leaves the reactor through the jacket."
+msgstr "Теплообмен с рубашкой отсутствует."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "The vessel pressure is the lower inlet pressure minus the pressure drop."
+msgstr "Давление в аппарате равно меньшему из входных давлений за вычетом перепада давления."
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Profile Intervals"
+msgstr "Число интервалов профиля"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Cycle"
+msgstr "Цикл"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Thermal Mode"
+msgstr "Тепловой режим"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+msgid "Cycle Time"
+msgstr "Время цикла"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Initial Mass"
+msgstr "Начальная масса"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Metered Mass"
+msgstr "Масса дозы"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Mean Dosing Rate"
+msgstr "Средний расход при подаче"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Peak Dosing Rate"
+msgstr "Максимальный расход при подаче"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Final Mass"
+msgstr "Конечная масса"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Initial Volume"
+msgstr "Начальный объём"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Final Volume"
+msgstr "Конечный объём"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Peak Volume"
+msgstr "Максимальный объём"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Peak Temperature"
+msgstr "Максимальная температура"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Heat per Batch"
+msgstr "Теплота за партию"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Rate Evaluations"
+msgstr "Число расчётов скоростей"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Batch Profile"
+msgstr "Профиль партии"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Compound Conversions"
+msgstr "Конверсии компонентов"
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Final Amounts"
+msgstr "Количество вещества при выгрузке"
+
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "The inlet stream is the relieving state. With a set pressure, the relieving pressure is the set pressure plus the overpressure; without one, it is the inlet pressure. With Update Outlet Stream checked, the outlet gets the inlet flow at the back pressure and the inlet enthalpy."
 msgstr "Входной поток соответствует условиям сброса. Если задано давление настройки, давление сброса равно давлению настройки плюс превышение давления; если оно не задано, это давление на входе. Если отмечен флажок «Обновить выходной поток», выход получает расход входа при противодавлении и энтальпию входа."
@@ -14186,10 +14378,6 @@ msgstr "Величина нагрева/охлаждения"
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Total Filter Area"
 msgstr "Общая площадь фильтрации"
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
-msgid "Cycle Time"
-msgstr "Время цикла"
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Cake Resistance"

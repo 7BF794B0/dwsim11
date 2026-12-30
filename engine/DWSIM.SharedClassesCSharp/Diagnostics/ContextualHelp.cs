@@ -60,6 +60,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             { ObjectType.RCT_Gibbs, "intermediate/03-reaction-systems.html" },
             { ObjectType.RCT_GibbsReaktoro, "intermediate/03-reaction-systems.html" },
             { ObjectType.RCT_CSTR, "intermediate/03-reaction-systems.html" },
+            { ObjectType.RCT_SemiBatch, "intermediate/03-reaction-systems.html" },
             { ObjectType.RCT_PFR, "intermediate/03-reaction-systems.html" },
             { ObjectType.RCT_ADR, "intermediate/03-reaction-systems.html" },
             { ObjectType.ShortcutColumn, "intermediate/01-distillation-column.html" },

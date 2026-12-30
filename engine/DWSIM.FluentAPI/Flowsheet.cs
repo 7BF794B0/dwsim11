@@ -345,6 +345,8 @@ namespace DWSIM.Automation.FluentAPI
         public GibbsReactorBuilder AddGibbsReactor(string tag) => Make<Reactor_Gibbs, GibbsReactorBuilder>(ObjectType.RCT_Gibbs, tag, (f, o) => new GibbsReactorBuilder(f, o));
         /// <summary>Adds a CSTR unit operation tagged <paramref name="tag"/> and returns its fluent builder.</summary>
         public CSTRBuilder AddCSTR(string tag) => Make<Reactor_CSTR, CSTRBuilder>(ObjectType.RCT_CSTR, tag, (f, o) => new CSTRBuilder(f, o));
+        /// <summary>Adds a semi-batch reactor with cycle-average streams and a transient inventory profile.</summary>
+        public SemiBatchReactorBuilder AddSemiBatchReactor(string tag) => Make<Reactor_SemiBatch, SemiBatchReactorBuilder>(ObjectType.RCT_SemiBatch, tag, (f, o) => new SemiBatchReactorBuilder(f, o));
         /// <summary>Adds a PFR unit operation tagged <paramref name="tag"/> and returns its fluent builder.</summary>
         public PFRBuilder AddPFR(string tag) => Make<Reactor_PFR, PFRBuilder>(ObjectType.RCT_PFR, tag, (f, o) => new PFRBuilder(f, o));
         /// <summary>Adds a steady-state axial dispersion reactor and returns its fluent builder.</summary>

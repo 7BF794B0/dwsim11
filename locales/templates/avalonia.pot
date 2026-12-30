@@ -7,6 +7,58 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Semi-Batch Reactor"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Semi-Batch Reactors"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Stirred reactor with an initial charge, a metered feed and a final batch discharge."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Initial Charge"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Metered Feed"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Batch Product"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Amount Profile"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Volume Profile"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Cumulative Feed"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Cumulative Heat"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
+msgid "Dosing Rate"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Maximum Rate Evaluations"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Relative Tolerance"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs
 msgid "Yield Reactor (RYield)"
 msgstr ""
 
@@ -58,7 +110,7 @@ msgstr ""
 msgid "Dispersion Specification"
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/EngineTexts.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Heat Duty"
 msgstr ""
 
@@ -486,7 +538,7 @@ msgstr ""
 msgid "Heat Added/Removed"
 msgstr ""
 
-#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
+#: ui/DWSIM.UI.Shared.Avalonia/StringArrays.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/CompressorExpanderEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/HeaterCoolerEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/PumpEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/YieldReactorEditor.cs
 msgid "Outlet Temperature"
 msgstr ""
 
@@ -7106,7 +7158,7 @@ msgstr ""
 msgid "Add Dataset..."
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Avalonia/PreferencesWindow.axaml.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Solver"
 msgstr ""
 
@@ -10230,11 +10282,11 @@ msgstr ""
 msgid "The coolant temperature is constant along the tube."
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Coolant Temperature"
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Overall Heat Transfer Coefficient"
 msgstr ""
 
@@ -10242,7 +10294,7 @@ msgstr ""
 msgid "Calculate heat transfer area from tube dimensions"
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorHeatExchange.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Heat Transfer Area"
 msgstr ""
 
@@ -10286,16 +10338,12 @@ msgstr ""
 msgid "Residual Norm"
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Reaction Extents"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
-msgid "Coefficient"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
-msgid "Axial Dispersion Coefficient"
+msgid "Axial Profile"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
@@ -10307,15 +10355,15 @@ msgid "Molar Flow"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
-msgid "Axial Profile"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
 msgid "The first point is inside the reactor. Axial mixing can make it differ from the feed."
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
-msgid "Copy all profiles"
+msgid "Coefficient"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/AxialDispersionReactorEditor.cs
+msgid "Axial Dispersion Coefficient"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
@@ -10431,7 +10479,7 @@ msgstr ""
 msgid "Outlet Temperature (optional)"
 msgstr ""
 
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/BioEditors.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
 msgid "Batch Duration"
 msgstr ""
 
@@ -13379,6 +13427,10 @@ msgid "Non-Adiabatic Non-Isothermal"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
+msgid "Copy all profiles"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/ReactorEditors.cs
 msgid "Feed Roles"
 msgstr ""
 
@@ -13950,6 +14002,146 @@ msgstr ""
 msgid "Object / CAPE-OPEN Version"
 msgstr ""
 
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Use cycle-average flows for both inlets. The initial charge enters at time zero. The product leaves at the end of the batch."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Turnaround Time"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Feed Start Time"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Feed Duration"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Feed Pattern"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Constant Rate"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Linear Increase"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Linear Decrease"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Reactor"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Vessel Capacity"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Catalyst Mass"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "The reactor stays at the temperature of the initial charge."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Temperature varies linearly from the initial charge to the specified discharge temperature."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Specify the cycle-average duty in the energy stream. Heat is applied uniformly during the batch."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "The jacket temperature and heat transfer area stay constant throughout the batch."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "No heat enters or leaves the reactor through the jacket."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "The vessel pressure is the lower inlet pressure minus the pressure drop."
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Profile Intervals"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Cycle"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Thermal Mode"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
+msgid "Cycle Time"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Initial Mass"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Metered Mass"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Mean Dosing Rate"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Peak Dosing Rate"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Final Mass"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Initial Volume"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Final Volume"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Peak Volume"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Peak Temperature"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Heat per Batch"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Rate Evaluations"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Batch Profile"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Compound Conversions"
+msgstr ""
+
+#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SemiBatchReactorEditor.cs
+msgid "Final Amounts"
+msgstr ""
+
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "The inlet stream is the relieving state. With a set pressure, the relieving pressure is the set pressure plus the overpressure; without one, it is the inlet pressure. With Update Outlet Stream checked, the outlet gets the inlet flow at the back pressure and the inlet enthalpy."
 msgstr ""
@@ -14084,10 +14276,6 @@ msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
 msgid "Total Filter Area"
-msgstr ""
-
-#: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs
-msgid "Cycle Time"
 msgstr ""
 
 #: ui/DWSIM.UI.Desktop.Editors.Avalonia/UnitOperations/SeparatorEditors.cs

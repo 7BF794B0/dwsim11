@@ -18,6 +18,8 @@ using Reactor_Polymerization = DWSIM.UnitOperations.Reactors.Reactor_Polymerizat
 using IC = System.Globalization.CultureInfo;
 using Thickness = Avalonia.Thickness;
 using DWSIM.Localization;
+using OxyPlot;
+using OxyPlot.Series;
 
 namespace DWSIM.UI.Desktop.Editors
 {
@@ -566,6 +568,22 @@ namespace DWSIM.UI.Desktop.Editors
         // Shared rows
         // ---------------------------------------------------------------------
 
+        private static void AddNumber(Reactor reactor, AvaloniaEditorPanel panel, string label,
+            double value, Action<double> set)
+        {
+            panel.CreateAndAddTextBoxRow("G12", label, value, (tb, _) =>
+            {
+                if (!UnitOpEditorRows.TryParse(tb.Text, out var number) || double.IsNaN(number) || double.IsInfinity(number))
+                {
+                    tb.Text = value.ToString("G12");
+                    return;
+                }
+                reactor.GetFlowsheet().RegisterSnapshot(SnapshotType.ObjectData, reactor);
+                value = number;
+                set(number);
+            });
+        }
+
         private static void AddReactionSetRow(Reactor reactor, AvaloniaEditorPanel panel, bool enabled)
         {
             var flowsheet = reactor.GetFlowsheet();
@@ -599,7 +617,7 @@ namespace DWSIM.UI.Desktop.Editors
 
             if (nonAdiabatic)
             {
-                modes.Add(reactor is DWSIM.UnitOperations.Reactors.Reactor_ADR or DWSIM.UnitOperations.Reactors.Reactor_Yield
+                modes.Add(reactor is DWSIM.UnitOperations.Reactors.Reactor_ADR or DWSIM.UnitOperations.Reactors.Reactor_Yield or DWSIM.UnitOperations.Reactors.Reactor_SemiBatch
                     ? L10n.T("Specified Heat Duty") : L10n.T("Non-Adiabatic Non-Isothermal"));
                 order.Add(OperationMode.NonIsothermalNonAdiabatic);
             }
@@ -648,6 +666,33 @@ namespace DWSIM.UI.Desktop.Editors
         // ---------------------------------------------------------------------
         // Shared results
         // ---------------------------------------------------------------------
+
+        private static void AddReactorProfile(Reactor reactor, AvaloniaEditorPanel panel, string title,
+            List<string> quantities, Func<string> getTable, string hint = null, int selected = 0, Action<int> changed = null)
+        {
+            var names = reactor.GetChartModelNames();
+            var plot = new XYPlot { Height = 290 };
+            void Show(int index)
+            {
+                if (index < 0 || index >= names.Count || reactor.GetChartModel(names[index]) is not PlotModel model) return;
+                changed?.Invoke(index);
+                plot.Clear();
+                plot.XAxisTitle = model.Axes[0].Title;
+                plot.YAxisTitle = model.Axes[1].Title;
+                foreach (var line in model.Series.OfType<LineSeries>())
+                    plot.AddSeries(line.Title, line.Points.Select(p => p.X).ToArray(), line.Points.Select(p => p.Y).ToArray());
+                plot.InvalidateVisual();
+            }
+            panel.CreateAndAddDropDownRow(title, quantities, selected, (dd, _) => Show(dd.SelectedIndex));
+            Show(selected);
+            panel.Children.Add(plot);
+            if (hint != null) panel.CreateAndAddDescriptionRow(hint);
+            panel.CreateAndAddButtonRow(L10n.T("Copy all profiles"), null, async (_, _) =>
+            {
+                var clipboard = TopLevel.GetTopLevel(plot)?.Clipboard;
+                if (clipboard != null) await clipboard.SetTextAsync(getTable());
+            });
+        }
 
         private static void BuildResults(Reactor reactor, AvaloniaEditorPanel panel)
         {

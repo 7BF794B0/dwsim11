@@ -13830,6 +13830,69 @@ msgstr ""
 msgid "The outlet temperature is {0} and the heat duty is {1}."
 msgstr ""
 
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+#, csharp-format
+msgid "Semi-Batch Reactor {0}"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Solve the flowsheet to obtain the batch profile."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "Multiplying each inlet flow by the cycle time of {0} gives an initial charge of {1} and a metered addition of {2}."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "Metering starts at {0} and ends at {1}. The mean dosing rate is {2}."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "All material stays in the vessel until discharge at {0}. The outlet flow is the final inventory divided by the cycle time."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+#, csharp-format
+msgid "The heat per batch is {0} and the cycle-average duty is {1}."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Conversion is based on the total amount of each compound in the initial charge and the metered feed."
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+#, csharp-format
+msgid "Amount ({0})"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Initial Charge"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Metered Feed"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Batch Product"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Conversion (%)"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs
+msgid "Amount Profile"
+msgstr ""
+
+#: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+#, csharp-format
+msgid "Time ({0})"
+msgstr ""
+
 #: engine/DWSIM.Automation.DynamicRunner/Insight/UnitInsightStudy.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
 #, csharp-format
 msgid "Axial Dispersion Reactor {0}"
@@ -15549,7 +15612,7 @@ msgstr "请至少输入 {0} 个{1}数据点，或由计算引擎估算。"
 msgid "The property can't be calculated yet. Give the compound its constants first."
 msgstr "暂时无法计算该性质。请先为化合物输入常数。"
 
-#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.Automation.DynamicRunner/Wizards/CompoundCreatorWizard.cs engine/DWSIM.Automation.DynamicRunner/Wizards/FluidCharacterizationWizard.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
 #, csharp-format
 msgid "Temperature ({0})"
 msgstr "温度（{0}）"
@@ -19249,6 +19312,11 @@ msgstr ""
 
 #: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
 #, csharp-format
+msgid "{0}: Final Amount"
+msgstr ""
+
+#: engine/DWSIM.FlowsheetBase/FlowsheetBase.vb
+#, csharp-format
 msgid "{0}: Yield Basis"
 msgstr ""
 
@@ -19499,7 +19567,7 @@ msgstr "效率"
 msgid "Head"
 msgstr "扬程"
 
-#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+#: engine/DWSIM.SharedClasses/Dimensions/Dimension.vb engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Heat Duty"
 msgstr "热负荷"
 
@@ -20505,7 +20573,7 @@ msgstr "正值加热反应器，负值冷却反应器。"
 msgid "Coolant inlet temperature"
 msgstr "冷却剂入口温度"
 
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
 msgid "Heat Transfer Area"
 msgstr "传热面积"
 
@@ -20520,6 +20588,42 @@ msgstr "热负荷为零：出口温度由反应热推得。"
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Outlet at the inlet temperature; the duty is computed."
 msgstr "出口温度等于入口温度；计算热负荷。"
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Batch Duration"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Turnaround Time"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Feed Start Time"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Feed Duration"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Metering must finish within the batch."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Vessel Capacity"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Zero disables the capacity check."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Catalyst Mass"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Read by heterogeneous kinetics only."
+msgstr "仅由非均相动力学读取。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Reactor volume"
@@ -20540,10 +20644,6 @@ msgstr "体积和长度共同确定直径。"
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "Catalyst loading"
 msgstr "催化剂装填量"
-
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
-msgid "Read by heterogeneous kinetics only."
-msgstr "仅由非均相动力学读取。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
 msgid "Catalyst Void Fraction"
@@ -20567,6 +20667,14 @@ msgstr ""
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
 msgid "A smaller value means stronger axial mixing."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "Semi-Batch Reactor"
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
+msgid "The reactor integrates one batch and returns the discharge divided by the full cycle time."
 msgstr ""
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/DegreesOfFreedom.cs
@@ -20814,7 +20922,7 @@ msgstr "每条物流都是为流程图所选组分的混合物。组成、流量
 msgid "Open the simulation settings and add the compounds. Add every species that appears anywhere in the process, including products of reactions."
 msgstr "打开模拟设置并添加组分。添加过程中任何位置出现的所有物质，包括反应产物。"
 
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FindingExplanations.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "No property package"
 msgstr "没有物性包"
 
@@ -21478,6 +21586,14 @@ msgid "Connect a feed and a product, or remove it."
 msgstr "请连接一股进料和一股产品，或将其删除。"
 
 #: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
+msgid "The initial charge is missing."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+msgid "Connect a material stream to the initial charge inlet."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
 msgid "This unit operation doesn't have a feed, so it doesn't have anything to process."
 msgstr "此单元操作没有进料，因此没有可处理的物料。"
 
@@ -21588,7 +21704,11 @@ msgstr "请为每个出口设定一个 0 到 1 之间的分流比，并使其总
 msgid "The axial dispersion reactor has no active kinetic or heterogeneous catalytic reactions."
 msgstr ""
 
-#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs
+msgid "The semi-batch reactor has no active kinetic or heterogeneous catalytic reactions."
+msgstr ""
+
+#: engine/DWSIM.SharedClassesCSharp/Diagnostics/FlowsheetDiagnostics.cs engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
 msgid "Select a set with at least one active kinetic or heterogeneous catalytic reaction."
 msgstr ""
 
@@ -24742,7 +24862,7 @@ msgstr ""
 msgid "Select the Péclet number or the axial dispersion coefficient."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Properties.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb
 #, csharp-format
 msgid "Enter an integer from {0} to {1}."
 msgstr ""
@@ -24767,12 +24887,12 @@ msgstr ""
 msgid "Mass of catalyst per unit of total bed volume."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
 #, csharp-format
 msgid "Pressure ({0})"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
 #, csharp-format
 msgid "{0} molar concentration ({1})"
 msgstr ""
@@ -24782,32 +24902,32 @@ msgstr ""
 msgid "{0} molar flow ({1})"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
 #, csharp-format
 msgid "Molar concentration ({0})"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Isothermic"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/BioReactor.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Adiabatic"
 msgstr "绝热"
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Define Outlet Temperature"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb
 msgid "Specified Heat Duty"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
 msgid "Heat Exchange"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/UnitOperations/Compressor.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Expander.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb engine/DWSIM.UnitOperations/UnitOperations/Pump.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "Calculation Mode"
 msgstr "计算模式"
 
@@ -24827,7 +24947,7 @@ msgstr ""
 msgid "Catalyst Loading"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/UnitOperations/Valve.vb
 msgid "Pressure Drop"
 msgstr "压降"
 
@@ -24847,15 +24967,15 @@ msgstr ""
 msgid "Residence Time"
 msgstr "停留时间"
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/UnitOperations/Cooler.vb engine/DWSIM.UnitOperations/UnitOperations/Heater.vb
 msgid "Outlet Temperature"
 msgstr "出口温度"
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
 msgid "Coolant Temperature"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb engine/DWSIM.UnitOperations/UnitOperations/HeatExchanger.vb
 msgid "Overall Heat Transfer Coefficient"
 msgstr "总传热系数"
 
@@ -24871,11 +24991,11 @@ msgstr ""
 msgid "Residual Norm"
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/Gibbs.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
 msgid "Compound Conversions"
 msgstr "组分转化率"
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.Results.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
 msgid "Reaction Extents"
 msgstr "反应进度"
 
@@ -24907,11 +25027,11 @@ msgstr ""
 msgid "The axial dispersion coefficient must be nonnegative and finite."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "Specify a positive outlet temperature in kelvin."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "Connect an energy stream and specify its heat duty."
 msgstr ""
 
@@ -24919,55 +25039,26 @@ msgstr ""
 msgid "The axial dispersion reactor uses a constant coolant temperature and a specified overall heat transfer coefficient."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
 msgid "Coolant temperature, heat transfer coefficient and heat transfer area must be positive."
 msgstr ""
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "Select a valid reactor calculation mode."
-msgstr ""
-
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
-msgid "Select a reaction set."
-msgstr ""
-
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
-#, csharp-format
-msgid "The selected set refers to a missing reaction '{0}'."
-msgstr ""
-
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
-#, csharp-format
-msgid "A base reactant isn't defined for reaction '{0}'."
-msgstr "反应'{0}'未定义基准反应物。"
-
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
-#, csharp-format
-msgid "Compound '{0}' is not present in the feed."
-msgstr "组分'{0}'不存在于进料中。"
-
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
-#, csharp-format
-msgid "Set a positive catalyst loading for reaction '{0}'."
-msgstr ""
-
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
-#, csharp-format
-msgid "Select the mixture, vapor or liquid phase for reaction '{0}'."
-msgstr ""
-
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
-#, csharp-format
-msgid "Reaction '{0}' returned a nonfinite rate."
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "A feed material stream isn't connected."
 msgstr "进料物流未连接。"
 
-#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "A product material stream isn't connected."
 msgstr "产品物流未连接。"
+
+#: engine/DWSIM.UnitOperations/Reactors/ADR.vb
+#, csharp-format
+msgid "Set a positive catalyst loading for reaction '{0}'."
+msgstr ""
 
 #: engine/DWSIM.UnitOperations/Reactors/ADR.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 msgid "The calculated heat duty is not finite."
@@ -25456,6 +25547,35 @@ msgstr[0] ""
 #, csharp-format
 msgid "{0}: these compounds don't have an enthalpy of formation, so the heat of their reactions is wrong: {1}."
 msgstr "{0}：这些化合物没有生成焓，因此其反应热不正确：{1}。"
+
+#: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
+msgid "Select a reaction set."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
+#, csharp-format
+msgid "The selected set refers to a missing reaction '{0}'."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb engine/DWSIM.UnitOperations/Reactors/Conversion.vb engine/DWSIM.UnitOperations/Reactors/CSTR.vb engine/DWSIM.UnitOperations/Reactors/Equilibrium.vb engine/DWSIM.UnitOperations/Reactors/PFR.vb
+#, csharp-format
+msgid "A base reactant isn't defined for reaction '{0}'."
+msgstr "反应'{0}'未定义基准反应物。"
+
+#: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb engine/DWSIM.UnitOperations/Reactors/Polymerization.vb
+#, csharp-format
+msgid "Compound '{0}' is not present in the feed."
+msgstr "组分'{0}'不存在于进料中。"
+
+#: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
+#, csharp-format
+msgid "Select the mixture, vapor or liquid phase for reaction '{0}'."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
+#, csharp-format
+msgid "Reaction '{0}' returned a nonfinite rate."
+msgstr ""
 
 #: engine/DWSIM.UnitOperations/Reactors/BaseReactor.vb
 #, csharp-format
@@ -26771,6 +26891,218 @@ msgstr "液相"
 msgid "Mineral Phase"
 msgstr "矿物相"
 
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Balances.vb
+#, csharp-format
+msgid "Reaction '{0}' does not conserve mass. Check the stoichiometric coefficients and molecular weights."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Balances.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "Check the feed enthalpy and the enthalpies of formation."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Balances.vb
+#, csharp-format
+msgid "The semi-batch reactor could not calculate a valid state at {0} s."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Balances.vb
+#, csharp-format
+msgid "At {0} s the fluid volume is {1} m³, exceeding the vessel capacity of {2} m³."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Balances.vb
+msgid "Check the metered flow rate and feed duration."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Balances.vb
+#, csharp-format
+msgid "The calculated inventory is invalid at {0} s. Check the reaction rates."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Balances.vb
+#, csharp-format
+msgid "The semi-batch reactor reached the limit of {0} rate evaluation at {1} s. Check the kinetics or raise the limit."
+msgid_plural "The semi-batch reactor reached the limit of {0} rate evaluations at {1} s. Check the kinetics or raise the limit."
+msgstr[0] ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+msgid "Select a valid feed pattern."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb
+msgid "Time from the initial charge to discharge, including any holds before and after metering."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb
+msgid "Time between discharge and the next charge. The cycle time is the batch duration plus this time."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb
+msgid "The entire dose enters during this interval. Leave the metered feed disconnected for a closed batch."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb
+msgid "Maximum fluid volume checked at each accepted integration step. Set to zero to disable the capacity check."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb
+msgid "Metered mass per batch divided by the feed duration."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb
+msgid "The profile includes the start and end of metering. Increase the number of intervals to resolve short peaks."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Properties.vb
+msgid "Heat per batch divided by the cycle time. A positive value adds heat."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+#, csharp-format
+msgid "Volume ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+#, csharp-format
+msgid "Mass ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+#, csharp-format
+msgid "Cumulative feed ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+#, csharp-format
+msgid "Dosing rate ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+#, csharp-format
+msgid "Cumulative heat ({0})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+#, csharp-format
+msgid "{0} amount ({1})"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Cycle Time"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Linear Increase"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Linear Decrease"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Constant Rate"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Feed Pattern"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Mean Dosing Rate"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Peak Dosing Rate"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Initial Mass"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Metered Mass"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Final Mass"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Initial Volume"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Final Volume"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Peak Volume"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Peak Temperature"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Heat per Batch"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Rate Evaluations"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.Results.vb
+msgid "Final Amounts"
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+msgid "Enter a positive batch duration and a nonnegative turnaround time."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+msgid "Metering must start at or after zero, last for a positive time and finish within the batch."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+msgid "Vessel capacity and catalyst mass must be finite and nonnegative."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+#, csharp-format
+msgid "Use {0} to {1} profile intervals, a positive evaluation limit and a relative tolerance strictly between zero and one."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+msgid "The semi-batch reactor requires a constant jacket temperature and a specified heat transfer area and coefficient."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "The feed and product streams must contain all the compounds selected in the flowsheet."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+#, csharp-format
+msgid "Check the flow, temperature, pressure and enthalpy of inlet '{0}'. Recalculate the stream."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+#, csharp-format
+msgid "Check the molar flow and molecular weight of '{0}'."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
+msgid "The feed component flows do not add up to its mass flow. Recalculate the feed."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+msgid "The pressure drop must be nonnegative and below both inlet pressures."
+msgstr ""
+
+#: engine/DWSIM.UnitOperations/Reactors/SemiBatch.vb
+#, csharp-format
+msgid "Set a positive catalyst mass for reaction '{0}'."
+msgstr ""
+
 #: engine/DWSIM.UnitOperations/Reactors/Yield.Properties.vb engine/DWSIM.UnitOperations/Reactors/Yield.vb
 #, csharp-format
 msgid "Compound '{0}' needs a positive molecular weight."
@@ -26888,16 +27220,8 @@ msgid "Check the feed temperature and enthalpy. Recalculate the feed."
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/Reactors/Yield.vb
-msgid "The feed and product streams must contain all the compounds selected in the flowsheet."
-msgstr ""
-
-#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
 #, csharp-format
 msgid "Check the feed mass flow of '{0}'."
-msgstr ""
-
-#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
-msgid "The feed component flows do not add up to its mass flow. Recalculate the feed."
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/Reactors/Yield.vb
@@ -26908,10 +27232,6 @@ msgstr ""
 #: engine/DWSIM.UnitOperations/Reactors/Yield.vb
 #, csharp-format
 msgid "{0}: enthalpy of formation is missing for {1}. The energy balance may be inaccurate."
-msgstr ""
-
-#: engine/DWSIM.UnitOperations/Reactors/Yield.vb
-msgid "Check the feed enthalpy and the enthalpies of formation."
 msgstr ""
 
 #: engine/DWSIM.UnitOperations/Reactors/Yield.vb

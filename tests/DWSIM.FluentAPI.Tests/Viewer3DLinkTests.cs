@@ -474,6 +474,25 @@ namespace DWSIM.FluentAPI.Tests
         }
 
         [Test]
+        public void SemiBatchReactorCreatesAStirredVesselWithTwoInletsAndOneProduct()
+        {
+            var fs = Flowsheet.Create("SemiBatch").WithCompound("Water").WithPropertyPackage(PropertyPackages.SteamTables);
+            var link = new FlowsheetLink(fs.Inner);
+            var added = link.Handle(Command(SceneProtocol.Add, new { objectType = "RCT_SemiBatch", x = 0, y = 0 }));
+            Assert.That((string)added["type"], Is.EqualTo(SceneProtocol.Added), (string)added["message"]);
+            link.Sync();
+            var id = (string)added["id"];
+            var ports = Item(link.Scene, id)["ports"];
+            Assert.That(ports.Select(p => (string)p["k"]), Is.EquivalentTo(new[] { "in", "in", "out", "ein" }));
+            var reactor = (DWSIM.UnitOperations.Reactors.Reactor_SemiBatch)fs.Inner.SimulationObjects[id];
+            reactor.Volume = 2.5;
+            var vessel = PlantModelBuilder.Build(fs.Inner, "SemiBatch").Equipment.Single();
+            Assert.That(vessel.Properties["Volume (m3)"], Is.EqualTo("2.5"));
+            Assert.That(vessel.Parts.Any(p => p.Name == "agitator drive"), Is.True);
+            Assert.That(Palette.Entries.Any(e => e.Type.ToString() == "RCT_SemiBatch"), Is.True);
+        }
+
+        [Test]
         public void YieldReactorHasOneMixedOutletAndADutyPortInThe3DScene()
         {
             var fs = Flowsheet.Create("RYield").WithCompound("Water").WithPropertyPackage(PropertyPackages.SteamTables);

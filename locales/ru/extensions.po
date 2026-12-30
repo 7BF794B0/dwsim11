@@ -655,6 +655,10 @@ msgid "Oil-water separator (API 421): {0} m³/h"
 msgstr "Нефтеловушка (API 421): {0} м³/ч"
 
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportBuilder.cs
+msgid "Check the charge and metered feed connections, then specify the cycle and reactions before solving."
+msgstr "Проверьте подключения начальной загрузки и дозируемого потока. Перед расчётом задайте параметры цикла и реакции."
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrawingImportBuilder.cs
 msgid "Specify the product yields and thermal mode before solving."
 msgstr "Перед расчётом задайте выходы продуктов и тепловой режим."
 
@@ -1397,10 +1401,6 @@ msgstr "Компрессор"
 #: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
 msgid "Pump"
 msgstr "Насос"
-
-#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
-msgid "Reactor"
-msgstr "Реактор"
 
 #: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
 msgid "Vessel or drum"
@@ -4390,6 +4390,9 @@ msgstr "Экспортировать 3D-установку (GLB, IFC, веб-с�
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D неожиданно закрылся при работе с Vulkan или Direct3D, что случается с некоторыми графическими драйверами. Он снова открывается с OpenGL, и с этого момента DWSIM будет использовать OpenGL для DWSIM 3D. Это можно изменить в настройках."
+
+#~ msgid "Reactor"
+#~ msgstr "Реактор"
 
 #, csharp-format
 #~ msgid "Mass flow ({0})"

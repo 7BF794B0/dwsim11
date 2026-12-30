@@ -366,6 +366,61 @@ Namespace Reactors
 
         End Function
 
+        Protected Shared Function IsFiniteValue(value As Double) As Boolean
+            Return Not Double.IsNaN(value) AndAlso Not Double.IsInfinity(value)
+        End Function
+
+        Protected Function ActiveKineticReactions(feed As Thermodynamics.Streams.MaterialStream) As List(Of Reaction)
+            Dim active As New List(Of Reaction)
+            If String.IsNullOrEmpty(ReactionSetID) OrElse Not FlowSheet.ReactionSets.ContainsKey(ReactionSetID) Then
+                Throw New ArgumentException(L10n.T("Select a reaction set."))
+            End If
+            For Each entry In FlowSheet.ReactionSets(ReactionSetID).Reactions.Values
+                If Not entry.IsActive Then Continue For
+                If Not FlowSheet.Reactions.ContainsKey(entry.ReactionID) Then
+                    Throw New ArgumentException(L10n.T("The selected set refers to a missing reaction '{0}'.", entry.ReactionID))
+                End If
+                Dim rxn = DirectCast(FlowSheet.Reactions(entry.ReactionID), Reaction)
+                If rxn.ReactionType <> ReactionType.Kinetic AndAlso rxn.ReactionType <> ReactionType.Heterogeneous_Catalytic Then Continue For
+                If String.IsNullOrEmpty(rxn.BaseReactant) OrElse Not rxn.Components.ContainsKey(rxn.BaseReactant) OrElse
+                   Not (rxn.Components(rxn.BaseReactant).StoichCoeff < 0.0 AndAlso IsFiniteValue(rxn.Components(rxn.BaseReactant).StoichCoeff)) Then
+                    Throw New ArgumentException(L10n.T("A base reactant isn't defined for reaction '{0}'.", rxn.Name))
+                End If
+                For Each term In rxn.Components.Values
+                    If Not feed.Phases(0).Compounds.ContainsKey(term.CompName) Then
+                        Throw New ArgumentException(L10n.T("Compound '{0}' is not present in the feed.", term.CompName))
+                    End If
+                Next
+                Select Case rxn.ReactionPhase
+                    Case ReactionPhase.Mixture, ReactionPhase.Vapor, ReactionPhase.Liquid
+                    Case Else
+                        Throw New ArgumentException(L10n.T("Select the mixture, vapor or liquid phase for reaction '{0}'.", rxn.Name))
+                End Select
+                active.Add(rxn)
+            Next
+            If active.Count = 0 Then Throw New ArgumentException(L10n.T("Select a set with at least one active kinetic or heterogeneous catalytic reaction."))
+            Return active
+        End Function
+
+        ''' <summary>Extent rate (mol/s) on the local phase volume (m³) or the fixed catalyst mass (kg).</summary>
+        Protected Function LocalExtentRate(rxn As Reaction, local As Thermodynamics.Streams.MaterialStream,
+                                           fluidVolume As Double, catalystMass As Double) As Double
+            Dim phase = If(rxn.ReactionPhase = ReactionPhase.Mixture, 0, If(rxn.ReactionPhase = ReactionPhase.Vapor, 2, 1))
+            Dim totalFlow = local.GetVolumetricFlow()
+            Dim phaseFlow = local.Phases(phase).Properties.volumetric_flow.GetValueOrDefault()
+            If phaseFlow <= 0 Then Return 0.0
+            Dim concentrations As New Dictionary(Of String, Double)
+            For Each term In rxn.Components.Values
+                Dim amount = local.Phases(phase).Compounds(term.CompName).MolarFlow.GetValueOrDefault()
+                concentrations.Add(term.CompName, amount / phaseFlow)
+            Next
+            Dim rate = EvaluateKineticRate(rxn, local, concentrations, local.GetTemperature(), local.GetPressure())
+            Dim scale = If(rxn.ReactionType = ReactionType.Kinetic, fluidVolume * (phaseFlow / totalFlow), catalystMass)
+            Dim extent = rate * scale / Math.Abs(rxn.Components(rxn.BaseReactant).StoichCoeff)
+            If Not IsFiniteValue(extent) Then Throw New InvalidOperationException(L10n.T("Reaction '{0}' returned a nonfinite rate.", rxn.Name))
+            Return extent
+        End Function
+
         ''' <summary>
         ''' Local rate of base reactant consumption in mol/(m³ s) or mol/(kg catalyst s).
         ''' The calling reactor supplies the concentrations in mol/m³ and applies its own

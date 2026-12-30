@@ -112,6 +112,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                 case ObjectType.RCT_CSTR:
                 case ObjectType.RCT_PFR:
                 case ObjectType.RCT_ADR:
+                case ObjectType.RCT_SemiBatch:
                 case ObjectType.RCT_Yield:
                 case ObjectType.ShortcutColumn:
                 case ObjectType.DistillationColumn:
@@ -166,6 +167,7 @@ namespace DWSIM.Automation.DynamicRunner.Insight
                     case ObjectType.RCT_CSTR:
                     case ObjectType.RCT_PFR: ExplainReactor(ctx); break;
                     case ObjectType.RCT_ADR: ExplainAxialDispersion(ctx); break;
+                    case ObjectType.RCT_SemiBatch: ExplainSemiBatch(ctx); break;
                     case ObjectType.RCT_Yield: ExplainYield(ctx); break;
                     case ObjectType.ShortcutColumn: ExplainShortcutColumn(ctx); break;
                     case ObjectType.DistillationColumn:
@@ -896,6 +898,39 @@ namespace DWSIM.Automation.DynamicRunner.Insight
             foreach (var error in reactor.ElementErrors.Where(e => Math.Abs(e.Value) > Reactor_Yield.ElementTolerance))
                 c.Warn(L10n.T("The relative element balance error for {0} is {1}%.", error.Key, c.N(100 * error.Value, "G5")));
             c.Line(L10n.T("The outlet temperature is {0} and the heat duty is {1}.", c.T(reactor.OutletTemperature), c.Q(reactor.DeltaQ.GetValueOrDefault())));
+        }
+
+        private static void ExplainSemiBatch(Ctx c)
+        {
+            var reactor = (Reactor_SemiBatch)c.Obj;
+            c.R.Title = L10n.T("Semi-Batch Reactor {0}", c.R.ObjectTag);
+            if (reactor.Profile.Count == 0)
+            {
+                c.Warn(L10n.T("Solve the flowsheet to obtain the batch profile."));
+                return;
+            }
+
+            c.Line(L10n.T("Multiplying each inlet flow by the cycle time of {0} gives an initial charge of {1} and a metered addition of {2}.",
+                c.U(reactor.CycleTime, c.Su.time), c.U(reactor.InitialMass, c.Su.mass), c.U(reactor.FeedMass, c.Su.mass)));
+            if (reactor.FeedMass > 0)
+                c.Line(L10n.T("Metering starts at {0} and ends at {1}. The mean dosing rate is {2}.",
+                    c.U(reactor.FeedStartTime, c.Su.time), c.U(reactor.FeedEndTime, c.Su.time), c.M(reactor.MeanFeedRate)));
+            c.Line(L10n.T("All material stays in the vessel until discharge at {0}. The outlet flow is the final inventory divided by the cycle time.",
+                c.U(reactor.BatchDuration, c.Su.time)));
+            c.Line(L10n.T("The heat per batch is {0} and the cycle-average duty is {1}.",
+                c.U(reactor.BatchHeat, c.Su.GetCurrentUnits(UnitOfMeasure.heat)), c.Q(reactor.DeltaQ.GetValueOrDefault())));
+            c.Line(L10n.T("Conversion is based on the total amount of each compound in the initial charge and the metered feed."));
+            var label = L10n.T("Amount ({0})", c.Su.mole);
+            var table = Table(c, label, L10n.T("Compound"), L10n.T("Initial Charge"), L10n.T("Metered Feed"), L10n.T("Batch Product"), L10n.T("Conversion (%)"));
+            var plot = Chart(c, L10n.T("Amount Profile"), L10n.T("Time ({0})", c.Su.time), label);
+            var x = reactor.Profile.Select(p => c.C(p.Time, c.Su.time)).ToArray();
+            foreach (var name in reactor.Profile[0].Amounts.Keys)
+            {
+                var y = reactor.Profile.Select(p => c.C(p.Amounts[name], c.Su.mole)).ToArray();
+                var conversion = reactor.ComponentConversions.TryGetValue(name, out var value) ? c.N(100 * value) : "";
+                table.Rows.Add(new[] { name, c.N(y.First()), c.N(c.C(reactor.MeteredAmounts[name], c.Su.mole)), c.N(y.Last()), conversion });
+                Series(plot, name, x, y);
+            }
         }
 
         private static void ExplainAxialDispersion(Ctx c)

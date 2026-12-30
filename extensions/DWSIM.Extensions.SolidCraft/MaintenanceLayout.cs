@@ -368,6 +368,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_CSTR:
+                case ObjectType.RCT_SemiBatch:
                 case ObjectType.RCT_PFR:
                 case ObjectType.RCT_ADR:
                     list.Add(dropZone("catalyst", Math.Max(box[5], s.DropHeightM * 1000)));

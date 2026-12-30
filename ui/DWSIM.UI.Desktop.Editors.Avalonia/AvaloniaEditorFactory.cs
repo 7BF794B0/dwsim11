@@ -189,6 +189,8 @@ namespace DWSIM.UI.Desktop.Editors
                     return ReactorEditors.Build(gibbs);
                 case DWSIM.UnitOperations.Reactors.Reactor_CSTR cstr:
                     return ReactorEditors.Build(cstr);
+                case DWSIM.UnitOperations.Reactors.Reactor_SemiBatch batch:
+                    return ReactorEditors.Build(batch);
                 case DWSIM.UnitOperations.Reactors.Reactor_PFR pfr:
                     return ReactorEditors.Build(pfr);
                 case DWSIM.UnitOperations.Reactors.Reactor_ADR adr:

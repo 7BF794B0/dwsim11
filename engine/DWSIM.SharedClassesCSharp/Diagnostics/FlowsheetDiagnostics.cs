@@ -200,7 +200,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             ObjectType.Tank, ObjectType.Vessel, ObjectType.TPVessel,
             ObjectType.ComponentSeparator, ObjectType.SolidSeparator, ObjectType.Filter,
             ObjectType.RCT_Conversion, ObjectType.RCT_Yield, ObjectType.RCT_Equilibrium, ObjectType.RCT_Gibbs, ObjectType.RCT_GibbsReaktoro,
-            ObjectType.RCT_CSTR, ObjectType.RCT_PFR, ObjectType.RCT_ADR, ObjectType.RCT_Polymerization,
+            ObjectType.RCT_CSTR, ObjectType.RCT_SemiBatch, ObjectType.RCT_PFR, ObjectType.RCT_ADR, ObjectType.RCT_Polymerization,
             ObjectType.ShortcutColumn, ObjectType.DistillationColumn, ObjectType.AbsorptionColumn,
             ObjectType.RefluxedAbsorber, ObjectType.ReboiledAbsorber
         };
@@ -312,6 +312,12 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     findings.Add(new Finding(FlowsheetCodes.UnitUnconnected, DiagnosticSeverity.Blocker, tag,
                         L10n.T("This unit operation doesn't have anything connected to it."),
                         L10n.T("Connect a feed and a product, or remove it.")));
+                }
+                else if (type == ObjectType.RCT_SemiBatch && !graphic.InputConnectors[0].IsAttached)
+                {
+                    findings.Add(new Finding(FlowsheetCodes.UnitNoFeed, DiagnosticSeverity.Blocker, tag,
+                        L10n.T("The initial charge is missing."),
+                        L10n.T("Connect a material stream to the initial charge inlet.")));
                 }
                 else if (materialIn == 0)
                 {
@@ -547,6 +553,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                 case ObjectType.RCT_Conversion:
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_CSTR:
+                case ObjectType.RCT_SemiBatch:
                 case ObjectType.RCT_PFR:
                 case ObjectType.RCT_ADR:
                     break;
@@ -555,11 +562,14 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             }
 
             var setId = Text(obj, "ReactionSetID");
-            if (DegreesOfFreedomAnalysis.ActiveReactions(flowsheet, setId, type == ObjectType.RCT_ADR).Length > 0) return;
-            if (type == ObjectType.RCT_ADR)
+            var kinetic = type == ObjectType.RCT_ADR || type == ObjectType.RCT_SemiBatch;
+            if (DegreesOfFreedomAnalysis.ActiveReactions(flowsheet, setId, kinetic).Length > 0) return;
+            if (kinetic)
             {
                 findings.Add(new Finding(FlowsheetCodes.ReactorNoReactions, DiagnosticSeverity.Blocker, tag,
-                    L10n.T("The axial dispersion reactor has no active kinetic or heterogeneous catalytic reactions."),
+                    type == ObjectType.RCT_ADR
+                        ? L10n.T("The axial dispersion reactor has no active kinetic or heterogeneous catalytic reactions.")
+                        : L10n.T("The semi-batch reactor has no active kinetic or heterogeneous catalytic reactions."),
                     L10n.T("Select a set with at least one active kinetic or heterogeneous catalytic reaction.")));
                 return;
             }

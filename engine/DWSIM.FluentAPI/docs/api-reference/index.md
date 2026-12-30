@@ -74,6 +74,7 @@ sections.
 - [`Builders.ReactionSetBuilder`](dwsim-automation-fluentapi-builders-reactionsetbuilder.md)
 - [`Builders.ReactorBuilder`2`](dwsim-automation-fluentapi-builders-reactorbuilder-2.md)
 - [`Builders.ScheduleBuilder`](dwsim-automation-fluentapi-builders-schedulebuilder.md)
+- [`Builders.SemiBatchReactorBuilder`](dwsim-automation-fluentapi-builders-semibatchreactorbuilder.md)
 - [`Builders.ShortcutColumnBuilder`](dwsim-automation-fluentapi-builders-shortcutcolumnbuilder.md)
 - [`Builders.SolidsSeparatorBuilder`](dwsim-automation-fluentapi-builders-solidsseparatorbuilder.md)
 - [`Builders.SplitterBuilder`](dwsim-automation-fluentapi-builders-splitterbuilder.md)

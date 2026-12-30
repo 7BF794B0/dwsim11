@@ -653,6 +653,10 @@ msgid "Oil-water separator (API 421): {0} m³/h"
 msgstr "油水分離器（API 421）：{0} m³/h"
 
 #: extensions/DWSIM.Extensions.SolidCraft/DrawingImportBuilder.cs
+msgid "Check the charge and metered feed connections, then specify the cycle and reactions before solving."
+msgstr ""
+
+#: extensions/DWSIM.Extensions.SolidCraft/DrawingImportBuilder.cs
 msgid "Specify the product yields and thermal mode before solving."
 msgstr ""
 
@@ -1391,10 +1395,6 @@ msgstr "壓縮機"
 #: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
 msgid "Pump"
 msgstr "泵"
-
-#: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
-msgid "Reactor"
-msgstr "反應器"
 
 #: extensions/DWSIM.Extensions.SolidCraft/SpacingCheck.cs
 msgid "Vessel or drum"
@@ -4338,6 +4338,9 @@ msgstr "匯出 3D 裝置（GLB、IFC、網頁、OBJ）..."
 #: extensions/DWSIM.Extensions.SolidCraft/Viewer3D/Viewer3DSession.cs
 msgid "DWSIM 3D closed unexpectedly with Vulkan or Direct3D, which happens with some graphics drivers. It opens again with OpenGL, and DWSIM will use OpenGL for DWSIM 3D from now on. You can change this in the settings."
 msgstr "DWSIM 3D 在使用 Vulkan 或 Direct3D 時意外關閉，某些顯示卡驅動程式會出現這種情況。它將使用 OpenGL 重新開啟，從現在起 DWSIM 將為 DWSIM 3D 使用 OpenGL。您可以在設定中變更此項。"
+
+#~ msgid "Reactor"
+#~ msgstr "反應器"
 
 #, csharp-format
 #~ msgid "Mass flow ({0})"

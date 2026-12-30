@@ -23,7 +23,7 @@ Namespace Reactors
     ''' <summary>
     ''' Explicit Runge-Kutta 4(5) of Dormand and Prince with adaptive step size: the fifth-order
     ''' solution advances the integration and the embedded fourth-order one estimates the error.
-    ''' It is internal solver 4 of the plug flow reactor.
+    ''' Used by the plug flow and semi-batch reactors.
     ''' </summary>
     Public Module DormandPrince45
 
@@ -52,16 +52,30 @@ Namespace Reactors
                                   initialStep As Double, minStep As Double, maxStep As Double,
                                   Optional relTol As Double = 0.001, Optional absTol As Double = 0.000001) As List(Of Double())
 
+            Dim states As New List(Of Double()) From {CType(y0.Clone(), Double())}
+            IntegrateTo(Function(time, state, intermediate) f(time, state), x0, y0, x1, initialStep, minStep, maxStep, relTol, absTol,
+                        Sub(time, state) states.Add(CType(state.Clone(), Double())))
+            Return states
+
+        End Function
+
+        ''' <summary>
+        ''' Observe each accepted step immediately after its endpoint derivative has been evaluated.
+        ''' The observer must not modify the state. Only the final state is retained by the solver.
+        ''' The last argument of f is true only for the intermediate stages k2 through k6.
+        ''' </summary>
+        Friend Function IntegrateTo(f As Func(Of Double, Double(), Boolean, Double()), x0 As Double, y0 As Double(), x1 As Double,
+                                    initialStep As Double, minStep As Double, maxStep As Double, relTol As Double, absTol As Double,
+                                    accepted As Action(Of Double, Double())) As Double()
+
             Dim n = y0.Length
             CheckInitialValues(x0, y0)
-            Dim states As New List(Of Double()) From {CType(y0.Clone(), Double())}
-            If x1 <= x0 OrElse n = 0 Then Return states
-
             Dim x = x0
             Dim y = CType(y0.Clone(), Double())
+            If x1 <= x0 OrElse n = 0 Then Return y
             Dim h = Math.Min(Math.Max(Math.Abs(initialStep), minStep), maxStep)
             If Not h > 0 Then h = (x1 - x0) / 100.0
-            Dim k1 = f(x, y)
+            Dim k1 = f(x, y, False)
             CheckInitialValues(x, k1)
             Dim yt(n - 1) As Double, y5(n - 1) As Double
             Dim k7 As Double() = Nothing
@@ -79,7 +93,8 @@ Namespace Reactors
                     Throw New InvalidOperationException(L10n.T("RK45 stopped at x = {0} before reaching x = {1}.", x, x1))
                 End If
 
-                Dim err = TrialError(f, x, y, h, k1, yt, y5, k7, relTol, absTol)
+                Dim endpoint = If(last, x1, x + h)
+                Dim err = TrialError(f, x, y, h, endpoint, k1, yt, y5, k7, relTol, absTol)
                 If Not IsFinite(err) Then
                     If h <= minStep Then
                         Throw New InvalidOperationException(L10n.T("RK45 encountered NaN or infinity at x = {0} with step size {1}.", x, h))
@@ -90,10 +105,10 @@ Namespace Reactors
                 End If
 
                 If err <= 1.0 OrElse h <= minStep Then
-                    x = If(last, x1, x + h)
+                    x = endpoint
                     y = CType(y5.Clone(), Double())
                     k1 = k7
-                    states.Add(CType(y.Clone(), Double()))
+                    accepted(x, y)
                     If last Then Exit While
                 End If
 
@@ -103,7 +118,7 @@ Namespace Reactors
                 h = Math.Min(maxStep, Math.Max(minStep, h * factor))
             End While
 
-            Return states
+            Return y
 
         End Function
 
@@ -120,29 +135,29 @@ Namespace Reactors
             Return True
         End Function
 
-        Private Function TrialError(f As Func(Of Double, Double(), Double()), x As Double, y As Double(), h As Double,
+        Private Function TrialError(f As Func(Of Double, Double(), Boolean, Double()), x As Double, y As Double(), h As Double, endpoint As Double,
                                     k1 As Double(), yt As Double(), y5 As Double(), ByRef k7 As Double(),
                                     relTol As Double, absTol As Double) As Double
             Dim n = y.Length
             ' Check each stage before passing it to the reactor's rate equations.
             For i = 0 To n - 1 : yt(i) = y(i) + h * A21 * k1(i) : Next
             If Not AllFinite(yt) Then Return Double.PositiveInfinity
-            Dim k2 = f(x + h / 5.0, yt)
+            Dim k2 = f(x + h / 5.0, yt, True)
             For i = 0 To n - 1 : yt(i) = y(i) + h * (A31 * k1(i) + A32 * k2(i)) : Next
             If Not AllFinite(yt) Then Return Double.PositiveInfinity
-            Dim k3 = f(x + 3.0 * h / 10.0, yt)
+            Dim k3 = f(x + 3.0 * h / 10.0, yt, True)
             For i = 0 To n - 1 : yt(i) = y(i) + h * (A41 * k1(i) + A42 * k2(i) + A43 * k3(i)) : Next
             If Not AllFinite(yt) Then Return Double.PositiveInfinity
-            Dim k4 = f(x + 4.0 * h / 5.0, yt)
+            Dim k4 = f(x + 4.0 * h / 5.0, yt, True)
             For i = 0 To n - 1 : yt(i) = y(i) + h * (A51 * k1(i) + A52 * k2(i) + A53 * k3(i) + A54 * k4(i)) : Next
             If Not AllFinite(yt) Then Return Double.PositiveInfinity
-            Dim k5 = f(x + 8.0 * h / 9.0, yt)
+            Dim k5 = f(x + 8.0 * h / 9.0, yt, True)
             For i = 0 To n - 1 : yt(i) = y(i) + h * (A61 * k1(i) + A62 * k2(i) + A63 * k3(i) + A64 * k4(i) + A65 * k5(i)) : Next
             If Not AllFinite(yt) Then Return Double.PositiveInfinity
-            Dim k6 = f(x + h, yt)
+            Dim k6 = f(endpoint, yt, True)
             For i = 0 To n - 1 : y5(i) = y(i) + h * (B1 * k1(i) + B3 * k3(i) + B4 * k4(i) + B5 * k5(i) + B6 * k6(i)) : Next
             If Not AllFinite(y5) Then Return Double.PositiveInfinity
-            k7 = f(x + h, y5)
+            k7 = f(endpoint, y5, False)
 
             ' Root mean square of the local error, each component scaled by its tolerance.
             Dim sum = 0.0

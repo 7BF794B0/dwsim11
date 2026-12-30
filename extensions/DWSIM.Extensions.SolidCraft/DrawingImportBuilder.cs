@@ -633,6 +633,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_CSTR:
+                case ObjectType.RCT_SemiBatch:
                 case ObjectType.RCT_PFR:
                 case ObjectType.RCT_ADR:
                     break;
@@ -1005,6 +1006,10 @@ namespace DWSIM.Extensions.SolidCraft
                 case ShortcutColumn sc:
                     SpecifyColumn(fs, sc, outs, u, res);
                     break;
+                case Reactor_SemiBatch _:
+                    res.Issues.Add(new ImportIssue(ImportIssue.Levels.Warning, tag,
+                        L10n.T("Check the charge and metered feed connections, then specify the cycle and reactions before solving.")));
+                    break;
                 case Reactor_Yield _:
                     res.Issues.Add(new ImportIssue(ImportIssue.Levels.Warning, tag,
                         L10n.T("Specify the product yields and thermal mode before solving.")));
@@ -1101,6 +1106,9 @@ namespace DWSIM.Extensions.SolidCraft
                             if (at > 0) note.Text = note.Text.Substring(0, at);
                         }
                     }
+                    break;
+                case Reactor_SemiBatch batch:
+                    if (V("volume") is double vb && vb > 0) { batch.Volume = vb; used.Add("volume"); }
                     break;
                 case Reactor_CSTR cstr:
                     if (V("volume") is double vc && vc > 0) { cstr.Volume = vc; used.Add("volume"); }

@@ -899,6 +899,8 @@ Public Module General
                 Return "Yield Reactors"
             Case GraphicObjects.ObjectType.RCT_CSTR
                 Return "CSTRs"
+            Case GraphicObjects.ObjectType.RCT_SemiBatch
+                Return "Semi-Batch Reactors"
             Case GraphicObjects.ObjectType.RCT_Polymerization
                 Return "Polymerization Reactors"
             Case GraphicObjects.ObjectType.RCT_Equilibrium

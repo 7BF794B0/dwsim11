@@ -303,6 +303,7 @@ namespace DWSIM.Extensions.SolidCraft
                 case ObjectType.RCT_Equilibrium:
                 case ObjectType.RCT_Gibbs:
                 case ObjectType.RCT_CSTR:
+                case ObjectType.RCT_SemiBatch:
                 case ObjectType.RCT_PFR:
                 case ObjectType.RCT_ADR:
                 case ObjectType.RCT_GibbsReaktoro:

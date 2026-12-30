@@ -171,6 +171,10 @@ Adds a Reaktoro Gibbs Reactor unit operation tagged `tag` and returns its fluent
 
 Short form of [`AddYieldReactor`](dwsim-automation-fluentapi-flowsheet.md).
 
+### `AddSemiBatchReactor(string)`
+
+Adds a semi-batch reactor with cycle-average streams and a transient inventory profile.
+
 ### `AddSeparator(string)`
 
 Adds a Separator unit operation tagged `tag` and returns its fluent builder.

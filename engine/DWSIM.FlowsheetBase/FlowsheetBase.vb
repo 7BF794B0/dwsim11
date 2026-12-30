@@ -721,6 +721,8 @@ Imports DWSIM.Localization
                     Return If(translator Is L10n.Current, L10n.T("{0}: Conversion", item), translator.T("{0}: Conversion", item))
                 Case "Reaction Extent"
                     Return If(translator Is L10n.Current, L10n.T("{0}: Reaction Extent", item), translator.T("{0}: Reaction Extent", item))
+                Case "Final Amount"
+                    Return If(translator Is L10n.Current, L10n.T("{0}: Final Amount", item), translator.T("{0}: Final Amount", item))
                 Case "Yield Basis"
                     Return If(translator Is L10n.Current, L10n.T("{0}: Yield Basis", item), translator.T("{0}: Yield Basis", item))
                 Case "Specified Yield"
@@ -1064,6 +1066,10 @@ Imports DWSIM.Localization
 
                 Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_CSTR, x, y, tag,,, CreateConnected))
 
+            Case "Semi-Batch Reactor", "Semibatch Reactor"
+
+                Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_SemiBatch, x, y, tag,,, CreateConnected))
+
             Case "Polymerization Reactor", "Free-Radical Polymerization Reactor"
 
                 Return Me.SimulationObjects(AddObjectToSurface(ObjectType.RCT_Polymerization, x, y, tag,,, CreateConnected))
@@ -1230,6 +1236,7 @@ Imports DWSIM.Localization
          "Plug-Flow Reactor (PFR)",
          "Axial Dispersion Reactor",
          "Continuous Stirred Tank Reactor (CSTR)",
+         "Semi-Batch Reactor",
          "Heat Exchanger",
          "Shortcut Column",
          "Distillation Column",
@@ -1366,6 +1373,10 @@ Imports DWSIM.Localization
             Case "Continuous Stirred Tank Reactor (CSTR)"
 
                 Return AddObject(ObjectType.RCT_CSTR, 50, 50, objname)
+
+            Case "Semi-Batch Reactor", "Semibatch Reactor"
+
+                Return AddObject(ObjectType.RCT_SemiBatch, 50, 50, objname)
 
             Case "Polymerization Reactor"
 
@@ -2082,6 +2093,17 @@ Imports DWSIM.Localization
                 Dim myCOPFR As Reactor_PFR = New Reactor_PFR(myRpfr.Name, "ReatorPFR")
                 myCOPFR.GraphicObject = myRpfr
                 SimulationObjects.Add(myRpfr.Name, myCOPFR)
+
+            Case ObjectType.RCT_SemiBatch
+
+                Dim batch As New SemiBatchReactorGraphic(mpx, mpy, 50, 60) With {
+                    .LineWidth = 2, .Fill = True, .Tag = If(tag = "", "SB-" & objindex, tag)
+                }
+                gObj = batch
+                CheckTag(gObj)
+                batch.Name = If(id = "", "SB-" & Guid.NewGuid().ToString(), id)
+                GraphicObjects.Add(batch.Name, batch)
+                SimulationObjects.Add(batch.Name, New Reactor_SemiBatch(batch.Name, batch.Description) With {.GraphicObject = batch})
 
             Case ObjectType.RCT_ADR
 

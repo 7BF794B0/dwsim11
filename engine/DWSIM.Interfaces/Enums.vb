@@ -855,6 +855,7 @@ Namespace Enums.GraphicObjects
 
         RCT_ADR
         RCT_Yield
+        RCT_SemiBatch
 
     End Enum
 
@@ -884,6 +885,7 @@ Namespace Enums.GraphicObjects
         OrificePlate
         RCT_ADR
         RCT_Yield
+        RCT_SemiBatch
 
     End Enum
 

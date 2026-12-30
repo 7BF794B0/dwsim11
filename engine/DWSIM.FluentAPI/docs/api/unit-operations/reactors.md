@@ -141,6 +141,72 @@ var pfr = fs.AddPFR("PFR-1").WithVolume(1.0.CubicMeters()).Object;
 pfr.MaximumOdeSolverCalls = 20_000;
 ```
 
+## Semi-batch reactor
+
+`AddSemiBatchReactor(tag)` integrates one perfectly mixed batch at constant
+pressure. Supply **cycle-average** flow rates for both inlets. The initial
+charge and metered dose each equal the corresponding flow rate times the
+cycle time. At discharge the product flow equals the final inventory divided
+by that same time. Leave the metering line disconnected for a closed batch.
+
+This example uses an illustrative first-order rate constant of 0.1 s⁻¹.
+Each 12 s cycle begins with 7.2 mol of n-butane and 4.8 mol of nitrogen.
+The reactor receives 6 mol of n-butane from 2.25 to 6.75 s. At discharge
+(10 s), 6.13971 mol of n-butane remain, giving 53.487% conversion.
+
+```csharp
+using System;
+using System.Collections.Generic;
+using DWSIM.Automation.FluentAPI;
+
+const string a = "N-butane", b = "Isobutane", inert = "Nitrogen";
+var fs = Flowsheet.Create().WithCompounds(a, b, inert).WithPropertyPackage(PropertyPackages.Raoult);
+var reaction = fs.DefineKineticReaction("Isomerization",
+    new Dictionary<string, double> { [a] = -1, [b] = 1 },
+    new Dictionary<string, double> { [a] = 1, [b] = 0 },
+    new Dictionary<string, double> { [a] = 0, [b] = 1 },
+    a, "Vapor", "Molar Concentration", "mol/m3", "mol/[m3.s]", 0.1, 0);
+var reactions = fs.ReactionSet("DefaultSet").Add(reaction);
+var charge = fs.AddMaterialStream("Charge").At(450.Kelvin(), 1.Bar())
+    .WithMolarFlow(1.MolPerSecond()).WithComposition(c => c.Mole(a, 0.6).Mole(inert, 0.4));
+var dose = fs.AddMaterialStream("Dose").At(450.Kelvin(), 1.Bar())
+    .WithMolarFlow(0.5.MolPerSecond()).WithComposition(c => c.Mole(a, 1));
+var batch = fs.AddSemiBatchReactor("SB-1").WithReactionSet(reactions).Isothermal()
+    .WithBatchDuration(10.Seconds()).WithTurnaroundTime(2.Seconds())
+    .WithFeedWindow(2.25.Seconds(), 4.5.Seconds())
+    .WithVolume(0.8.CubicMeters()).WithProfileIntervals(80)
+    .ConnectCharge(charge).ConnectMeteredFeed(dose)
+    .ConnectProduct(fs.AddMaterialStream("Product"))
+    .ConnectEnergyFeed(fs.AddEnergyStream("Duty"));
+fs.AutoLayout().Solve();
+Console.WriteLine(batch.Object.ComponentConversions[a]);
+Console.WriteLine(batch.Profile[batch.Profile.Count - 1].Amounts[a]);
+fs.AddChart("Inventory", 500, 100).ForObject("SB-1", "Amount Profile");
+fs.Save("SemiBatch.dwxml", compressed: false);
+```
+
+The third argument of `WithFeedWindow` accepts
+`DWSIM.UnitOperations.Reactors.Reactor_SemiBatch.FeedPattern`.
+`Constant` (the default), `LinearIncrease` and `LinearDecrease` distribute
+the same dose over the specified window. `WithVolume` limits fluid volume
+at accepted solver steps. Zero disables this check. Use
+`WithCatalystAmountKg` for heterogeneous reactions.
+
+Choose `Isothermal()` to hold the charge temperature, `Adiabatic()` for
+zero heat input, or `WithOutletTemperature(t)` for a linear ramp. Use
+`WithJacket(temperature, areaM2, coefficientWPerM2K)` for a constant-temperature
+jacket. In these modes the optional energy stream receives the average
+duty. `WithHeatDuty(energyStream)` instead reads that stream and distributes
+the specified heat uniformly over the active part of the cycle.
+
+`Profile` records time (s), temperature (K), pressure (Pa), fluid volume
+(m³), mass and cumulative added mass (kg), instantaneous dosing rate (kg/s),
+cumulative heat input (kJ) and compound amounts (mol). Both feed boundaries
+are included with the rate on the inside of the dosing window.
+`batch.Object.MeteredAmounts` gives the total dose by compound in mol.
+`ReactionExtents` gives mol per batch by reaction ID. See the
+[builder reference](../../api-reference/dwsim-automation-fluentapi-builders-semibatchreactorbuilder.md).
+
 ## Axial dispersion reactor (ADR)
 
 `AddAxialDispersionReactor(tag)` and `AddADR(tag)` create the same steady-state

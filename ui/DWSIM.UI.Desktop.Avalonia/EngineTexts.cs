@@ -8,6 +8,14 @@ namespace DWSIM.UI.Desktop.Avalonia;
 /// </summary>
 internal static class EngineTexts
 {
+    internal static readonly string[] SemiBatchReactor =
+    {
+        "Semi-Batch Reactor", "Semi-Batch Reactors",
+        "Stirred reactor with an initial charge, a metered feed and a final batch discharge.",
+        "Initial Charge", "Metered Feed", "Batch Product", "Amount Profile", "Volume Profile",
+        "Cumulative Feed", "Cumulative Heat", "Dosing Rate", "Maximum Rate Evaluations", "Relative Tolerance"
+    };
+
     internal static readonly string[] YieldReactor =
     {
         "Yield Reactor (RYield)", "Yield Reactors",

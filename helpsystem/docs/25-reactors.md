@@ -4,6 +4,8 @@ DWSIM’s reactor models couple material and energy balances with reaction data 
 
 - Continuous Stirred Tank Reactor (CSTR)
 
+- [Semi-Batch Reactor](#semi-batch)
+
 - Plug Flow Reactor (PFR)
 
 - Axial Dispersion Reactor (ADR)
@@ -26,9 +28,9 @@ Equilibrium reactions are characterized by an equilibrium constant $K$ . The equ
 
 Conversion reactions are defined by the fractional conversion of a designated base reactant. The conversion can be a fixed value or a function of the system temperature. Conversion reactions are used exclusively in the Conversion reactor.
 
-Kinetic reactions are defined by rate expressions (typically power-law or Arrhenius forms). The CSTR, PFR and ADR support these reactions.
+Kinetic reactions are defined by rate expressions (typically power-law or Arrhenius forms). The CSTR, semi-batch reactor, PFR and ADR support these reactions.
 
-Heterogeneous catalytic reactions in DWSIM use a Langmuir–Hinshelwood expression for reactions on a solid catalyst surface. The CSTR, PFR and ADR multiply the rate per unit catalyst mass by the catalyst mass.
+Heterogeneous catalytic reactions in DWSIM use a Langmuir–Hinshelwood expression for reactions on a solid catalyst surface. The CSTR, semi-batch reactor, PFR and ADR multiply the rate per unit catalyst mass by the catalyst mass.
 
 #### Yield Reactor (RYield) {#ryield}
 
@@ -63,13 +65,13 @@ Select **Copy yields and flows** in the results to transfer one row per compound
 
 #### Kinetic Reactors
 
-The CSTR assumes perfect mixing, the PFR assumes plug flow, and the ADR allows mixing along the tube. All three models support multiple thermal modes.
+The CSTR and semi-batch reactor assume perfect mixing. The CSTR runs continuously and the semi-batch reactor accumulates material until discharge. The PFR assumes plug flow, and the ADR allows mixing along the tube.
 
 ##### Overview {#overview-23}
 
 ###### Supported Reaction Types {#supported-reaction-types-.unnumbered}
 
-The CSTR, PFR and ADR support the following reaction types.
+The CSTR, semi-batch reactor, PFR and ADR support the following reaction types.
 
 - Kinetic reactions: defined by forward and reverse rate constants and power-law concentration dependences.
 
@@ -745,6 +747,50 @@ X_{i}=\frac{|\dot{n}_{i,\text{in}}-\dot{n}_{i,\text{out}}|}{\dot{n}_{i,\text{in}
 ###### Dynamic Mode {#dynamic-mode-5-.unnumbered}
 
 When running in dynamic mode, the CSTR performs a single iteration per integration step (the time step is set by the flowsheet integrator). The accumulation stream tracks the reactor contents over time, and temperature and pressure are updated via flash calculations at each step.
+
+##### Semi-Batch Reactor {#semi-batch}
+
+Use this model when a well-mixed vessel starts with a charge, receives a second stream over a prescribed interval and discharges the whole batch at the end. DWSIM integrates one batch inside a steady-state flowsheet calculation. The clock starts again at zero on every solve. There is no continuous withdrawal, vent or carryover to the next batch.
+
+**Connecting the reactor**
+
+1. In **Reactors**, add **Semi-Batch Reactor**. Connect **Initial Charge** on the left and **Batch Product** on the right. Connect **Metered Feed** at the upper left. Leave this inlet disconnected to simulate a closed batch.
+2. Select a reaction set. The reactor evaluates all active kinetic and heterogeneous catalytic reactions simultaneously, regardless of rank. Select the mixture, vapor or liquid phase for each reaction. Set a positive catalyst mass for heterogeneous reactions. The catalyst stays in the vessel.
+3. Set **Batch Duration** from initial charge to discharge. Include any holding periods before and after the addition. **Turnaround Time** is the idle time after discharge. Specify **Feed Start Time**, **Feed Duration** and **Feed Pattern** if dosing is connected.
+4. Set the pressure drop and thermal mode. The reactor holds the lower of the inlet pressures minus the pressure drop. **Vessel Capacity** limits the volume occupied by the fluid. Zero disables this check.
+
+**Converting a batch recipe to stream flows**
+
+All material streams use **average flow over the complete cycle**. For a batch duration $t_b$ and a turnaround time $t_i$, the cycle time is $t_c=t_b+t_i$. Divide the initial charge and the total dose by $t_c$ to set the two inlet flow rates. To keep the same recipe when the cycle time changes, update both flow rates.
+
+For example, a 10 s batch with 2 s between batches uses a 12 s cycle. A charge of 12 mol requires 1 mol/s at **Initial Charge**. A dose of 6 mol requires 0.5 mol/s at **Metered Feed**. If the dose enters at a constant rate from 2.25 to 6.75 s, the rate during addition is $6/4.5=1.3333$ mol/s. The reactor then holds the mixture for 3.25 s before discharge.
+
+**Inventory and heat balance**
+
+Let $u$ be the fraction of the dosing interval elapsed, limited to the range 0 to 1. The cumulative fraction $f$ of the dose is $u$ for a constant rate, $u^2$ for a linearly increasing rate and $u(2-u)$ for a linearly decreasing rate. Each pattern delivers the full dose. With inlet molar flow rates $F_{i,0}$ and $F_{i,d}$, the inventory and the product flow of compound $i$ are
+
+$$
+n_i(t)=t_c(F_{i,0}+f(t)F_{i,d})+\sum_j \nu_{ij}\xi_j(t),
+\qquad F_{i,p}=\frac{n_i(t_b)}{t_c}.
+$$
+
+Here $\nu_{ij}$ is the stoichiometric coefficient and $\xi_j$ is the extent of reaction $j$ in mol. A flash calculation updates phase amounts, volumes and concentrations as the inventory changes. Conversion uses the total amount of the compound in the charge and the dose.
+
+| Thermal mode | Condition during the batch |
+|---|---|
+| Isothermal | Hold the charge temperature. |
+| Adiabatic | Set external heat input to zero. The feed carries its own enthalpy. |
+| Outlet temperature | Vary temperature linearly from the charge temperature to the specified discharge temperature. |
+| Specified duty | Read the energy stream at the lower left. Apply its duty multiplied by $t_c/t_b$ during the batch. |
+| Heat exchange | Use a jacket with constant coolant temperature $T_c$, specified area $A$ and overall coefficient $U$. The heat input rate is $UA(T_c-T)$. |
+
+In the other four modes the optional energy stream receives the calculated duty. **Heat per Batch** includes the effects of reaction and mixing. Divide it by $t_c$ to obtain **Heat Duty**. A positive value means heat enters the reactor.
+
+**Reading the profiles**
+
+**Dosing Rate** shows the instantaneous mass flow. For either linear pattern the peak is twice the mean during dosing. The table gives the rate just after the start and just before the end of dosing. The vertical segments on the chart mark jumps between zero and the active rate.
+
+The profiles include both ends of the dosing interval. Peak temperature, peak volume and the capacity check use the initial state and each accepted integration step, including steps between displayed points. Increase **Profile Intervals** and tighten the tolerance to check short peaks. Copy the profile table to compare compound amounts, concentrations, cumulative feed and heat at the same times.
 
 ##### Plug Flow Reactor (PFR)
 

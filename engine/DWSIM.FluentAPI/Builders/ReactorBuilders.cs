@@ -111,6 +111,64 @@ namespace DWSIM.Automation.FluentAPI.Builders
         public CSTRBuilder WithCatalystAmountKg(double kg) { Object.CatalystAmount = kg; return this; }
     }
 
+    /// <summary>Integrates one stirred batch. Inlets and outlet carry flow rates averaged over a complete cycle.</summary>
+    public sealed class SemiBatchReactorBuilder : ReactorBuilder<Reactor_SemiBatch, SemiBatchReactorBuilder>
+    {
+        internal SemiBatchReactorBuilder(Flowsheet f, Reactor_SemiBatch o) : base(f, o) { }
+
+        /// <summary>Sets the time between initial charge and discharge, including holds.</summary>
+        public SemiBatchReactorBuilder WithBatchDuration(Quantity duration) { Object.BatchDuration = duration.SI; return this; }
+        /// <summary>Sets the idle time after discharge, included when converting flows to batch amounts.</summary>
+        public SemiBatchReactorBuilder WithTurnaroundTime(Quantity time) { Object.TurnaroundTime = time.SI; return this; }
+        /// <summary>Distributes the whole metered dose over this interval, starting at the given time after charging.</summary>
+        public SemiBatchReactorBuilder WithFeedWindow(Quantity start, Quantity duration,
+            Reactor_SemiBatch.FeedPattern pattern = Reactor_SemiBatch.FeedPattern.Constant)
+        {
+            Object.FeedStartTime = start.SI;
+            Object.FeedDuration = duration.SI;
+            Object.FeedMode = pattern;
+            return this;
+        }
+        /// <summary>Sets the vessel capacity. Zero disables the volume check.</summary>
+        public SemiBatchReactorBuilder WithVolume(Quantity volume) { Object.Volume = volume.SI; return this; }
+        /// <summary>Sets the mass of retained catalyst for heterogeneous reactions.</summary>
+        public SemiBatchReactorBuilder WithCatalystAmountKg(double kg) { Object.CatalystAmount = kg; return this; }
+        /// <summary>Sets the number of reporting intervals. The feed boundaries are always included.</summary>
+        public SemiBatchReactorBuilder WithProfileIntervals(int intervals) { Object.ProfileIntervals = intervals; return this; }
+        /// <summary>Specifies a linear temperature ramp from the initial charge to the discharge temperature.</summary>
+        public SemiBatchReactorBuilder WithOutletTemperature(Quantity temperature)
+        {
+            Object.ReactorOperationMode = OperationMode.OutletTemperature;
+            Object.OutletTemperature = temperature.SI;
+            return this;
+        }
+        /// <summary>Configures a constant-temperature jacket with fixed area and overall coefficient.</summary>
+        public SemiBatchReactorBuilder WithJacket(Quantity temperature, double areaM2, double coefficientWPerM2K)
+        {
+            Object.ReactorOperationMode = OperationMode.HeatExchange;
+            Object.CoolantInletTemperature = temperature.SI;
+            Object.HeatExchangeArea = areaM2;
+            Object.OverallHeatTransferCoefficient = coefficientWPerM2K;
+            return this;
+        }
+        /// <summary>Connects the initial charge to material inlet 0.</summary>
+        public SemiBatchReactorBuilder ConnectCharge(MaterialStreamBuilder stream) => ConnectFeed(stream, 0);
+        /// <summary>Connects the metered feed to material inlet 1. Omit for a closed batch.</summary>
+        public SemiBatchReactorBuilder ConnectMeteredFeed(MaterialStreamBuilder stream) => ConnectFeed(stream, 1);
+        /// <summary>Connects the energy stream to port 2 without changing the thermal mode.</summary>
+        public SemiBatchReactorBuilder ConnectEnergyFeed(EnergyStreamBuilder stream) => base.ConnectEnergyFeed(stream, 2);
+        /// <summary>Specifies the cycle-average duty and applies it uniformly over the active batch.</summary>
+        public SemiBatchReactorBuilder WithHeatDuty(EnergyStreamBuilder stream)
+        {
+            Object.ReactorOperationMode = OperationMode.NonIsothermalNonAdiabatic;
+            return ConnectEnergyFeed(stream);
+        }
+        /// <summary>Time points from the initial charge to discharge, with inventories in mol and heat in kJ.</summary>
+        public IReadOnlyList<Reactor_SemiBatch.BatchPoint> Profile => Object.Profile;
+        /// <summary>Extents in mol per batch by reaction ID.</summary>
+        public IReadOnlyDictionary<string, double> ReactionExtents => Object.ReactionExtents;
+    }
+
     /// <summary>Fluent builder for the PFR unit operation. Call <see cref="Flowsheet.AddPFR"/> to obtain one.</summary>
     public sealed class PFRBuilder : ReactorBuilder<Reactor_PFR, PFRBuilder>
     {

@@ -194,6 +194,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     case ObjectType.RCT_Equilibrium:
                     case ObjectType.RCT_Gibbs:
                     case ObjectType.RCT_CSTR:
+                    case ObjectType.RCT_SemiBatch:
                     case ObjectType.RCT_PFR:
                     case ObjectType.RCT_ADR:
                         return Reactor(flowsheet, obj, tag, type);
@@ -312,7 +313,9 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             var fedByUnit = graphic.InputConnectors.Any(c => c.IsAttached);
             var feedsUnit = graphic.OutputConnectors.Any(c => c.IsAttached);
 
-            if (fedByUnit || !feedsUnit)
+            var receiver = graphic.OutputConnectors.FirstOrDefault(c => c.IsAttached)?.AttachedConnector?.AttachedTo;
+            var batchDuty = receiver?.ObjectType == ObjectType.RCT_SemiBatch;
+            if (fedByUnit || !feedsUnit || (batchDuty && Text(receiver.Owner, "ReactorOperationMode") != "NonIsothermalNonAdiabatic"))
             {
                 return new ObjectDegreesOfFreedom(tag, "EnergyStream", "Computed", true,
                     new List<SpecificationSlot>(),
@@ -324,7 +327,8 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
 
             var slots = new List<SpecificationSlot>
             {
-                new SpecificationSlot(L10n.T("Energy flow"), "EnergyFlow", duty, "kW", true, Math.Abs(duty) > 0,
+                new SpecificationSlot(L10n.T("Energy flow"), "EnergyFlow", duty, "kW", true,
+                    batchDuty ? Num(obj, "EnergyFlow").HasValue : Math.Abs(duty) > 0,
                     L10n.T("Read only by a unit whose calculation mode is Energy Stream."))
             };
 
@@ -742,6 +746,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
         {
             var mode = Text(obj, "ReactorOperationMode");
             var slots = new List<SpecificationSlot>();
+            var batch = type == ObjectType.RCT_SemiBatch;
 
             var reactions = Array.Empty<IReaction>();
             if (type == ObjectType.RCT_Yield)
@@ -753,7 +758,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             }
             else
             {
-                reactions = ActiveReactions(flowsheet, Text(obj, "ReactionSetID"), type == ObjectType.RCT_ADR);
+                reactions = ActiveReactions(flowsheet, Text(obj, "ReactionSetID"), batch || type == ObjectType.RCT_ADR);
                 var active = reactions.Length;
                 var gibbs = type == ObjectType.RCT_Gibbs;
                 slots.Add(new SpecificationSlot(L10n.T("Reaction set"), "ReactionSetID", active, "", !gibbs, active > 0,
@@ -768,7 +773,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     slots.Add(new SpecificationSlot(L10n.T("Outlet temperature"), "OutletTemperature", tOut, "K", true, tOut.HasValue && tOut.Value > 0, ""));
                     break;
                 case "NonIsothermalNonAdiabatic":
-                    var duty = type == ObjectType.RCT_ADR || type == ObjectType.RCT_Yield ? EnergyInlet(obj, requireValue: true) : Num(obj, "DeltaQ");
+                    var duty = batch || type == ObjectType.RCT_ADR || type == ObjectType.RCT_Yield ? EnergyInlet(obj, requireValue: true) : Num(obj, "DeltaQ");
                     slots.Add(new SpecificationSlot(L10n.T("Heat duty"), "DeltaQ", duty, "kW", true, duty.HasValue, L10n.T("Positive heats the reactor, negative cools it.")));
                     break;
                 case "HeatExchange":
@@ -776,7 +781,7 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     var tc = Num(obj, "CoolantInletTemperature");
                     slots.Add(new SpecificationSlot(L10n.T("Overall heat transfer coefficient"), "OverallHeatTransferCoefficient", ua, "W/[m2.K]", true, ua.HasValue && ua.Value > 0, ""));
                     slots.Add(new SpecificationSlot(L10n.T("Coolant inlet temperature"), "CoolantInletTemperature", tc, "K", true, tc.HasValue && tc.Value > 0, ""));
-                    if (type == ObjectType.RCT_ADR && Text(obj, "HeatExchangeAreaCalculationMode") == "UserSpecified")
+                    if (batch || (type == ObjectType.RCT_ADR && Text(obj, "HeatExchangeAreaCalculationMode") == "UserSpecified"))
                     {
                         var area = Num(obj, "HeatExchangeArea");
                         slots.Add(new SpecificationSlot(L10n.T("Heat Transfer Area"), "HeatExchangeArea", area, "m2", true, area > 0, ""));
@@ -789,7 +794,30 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
                     break;
             }
 
-            if (type == ObjectType.RCT_CSTR)
+            if (batch)
+            {
+                var duration = Num(obj, "BatchDuration");
+                var turnaround = Num(obj, "TurnaroundTime");
+                var capacity = Num(obj, "Volume");
+                slots.Add(new SpecificationSlot(L10n.T("Batch Duration"), "BatchDuration", duration, "s", true, duration > 0, ""));
+                slots.Add(new SpecificationSlot(L10n.T("Turnaround Time"), "TurnaroundTime", turnaround, "s", true, turnaround >= 0, ""));
+                if (obj.GraphicObject.InputConnectors.Count > 1 && obj.GraphicObject.InputConnectors[1].IsAttached)
+                {
+                    var start = Num(obj, "FeedStartTime");
+                    var window = Num(obj, "FeedDuration");
+                    var end = Num(obj, "FeedEndTime");
+                    slots.Add(new SpecificationSlot(L10n.T("Feed Start Time"), "FeedStartTime", start, "s", true, start >= 0 && start < duration, ""));
+                    slots.Add(new SpecificationSlot(L10n.T("Feed Duration"), "FeedDuration", window, "s", true,
+                        window > 0 && end > start && end <= duration, L10n.T("Metering must finish within the batch.")));
+                }
+                slots.Add(new SpecificationSlot(L10n.T("Vessel Capacity"), "Volume", capacity, "m3", true, capacity >= 0,
+                    L10n.T("Zero disables the capacity check.")));
+                var catalyst = Num(obj, "CatalystAmount");
+                var required = reactions.Any(r => r.ReactionType == ReactionType.Heterogeneous_Catalytic);
+                slots.Add(new SpecificationSlot(L10n.T("Catalyst Mass"), "CatalystAmount", catalyst, "kg", required,
+                    required ? catalyst > 0 : catalyst >= 0, L10n.T("Read by heterogeneous kinetics only.")));
+            }
+            else if (type == ObjectType.RCT_CSTR)
             {
                 var volume = Num(obj, "Volume");
                 slots.Add(new SpecificationSlot(L10n.T("Reactor volume"), "Volume", volume, "m3", true, volume.HasValue && volume.Value > 0, ""));
@@ -827,6 +855,10 @@ namespace DWSIM.Automation.FluentAPI.Diagnostics
             }
 
             slots.Add(Optional(L10n.T("Pressure drop"), "DeltaP", Num(obj, "DeltaP"), "Pa", L10n.T("0 by default.")));
+
+            if (batch)
+                return new ObjectDegreesOfFreedom(tag, L10n.T("Semi-Batch Reactor"), mode, true, slots,
+                    L10n.T("The reactor integrates one batch and returns the discharge divided by the full cycle time."));
 
             var kind = type.ToString().Replace("RCT_", "");
             var note = kind == "Conversion" ? L10n.T("The conversion of each reaction is set on the reaction itself, in the reaction manager.")

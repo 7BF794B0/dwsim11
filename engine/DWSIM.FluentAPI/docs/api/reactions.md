@@ -58,6 +58,9 @@ law if the Arrhenius form is not enough.
 The [axial dispersion reactor](unit-operations/reactors.md#axial-dispersion-reactor-adr)
 evaluates each active kinetic or heterogeneous catalytic reaction at the local
 temperature, pressure and phase composition along the tube.
+The [semi-batch reactor](unit-operations/reactors.md#semi-batch-reactor)
+evaluates the same reaction types as the inventory and temperature change
+throughout a batch. All active reactions of these types run simultaneously.
 
 ### Heterogeneous catalytic (Langmuir-Hinshelwood)
 
