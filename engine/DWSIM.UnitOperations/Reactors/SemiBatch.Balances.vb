@@ -54,6 +54,8 @@ Namespace Reactors
             Private ReadOnly absoluteTolerance As Double
             Private ReadOnly inventoryTolerance As Double()
             Private ReadOnly heatScale, specifiedHeat As Double
+            Private ReadOnly rampTemperatures As New Dictionary(Of Double, Double)
+            Private rampInteriorTemperature, acceptedTemperature As Double
             Private volume, heat As Double
 
             Public Sub New(owner As Reactor_SemiBatch, charge As MaterialStream, feed As MaterialStream,
@@ -124,6 +126,43 @@ Namespace Reactors
                 Next
             End Sub
 
+            ' A prescribed ramp can pass through an entire kinetic temperature range between
+            ' two RK stages. Split at its exact entry and exit, independently of the plot grid.
+            Private Function IntegrationStops(samples As SortedSet(Of Double)) As SortedSet(Of Double)
+                If reactor.ReactorOperationMode <> OperationMode.OutletTemperature OrElse
+                   reactor.OutletTemperature = startTemperature Then Return samples
+                Dim change = reactor.OutletTemperature - startTemperature
+                rampTemperatures(reactor.BatchDuration) = reactor.OutletTemperature
+                For Each rxn In active
+                    If rxn.ReactionKinetics = ReactionKinetics.PythonScript Then Continue For
+                    For Each limit In {rxn.Tmin, rxn.Tmax}
+                        Dim time = reactor.BatchDuration * ((limit - startTemperature) / change)
+                        If time > 0 AndAlso time < reactor.BatchDuration Then rampTemperatures(time) = limit
+                    Next
+                Next
+                Dim stops As New SortedSet(Of Double)(samples)
+                stops.UnionWith(rampTemperatures.Keys)
+                Return stops
+            End Function
+
+            Private Function RampTemperature(time As Double) As Double
+                Dim exact As Double
+                If rampTemperatures.TryGetValue(time, exact) Then Return exact
+                Return startTemperature + (time / reactor.BatchDuration) * (reactor.OutletTemperature - startTemperature)
+            End Function
+
+            ' For a temperature obtained from enthalpy the crossing time is unknown. A trial
+            ' ending beyond both limits needs a shorter step even if all sampled rates were zero.
+            Private Function SkipsReactionWindow() As Boolean
+                Dim current = local.GetTemperature()
+                For Each rxn In active
+                    If rxn.ReactionKinetics = ReactionKinetics.PythonScript OrElse rxn.Tmax <= rxn.Tmin Then Continue For
+                    If (acceptedTemperature < rxn.Tmin AndAlso current > rxn.Tmax) OrElse
+                       (acceptedTemperature > rxn.Tmax AndAlso current < rxn.Tmin) Then Return True
+                Next
+                Return False
+            End Function
+
             Private Function FeedProgress(time As Double) As Double
                 If doseMass = 0 OrElse time <= reactor.FeedStartTime Then Return 0
                 If time >= reactor.FeedEndTime Then Return 1
@@ -189,9 +228,7 @@ Namespace Reactors
                     .temperature = startTemperature
                     If fixedTemperature Then
                         local.SpecType = StreamSpec.Temperature_and_Pressure
-                        If reactor.ReactorOperationMode = OperationMode.OutletTemperature Then
-                            .temperature = startTemperature + progress * (reactor.OutletTemperature - startTemperature)
-                        End If
+                        If rampTemperatures.Count > 0 Then .temperature = RampTemperature(time)
                     Else
                         local.SpecType = StreamSpec.Pressure_and_Enthalpy
                         heat = If(jacket, state(active.Count) * heatScale, progress * specifiedHeat)
@@ -218,12 +255,17 @@ Namespace Reactors
                 End If
                 Evaluations += 1
                 Dim rates(state.Length - 1) As Double
-                If Not Flash(time, state, intermediate) Then
+                If Not Flash(time, state, intermediate) OrElse
+                   (Not fixedTemperature AndAlso Not intermediate AndAlso SkipsReactionWindow()) Then
                     rates(0) = Double.NaN ' DormandPrince45 will retry from the last accepted state.
                     Return rates
                 End If
                 For r = 0 To active.Count - 1
-                    rates(r) = reactor.LocalExtentRate(active(r), local, volume, reactor.CatalystAmount) / scales(r)
+                    Dim rxn = active(r)
+                    ' Take the one-sided rate at a switch. Use the actual stage temperature for kinetics.
+                    If rampTemperatures.Count > 0 AndAlso rxn.ReactionKinetics <> ReactionKinetics.PythonScript AndAlso
+                       (rampInteriorTemperature < rxn.Tmin OrElse rampInteriorTemperature > rxn.Tmax) Then Continue For
+                    rates(r) = reactor.LocalExtentRate(rxn, local, volume, reactor.CatalystAmount) / scales(r)
                 Next
                 If jacket Then
                     rates(active.Count) = reactor.OverallHeatTransferCoefficient * reactor.HeatExchangeArea *
@@ -235,8 +277,9 @@ Namespace Reactors
             ' The last RK stage has already flashed this accepted endpoint. Never use a rejected
             ' trial to check the capacity or let the reporting grid hide an intermediate peak.
             Private Sub CheckEndpoint(time As Double, state As Double())
+                acceptedTemperature = local.GetTemperature()
                 PeakVolume = Math.Max(PeakVolume, volume)
-                PeakTemperature = Math.Max(PeakTemperature, local.GetTemperature())
+                PeakTemperature = Math.Max(PeakTemperature, acceptedTemperature)
                 If reactor.Volume > 0 AndAlso volume > reactor.Volume * (1.0 + 1.0E-10) Then
                     Throw New InvalidOperationException(L10n.T("At {0} s the fluid volume is {1} m³, exceeding the vessel capacity of {2} m³.",
                                                                time, volume, reactor.Volume))
@@ -268,6 +311,7 @@ Namespace Reactors
                     If doseMass > 0 AndAlso (SameTime(sample, reactor.FeedStartTime) OrElse SameTime(sample, reactor.FeedEndTime)) Then Continue For
                     times.Add(sample)
                 Next
+                Dim stops = IntegrationStops(times)
                 Dim state(active.Count - 1 + If(jacket, 1, 0)) As Double
                 Dim start = 0.0
                 If Not Flash(start, state, False) Then
@@ -275,12 +319,13 @@ Namespace Reactors
                 End If
                 CheckEndpoint(start, state)
                 Record(start)
-                For Each finish In times
+                For Each finish In stops
                     If finish <= start Then Continue For
                     Dim dt = finish - start
+                    If rampTemperatures.Count > 0 Then rampInteriorTemperature = RampTemperature(start + 0.5 * dt)
                     state = DormandPrince45.IntegrateTo(AddressOf Derivatives, start, state, finish, dt, 0.0, dt,
                                                        reactor.RelativeTolerance, absoluteTolerance, AddressOf CheckEndpoint)
-                    Record(finish)
+                    If times.Contains(finish) Then Record(finish)
                     start = finish
                 Next
                 For r = 0 To active.Count - 1

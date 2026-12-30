@@ -792,6 +792,8 @@ In the other four modes the optional energy stream receives the calculated duty.
 
 The profiles include both ends of the dosing interval. Peak temperature, peak volume and the capacity check use the initial state and each accepted integration step, including steps between displayed points. Increase **Profile Intervals** and tighten the tolerance to check short peaks. Copy the profile table to compare compound amounts, concentrations, cumulative feed and heat at the same times.
 
+For a prescribed linear temperature ramp the solver splits the integration at each temperature limit of a built-in reaction rate law. When the energy balance determines the temperature, the solver retries a step that crosses both limits with a smaller step. If the temperature rises and falls rapidly, check the result with a finer time grid.
+
 ##### Plug Flow Reactor (PFR)
 
 The PFR models a tubular reactor in which the fluid flows through the tube with no axial mixing. Composition and temperature vary along the reactor length. The governing equations are a system of ordinary differential equations (ODEs) integrated over the reactor volume.

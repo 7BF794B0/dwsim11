@@ -630,6 +630,84 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(Flow(product, A), Is.EqualTo(remaining).Within(1e-7));
         }
 
+        [TestCase(500, 0.2, 0.3)]
+        [TestCase(400, 0.2, 0.3)]
+        [TestCase(500, 1.9998, 2.0002)]
+        [TestCase(400, 4, 5.4)]
+        [TestCase(500, 6.75, 8)]
+        public void TemperatureRampResolvesTheReactionWindowBetweenSamples(double target, double start, double end)
+        {
+            var (fs, batch, _, _, _) = Isomerization(chargeFraction: 0.6);
+            batch.WithOutletTemperature(target.Kelvin()).WithProfileIntervals(2);
+            var reaction = fs.Inner.Reactions.Values.Single();
+            double Temperature(double time) => 450 + (target - 450) * time / 10;
+            reaction.Tmin = Math.Min(Temperature(start), Temperature(end));
+            reaction.Tmax = Math.Max(Temperature(start), Temperature(end));
+            fs.Solve();
+
+            // Material present when the reaction switches on reacts for the full window.
+            // Later additions react only between their arrival and the upper time limit.
+            const double flow = 6 / 4.5;
+            var initial = 7.2 + flow * Math.Min(4.5, Math.Max(0, start - 2.25));
+            var converted = initial * (1 - Math.Exp(-K * (end - start)));
+            double a = Math.Max(start, 2.25), b = Math.Min(end, 6.75);
+            if (b > a)
+                converted += flow * (b - a - (Math.Exp(-K * (end - b)) - Math.Exp(-K * (end - a))) / K);
+            Assert.That(batch.ReactionExtents.Single().Value, Is.EqualTo(converted).Within(1e-7));
+            Assert.That(batch.Profile.Last().Amounts[A], Is.EqualTo(13.2 - converted).Within(1e-7));
+            Assert.That(batch.Profile.Last().Temperature, Is.EqualTo(target).Within(1e-8));
+        }
+
+        [Test]
+        public void ArrheniusRateUsesTheChangingTemperatureInsideTheReactionWindow()
+        {
+            var (fs, batch, _, _, _) = Isomerization(metered: false);
+            batch.WithOutletTemperature(500.Kelvin()).WithProfileIntervals(2);
+            var reaction = fs.Inner.Reactions.Values.Single();
+            reaction.Tmin = 460;
+            reaction.Tmax = 490;
+            reaction.E_Forward_Unit = "J/mol";
+            reaction.E_Forward = 40000;
+            reaction.A_Forward = K * Math.Exp(40000 / (8.314 * 450));
+            fs.Solve();
+
+            // Integrate k(T) independently by Simpson's rule on the active interval, 2 to 8 s.
+            double Rate(double t) => K * Math.Exp(40000 / 8.314 * (1.0 / 450 - 1 / (450 + 5 * t)));
+            const double step = 6.0 / 100;
+            var sum = Rate(2) + Rate(8);
+            for (var i = 1; i < 100; i++) sum += (i % 2 == 0 ? 2 : 4) * Rate(2 + i * step);
+            var remaining = 12 * Math.Exp(-sum * step / 3);
+            Assert.That(batch.Profile.Last().Amounts[A], Is.EqualTo(remaining).Within(5e-7));
+        }
+
+        [TestCase(3, 450.31, 450.51)]
+        [TestCase(-20, 449.69, 449.49)]
+        public void SpecifiedDutyCannotStepPastBothKineticLimits(double duty, double entry, double exit)
+        {
+            var (fs, batch, _, _, _) = Isomerization(chargeFraction: 0.6);
+            batch.WithHeatDuty(fs.AddEnergyStream("Duty").WithEnergyFlow(duty.Kilowatts())).WithProfileIntervals(2);
+            var reaction = fs.Inner.Reactions.Values.Single();
+            reaction.Tmin = Math.Min(entry, exit);
+            reaction.Tmax = Math.Max(entry, exit);
+            fs.Solve();
+
+            // Both limits are crossed before dosing. First-order consumption fixes the
+            // elapsed time inside the range. Check its heat input with two separate TP flashes.
+            var extent = batch.ReactionExtents.Single().Value;
+            Assert.That(extent, Is.GreaterThan(0.001));
+            var elapsed = -Math.Log(1 - extent / 7.2) / K;
+            double Energy(string tag, double temperature, double converted)
+            {
+                var stream = fs.AddMaterialStream(tag).At(temperature.Kelvin(), 1.Bar())
+                    .WithMolarFlow(1.MolPerSecond())
+                    .WithComposition(c => c.Mole(A, 0.6 - converted / 12).Mole(B, converted / 12).Mole(Inert, 0.4));
+                stream.Object.Calculate();
+                return stream.Object.TotalEnergyFlow * 12;
+            }
+            var heat = Energy("Exit", exit, extent) - Energy("Entry", entry, 0);
+            Assert.That(heat, Is.EqualTo(duty * 12 / 10 * elapsed).Within(1e-5));
+        }
+
         [Test]
         public void StrongJacketCoolingWithACoarseProfileStillReachesTheCoolantTemperature()
         {
