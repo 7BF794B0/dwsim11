@@ -440,6 +440,14 @@ Namespace UnitOperations
         Public Overridable Sub RestoreDynamicState(state As Object) Implements ISimulationObject.RestoreDynamicState
         End Sub
 
+        ''' <summary>
+        ''' Correction in kW added to the outlet minus inlet energy balance when a unit
+        ''' uses heats of formation on the enthalpy reference of its property package.
+        ''' </summary>
+        Public Overridable Function GetEnthalpyReferenceCorrection() As Double
+            Return 0.0
+        End Function
+
         Public Overridable Sub PerformPostCalcValidation() Implements ISimulationObject.PerformPostCalcValidation
 
             If GraphicObject.ObjectType <> ObjectType.MaterialStream And GraphicObject.ObjectType <> ObjectType.EnergyStream And
@@ -449,7 +457,7 @@ Namespace UnitOperations
                 'calculate mass balance
 
                 Dim mb As Double = 0.0#
-                Dim eb As Double = 0.0#
+                Dim eb As Double = GetEnthalpyReferenceCorrection()
                 Dim mbe As Double = 0.0#
                 Dim ebe As Double = 0.0#
                 Dim mbt As Double = 0.0#
@@ -1545,7 +1553,7 @@ Namespace UnitOperations
                 GraphicObject.ObjectType <> ObjectType.OT_Adjust And GraphicObject.ObjectType <> ObjectType.OT_Spec And
                 GraphicObject.ObjectType <> ObjectType.OT_Recycle And GraphicObject.ObjectType <> ObjectType.OT_EnergyRecycle Then
 
-                Dim eb As Double = 0.0#
+                Dim eb As Double = GetEnthalpyReferenceCorrection()
                 Dim ebe As Double = 0.0#
                 Dim mi, hi, hf As Double
 
@@ -1713,7 +1721,7 @@ Namespace UnitOperations
                         End If
                     Next
 
-                    Return -eb
+                    Return -(eb + GetEnthalpyReferenceCorrection())
 
                 Else
 

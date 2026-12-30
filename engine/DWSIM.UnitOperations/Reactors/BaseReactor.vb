@@ -240,6 +240,19 @@ Namespace Reactors
 
         End Function
 
+        ''' <summary>Flow of the pure component reference enthalpies in an active stream (kW).</summary>
+        Protected Function ReferenceEnthalpyFlow(stream As Thermodynamics.Streams.MaterialStream) As Double
+            If stream Is Nothing OrElse Not stream.GraphicObject.Active Then Return 0.0
+            Dim refs = ReferenceEnthalpies()
+            If refs.Count = 0 Then Return 0.0
+            Dim total As Double = 0.0
+            For Each c In stream.Phases(0).Compounds.Values
+                Dim h As Double
+                If refs.TryGetValue(c.Name, h) Then total += c.MolarFlow.GetValueOrDefault() * h / 1000.0
+            Next
+            Return total
+        End Function
+
         ''' <summary>Shows a warning when a compound of an active reaction doesn't have an enthalpy of formation.</summary>
         Protected Sub WarnAboutMissingFormationData()
             If FlowSheet Is Nothing OrElse Not FlowSheet.ReactionSets.ContainsKey(ReactionSetID) Then Return

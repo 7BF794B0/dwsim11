@@ -467,6 +467,11 @@ msgstr "Суммарная энергия равна потоку энтальп
 
 #: engine/DWSIM.Reports/Sections/BalanceSection.cs
 #, csharp-format
+msgid "The outlet energy total includes a correction of {0} {1} to express heats of formation on the enthalpy reference of the property package."
+msgstr "В суммарной энергии на выходе учтена поправка {0} {1}, которая приводит теплоты образования к точке отсчёта энтальпии пакета свойств."
+
+#: engine/DWSIM.Reports/Sections/BalanceSection.cs
+#, csharp-format
 msgid "The mass that enters the flowsheet and the mass that leaves it differ by more than {0} %."
 msgstr "Масса, поступающая в схему, и масса, выходящая из нее, различаются более чем на {0} %."
 

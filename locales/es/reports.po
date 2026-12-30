@@ -467,6 +467,11 @@ msgstr "El total de energía es el flujo de entalpía de las corrientes más su 
 
 #: engine/DWSIM.Reports/Sections/BalanceSection.cs
 #, csharp-format
+msgid "The outlet energy total includes a correction of {0} {1} to express heats of formation on the enthalpy reference of the property package."
+msgstr ""
+
+#: engine/DWSIM.Reports/Sections/BalanceSection.cs
+#, csharp-format
 msgid "The mass that enters the flowsheet and the mass that leaves it differ by more than {0} %."
 msgstr "La masa que entra en el diagrama de flujo y la masa que sale de él difieren en más de {0} %."
 

@@ -148,7 +148,8 @@ namespace DWSIM.Reports.Sections
 
                 double massIn = Sum(feeds.Select(Mass)), massOut = Sum(products.Select(Mass));
                 double energyIn = Sum(feeds.Select(Enthalpy)) + Sum(feeds.Select(Formation)) + Sum(supplied.Select(Power));
-                double energyOut = Sum(products.Select(Enthalpy)) + Sum(products.Select(Formation)) + Sum(removed.Select(Power));
+                double correction = Sum(objects.OfType<DWSIM.SharedClasses.UnitOperations.BaseClass>().Select(o => Number(o.GetEnthalpyReferenceCorrection)));
+                double energyOut = Sum(products.Select(Enthalpy)) + Sum(products.Select(Formation)) + Sum(removed.Select(Power)) + correction;
                 var totals = new Table { Small = true };
                 totals.Column(ReportL10n.T("Total"), 2.4).Column(ReportL10n.T("In"), 1.5, CellAlign.Right).Column(ReportL10n.T("Out"), 1.5, CellAlign.Right).Column(ReportL10n.T("Difference"), 1.5, CellAlign.Right).Column(ReportL10n.T("Difference (%)"), 1.5, CellAlign.Right);
                 Cell Percent(double a, double b)
@@ -161,6 +162,8 @@ namespace DWSIM.Reports.Sections
                 totals.Row(ReportL10n.T("Energy ({0})", eu), Flow(eu, energyIn), Flow(eu, energyOut), Flow(eu, Clean(energyIn - energyOut, energyIn, energyOut)), Percent(energyIn, energyOut));
                 document.Table(totals);
                 document.Paragraph(ReportL10n.T("The energy total is the enthalpy flow of the streams plus their heat of formation, so that it stays closed when there are reactions, plus the energy streams."), true);
+                if (Math.Abs(correction) > 1e-12)
+                    document.Paragraph(ReportL10n.T("The outlet energy total includes a correction of {0} {1} to express heats of formation on the enthalpy reference of the property package.", context.Format(Converter.ConvertFromSI(eu, correction)), eu), true);
                 if (massOff)
                     document.Paragraph(ReportL10n.T("The mass that enters the flowsheet and the mass that leaves it differ by more than {0} %.", tolerance.ToString(context.Culture)));
 

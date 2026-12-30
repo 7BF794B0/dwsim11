@@ -283,6 +283,16 @@ Namespace Reactors
             End If
         End Sub
 
+        Public Overrides Function GetEnthalpyReferenceCorrection() As Double
+            If Profile.Count = 0 OrElse GraphicObject Is Nothing OrElse FlowSheet Is Nothing Then Return 0.0
+            Dim charge = GetInletMaterialStream(0)
+            If charge Is Nothing Then Return 0.0
+            ' The stream balance adds ideal gas heats of formation. Subtract the net
+            ' reference enthalpy of the material actually produced over the cycle.
+            Return ReferenceEnthalpyFlow(charge) + ReferenceEnthalpyFlow(GetInletMaterialStream(1)) -
+                   ReferenceEnthalpyFlow(GetOutletMaterialStream(0))
+        End Function
+
         Public Overrides Sub DeCalculate()
             If GraphicObject IsNot Nothing Then
                 Dim product = GetOutletMaterialStream(0)

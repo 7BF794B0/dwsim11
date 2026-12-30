@@ -10,6 +10,8 @@ using DWSIM.Automation.FluentAPI.Diagnostics;
 using DWSIM.GlobalSettings;
 using DWSIM.Interfaces.Enums;
 using DWSIM.Interfaces.Enums.GraphicObjects;
+using DWSIM.Reports;
+using DWSIM.Reports.Sections;
 using DWSIM.SharedClasses.SystemsOfUnits;
 using DWSIM.Thermodynamics.Streams;
 using DWSIM.UnitOperations.Reactors;
@@ -107,6 +109,7 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(reactor.Conversions.Single().Value, Is.EqualTo(reactor.ComponentConversions[A]).Within(1e-10));
             Assert.That(product.GetMassFlow(), Is.EqualTo(charge.GetMassFlow() + feed.GetMassFlow()).Within(1e-10));
             Assert.That(batch.HeatDutyKW, Is.EqualTo(product.TotalEnergyFlow - charge.TotalEnergyFlow - feed.TotalEnergyFlow).Within(1e-6));
+            Assert.That(reactor.GetEnergyBalanceResidual(), Is.Zero.Within(1e-6));
             Assert.That(duty.EnergyFlowKW, Is.EqualTo(reactor.BatchHeat / 12).Within(1e-10));
             Assert.That(Flow(charge, A), Is.EqualTo(0.6).Within(1e-12));
             Assert.That(Flow(feed, A), Is.EqualTo(0.5).Within(1e-12));
@@ -739,38 +742,46 @@ namespace DWSIM.Engine.SmokeTests
             Assert.That(reactor.PeakTemperature, Is.EqualTo(coarse).Within(0.1));
         }
 
-        [Test]
-        public void JacketedLiquidReactionBalancesBothReactantsOnThePackageEnthalpyReference()
+        private const string Acid = "Acetic acid", Alcohol = "Ethanol", Ester = "Ethyl acetate", Water = "Water";
+
+        private static (Flowsheet fs, SemiBatchReactorBuilder batch, MaterialStreamBuilder charge, MaterialStreamBuilder dose, MaterialStreamBuilder product)
+            Esterification()
         {
-            const string acid = "Acetic acid", alcohol = "Ethanol", ester = "Ethyl acetate", water = "Water";
-            var fs = Flowsheet.Create().WithCompounds(acid, alcohol, ester, water).WithPropertyPackage(PropertyPackages.NRTL);
+            var fs = Flowsheet.Create().WithCompounds(Acid, Alcohol, Ester, Water).WithPropertyPackage(PropertyPackages.NRTL);
             var reaction = fs.DefineKineticReaction("Esterification",
-                new Dictionary<string, double> { [acid] = -1, [alcohol] = -1, [ester] = 1, [water] = 1 },
-                new Dictionary<string, double> { [acid] = 1, [alcohol] = 1, [ester] = 0, [water] = 0 },
-                new Dictionary<string, double> { [acid] = 0, [alcohol] = 0, [ester] = 1, [water] = 1 },
-                acid, "Liquid", "Molar Concentration", "mol/m3", "mol/[m3.s]", 3e-7, 0);
+                new Dictionary<string, double> { [Acid] = -1, [Alcohol] = -1, [Ester] = 1, [Water] = 1 },
+                new Dictionary<string, double> { [Acid] = 1, [Alcohol] = 1, [Ester] = 0, [Water] = 0 },
+                new Dictionary<string, double> { [Acid] = 0, [Alcohol] = 0, [Ester] = 1, [Water] = 1 },
+                Acid, "Liquid", "Molar Concentration", "mol/m3", "mol/[m3.s]", 3e-7, 0);
             var charge = fs.AddMaterialStream("Charge").At(303.Kelvin(), 2.Bar())
-                .WithMolarFlow(0.1.MolPerSecond()).WithComposition(c => c.Mole(acid, 1));
+                .WithMolarFlow(0.1.MolPerSecond()).WithComposition(c => c.Mole(Acid, 1));
             var dose = fs.AddMaterialStream("Dose").At(288.Kelvin(), 2.Bar())
-                .WithMolarFlow(0.08.MolPerSecond()).WithComposition(c => c.Mole(alcohol, 1));
+                .WithMolarFlow(0.08.MolPerSecond()).WithComposition(c => c.Mole(Alcohol, 1));
             var product = fs.AddMaterialStream("Product");
             var batch = fs.AddSemiBatchReactor("SB").WithReactionSet(fs.ReactionSet("DefaultSet").Add(reaction))
                 .WithBatchDuration(600.Seconds()).WithTurnaroundTime(60.Seconds())
                 .WithFeedWindow(60.Seconds(), 300.Seconds(), Pattern.LinearIncrease)
                 .WithJacket(305.Kelvin(), 0.2, 100).WithVolume(0.01.CubicMeters()).WithProfileIntervals(20)
                 .ConnectCharge(charge).ConnectMeteredFeed(dose).ConnectProduct(product);
+            return (fs, batch, charge, dose, product);
+        }
+
+        [Test]
+        public void JacketedLiquidReactionBalancesBothReactantsOnThePackageEnthalpyReference()
+        {
+            var (fs, batch, charge, dose, product) = Esterification();
             fs.Solve();
             foreach (var p in batch.Profile)
             {
                 var u = Math.Min(1, Math.Max(0, (p.Time - 60) / 300));
-                Assert.That(p.Amounts[acid] + p.Amounts[ester], Is.EqualTo(66).Within(1e-8));
-                Assert.That(p.Amounts[alcohol] + p.Amounts[ester], Is.EqualTo(52.8 * u * u).Within(1e-8));
-                Assert.That(p.Amounts[water], Is.EqualTo(p.Amounts[ester]).Within(1e-10));
+                Assert.That(p.Amounts[Acid] + p.Amounts[Ester], Is.EqualTo(66).Within(1e-8));
+                Assert.That(p.Amounts[Alcohol] + p.Amounts[Ester], Is.EqualTo(52.8 * u * u).Within(1e-8));
+                Assert.That(p.Amounts[Water], Is.EqualTo(p.Amounts[Ester]).Within(1e-10));
             }
             var extent = batch.ReactionExtents.Single().Value;
             Assert.That(extent, Is.InRange(1, 52.8));
-            Assert.That(batch.Object.ComponentConversions[alcohol], Is.EqualTo(extent / 52.8).Within(1e-8));
-            Assert.That(batch.Object.ComponentConversions[acid], Is.EqualTo(extent / 66).Within(1e-8));
+            Assert.That(batch.Object.ComponentConversions[Alcohol], Is.EqualTo(extent / 52.8).Within(1e-8));
+            Assert.That(batch.Object.ComponentConversions[Acid], Is.EqualTo(extent / 66).Within(1e-8));
 
             // TotalEnergyFlow includes ideal gas formation data. The NRTL package starts
             // from the liquid reference, so subtract the pure component reference shift.
@@ -797,10 +808,47 @@ namespace DWSIM.Engine.SmokeTests
                 pp.CurrentMaterialStream = previous;
             }
             var duty = product.Object.TotalEnergyFlow - charge.Object.TotalEnergyFlow - dose.Object.TotalEnergyFlow - shift;
+            Assert.That(batch.Object.GetEnthalpyReferenceCorrection(), Is.EqualTo(-shift).Within(1e-8));
             Assert.That(batch.HeatDutyKW, Is.EqualTo(duty).Within(2e-5));
             var heat = batch.Profile.Zip(batch.Profile.Skip(1),
                 (p, q) => 0.02 * (305 - (p.Temperature + q.Temperature) / 2) * (q.Time - p.Time)).Sum();
             Assert.That(batch.Object.BatchHeat, Is.EqualTo(heat).Within(0.5));
+        }
+
+        [Test]
+        public void LiquidReferenceClosesTheUnitAndOverallEnergyBalancesWithoutHidingWrongDuty()
+        {
+            var (fs, batch, _, _, _) = Esterification();
+            var duty = fs.AddEnergyStream("Duty");
+            batch.ConnectEnergyFeed(duty);
+            fs.Solve();
+            var reactor = batch.Object;
+            fs.Inner.FlowsheetOptions.EnergyBalanceCheck = WarningType.RaiseError;
+            fs.Inner.FlowsheetOptions.EnergyBalanceRelativeTolerance = 1e-6;
+
+            double? OverallDifference()
+            {
+                var section = new BalanceSection();
+                var doc = new ReportDocument();
+                section.Build(new ReportContext { Flowsheet = fs.Inner }, section.CreateDefaultEntry(fs.Inner), doc);
+                var totals = doc.Blocks.OfType<Table>().Single(t => t.Header.Count == 5 && t.Rows.Count == 2);
+                return totals.Rows[1][3].Number; // energy in minus energy out, kW
+            }
+
+            Assert.That(reactor.GetEnergyBalanceResidual(), Is.Zero.Within(1e-6));
+            Assert.That(OverallDifference(), Is.Zero.Within(1e-6));
+            Assert.That(reactor.GetPowerGeneratedOrConsumed(), Is.EqualTo(-batch.HeatDutyKW).Within(1e-6));
+            Assert.DoesNotThrow(reactor.PerformPostCalcValidation);
+
+            duty.Object.EnergyFlow += 1;
+            Assert.That(reactor.GetEnergyBalanceResidual(), Is.EqualTo(-1).Within(1e-6));
+            Assert.That(OverallDifference(), Is.EqualTo(1).Within(1e-6));
+            Assert.Throws<Exception>(reactor.PerformPostCalcValidation);
+
+            duty.Object.EnergyFlow = batch.HeatDutyKW;
+            fs.Inner.DisconnectObjects(duty.Object.GraphicObject, reactor.GraphicObject);
+            fs.Solve();
+            Assert.That(reactor.GetPowerGeneratedOrConsumed(), Is.EqualTo(-batch.HeatDutyKW).Within(1e-6));
         }
     }
 }
