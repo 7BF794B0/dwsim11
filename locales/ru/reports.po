@@ -407,6 +407,10 @@ msgid "Heat of formation ({0})"
 msgstr "Теплота образования ({0})"
 
 #: engine/DWSIM.Reports/Sections/BalanceSection.cs
+msgid "Enthalpy reference correction"
+msgstr "Поправка на начало отсчёта энтальпии"
+
+#: engine/DWSIM.Reports/Sections/BalanceSection.cs
 msgid "Total"
 msgstr "Полный"
 

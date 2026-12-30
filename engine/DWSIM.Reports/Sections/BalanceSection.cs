@@ -116,18 +116,24 @@ namespace DWSIM.Reports.Sections
             }
             else
             {
+                double correction = Sum(objects.OfType<DWSIM.SharedClasses.UnitOperations.BaseClass>().Select(o => Number(o.GetEnthalpyReferenceCorrection)));
+                if (Math.Abs(correction) <= 1e-12) correction = 0;
                 var t = new Table { Small = true };
                 t.Column(ReportL10n.T("Stream"), 2.4).Column(ReportL10n.T("Mass flow ({0})", mu), 1.5, CellAlign.Right).Column(ReportL10n.T("Molar flow ({0})", nu), 1.5, CellAlign.Right)
                     .Column(ReportL10n.T("Enthalpy flow ({0})", eu), 1.5, CellAlign.Right).Column(ReportL10n.T("Heat of formation ({0})", eu), 1.5, CellAlign.Right);
-                void Streams(string title, List<ISimulationObject> list)
+                void Streams(string title, List<ISimulationObject> list, double referenceCorrection = 0)
                 {
                     if (list.Count == 0) return;
                     t.Group(title);
                     foreach (var s in list) t.Row(SectionTools.Tag(s), Flow(mu, Mass(s)), Flow(nu, Moles(s)), Flow(eu, Enthalpy(s)), Flow(eu, Formation(s)));
-                    t.Row(new Cell(ReportL10n.T("Total"), null, true), Flow(mu, Sum(list.Select(Mass))), Flow(nu, Sum(list.Select(Moles))), Flow(eu, Sum(list.Select(Enthalpy))), Flow(eu, Sum(list.Select(Formation))));
+                    // The workbook contains only the tables. Keep the correction in a numeric
+                    // cell so the product total can be reproduced from the rows above it.
+                    if (referenceCorrection != 0)
+                        t.Row(ReportL10n.T("Enthalpy reference correction"), "", "", "", Flow(eu, referenceCorrection));
+                    t.Row(new Cell(ReportL10n.T("Total"), null, true), Flow(mu, Sum(list.Select(Mass))), Flow(nu, Sum(list.Select(Moles))), Flow(eu, Sum(list.Select(Enthalpy))), Flow(eu, Sum(list.Select(Formation)) + referenceCorrection));
                 }
                 Streams(ReportL10n.T("Feeds"), feeds);
-                Streams(ReportL10n.T("Products"), products);
+                Streams(ReportL10n.T("Products"), products, correction);
                 document.Table(t);
 
                 if (supplied.Count + removed.Count > 0)
@@ -148,7 +154,6 @@ namespace DWSIM.Reports.Sections
 
                 double massIn = Sum(feeds.Select(Mass)), massOut = Sum(products.Select(Mass));
                 double energyIn = Sum(feeds.Select(Enthalpy)) + Sum(feeds.Select(Formation)) + Sum(supplied.Select(Power));
-                double correction = Sum(objects.OfType<DWSIM.SharedClasses.UnitOperations.BaseClass>().Select(o => Number(o.GetEnthalpyReferenceCorrection)));
                 double energyOut = Sum(products.Select(Enthalpy)) + Sum(products.Select(Formation)) + Sum(removed.Select(Power)) + correction;
                 var totals = new Table { Small = true };
                 totals.Column(ReportL10n.T("Total"), 2.4).Column(ReportL10n.T("In"), 1.5, CellAlign.Right).Column(ReportL10n.T("Out"), 1.5, CellAlign.Right).Column(ReportL10n.T("Difference"), 1.5, CellAlign.Right).Column(ReportL10n.T("Difference (%)"), 1.5, CellAlign.Right);
@@ -162,7 +167,7 @@ namespace DWSIM.Reports.Sections
                 totals.Row(ReportL10n.T("Energy ({0})", eu), Flow(eu, energyIn), Flow(eu, energyOut), Flow(eu, Clean(energyIn - energyOut, energyIn, energyOut)), Percent(energyIn, energyOut));
                 document.Table(totals);
                 document.Paragraph(ReportL10n.T("The energy total is the enthalpy flow of the streams plus their heat of formation, so that it stays closed when there are reactions, plus the energy streams."), true);
-                if (Math.Abs(correction) > 1e-12)
+                if (correction != 0)
                     document.Paragraph(ReportL10n.T("The outlet energy total includes a correction of {0} {1} to express heats of formation on the enthalpy reference of the property package.", context.Format(Converter.ConvertFromSI(eu, correction)), eu), true);
                 if (massOff)
                     document.Paragraph(ReportL10n.T("The mass that enters the flowsheet and the mass that leaves it differ by more than {0} %.", tolerance.ToString(context.Culture)));
@@ -212,7 +217,7 @@ namespace DWSIM.Reports.Sections
                 string kind;
                 try { kind = o.GetDisplayName(); } catch { kind = null; }
                 if (string.IsNullOrEmpty(kind)) kind = SectionTools.TypeOf(o).ToString();
-                var row = new List<Cell> { SectionTools.Tag(o), kind, Flow(mu, mi), Flow(mu, mo), context.Number(percent), Flow(eu, residual) };
+                var row = new List<Cell> { SectionTools.Tag(o), ReportL10n.T(kind), Flow(mu, mi), Flow(mu, mo), context.Number(percent), Flow(eu, residual) };
                 if (fill != null) foreach (var cell in row) cell.Fill = fill;
                 u.Rows.Add(row);
             }

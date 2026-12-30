@@ -831,6 +831,13 @@ namespace DWSIM.Engine.SmokeTests
                 var section = new BalanceSection();
                 var doc = new ReportDocument();
                 section.Build(new ReportContext { Flowsheet = fs.Inner }, section.CreateDefaultEntry(fs.Inner), doc);
+                var streams = XlsxWriter.Sheets(doc).First().Rows;
+                var productRow = streams.FindIndex(row => row[0].Text == "Product");
+                Assert.That(productRow, Is.GreaterThanOrEqualTo(0));
+                var raw = streams[productRow][4].Number;
+                var adjustment = streams[productRow + 1][4].Number;
+                Assert.That(adjustment, Is.EqualTo(reactor.GetEnthalpyReferenceCorrection()).Within(1e-8));
+                Assert.That(streams[productRow + 2][4].Number, Is.EqualTo(raw + adjustment).Within(1e-8));
                 var totals = doc.Blocks.OfType<Table>().Single(t => t.Header.Count == 5 && t.Rows.Count == 2);
                 return totals.Rows[1][3].Number; // energy in minus energy out, kW
             }
